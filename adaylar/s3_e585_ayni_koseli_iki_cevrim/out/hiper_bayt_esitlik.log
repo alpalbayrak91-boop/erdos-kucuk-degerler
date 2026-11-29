@@ -1,0 +1,32 @@
+# hiper_aile.py output vs the stored witnesses (byte-for-byte, cmp)
+hiper_aile.py tam 15  vs tanik/hiper_tam_m15_n53_e227.g6: identical
+hiper_aile.py tam 21  vs tanik/hiper_tam_m21_n73_e317.g6: identical
+hiper_aile.py tam 24  vs tanik/hiper_tam_m24_n83_e362.g6: identical
+hiper_aile.py tam 27  vs tanik/hiper_tam_m27_n93_e407.g6: identical
+hiper_aile.py tam 30  vs tanik/hiper_tam_m30_n103_e452.g6: identical
+hiper_aile.py uc 15  vs tanik/hiper_uc_m15_n48_e197.g6: identical
+hiper_aile.py uc 21  vs tanik/hiper_uc_m21_n66_e275.g6: identical
+hiper_aile.py uc 24  vs tanik/hiper_uc_m24_n75_e314.g6: identical
+hiper_aile.py uc 27  vs tanik/hiper_uc_m27_n84_e353.g6: identical
+hiper_aile.py uc 30  vs tanik/hiper_uc_m30_n93_e392.g6: identical
+# derived rows: hiper_aile.py tam M J vs tablo files
+hiper_aile.py tam 15 4  vs tanik/tablo_n49_e203.g6: identical
+hiper_aile.py tam 15 3  vs tanik/tablo_n50_e209.g6: identical
+hiper_aile.py tam 15 2  vs tanik/tablo_n51_e215.g6: identical
+hiper_aile.py tam 15 1  vs tanik/tablo_n52_e221.g6: identical
+hiper_aile.py tam 21 10  vs tanik/tablo_n63_e257.g6: identical
+hiper_aile.py tam 21 9  vs tanik/tablo_n64_e263.g6: identical
+hiper_aile.py tam 21 8  vs tanik/tablo_n65_e269.g6: identical
+hiper_aile.py tam 21 6  vs tanik/tablo_n67_e281.g6: identical
+hiper_aile.py tam 21 5  vs tanik/tablo_n68_e287.g6: identical
+hiper_aile.py tam 21 4  vs tanik/tablo_n69_e293.g6: identical
+hiper_aile.py tam 21 3  vs tanik/tablo_n70_e299.g6: identical
+hiper_aile.py tam 21 2  vs tanik/tablo_n71_e305.g6: identical
+hiper_aile.py tam 21 1  vs tanik/tablo_n72_e311.g6: identical
+hiper_aile.py tam 24 5  vs tanik/tablo_n78_e332.g6: identical
+hiper_aile.py tam 24 4  vs tanik/tablo_n79_e338.g6: identical
+hiper_aile.py tam 24 3  vs tanik/tablo_n80_e344.g6: identical
+hiper_aile.py uc 15  vs tanik/tablo_n48_e197.g6: identical
+hiper_aile.py uc 21  vs tanik/tablo_n66_e275.g6: identical
+hiper_aile.py tam 15 vs tanik/tablo_n53_e227.g6: identical
+hiper_aile.py tam 21 vs tanik/tablo_n73_e317.g6: identical

@@ -1,0 +1,71 @@
+n=14 witness_edges=44 file=arama_n14_m44.g6 best_older=43 (join) ok
+n=15 witness_edges=48 file=arama_n15_m48.g6 best_older=48 (join) ok +3rule_ok
+n=16 witness_edges=53 file=arama_n16_m53.g6 best_older=53 (cycle family) ok +3rule_ok
+n=17 witness_edges=58 file=arama_n17_m58.g6 best_older=58 (cycle family) ok +3rule_ok
+n=18 witness_edges=62 file=arama_n18_m62.g6 best_older=61 (join) ok +3rule_ok
+n=19 witness_edges=66 file=arama_n19_m66.g6 best_older=66 (cycle family) ok +3rule_ok
+n=20 witness_edges=71 file=arama_n20_m71.g6 best_older=69 (cycle family) ok +3rule_ok
+n=21 witness_edges=75 file=arama_n21_m75.g6 best_older=74 (cycle family) ok +3rule_ok
+n=22 witness_edges=80 file=arama_n22_m80.g6 best_older=77 (cycle family) ok +3rule_ok
+n=23 witness_edges=84 file=arama_n23_m84.g6 best_older=82 (cycle family) ok +3rule_ok
+n=24 witness_edges=89 file=arama_n24_m89.g6 best_older=86 (cubic family) ok +3rule_ok
+n=25 witness_edges=94 file=arama_n25_m94.g6 best_older=91 (cubic family) ok +3rule_ok
+n=26 witness_edges=99 file=arama_n26_m99.g6 best_older=96 (cubic family) ok +3rule_ok
+n=27 witness_edges=103 file=arama_n27_m103.g6 best_older=101 (cubic family) ok +3rule_ok
+n=28 witness_edges=108 file=arama_n28_m108.g6 best_older=106 (cubic family) ok +3rule_ok
+n=29 witness_edges=112 file=arama_n29_m112.g6 best_older=111 (cubic family) ok +3rule_ok
+n=30 witness_edges=117 file=arama_n30_m117.g6 best_older=116 (cubic family) ok +3rule_ok
+n=31 witness_edges=122 file=arama_n31_m122.g6 best_older=121 (cubic family) ok +3rule_ok
+n=32 witness_edges=126 file=arama_n32_m126.g6 best_older=120 (cubic family) ok +3rule_ok
+n=33 witness_edges=130 file=arama_n33_m130.g6 best_older=125 (cubic family) ok +3rule_ok
+n=34 witness_edges=135 file=arama_n34_m135.g6 best_older=130 (cubic family) ok +3rule_ok
+n=35 witness_edges=140 file=arama_n35_m140.g6 best_older=135 (cubic family) ok +3rule_ok
+n=36 witness_edges=145 file=arama_n36_m145.g6 best_older=140 (cubic family) ok +3rule_ok
+n=37 witness_edges=149 file=arama_n37_m149.g6 best_older=145 (cubic family) ok +3rule_ok
+n=38 witness_edges=154 file=arama_n38_m154.g6 best_older=150 (cubic family) ok +3rule_ok
+n=39 witness_edges=158 file=arama_n39_m158.g6 best_older=155 (cubic family) ok +3rule_ok
+n=40 witness_edges=163 file=arama_n40_m163.g6 best_older=157 (cubic family) ok +3rule_ok
+n=41 witness_edges=166 file=tablo_n41_e166.g6 best_older=162 (cubic family) ok +3rule_ok
+n=42 witness_edges=169 file=tablo_n42_e169.g6 best_older=167 (cubic family) ok +3rule_ok
+n=43 witness_edges=172 file=tablo_n43_e172.g6 best_older=172 (cubic family) ok +3rule_ok
+n=44 witness_edges=178 file=tablo_n44_e178.g6 best_older=174 (cubic family) ok +3rule_ok
+n=45 witness_edges=183 file=tablo_n45_e183.g6 best_older=179 (cubic family) ok +3rule_ok
+n=46 witness_edges=186 file=tablo_n46_e186.g6 best_older=184 (cubic family) ok +3rule_ok
+n=47 witness_edges=190 file=tablo_n47_e190.g6 best_older=189 (cubic family) ok +3rule_ok
+n=48 witness_edges=197 file=tablo_n48_e197.g6 best_older=191 (cubic family) ok +3rule_ok
+n=49 witness_edges=203 file=tablo_n49_e203.g6 best_older=196 (cubic family) ok +3rule_ok
+n=50 witness_edges=209 file=tablo_n50_e209.g6 best_older=201 (cubic family) ok +3rule_ok
+n=51 witness_edges=215 file=tablo_n51_e215.g6 best_older=206 (cubic family) ok +3rule_ok
+n=52 witness_edges=221 file=tablo_n52_e221.g6 best_older=208 (cubic family) ok +3rule_ok
+n=53 witness_edges=227 file=tablo_n53_e227.g6 best_older=213 (cubic family) ok +3rule_ok
+n=54 witness_edges=230 file=tablo_n54_e230.g6 best_older=218 (cubic family) ok +3rule_ok
+n=55 witness_edges=233 file=tablo_n55_e233.g6 best_older=223 (cubic family) ok +3rule_ok
+n=56 witness_edges=236 file=tablo_n56_e236.g6 best_older=225 (cubic family) ok +3rule_ok
+n=57 witness_edges=239 file=tablo_n57_e239.g6 best_older=230 (cubic family) ok +3rule_ok
+n=58 witness_edges=242 file=tablo_n58_e242.g6 best_older=235 (cubic family) ok +3rule_ok
+n=59 witness_edges=245 file=tablo_n59_e245.g6 best_older=240 (cubic family) ok +3rule_ok
+n=60 witness_edges=248 file=tablo_n60_e248.g6 best_older=242 (cubic family) ok +3rule_ok
+n=61 witness_edges=251 file=tablo_n61_e251.g6 best_older=247 (cubic family) ok +3rule_ok
+n=62 witness_edges=254 file=tablo_n62_e254.g6 best_older=252 (cubic family) ok +3rule_ok
+n=63 witness_edges=257 file=tablo_n63_e257.g6 best_older=257 (cubic family) ok +3rule_ok
+n=64 witness_edges=263 file=tablo_n64_e263.g6 best_older=259 (cubic family) ok +3rule_ok
+n=65 witness_edges=269 file=tablo_n65_e269.g6 best_older=264 (cubic family) ok +3rule_ok
+n=66 witness_edges=275 file=tablo_n66_e275.g6 best_older=269 (cubic family) ok +3rule_ok
+n=67 witness_edges=281 file=tablo_n67_e281.g6 best_older=274 (cubic family) ok +3rule_ok
+n=68 witness_edges=287 file=tablo_n68_e287.g6 best_older=277 (triple systems) ok +3rule_ok
+n=69 witness_edges=293 file=tablo_n69_e293.g6 best_older=281 (cubic family) ok +3rule_ok
+n=70 witness_edges=299 file=tablo_n70_e299.g6 best_older=286 (cubic family) ok +3rule_ok
+n=71 witness_edges=305 file=tablo_n71_e305.g6 best_older=291 (cubic family) ok +3rule_ok
+n=72 witness_edges=311 file=tablo_n72_e311.g6 best_older=294 (triple systems) ok +3rule_ok
+n=73 witness_edges=317 file=tablo_n73_e317.g6 best_older=299 (triple systems) ok +3rule_ok
+n=74 witness_edges=320 file=tablo_n74_e320.g6 best_older=304 (triple systems) ok +3rule_ok
+n=75 witness_edges=323 file=tablo_n75_e323.g6 best_older=309 (triple systems) ok +3rule_ok
+n=76 witness_edges=326 file=tablo_n76_e326.g6 best_older=314 (triple systems) ok +3rule_ok
+n=77 witness_edges=329 file=tablo_n77_e329.g6 best_older=319 (triple systems) ok +3rule_ok
+n=78 witness_edges=332 file=tablo_n78_e332.g6 best_older=324 (triple systems) ok +3rule_ok
+n=79 witness_edges=338 file=tablo_n79_e338.g6 best_older=326 (triple systems) ok +3rule_ok
+n=80 witness_edges=344 file=tablo_n80_e344.g6 best_older=331 (triple systems) ok +3rule_ok
+n=83 witness_edges=362 file=hiper_tam_m24_n83_e362.g6 best_older=343 (triple systems) ok
+n=93 witness_edges=407 file=hiper_tam_m27_n93_e407.g6 best_older=393 (triple systems) ok
+n=103 witness_edges=452 file=hiper_tam_m30_n103_e452.g6 best_older=437 (triple systems) ok
+rows where an older construction is larger: 0

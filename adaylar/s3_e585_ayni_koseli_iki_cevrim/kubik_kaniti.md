@@ -104,7 +104,9 @@ Summing alpha(b) + d(b) >= 1 over S_B and using (3):
 The indices in Q that are not indices of S_B come from vertices of A2w (the end of the edge that
 is not used), at most one index each. So, using (2),
 
-    |Q| <= |S_B| + t2w <= 2 t1 + 4 + (4 - t1) = t1 + 8 <= 12.
+    |Q| <= |S_B| + t2w <= 2 t1 + 4 + (4 - t1) = t1 + 8 <= 12
+
+(t2w <= 4 - t1 and t1 <= 4, both by (2)).
 
 This finishes the proof of Lemma 1. ∎
 
@@ -142,7 +144,8 @@ a_e is determined by the index of its outer end and the sign of c.
 It sends every edge of H to an edge of G_M:
 - edges at u1 and at u2 (including u1 u2 and u1 w), and the edges a w: the same adjacencies hold
   in G_M (u2 w is not an edge of H);
-- an edge between two vertices of S_B: by (F5) its ends have indices in Q that differ by at most 2,
+- an edge between two vertices of S_B (an edge of B): by (F5) its ends have indices in Q that differ
+  by at most 2 (0 for a spoke, 1 for an outer edge, 2 for an inner edge),
   the Claim keeps this difference, and adjacency in B depends only on the types and the difference;
 - an edge from a_e to an end of e: by the definition of e'.
 

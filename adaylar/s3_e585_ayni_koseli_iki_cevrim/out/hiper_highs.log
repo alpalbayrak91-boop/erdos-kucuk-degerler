@@ -1,0 +1,165 @@
+== tanik/hiper_cift_n42_e169.g6
+n=42 m=169 four_regular_subgraph=0
+seconds=9 exit=0
+== tanik/hiper_cift_n45_e183.g6
+n=45 m=183 four_regular_subgraph=0
+seconds=11 exit=0
+== tanik/hiper_cift_n46_e186.g6
+n=46 m=186 four_regular_subgraph=0
+seconds=5 exit=0
+== tanik/hiper_cift_n49_e200.g6
+n=49 m=200 four_regular_subgraph=0
+seconds=19 exit=0
+== tanik/hiper_cift_n50_e203.g6
+n=50 m=203 four_regular_subgraph=0
+seconds=8 exit=0
+== tanik/hiper_tam_m15_n53_e227.g6
+n=53 m=227 four_regular_subgraph=0
+seconds=55 exit=0
+== tanik/hiper_tam_m21_n73_e317.g6
+n=73 m=317 four_regular_subgraph=0
+seconds=57 exit=0
+== tanik/hiper_tam_m24_n83_e362.g6
+n=83 m=362 four_regular_subgraph=0
+seconds=37 exit=0
+== tanik/hiper_tam_m27_n93_e407.g6
+n=93 m=407 four_regular_subgraph=0
+seconds=38 exit=0
+== tanik/hiper_tam_m30_n103_e452.g6
+n=103 m=452 four_regular_subgraph=0
+seconds=50 exit=0
+== tanik/hiper_uc_m15_n48_e197.g6
+n=48 m=197 four_regular_subgraph=0
+seconds=12 exit=0
+== tanik/hiper_uc_m21_n66_e275.g6
+n=66 m=275 four_regular_subgraph=0
+seconds=9 exit=0
+== tanik/hiper_uc_m24_n75_e314.g6
+n=75 m=314 four_regular_subgraph=0
+seconds=12 exit=0
+== tanik/hiper_uc_m27_n84_e353.g6
+n=84 m=353 four_regular_subgraph=0
+seconds=16 exit=0
+== tanik/hiper_uc_m30_n93_e392.g6
+n=93 m=392 four_regular_subgraph=0
+seconds=17 exit=0
+== tanik/tablo_n41_e166.g6
+n=41 m=166 four_regular_subgraph=0
+seconds=17 exit=0
+== tanik/tablo_n42_e169.g6
+n=42 m=169 four_regular_subgraph=0
+seconds=6 exit=0
+== tanik/tablo_n43_e172.g6
+n=43 m=172 four_regular_subgraph=0
+seconds=4 exit=0
+== tanik/tablo_n44_e178.g6
+n=44 m=178 four_regular_subgraph=0
+seconds=7 exit=0
+== tanik/tablo_n45_e183.g6
+n=45 m=183 four_regular_subgraph=0
+seconds=7 exit=0
+== tanik/tablo_n46_e186.g6
+n=46 m=186 four_regular_subgraph=0
+seconds=6 exit=0
+== tanik/tablo_n47_e190.g6
+n=47 m=190 four_regular_subgraph=0
+seconds=9 exit=0
+== tanik/tablo_n48_e197.g6
+n=48 m=197 four_regular_subgraph=0
+seconds=12 exit=0
+== tanik/tablo_n49_e203.g6
+n=49 m=203 four_regular_subgraph=0
+seconds=19 exit=0
+== tanik/tablo_n50_e209.g6
+n=50 m=209 four_regular_subgraph=0
+seconds=26 exit=0
+== tanik/tablo_n51_e215.g6
+n=51 m=215 four_regular_subgraph=0
+seconds=41 exit=0
+== tanik/tablo_n52_e221.g6
+n=52 m=221 four_regular_subgraph=0
+seconds=72 exit=0
+== tanik/tablo_n53_e227.g6
+n=53 m=227 four_regular_subgraph=0
+seconds=42 exit=0
+== tanik/tablo_n54_e230.g6
+n=54 m=230 four_regular_subgraph=0
+seconds=44 exit=0
+== tanik/tablo_n55_e233.g6
+n=55 m=233 four_regular_subgraph=0
+seconds=32 exit=0
+== tanik/tablo_n56_e236.g6
+n=56 m=236 four_regular_subgraph=0
+seconds=29 exit=0
+== tanik/tablo_n57_e239.g6
+n=57 m=239 four_regular_subgraph=0
+seconds=45 exit=0
+== tanik/tablo_n58_e242.g6
+n=58 m=242 four_regular_subgraph=0
+seconds=38 exit=0
+== tanik/tablo_n59_e245.g6
+n=59 m=245 four_regular_subgraph=0
+seconds=47 exit=0
+== tanik/tablo_n60_e248.g6
+n=60 m=248 four_regular_subgraph=0
+seconds=39 exit=0
+== tanik/tablo_n61_e251.g6
+n=61 m=251 four_regular_subgraph=0
+seconds=35 exit=0
+== tanik/tablo_n62_e254.g6
+n=62 m=254 four_regular_subgraph=0
+seconds=39 exit=0
+== tanik/tablo_n63_e257.g6
+n=63 m=257 four_regular_subgraph=0
+seconds=19 exit=0
+== tanik/tablo_n64_e263.g6
+n=64 m=263 four_regular_subgraph=0
+seconds=23 exit=0
+== tanik/tablo_n65_e269.g6
+n=65 m=269 four_regular_subgraph=0
+seconds=18 exit=0
+== tanik/tablo_n66_e275.g6
+n=66 m=275 four_regular_subgraph=0
+seconds=9 exit=0
+== tanik/tablo_n67_e281.g6
+n=67 m=281 four_regular_subgraph=0
+seconds=36 exit=0
+== tanik/tablo_n68_e287.g6
+n=68 m=287 four_regular_subgraph=0
+seconds=30 exit=0
+== tanik/tablo_n69_e293.g6
+n=69 m=293 four_regular_subgraph=0
+seconds=36 exit=0
+== tanik/tablo_n70_e299.g6
+n=70 m=299 four_regular_subgraph=0
+seconds=55 exit=0
+== tanik/tablo_n71_e305.g6
+n=71 m=305 four_regular_subgraph=0
+seconds=72 exit=0
+== tanik/tablo_n72_e311.g6
+n=72 m=311 four_regular_subgraph=0
+seconds=82 exit=0
+== tanik/tablo_n73_e317.g6
+n=73 m=317 four_regular_subgraph=0
+seconds=43 exit=0
+== tanik/tablo_n74_e320.g6
+n=74 m=320 four_regular_subgraph=0
+seconds=33 exit=0
+== tanik/tablo_n75_e323.g6
+n=75 m=323 four_regular_subgraph=0
+seconds=41 exit=0
+== tanik/tablo_n76_e326.g6
+n=76 m=326 four_regular_subgraph=0
+seconds=40 exit=0
+== tanik/tablo_n77_e329.g6
+n=77 m=329 four_regular_subgraph=0
+seconds=43 exit=0
+== tanik/tablo_n78_e332.g6
+n=78 m=332 four_regular_subgraph=0
+seconds=54 exit=0
+== tanik/tablo_n79_e338.g6
+n=79 m=338 four_regular_subgraph=0
+seconds=56 exit=0
+== tanik/tablo_n80_e344.g6
+n=80 m=344 four_regular_subgraph=0
+seconds=60 exit=0

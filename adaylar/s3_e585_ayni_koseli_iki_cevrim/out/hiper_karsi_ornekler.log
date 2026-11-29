@@ -1,0 +1,32 @@
+Part 1: small examples on B = GP(15,2); a single violating configuration in each
+N1: one vertex a with N(a) = {x_0, x_2, y_7}; common neighbour x_1; the set {u1, u2, a, x_0, x_2, x_1}
+  explicit subgraph (u1,u2 to a,b,b',c; a-b, a-b', b-c, b'-c): 6 vertices, 12 edges, all edges in G and 4-regular: True
+  n=34 edges=113 integer program: four_regular_subgraph=1 |S|=6
+N2: x_0 adjacent to three vertices a_1, a_2, a_3; the set {u1, u2, w, x_0, a_1, a_2, a_3}
+  explicit subgraph (w,u1,u2,x_0 to a_i; u1-w, u2-x_0): 7 vertices, 14 edges, all edges in G and 4-regular: True
+  n=36 edges=125 integer program: four_regular_subgraph=1 |S|=7
+N3: two vertices a, a' with the common B-neighbours x_0, y_7; the set {u1, u2, a, a', x_0, y_7} (octahedron)
+  explicit subgraph (u1,u2 to a,a',b,b'; a,a' to b,b'): 6 vertices, 12 edges, all edges in G and 4-regular: True
+  n=35 edges=119 integer program: four_regular_subgraph=1 |S|=6
+
+Part 2: members of the two families
+tam m=12 n=43 edges=182 violations: N1=4 N2=0 N3=0 integer program: four_regular_subgraph=1 |S|=6 first N1: triple 0 pair (1, 11)
+tam m=15 n=53 edges=227 violations: N1=0 N2=0 N3=0
+tam m=18 n=63 edges=272 violations: N1=0 N2=0 N3=3 integer program: four_regular_subgraph=1 |S|=6 first N3 pair: a-vertices 12,15 share B-vertices [19, 28]
+tam m=21 n=73 edges=317 violations: N1=0 N2=0 N3=0
+tam m=24 n=83 edges=362 violations: N1=0 N2=0 N3=0
+tam m=27 n=93 edges=407 violations: N1=0 N2=0 N3=0
+tam m=30 n=103 edges=452 violations: N1=0 N2=0 N3=0
+uc m=12 n=39 edges=158 violations: N1=8 N2=0 N3=0 integer program: four_regular_subgraph=1 |S|=6 first N1: triple 0 pair (11, 12)
+uc m=15 n=48 edges=197 violations: N1=0 N2=0 N3=0
+uc m=18 n=57 edges=236 violations: N1=0 N2=0 N3=6 integer program: four_regular_subgraph=1 |S|=6 first N3 pair: a-vertices 6,9 share B-vertices [1, 10]
+uc m=21 n=66 edges=275 violations: N1=0 N2=0 N3=0
+uc m=24 n=75 edges=314 violations: N1=0 N2=0 N3=0
+uc m=27 n=84 edges=353 violations: N1=0 N2=0 N3=0
+uc m=30 n=93 edges=392 violations: N1=0 N2=0 N3=0
+
+Part 3: all 2m chords of F_3 merged in pairs; the chord (x_i, y_{i+3}) with the chord (x_{i+s}, y_{i+s-3}), i = 0..m-1
+m=14 s=7: 14 vertices a of degree 4 in B, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=33
+m=14 s=9: 14 vertices a of degree 4 in B, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=45
+m=16 s=7: 16 vertices a of degree 4 in B, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51
+m=16 s=9: 16 vertices a of degree 4 in B, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51

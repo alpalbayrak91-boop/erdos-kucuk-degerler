@@ -60,10 +60,15 @@ def four_regular_subgraph(n, edges):
     return s
 
 
-for line in sys.stdin:
-    g = line.strip()
-    if not g:
-        continue
-    n, edges = dec(g)
-    s = four_regular_subgraph(n, edges)
-    print(f"n={n} m={len(edges)} four_regular_subgraph={0 if s is None else 1}" + ("" if s is None else " S=" + ",".join(map(str, s))))
+def main():
+    for line in sys.stdin:
+        g = line.strip()
+        if not g:
+            continue
+        n, edges = dec(g)
+        s = four_regular_subgraph(n, edges)
+        print(f"n={n} m={len(edges)} four_regular_subgraph={0 if s is None else 1}" + ("" if s is None else " S=" + ",".join(map(str, s))))
+
+
+if __name__ == "__main__":
+    main()

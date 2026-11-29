@@ -1,6 +1,6 @@
 # S3. Erdős #585: no two edge-disjoint cycles on the same vertex set
 
-**Status: candidate (ADAY_YENI).** Computed 2026-11-28. Reported in
+**Status: candidate (ADAY_YENI).** Computed 2026-11-28 and 2026-11-29. Reported in
 [teorth/erdosproblems issue #563](https://github.com/teorth/erdosproblems/issues/563); not submitted to the OEIS.
 
 **Credit.** The values a(1)..a(10) = 0, 1, 3, 6, 9, 12, 16, 19, 23, 27 were already published in
@@ -29,6 +29,12 @@ independent code. **New in this work:**
 - **a fourth construction, the cubic family (section "Theorem (cubic family)"), with a
   computer-assisted proof for every m >= 9: a(4m + 3) >= 17m + 2, so a(n) >= 4.25 n - 13 for
   n >= 36; for example a(39) >= 155 and a(59) >= 240;**
+- **a fifth construction, the hyperedge template (29 November, section "Hyperedge template (29 November 2026)"):
+  the family T(m) for m divisible by 3 has n = 10m/3 + 3 vertices and 15m + 2 = 4.5 n - 11.5 edges and no 4-regular
+  subgraph for m = 15, 21, 24, 27, 30 (two solvers, no certificates; a conjecture for every larger such m), so
+  a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452; with a three-orbit partial system, a pair
+  merge, and vertex deletion, the table of lower bounds now runs to n = 80 and is no smaller than any earlier
+  bound in this README for 14 <= n <= 80. To our knowledge new; not peer reviewed;**
 - a second construction, K_2 joined with the incidence graph of a linear triple system, gives
   a(n) >= 5n - O(sqrt(n)), for example a(41) >= 157 (useful for moderate n only: for large n the
   known bound c n log log n is larger).
@@ -341,32 +347,247 @@ objection raised turned out to be a step that was correct but too terse, and it 
   (n = 26, 30, 32) are not of this form.
 
 At n = 31 the family gives 121 (the search later found 122). For n <= 43 the search values in the
-table below are at least as large as the family; together with the two simple steps below the
-table the family gives the best bound known here for 44 <= n <= 71 (the triple systems of the
-Proposition give the same value at n = 72 and more from n = 73 on).
+table below are at least as large as the family. Until 29 November the cubic family together with the two simple steps
+below the table was the best bound known here for 44 <= n <= 71; that is no longer true: the hyperedge template
+(next sections) gives more for 44 <= n <= 71, see the table.
 Witnesses: `tanik/kubik_m<m>_n<n>_e<edges>.g6`.
 
 **Open.** A proof without computation; which cubic graphs B and which 2-regular F work; an
-explicit family with more than 4.25 n edges.
+explicit family with more than 4.25 n edges (done on 29 November, section "Hyperedge template", but only computationally).
 
-**Best lower bounds known here.**
+**Best lower bounds known here (updated 29 November 2026).**
 
-| n | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| a(n) >= | **44** | 48 | 53 | 58 | 62 | 66 | 71 | 75 | 80 | 84 | 89 | 94 | 99 | 103 | 108 | 112 | 117 | 122 | 126 | 130 | 135 | 140 | 145 | 149 | 154 | 158 | 163 | 166 | 169 | 172 |
+| n | a(n) >= | witness (in `tanik/`) | how obtained |
+|---|---|---|---|
+| 14 | **44** | `arama_n14_m44.g6` | search (exact value) |
+| 15 | 48 | `arama_n15_m48.g6` | search (also K_2 v H, `birlesim_n15_m48.g6`) |
+| 16 | 53 | `arama_n16_m53.g6` | search |
+| 17 | 58 | `arama_n17_m58.g6` | search |
+| 18 | 62 | `arama_n18_m62.g6` | search |
+| 19 | 66 | `arama_n19_m66.g6` | search |
+| 20 | 71 | `arama_n20_m71.g6` | search |
+| 21 | 75 | `arama_n21_m75.g6` | search |
+| 22 | 80 | `arama_n22_m80.g6` | search |
+| 23 | 84 | `arama_n23_m84.g6` | search |
+| 24 | 89 | `arama_n24_m89.g6` | search |
+| 25 | 94 | `arama_n25_m94.g6` | search |
+| 26 | 99 | `arama_n26_m99.g6` | search |
+| 27 | 103 | `arama_n27_m103.g6` | search |
+| 28 | 108 | `arama_n28_m108.g6` | search |
+| 29 | 112 | `arama_n29_m112.g6` | search |
+| 30 | 117 | `arama_n30_m117.g6` | search |
+| 31 | 122 | `arama_n31_m122.g6` | search |
+| 32 | 126 | `arama_n32_m126.g6` | search |
+| 33 | 130 | `arama_n33_m130.g6` | search |
+| 34 | 135 | `arama_n34_m135.g6` | search |
+| 35 | 140 | `arama_n35_m140.g6` | search |
+| 36 | 145 | `arama_n36_m145.g6` | search |
+| 37 | 149 | `arama_n37_m149.g6` | search |
+| 38 | 154 | `arama_n38_m154.g6` | search |
+| 39 | 158 | `arama_n39_m158.g6` | search |
+| 40 | 163 | `arama_n40_m163.g6` | search |
+| 41 | 166 | `tablo_n41_e166.g6` | +3 step from the n = 40 witness |
+| 42 | 169 | `tablo_n42_e169.g6` | pair merge (also +3 from n = 41) |
+| 43 | 172 | `tablo_n43_e172.g6` | cubic family, m = 10 (also +3 from n = 42) |
+| 44 | 178 | `tablo_n44_e178.g6` | pair-merge graph of n = 45 minus one vertex a of degree 5 |
+| 45 | 183 | `tablo_n45_e183.g6` | pair merge |
+| 46 | 186 | `tablo_n46_e186.g6` | pair merge |
+| 47 | 190 | `tablo_n47_e190.g6` | pair-merge graph of n = 49 minus two vertices a of degree 5 |
+| 48 | 197 | `tablo_n48_e197.g6` | three-orbit system, m = 15 (T(15) minus 5 vertices a has as many edges) |
+| 49 | 203 | `tablo_n49_e203.g6` | T(15) minus 4 vertices a |
+| 50 | 209 | `tablo_n50_e209.g6` | T(15) minus 3 vertices a |
+| 51 | 215 | `tablo_n51_e215.g6` | T(15) minus 2 vertices a |
+| 52 | 221 | `tablo_n52_e221.g6` | T(15) minus 1 vertex a |
+| 53 | 227 | `tablo_n53_e227.g6` | T(15) |
+| 54 | 230 | `tablo_n54_e230.g6` | +3 step from n = 53 |
+| 55 | 233 | `tablo_n55_e233.g6` | +3 step from n = 54 |
+| 56 | 236 | `tablo_n56_e236.g6` | +3 step from n = 55 |
+| 57 | 239 | `tablo_n57_e239.g6` | +3 step from n = 56 |
+| 58 | 242 | `tablo_n58_e242.g6` | +3 step from n = 57 |
+| 59 | 245 | `tablo_n59_e245.g6` | +3 step from n = 58 |
+| 60 | 248 | `tablo_n60_e248.g6` | +3 step from n = 59 |
+| 61 | 251 | `tablo_n61_e251.g6` | +3 step from n = 60 |
+| 62 | 254 | `tablo_n62_e254.g6` | +3 step from n = 61 |
+| 63 | 257 | `tablo_n63_e257.g6` | T(21) minus 10 vertices a |
+| 64 | 263 | `tablo_n64_e263.g6` | T(21) minus 9 vertices a |
+| 65 | 269 | `tablo_n65_e269.g6` | T(21) minus 8 vertices a |
+| 66 | 275 | `tablo_n66_e275.g6` | three-orbit system, m = 21 (T(21) minus 7 vertices a has as many edges) |
+| 67 | 281 | `tablo_n67_e281.g6` | T(21) minus 6 vertices a |
+| 68 | 287 | `tablo_n68_e287.g6` | T(21) minus 5 vertices a |
+| 69 | 293 | `tablo_n69_e293.g6` | T(21) minus 4 vertices a |
+| 70 | 299 | `tablo_n70_e299.g6` | T(21) minus 3 vertices a |
+| 71 | 305 | `tablo_n71_e305.g6` | T(21) minus 2 vertices a |
+| 72 | 311 | `tablo_n72_e311.g6` | T(21) minus 1 vertex a |
+| 73 | 317 | `tablo_n73_e317.g6` | T(21) |
+| 74 | 320 | `tablo_n74_e320.g6` | +3 step from n = 73 |
+| 75 | 323 | `tablo_n75_e323.g6` | +3 step from n = 74 |
+| 76 | 326 | `tablo_n76_e326.g6` | +3 step from n = 75 |
+| 77 | 329 | `tablo_n77_e329.g6` | +3 step from n = 76 |
+| 78 | 332 | `tablo_n78_e332.g6` | T(24) minus 5 vertices a |
+| 79 | 338 | `tablo_n79_e338.g6` | T(24) minus 4 vertices a |
+| 80 | 344 | `tablo_n80_e344.g6` | T(24) minus 3 vertices a |
 
 The value for n = 14 is exact (section "a(14) = 44"). The values for n = 15..40 come from the search below
 (n = 15 is also given by the join construction): n = 15..32 from the first three rounds, n = 33..40 from the
-fourth round. The values for n = 41, 42, 43 are not search witnesses. They come from the step a(n + 1) >= a(n) + 3
-(adding a vertex of degree 3 to a good graph keeps it good, since a vertex on two edge-disjoint cycles has
-degree at least 4): a(41) >= 163 + 3 = 166 and a(42) >= 166 + 3 = 169 from the n = 40 witness, and
-a(43) >= 169 + 3 = 172, which equals the cubic family value a(43) >= 172. The cubic family (section
-"Theorem (cubic family)") gives a(4m + 3) >= 17m + 2 for m = 7 and every m >= 9, so a(39) >= 155, a(43) >= 172,
-a(47) >= 189, a(51) >= 206, a(55) >= 223, a(59) >= 240, ..., a(71) >= 291; deleting j of the vertices a_e gives
-a(4m + 3 - j) >= 17m + 2 - 5j. For n = 41, 42, 43 the cubic family (162, 167, 172) is not larger than the
-+3 rule, and for n = 15..40 the search values are at least as large as the cycle family (4n - 10 or 4n - 11),
-the cubic family and the triple-system bound. None of these is known to be the
+fourth round. The values for n = 41..80 are explained in the last column; they come from the hyperedge template
+(section "Hyperedge template (29 November 2026)": T(m), the three-orbit system and the pair merge, with deleted
+vertices a) and from the two steps
+- a(n + 1) >= a(n) + 3 (adding a vertex of degree 3 to a good graph keeps it good, since a vertex on two edge-disjoint
+  cycles has degree at least 4);
+- deleting a vertex a of the template removes |N(a)| + 3 edges.
+
+Rows with several sources (n = 42, 43, 48, 66) have the same value by each route; the file is the one named. The
+witnesses for n = 41..80 are `tanik/tablo_n<n>_e<edges>.g6`; the "how obtained" column was checked by comparing the graph6 strings
+(n = 49..53, 63..65, 67..73 and 78..80 are `hiper_aile.py tam M J` with J vertices deleted, n = 48 and 66 are `hiper_aile.py uc M`; `out/hiper_bayt_esitlik.log`).
+Larger n: T(24), T(27), T(30) give a(83) >= 362, a(93) >= 407, a(103) >= 452
+(`tanik/hiper_tam_m24_n83_e362.g6`, `hiper_tam_m27_n93_e407.g6`, `hiper_tam_m30_n103_e452.g6`); the older
+triple-system bound (Proposition) gives 343, 393, 437 at these n.
+
+For every n = 14..80 the value is at least as large as each earlier construction of this README (the joins,
+the cycle family, the cubic family with deleted vertices, the triple-system bound, and the +3 step):
+`hiper_tablo_kontrol.py`, `out/hiper_tablo_kontrol.log`. The sentence of earlier versions that the cubic family is the
+best bound known here for 44 <= n <= 71 is therefore no longer true. None of these is known to be the
 exact value, except a(14) = 44 (below); for n = 15 the value is 48 or 49.
+
+## Hyperedge template (29 November 2026)
+
+**Status.** To our knowledge new; not peer reviewed; computer-assisted (two solvers), no certificates.
+The collision check of 28 November (section below) was not repeated for this section. What is proved
+here: the edge count, the conditions N1-N3 and the locality lemma. What is only computed: the
+statements about T(m) and the other witnesses, each for the listed values of m only. The statement
+for all m is a conjecture.
+
+**Definition.** Let B = GP(m, 2) as in the cubic family (outer vertices x_i with the cycle x_i x_{i+1},
+inner vertices y_i with the edges y_i y_{i+2}, spokes x_i y_i, indices mod m). For a family of
+subsets N(a) of V(B), indexed by a set A of new vertices a (the "hyperedges"), let G(B; N) be the
+graph with the vertices u1, u2, w, the vertices a and V(B), and the edges
+- u1 to every other vertex; u2 to every vertex except w; w to u1 and to every a;
+- every a to its set N(a); B keeps its edges; no edge inside A.
+
+Every a is adjacent to w, u1, u2 and N(a). In the cubic family |N(a)| = 2 (the ends of a chord of
+F_3). Here |N(a)| = 3 or 4.
+
+**Edge count.** G has n = 3 + |A| + |V(B)| vertices and
+
+    e(G) = e(B) + sum over a of (|N(a)| + 1) + 2n - 4.
+
+(u1 has n - 1 edges, u2 has n - 3 more, w has |A| more; add the edges of B and the edges from A to B.)
+So a vertex a with |N(a)| = k brings k + 3 edges: 5 for a chord, 6 for a triple, 7 for a quadruple.
+
+**Necessary conditions.** Each of the following gives a small 4-regular subgraph (checked edge by
+edge, and with the integer program, in `out/hiper_karsi_ornekler.log`, produced by `hiper_karsi.py`):
+- **(N1)** If two vertices b, b' of N(a) have a common neighbour c in B (so their distance in B is 2),
+  then {u1, u2, a, b, b', c} has 6 vertices and the 12 edges u1 and u2 to a, b, b', c, and a b, a b',
+  c b, c b' form a 4-regular subgraph (an octahedron).
+- **(N2)** If a vertex b of B is adjacent to three vertices a1, a2, a3, then {u1, u2, w, b, a1, a2, a3}
+  carries the 4-regular subgraph with the edges w a_i, u1 a_i, u2 a_i, b a_i, u1 w, u2 b (7 vertices,
+  14 edges).
+- **(N3)** If two vertices a, a' have two common neighbours b, b' in B, then {u1, u2, a, a', b, b'}
+  carries the octahedron with the edges u1 and u2 to a, a', b, b', and a, a' to b, b' (6 vertices, 12
+  edges).
+
+So in a good graph of this shape the sets N(a) have no two members at distance 2 in B, every vertex of B
+lies in at most two sets N(a), and two sets share at most one vertex.
+
+**Lemma (locality).** Let B have maximum degree at most 3 (for example B = GP(m, 2)) and let every a
+have at most 3 neighbours in B (for example exactly 3). Then every 4-regular subgraph H of G(B; N)
+has at most 12 vertices a and at most 36 vertices of B, so |V(H)| <= 51.
+
+*Proof.* Let k and s be the numbers of vertices a and of vertices of B in H, and let e' be the number
+of edges of H inside B. Write I for the number of edges of H between A and B, and Γ_A, Γ_B for the
+numbers of edges of H from {w, u1, u2} to A and to B.
+1. Every vertex a of H has degree 4 in H but at most 3 neighbours in B, so at least one H-edge goes
+   to {w, u1, u2}. Since A is independent, k <= Γ_A.
+2. Each of w, u1, u2 has degree at most 4 in H, so at most 12 edges of H leave {w, u1, u2}:
+   Γ_A + Γ_B <= 12. In particular k <= 12.
+3. Counting the edges at the vertices a of H: 4k = Γ_A + I, so I = 4k - Γ_A.
+4. Counting the edges at the vertices of B in H: 4s = 2e' + I + Γ_B. Since B has maximum degree 3,
+   e' <= 3s/2, so s <= I + Γ_B = 4k - Γ_A + Γ_B.
+5. With Γ_B <= 12 - Γ_A and Γ_A >= k: s <= 4k - 2Γ_A + 12 <= 2k + 12 <= 36.
+Hence |V(H)| <= 3 + 12 + 36 = 51. ∎
+
+The lemma confines a 4-regular subgraph to at most 51 vertices. It does not by itself reduce the
+statements about T(m) below to a finite computation: that needs, in addition, a shifting argument
+like Lemma 2 of [`kubik_kaniti.md`](kubik_kaniti.md), which was not done for triples.
+
+**The family T(m), m = 0 mod 3.** The vertices a are the shifts i -> i + 3 for the triples of four
+base triples (indices mod m; j = 0, ..., m/3 - 1):
+
+    {x_1, x_11, y_6}, {x_8, y_2, y_5}, {x_7, y_1, y_10}, {x_0, x_3, y_9},    each shifted by i -> i + 3j.
+
+There are 4m/3 vertices a, each vertex of B lies in exactly two triples, and n = 10m/3 + 3,
+e(G) = 15m + 2 = 4.5 n - 11.5 (edge count above). `hiper_aile.py tam M` prints the graph (graph6).
+
+| m | n | edges | HiGHS (`dort_duzenli.py`) | CP-SAT (`cpsat_tek.py 900`) | witness |
+|---|---|---|---|---|---|
+| 15 | 53 | 227 | none (55 s) | none (27 s) | `hiper_tam_m15_n53_e227.g6` |
+| 21 | 73 | 317 | none (57 s) | none (40 s) | `hiper_tam_m21_n73_e317.g6` |
+| 24 | 83 | 362 | none (37 s) | none (46 s) | `hiper_tam_m24_n83_e362.g6` |
+| 27 | 93 | 407 | none (38 s) | none (80 s) | `hiper_tam_m27_n93_e407.g6` |
+| 30 | 103 | 452 | none (50 s) | none (112 s) | `hiper_tam_m30_n103_e452.g6` |
+
+- **m = 12 and m = 18 are bad** (`out/hiper_karsi_ornekler.log`): T(12) violates N1 (x_1 and x_11 have the
+  common neighbour x_0), and T(18) violates N3 (the triples {x_7, y_1, y_10} and its shift by 9 share y_1
+  and y_10). Both contain a 4-regular subgraph on 6 vertices.
+- **Conjecture:** T(m) has no 4-regular subgraph for every m >= 21 divisible by 3 (and m = 15). It is
+  verified for m = 15, 21, 24, 27, 30 only. The pattern of the failures (N1 and N3 for small m) is consistent
+  with this, but nothing here proves it. For m = 15, 21, 24, 27, 30 no triple violates N1, N2 or N3
+  (`out/hiper_karsi_ornekler.log`).
+- Values: a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452. The older bounds in this
+  README (triple systems, cubic family, cycle family) are lower at these n (`out/hiper_tablo_kontrol.log`),
+  and e(G)/n tends to 4.5 against 4.25 for the cubic family.
+
+**A partial system (three orbits).** The base triples {x_11, y_0, y_7}, {x_1, x_5, x_10}, {y_2, y_3, y_11}, each
+shifted by i -> i + 3j, give m vertices a, n = 3m + 3 and e(G) = 13m + 2.
+`hiper_aile.py uc M` prints it.
+
+| m | n | edges | HiGHS | CP-SAT | witness |
+|---|---|---|---|---|---|
+| 15 | 48 | 197 | none (12 s) | none (10 s) | `hiper_uc_m15_n48_e197.g6` |
+| 21 | 66 | 275 | none (9 s) | none (18 s) | `hiper_uc_m21_n66_e275.g6` |
+| 24 | 75 | 314 | none (12 s) | none (26 s) | `hiper_uc_m24_n75_e314.g6` |
+| 27 | 84 | 353 | none (16 s) | none (31 s) | `hiper_uc_m27_n84_e353.g6` |
+| 30 | 93 | 392 | none (17 s) | none (43 s) | `hiper_uc_m30_n93_e392.g6` |
+
+m = 12 and m = 18 are bad (N1 and N3 again, `out/hiper_karsi_ornekler.log`).
+
+**Pair merge (|N(a)| = 4).** In the cubic family G(GP(m, 2), F_3) take two chords with four distinct,
+pairwise non-adjacent ends, and replace their two vertices a by one vertex adjacent to the four ends. This
+removes 10 edges and adds 7, and removes one vertex. The witnesses (`tanik/hiper_cift_*.g6`) are
+m = 10 with one merge (n = 42, 169 edges), m = 11 with two merges (n = 45, 183) and one merge (n = 46, 186),
+m = 12 with two merges (n = 49, 200) and one merge (n = 50, 203); in each of them every chord of F_3 is
+covered, and every vertex of B lies in exactly two sets N(a).
+
+| n | edges | HiGHS | CP-SAT | witness |
+|---|---|---|---|---|
+| 42 | 169 | none (9 s) | none (7 s) | `hiper_cift_n42_e169.g6` |
+| 45 | 183 | none (11 s) | none (9 s) | `hiper_cift_n45_e183.g6` |
+| 46 | 186 | none (5 s) | none (9 s) | `hiper_cift_n46_e186.g6` |
+| 49 | 200 | none (19 s) | none (9 s) | `hiper_cift_n49_e200.g6` |
+| 50 | 203 | none (8 s) | none (10 s) | `hiper_cift_n50_e203.g6` |
+
+A limit: if sets N(a) of size 4 cover every vertex of B exactly once, then B together with these
+vertices a is 4-regular (every vertex of B has 3 neighbours in B and one in A; every a has 4). The merges
+above cover each vertex of B twice. Merging all chords in pairs (every vertex of B in two sets of size 4)
+was bad in the two pairings tried (s = 7 and s = 9) for m = 14 and m = 16 (`out/hiper_karsi_ornekler.log`, part 3).
+
+**Derived values.** Both steps keep goodness, because a subgraph of a graph without a 4-regular
+subgraph has none either, and a vertex of degree at most 3 lies on no 4-regular subgraph:
+- deleting a vertex a with |N(a)| = k removes k + 3 edges and one vertex;
+- adding a vertex of degree 3 adds 3 edges (the +3 step).
+
+**Open questions.**
+- A proof, for every m >= 21 divisible by 3, that T(m) has no 4-regular subgraph (a finite computation
+  after the Lemma, plus a shifting argument; neither is done).
+- Extra edges inside B: the Lemma needs maximum degree 3 in B, and with |N(a)| = 3 every vertex a
+  adds 6 edges. Whether B with some vertices of degree 4 or a different B works is open.
+- n <= 40: the table rests on the search; no member of the family with n <= 40 is known to be good (the
+  smallest verified member has n = 48), so no construction explains or beats those values.
+- Other base triples and other m (not divisible by 3, or other shifts).
+
+**AI use.** The merging idea came from the answer of a council of AI models with open weights. The
+verification, the triple template, the Lemma and the search were done with AI agents. No human referee has
+checked any of this.
 
 ## Search (28 Nov 2026)
 
@@ -666,6 +887,11 @@ python3 yapi.py tanik/uc_n*_m*.g6             # join form and 2n - 3 + A006856(n
 python3 dort_duzenli.py < tanik/uclu_sts13_n41_m157.g6   # four_regular_subgraph=0 (needs scipy)
 python3 aile.py 5 20 | grep -v '^#' | python3 dort_duzenli.py   # cycle family: 1 for b = 5, 0 for b = 6..20
 python3 kubik_aile.py 6 18 | grep -v '^#' | python3 dort_duzenli.py   # cubic family, k = 3: 1 for m = 6, 8; 0 for m = 7, 9..18
+python3 hiper_aile.py tam 21 | cmp - tanik/hiper_tam_m21_n73_e317.g6   # identical (hyperedge template, T(21))
+python3 hiper_aile.py tam 21 | python3 dort_duzenli.py                  # four_regular_subgraph=0
+PY=python3 PYCP=python3 ./hiper_sina.sh                                  # all new witnesses, both solvers (hours; needs scipy, ortools)
+python3 hiper_karsi.py                                                   # N1-N3 examples, T(12), T(18), full pairings
+python3 hiper_tablo_kontrol.py                                           # table versus the older constructions
 ```
 
 ## Files
@@ -678,7 +904,10 @@ python3 kubik_aile.py 6 18 | grep -v '^#' | python3 dort_duzenli.py   # cubic fa
 - `yontem_d.sh`: method (d), a(13) <= 39.
 - `yapi.py`: join form of the extremal graphs; `--join` builds K_2 v H.
 - `birlesim.sh`: computer checks of the lemma.
-- `dort_duzenli.py`: looks for a 4-regular subgraph by integer programming (needs scipy).
+- `dort_duzenli.py`: looks for a 4-regular subgraph by integer programming (needs scipy; the reading loop is in `main()`, so the module can be imported).
+- `cpsat_tek.py`: the same test with CP-SAT (ortools), one thread, time limit as argument.
+- `hiper_aile.py`: the hyperedge template, T(m) (`tam`) and the three-orbit system (`uc`), with optional vertex deletion (graph6).
+- `hiper_karsi.py`: examples for N1-N3, the bad members T(12), T(18), full pairings; `hiper_sina.sh`: retests all new witnesses with both solvers; `hiper_tablo_kontrol.py`: checks the table.
 - `aile.py`: the cycle family G(C_b, F) (graph6).
 - `kubik_aile.py`: the cubic family G(GP(m,2), F_k) (graph6); logs `out/kubik_aile.log`, `out/kubik_tam.log`.
 - `kubik_kaniti.md`: proof of the Theorem (cubic family); `kubik_tasima_sina.py`: test of its Lemma 2.
@@ -695,5 +924,7 @@ python3 kubik_aile.py 6 18 | grep -v '^#' | python3 dort_duzenli.py   # cubic fa
 - `tanik/birlesim_n17_m57_kotu.txt`: certificate that the 57-edge join at n = 17 is bad.
 - `tanik/arama_n<n>_m<m>.g6`: graphs found by search on 28 Nov (canonical graph6).
 - `tanik/uclu_*.g6`: K_2 v (incidence graph) for the Fano plane, STS(9), STS(13) and STS(19).
-- `out/`: logs (`out/aile.log`: the cycle family; `out/dort_duzenli.log`: integer-programming checks).
+- `tanik/hiper_tam_m<m>_n<n>_e<edges>.g6`: T(m), m = 15, 21, 24, 27, 30; `tanik/hiper_uc_*.g6`: three-orbit systems; `tanik/hiper_cift_*.g6`: pair merges.
+- `tanik/tablo_n<n>_e<edges>.g6`: the table witnesses for n = 41..80.
+- `out/`: logs (`out/aile.log`: the cycle family; `out/dort_duzenli.log`: integer-programming checks; `out/hiper_highs.log`, `out/hiper_cpsat.log`, `out/hiper_karsi_ornekler.log`, `out/hiper_bayt_esitlik.log`, `out/hiper_tablo_kontrol.log`: the hyperedge template).
 - `oeis_draft.txt`: OEIS draft.
