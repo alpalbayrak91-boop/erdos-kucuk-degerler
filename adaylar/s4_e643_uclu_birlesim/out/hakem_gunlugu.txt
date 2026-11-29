@@ -1,0 +1,9 @@
+# hakem643.py (bagimsiz CP-SAT tanim modeli, en dusuk dereceli kose yontemi), 28 Kas 2026
+n=9 T=31 delta=8: cizge=221 {'YOK': 221, 'VAR': 0, 'BILINMIYOR': 0} sure=10s
+n=9 T=31 delta=9: cizge=402 {'YOK': 402, 'VAR': 0, 'BILINMIYOR': 0} sure=17s
+n=9 T=31 delta=10: cizge=663 {'YOK': 663, 'VAR': 0, 'BILINMIYOR': 0} sure=23s
+OZET n=9 T=31 toplam_cizge=1286 hepsi_olursuz=True
+n=10 T=40 delta=10: cizge=1637 {'YOK': 1637, 'VAR': 0, 'BILINMIYOR': 0} sure=345s
+n=10 T=40 delta=11: cizge=3252 {'YOK': 3252, 'VAR': 0, 'BILINMIYOR': 0} sure=679s
+n=10 T=40 delta=12: cizge=5995 {'YOK': 5995, 'VAR': 0, 'BILINMIYOR': 0} sure=1136s
+OZET n=10 T=40 toplam_cizge=10884 hepsi_olursuz=True

@@ -1,0 +1,96 @@
+== n9_T31_gn1.log
+d=11 cizge=980 on_eleme=0 sure=15.6s
+d=12 cizge=1312 on_eleme=0 sure=29.9s
+d=13 cizge=1557 on_eleme=0 sure=24.9s
+d=14 cizge=1646 on_eleme=0 sure=24.0s
+d=15 cizge=1557 on_eleme=0 sure=20.8s
+d=16 cizge=1312 on_eleme=0 sure=17.9s
+d=17 cizge=980 on_eleme=0 sure=12.9s
+d=18 cizge=663 on_eleme=0 sure=8.0s
+d=19 cizge=402 on_eleme=0 sure=4.3s
+d=20 cizge=221 on_eleme=0 sure=2.5s
+d=21 cizge=115 on_eleme=0 sure=1.3s
+d=22 cizge=56 on_eleme=0 sure=1.0s
+d=23 cizge=24 on_eleme=0 sure=0.5s
+d=24 cizge=11 on_eleme=0 sure=0.2s
+d=25 cizge=5 on_eleme=0 sure=0.0s
+d=26 cizge=2 on_eleme=0 sure=0.0s
+d=27 cizge=1 on_eleme=0 sure=0.0s
+d=28 cizge=1 on_eleme=0 sure=0.0s
+n=9 T=31 gn1=23 toplam_cizge=10845 sonuc=OLURSUZ sure=164.0s
+== n9_T31_nogn1.log
+d=11 cizge=980 on_eleme=0 sure=22.1s
+d=12 cizge=1312 on_eleme=0 sure=24.8s
+d=13 cizge=1557 on_eleme=0 sure=32.6s
+d=14 cizge=1646 on_eleme=0 sure=31.0s
+d=15 cizge=1557 on_eleme=0 sure=48.5s
+d=16 cizge=1312 on_eleme=0 sure=28.7s
+d=17 cizge=980 on_eleme=0 sure=31.7s
+d=18 cizge=663 on_eleme=0 sure=17.4s
+d=19 cizge=402 on_eleme=0 sure=9.6s
+d=20 cizge=221 on_eleme=0 sure=6.9s
+d=21 cizge=115 on_eleme=0 sure=2.7s
+d=22 cizge=56 on_eleme=0 sure=2.1s
+d=23 cizge=24 on_eleme=0 sure=0.3s
+d=24 cizge=11 on_eleme=0 sure=0.1s
+d=25 cizge=5 on_eleme=0 sure=0.1s
+d=26 cizge=2 on_eleme=0 sure=0.1s
+d=27 cizge=1 on_eleme=0 sure=0.0s
+d=28 cizge=1 on_eleme=0 sure=0.0s
+n=9 T=31 gn1=None toplam_cizge=10845 sonuc=OLURSUZ sure=258.8s
+== n9_T31_glucose.log
+d=11 cizge=980 on_eleme=0 sure=14.7s
+d=12 cizge=1312 on_eleme=0 sure=19.4s
+d=13 cizge=1557 on_eleme=0 sure=22.7s
+d=14 cizge=1646 on_eleme=0 sure=22.9s
+d=15 cizge=1557 on_eleme=0 sure=18.9s
+d=16 cizge=1312 on_eleme=0 sure=19.5s
+d=17 cizge=980 on_eleme=0 sure=14.5s
+d=18 cizge=663 on_eleme=0 sure=10.2s
+d=19 cizge=402 on_eleme=0 sure=8.4s
+d=20 cizge=221 on_eleme=0 sure=3.5s
+d=21 cizge=115 on_eleme=0 sure=1.8s
+d=22 cizge=56 on_eleme=0 sure=1.0s
+d=23 cizge=24 on_eleme=0 sure=0.3s
+d=24 cizge=11 on_eleme=0 sure=0.2s
+d=25 cizge=5 on_eleme=0 sure=0.1s
+d=26 cizge=2 on_eleme=0 sure=0.0s
+d=27 cizge=1 on_eleme=0 sure=0.0s
+d=28 cizge=1 on_eleme=0 sure=0.0s
+n=9 T=31 gn1=23 toplam_cizge=10845 sonuc=OLURSUZ sure=158.2s
+== n9_T31_cpsat.log
+d=11 cizge=980 sure=82s
+d=12 cizge=1312 sure=228s
+d=13 cizge=1557 sure=552s
+d=14 cizge=1646 sure=764s
+d=15 cizge=1557 sure=963s
+d=16 cizge=1312 sure=1112s
+d=17 cizge=980 sure=1225s
+d=18 cizge=663 sure=1296s
+d=19 cizge=402 sure=1340s
+d=20 cizge=221 sure=1361s
+d=21 cizge=115 sure=1372s
+d=22 cizge=56 sure=1377s
+d=23 cizge=24 sure=1379s
+d=24 cizge=11 sure=1380s
+d=25 cizge=5 sure=1381s
+d=26 cizge=2 sure=1381s
+d=27 cizge=1 sure=1381s
+d=28 cizge=1 sure=1381s
+n=9 T=31 gn1=None toplam=10845 sonuc=OLURSUZ sure=1381s
+== n9_T31_min.log
+d=8 cizge=221 on_eleme=0 sure=7.5s
+d=9 cizge=402 on_eleme=0 sure=11.1s
+d=10 cizge=663 on_eleme=0 sure=20.5s
+n=9 T=31 kip=min gn1=23 toplam_cizge=1286 sonuc=OLURSUZ sure=39.1s
+== n10_T40_min.log
+d=10 cizge=1637 on_eleme=0 sure=149.3s
+d=11 cizge=3252 on_eleme=0 sure=179.1s
+d=12 cizge=5995 on_eleme=0 sure=314.7s
+n=10 T=40 kip=min gn1=30 toplam_cizge=10884 sonuc=OLURSUZ sure=643.1s
+== n10_T40_cpsat.log
+d=10 cizge=1637 sure=763s
+d=11 cizge=3252 sure=1945s
+d=12 cizge=5995 sure=3232s
+n=10 T=40 kip=min gn1=30 toplam=10884 sonuc=OLURSUZ sure=3232s
+cikis=0

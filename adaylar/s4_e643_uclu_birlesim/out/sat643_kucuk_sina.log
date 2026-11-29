@@ -1,0 +1,6 @@
+n=6 T=11 sabit=False sonuc=SAT sure=0.0s
+11 0 1 2; 0 1 3; 0 1 4; 0 1 5; 0 2 3; 0 2 4; 0 2 5; 0 3 4; 0 3 5; 0 4 5; 1 2 3
+n=6 T=12 sabit=False sonuc=UNSAT sure=0.0s
+n=7 T=17 sabit=False sonuc=SAT sure=0.0s
+17 0 1 2; 0 1 3; 0 1 4; 0 1 5; 0 1 6; 0 2 3; 0 2 4; 0 2 5; 0 2 6; 0 3 4; 0 3 5; 
+n=7 T=18 sabit=False sonuc=UNSAT sure=1.5s

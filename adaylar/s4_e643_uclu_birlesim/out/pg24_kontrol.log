@@ -1,0 +1,2 @@
+tanik/pg24_n21_t210.txt: n=21 triples=210 blocks=21 sizes=[5] pairwise_meet_le_1=1 triples_covered_exactly_once=1 every_pair_in_exactly_one_block=1
+tanik/pg24_n20_t180.txt: n=20 triples=180 blocks=21 sizes=[4, 5] pairwise_meet_le_1=1 triples_covered_exactly_once=1 every_pair_in_exactly_one_block=1
