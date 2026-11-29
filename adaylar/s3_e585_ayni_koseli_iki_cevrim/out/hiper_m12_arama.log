@@ -1,0 +1,7 @@
+# m0=12 pencere=4: 198 aday yorunge (uzaklik ve dogrusallik suzgecinden gecen)
+# asama 1: 50/198 sinandi, iyi=50 [29s]
+# asama 1: 100/198 sinandi, iyi=100 [60s]
+# asama 1: 150/198 sinandi, iyi=150 [91s]
+# asama 1 bitti: 198/198 yorunge tek basina iyi [122s]
+tur=1 yorunge=2 m=12: n=35 e=134 taban=[((0, 0), (0, 8), (1, 4)), ((0, 2), (1, 6), (1, 7))] [sinama=193, iyi_cift=148, kotu_cift=142, 506s]
+BITTI tur=4 en_iyi_yorunge=2 tam=0 sinama=632 iyi_cift=468 kotu_cift=552 sure=1502s

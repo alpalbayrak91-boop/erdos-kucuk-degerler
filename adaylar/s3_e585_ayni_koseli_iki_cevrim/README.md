@@ -32,7 +32,7 @@ independent code. **New in this work:**
 - **a fifth construction, the hyperedge template (29 November, section "Hyperedge template (29 November 2026)"):
   the family T(m) for m divisible by 3 has n = 10m/3 + 3 vertices and 15m + 2 = 4.5 n - 11.5 edges and no 4-regular
   subgraph for m = 15, 21, 24, 27, 30 (two solvers, no certificates; a conjecture for every larger such m), so
-  a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452; with a three-orbit partial system, a pair
+  a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452 (and a(63) >= 272 from a different base for m = 18); with a three-orbit partial system, a pair
   merge, and vertex deletion, the table of lower bounds now runs to n = 80 and is no smaller than any earlier
   bound in this README for 14 <= n <= 80. To our knowledge new; not peer reviewed;**
 - a second construction, K_2 joined with the incidence graph of a linear triple system, gives
@@ -404,15 +404,15 @@ explicit family with more than 4.25 n edges (done on 29 November, section "Hyper
 | 56 | 236 | `tablo_n56_e236.g6` | +3 step from n = 55 |
 | 57 | 239 | `tablo_n57_e239.g6` | +3 step from n = 56 |
 | 58 | 242 | `tablo_n58_e242.g6` | +3 step from n = 57 |
-| 59 | 245 | `tablo_n59_e245.g6` | +3 step from n = 58 |
-| 60 | 248 | `tablo_n60_e248.g6` | +3 step from n = 59 |
-| 61 | 251 | `tablo_n61_e251.g6` | +3 step from n = 60 |
-| 62 | 254 | `tablo_n62_e254.g6` | +3 step from n = 61 |
-| 63 | 257 | `tablo_n63_e257.g6` | T(21) minus 10 vertices a |
-| 64 | 263 | `tablo_n64_e263.g6` | T(21) minus 9 vertices a |
-| 65 | 269 | `tablo_n65_e269.g6` | T(21) minus 8 vertices a |
-| 66 | 275 | `tablo_n66_e275.g6` | three-orbit system, m = 21 (T(21) minus 7 vertices a has as many edges) |
-| 67 | 281 | `tablo_n67_e281.g6` | T(21) minus 6 vertices a |
+| 59 | 248 | `tablo_n59_e248.g6` | m = 18 base minus 4 vertices a |
+| 60 | 254 | `tablo_n60_e254.g6` | m = 18 base minus 3 vertices a |
+| 61 | 260 | `tablo_n61_e260.g6` | m = 18 base minus 2 vertices a |
+| 62 | 266 | `tablo_n62_e266.g6` | m = 18 base minus 1 vertex a |
+| 63 | 272 | `tablo_n63_e272.g6` | T'(18), the different base for m = 18 (`hiper_aile.py tam18 18`) |
+| 64 | 275 | `tablo_n64_e275.g6` | +3 step from n = 63 |
+| 65 | 278 | `tablo_n65_e278.g6` | +3 step from n = 64 |
+| 66 | 281 | `tablo_n66_e281.g6` | +3 step from n = 65 |
+| 67 | 284 | `tablo_n67_e284.g6` | +3 step from n = 66 |
 | 68 | 287 | `tablo_n68_e287.g6` | T(21) minus 5 vertices a |
 | 69 | 293 | `tablo_n69_e293.g6` | T(21) minus 4 vertices a |
 | 70 | 299 | `tablo_n70_e299.g6` | T(21) minus 3 vertices a |
@@ -436,9 +436,9 @@ vertices a) and from the two steps
   cycles has degree at least 4);
 - deleting a vertex a of the template removes |N(a)| + 3 edges.
 
-Rows with several sources (n = 42, 43, 48, 66) have the same value by each route; the file is the one named. The
+Rows with several sources (n = 42, 43, 48) have the same value by each route; the file is the one named. The
 witnesses for n = 41..80 are `tanik/tablo_n<n>_e<edges>.g6`; the "how obtained" column was checked by comparing the graph6 strings
-(n = 49..53, 63..65, 67..73 and 78..80 are `hiper_aile.py tam M J` with J vertices deleted, n = 48 and 66 are `hiper_aile.py uc M`; `out/hiper_bayt_esitlik.log`).
+(n = 49..53, 68..73 and 78..80 are `hiper_aile.py tam M J` with J vertices deleted, n = 59..63 are `hiper_aile.py tam18 18 J` (J = 4..0), n = 48 is `hiper_aile.py uc 15`; `out/hiper_bayt_esitlik.log`).
 Larger n: T(24), T(27), T(30) give a(83) >= 362, a(93) >= 407, a(103) >= 452
 (`tanik/hiper_tam_m24_n83_e362.g6`, `hiper_tam_m27_n93_e407.g6`, `hiper_tam_m30_n103_e452.g6`); the older
 triple-system bound (Proposition) gives 343, 393, 437 at these n.
@@ -476,6 +476,8 @@ So a vertex a with |N(a)| = k brings k + 3 edges: 5 for a chord, 6 for a triple,
 
 **Necessary conditions.** Each of the following gives a small 4-regular subgraph (checked edge by
 edge, and with the integer program, in `out/hiper_karsi_ornekler.log`, produced by `hiper_karsi.py`):
+- **(N0)** If two vertices b, b' of N(a) are adjacent in B, then {u1, u2, a, b, b'} spans a K5, which is
+  4-regular on 5 vertices (10 edges: u1 u2, u1 and u2 to a, b, b', a b, a b', b b').
 - **(N1)** If two vertices b, b' of N(a) have a common neighbour c in B (so their distance in B is 2),
   then {u1, u2, a, b, b', c} has 6 vertices and the 12 edges u1 and u2 to a, b, b', c, and a b, a b',
   c b, c b' form a 4-regular subgraph (an octahedron).
@@ -486,8 +488,9 @@ edge, and with the integer program, in `out/hiper_karsi_ornekler.log`, produced 
   carries the octahedron with the edges u1 and u2 to a, a', b, b', and a, a' to b, b' (6 vertices, 12
   edges).
 
-So in a good graph of this shape the sets N(a) have no two members at distance 2 in B, every vertex of B
-lies in at most two sets N(a), and two sets share at most one vertex.
+So in a graph of this shape without a 4-regular subgraph, any two vertices of the same set N(a) are at distance at
+least 3 in B (N0 excludes distance 1, N1 distance 2), every vertex of B lies in at most two sets N(a), and two sets
+share at most one vertex.
 
 **Lemma (locality).** Let B have maximum degree at most 3 (for example B = GP(m, 2)) and let every a
 have at most 3 neighbours in B (for example exactly 3). Then every 4-regular subgraph H of G(B; N)
@@ -526,7 +529,7 @@ e(G) = 15m + 2 = 4.5 n - 11.5 (edge count above). `hiper_aile.py tam M` prints t
 | 27 | 93 | 407 | none (38 s) | none (80 s) | `hiper_tam_m27_n93_e407.g6` |
 | 30 | 103 | 452 | none (50 s) | none (112 s) | `hiper_tam_m30_n103_e452.g6` |
 
-- **m = 12 and m = 18 are bad** (`out/hiper_karsi_ornekler.log`): T(12) violates N1 (x_1 and x_11 have the
+- **m = 12 and m = 18 are bad for these base triples** (`out/hiper_karsi_ornekler.log`): T(12) violates N1 (x_1 and x_11 have the
   common neighbour x_0), and T(18) violates N3 (the triples {x_7, y_1, y_10} and its shift by 9 share y_1
   and y_10). Both contain a 4-regular subgraph on 6 vertices.
 - **Conjecture:** T(m) has no 4-regular subgraph for every m >= 21 divisible by 3 (and m = 15). It is
@@ -536,6 +539,27 @@ e(G) = 15m + 2 = 4.5 n - 11.5 (edge count above). `hiper_aile.py tam M` prints t
 - Values: a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452. The older bounds in this
   README (triple systems, cubic family, cycle family) are lower at these n (`out/hiper_tablo_kontrol.log`),
   and e(G)/n tends to 4.5 against 4.25 for the cubic family.
+
+**m = 18: a different base.** For m = 18 the base triples above fail (N3), but another choice of four base triples
+(each shifted by i -> i + 3j, indices mod 18) works. `hiper_aile.py tam18 18` uses
+
+    {x_14, y_1, y_11}, {x_13, y_1, y_8}, {x_6, x_9, y_0}, {x_1, x_5, y_9},
+
+and `hiper_aile.py tam18b 18` uses a second base:
+
+    {y_1, y_6, y_9}, {x_0, x_4, y_14}, {x_0, y_10, y_11}, {x_2, x_10, x_14}.
+
+Both give n = 63 and 272 edges (n = 10m/3 + 3 and 15m + 2 at m = 18), and no violation of
+N0-N3 (`out/hiper_karsi_ornekler.log`). Both were tested for m = 18 only; nothing is claimed for other m.
+The output of `hiper_aile.py` is byte-identical to the stored witnesses.
+
+| n | edges | HiGHS | CP-SAT | witness |
+|---|---|---|---|---|
+| 63 | 272 | none (26 s) | none (40 s) | `hiper_tam18_m18_n63_e272.g6` |
+| 63 | 272 | none (36 s) | none (38 s) | `hiper_tam18b_m18_n63_e272.g6` |
+
+So a(63) >= 272, and deleting vertices a gives a(59..62) >= 248, 254, 260, 266 (table). These bases were found by a
+limited search; the search is not exhaustive.
 
 **A partial system (three orbits).** The base triples {x_11, y_0, y_7}, {x_1, x_5, x_10}, {y_2, y_3, y_11}, each
 shifted by i -> i + 3j, give m vertices a, n = 3m + 3 and e(G) = 13m + 2.
@@ -568,7 +592,7 @@ covered, and every vertex of B lies in exactly two sets N(a).
 
 A limit: if sets N(a) of size 4 cover every vertex of B exactly once, then B together with these
 vertices a is 4-regular (every vertex of B has 3 neighbours in B and one in A; every a has 4). The merges
-above cover each vertex of B twice. Merging all chords in pairs (every vertex of B in two sets of size 4)
+above have only one or two sets of size 4, all other sets are chords, and every vertex of B lies in exactly two sets. Merging all chords in pairs (every vertex of B in two sets of size 4)
 was bad in the two pairings tried (s = 7 and s = 9) for m = 14 and m = 16 (`out/hiper_karsi_ornekler.log`, part 3).
 
 **Derived values.** Both steps keep goodness, because a subgraph of a graph without a 4-regular
@@ -582,8 +606,16 @@ subgraph has none either, and a vertex of degree at most 3 lies on no 4-regular 
 - Extra edges inside B: the Lemma needs maximum degree 3 in B, and with |N(a)| = 3 every vertex a
   adds 6 edges. Whether B with some vertices of degree 4 or a different B works is open.
 - n <= 40: the table rests on the search; no member of the family with n <= 40 is known to be good (the
-  smallest verified member has n = 48), so no construction explains or beats those values.
+  smallest verified member has n = 48), so no construction explains or beats those values. See the negative results below.
 - Other base triples and other m (not divisible by 3, or other shifts).
+
+**Negative results (limited searches, not exhaustive unless stated).**
+- One extra edge inside B for T(15): 40 pairs of vertices of B at distance at least 4 in R - w, chosen at random, were
+  tried; every one of them gave a graph with a 4-regular subgraph (0 of 40 good; `out/hiper_ek_kenar.log`).
+- B = GP(12, 2): a greedy search (4 rounds) found at most two orbits of triples that are good together, and no
+  full system (`out/hiper_m12_arama.log`).
+- B = GP(9, 2) with orbits under i -> i + 3: 39 orbits pass the distance and linearity filters, each is good alone, and
+  no pair of them is good together (`out/hiper_m9_arama.log`, `iyi_cift=0`). This is exhaustive for those 39 orbits.
 
 **AI use.** The merging idea came from the answer of a council of AI models with open weights. The
 verification, the triple template, the Lemma and the search were done with AI agents. No human referee has
@@ -888,6 +920,7 @@ python3 dort_duzenli.py < tanik/uclu_sts13_n41_m157.g6   # four_regular_subgraph
 python3 aile.py 5 20 | grep -v '^#' | python3 dort_duzenli.py   # cycle family: 1 for b = 5, 0 for b = 6..20
 python3 kubik_aile.py 6 18 | grep -v '^#' | python3 dort_duzenli.py   # cubic family, k = 3: 1 for m = 6, 8; 0 for m = 7, 9..18
 python3 hiper_aile.py tam 21 | cmp - tanik/hiper_tam_m21_n73_e317.g6   # identical (hyperedge template, T(21))
+python3 hiper_aile.py tam18 18 | cmp - tanik/hiper_tam18_m18_n63_e272.g6  # identical (different base, m = 18)
 python3 hiper_aile.py tam 21 | python3 dort_duzenli.py                  # four_regular_subgraph=0
 PY=python3 PYCP=python3 ./hiper_sina.sh                                  # all new witnesses, both solvers (hours; needs scipy, ortools)
 python3 hiper_karsi.py                                                   # N1-N3 examples, T(12), T(18), full pairings
@@ -925,6 +958,7 @@ python3 hiper_tablo_kontrol.py                                           # table
 - `tanik/arama_n<n>_m<m>.g6`: graphs found by search on 28 Nov (canonical graph6).
 - `tanik/uclu_*.g6`: K_2 v (incidence graph) for the Fano plane, STS(9), STS(13) and STS(19).
 - `tanik/hiper_tam_m<m>_n<n>_e<edges>.g6`: T(m), m = 15, 21, 24, 27, 30; `tanik/hiper_uc_*.g6`: three-orbit systems; `tanik/hiper_cift_*.g6`: pair merges.
+- `tanik/hiper_tam18_*.g6`, `tanik/hiper_tam18b_*.g6`: the two bases for m = 18.
 - `tanik/tablo_n<n>_e<edges>.g6`: the table witnesses for n = 41..80.
-- `out/`: logs (`out/aile.log`: the cycle family; `out/dort_duzenli.log`: integer-programming checks; `out/hiper_highs.log`, `out/hiper_cpsat.log`, `out/hiper_karsi_ornekler.log`, `out/hiper_bayt_esitlik.log`, `out/hiper_tablo_kontrol.log`: the hyperedge template).
+- `out/`: logs (`out/aile.log`: the cycle family; `out/dort_duzenli.log`: integer-programming checks; `out/hiper_highs.log`, `out/hiper_cpsat.log`, `out/hiper_karsi_ornekler.log`, `out/hiper_bayt_esitlik.log`, `out/hiper_tablo_kontrol.log`, `out/hiper_ek_kenar.log`, `out/hiper_m12_arama.log`, `out/hiper_m9_arama.log`: the hyperedge template).
 - `oeis_draft.txt`: OEIS draft.

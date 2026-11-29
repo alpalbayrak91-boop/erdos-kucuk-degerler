@@ -3,6 +3,8 @@
 
 usage: hiper_aile.py tam M [J]      full system T(m): four base triples, 4m/3 vertices a      (m = 0 mod 3)
        hiper_aile.py uc  M [J]      partial system: three base triples, m vertices a          (m = 0 mod 3)
+       hiper_aile.py tam18 18 [J]   a different base for m = 18 only (tested for m = 18 only)
+       hiper_aile.py tam18b 18 [J]  a second different base for m = 18 only
 The optional J deletes J vertices a, one at a time: each time a vertex a of smallest degree, ties
 broken by the largest vertex number.  Deleting a vertex a keeps the graph good (it is a subgraph).
 
@@ -23,11 +25,14 @@ BASE = {
     "tam": [[(0, 1), (0, 11), (1, 6)], [(0, 8), (1, 2), (1, 5)],
             [(0, 7), (1, 1), (1, 10)], [(0, 0), (0, 3), (1, 9)]],
     "uc": [[(0, 11), (1, 0), (1, 7)], [(0, 1), (0, 5), (0, 10)], [(1, 2), (1, 3), (1, 11)]],
+    "tam18": [[(0, 14), (1, 1), (1, 11)], [(0, 13), (1, 1), (1, 8)], [(0, 6), (0, 9), (1, 0)], [(0, 1), (0, 5), (1, 9)]],
+    "tam18b": [[(1, 1), (1, 6), (1, 9)], [(0, 0), (0, 4), (1, 14)], [(0, 0), (1, 10), (1, 11)], [(0, 2), (0, 10), (0, 14)]],
 }
 
 
 def triples(m, kind):
     assert m % 3 == 0 and m >= 12, "m must be a multiple of 3, at least 12"
+    assert kind not in ("tam18", "tam18b") or m == 18, "this base is only for m = 18"
     return [tuple(sorted(((i + 3 * j) % m) + (m if t else 0) for t, i in base))
             for base in BASE[kind] for j in range(m // 3)]
 

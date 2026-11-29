@@ -7,6 +7,7 @@ Part 1: for each of N1, N2, N3 a small graph with one violating configuration; t
 Part 2: the members T(m) and the three-orbit systems for m = 12 and 18 contain a 4-regular subgraph;
         the violated condition among N1, N2, N3 is listed.  For m = 15, 21, 24, 27, 30 none is violated.
 Part 3: all chords of the cubic family merged in pairs (every vertex of B in two sets of size 4), m = 14, 16.
+Also N0 (adjacent b, b' in N(a)) and the m = 18 bases tam18, tam18b.
 In the output a vertex of B is numbered x_i = i, y_i = m + i.
 """
 import itertools
@@ -86,6 +87,15 @@ def part1():
     # vertex numbering of B inside build(): x_i = i, y_i = m + i
     x = lambda i: i % m
     y = lambda i: m + i % m
+    # N0: N(a) contains two adjacent vertices x0, x1 of B
+    n, e, av, bv = build(m, [(x(0), x(1), y(7))])
+    a, b0, b1 = av[0], bv[x(0)], bv[x(1)]
+    sub = [(0, 1), (0, a), (0, b0), (0, b1), (1, a), (1, b0), (1, b1), (a, b0), (a, b1), (b0, b1)]
+    print("N0: one vertex a with N(a) = {x_0, x_1, y_7}; x_0 and x_1 are adjacent in B; the set {u1, u2, a, x_0, x_1} is a K5")
+    check_explicit(e, sub, "(K5 on u1,u2,a,b,b')")
+    s = four_regular_subgraph(n, e)
+    print(f"  n={n} edges={len(e)} integer program: four_regular_subgraph={0 if s is None else 1}"
+          + ("" if s is None else f" |S|={len(s)}"))
     # N1: N(a) = {x0, x2, y7}; x0, x2 have the common neighbour x1 (B-distance 2)
     n, e, av, bv = build(m, [(x(0), x(2), y(7))])
     a, b0, b1, c = av[0], bv[x(0)], bv[x(2)], bv[x(1)]
@@ -121,8 +131,9 @@ def part1():
 
 def part2():
     print("\nPart 2: members of the two families")
-    for kind in ("tam", "uc"):
-        for m in (12, 15, 18, 21, 24, 27, 30):
+    for kind, ms in (("tam", (12, 15, 18, 21, 24, 27, 30)), ("uc", (12, 15, 18, 21, 24, 27, 30)),
+                     ("tam18", (18,)), ("tam18b", (18,))):
+        for m in ms:
             h = triples(m, kind)
             n1, n2, n3 = violations(m, h)
             n_, e = graph(m, kind)

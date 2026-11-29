@@ -97,33 +97,6 @@ seconds=26 exit=0
 == tanik/tablo_n58_e242.g6
 n=58 kenar=242 cpsat=YOK (24.1 s)
 seconds=25 exit=0
-== tanik/tablo_n59_e245.g6
-n=59 kenar=245 cpsat=YOK (26.1 s)
-seconds=27 exit=0
-== tanik/tablo_n60_e248.g6
-n=60 kenar=248 cpsat=YOK (24.0 s)
-seconds=25 exit=0
-== tanik/tablo_n61_e251.g6
-n=61 kenar=251 cpsat=YOK (24.5 s)
-seconds=25 exit=0
-== tanik/tablo_n62_e254.g6
-n=62 kenar=254 cpsat=YOK (24.2 s)
-seconds=25 exit=0
-== tanik/tablo_n63_e257.g6
-n=63 kenar=257 cpsat=YOK (14.9 s)
-seconds=16 exit=0
-== tanik/tablo_n64_e263.g6
-n=64 kenar=263 cpsat=YOK (23.3 s)
-seconds=24 exit=0
-== tanik/tablo_n65_e269.g6
-n=65 kenar=269 cpsat=YOK (19.5 s)
-seconds=21 exit=0
-== tanik/tablo_n66_e275.g6
-n=66 kenar=275 cpsat=YOK (24.7 s)
-seconds=25 exit=0
-== tanik/tablo_n67_e281.g6
-n=67 kenar=281 cpsat=YOK (51.9 s)
-seconds=54 exit=0
 == tanik/tablo_n68_e287.g6
 n=68 kenar=287 cpsat=YOK (27.0 s)
 seconds=28 exit=0
@@ -163,3 +136,36 @@ seconds=50 exit=0
 == tanik/tablo_n80_e344.g6
 n=80 kenar=344 cpsat=YOK (40.0 s)
 seconds=41 exit=0
+== tanik/hiper_tam18_m18_n63_e272.g6
+n=63 kenar=272 cpsat=YOK (38.8 s)
+seconds=40 exit=0
+== tanik/hiper_tam18b_m18_n63_e272.g6
+n=63 kenar=272 cpsat=YOK (37.5 s)
+seconds=38 exit=0
+== tanik/tablo_n59_e248.g6
+n=59 kenar=248 cpsat=YOK (19.4 s)
+seconds=21 exit=0
+== tanik/tablo_n60_e254.g6
+n=60 kenar=254 cpsat=YOK (25.7 s)
+seconds=27 exit=0
+== tanik/tablo_n61_e260.g6
+n=61 kenar=260 cpsat=YOK (19.5 s)
+seconds=20 exit=0
+== tanik/tablo_n62_e266.g6
+n=62 kenar=266 cpsat=YOK (27.6 s)
+seconds=28 exit=0
+== tanik/tablo_n63_e272.g6
+n=63 kenar=272 cpsat=YOK (31.6 s)
+seconds=33 exit=0
+== tanik/tablo_n64_e275.g6
+n=64 kenar=275 cpsat=YOK (32.2 s)
+seconds=33 exit=0
+== tanik/tablo_n65_e278.g6
+n=65 kenar=278 cpsat=YOK (32.4 s)
+seconds=33 exit=0
+== tanik/tablo_n66_e281.g6
+n=66 kenar=281 cpsat=YOK (29.9 s)
+seconds=31 exit=0
+== tanik/tablo_n67_e284.g6
+n=67 kenar=284 cpsat=YOK (29.9 s)
+seconds=31 exit=0

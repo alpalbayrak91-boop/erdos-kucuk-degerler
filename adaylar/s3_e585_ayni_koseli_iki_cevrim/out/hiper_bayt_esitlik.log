@@ -14,9 +14,6 @@ hiper_aile.py tam 15 4  vs tanik/tablo_n49_e203.g6: identical
 hiper_aile.py tam 15 3  vs tanik/tablo_n50_e209.g6: identical
 hiper_aile.py tam 15 2  vs tanik/tablo_n51_e215.g6: identical
 hiper_aile.py tam 15 1  vs tanik/tablo_n52_e221.g6: identical
-hiper_aile.py tam 21 10  vs tanik/tablo_n63_e257.g6: identical
-hiper_aile.py tam 21 9  vs tanik/tablo_n64_e263.g6: identical
-hiper_aile.py tam 21 8  vs tanik/tablo_n65_e269.g6: identical
 hiper_aile.py tam 21 6  vs tanik/tablo_n67_e281.g6: identical
 hiper_aile.py tam 21 5  vs tanik/tablo_n68_e287.g6: identical
 hiper_aile.py tam 21 4  vs tanik/tablo_n69_e293.g6: identical
@@ -27,6 +24,12 @@ hiper_aile.py tam 24 5  vs tanik/tablo_n78_e332.g6: identical
 hiper_aile.py tam 24 4  vs tanik/tablo_n79_e338.g6: identical
 hiper_aile.py tam 24 3  vs tanik/tablo_n80_e344.g6: identical
 hiper_aile.py uc 15  vs tanik/tablo_n48_e197.g6: identical
-hiper_aile.py uc 21  vs tanik/tablo_n66_e275.g6: identical
 hiper_aile.py tam 15 vs tanik/tablo_n53_e227.g6: identical
 hiper_aile.py tam 21 vs tanik/tablo_n73_e317.g6: identical
+hiper_aile.py tam18 18  vs tanik/hiper_tam18_m18_n63_e272.g6: identical
+hiper_aile.py tam18b 18  vs tanik/hiper_tam18b_m18_n63_e272.g6: identical
+hiper_aile.py tam18 18 4  vs tanik/tablo_n59_e248.g6: identical
+hiper_aile.py tam18 18 3  vs tanik/tablo_n60_e254.g6: identical
+hiper_aile.py tam18 18 2  vs tanik/tablo_n61_e260.g6: identical
+hiper_aile.py tam18 18 1  vs tanik/tablo_n62_e266.g6: identical
+hiper_aile.py tam18 18 0  vs tanik/tablo_n63_e272.g6: identical

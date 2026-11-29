@@ -1,4 +1,7 @@
 Part 1: small examples on B = GP(15,2); a single violating configuration in each
+N0: one vertex a with N(a) = {x_0, x_1, y_7}; x_0 and x_1 are adjacent in B; the set {u1, u2, a, x_0, x_1} is a K5
+  explicit subgraph (K5 on u1,u2,a,b,b'): 5 vertices, 10 edges, all edges in G and 4-regular: True
+  n=34 edges=113 integer program: four_regular_subgraph=1 |S|=5
 N1: one vertex a with N(a) = {x_0, x_2, y_7}; common neighbour x_1; the set {u1, u2, a, x_0, x_2, x_1}
   explicit subgraph (u1,u2 to a,b,b',c; a-b, a-b', b-c, b'-c): 6 vertices, 12 edges, all edges in G and 4-regular: True
   n=34 edges=113 integer program: four_regular_subgraph=1 |S|=6
@@ -24,9 +27,11 @@ uc m=21 n=66 edges=275 violations: N1=0 N2=0 N3=0
 uc m=24 n=75 edges=314 violations: N1=0 N2=0 N3=0
 uc m=27 n=84 edges=353 violations: N1=0 N2=0 N3=0
 uc m=30 n=93 edges=392 violations: N1=0 N2=0 N3=0
+tam18 m=18 n=63 edges=272 violations: N1=0 N2=0 N3=0 integer program: four_regular_subgraph=0
+tam18b m=18 n=63 edges=272 violations: N1=0 N2=0 N3=0 integer program: four_regular_subgraph=0
 
 Part 3: all 2m chords of F_3 merged in pairs; the chord (x_i, y_{i+3}) with the chord (x_{i+s}, y_{i+s-3}), i = 0..m-1
-m=14 s=7: 14 vertices a of degree 4 in B, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=33
-m=14 s=9: 14 vertices a of degree 4 in B, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=45
-m=16 s=7: 16 vertices a of degree 4 in B, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51
-m=16 s=9: 16 vertices a of degree 4 in B, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51
+m=14 s=7: 14 vertices a with |N(a)| = 4, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=33
+m=14 s=9: 14 vertices a with |N(a)| = 4, n=45 edges=198 integer program: four_regular_subgraph=1 |S|=45
+m=16 s=7: 16 vertices a with |N(a)| = 4, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51
+m=16 s=9: 16 vertices a with |N(a)| = 4, n=51 edges=226 integer program: four_regular_subgraph=1 |S|=51
