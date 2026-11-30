@@ -57,3 +57,15 @@ def test_04_kural3_zero_chr36() -> None:
         p = base / rel
         if p.exists():
             assert 36 not in p.read_bytes(), f"chr(36) found in {rel}"
+
+import unittest
+
+class TestErdos589G12G13EllipticExact(unittest.TestCase):
+    def test_01_case(self) -> None:
+        test_01_ec12_torsion_witness_exact()
+    def test_02_case(self) -> None:
+        test_02_cyclic_z12_and_z13_exact_alpha()
+    def test_03_case(self) -> None:
+        test_03_elliptic_monotone_envelope_1_to_20()
+    def test_04_case(self) -> None:
+        test_04_kural3_zero_chr36()
