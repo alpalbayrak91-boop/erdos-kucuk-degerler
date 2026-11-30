@@ -39,3 +39,13 @@ def test_kural3_zero_chr36_on_artifacts():
     ):
         content = (root / rel).read_text(encoding="utf-8")
         assert chr(36) not in content, f"chr(36) found in {rel}"
+
+import unittest
+
+class TestErdos940PowerfulSums(unittest.TestCase):
+    def test_dual_algorithm_case(self) -> None:
+        test_dual_algorithm_r_powerful_parity()
+    def test_oeis_separations_case(self) -> None:
+        test_oeis_A056828_and_separations()
+    def test_kural3_case(self) -> None:
+        test_kural3_zero_chr36_on_artifacts()

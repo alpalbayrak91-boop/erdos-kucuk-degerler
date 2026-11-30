@@ -5,7 +5,7 @@ import math
 import pathlib
 import re
 
-LEAN_PATH = pathlib.Path("/home/alp/workspace/agent-hub/projects/formal/Erdos727VariantsK1_v437.lean")
+LEAN_PATH = pathlib.Path(__file__).resolve().parent.parent / "formal" / "Erdos727VariantsK1_v437.lean"
 
 def is_prime(m: int) -> bool:
     if m < 2:
