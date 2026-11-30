@@ -124,3 +124,23 @@ def test_s3_certified_ladder_logs() -> None:
     assert [top[n] for n in range(5, 13)] == data[4:12]
     n13 = (S3 / "out" / "yontem_c_n13_t41.log").read_text(encoding="utf-8")
     assert "candidates=792 good=0 certificates=792 valid=792 errors=0" in n13
+
+
+import unittest
+
+class TestDiziAdaylari(unittest.TestCase):
+    def test_s1_small_terms_case(self) -> None:
+        test_s1_small_terms()
+    def test_s2_small_terms_case(self) -> None:
+        test_s2_small_terms()
+    def test_raw_outputs_agree_with_drafts_case(self) -> None:
+        test_raw_outputs_agree_with_drafts()
+    def test_s3_small_terms_case(self) -> None:
+        test_s3_small_terms()
+    def test_s3_logs_agree_with_draft_case(self) -> None:
+        test_s3_logs_agree_with_draft()
+    def test_s3_certified_ladder_logs_case(self) -> None:
+        test_s3_certified_ladder_logs()
+
+if __name__ == "__main__":
+    unittest.main()

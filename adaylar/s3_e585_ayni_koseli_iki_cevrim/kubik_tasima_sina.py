@@ -8,8 +8,8 @@ that EVERY edge of G_m among these vertices is sent to an edge of G_M.
 Output per (m, k, M): number of trials, edges tested, shrunk gaps, errors (must be 0).
 usage: python3 kubik_tasima_sina.py
 """
-import random, sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+import os, random, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kubik_aile import gp
 
 

@@ -177,3 +177,19 @@ def test_metadata_and_opsec_cleanliness() -> None:
             assert digest not in FORBIDDEN_TOKEN_SHA256, (
                 f"Forbidden identifier token found in {path.relative_to(ROOT)}"
             )
+
+
+import unittest
+
+class TestErdosV110Verification(unittest.TestCase):
+    def test_e642_witnesses_and_exact_values_case(self) -> None:
+        test_e642_witnesses_and_exact_values()
+    def test_e983_json_witnesses_and_bruteforce_case(self) -> None:
+        test_e983_json_witnesses_and_bruteforce()
+    def test_e151_even_cycle_audit_and_lean4_proof_case(self) -> None:
+        test_e151_even_cycle_audit_and_lean4_proof()
+    def test_metadata_and_opsec_cleanliness_case(self) -> None:
+        test_metadata_and_opsec_cleanliness()
+
+if __name__ == "__main__":
+    unittest.main()
