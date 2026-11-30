@@ -83,9 +83,9 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 ### Aday 1 (`Erdős #13`): `C_{13,2}(n)` — Maksimum Yasaklı-Üçlüsüz Altküme Sayısı
 ```text
 %I A000000
-%S A000000 1,2,3,1,3,4,2,5,9,1,5,7,1,3,4,1
+%S A000000 1,2,3,1,3,4,2,5,9,1,5,7,1,3,4,1,3,4,1,3
 %N A000000 Number of maximum-size subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
-%C A000000 Related to Erdos Problem #13 (Erdos and Sarkozy; solved asymptotically by Bedert 2023). For 1 <= n <= 16, the maximum size of such a subset is ceil(n/3).
+%C A000000 Related to Erdos Problem #13 (Erdos and Sarkozy; solved asymptotically by Bedert 2023). For 1 <= n <= 20, the maximum size of such a subset is ceil(n/3), and C_{13,2}(n) stabilizes on (1, 3, 4) for n = 13..20.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Benjamin Bedert, <a href="https://arxiv.org/abs/2301.07065">On a problem of Erdos and Sarkozy about sequences with no term dividing the sum of two larger terms</a>, arXiv:2301.07065 [math.NT], 2023.
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/13">Erdos Problem #13</a>.
@@ -98,7 +98,7 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 ### Aday 2 (`Erdős #13`): `F_{13,2}(n)` — Toplam Geçerli Yasaklı-Üçlüsüz Altküme Sayısı
 ```text
 %I A000000
-%S A000000 2,3,4,6,9,11,18,26,35,47,73,89,139,188
+%S A000000 2,3,4,6,9,11,18,26,35,47,73,89,139,188,228,324,491,591,876,1124
 %N A000000 Number of subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
 %C A000000 Includes the empty set. Related to Erdos Problem #13.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
