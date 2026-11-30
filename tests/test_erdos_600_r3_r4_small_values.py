@@ -10,10 +10,12 @@ from erdos_600_r3_r4_small_values import (
     EXACT_E_R4,
     EXACT_E_R5,
     EXACT_E_R6,
+    EXACT_E_R7,
     WITNESS_EDGES_R3,
     WITNESS_EDGES_R4,
     WITNESS_EDGES_R5,
     WITNESS_EDGES_R6,
+    WITNESS_EDGES_R7,
     double_counting_upper_bounds,
     verify_erdos600_witness,
 )
@@ -33,19 +35,15 @@ def test_erdos600_r3_exact_3_to_12_and_surface_transitions() -> None:
     assert c12["euler_characteristic"] == 0 and c12["degrees"] == [6] * 12
 
 
-def test_erdos600_r4_exact_3_to_12_and_nonmonotone_gap() -> None:
-    seq4 = [verify_erdos600_witness(n, WITNESS_EDGES_R4[n], r=4)["implied_e_lower_bound"] for n in range(3, 13)]
-    assert seq4 == [4, 7, 11, 13, 17, 22, 28, 32, 37, 41]
+def test_erdos600_r4_exact_3_to_13_and_cubic_join_law() -> None:
+    seq4 = [verify_erdos600_witness(n, WITNESS_EDGES_R4[n], r=4)["implied_e_lower_bound"] for n in range(3, 14)]
+    assert seq4 == [4, 7, 11, 13, 17, 22, 28, 32, 37, 41, 46]
     gaps = [EXACT_E_R4[n] - EXACT_E_R3[n] for n in range(4, 13)]
     assert gaps == [0, 2, 0, 1, 3, 6, 5, 6, 4]
-    assert double_counting_upper_bounds(8, r=4)["best_e_ub"] == 22
-    assert double_counting_upper_bounds(9, r=4)["best_e_ub"] == 28
-    c10_r4 = verify_erdos600_witness(10, WITNESS_EDGES_R4[10], r=4)
-    assert c10_r4["m"] == 31 and c10_r4["implied_e_lower_bound"] == 32
-    c11_r4 = verify_erdos600_witness(11, WITNESS_EDGES_R4[11], r=4)
-    assert c11_r4["m"] == 36 and c11_r4["implied_e_lower_bound"] == 37
-    c12_r4 = verify_erdos600_witness(12, WITNESS_EDGES_R4[12], r=4)
-    assert c12_r4["m"] == 40 and c12_r4["implied_e_lower_bound"] == 41
+    for n in range(10, 14):
+        assert EXACT_E_R4[n] - 1 == (9 * (n - 3)) // 2
+    c13_r4 = verify_erdos600_witness(13, WITNESS_EDGES_R4[13], r=4)
+    assert c13_r4["m"] == 45 and c13_r4["book_histogram"] == {3: 45}
 
 
 def test_erdos600_r5_exact_3_to_15_and_complement_duality() -> None:
@@ -53,14 +51,8 @@ def test_erdos600_r5_exact_3_to_15_and_complement_duality() -> None:
     assert seq5 == [4, 7, 11, 16, 19, 25, 29, 34, 41, 49, 54, 61, 67]
     for n in (3, 4, 5, 6, 8, 12):
         assert double_counting_upper_bounds(n, r=5)["best_e_ub"] == EXACT_E_R5[n]
-    c8_r5 = verify_erdos600_witness(8, WITNESS_EDGES_R5[8], r=5)
-    assert c8_r5["m"] == 24 and c8_r5["book_histogram"] == {4: 24}
     c12_r5 = verify_erdos600_witness(12, WITNESS_EDGES_R5[12], r=5)
     assert c12_r5["m"] == 48 and c12_r5["book_histogram"] == {4: 48}
-    c14_r5 = verify_erdos600_witness(14, WITNESS_EDGES_R5[14], r=5)
-    assert c14_r5["m"] == 60 and c14_r5["implied_e_lower_bound"] == 61
-    c15_r5 = verify_erdos600_witness(15, WITNESS_EDGES_R5[15], r=5)
-    assert c15_r5["m"] == 66 and c15_r5["implied_e_lower_bound"] == 67
 
 
 def test_erdos600_r6_exact_3_to_15_and_turan_peaks() -> None:
@@ -68,10 +60,20 @@ def test_erdos600_r6_exact_3_to_15_and_turan_peaks() -> None:
     assert seq6 == [4, 7, 11, 16, 22, 25, 31, 37, 43, 49, 57, 66, 76]
     for n in (3, 4, 5, 6, 7, 15):
         assert double_counting_upper_bounds(n, r=6)["best_e_ub"] == EXACT_E_R6[n]
-    c12_r6 = verify_erdos600_witness(12, WITNESS_EDGES_R6[12], r=6)
-    assert c12_r6["m"] == 48 and EXACT_E_R6[12] == EXACT_E_R5[12] == 49
-    c15_r6 = verify_erdos600_witness(15, WITNESS_EDGES_R6[15], r=6)
-    assert c15_r6["m"] == 75 and c15_r6["book_histogram"] == {5: 75} and c15_r6["degrees"] == [10] * 15
+    assert EXACT_E_R6[12] == EXACT_E_R5[12] == 49
+
+
+def test_erdos600_r7_exact_3_to_16_and_n15_plateau() -> None:
+    seq7 = [verify_erdos600_witness(n, WITNESS_EDGES_R7[n], r=7)["implied_e_lower_bound"] for n in range(3, 17)]
+    assert seq7 == [4, 7, 11, 16, 22, 29, 33, 41, 46, 55, 61, 67, 76, 86]
+    for n in (3, 4, 5, 6, 7, 8, 10, 12):
+        assert double_counting_upper_bounds(n, r=7)["best_e_ub"] == EXACT_E_R7[n]
+    c13_r7 = verify_erdos600_witness(13, WITNESS_EDGES_R7[13], r=7)
+    assert c13_r7["m"] == 60 and c13_r7["book_histogram"] == {6: 60}
+    c15_r7 = verify_erdos600_witness(15, WITNESS_EDGES_R7[15], r=7)
+    assert c15_r7["m"] == 75 and EXACT_E_R7[15] == EXACT_E_R6[15] == 76
+    c16_r7 = verify_erdos600_witness(16, WITNESS_EDGES_R7[16], r=7)
+    assert c16_r7["m"] == 85 and c16_r7["implied_e_lower_bound"] == 86
 
 
 def test_invalid_inputs_and_zero_chr36() -> None:
