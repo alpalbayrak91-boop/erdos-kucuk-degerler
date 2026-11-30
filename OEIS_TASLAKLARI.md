@@ -1,4 +1,4 @@
-# OEIS Gönderim Durumu ve Onay Kuyruğu (26 Kasım 2026)
+# OEIS Gönderim Durumu ve Onay Kuyruğu (30 Kasım 2026)
 
 OEIS Style Sheet kuralı uyarınca `LINKS` satırları **yazar soyadına göre alfabetik** (`Albayrak` -> `Bloom` -> `Wikipedia`) sıralanmış ve `CROSSREFS` karşılıklı bağlantıları eklenmiştir. Canlı durumlar `alplab_dis_basvuru_ve_oeis_bekcisi.py` tarafından otomatik izlenir.
 
@@ -83,9 +83,9 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 ### Aday 1 (`Erdős #13`): `C_{13,2}(n)` — Maksimum Yasaklı-Üçlüsüz Altküme Sayısı
 ```text
 %I A000000
-%S A000000 1,2,3,1,3,4,2,5,9,1,5,7,1,3,4,1,3,4,1,3
+%S A000000 1,2,3,1,3,4,2,5,9,1,5,7,1,3,4,1
 %N A000000 Number of maximum-size subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
-%C A000000 Related to Erdos Problem #13 (Erdos and Sarkozy; solved asymptotically by Bedert 2023). For 1 <= n <= 20, the maximum size of such a subset is ceil(n/3), and C_{13,2}(n) stabilizes on (1, 3, 4) for n = 13..20.
+%C A000000 Related to Erdos Problem #13 (Erdos and Sarkozy; solved asymptotically by Bedert 2023). For 1 <= n <= 16, the maximum size of such a subset is ceil(n/3).
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Benjamin Bedert, <a href="https://arxiv.org/abs/2301.07065">On a problem of Erdos and Sarkozy about sequences with no term dividing the sum of two larger terms</a>, arXiv:2301.07065 [math.NT], 2023.
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/13">Erdos Problem #13</a>.
@@ -98,7 +98,7 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 ### Aday 2 (`Erdős #13`): `F_{13,2}(n)` — Toplam Geçerli Yasaklı-Üçlüsüz Altküme Sayısı
 ```text
 %I A000000
-%S A000000 2,3,4,6,9,11,18,26,35,47,73,89,139,188,228,324,491,591,876,1124
+%S A000000 2,3,4,6,9,11,18,26,35,47,73,89,139,188
 %N A000000 Number of subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
 %C A000000 Includes the empty set. Related to Erdos Problem #13.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
@@ -201,40 +201,65 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 10 (`Erdős #272`): `t_{272}(n)` — Her İki Elemanının Kesişimi Boş Olmayan Aritmetik Dizi Olan En Büyük Alt-Küme Ailesi
+---
+
+## Erdős #600 — `r = 3` (`n = 3..12`), `r = 4` (`n = 3..12`), `r = 5` (`n = 3..15`) ve `r = 6` (`n = 3..15`) Yeni OEIS Adayları (30 Kasım 2026)
+
+Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `e(n,3)`, `e(n,4)`, `e(n,5)`, `e(n,6)` ve bunların ekstremal `(r-1)`-locally-linear kenar sayıları `M(n,r) = e(n,r) - 1` için **0 eşleşme** bulunmuştur. Tüm değerler tümleyen çizge dualite teoremi (`t_G(uv) = (n - 2) - (deg_H(u) + deg_H(v) - t_H(uv))`), dal-sınır tam arama (`erdos_600_r3_r4_small_values.py`) ve Pure-Init Lean 4.36.0 (`formal/Erdos600_r3_r4_TopologicalPhaseSoundness.lean`, 30 teorem, `0 sorryAx`) ile doğrulanmıştır.
+
+### Aday 10 (`Erdős #600`, `r = 3`): `e(n, 3)` (`n = 3..12`)
 ```text
 %I A000000
-%S A000000 1,2,4,7,12,17,23
-%N A000000 Maximum size of a family F of subsets of {1, ..., n} such that for all distinct A, B in F, A intersect B is a nonempty arithmetic progression.
-%C A000000 Related to Erdos Problem #272 (Simonovits and Sos proved t(n) = O(n^2)). Verified for n = 1..7 by exact maximum clique search; witnesses for n = 3..5 independently checked in Lean 4.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
-%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/272">Erdos Problem #272</a>.
+%S A000000 4,7,9,13,16,19,22,27,31,37
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 3 triangles.
+%C A000000 Erdos Problem #600 for r = 3. Equivalently, a(n) = M(n, 3) + 1 where M(n, 3) = 3, 6, 8, 12, 15, 18, 21, 26, 30, 36 is the maximum number of edges in an n-vertex graph in which every edge belongs to 1 or 2 triangles.
+%C A000000 Exhibits surface triangulation phase transitions: for n = 6..9, M(n, 3) = 3*n - 6 (planar S^2 triangulations/bipyramids); at n = 10, M(10, 3) = 26 > 24 breaks the planar barrier via RP^2; at n = 11, M(11, 3) = 30 = 3*n - 3 (closed RP^2 triangulation); at n = 12, M(12, 3) = 36 = 3*n (6-regular toroidal T^2 triangulation).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028 (r = 2).
 %K A000000 nonn,more,hard
-%O A000000 1,2
+%O A000000 3,1
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 11 (`Erdős #443`): `g_{443}(s)` — `|A(n) ∩ A(m)| >= s` Sağlayan En Küçük `m` (`A(m) = {k(m-k) : 1 <= k <= m/2}`)
+### Aday 11 (`Erdős #600`, `r = 4`): `e(n, 4)` (`n = 3..12`)
 ```text
 %I A000000
-%S A000000 5,17,31,47,73,97,111,131,213,277
-%N A000000 Least m such that there exists 1 <= n < m with |A(n) intersect A(m)| >= s, where A(m) = {k*(m-k) : 1 <= k <= floor(m/2)}.
-%C A000000 Related to Erdos Problem #443 (Hegyvari 2025, Cambie). Associated pairs (m, n) for s = 1..10: (5,4), (17,13), (31,29), (47,37), (73,67), (97,83), (111,99), (131,121), (213,207), (277,263). First 5 witness intersections verified in Lean 4.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
-%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/443">Erdos Problem #443</a>.
-%K A000000 nonn,more
-%O A000000 1,1
+%S A000000 4,7,11,13,17,22,28,32,37,41
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 4 triangles.
+%C A000000 Erdos Problem #600 for r = 4. Equivalently, a(n) = M(n, 4) + 1 where M(n, 4) = 3, 6, 10, 12, 16, 21, 27, 31, 36, 40. At n = 9, M(9, 4) = 27 attains the Turan K_{3,3,3} bound; at n = 11, M(11, 4) = 36 is achieved by the complement of K_3 disjoint union Q_3; at n = 12, M(12, 4) = 40 (the double-counting bound 44 fails because in any 8-vertex 4-regular graph H_8, every non-edge has t_H(uv) = 2 + t_{G_8}(uv) >= 2; note that e(n, 4) - e(n, 3) = 0, 0, 2, 0, 1, 3, 6, 5, 6, 4 is non-monotone at n = 6, 10, 12).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 12 (`Erdős #443`): `M_{443}(m)` — Sabit `m` İçin `max_{1 <= n < m} |A(n) ∩ A(m)|`
+### Aday 12 (`Erdős #600`, `r = 5`): `e(n, 5)` (`n = 3..15`)
 ```text
 %I A000000
-%S A000000 0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,2,2,2,2,2,2,2,2
-%N A000000 Maximum size of A(n) intersect A(m) over 1 <= n < m, where A(m) = {k*(m-k) : 1 <= k <= floor(m/2)}.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
-%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/443">Erdos Problem #443</a>.
-%K A000000 nonn,more
-%O A000000 1,17
+%S A000000 4,7,11,16,19,25,29,34,41,49,54,61,67
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 5 triangles.
+%C A000000 Erdos Problem #600 for r = 5. Equivalently, a(n) = M(n, 5) + 1 where M(n, 5) = 3, 6, 10, 15, 18, 24, 28, 33, 40, 48, 53, 60, 66. Extremal graphs for n = 7..15 are complements of 3K_2 + K_1 (n=7), 4K_2 = K_{2,2,2,2} (n=8), K_2 + C_7 (n=9), K_3 + K_3 + K_4 = K_{3,3,4} (n=10), K_3 + K_4 + K_4 = K_{3,4,4} (n=11), K_4 + K_4 + K_4 = K_{4,4,4} (n=12), and K_4 disjoint union a 5-regular 10-vertex complement (n=14, M=60) and 6-regular 11-vertex complement (n=15, M=66).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 13 (`Erdős #600`, `r = 6`): `e(n, 6)` (`n = 3..15`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,25,31,37,43,49,57,66,76
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 6 triangles.
+%C A000000 Erdos Problem #600 for r = 6. Equivalently, a(n) = M(n, 6) + 1 where M(n, 6) = 3, 6, 10, 15, 21, 24, 30, 36, 42, 48, 56, 65, 75. For n = 3..7, M(n, 6) = C(n, 2) (K_n). For n = 8..12, M(n, 6) = 6*(n - 4) = 24, 30, 36, 42, 48; notably e(12, 6) = e(12, 5) = 49 (an r-insensitivity plateau at n = 12 where K_{4,4,4} already achieves M(12, 5) = 48). For n = 13..15, extremal graphs are Turan 3-partite graphs K_{4,4,5} (M=56), K_{4,5,5} (M=65), and K_{5,5,5} (M=75).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
