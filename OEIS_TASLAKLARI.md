@@ -73,3 +73,130 @@ Thomas Bloom, <a href="https://www.erdosproblems.com/983">Problem 983</a>, Erdő
 %K nonn,easy
 %O 1,2
 ```
+
+---
+
+## Erdős #13, #34, #52 ve #73 — 9 Yeni OEIS Adayı (30 Kasım 2026)
+
+Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 2026) ve yerel OEIS `2026-01` (392.167 dizi) taramasında aşağıdaki 9 dizinin tamamı **0 eşleşme** döndürmüştür. Tüm değerler iki bağımsız algoritma (`betikler/e13_34_52_73_kucuk_degerler.py`) ve Lean 4.36.0 (`formal/Erdos13_34_52_73SmallValuesSoundness.lean`, `0 sorryAx`) ile doğrulanmıştır.
+
+### Aday 1 (`Erdős #13`): `C_{13,2}(n)` — Maksimum Yasaklı-Üçlüsüz Altküme Sayısı
+```text
+%I A000000
+%S A000000 1,2,3,1,3,4,2,5,9,1,5,7,1,3,4,1
+%N A000000 Number of maximum-size subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
+%C A000000 Related to Erdos Problem #13 (Erdos and Sarkozy; solved asymptotically by Bedert 2023). For 1 <= n <= 16, the maximum size of such a subset is ceil(n/3).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Benjamin Bedert, <a href="https://arxiv.org/abs/2301.07065">On a problem of Erdos and Sarkozy about sequences with no term dividing the sum of two larger terms</a>, arXiv:2301.07065 [math.NT], 2023.
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/13">Erdos Problem #13</a>.
+%e A000000 For n = 4, the unique maximum-size valid subset of size 2 is {3, 4}, so a(4) = 1.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 2 (`Erdős #13`): `F_{13,2}(n)` — Toplam Geçerli Yasaklı-Üçlüsüz Altküme Sayısı
+```text
+%I A000000
+%S A000000 2,3,4,6,9,11,18,26,35,47,73,89,139,188
+%N A000000 Number of subsets A of {1, ..., n} with no a, b, c in A such that a < min(b, c) and a divides b + c.
+%C A000000 Includes the empty set. Related to Erdos Problem #13.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Benjamin Bedert, <a href="https://arxiv.org/abs/2301.07065">On a problem of Erdos and Sarkozy about sequences with no term dividing the sum of two larger terms</a>, arXiv:2301.07065 [math.NT], 2023.
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/13">Erdos Problem #13</a>.
+%K A000000 nonn,more
+%O A000000 1,1
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 3 (`Erdős #34`): `T_{34}(n)` — Tüm `S_n` Permütasyonlarının Ardışık Alt-Aralık Toplam Kardinaliteleri Toplamı
+```text
+%I A000000
+%S A000000 1,6,32,200,1444,11672,105316,1057246
+%N A000000 Sum over all permutations p of {1, ..., n} of the number of distinct consecutive subsegment sums of p.
+%C A000000 Related to Erdos Problem #34 (Hegyvari 1986; Konieczny 2015). Minimum and maximum per-permutation counts are A390187 and A389241.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/34">Erdos Problem #34</a>.
+%H A000000 Jakub Konieczny, <a href="https://arxiv.org/abs/1504.07156">On consecutive sums in permutations</a>, arXiv:1504.07156 [math.CO], 2015.
+%Y A000000 Cf. A389241, A390187.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 4 (`Erdős #34`): `C_{min,34}(n)` — Minimum Ardışık-Toplam Sayısını Gerçekleştiren Permütasyon Sayısı
+```text
+%I A000000
+%S A000000 1,2,4,2,4,4,12,2
+%N A000000 Number of permutations of {1, ..., n} achieving the minimum number A390187(n) of distinct consecutive subsegment sums.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/34">Erdos Problem #34</a>.
+%Y A000000 Cf. A389241, A390187.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 5 (`Erdős #34`): `C_{max,34}(n)` — Maksimum Ardışık-Toplam Sayısını Gerçekleştiren Permütasyon Sayısı
+```text
+%I A000000
+%S A000000 1,2,2,10,34,2,4,2
+%N A000000 Number of permutations of {1, ..., n} achieving the maximum number A389241(n) of distinct consecutive subsegment sums.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/34">Erdos Problem #34</a>.
+%Y A000000 Cf. A389241, A390187.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 6 (`Erdős #52`): `S_{mul>add}(n)` — `|A*A| > |A+A|` Sağlayan Boş Olmayan Altküme Sayısı
+```text
+%I A000000
+%S A000000 0,0,1,3,9,25,67,154,344,766
+%N A000000 Number of nonempty subsets A of {1, ..., n} satisfying |A*A| > |A+A|.
+%C A000000 Related to the Erdos-Szemeredi sum-product problem (Erdos Problem #52).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/52">Erdos Problem #52</a>.
+%K A000000 nonn,more
+%O A000000 1,4
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 7 (`Erdős #52`): `S_{eq}(n)` — `|A+A| = |A*A|` Sağlayan Boş Olmayan Altküme Sayısı
+```text
+%I A000000
+%S A000000 1,3,6,11,21,37,59,96,154,233
+%N A000000 Number of nonempty subsets A of {1, ..., n} satisfying |A+A| = |A*A|.
+%C A000000 Related to Erdos Problem #52. Together with |A*A| > |A+A| and |A+A| > |A*A| (which equals 0,0,0,1,1,1,1,5,13,24 for n=1..10), partitions all 2^n - 1 nonempty subsets of {1, ..., n}.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/52">Erdos Problem #52</a>.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 8 (`Erdős #52`): `Sigma_{52}(n)` — `max(|A+A|, |A*A|)` Toplamı
+```text
+%I A000000
+%S A000000 1,5,18,55,157,417,1089,2695,6512,15582
+%N A000000 Sum of max(|A+A|, |A*A|) over all nonempty subsets A of {1, ..., n}.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/52">Erdos Problem #52</a>.
+%K A000000 nonn,more
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 9 (`Erdős #73`): `N_{73,1}(n)` — `k = 1` Reed Koşulunu Sağlayan Etiketli Grafik Sayısı
+```text
+%I A000000
+%S A000000 1,2,8,63,958,24814
+%N A000000 Number of labeled graphs G on n vertices such that every induced subgraph H of G has independence number alpha(H) >= (|V(H)| - 1)/2.
+%C A000000 Related to Erdos Problem #73 (Reed, Mangoes and Blueberries, Combinatorica 1999) for parameter k = 1. The maximum number of edges among such n-vertex graphs for n = 1..6 is 0, 1, 3, 5, 8, 11 = floor((n+1)^2/4) - 1.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e13_34_52_73_kucuk_degerler.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/73">Erdos Problem #73</a>.
+%K A000000 nonn,more,hard
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
