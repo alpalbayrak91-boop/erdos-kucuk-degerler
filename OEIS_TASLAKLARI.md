@@ -200,3 +200,41 @@ Canlı `oeis.org` JSON API (`https://oeis.org/search?q=...&fmt=json`, 30 Kasım 
 %O A000000 1,2
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
+
+### Aday 10 (`Erdős #272`): `t_{272}(n)` — Her İki Elemanının Kesişimi Boş Olmayan Aritmetik Dizi Olan En Büyük Alt-Küme Ailesi
+```text
+%I A000000
+%S A000000 1,2,4,7,12,17,23
+%N A000000 Maximum size of a family F of subsets of {1, ..., n} such that for all distinct A, B in F, A intersect B is a nonempty arithmetic progression.
+%C A000000 Related to Erdos Problem #272 (Simonovits and Sos proved t(n) = O(n^2)). Verified for n = 1..7 by exact maximum clique search; witnesses for n = 3..5 independently checked in Lean 4.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/272">Erdos Problem #272</a>.
+%K A000000 nonn,more,hard
+%O A000000 1,2
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 11 (`Erdős #443`): `g_{443}(s)` — `|A(n) ∩ A(m)| >= s` Sağlayan En Küçük `m` (`A(m) = {k(m-k) : 1 <= k <= m/2}`)
+```text
+%I A000000
+%S A000000 5,17,31,47,73,97,111,131,213,277
+%N A000000 Least m such that there exists 1 <= n < m with |A(n) intersect A(m)| >= s, where A(m) = {k*(m-k) : 1 <= k <= floor(m/2)}.
+%C A000000 Related to Erdos Problem #443 (Hegyvari 2025, Cambie). Associated pairs (m, n) for s = 1..10: (5,4), (17,13), (31,29), (47,37), (73,67), (97,83), (111,99), (131,121), (213,207), (277,263). First 5 witness intersections verified in Lean 4.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/443">Erdos Problem #443</a>.
+%K A000000 nonn,more
+%O A000000 1,1
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 12 (`Erdős #443`): `M_{443}(m)` — Sabit `m` İçin `max_{1 <= n < m} |A(n) ∩ A(m)|`
+```text
+%I A000000
+%S A000000 0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,2,1,2,1,1,1,2,2,2,2,2,2,2,2
+%N A000000 Maximum size of A(n) intersect A(m) over 1 <= n < m, where A(m) = {k*(m-k) : 1 <= k <= floor(m/2)}.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/betikler/e272_443_563_kucuk_degerler.py">Verification script and Lean 4 finite checks</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/443">Erdos Problem #443</a>.
+%K A000000 nonn,more
+%O A000000 1,17
+%A A000000 Alp Albayrak, Nov 30 2026
+```
