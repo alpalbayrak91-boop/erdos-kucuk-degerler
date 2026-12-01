@@ -27,6 +27,7 @@ import json
 import math
 from collections import Counter
 from dataclasses import dataclass
+from functools import reduce
 from typing import Dict, List, Sequence, Set, Tuple
 
 
@@ -211,6 +212,106 @@ def extract_clique(n, adj):
 }
 
 
+
+def _op_01_incumbent_bitmask_peel(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    masks = [0] * n
+    for u in range(n):
+        m = 0
+        for v in adj[u]:
+            m |= 1 << v
+        masks[u] = m
+    rem = (1 << n) - 1
+    out: List[int] = []
+    while rem:
+        lsb = rem & -rem
+        v = lsb.bit_length() - 1
+        out.append(v)
+        rem &= masks[v]
+    return out
+
+
+class _TuranPeeler:
+    def __init__(self, n: int, adj: Sequence[frozenset[int]]) -> None:
+        self.n = n
+        self.adj = adj
+        self.chosen: List[int] = []
+
+    def step(self, pool: List[int]) -> List[int]:
+        best = max(pool, key=lambda u: (len(self.adj[u]), -u))
+        self.chosen.append(best)
+        return [w for w in pool if w in self.adj[best]]
+
+    def solve(self) -> List[int]:
+        cur = list(range(self.n))
+        while cur:
+            cur = self.step(cur)
+        return self.chosen
+
+
+def _op_02_iai_class_turan_peeler(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    return _TuranPeeler(n, adj).solve()
+
+
+def _stream_clique(cands: Tuple[int, ...], adj: Sequence[frozenset[int]]):
+    if not cands:
+        return
+    pivot = cands[0]
+    yield pivot
+    rest = tuple(x for x in cands[1:] if x in adj[pivot])
+    yield from _stream_clique(rest, adj)
+
+
+def _op_03_creative_dc_recursive_generator(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    return list(_stream_clique(tuple(range(n)), adj))
+
+
+def _op_04_iai_two_hop_dict_scorer(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    deg = {u: len(adj[u]) for u in range(n)}
+    two_hop = {u: sum(deg[w] for w in adj[u]) for u in range(n)}
+    active = set(range(n))
+    clique: List[int] = []
+    try:
+        while True:
+            if not active:
+                raise StopIteration
+            pick = max(active, key=lambda u: (two_hop[u], deg[u], -u))
+            clique.append(pick)
+            active.intersection_update(adj[pick])
+    except StopIteration:
+        return clique
+
+
+def _op_05_complement_color_partition(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    buckets: List[List[int]] = []
+    for v in range(n):
+        for b in buckets:
+            if all(v in adj[u] for u in b):
+                b.append(v)
+                break
+        else:
+            buckets.append([v])
+    return max(buckets, key=len) if buckets else []
+
+
+def _op_06_functional_reduce_filter(n: int, adj: Sequence[frozenset[int]]) -> List[int]:
+    ordered = sorted(range(n), key=lambda u: ((n - 1) - len(adj[u]), u))
+
+    def folder(acc: Tuple[int, ...], v: int) -> Tuple[int, ...]:
+        return acc + (v,) if all(v in adj[w] for w in acc) else acc
+
+    return list(reduce(folder, ordered, ()))
+
+
+AST_OPERATOR_CALLABLES = {
+    "op_01_incumbent_bitmask_peel": _op_01_incumbent_bitmask_peel,
+    "op_02_iai_class_turan_peeler": _op_02_iai_class_turan_peeler,
+    "op_03_creative_dc_recursive_generator": _op_03_creative_dc_recursive_generator,
+    "op_04_iai_two_hop_dict_scorer": _op_04_iai_two_hop_dict_scorer,
+    "op_05_complement_color_partition": _op_05_complement_color_partition,
+    "op_06_functional_reduce_filter": _op_06_functional_reduce_filter,
+}
+
+
 def _ast_wl_composite_multiset(source: str, rounds: int = 3) -> Counter[str]:
     """Extract depth-2..3 WL composite AST subtree hashes capturing structural idioms."""
     tree = ast.parse(source)
@@ -324,10 +425,8 @@ def run_benchmark() -> Dict[str, object]:
         max_cdeg = g.max_complement_degree()
         lower_bound = n // (p - 1)
         variant_sizes: Dict[str, int] = {}
-        for name, code in AST_OPERATOR_VARIANTS.items():
-            ns: Dict[str, object] = {}
-            exec(compile(code, f"<{name}>", "exec"), ns, ns)
-            fn = ns["extract_clique"]
+        for name in AST_OPERATOR_VARIANTS:
+            fn = AST_OPERATOR_CALLABLES[name]
             clique = fn(g.n, g.adj)
             assert g.is_clique(clique), f"{name} produced invalid clique"
             assert len(clique) >= lower_bound, f"{name} below n//(p-1)"

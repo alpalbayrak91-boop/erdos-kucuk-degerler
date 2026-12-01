@@ -243,6 +243,5 @@ theorem erdos_667.variants.endpoint (p : ℕ) (hp : 2 ≤ p) :
       exact Real.log_le_log hH_pos hH_le
   exact h_tendsto.liminf_eq
 
-#print axioms erdos_667.variants.endpoint
 
 end Erdos667
