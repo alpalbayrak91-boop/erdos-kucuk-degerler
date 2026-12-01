@@ -4,19 +4,19 @@ OEIS Style Sheet kuralı uyarınca `LINKS` satırları **yazar soyadına göre a
 
 ---
 
-## Canlı OEIS Taslak Durumu (26 Kasım 2026 — 3/3 `proposed`)
+## Canlı OEIS Taslak Durumu (1 Aralık 2026 — 1 `approved/published` + 2 `proposed`)
 
 | Dizi | Erdős Problemi | Durum | Editör Yorumu & Yapılacak İşlem |
 |---|---|---|---|
-| **[A400028](https://oeis.org/draft/A400028)** | **#600** (`r=2`, `T(n)`, `n=0..14`) | **`proposed`** (İncelemede) | Jason Yuen (24 Kas) `Szemerédi` aksanlarını düzeltti ve `proposed` kuyruğuna aldı. **Dokunma — yayına hazır.** |
+| **[A400028](https://oeis.org/A400028)** | **#600** (`r=2`, `T(n)`, `n=0..14`) | **`approved / published`** (30 Kasım 2026) | 30 Kasım 2026 tarihinde onaylanarak yayına girdi (`https://oeis.org/A400028`). **Yayında.** |
 | **[A400041](https://oeis.org/draft/A400041)** | **#642** (Hamburger–Szegedy) | **`proposed`** (İncelemede) | Sean A. Irvine alfabetik `LINKS` + Stefano Spezia `CROSSREFS` düzeltmeleri tamamlanıp `proposed` kuyruğuna alındı. **Dokunma — yayına hazır.** |
 | **[A400042](https://oeis.org/draft/A400042)** | **#983** (Erdős–Straus) | **`proposed`** (İncelemede) | Sean A. Irvine alfabetik `LINKS` + Stefano Spezia `CROSSREFS` düzeltmeleri tamamlanıp `proposed` kuyruğuna alındı. **Dokunma — yayına hazır.** |
 
 ---
 
-## Erdős #600 — `r = 3` (`n = 3..12`), `r = 4` (`n = 3..13`), `r = 5` (`n = 3..15`), `r = 6` (`n = 3..15`), `r = 7` (`n = 3..16`), `r = 8` (`n = 3..20`), `r = 9` (`n = 3..18`), `r = 10` (`n = 3..18`), `r = 11` (`n = 3..20`) ve `r = 12` (`n = 3..20`) Yeni OEIS Adayları (1 Aralık 2026)
+## Erdős #600 — `r = 3` (`n = 3..12`) .. `r = 14` (`n = 3..24`) ve Köşegen `s = 6..9` Yeni OEIS Adayları (1 Aralık 2026)
 
-Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `e(n,3)`..`e(n,12)` ve bunların ekstremal `(r-1)`-locally-linear kenar sayıları `M(n,r) = e(n,r) - 1` ile `s=6` (`e(n,n-7)`) ve `s=7` (`e(n,n-8)`) köşegen dizileri için **0 eşleşme** bulunmuştur. Tüm değerler tümleyen çizge dualite teoremi (`t_G(uv) = (n - 2) - (deg_H(u) + deg_H(v) - t_H(uv))`), kapalı komşuluk ayrık birleşim derece yasası (`|N_H(v_0) U N_H(b)| = d_0 + deg_{H[B]}(b)`), `s=3..7` evrensel köşegen kapalı form teoremleri, dal-sınır tam arama (`erdos_600_r3_r4_small_values.py`) ve Pure-Init Lean 4.36.0 (`formal/Erdos600_r3_r4_TopologicalPhaseSoundness.lean`, 60 teorem, `0 sorryAx`) ile doğrulanmıştır.
+Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `e(n,3)`..`e(n,14)` ve bunların ekstremal `(r-1)`-locally-linear kenar sayıları `M(n,r) = e(n,r) - 1` ile `s=6` (`e(n,n-7)`), `s=7` (`e(n,n-8)`), `s=8` (`e(n,n-9)`) ve `s=9` (`e(n,n-10)`) köşegen dizileri için **0 eşleşme** bulunmuştur. Tüm değerler tümleyen çizge dualite teoremi (`t_G(uv) = (n - 2) - (deg_H(u) + deg_H(v) - t_H(uv))`), kapalı komşuluk ayrık birleşim derece yasası (`|N_H(v_0) U N_H(b)| = d_0 + deg_{H[B]}(b)`), `s=3..9` evrensel köşegen kapalı form teoremleri, dal-sınır tam arama (`erdos_600_r3_r4_small_values.py`) ve Pure-Init Lean 4.36.0 (`formal/Erdos600_r3_r4_TopologicalPhaseSoundness.lean`, 70 teorem, `0 sorryAx`) ile doğrulanmıştır.
 
 ### Aday 10 (`Erdős #600`, `r = 3`): `e(n, 3)` (`n = 3..12`)
 ```text
@@ -60,12 +60,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 13 (`Erdős #600`, `r = 6`): `e(n, 6)` (`n = 3..15`)
+### Aday 13 (`Erdős #600`, `r = 6`): `e(n, 6)` (`n = 3..16`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,25,31,37,43,49,57,66,76
+%S A000000 4,7,11,16,22,25,31,37,43,49,57,66,76,82
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 6 triangles.
-%C A000000 Erdos Problem #600 for r = 6. Equivalently, a(n) = M(n, 6) + 1 where M(n, 6) = 3, 6, 10, 15, 21, 24, 30, 36, 42, 48, 56, 65, 75.
+%C A000000 Erdos Problem #600 for r = 6. Equivalently, a(n) = M(n, 6) + 1 where M(n, 6) = 3, 6, 10, 15, 21, 24, 30, 36, 42, 48, 56, 65, 75, 81.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -74,12 +74,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 14 (`Erdős #600`, `r = 7`): `e(n, 7)` (`n = 3..16`)
+### Aday 14 (`Erdős #600`, `r = 7`): `e(n, 7)` (`n = 3..17`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,33,41,46,55,61,67,76,86
+%S A000000 4,7,11,16,22,29,33,41,46,55,61,67,76,86,97
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 7 triangles.
-%C A000000 Erdos Problem #600 for r = 7. Equivalently, a(n) = M(n, 7) + 1 where M(n, 7) = 3, 6, 10, 15, 21, 28, 32, 40, 45, 54, 60, 66, 75, 85.
+%C A000000 Erdos Problem #600 for r = 7. Equivalently, a(n) = M(n, 7) + 1 where M(n, 7) = 3, 6, 10, 15, 21, 28, 32, 40, 45, 54, 60, 66, 75, 85, 96.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -102,12 +102,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 16 (`Erdős #600`, `r = 9`): `e(n, 9)` (`n = 3..18`)
+### Aday 16 (`Erdős #600`, `r = 9`): `e(n, 9)` (`n = 3..19`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,51,61,67,76,85,97,104,113
+%S A000000 4,7,11,16,22,29,37,46,51,61,67,76,85,97,104,113,122
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 9 triangles.
-%C A000000 Erdos Problem #600 for r = 9. Equivalently, a(n) = M(n, 9) + 1 where M(n, 9) = 3, 6, 10, 15, 21, 28, 36, 45, 50, 60, 66, 75, 84, 96, 103, 112.
+%C A000000 Erdos Problem #600 for r = 9. Equivalently, a(n) = M(n, 9) + 1 where M(n, 9) = 3, 6, 10, 15, 21, 28, 36, 45, 50, 60, 66, 75, 84, 96, 103, 112, 121.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -116,12 +116,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 17 (`Erdős #600`, `r = 10`): `e(n, 10)` (`n = 3..18`)
+### Aday 17 (`Erdős #600`, `r = 10`): `e(n, 10)` (`n = 3..20`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,56,61,71,79,91,98,109,119
+%S A000000 4,7,11,16,22,29,37,46,56,61,71,79,91,98,109,119,129,141
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 10 triangles.
-%C A000000 Erdos Problem #600 for r = 10. Equivalently, a(n) = M(n, 10) + 1 where M(n, 10) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 60, 70, 78, 90, 97, 108, 118.
+%C A000000 Erdos Problem #600 for r = 10. Equivalently, a(n) = M(n, 10) + 1 where M(n, 10) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 60, 70, 78, 90, 97, 108, 118, 128, 140.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -130,12 +130,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 18 (`Erdős #600`, `r = 11`): `e(n, 11)` (`n = 3..20`)
+### Aday 18 (`Erdős #600`, `r = 11`): `e(n, 11)` (`n = 3..21`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,56,67,73,85,92,103,113,123,136,151
+%S A000000 4,7,11,16,22,29,37,46,56,67,73,85,92,103,113,123,136,151,159
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 11 triangles.
-%C A000000 Erdos Problem #600 for r = 11. Equivalently, a(n) = M(n, 11) + 1 where M(n, 11) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 72, 84, 91, 102, 112, 122, 135, 150.
+%C A000000 Erdos Problem #600 for r = 11. Equivalently, a(n) = M(n, 11) + 1 where M(n, 11) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 72, 84, 91, 102, 112, 122, 135, 150, 158.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -144,12 +144,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 19 (`Erdős #600`, `r = 12`): `e(n, 12)` (`n = 3..20`)
+### Aday 19 (`Erdős #600`, `r = 12`): `e(n, 12)` (`n = 3..22`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,56,67,79,85,97,106,118,128,140,153
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,85,97,106,118,128,140,153,166,178
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 12 triangles.
-%C A000000 Erdos Problem #600 for r = 12. Equivalently, a(n) = M(n, 12) + 1 where M(n, 12) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 84, 96, 105, 117, 127, 139, 152 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 11 triangles. For n = 3..13, M(n, 12) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 14..20 are 7K_2 (n=14, M=84, an r-insensitivity plateau e(14, 12) = e(14, 11) = 85), 6K_2 + K_3 (n=15, M=96), K_2 + 3K_3 + C_5 (n=16, M=105, realizing the universal s=3 law), 3K_3 + B_8^(10) (n=17, M=117, realizing the Mod-3 s=4 law), K_3 + 2K_4 + B_7^(11) (n=18, M=127, realizing the universal s=5 law), 2K_4 + C_11^(20) (n=19, M=139, realizing the Mod-4 s=6 law m_H(n, s=6) = (3n+7)/2), and K_4 + B_16^(32) (n=20, M=152, where B_16^(32) is a connected 16-vertex 4-regular diamond-free/C_4-free graph with 32 edges, strictly beating the symmetric 4-partite Turan graph 4K_5 = K_{5,5,5,5} of 150 edges by 2 edges and matching the closed-neighborhood partition lower bound m_H = 38).
+%C A000000 Erdos Problem #600 for r = 12. Equivalently, a(n) = M(n, 12) + 1 where M(n, 12) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 84, 96, 105, 117, 127, 139, 152, 165, 177.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -158,12 +158,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 20 (`Erdős #600`, `r = 13`): `e(n, 13)` (`n = 3..22`)
+### Aday 20 (`Erdős #600`, `r = 13`): `e(n, 13)` (`n = 3..23`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,99,113,121,136,145,161,171,182
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,99,113,121,136,145,161,171,182,199
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 13 triangles.
-%C A000000 Erdos Problem #600 for r = 13. Equivalently, a(n) = M(n, 13) + 1 where M(n, 13) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 98, 112, 120, 135, 144, 160, 170, 181. For n = 3..14, M(n, 13) = C(n, 2) (K_n). For n = 15..22, extremal complements realize the universal s=1..8 diagonal laws, including K_3 + GP(8,3) at n=19 (M=144), K_4 + B_17^(34) at n=21 (M=170 > 165 Turan-4), and 2K_5 + 2K_6 at n=22 (M=181).
+%C A000000 Erdos Problem #600 for r = 13. Equivalently, a(n) = M(n, 13) + 1 where M(n, 13) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 98, 112, 120, 135, 144, 160, 170, 181, 198.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -172,16 +172,44 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 21 (`Erdős #600`, Köşegen `s = 8`): `e(n, n - 9)` (`n = 12..22`)
+### Aday 21 (`Erdős #600`, Köşegen `s = 8`): `e(n, n - 9)` (`n = 12..23`)
 ```text
 %I A000000
-%S A000000 37,46,61,76,86,98,113,129,151,166,182
+%S A000000 37,46,61,76,86,98,113,129,151,166,182,202
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 9 triangles.
-%C A000000 Erdos Problem #600 along the diagonal r = n - 9 (complement neighborhood-union threshold s = 8). Satisfies the universal Mod-5 periodic closed form a(n) = C(n, 2) - 2*n - c(n mod 5) + 1 for all n >= 15 (n not in {17, 18}) where c(0..4) = [0, 3, 6, 6, 5]; at n = 19 (r = 10), H = K_5 + C_14^(33) (Twin-K4 Core-Bridge block of 33 edges) achieves M(19, 10) = 128, a(19) = 129, beating the 3-partite Turan bound 120 by 8 edges.
+%C A000000 Erdos Problem #600 along the diagonal r = n - 9 (complement neighborhood-union threshold s = 8). Satisfies the universal Mod-5 periodic closed form a(n) = C(n, 2) - 2*n - c(n mod 5) + 1 for all n >= 15 (n not in {17, 18}) where c(0..4) = [0, 3, 6, 6, 5]; at n = 23 (r = 14), H = K_5 + B_18^(42) (Octahedron-Core 3-Lobe block of 42 edges) achieves M(23, 14) = 201, a(23) = 202, beating 3K_6 + K_5 (198) by 3 edges.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
 %K A000000 nonn,more,hard
 %O A000000 12,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
+
+### Aday 22 (`Erdős #600`, `r = 14`): `e(n, 14)` (`n = 3..24`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,106,113,127,137,151,162,177,190,202,217
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 14 triangles.
+%C A000000 Erdos Problem #600 for r = 14. Equivalently, a(n) = M(n, 14) + 1 where M(n, 14) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 112, 126, 136, 150, 161, 176, 189, 201, 216. For n = 3..15, M(n, 14) = C(n, 2) (K_n). For n = 16..24, extremal complements realize the universal s=1..9 diagonal laws: 8K_2 (n=16, M=112, plateau e(16,14)=e(16,13)=113), 7K_2 + K_3 (n=17, M=126), K_2 + 2K_3 + 2C_5 (n=18, M=136), 5K_3 + K_4 (n=19, M=150), K_3 + Petersen_10 + B_7^(11) (n=20, M=161), 4K_4 + K_5 (n=21, M=176), K_4 + B_18^(36) (n=22, M=189 > 181 Turan-4), K_5 + B_18^(42) (n=23, M=201 > 198 3K_6 + K_5), and K_5 + B_19^(50) or 4K_6 (n=24, M=216).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
+
+### Aday 23 (`Erdős #600`, Köşegen `s = 9`): `e(n, n - 10)` (`n = 13..24`)
+```text
+%I A000000
+%S A000000 40,54,67,82,97,109,122,141,159,178,199,217
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 10 triangles.
+%C A000000 Erdos Problem #600 along the diagonal r = n - 10 (complement neighborhood-union threshold s = 9). Equivalently, a(n) = M(n, n - 10) + 1 where M(n, n - 10) = 39, 53, 66, 81, 96, 108, 121, 140, 158, 177, 198, 216. For all n >= 16 (n not in {18, 19}), the minimum complement edge count with d_0 = 4 (A = K_5, b = n - 5) satisfies the universal Mod-6 periodic closed form m_H(n, s=9) = (5*n - 5 + Q(n mod 6))/2 where Q(0..5) = [5, 8, 5, 4, 3, 0] (with small exceptions m_H = [39, 38, 39, 45, 50] at n in {13, 14, 15, 18, 19}). At n = 21 (r = 11), the 5-Vertex Clique-Partition Gap Lemma rules out t_B(u) = 5 on b = 16, forcing Q >= 4 and H = K_5 + B_16^(42) (M(21, 11) = 158, a(21) = 159, beating 3K_7 = 147 by 11 edges).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 13,1
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
