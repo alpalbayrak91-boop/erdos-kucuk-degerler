@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+import unittest
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -128,3 +129,32 @@ def test_invalid_inputs_and_zero_chr36() -> None:
         assert ok
     for p in (ROOT_DIR / "erdos_600_r3_r4_small_values.py", Path(__file__).resolve()):
         assert chr(36) not in p.read_text(encoding="utf-8")
+
+class TestErdos600SmallValues(unittest.TestCase):
+    def test_r3_exact_3_to_12_and_surface_transitions(self) -> None:
+        test_erdos600_r3_exact_3_to_12_and_surface_transitions()
+
+    def test_r4_exact_3_to_13_and_cubic_join_law(self) -> None:
+        test_erdos600_r4_exact_3_to_13_and_cubic_join_law()
+
+    def test_r5_exact_3_to_15_and_complement_duality(self) -> None:
+        test_erdos600_r5_exact_3_to_15_and_complement_duality()
+
+    def test_r6_exact_3_to_15_and_turan_peaks(self) -> None:
+        test_erdos600_r6_exact_3_to_15_and_turan_peaks()
+
+    def test_r7_exact_3_to_16_and_n15_plateau(self) -> None:
+        test_erdos600_r7_exact_3_to_16_and_n15_plateau()
+
+    def test_r8_exact_3_to_20_and_closed_neighborhood_partition(self) -> None:
+        test_erdos600_r8_exact_3_to_20_and_closed_neighborhood_partition()
+
+    def test_r9_exact_3_to_18_and_parity_switch_phenomenon(self) -> None:
+        test_erdos600_r9_exact_3_to_18_and_parity_switch_phenomenon()
+
+    def test_invalid_inputs_and_zero_chr36(self) -> None:
+        test_invalid_inputs_and_zero_chr36()
+
+
+if __name__ == "__main__":
+    unittest.main()
