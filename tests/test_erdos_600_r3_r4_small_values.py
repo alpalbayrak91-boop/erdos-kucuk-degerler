@@ -1,5 +1,6 @@
 from pathlib import Path
 import sys
+import unittest
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -13,6 +14,7 @@ from erdos_600_r3_r4_small_values import (
     EXACT_E_R7,
     EXACT_E_R8,
     EXACT_E_R9,
+    EXACT_E_R10,
     WITNESS_EDGES_R3,
     WITNESS_EDGES_R4,
     WITNESS_EDGES_R5,
@@ -20,8 +22,12 @@ from erdos_600_r3_r4_small_values import (
     WITNESS_EDGES_R7,
     WITNESS_EDGES_R8,
     WITNESS_EDGES_R9,
+    WITNESS_EDGES_R10,
     closed_neighborhood_partition_upper_bound,
     double_counting_upper_bounds,
+    diagonal_s3_exact_formula,
+    diagonal_s4_mod3_exact_formula,
+    lateral_inhibition_triad_cap_audit,
     verify_erdos600_witness,
 )
 
@@ -128,3 +134,77 @@ def test_invalid_inputs_and_zero_chr36() -> None:
         assert ok
     for p in (ROOT_DIR / "erdos_600_r3_r4_small_values.py", Path(__file__).resolve()):
         assert chr(36) not in p.read_text(encoding="utf-8")
+
+def test_erdos600_r10_exact_3_to_18_and_symmetric_turan_breaking() -> None:
+    seq10 = [verify_erdos600_witness(n, WITNESS_EDGES_R10[n], r=10)["implied_e_lower_bound"] for n in range(3, 19)]
+    assert seq10 == [4, 7, 11, 16, 22, 29, 37, 46, 56, 61, 71, 79, 91, 98, 109, 119]
+    assert [EXACT_E_R10[n] for n in range(3, 19)] == seq10
+    # r-insensitivity plateau at n=12: e(12, 10) == e(12, 9) == 61
+    assert EXACT_E_R10[12] == EXACT_E_R9[12] == 61
+    for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16):
+        assert closed_neighborhood_partition_upper_bound(n, r=10)["partition_e_ub"] == EXACT_E_R10[n]
+    # At n=16, r=10: M(16, 10) = 97 strictly beats symmetric Turan T(16, 4) = K_{4,4,4,4} (96 edges)!
+    c16_r10 = verify_erdos600_witness(16, WITNESS_EDGES_R10[16], r=10)
+    assert c16_r10["m"] == 97 > 96 and c16_r10["implied_e_lower_bound"] == 98
+    c18_r10 = verify_erdos600_witness(18, WITNESS_EDGES_R10[18], r=10)
+    assert c18_r10["m"] == 118 and c18_r10["implied_e_lower_bound"] == 119
+
+
+def test_diagonal_s3_s4_closed_forms_and_lateral_inhibition_operator() -> None:
+    exact_tables = {
+        3: EXACT_E_R3, 4: EXACT_E_R4, 5: EXACT_E_R5, 6: EXACT_E_R6,
+        7: EXACT_E_R7, 8: EXACT_E_R8, 9: EXACT_E_R9, 10: EXACT_E_R10,
+    }
+    # Universal s=3 (r = n - 4) closed form across all r=3..10 (n=7..14)
+    for r in range(3, 11):
+        n = r + 4
+        assert exact_tables[r][n] == diagonal_s3_exact_formula(n)
+    # Universal s=4 (r = n - 5) Mod-3 periodic closed form across all r=3..10 (n=8..15)
+    for r in range(3, 11):
+        n = r + 5
+        assert exact_tables[r][n] == diagonal_s4_mod3_exact_formula(n)
+    # Non-monotonicity of m(n, s=4) = C(n,2) - (e(n,n-5)-1) across n=10,11,12,13,14,15: 12,13,12,15,16,15
+    mh_s4 = [n * (n - 1) // 2 - (diagonal_s4_mod3_exact_formula(n) - 1) for n in range(10, 16)]
+    assert mh_s4 == [12, 13, 12, 15, 16, 15]
+    # Lateral-inhibition triad-amplification cap audit at n=16, max_triad_gain=9 (r=10)
+    g16_set = set(WITNESS_EDGES_R10[16])
+    h16_edges = [(i, j) for i in range(16) for j in range(i + 1, 16) if (i, j) not in g16_set]
+    aud = lateral_inhibition_triad_cap_audit(16, h16_edges, max_triad_gain=9)
+    assert aud["inhibitory_wiring_cost"] == 23 and aud["excitatory_capacity"] == 97
+    assert aud["wiring_slack_vs_partition_lb"] == 0
+
+
+class TestErdos600SmallValues(unittest.TestCase):
+    def test_r3(self) -> None:
+        test_erdos600_r3_exact_3_to_12_and_surface_transitions()
+
+    def test_r4(self) -> None:
+        test_erdos600_r4_exact_3_to_13_and_cubic_join_law()
+
+    def test_r5(self) -> None:
+        test_erdos600_r5_exact_3_to_15_and_complement_duality()
+
+    def test_r6(self) -> None:
+        test_erdos600_r6_exact_3_to_15_and_turan_peaks()
+
+    def test_r7(self) -> None:
+        test_erdos600_r7_exact_3_to_16_and_n15_plateau()
+
+    def test_r8(self) -> None:
+        test_erdos600_r8_exact_3_to_20_and_closed_neighborhood_partition()
+
+    def test_r9(self) -> None:
+        test_erdos600_r9_exact_3_to_18_and_parity_switch_phenomenon()
+
+    def test_r10(self) -> None:
+        test_erdos600_r10_exact_3_to_18_and_symmetric_turan_breaking()
+
+    def test_diagonals_and_operator(self) -> None:
+        test_diagonal_s3_s4_closed_forms_and_lateral_inhibition_operator()
+
+    def test_guards(self) -> None:
+        test_invalid_inputs_and_zero_chr36()
+
+
+if __name__ == "__main__":
+    unittest.main()

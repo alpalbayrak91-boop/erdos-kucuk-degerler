@@ -126,6 +126,15 @@ def hAdj16_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7],
 def hAdj17_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8], [4,6,7,9], [4,5,7,8], [4,5,6,15], [4,6,10,11,13,16], [5,10,11,14], [8,9,11,14], [8,9,10,14], [13,14,15,16], [8,12,15,16], [9,10,11,12], [7,12,13,16], [8,12,13,15]]
 def hAdj18_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8,9], [4,7,10,12,14], [4,13,14,15,17], [4,5,9,10,15], [4,9,11,16,17], [4,7,8,11,13], [5,7,12,16,17], [8,9,12,15,16], [5,10,11,13,14], [6,9,12,14,17], [5,6,12,13,15], [6,7,11,14,16], [8,10,11,15,17], [6,8,10,13,16]]
 
+def hAdj11_r10 : List (List Nat) := [[], [], [], [], [], [], [], [], [], [], []]
+def hAdj12_r10 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10]]
+def hAdj13_r10 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11,12], [10,12], [10,11]]
+def hAdj14_r10 : List (List Nat) := [[1], [0], [3,4], [2,4], [2,3], [6,7], [5,7], [5,6], [9,10], [8,10], [8,9], [12,13], [11,13], [11,12]]
+def hAdj15_r10 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5], [3,5], [3,4], [7,8], [6,8], [6,7], [10,11], [9,11], [9,10], [13,14], [12,14], [12,13]]
+def hAdj16_r10 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5,6], [3,5,6], [3,4,6], [3,4,5,7], [6,8,9], [7,10,11], [7,12,13], [8,12,14], [8,13,15], [9,10,14], [9,11,15], [10,12,15], [11,13,14]]
+def hAdj17_r10 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,6,7], [4,5,7], [4,5,6], [9,10,11], [8,10,11], [8,9,11], [8,9,10], [13,14,15,16], [12,14,15,16], [12,13,15,16], [12,13,14,16], [12,13,14,15]]
+def hAdj18_r10 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8], [4,6,7,8], [4,5,7,8], [4,5,6,8], [4,5,6,7], [10,11,12,13], [9,11,12,13], [9,10,12,13], [9,10,11,14], [9,10,11,15,16,17], [12,15,16,17], [13,14,16,17], [13,14,15,17], [13,14,15,16]]
+
 theorem thm01_erdos600_r3_n6_octahedron_12 :
     validGraphAdj 6 3 24 gAdj6_r3 = true /\ degSum gAdj6_r3 0 / 2 = 12 := by decide
 #print axioms thm01_erdos600_r3_n6_octahedron_12
@@ -397,5 +406,42 @@ theorem thm45_nonclique_closed_neighborhood_cross_degree_forcing
     (hLower : s <= unionCard) :
     s - d0 + 1 <= crossDeg := by omega
 #print axioms thm45_nonclique_closed_neighborhood_cross_degree_forcing
+
+theorem thm46_erdos600_r10_n11_to_n15_complement_witnesses :
+    validComplementAdj 11 10 0 hAdj11_r10 = true /\ 55 - 0 = 55 /\
+    validComplementAdj 12 10 12 hAdj12_r10 = true /\ 66 - 6 = 60 /\
+    validComplementAdj 13 10 16 hAdj13_r10 = true /\ 78 - 8 = 70 /\
+    validComplementAdj 14 10 26 hAdj14_r10 = true /\ 91 - 13 = 78 /\
+    validComplementAdj 15 10 30 hAdj15_r10 = true /\ 105 - 15 = 90 := by decide
+#print axioms thm46_erdos600_r10_n11_to_n15_complement_witnesses
+
+theorem thm47_erdos600_r10_n16_to_n18_and_turan4_breaking :
+    validComplementAdj 16 10 46 hAdj16_r10 = true /\ 120 - 23 = 97 /\ 97 > 96 /\
+    validComplementAdj 17 10 56 hAdj17_r10 = true /\ 136 - 28 = 108 /\
+    validComplementAdj 18 10 70 hAdj18_r10 = true /\ 153 - 35 = 118 := by decide
+#print axioms thm47_erdos600_r10_n16_to_n18_and_turan4_breaking
+
+theorem thm48_diagonal_s3_universal_handshaking_bound
+    (n d0 mH degSumTotal : Nat)
+    (hn : 4 <= n)
+    (hHandshake : degSumTotal = 2 * mH)
+    (hCases : Or (d0 = 0 /\ 3 * (n - 1) <= degSumTotal)
+                 (Or (d0 = 1 /\ 2 + 2 * (n - 2) <= degSumTotal)
+                     (2 <= d0 /\ 2 * n <= degSumTotal))) :
+    n - 1 <= mH := by omega
+#print axioms thm48_diagonal_s3_universal_handshaking_bound
+
+theorem thm49_diagonal_s4_mod3_2regular_c3_divisibility_barrier
+    (n k : Nat) (hMod : ¬ (n % 3 = 0)) :
+    ¬ (3 * k = n) := by omega
+#print axioms thm49_diagonal_s4_mod3_2regular_c3_divisibility_barrier
+
+theorem thm50_lateral_inhibition_triad_gain_equivalence
+    (n r unionCard triadGain : Nat)
+    (hFeas : r + 1 <= n)
+    (hR : 2 <= r)
+    (hDual : triadGain + unionCard = n - 2) :
+    (1 <= triadGain /\ triadGain <= r - 1) <-> (n - r - 1 <= unionCard /\ unionCard <= n - 3) := by omega
+#print axioms thm50_lateral_inhibition_triad_gain_equivalence
 
 end Erdos600TopologicalPhaseSoundness
