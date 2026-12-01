@@ -210,12 +210,13 @@ void verify(const string& name, int n, const vector<vector<int>>& adj) {
     cout << "[ZERO-TRUST FULL-SPECTRUM PASS] " << name << ": |V|=" << n
          << ", gadgets=" << nb << " (" << h7 << " H7 + " << h15 << " H15), "
          << "contracted_girth=" << girth << ", base_cycles<=21=" << cyc21
-         << ", min_expanded_cycle_len=" << min_lift << " >= 65 => C_{2^m}=0 FOR ALL m>=2! ("
+         << ", min_expanded_cycle_len=" << min_lift << " >= 65 => no cycle of length 4, 8, 16, 32, 64 ("
          << fixed << setprecision(3) << dt << "s)" << endl;
 }
 
-int main() {
-    string d = "/home/alp/workspace/alplab-2026-frontier-math/release_v210";
+int main(int argc, char** argv) {
+    // directory holding G8546_f6_record.g6 and G8604_f6_S31.adj (default: current directory)
+    string d = argc > 1 ? argv[1] : ".";
     auto [n1, a1] = read_g6(d + "/G8546_f6_record.g6");
     verify("G8546_f6_record.g6", n1, a1);
     auto [n2, a2] = read_adj(d + "/G8604_f6_S31.adj");
