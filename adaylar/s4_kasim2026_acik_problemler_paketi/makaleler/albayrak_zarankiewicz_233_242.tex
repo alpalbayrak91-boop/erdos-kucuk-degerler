@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true]{hyperref}
+
+\definecolor{primary}{RGB}{20,58,120}
+\hypersetup{linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Improved Upper Bounds $z(23,24;3,3)\le 233$ and $z(24,24;3,3)\le 242$\\and Non-Abelian Dicyclic Extremal Matrices\\for the $K_{3,3}$ Zarankiewicz Problem}}
+\author{Alp Albayrak\\
+\small Istanbul, T\"urkiye \;\textperiodcentered\; \texttt{alpalbayrak91@gmail.com}\\
+\small ORCID: \href{https://orcid.org/0009-0008-9737-4477}{\texttt{0009-0008-9737-4477}}}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $z(m,n;3,3)$ denote the maximum number of ones in an $m\times n$ binary matrix containing no $3\times 3$ all-ones submatrix. Following the recent determination of $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ by Davies (\href{https://hexagonmath.org/2611.01224v1}{Hexagon 2611.01224v1}, November 2026), the next open rectangular and square cases stood at $230\le z(23,24;3,3)\le 234$ and $240\le z(24,24;3,3)\le 243$. We exclude weight $234$ on $23\times 24$, proving
+\[
+230\;\le\; z(23,24;3,3)\;\le\; 233 \qquad\text{and}\qquad 240\;\le\; z(24,24;3,3)\;\le\; 242.
+\]
+Our proof introduces two structural ingredients that avoid blow-up in $23$-block completion searches: first, an elementary $(1,1)$-deletion zero-block lemma showing that in any $234$-one $23\times 24$ $K_{3,3}$-free matrix $M$, the submatrix $M[R_9\times C_9]$ on degree-$9$ rows and degree-$9$ columns vanishes identically; second, transposed column-side line-marking restricted to subsets containing at most three degree-$9$ rows, where row-degree sum capacity ($3\cdot 9+3\cdot 10=57>56$) rules out size-$6$ column overlaps a priori. Together with $2{,}623$ row-side and $789$ column-side canonical projection exclusions, integer degree-incidence constraints refute all $456$ nine-line count pairs $(a,b)$. On the constructive side, we classify all $K_{3,3}$-free group matrices of weight $240$ over groups of order $24$, discovering three new non-isomorphic extremal matrices beyond Davies's cyclic $C_{24}$ construction: two self-transpose classes over $C_{12}\times C_2$ and a non-self-transpose pair over the non-abelian dicyclic group $\mathrm{Dic}_6$ that shares the exact $2$-wise and $3$-wise line-overlap multisets of a $C_{12}\times C_2$ class. All new matrices and finite arithmetic reductions are verified in C++20/\texttt{nauty} and the \texttt{Lean 4.36.0} kernel (\texttt{--trust=0}).
+\end{abstract}
+
+\section{Introduction}
+
+The Zarankiewicz number $z(m,n;s,t)$ is the maximum number of ones in an $m\times n$ $\{0,1\}$-matrix with no $s\times t$ submatrix of all ones. For $s=t=3$, exact values up to order $16$ were compiled by Collins, Riasanovsky, Wallace, and Radziszowski~\cite{CRWR2016} and extended across intermediate slices in 2026~\cite{Wei2026,Afrasyab2026,Hou2026}. Most recently, Davies~\cite{Davies2026} determined all square and near-square values through order $23$, proving in particular
+\[
+\begin{gathered}
+z(21,22;3,3)=201,\qquad z(21,23;3,3)=208,\qquad z(22,22;3,3)=210,\\
+z(22,23;3,3)=216,\qquad z(23,23;3,3)=225.
+\end{gathered}
+\]
+At order $24$, translating $\{0,1,2,3,5,8,11,13,17,18\}$ in $\mathbb{Z}/24\mathbb{Z}$ gives a $240$-one $K_{3,3}$-free $24\times 24$ matrix (and $230$ ones on $23\times 24$ after deleting a row), while column deletion from $z(23,23;3,3)=225$ yields $z(23,24;3,3)\le\lfloor 24\cdot 225/23\rfloor=234$, and Davies's Proposition~7 gives
+\begin{equation}\label{eq:davies_sq}
+z(24,24;3,3) \;\le\; \max\bigl\{240,\; z(23,24;3,3)+9\bigr\} \;\le\; 243.
+\end{equation}
+Whether a $234$-one $23\times 24$ $K_{3,3}$-free matrix exists (extending some extremal $225$-one $23\times 23$ square distinct from the stored witness of~\cite{DaviesCode}) was left open in~\cite[Section~5]{Davies2026}.
+
+In this note we resolve weight $234$ on $23\times 24$ in the negative and classify all order-$24$ Cayley constructions at weight $240$.
+
+\begin{theorem}\label{thm:main_ub}
+$z(23,24;3,3)\le 233$, and consequently $z(24,24;3,3)\le 242$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main_dic6}
+Across all $15$ isomorphism types of groups $G$ of order $24$:
+\begin{enumerate}
+\item No subset $S\subseteq G$ of size $|S|=11$ yields a $K_{3,3}$-free group matrix $(1_{g^{-1}h\in S})_{g,h\in G}$ of weight $264$.
+\item At $|S|=10$ (weight $240$), $K_{3,3}$-free group matrices exist over $C_{24}$, $C_{12}\times C_2$, $S_4$, $\mathrm{Dic}_6$, $Q_8\times C_3$, and $\mathrm{SL}(2,3)$, and over none of the remaining nine groups. Up to row/column permutations, they partition into exactly five oriented isomorphism classes ($4$ classes up to transposition): Davies's cyclic matrix $\mathtt{W1}$ ($C_{24}$), two new self-transpose classes $\mathtt{W2}$ ($C_{12}\times C_2$ and $S_4$) and $\mathtt{W3}$ ($C_{12}\times C_2$), and a non-self-transpose pair $\{\mathtt{W4},\mathtt{W4}^T\}$ ($\mathrm{Dic}_6$, $Q_8\times C_3$, and $\mathrm{SL}(2,3)$). Moreover, $\mathtt{W2}$ and $\mathtt{W4}$ have identical $2$-wise and $3$-wise row and column intersection multisets despite having non-isomorphic bipartite Levi graphs.
+\item Over all five groups of order $12$ ($C_{12}$, $C_6\times C_2$, $D_6$, $\mathrm{Dic}_3$, $A_4$), no two-orbit block matrix of profile $(9^{12},11^{12})$ attains weight $231$ on $23\times 24$.
+\end{enumerate}
+\end{theorem}
+
+\section{Degree Restrictions and the Zero-Block Lemma at Weight 234}
+
+Throughout this section, assume for contradiction that $M=(M_{ij})$ is a $23\times 24$ $\{0,1\}$-matrix of total weight $234$ with no $3\times 3$ all-ones submatrix. Write $r_i = \sum_{j=0}^{23} M_{ij}$ ($0\le i<23$) for the row degrees and $c_j = \sum_{i=0}^{22} M_{ij}$ ($0\le j<24$) for the column degrees. A line of degree $d$ is called a \emph{$d$-row} or \emph{$d$-column}; rows and columns of degree $\ge 10$ are called \emph{high}, and those of degree $\ge 11$ are called \emph{long}. Set
+\[
+R_9 := \{i : r_i = 9\},\quad a := |R_9|,\qquad C_9 := \{j : c_j = 9\},\quad b := |C_9|.
+\]
+
+\begin{lemma}[Minimum degrees and $(1,1)$-Deletion Zero-Block Lemma]\label{lem:zeroblock}
+In any $234$-one $23\times 24$ $K_{3,3}$-free matrix $M$:
+\begin{enumerate}
+\item $z(22,24;3,3)\le 225$, and hence $r_i\ge 9$ for all $i$ and $c_j\ge 9$ for all $j$, with $9\le r_i\le 16$, $9\le c_j\le 17$, and $b = 6 + \sum_{j\notin C_9}(c_j-10)\ge 6$.
+\item \textbf{Zero-Block Property}: $M_{ij}=0$ for every $i\in R_9$ and $j\in C_9$ ($M[R_9\times C_9]\equiv 0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Deleting each of the $24$ columns of a $22\times 24$ $K_{3,3}$-free matrix $N$ retains every entry $23$ times and leaves $22\times 23$ matrices of weight at most $z(22,23;3,3)=216$, so $23\,|N|\le 24\cdot 216=5184$, giving $z(22,24;3,3)\le\lfloor 5184/23\rfloor=225$. Deleting a row or column of $M$ therefore forces $234-r_i\le 225$ and $234-c_j\le z(23,23;3,3)=225$, so $r_i\ge 9$ and $c_j\ge 9$. Since $\sum_{j=0}^{23}(c_j-10)=234-240=-6$, we obtain $b - \sum_{j\notin C_9}(c_j-10)=6$, so $b\ge 6$. Seven shared columns of two rows would require $\ge 7\cdot 9=63$ ones against capacity $2\cdot 7+2\cdot 21=56$, so pairwise row overlaps are at most $6$ and $8r_i\le 22\cdot 6\implies r_i\le 16$; similarly pairwise column overlaps are at most $6$ ($63 > 14+2\cdot 22=58$) and $8c_j\le 23\cdot 6\implies c_j\le 17$.
+
+For~(2), if $r_i=9$, $c_j=9$, and $M_{ij}=1$, deleting row $i$ and column $j$ removes $r_i+c_j-M_{ij}=9+9-1=17$ ones, leaving a $22\times 23$ $K_{3,3}$-free submatrix of weight $234-17=217 > z(22,23;3,3)=216$, a contradiction.
+\end{proof}
+
+\section{Row-Side and Zero-6-Block Transposed Projections}
+
+Recall Davies's line-marking framework~\cite[Lemma~2]{Davies2026}: marking $p$ entries in the support one row restricts the remaining $22$ rows to a multiset of $22$ blocks on $p$ points whose pairwise intersections have size at most $2$, with point $j$ having load $c_j-1\ge 8$. Two rows sharing $u$ columns satisfy $\sum_{j\in U} c_j \le 2u + 2(23-2) = 2u+42$; for $u=6$ this upper bound is $54$, so a $6$-point block can occur on a row mark only if all six of its columns are $9$-columns.
+
+On the transposed $24\times 23$ matrix $M^T$ (marking $p$ rows inside one column $j_0$ and viewing the remaining $23$ columns as $23$ blocks on $p$ points, where point $i$ has load $r_i-1\ge 8$), there is an important capacity asymmetry: two columns sharing $u=6$ rows satisfy
+\begin{equation}\label{eq:cap56}
+\sum_{i\in S_6} r_i \;\le\; 2\cdot 6 + 2(24-2) \;=\; 56.
+\end{equation}
+If $a\ge 4$ and a column mark contains four $9$-rows and two $10$-rows, those six rows have degree sum $4\cdot 9+2\cdot 10=56$, which is \emph{not} ruled out by~\eqref{eq:cap56}. Our key observation is to restrict transposed marks exclusively to subsets $S$ containing \emph{at most three $9$-rows}: any $6$-subset of $S$ then contains at least three high rows ($r_i\ge 10$), forcing
+\[
+\sum_{i\in S_6} r_i \;\ge\; 3\cdot 9 + 3\cdot 10 \;=\; 57 \;>\; 56,
+\]
+so \textbf{no block of size $\ge 6$ can exist on $S$}. Consequently, Davies's canonical size-$\le 5$ block enumerator (\texttt{fives.cpp}, \texttt{ten\_points.cpp}) and border completion engine (\texttt{borders.cpp}, extended to $n=23$ blocks in $32$-bit masks) apply without loss of generality!
+
+\begin{lemma}[Certified Line-Marking Exclusions at Weight 234]\label{lem:marks}
+Define the column score $W_j := \sum_{i=0}^{22} M_{ij}(r_i-9)$. Exhaustive canonical enumeration with \texttt{nauty} and completion testing at weight $234$ yield zero completions across all six cases in Table~\ref{tab:marks}, establishing:
+\begin{enumerate}
+\item[(R1)] Every long row ($r_i\ge 11$) meets at most $5$ high columns ($c_j\ge 10$); if it meets exactly $5$ high columns, all $5$ have $c_j=10$.
+\item[(R2)] Every high row ($r_i\ge 10$) meeting at least $5$ high columns satisfies $\sum_{j\notin C_9} M_{ij}(c_j-9)\le 8$.
+\item[(T1)] Every $9$-column ($j\in C_9$) satisfies $W_j \le 13$.
+\item[(T2)] Every high column ($c_j\ge 10$) meeting $h_j\in\{7,8,9,10\}$ high rows satisfies $W_j\le 12$.
+\item[(T3)] Every long column ($c_j\ge 11$) meets at most $9$ high rows ($h_j\le 9$, hence at least $c_j-9$ nine-rows), and if $h_j\in\{8,9\}$ then $W_j\le 9$.
+\end{enumerate}
+\end{lemma}
+
+\begin{table}[!htbp]
+\centering
+\caption{Canonical projection and border-completion counts at weight $234$ on $23\times 24$.}
+\label{tab:marks}
+\vspace{4pt}
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l c l r r X@{}}
+\toprule
+\textbf{Case} & \textbf{$(p,\text{blocks})$} & \textbf{Load Floor / Sum} & \textbf{Projections} & \textbf{Completions} & \textbf{Structural Consequence} \\
+\midrule
+Row (R1a) & $(11, 22)$ & $\ge 8$, sum $\ge 94$, $c_8\le 5$ & $389$ & $0$ & $r_i\ge 11 \implies \le 5$ high cols \\
+Row (R1b) & $(11, 22)$ & $\ge 8$, sum $\ge 94$, $c_8 = 6$ & $844$ & $0$ & $5$ high cols on $r_i\ge 11$ all $=10$ \\
+Row (R2)  & $(10, 22)$ & $\ge 8$, sum $\ge 89$, $c_8\le 5$ & $1{,}390$ & $0$ & $\ge 5$ high cols $\implies$ col-excess $\le 8$ \\
+Col (T1)  & $(9, 23)$  & $\ge 9$, sum $\ge 86$ ($c_8=0$) & $276$ & $0$ & $c_j=9 \implies W_j\le 13$ \\
+Col (T2)  & $(10, 23)$ & $\ge 8$, sum $\ge 93$, $c_8\le 3$ & $24$ & $0$ & $c_j\ge 10, h_j\in[7,10]\implies W_j\le 12$ \\
+Col (T3)  & $(11, 23)$ & $\ge 8$, sum $\ge 98$, $c_8\le 3$ & $489$ ($1{,}193$ raw) & $0$ & $c_j\ge 11\implies h_j\le 9$; $h_j\ge 8\implies W_j\le 9$ \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{proof}[Proof of Lemma~\ref{lem:marks} and Theorem~\ref{thm:main_ub}]
+In~(R1a)--(R2) and (T2)--(T3), every filtered projection is verified to admit no $8$-clique of pairwise $\le 1$-intersecting blocks, so no further line of degree $\ge 9$ can pass through the marked line outside the $p$ marked points; \texttt{borders} / \texttt{borders24} with \texttt{inside} mode is therefore exhaustive. For~(T1), Lemma~\ref{lem:zeroblock}(2) gives $M[R_9\times C_9]\equiv 0$, so a $9$-column meets zero $9$-rows (every marked point has load $r_i-1\ge 9$, precluding $6$-blocks since $6\cdot 10=60>56$) and marks the entire column support; $W_j\ge 14$ gives load sum $9\cdot 8+W_j\ge 86$, yielding $276$ projections and $0$ completions. For~(T2), if $7\le h_j\le 10$, the $10$ heaviest rows in column $j$ contain all $h_j$ high rows (since high rows have $r_i-9\ge 1$ while $9$-rows have $r_i-9=0$) and $10-h_j\le 3$ nine-rows, so $W_j\ge 13$ gives load sum $80+W_j\ge 93$ ($24$ projections, $0$ completions). For~(T3), if $c_j\ge 11$ met $\ge 10$ high rows, choosing $10$ high rows and $1$ other row in column $j$ would give $c_8\le 1\le 3$ and load sum $\ge 10\cdot 9+8=98$ ($489$ projections, $0$ completions); hence $h_j\le 9$, and for $h_j\in\{8,9\}$ the $11$ heaviest rows contain all $h_j$ high rows plus $11-h_j\le 3$ nine-rows, forcing $W_j\le 9$.
+
+Finally, for each of the $456$ pairs $(a,b)\in\{0,\dots,23\}\times\{6,\dots,24\}$, we impose Lemma~\ref{lem:zeroblock}, (R1)--(R2), (T1)--(T3), the $K_{3,3}$ and pairwise overlap bounds on $R_{\ge 10}\times C_9$ ($\sum_{i\ge a}\binom{u_i}{3}\le 2\binom{b}{3}$, $\sum_{i\ge a}\binom{u_i}{2}\le 5\binom{b}{2}$ since $6\cdot 10>56$, and $\sum_{i\ge a}u_i(r_i-9)\le 13b$), and on $R\times C_{\ge 10}$ ($\sum_{j\in\mathrm{supp}(r_{i_1})\cap\mathrm{supp}(r_{i_2})\setminus C_9}(c_j-2)\le 42$). Arithmetic bounds $b\cdot 9+(24-b)\max(10,9+a)\ge 234$ and $a\cdot 9+(23-a)\max(10,5+b)\ge 234$ together with fixed degree-partition CP-SAT checks eliminate $446$ degree-partition pairs in under $1\text{s}$ each and certify the remaining $10$ degree pairs (all at $a\in\{2,3\}, b\in\{9,10,11\}$) \texttt{INFEASIBLE}. Thus $z(23,24;3,3)\le 233$, and~\eqref{eq:davies_sq} yields $z(24,24;3,3)\le 242$.
+\end{proof}
+
+\section{Group Matrices of Order 24 and Non-Abelian Dicyclic Witnesses}
+
+Enumerating all subsets $S$ ($1_G\in S$, $|S|\in\{10,11\}$) across all $15$ groups of order $24$ and canonicalizing the $48$-vertex bipartite Levi graphs via \texttt{densenauty}~\cite{McKayPiperno2014} proves Theorem~\ref{thm:main_dic6}. Explicitly, alongside Davies's cyclic $C_{24}$ witness $\mathtt{W1}$, we obtain two self-transpose $C_{12}\times C_2$ classes $\mathtt{W2}$ ($S=\{0,1,2,4,7,8,9,11,15,18\}$ in $(x,y)\mapsto 2x+y$ encoding) and $\mathtt{W3}$ ($S=\{0,3,4,5,7,10,11,13,15,18\}$), and the non-self-transpose dicyclic $\mathrm{Dic}_6 = \langle a,x \mid a^{12}=1, x^2=a^6, x^{-1}ax=a^{-1}\rangle$ witness $\mathtt{W4}$ ($S=\{0,1,2,3,5,6,9,10,11,16\}$ in $2k+\varepsilon$ encoding), whose explicit $24\times 24$ $\{0,1\}$-rows are archived and kernel-verified in \texttt{AlpLabWave2\_2026.lean} at \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/releases/tag/v2.0.0-frontier-2026}{\texttt{erdos-kucuk-degerler (v2.0.0)}}. Both $\mathtt{W2}$ and $\mathtt{W4}$ exhibit the exact same pairwise and triplewise line-overlap distributions yet are separated by \texttt{densenauty}, demonstrating that $3$-wise line-intersection spectra do not determine extremal $240$-one $K_{3,3}$-free matrices up to isomorphism.
+
+\section*{Acknowledgments and Transparency Note}
+
+The author conceived the research program, formulated the $(1,1)$-deletion zero-block reduction, the $\le 3$-nine-row transposed marking strategy avoiding the size-$6$ capacity-$56$ obstruction, and the order-$24$ group classification, and directed and audited all computational and formal verification stages. Interactive AI tools (Gemini, Claude, and cross-model referee checks via OpenMath-OS) were used under the author's direction to assist with case exploration, C++20/CP-SAT implementation, Lean 4 formalization, and manuscript preparation. All finite enumerations, matrices, and arithmetic lemmas were independently verified from scratch via deterministic C++20/Python verifiers and the \texttt{Lean 4.36.0} kernel (\texttt{--trust=0}); full code and logs are openly available at \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
+
+\begin{thebibliography}{9}
+\bibitem{Afrasyab2026} K.~Afrasyab, \emph{Exact Zarankiewicz values on two finite frontier slices}, preprint, \href{https://arxiv.org/abs/2608.08154}{arXiv:2608.08154}, 2026.
+\bibitem{CRWR2016} A.~F.~Collins, A.~W.~N.~Riasanovsky, J.~C.~Wallace, and S.~P.~Radziszowski, \emph{Zarankiewicz numbers and bipartite Ramsey numbers}, J.\ Algorithms Comput.\ 47 (2016), 63--78, \url{https://www.cs.rit.edu/~spr/PUBL/crwr16.pdf}.
+\bibitem{Davies2026} J.~Davies, \emph{Exact Zarankiewicz numbers up to order 23 for $K_{3,3}$}, Hexagon preprint \href{https://hexagonmath.org/2611.01224v1}{\texttt{2611.01224v1}}, Nov.\ 28, 2026.
+\bibitem{DaviesCode} J.~Davies, \emph{Zarankiewicz numbers repository} (rev.\ \texttt{b33dcd2}), \url{https://github.com/jasondavies/zarankiewicz-numbers}, 2026.
+\bibitem{Hou2026} S.~Hou, \emph{Seven exact finite Zarankiewicz numbers from a single $13\times 18$ core}, preprint, \href{https://arxiv.org/abs/2608.08549}{arXiv:2608.08549}, 2026.
+\bibitem{McKayPiperno2014} B.~D.~McKay and A.~Piperno, \emph{Practical graph isomorphism, II}, J.\ Symbolic Comput.\ 60 (2014), 94--112, \href{https://doi.org/10.1016/j.jsc.2013.09.003}{doi:10.1016/j.jsc.2013.09.003}.
+\bibitem{Wei2026} J.~Wei, \emph{The Zarankiewicz numbers $z(16,17;3,3)=132$ and $z(16,18;3,3)=137$}, Zenodo dataset \href{https://doi.org/10.5281/zenodo.24553293}{doi:10.5281/zenodo.24553293}, 2026.
+\end{thebibliography}
+\end{document}

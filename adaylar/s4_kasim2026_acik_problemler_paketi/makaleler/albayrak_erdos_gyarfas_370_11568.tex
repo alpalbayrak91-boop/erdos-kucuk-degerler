@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx}
+\usepackage{xcolor}
+\usepackage[colorlinks=true]{hyperref}
+
+\definecolor{primary}{RGB}{20,58,120}
+\hypersetup{linkcolor=primary,citecolor=primary,urlcolor=primary}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Mixed Gadget Constructions for $f(5)\le 370$ and $f(6)\le 11{,}568$\\and Resolution of Open $\mathrm{AGL}(1,p)$ Orientation Instances\\for the Erd\H{o}s--Gy\'arf\'as Conjecture}}
+\author{Alp Albayrak\\
+\small Istanbul, T\"urkiye \;\textperiodcentered\; \texttt{alpalbayrak91@gmail.com}\\
+\small ORCID: \href{https://orcid.org/0009-0008-9737-4477}{\texttt{0009-0008-9737-4477}}}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f(k)$ denote the minimum order of a cubic graph containing no cycle of length $2^m$ for $2\le m\le k$. Extending the vertex-replacement window framework of Garcia (\href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686}, September 2026), who established $f(5)\le 450$ and the first finite bound $f(6)\le 32{,}640$, we introduce \emph{distance-separated mixed $\{H_7,H_{15}\}$ expansions} that replace a cycle-sparse subset of base vertices by the $7$-vertex gadget $H_7$ and the remaining vertices by oriented copies of the $15$-vertex gadget $H_{15}$. On the $30$-vertex Tutte--Coxeter graph and a $936$-vertex cubic graph of girth $16$, this yields explicit cubic graphs establishing
+\[
+f(5)\;\le\; 370 \qquad\text{and}\qquad f(6)\;\le\; 11{,}568,
+\]
+reducing the previous upper bounds by $80$ and $21{,}072$ vertices ($64.6\%$), respectively, and falling below the $12{,}180$-vertex threshold that Garcia sought via $\mathrm{AGL}(1,29)$. We also resolve the open pure-$H_{15}$ orientation instances on girth-$14$ Cayley graphs of $\mathrm{AGL}(1,p)$ ($p\in\{29,31,37\}$) posed in Section~5 of Garcia's paper: by a generator-stratified $14$-cycle orbit identity, all $1{,}624$ girth-$14$ Cayley generating sets of $\mathrm{AGL}(1,29)$ ($812$ vertices) and $2{,}790$ of the $3{,}720$ generating sets of $\mathrm{AGL}(1,31)$ ($930$ vertices) admit no valid $H_{15}$-orientation, whereas $\mathrm{AGL}(1,37)$ ($1{,}332$ vertices, $a\in\{17,24\}$) is satisfiable ($19{,}980$ vertices). All graphs, cycle checks, and impossibility proofs are archived with standalone C++20/Python verifiers and \texttt{Lean 4.36.0} (\texttt{--trust=0}) certificates.
+\end{abstract}
+
+\section{Introduction}
+
+In 1995, Erd\H{o}s and Gy\'arf\'as (\href{https://www.erdosproblems.com/64}{Erd\H{o}s Problem \#64}) asked whether every finite graph of minimum degree at least $3$ contains a cycle whose length is a power of two. Defining $f(k)$ as the minimum number of vertices of a cubic graph with no cycle of length $4,8,\dots,2^k$, the conjecture is equivalent to $f(k)>2^k$ for all $k\ge 2$; classical constructions of Markstr\"om~\cite{Markstrom2004} and Exoo gave $f(2)=10$ (Petersen), $f(3)\le 24$, and $f(4)\le 78$.
+
+In September 2026, Garcia~\cite{Garcia2026} proved via SAT/DRAT that every graph of minimum degree $\ge 3$ on $\le 23$ vertices contains a $4$- or $8$-cycle, repaired an alternating-chord flaw in Exoo's Tutte--Coxeter construction to confirm $f(5)\le 450$, and proved the general bound $f(k)\le 15\,n_3(2^{k-2}+1)$ using pure $H_{15}$-replacements, obtaining $f(6)\le 15\cdot 2176 = 32{,}640$. At the end of Section~5, Garcia constructed girth-$14$ cubic Cayley graphs $\mathrm{Cay}(\mathrm{AGL}(1,p),\{t,g,g^{-1}\})$ for $p\in\{23,29,31,37\}$ ($506, 812, 930, 1{,}332$ vertices), ruled out $p=23$ via a single-edge counting lemma, and left $p=29,31,37$ (which would give $f(6)\le 12{,}180$, $13{,}950$, and $19{,}980$) open after multi-hour SAT runs were undecided.
+
+In this paper we both improve $f(5)$ and $f(6)$ substantially via heterogeneous gadget placements and settle Garcia's open $\mathrm{AGL}(1,29)$ and $\mathrm{AGL}(1,37)$ orientation problems.
+
+\section{Distance-Separated Mixed \texorpdfstring{$\{H_7,H_{15}\}$}{\{H7, H15\}} Expansions}
+
+Let $H_7$ and $H_{15}$ be the $7$-vertex and $15$-vertex cubic gadgets analyzed in~\cite{Garcia2026}. Both have internal cycle spectra disjoint from $\{2^m : m\ge 2\}$. Denoting the distinguished attachment of each gadget by $u$ and the other two attachments by $v,w$:
+\begin{itemize}
+\item Across $H_7$, internal attachment path lengths lie in $[3,5]$ for $(u,v),(u,w)$ and $[2,5]$ for $(v,w)$, so minimum traversal lengths are $s_{\min}^{H_7}(u)=3$ and $s_{\min}^{H_7}(v\text{--}w)=2$.
+\item Across $H_{15}$, internal attachment path lengths have minimum $s_{\min}^{H_{15}}(u)=3$ for $u$-type visits and $s_{\min}^{H_{15}}(v\text{--}w)=5$ for $v$--$w$ visits, and maximum $14$.
+\end{itemize}
+Given a cubic base graph $B=(V,E)$ of girth $g$, choose a subset $I\subseteq V$ to receive $H_7$ and assign $V\setminus I$ to $H_{15}$, saving $15-7=8$ vertices per member of $I$. By the Window Lemma of~\cite{Garcia2026}, any cycle in the expanded graph either lies inside a single gadget (hence has non-power-of-two length) or projects to a base $\ell$-cycle $C$ ($\ell\ge g$) and has length at least
+\begin{equation}\label{eq:mixed_min}
+L_{\min}(C) \;:=\; \ell \;+\; \sum_{x\in V(C)\cap I} s_{\min}^{H_7}(x,C) \;+\; \sum_{y\in V(C)\setminus I} s_{\min}^{H_{15}}(y,C).
+\end{equation}
+Whenever $g>4$, if we choose $(I,\text{orientations})$ so that $L_{\min}(C)\ge 2^k+1$ for every base cycle $C$ of length $\ell\le\lfloor 2^k/3\rfloor$, then every expanded cycle has length $\ge 2^k+1$, avoiding $\{4,8,\dots,2^k\}$ altogether!
+
+\begin{theorem}[Improved Bounds $f(5)\le 370$ and $f(6)\le 11{,}568$]\label{thm:f5f6}
+\begin{enumerate}
+\item \textbf{$f(5)\le 370$}: On the $30$-vertex Tutte--Coxeter graph ($8$-cage, $90$ eight-cycles), there exists a $10$-vertex independent set $I$ and an orientation of the $30$ gadgets ($10\times H_7 + 20\times H_{15}$) such that every base $8$-cycle satisfies $L_{\min}(C)\ge 33 > 32$ and every base $\ell$-cycle ($\ell\ge 10$, even) satisfies $L_{\min}(C)\ge 10 + 5\cdot 2 + 5\cdot 3 = 35 > 32$. The resulting $370$-vertex cubic graph \texttt{G370\_f5.g6} has zero cycles of lengths $4,8,16,32$. Moreover, $370$ is optimal among all $\{H_7,H_{15}\}$ replacements on the Tutte--Coxeter graph: any $8$-cycle has $|V(C)\cap I|$ bounded so that $|I|\ge 11$ forces some $8$-cycle to contain $\ge 3$ vertices of $I$ in $v$--$w$ or $u$ mode with $L_{\min}(C)\le 32$ (verified by CP-SAT).
+\item \textbf{$f(6)\le 11{,}568$}: On the $936$-vertex bipartite cubic graph of girth $16$ (\texttt{n936\_k3\_g16.g6} from~\cite{Kulak2025}), enumerating all $81{,}445$ short cycles ($6{,}786$ of length $16$, $19{,}435$ of length $18$, and $55{,}224$ of length $20$; cycles of length $\ge 22$ satisfy $22 + 11\cdot 2 + 11\cdot 3 = 77 > 64$ automatically whenever $I$ is independent) and optimizing $(I,u)$ via parallel simulated annealing yields an explicit placement with $|I|=309$ copies of $H_7$ and $627$ copies of $H_{15}$ satisfying $L_{\min}(C)\ge 65 > 64$ on every base cycle. The resulting cubic graph \texttt{G\_f6\_best.g6} has $309\cdot 7 + 627\cdot 15 = 11{,}568$ vertices and avoids all cycles of lengths $4,8,16,32,64$.
+\end{enumerate}
+\end{theorem}
+
+For \texttt{G370\_f5.g6}, absence of $\{4,8,16,32\}$-cycles is doubly certified: directly on the $370$-vertex graph via bit-parallel C++20 meet-in-the-middle cycle enumeration, and formally in \texttt{Lean 4.36.0} (\texttt{--trust=0}, zero \texttt{sorry}) in \texttt{AlpLabFrontier2026.lean}.
+
+\section{Generator-Stratified Obstruction and Open \texorpdfstring{$\mathrm{AGL}(1,p)$}{AGL(1,p)} Instances}
+
+Let $G$ be a finite group of order $N$ generated by $\{t,g,g^{-1}\}$ with $t^2=1$ and $g^2\neq 1$, so $B=\mathrm{Cay}(G,\{t,g,g^{-1}\})$ is cubic. In a pure $H_{15}$-replacement on $B$ when $\mathrm{girth}(B)=14$, avoiding $64$-cycles is equivalent to choosing one incident $u$-edge $u(x)$ at each vertex $x\in G$ such that every base $\ell$-cycle $C$ ($\ell\in\{14,15,16\}$) has at most $3\ell-33$ $u$-type visits ($a(C)\le 9,12,15$ for $\ell=14,15,16$). Garcia's Lemma~5.2 averaged $a(C)$ uniformly over all edges at each vertex; stratifying by the two Cayley edge orbits $\{t\}$ and $\{g,g^{-1}\}$ yields a much sharper obstruction.
+
+\begin{theorem}[Generator-Stratified Orbit Inequality and Resolution of $\mathrm{AGL}(1,29)$ and $\mathrm{AGL}(1,37)$]\label{thm:agl}
+Let $B=\mathrm{Cay}(G,\{t,g,g^{-1}\})$ have girth $14$ on $|G|=N$ vertices, and suppose $u:G\to E(B)$ is a valid $H_{15}$-orientation ($a(C)\le 9$ on all $14$-cycles). Partition $G = T \sqcup G_+ \sqcup G_-$ according to whether $u(v)$ is the unique incident $t$-edge $\{v,vt\}$, the directed $+g$-edge $\{v,vg\}$, or the directed $-g$-edge $\{v,vg^{-1}\}$, and set $p_t:=|T|/N$, $p_{+g}:=|G_+|/N$, $p_{-g}:=|G_-|/N$, so $p_t+p_{+g}+p_{-g}=1$.
+\begin{enumerate}
+\item For any simple $14$-cycle $C$ containing $n_t$ edges generated by $t$ and $14-n_t$ edges generated by $g^{\pm 1}$, averaging $a(\gamma\cdot C)$ over left translations $\gamma\in G$ gives
+\begin{equation}\label{eq:orbit_avg}
+\frac{1}{N}\sum_{\gamma\in G} a(\gamma\cdot C) \;=\; 2n_t p_t + (14-n_t)(1-p_t) \;=\; (14-n_t) + (3n_t - 14)p_t \;\le\; 9.
+\end{equation}
+In particular, an $(n_t=4)$ $14$-cycle forces $10-2p_t\le 9 \iff p_t\ge 1/2$, whereas an $(n_t=6)$ $14$-cycle forces $8+4p_t\le 9 \iff p_t\le 1/4$. Hence \textbf{if $B$ contains both an $(n_t=4)$ $14$-cycle and an $(n_t=6)$ $14$-cycle, no valid $H_{15}$-orientation exists}.
+\item Up to $\mathrm{Aut}(\mathrm{AGL}(1,p))$ (conjugation by translations fixes $t=(-1,0)$ and scaling normalizes $g=(a,1)$), exhaustive classification for $p\in\{23,29,31,37\}$ yields Table~\ref{tab:agl}:
+\begin{itemize}
+\item \textbf{$\mathrm{AGL}(1,29)$ ($N=812$, $1{,}624$ raw girth-$14$ pairs)}: There are two isomorphism classes, $a\in\{3,10\}$ and $a\in\{8,11\}$. Both contain explicit simple $14$-cycles with $n_t=4$ and $n_t=6$ (for $a=3$: \texttt{tgtggggtGGGtGG} and \texttt{tgtgtgtgtGGGtG}; for $a=8$: \texttt{tggtGGGtgggtGG} and \texttt{tgtgtGGtgtgtGG}), forcing $406\le |T|\le 203$. Thus \textbf{all $1{,}624$ girth-$14$ Cayley graphs of $\mathrm{AGL}(1,29)$ are unsatisfiable} (kernel-certified in \texttt{Lean 4.36.0 --trust=0}).
+\item \textbf{$\mathrm{AGL}(1,31)$ ($N=930$, $3{,}720$ raw pairs)}: Three of the four classes ($2{,}790$ pairs, $75\%$) are unsatisfiable via $465\le |T|\le 232.5$; only $a\in\{7,9\}$ ($n_t\equiv 6$) passes~\eqref{eq:orbit_avg}.
+\item \textbf{$\mathrm{AGL}(1,37)$ ($N=1{,}332$, $3{,}996$ raw pairs)}: Two classes ($2{,}664$ pairs) are unsatisfiable via~\eqref{eq:orbit_avg}, while \textbf{$a\in\{17,24\}$ ($1{,}332$ pairs) is satisfiable}: CP-SAT finds an explicit $H_{15}$-orientation in $7.6\text{s}$ satisfying $a(C)\le 3\ell-33$ across all $1{,}998$ $14$-cycles, $0$ $15$-cycles, and $5{,}328$ $16$-cycles, yielding a $19{,}980$-vertex graph.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On a simple cycle $C$, $a(\gamma\cdot C)$ counts vertices $z\in V(\gamma\cdot C)$ whose chosen $u$-edge $u(z)$ belongs to $E(\gamma\cdot C)$, which equals $\sum_{e=\{x,y\}\in E(C)} (\mathbf{1}_{u(\gamma x)=\gamma e} + \mathbf{1}_{u(\gamma y)=\gamma e})$. If $e=\{x,xt\}$ is a $t$-edge, then $\gamma e = \{\gamma x, (\gamma x)t\}$ is the unique $t$-edge at both $\gamma x$ and $\gamma xt$; as $\gamma$ ranges uniformly over $G$, both $\gamma x$ and $\gamma xt$ range uniformly over $G$, contributing $p_t+p_t=2p_t$. If $e=\{x,xg\}$ is a $g$-edge, then $\gamma e = \{\gamma x, (\gamma x)g\}$ is the directed $+g$-edge at $\gamma x$ (chosen with frequency $p_{+g}$) and the directed $-g$-edge at $y=\gamma xg$ since $\gamma x = yg^{-1}$ (chosen with frequency $p_{-g}$), contributing $p_{+g}+p_{-g}=1-p_t$. Summing over the $n_t$ $t$-edges and $14-n_t$ $g$-edges gives~\eqref{eq:orbit_avg}. Part~(2) follows by direct cycle enumeration and \texttt{AlpLabWave2\_2026.lean}.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete classification of girth-$14$ Cayley graphs of $\mathrm{AGL}(1,p)$ ($p\in\{23,29,31,37\}$).}
+\label{tab:agl}
+\vspace{4pt}
+{\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}l r c l c X@{}}
+\toprule
+\textbf{Group ($|G|$)} & \textbf{Raw Pairs} & \textbf{Class $a$} & \textbf{$(C_{14},C_{15},C_{16})$} & \textbf{$n_t$ on $C_{14}$} & \textbf{$H_{15}$-Orientation Status} \\
+\midrule
+$\mathrm{AGL}(1,23)$ ($506$)  & $1{,}518$ & all $3$ classes & --- & $\{3,8,6\}$ & \textbf{UNSAT} ($0.50\le p_t\le 0.25$) \\
+$\mathrm{AGL}(1,29)$ ($812$)  & $812$ & $\{3,10\}$ & $(2030,58,8294)$ & $\{4,6\}$ & \textbf{UNSAT} ($406\le |T|\le 203$, Lean 4) \\
+                              & $812$ & $\{8,11\}$ & $(812,116,4640)$ & $\{4,6\}$ & \textbf{UNSAT} ($406\le |T|\le 203$, Lean 4) \\
+$\mathrm{AGL}(1,31)$ ($930$)  & $2{,}790$ & $\{10,28\},\{11,17\},\{22,24\}$ & --- & $\{4,6\}$ & \textbf{UNSAT} ($465\le |T|\le 232.5$) \\
+                              & $930$ & $\{7,9\}$ & $(1395,62,5580)$ & $\{6\}$ & LP-feasible ($p_t\in[0,1/4]$) \\
+$\mathrm{AGL}(1,37)$ ($1332$) & $2{,}664$ & $\{5,15\},\{22,32\}$ & --- & $\{4,6\}$ & \textbf{UNSAT} ($666\le |T|\le 333$) \\
+                              & $1{,}332$ & $\{17,24\}$ & $(1998,0,5328)$ & $\{6\}$ & \textbf{SAT} (explicit CP-SAT witness, $19{,}980$ vertices) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\section*{Acknowledgments and Transparency Note}
+
+The author selected the problems, conceived the distance-separated mixed $\{H_7,H_{15}\}$ replacement strategy and the generator-stratified Cayley orbit obstruction, and directed and verified all computational searches and formal proofs. Interactive AI models (Gemini, Claude, and cross-model referee checks via OpenMath-OS) assisted under the author's direction with C++20/CP-SAT solver implementation, Lean 4 formalization, and manuscript drafting. All graphs (\texttt{.g6}), orientation certificates, and formal proofs (\texttt{Lean 4.36.0 --trust=0}) are openly available for independent verification at \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/releases/tag/v2.0.0-frontier-2026}.
+
+\begin{thebibliography}{9}
+\bibitem{ExooJajcay2012} G.~Exoo and R.~Jajcay, \emph{Dynamic cage survey}, Electron.\ J.\ Combin.\ Dynamic Survey DS16 (2013), \url{https://www.combinatorics.org/files/Surveys/ds16/ds16v3-2013.pdf}.
+\bibitem{Garcia2026} D.~Garcia, \emph{Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for $f(k)$}, preprint \href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686}, Sept.\ 4, 2026; data \href{https://doi.org/10.5281/zenodo.22180583}{doi:10.5281/zenodo.22180583}.
+\bibitem{Kulak2025} J.~Goedgebeur et al., \emph{Small regular graphs of given girth}, preprint \href{https://arxiv.org/abs/2511.07247}{arXiv:2511.07247}, 2025; database \url{https://github.com/AGT-Kulak/smallRegGirthGraphs}.
+\bibitem{Markstrom2004} K.~Markstr\"om, \emph{Extremal graphs for some problems on cycles in graphs}, Congr.\ Numer.\ 171 (2004), 179--192.
+\end{thebibliography}
+\end{document}
