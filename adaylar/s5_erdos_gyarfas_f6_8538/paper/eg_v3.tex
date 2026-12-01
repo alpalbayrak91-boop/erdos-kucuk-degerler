@@ -64,7 +64,7 @@ is a power of two~\cite{Erdos97}; this is Problem~64 in the Erd\H{o}s problems d
 Exoo~\cite{Exoo14}, let $f(k)$ denote the minimum order of a cubic graph with no cycle of length
 $4,8,\dots,2^k$. A cubic graph on fewer than $2^{k+1}$ vertices with this property would be a counterexample, so
 upper bounds on $f(k)$ measure how far explicit constructions are from one. It is known that $f(2)=10$,
-$f(3)=24$ (Markstr\"om~\cite{Markstrom04}) and $54\le f(4)\le 78$~\cite{Exoo14,Garcia26}.
+$f(3)=24$ (Markstr\"om~\cite{Markstrom04}) and $f(4)\le 78$~\cite{Exoo14}.
 
 For $k\ge 5$ all known bounds use \emph{vertex replacement}: every vertex of a cubic base graph is replaced by
 a small graph with three attachment vertices. Exoo~\cite{Exoo14} introduced the gadgets $\Hs$ and $\Hf$ and obtained
@@ -172,8 +172,8 @@ triangles and no cycle of length $4$, $8$ or $16$.
 
 \paragraph{The graph $S(31)$.} The same procedure on the $620$-vertex graph of girth $15$ (file
 \texttt{k3\_g15\_n620.g6}; $100{,}037$ cycles of length $15$ to $21$) gives a design with $87$ copies of $\Hs$,
-of order $8{,}604$, verified in the same way. Pillon's design has $80$ copies and is optimal for his
-orientation; the improvement comes from changing the orientation as well.
+of order $8{,}604$, verified in the same way. Pillon's design has $80$ copies; the improvement
+comes from choosing the orientation and the gadget types together.
 
 \paragraph{How far can these two bases go?} Let $\lambda_C$ be non-negative integers attached to some cycles of
 the base. Every design satisfies $\sum_C\lambda_CW(C)\ge 65\sum_C\lambda_C$. The left-hand side equals
