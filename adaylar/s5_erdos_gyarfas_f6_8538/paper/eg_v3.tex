@@ -43,7 +43,7 @@ Exoo. We report computer-assisted results on this method.
 $\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed; the previous best bound was $8{,}660$ (Pillon). No design
 on this base has more than $318$ copies of $\Hs$, that is order less than $7{,}986$.
 On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $87$ are possible.
-(ii) $\Hf$ is unique: among all connected graphs on at most $21$ vertices with three vertices of degree $2$
+(ii) $\Hf$ is unique: among all connected graphs on at most $23$ vertices with three vertices of degree $2$
 (the attachments), all others of degree $3$, no cycle of length $4$, $8$ or $16$, and attachments pairwise at
 distance at least $3$, the only one is $\Hf$.
 (iii) On the Tutte--Coxeter graph the order $370$ of Henry and Pillon is optimal for $\{\Hs,\Hf\}$, and no cubic
@@ -93,7 +93,7 @@ Moreover $S(31)$ admits a design with $87$ copies of $\Hs$ and $533$ copies of $
 \begin{theorem}\label{thm:census}
 Let $P$ be a connected graph with exactly three vertices of degree $2$ and all other vertices of degree $3$,
 with no cycle of length $4$, $8$ or $16$, in which the three vertices of degree $2$ are pairwise at distance at
-least $3$. If $|V(P)|\le 21$ then $P\cong \Hf$.
+least $3$. If $|V(P)|\le 23$ then $P\cong \Hf$.
 If the distance condition is dropped and $|V(P)|\le 19$, then $P$ is one of $\Hs$, $\Hs'$, $\Hf$.
 \end{theorem}
 
@@ -120,7 +120,7 @@ exhaustive computer searches and of exact solvers, not formal proofs.
 
 A \emph{vertex gadget} is a connected graph with three \emph{attachments} of degree $2$ and all other vertices of
 degree $3$. $\Hs$ has vertices $u,v,w,a,b,c,d$, attachments $u,v,w$, and edges
-$va,ab,bw,cv,wd,ac,cu,ud,db$. $\Hf$ consists of two copies $A,B$ of $\Hs$ and a vertex $z$, with the extra edges
+$va$, $ab$, $bw$, $cv$, $wd$, $ac$, $cu$, $ud$, $db$. $\Hf$ consists of two copies $A,B$ of $\Hs$ and a vertex $z$, with the extra edges
 $v_Av_B$, $w_Az$, $zw_B$ and attachments $u:=z$, $v:=u_B$, $w:=u_A$~\cite{Exoo14,Garcia26}. The cycle lengths of
 $\Hs$ are $3,5,6,7$ and those of $\Hf$ are $3,5,6,7,9,\dots,15$. The sets of lengths of paths between two
 attachments are
@@ -208,11 +208,11 @@ graphs. We generated them with \texttt{geng}~\cite{nauty} and, for each graph, i
 $8$-cycles; every vertex in the intersection was tested for cycles of length $4$, $8$, $16$ in its complement.
 
 \begin{center}
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
-order of $G$ & 10 & 12 & 14 & 16 & 18 & 20 & 22\\
-squarefree connected cubic graphs & 3 & 8 & 36 & 269 & 2{,}761 & 36{,}101 & 553{,}227\\
-gadgets found & 0 & 0 & 0 & 1 & 0 & 0 & 0\\
+order of $G$ & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24\\
+squarefree connected cubic graphs & 3 & 8 & 36 & 269 & 2{,}761 & 36{,}101 & 553{,}227 & 9{,}467{,}449\\
+gadgets found & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -333,7 +333,9 @@ $64$ rests on Lemma~\ref{lem:window} and the exact lifted length sets, not on a 
 \item Proposition~\ref{prop:floor}: exact integer arithmetic on the certificate; the certificate itself comes from
 an LP solver and needs no trust.
 \item Theorem~\ref{thm:census} and the composite search: one program each; the census runs for orders $10$ to $18$
-were repeated with identical output.
+were repeated with identical output. The run for order $24$ was split into $96$ parts and executed on public
+continuous-integration machines; $68$ of the parts were repeated on a second machine, with identical counts of
+graphs.
 \item Theorem~\ref{thm:small}: CP-SAT verdicts; the Tutte--Coxeter optimum was also obtained by an independently
 written model solved with HiGHS.
 \item Theorem~\ref{thm:obs}: (2), (4), (5) are proofs. In (1) the two sides of the counting inequality are computed
