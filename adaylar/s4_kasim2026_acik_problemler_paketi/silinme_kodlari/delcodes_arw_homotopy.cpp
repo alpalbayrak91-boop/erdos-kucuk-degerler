@@ -499,9 +499,9 @@ int main(int argc, char** argv) {
         verify_and_save_json(n, comp_sols[0], out_dir);
 
         vector<uint32_t> ext_seed;
-        if (n == 16) ext_seed = load_json_words("/home/alp/workspace/alplab-2026-frontier-math/run/best_n16_220.json", 16);
-        else if (n == 17) ext_seed = load_json_words("/home/alp/workspace/alplab-2026-frontier-math/run/best_n17_330.json", 17);
-        else if (n == 18) ext_seed = load_json_words("/home/alp/workspace/alplab-2026-frontier-math/run/best_n18_543.json", 18);
+        if (n == 16) ext_seed = load_json_words("./run/best_n16_220.json", 16);
+        else if (n == 17) ext_seed = load_json_words("./run/best_n17_330.json", 17);
+        else if (n == 18) ext_seed = load_json_words("./run/best_n18_543.json", 18);
 
         int start_max = (int)max(comp_sols[0].size(), ext_seed.size());
         atomic<int> global_best(start_max);

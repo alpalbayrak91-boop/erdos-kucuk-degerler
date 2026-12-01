@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Test p=10 tot=89 le5 exclusion at weight 234 on 23x24, then test ALL surviving degree/incidence profiles via CP-SAT!"""
-import sys, time
+import os, sys, time
 from pathlib import Path
 from ortools.sat.python import cp_model
 
-ROOT = Path('/home/alp/workspace/alplab-2026-frontier-math/sources/zaran_repo')
-CACHE = Path('/home/alp/workspace/alplab-2026-frontier-math/zaran_cache')
+ROOT = Path(os.environ.get('FRONTIER_MATH_DIR', '.')) / 'sources/zaran_repo'
+CACHE = Path(os.environ.get('FRONTIER_MATH_DIR', '.')) / 'zaran_cache'
 sys.path.insert(0, str(ROOT / 'z21x23-k33'))
 from verify_209 import projections, reject
 from verify_parent_bound import compatible_groups
