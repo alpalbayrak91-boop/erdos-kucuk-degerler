@@ -1,0 +1,6 @@
+FastBNSolver (Reflection Root-Halving) | threads=6
+[Sanity N=4] SAT(C+1)=YES SAT(C+2)=NO nodes(C+2)=2 time=0.107s
+[Sanity N=10] SAT(C+1)=YES SAT(C+2)=NO nodes(C+2)=677043 time=2.333s
+[Sanity N=11] SAT(C+1)=YES SAT(C+2)=NO nodes(C+2)=5698490 time=48.519s
+*** [UNCONDITIONAL t(N) & STRONG KERNEL | N=12 | T=B(N)=69] UNSAT => PROVED t(12)=69 & STRONG KERNEL! | nodes=47636086 | time=561.629s ***
+*** [UNCONDITIONAL t(N) & STRONG KERNEL | N=13 | T=B(N)=82] UNSAT => PROVED t(13)=82 & STRONG KERNEL! | nodes=537495893 | time=13917.094s ***

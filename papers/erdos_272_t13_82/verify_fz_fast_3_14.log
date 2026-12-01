@@ -1,0 +1,12 @@
+N= 3 | C(N,2)= 3 | Q-cases=    6 | nodes=      0 | time=0.143s | PROVED |F_z|<=C(N,2)!
+N= 4 | C(N,2)= 6 | Q-cases=   14 | nodes=      1 | time=0.311s | PROVED |F_z|<=C(N,2)!
+N= 5 | C(N,2)=10 | Q-cases=   45 | nodes=     32 | time=0.945s | PROVED |F_z|<=C(N,2)!
+N= 6 | C(N,2)=15 | Q-cases=   93 | nodes=     93 | time=0.720s | PROVED |F_z|<=C(N,2)!
+N= 7 | C(N,2)=21 | Q-cases=  252 | nodes=    252 | time=0.675s | PROVED |F_z|<=C(N,2)!
+N= 8 | C(N,2)=28 | Q-cases=  508 | nodes=    508 | time=1.189s | PROVED |F_z|<=C(N,2)!
+N= 9 | C(N,2)=36 | Q-cases= 1275 | nodes=   1275 | time=1.392s | PROVED |F_z|<=C(N,2)!
+N=10 | C(N,2)=45 | Q-cases= 2555 | nodes=   2555 | time=1.586s | PROVED |F_z|<=C(N,2)!
+N=11 | C(N,2)=55 | Q-cases= 6138 | nodes=   6138 | time=1.856s | PROVED |F_z|<=C(N,2)!
+N=12 | C(N,2)=66 | Q-cases=12282 | nodes=  12282 | time=3.718s | PROVED |F_z|<=C(N,2)!
+N=13 | C(N,2)=78 | Q-cases=28665 | nodes=  28665 | time=6.652s | PROVED |F_z|<=C(N,2)!
+N=14 | C(N,2)=91 | Q-cases=57337 | nodes=  57337 | time=15.733s | PROVED |F_z|<=C(N,2)!
