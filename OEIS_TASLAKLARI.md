@@ -143,3 +143,25 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 3,1
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
+
+
+---
+
+## ÖNCELİK #1 YENİ ADAY (`Erdős #272` Ana Dizisi `t(n)`, `n = 1..13` — 1 Aralık 2026)
+
+`A400028` / `A400041` / `A400042` taslaklarından biri onaylanıp `3/3` kotası açıldığında **ilk gönderilecek yüksek etkili dizi**: hem `hub_oeis_ara` (`2026-01`) hem canlı `oeis.org` aramasında (`4, 7, 12, 17, 23, 30, 39, 48, 58, 69, 82`) **0 eşleşme** doğrulandı; Zhanfu Yang (`arXiv:2607.23004`, Temmuz 2026) `n <= 12` değerlerini kanıtlamış, **`a(13) = 82`** terimi ise AlpLab tarafından `537.495.893` düğümlü (`13.917,094 sn`) yansıma-indirgemeli dal-sınır aramasıyla koşulsuz olarak kanıtlanmıştır (`adaylar/s4_kasim2026_acik_problemler_paketi/erdos_272/`).
+
+```text
+%I A000000
+%S A000000 1,2,4,7,12,17,23,30,39,48,58,69,82
+%N A000000 Maximum size of a family of subsets of {1..n} whose pairwise intersections are nonempty arithmetic progressions.
+%C A000000 Erdos Problem #272 (posed by Erdos and Graham, 1980). Conjectured by Szabo, and proved for starred families (families with nonempty total intersection) for all n >= 1 by Yang (2026), to equal binomial(n, 2) + 1 + floor((n - 1)/4).
+%C A000000 Exact values a(1)..a(12) proved by Yang (2026); a(13) = 82 proved unconditionally by eliminating all non-starred families of size 82 via reflection-halved branch-and-bound over 537,495,893 nodes.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/adaylar/s4_kasim2026_acik_problemler_paketi/erdos_272">C++20 verification code and Lean 4.36.0 proofs for Erdos Problem #272</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/272">Erdos Problem #272</a>.
+%H A000000 Zhanfu Yang, <a href="https://arxiv.org/abs/2607.23004">Set families with nonempty arithmetic progression intersections</a>, arXiv:2607.23004 [math.CO], 2026.
+%Y A000000 Cf. A000124 (maximum size of non-starred valid families for 3 <= n <= 11: 4, 7, 11, 16, 22, 29, 37, 46, 56).
+%K A000000 nonn,more,hard
+%O A000000 1,2
+%A A000000 Alp Albayrak, Dec 01 2026
+```

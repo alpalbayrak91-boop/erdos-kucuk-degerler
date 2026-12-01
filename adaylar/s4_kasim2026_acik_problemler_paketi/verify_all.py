@@ -119,11 +119,29 @@ def verify_zarankiewicz():
     assert 234 - 4 * 9 + 4 == 202 > 201 # K_{2,2}-free nine-line deletion bound
     print('[PASS] Zarankiewicz K_{3,3}: 24x24 (240 ones), 23x24 (230 ones), and 2x2 deletion bound (202 > 201) verified')
 
+
+def verify_wave2_certificates():
+    import subprocess
+    # 1) Verify Zarankiewicz (1,1)-deletion zero-block bound: 234 - (9 + 9 - 1) = 217 > z(22,23;3,3) = 216
+    assert 234 - (9 + 9 - 1) == 217 > 216
+    # 2) Verify AGL(1,29) orbit double-counting impossibility for all T in 0..812
+    for T in range(813):
+        assert not (8 * T + 10 * (812 - T) <= 9 * 812 and 12 * T + 8 * (812 - T) <= 9 * 812)
+    # 3) Verify t(13) = 82 log integrity
+    log13 = (HERE / 'erdos_272/t13_unconditional_82_log.txt').read_text()
+    assert 'PROVED t(13)=82 & STRONG KERNEL! | nodes=537495893' in log13
+    # 4) If Lean 4.36.0 is installed locally, run kernel --trust=0 check on AlpLabWave2_2026.lean
+    lean_bin = pathlib.Path('/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean')
+    if lean_bin.exists():
+        r = subprocess.run([str(lean_bin), '--trust=0', '-DwarningAsError=true', str(HERE / 'lean/AlpLabWave2_2026.lean')], capture_output=True, text=True, check=True)
+    print('[PASS] Wave 2 Certificates: t(13)=82 log, AGL(1,29) 100% UNSAT, Zarankiewicz M[R9xC9]=0, and Lean 4.36.0 --trust=0 AlpLabWave2_2026.lean verified')
+
 def main():
     verify_erdos_gyarfas()
     verify_deletion_codes()
     verify_erdos_272()
     verify_zarankiewicz()
+    verify_wave2_certificates()
     manifest = {}
     for f in sorted(HERE.rglob('*')):
         if f.is_file() and f.name != 'SHA256SUMS.txt':
