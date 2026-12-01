@@ -5,6 +5,7 @@
 \usepackage{booktabs,tabularx}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage[colorlinks=true]{hyperref}
 
 \definecolor{primary}{RGB}{18,68,122}
@@ -33,46 +34,46 @@
 \author{Alp Albayrak\\
 \small Istanbul, T\"urkiye \quad\textbullet\quad ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}\\
 \small \href{mailto:alpalbayrak91@gmail.com}{alpalbayrak91@gmail.com}}
-\date{December 1, 2026}
+\date{December 2, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For $N \ge 1$, let $t(N)$ be the maximum cardinality of a family $\mathcal{F} \subseteq 2^{[N]}$ such that $A \cap B$ is a nonempty arithmetic progression for all $A, B \in \mathcal{F}$ (\href{https://www.erdosproblems.com/272}{Erd\H{o}s Problem \#272}, Erd\H{o}s--Graham, 1980). Szab\'o constructed star families achieving $t(N) \ge B(N) := \binom{N}{2} + 1 + \lfloor (N-1)/4 \rfloor$, and Yang (\href{https://arxiv.org/abs/2607.23004}{arXiv:2607.23004}, July 2026) conjectured $t(N) = B(N)$ for $1 \le N \le 25$, verifying it for $N \le 12$ and noting in Remark~7.7 that excluding non-star families ($\bigcap_{A \in \mathcal{F}} A = \emptyset$) is the primary obstacle beyond $N = 12$. We establish three unconditional results: (1) for every $3 \le N \le 14$, every $z \in [N]$, and every nonempty avoider $Q \subseteq [N]\setminus\{z\}$, the compatible star subgraph $G_N[S_{z,Q}]$ satisfies $\omega(G_N[S_{z,Q}]) \le \binom{N}{2}$ (tight for all $N \ge 3$ and $z \in [N]$)---and for $6 \le N \le 14$, sequential greedy independent-set coloring in binary mask order partitions $S_{z,Q}$ into at most $\binom{N}{2}$ independent sets in a single pass across all $109{,}077$ canonical pairs $(z,Q)$, forcing any non-star family of size $T$ to avoid every element at least $T - \binom{N}{2}$ times; (2) exact determination of the maximum non-star size $t_{\mathrm{ns}}(N) = \binom{N}{2} + 1$ for $3 \le N \le 11$, together with the Strong Kernel Property $t_{\mathrm{ns}}(12) \le 68 < B(12)$ and $t_{\mathrm{ns}}(13) \le 81 < B(13)$; and (3) the unconditional exact value \textbf{$t(13) = 82 = B(13)$}, certified by exhaustive C++20 branch-and-bound clique search over the AP-intersection graph.
+For $N \ge 1$, let $t(N)$ be the maximum cardinality of a family $\mathcal{F} \subseteq 2^{[N]}$ such that $A \cap B$ is a nonempty arithmetic progression for all $A, B \in \mathcal{F}$ (\href{https://www.erdosproblems.com/272}{Erd\H{o}s Problem \#272}, Erd\H{o}s--Graham, 1980). Szab\'o (1999) constructed star families achieving $t(N) \ge B(N) := \binom{N}{2} + 1 + \lfloor (N-1)/4 \rfloor$, and Yang (\href{https://arxiv.org/abs/2607.23004}{arXiv:2607.23004}, July 2026) proved that the maximum star size equals $B(N)$ for all $N \ge 4$, conjectured $t(N) = B(N)$ for all $N$, verified it unconditionally for $N \le 12$, and noted in Remark~7.7 that excluding non-star families ($\bigcap_{A \in \mathcal{F}} A = \emptyset$) is the primary obstacle beyond $N = 12$. We establish three unconditional results: (1) for every $3 \le N \le 14$, every $z \in [N]$, and every nonempty avoider $Q \subseteq [N]\setminus\{z\}$, the compatible star subgraph $G_N[S_{z,Q}]$ satisfies $\omega(G_N[S_{z,Q}]) \le \binom{N}{2}$ (tight for all $N \ge 3$ and $z \in [N]$)---and for $6 \le N \le 14$, sequential greedy independent-set coloring in ascending binary mask order partitions $S_{z,Q}$ into at most $\binom{N}{2}$ independent sets in a single pass across all $109{,}105$ canonical pairs $(z,Q)$, forcing any non-star family of size $T$ to avoid every element at least $T - \binom{N}{2}$ times; (2) exact determination of the maximum non-star size $t_{\mathrm{ns}}(N) = \binom{N}{2} + 1$ for $3 \le N \le 11$, together with the Strong Kernel Property $t_{\mathrm{ns}}(12) \le 68 < B(12)$ and $t_{\mathrm{ns}}(13) \le 81 < B(13)$; and (3) the unconditional exact value \textbf{$t(13) = 82 = B(13)$}, certified by exhaustive C++20 branch-and-bound clique search over the AP-intersection graph.
 \end{abstract}
 
 \section{Introduction}
 
-Let $[N] = \{1, 2, \dots, N\}$. A nonempty subset $P \subseteq [N]$ is an \emph{arithmetic progression} (AP) if either $|P| \in \{1, 2\}$ or $P = \{a, a+d, \dots, a+(k-1)d\}$ for integers $a \ge 1$, $d \ge 1$, and $k = |P| \ge 3$. A family $\mathcal{F} \subseteq 2^{[N]}$ is \emph{AP-intersecting} if $A \cap B$ is a nonempty AP for every pair $A, B \in \mathcal{F}$. Determining $t(N) := \max\{|\mathcal{F}| : \mathcal{F} \subseteq 2^{[N]} \text{ is AP-intersecting}\}$ was posed by Erd\H{o}s and Graham in 1980 \cite{ErdosGraham1980} (\href{https://www.erdosproblems.com/272}{Erd\H{o}s Problem \#272}; formalized in Lean~4 in \href{https://github.com/google-deepmind/formal-conjectures/pull/8917}{Google DeepMind Formal Conjectures PR \#8917}).
+Let $[N] = \{1, 2, \dots, N\}$. A nonempty subset $P \subseteq [N]$ is an \emph{arithmetic progression} (AP) if either $|P| \in \{1, 2\}$ or $P = \{a, a+d, \dots, a+(k-1)d\}$ for integers $a \ge 1$, $d \ge 1$, and $k = |P| \ge 3$. A family $\mathcal{F} \subseteq 2^{[N]}$ is \emph{AP-intersecting} if $A \cap B$ is a nonempty AP for every pair $A, B \in \mathcal{F}$. Determining $t(N) := \max\{|\mathcal{F}| : \mathcal{F} \subseteq 2^{[N]} \text{ is AP-intersecting}\}$ was posed by Erd\H{o}s and Graham in 1980 \cite{ErdosGraham1980} (\href{https://www.erdosproblems.com/272}{Erd\H{o}s Problem \#272}; formalized in Lean~4 in the Google DeepMind Formal Conjectures repository, with small-$N$ base cases and bounds contributed in \href{https://github.com/google-deepmind/formal-conjectures/pull/8917}{PR \#8917}).
 
-Simonovits and S\'os \cite{SimonovitsSos1981} proved $t(N) = \binom{N}{2} + O(N)$, and Szab\'o \cite{Szabo1999} sharpened the asymptotic error while constructing in \S 5 an explicit star family (centered at $x_0 = \lceil N/2 \rceil$, combining subintervals through $x_0$ with step-$2$ progressions across $x_0$) of size
+Simonovits and S\'os \cite{SimonovitsSos1981} proved $t(N) = O(N^2)$, and Szab\'o \cite{Szabo1999} sharpened the upper bound to $t(N) = \binom{N}{2} + O(N^{5/3}(\log N)^3)$ (posing $t(N) = \binom{N}{2} + O(N)$ as an open problem) while constructing in \S 5 an explicit star family (centered at $x_0 = \lceil N/2 \rceil$, combining subintervals through $x_0$ with step-$2$ progressions across $x_0$) of size
 \begin{equation}\label{eq:szabo}
-  B(N) := \binom{N}{2} + 1 + \left\lfloor \frac{N-1}{4} \right\rfloor \qquad (N \ge 1),
+  B(N) := \binom{N}{2} + 1 + \left\lfloor \frac{N-1}{4} \right\rfloor \qquad (N \ge 4),
 \end{equation}
-asking in \S 6 for the exact value of $t(N)$. Recently, Yang \cite{Yang2026} proved that the maximum size $t_\star(N)$ of an AP-intersecting \emph{star} family ($\bigcap_{A \in \mathcal{F}} A \neq \emptyset$) satisfies $t_\star(N) = B(N)$ for $1 \le N \le 25$ (and $t_\star(N) = \binom{N}{2}+1$ for $N \ge 53$), conjectured $t(N) = B(N)$ for $1 \le N \le 25$ (\cite[Conjecture 1.3]{Yang2026}), and verified $t(N) = B(N)$ unconditionally for $N \le 12$. In \cite[Remark 7.7]{Yang2026}, Yang highlighted the exclusion of \emph{non-star} families ($\bigcap_{A \in \mathcal{F}} A = \emptyset$) as the main obstruction to advancing exact values beyond $N = 12$.
+and asking in \S 6 for the exact value of $t(N)$. Recently, Yang \cite{Yang2026} proved that the maximum size $t_\star(N)$ of an AP-intersecting \emph{star} family ($\bigcap_{A \in \mathcal{F}} A \neq \emptyset$) satisfies $t_\star(N) = B(N)$ for all $N \ge 4$, conjectured $t(N) = B(N)$ for all $N \ge 4$ (\cite[Conjecture 1.3]{Yang2026}), and verified $t(N) = B(N)$ unconditionally for $N \le 12$. In \cite[Remark 7.7]{Yang2026}, Yang highlighted the exclusion of \emph{non-star} families ($\bigcap_{A \in \mathcal{F}} A = \emptyset$) as the main obstruction to advancing exact values beyond $N = 12$.
 
 \takeaway{Main Results}{(i) Theorem~\ref{thm:starbound} proves the tight Non-Kernel Star Bound $|\mathcal{F}_z| \le \binom{N}{2}$ across all $3 \le N \le 14$ via $1$-node greedy chromatic certificates ($15.73\text{s}$ at $N=14$), motivating Conjecture~\ref{conj:chrom} for all $N \ge 6$. (ii) Theorem~\ref{thm:t13} establishes \textbf{$t(13) = 82$} unconditionally and confirms the Strong Kernel Property $t_{\mathrm{ns}}(N) < B(N)$ for all $5 \le N \le 13$.}
 
 \section{Chromatic Non-Kernel Star-Degree Bound}
 
-Let $G_N = (V_N, E_N)$ denote the AP-intersection graph on $V_N = \{A \subseteq [N] : |A| \ge 2\}$, where $\{A, B\} \in E_N$ if and only if $A \cap B$ is a nonempty AP. For $\mathcal{F} \subseteq 2^{[N]}$ and $z \in [N]$, write $\mathcal{F}_z := \{A \in \mathcal{F} : z \in A\}$. Whenever $z \notin \bigcap_{A \in \mathcal{F}} A$, there exists an avoider $Q \in \mathcal{F}$ with $z \notin Q$; every $A \in \mathcal{F}_z$ must satisfy $A \neq \{z\}$ and belong to the $Q$-compatible star vertex set
+Let $G_N = (V_N, E_N)$ denote the AP-intersection graph on $V_N = \{A \subseteq [N] : |A| \ge 2\}$, where $\{A, B\} \in E_N$ if and only if $A \cap B$ is a nonempty AP. For $\mathcal{F} \subseteq 2^{[N]}$ and $z \in [N]$, write $\mathcal{F}_z := \{A \in \mathcal{F} : z \in A\}$. Whenever $z \notin \bigcap_{A \in \mathcal{F}} A$, there exists an avoider $Q \in \mathcal{F}$ with $z \notin Q$; every $A \in \mathcal{F}_z$ must satisfy $|A| \ge 2$ and belong to the $Q$-compatible star vertex set
 \begin{equation}\label{eq:szq}
-  S_{z,Q} := \bigl\{ A \subseteq [N] \setminus \{\{z\}\} : z \in A \text{ and } A \cap Q \text{ is a nonempty AP} \bigr\}.
+  S_{z,Q} := \bigl\{ A \subseteq [N] : z \in A,\; |A| \ge 2,\; \text{and } A \cap Q \text{ is a nonempty AP} \bigr\}.
 \end{equation}
-When $z$ lies in the kernel ($z \in \bigcap_{A \in \mathcal{F}} A$), $|\mathcal{F}_z| = |\mathcal{F}|$ attains $B(N) > \binom{N}{2}+1$ for $5 \le N \le 25$. Remarkably, the presence of a \emph{single} avoider $Q \not\ni z$ collapses not only $\omega(G_N[S_{z,Q}])$ to $\binom{N}{2}$, but even the greedy chromatic number of $G_N[S_{z,Q}]$.
+When $z$ lies in the kernel ($z \in \bigcap_{A \in \mathcal{F}} A$), $|\mathcal{F}_z| = |\mathcal{F}|$ attains $B(N) > \binom{N}{2}+1$ for all $N \ge 5$. Remarkably, the presence of a \emph{single} avoider $Q \not\ni z$ collapses not only $\omega(G_N[S_{z,Q}])$ to $\binom{N}{2}$, but even the greedy chromatic number of $G_N[S_{z,Q}]$.
 
 \begin{theorem}[Chromatic Non-Kernel Star-Degree Bound for $3 \le N \le 14$]\label{thm:starbound}
 For every $N \ge 3$ and every $z \in [N]$, there exists an AP-intersecting family $\mathcal{F} \subseteq 2^{[N]}$ with $z \notin \bigcap_{A \in \mathcal{F}} A$ and $|\mathcal{F}_z| = \binom{N}{2}$. Conversely, for every $3 \le N \le 14$, every AP-intersecting family $\mathcal{F} \subseteq 2^{[N]}$, and every $z \in [N]$ with $z \notin \bigcap_{A \in \mathcal{F}} A$,
 \begin{equation}\label{eq:fzbound}
   |\mathcal{F}_z| \le \binom{N}{2}.
 \end{equation}
-Moreover, for every $6 \le N \le 14$, every $z \in [N]$, and every nonempty $Q \subseteq [N] \setminus \{z\}$ with $|S_{z,Q}| > \binom{N}{2}$, sequential greedy independent-set coloring of $S_{z,Q}$ in ascending binary mask order ($\sum_{i \in A} 2^{i-1}$) partitions $S_{z,Q}$ into at most $\binom{N}{2}$ independent sets of $G_N$ in a single pass without branching.
+Moreover, for every $6 \le N \le 14$, every $z \in [N]$, and every nonempty $Q \subseteq [N] \setminus \{z\}$, sequential greedy independent-set coloring of $S_{z,Q}$ in ascending binary mask order ($\sum_{i \in A} 2^{i-1}$) partitions $S_{z,Q}$ into at most $\binom{N}{2}$ independent sets of $G_N$ in a single pass without branching.
 \end{theorem}
 
 \begin{table}[!htbp]
 \centering
-\caption{Exhaustive C++20 chromatic and clique certification of $G_N[S_{z,Q}]$ across $3 \le N \le 14$ (\texttt{verify\_fz\_fast\_3\_14.cpp}, $6$ OpenMP threads). Modulo reflection $z \leftrightarrow N+1-z$, there are $\lceil N/2 \rceil (2^{N-1}-1)$ canonical pairs $(z,Q)$.}
+\caption{Exhaustive C++20 chromatic and clique certification of $G_N[S_{z,Q}]$ across $3 \le N \le 14$ (\texttt{verify\_fz\_fast\_3\_14.cpp}, $6$ OpenMP threads). Modulo reflection $z \leftrightarrow N+1-z$, there are $\lceil N/2 \rceil (2^{N-1}-1)$ canonical pairs $(z,Q)$, totaling $109{,}105$ pairs for $6 \le N \le 14$ ($109{,}170$ for $3 \le N \le 14$).}
 \label{tab:fz}
 \vspace{4pt}
 \begin{tabularx}{\linewidth}{rrrrX}
@@ -80,7 +81,7 @@ Moreover, for every $6 \le N \le 14$, every $z \in [N]$, and every nonempty $Q \
 $N$ & $\binom{N}{2}$ & Canonical $(z,Q)$ pairs & Search nodes & Certification summary \\
 \midrule
 $3..5$ & $3..10$ & $6 + 14 + 45 = 65$ & $33$ & Exact $\omega(G_N[S_{z,Q}]) \le \binom{N}{2}$ ($<1.4\text{s}$ total) \\
-$6..9$ & $15..36$ & $93 + 252 + 508 + 1{,}275$ & $2{,}128$ & $1$ node/pair ($\chi_{\mathrm{greedy}} \le \binom{N}{2}$ for all pairs) \\
+$6..9$ & $15..36$ & $93 + 252 + 508 + 1{,}275$ & $2{,}128$ & $1$ node/pair ($\chi_{\mathrm{greedy}} \le \binom{N}{2}$ for all $2{,}128$ pairs) \\
 $10$ & $45$ & $2{,}555$ & $2{,}555$ & $1$ node/pair ($1.59\text{s}$) \\
 $11$ & $55$ & $6{,}138$ & $6{,}138$ & $1$ node/pair ($1.86\text{s}$) \\
 $12$ & $66$ & $12{,}282$ & $12{,}282$ & $1$ node/pair ($3.72\text{s}$) \\
@@ -97,7 +98,7 @@ For tightness at any $N \ge 3$ and $z \in [N]$, set $Q := [N]\setminus\{z\}$ and
 \]
 Since $Q \in \mathcal{F}$ and $z \notin Q$, we have $z \notin \bigcap_{A \in \mathcal{F}} A$. For every $A \in \mathcal{F}_z$, $A \cap Q = A \setminus \{z\}$ has cardinality $1$ or $2$, hence is a nonempty AP; and for any two distinct $A, B \in \mathcal{F}_z$, we have $z \in A \cap B$ and $|A \cap B| \le 2$ (as $A \neq B$ and $|A|, |B| \le 3$), so $A \cap B$ has cardinality $1$ or $2$ and is also a nonempty AP. Thus $\mathcal{F}$ is AP-intersecting with $|\mathcal{F}_z| = \binom{N-1}{1} + \binom{N-1}{2} = \binom{N}{2}$.
 
-For the upper bound on $3 \le N \le 14$, by reflection $x \mapsto N+1-x$ it suffices to test $z \in \{1, \dots, \lceil N/2 \rceil\}$ and all $2^{N-1}-1$ nonempty subsets $Q \subseteq [N]\setminus\{z\}$. Since $\mathcal{F}_z \subseteq S_{z,Q}$ induces a clique in $G_N$, we have $|\mathcal{F}_z| \le \omega(G_N[S_{z,Q}]) \le \chi(G_N[S_{z,Q}])$. For each $z$, \texttt{verify\_fz\_fast\_3\_14.cpp} precomputes the $(2^{N-1}-1)\times(2^{N-1}-1)$ bitset adjacency matrix on $\{A \subseteq [N]\setminus\{\{z\}\} : z \in A\}$ and evaluates every nonempty $Q \subseteq [N]\setminus\{z\}$: it masks $S_{z,Q}$ and peels off greedy independent-set color classes in ascending binary mask order up to $\binom{N}{2}$ colors, invoking exact BBMC clique search only if uncolored vertices remain. Across all $6 \le N \le 14$ ($109{,}077$ canonical pairs $(z,Q)$), \emph{every} pair terminates at the root node with zero uncolored vertices after at most $\binom{N}{2}$ color classes ($1$ node per pair; Table~\ref{tab:fz}), while $3 \le N \le 5$ likewise satisfy $\omega(G_N[S_{z,Q}]) \le \binom{N}{2}$.
+For the upper bound on $3 \le N \le 14$, by reflection $x \mapsto N+1-x$ it suffices to test $z \in \{1, \dots, \lceil N/2 \rceil\}$ and all $2^{N-1}-1$ nonempty subsets $Q \subseteq [N]\setminus\{z\}$. Since $\mathcal{F}_z \subseteq S_{z,Q}$ induces a clique in $G_N$, any proper vertex coloring of $G_N[S_{z,Q}]$ into $k$ independent sets of $G_N$ ensures that at most one member of $\mathcal{F}_z$ can belong to each color class, so $|\mathcal{F}_z| \le \omega(G_N[S_{z,Q}]) \le \chi(G_N[S_{z,Q}])$. For each $z$, \path{verify_fz_fast_3_14.cpp} precomputes the $(2^{N-1}-1)\times(2^{N-1}-1)$ bitset adjacency matrix on $\{A \subseteq [N] : z \in A,\; |A| \ge 2\}$ and evaluates every nonempty $Q \subseteq [N]\setminus\{z\}$: it masks $S_{z,Q}$ and peels off greedy independent-set color classes in ascending binary mask order up to $\binom{N}{2}$ colors, invoking exact BBMC clique search only if uncolored vertices remain. Across all $6 \le N \le 14$ ($93 + 252 + 508 + 1{,}275 + 2{,}555 + 6{,}138 + 12{,}282 + 28{,}665 + 57{,}337 = 109{,}105$ canonical pairs $(z,Q)$), \emph{every} pair terminates at the root node with zero uncolored vertices after at most $\binom{N}{2}$ color classes ($1$ node per pair; Table~\ref{tab:fz}), while $3 \le N \le 5$ ($65$ pairs) likewise satisfy $\omega(G_N[S_{z,Q}]) \le \binom{N}{2}$.
 \end{proof}
 
 \begin{corollary}[Minimum Avoidance Frequency for $3 \le N \le 14$]\label{cor:avoid}
@@ -112,7 +113,7 @@ For every $N \ge 6$, every $z \in [N]$, and every nonempty $Q \subseteq [N]\setm
 
 Let $t_{\mathrm{ns}}(N) := \max\{|\mathcal{F}| : \mathcal{F} \subseteq 2^{[N]} \text{ is AP-intersecting and } \bigcap_{A \in \mathcal{F}} A = \emptyset\}$. Every set in a non-star AP-intersecting family has cardinality $\ge 2$, so $t_{\mathrm{ns}}(N)$ is the maximum size of a clique $\mathcal{C} \subseteq V_N$ in $G_N$ with $\bigcap_{A \in \mathcal{C}} A = \emptyset$.
 
-Ordering $V_N$ strictly by $(|A|, \min(A, \mathrm{refl}(A)), A)$ where $\mathrm{refl}(A) = \{N+1-x : x \in A\}$, if a non-star clique $\mathcal{C}$ had $r = \min \mathcal{C}$ with $\mathrm{refl}(r) < r$, then replacing $\mathcal{C}$ by $\mathrm{refl}(\mathcal{C})$ yields $r' = \min \mathrm{refl}(\mathcal{C}) \le \mathrm{refl}(r) < r$, which must satisfy $r' \le \mathrm{refl}(r')$ because $\mathrm{refl}(r') \in \mathcal{C}$ implies $\mathrm{refl}(r') \ge r > r'$. Hence it suffices to search canonical roots $r \le \mathrm{refl}(r)$ with $|V_N| - r \ge T$. While the current partial clique $\mathcal{C}_0$ has nonempty kernel $K = \bigcap \mathcal{C}_0 \neq \emptyset$, our exact C++20 solver (\texttt{erdos272\_bn\_fast.cpp}) selects $e^\star \in K$ minimizing $|\{u \in P : e^\star \notin u\}|$ and branches exhaustively on $q \in P$ with $e^\star \notin q$; once $K = \emptyset$, it applies bit-parallel Tomita reverse-color clique search (with Corollary~\ref{cor:avoid} providing an additional exact pruning filter in \texttt{erdos272\_n14\_v3.cpp}).
+Index $V_N = \{v_0, v_1, \dots, v_{|V_N|-1}\}$ strictly in ascending order $\prec$ of $(|A|, \min(\mathrm{mask}(A), \mathrm{mask}(\mathrm{refl}(A))), \mathrm{mask}(A))$, where $\mathrm{refl}(A) = \{N+1-x : x \in A\}$ and $\mathrm{idx}(v_i) = i$. If a non-star clique $\mathcal{C}$ had $\prec$-minimum element $r$ with $\mathrm{refl}(r) \prec r$, then replacing $\mathcal{C}$ by $\mathrm{refl}(\mathcal{C})$ yields $\prec$-minimum $r' \preceq \mathrm{refl}(r) \prec r$, which satisfies $r' \preceq \mathrm{refl}(r')$ because $\mathrm{refl}(r') \in \mathcal{C}$ implies $r \preceq \mathrm{refl}(r')$. Hence it suffices to search canonical roots $r$ satisfying $r \preceq \mathrm{refl}(r)$ and $|V_N| - \mathrm{idx}(r) \ge T$. While the current partial clique $\mathcal{C}_0$ has nonempty kernel $K = \bigcap \mathcal{C}_0 \neq \emptyset$, our exact C++20 solver (\path{erdos272_bn_fast.cpp}) selects $e^\star \in K$ minimizing $|\{u \in P : e^\star \notin u\}|$ and branches exhaustively on $q \in P$ with $e^\star \notin q$; once $K = \emptyset$, it applies bit-parallel Tomita reverse-color clique search (with Corollary~\ref{cor:avoid} providing an additional exact pruning filter in \path{erdos272_n14_v3.cpp}).
 
 \begin{theorem}[Unconditional $t(13) = 82$ and Strong Kernel Property through $N = 13$]\label{thm:t13}
 \leavevmode
@@ -125,31 +126,30 @@ Ordering $V_N$ strictly by $(|A|, \min(A, \mathrm{refl}(A)), A)$ where $\mathrm{
 
 \begin{table}[!htbp]
 \centering
-\caption{Exhaustive C++20 verification across $3 \le N \le 13$ (plus ongoing $N=14$ certification status).}
+\caption{Exhaustive C++20 verification across $3 \le N \le 13$.}
 \label{tab:e272}
 \vspace{4pt}
 \begin{tabularx}{\linewidth}{rrrrrrX}
 \toprule
 $N$ & $\binom{N}{2}+1$ & $B(N)$ & $t_{\mathrm{ns}}(N)$ & $t(N)$ & Search nodes & Unconditional verification summary \\
 \midrule
-$3..4$ & $4, 7$ & $4, 7$ & $4, 7$ & $4, 7$ & $2$ & Exact ($t_{\mathrm{ns}}(N) = B(N)$ for $N \le 4$) \\
-$5..9$ & $11..37$ & $12..39$ & $\binom{N}{2}+1$ & $B(N)$ & $\le 1.16\times 10^6$ & Explicit witnesses at $\binom{N}{2}+1$; UNSAT at $\binom{N}{2}+2$ \\
+$3..4$ & $4, 7$ & $4, 7$ & $4, 7$ & $4, 7$ & $2$ & Exact ($t_{\mathrm{ns}}(N) = B(N)$ for $N \in \{3,4\}$) \\
+$5..9$ & $11..37$ & $12..39$ & $\binom{N}{2}+1$ & $B(N)$ & $\le 7.82\times 10^6$ & Explicit witnesses at $\binom{N}{2}+1$; UNSAT at $\binom{N}{2}+2$ \\
 $10$ & $46$ & $48$ & $46$ & $48$ & $677{,}043$ & Witness of size $46$; UNSAT at $T=47$ ($2.33\text{s}$) \\
 $11$ & $56$ & $58$ & $56$ & $58$ & $5{,}698{,}490$ & Witness of size $56$; UNSAT at $T=57$ ($48.52\text{s}$) \\
 $12$ & $67$ & $69$ & $\le 68$ & $69$ & $47{,}636{,}086$ & Non-star $T=69$ UNSAT ($561.63\text{s}$); reproduced on 2nd host \\
 $\mathbf{13}$ & $\mathbf{79}$ & $\mathbf{82}$ & $\mathbf{\le 81}$ & $\mathbf{82}$ & $\mathbf{537{,}495{,}893}$ & \textbf{New:} Non-star $T=82$ UNSAT ($13{,}917.09\text{s}$, $6$ threads) \\
-$14^*$ & $92$ & $95$ & \emph{in prog.} & $\ge 95$ & $>1.76\times 10^8$ & $7{,}473 / 8{,}198$ ($91.16\%$) canonical roots certified UNSAT at $T=95$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begin{proof}
-By Szab\'o \cite[\S 5]{Szabo1999} and Yang \cite[Theorem 1.2]{Yang2026}, $t_\star(N) = B(N)$ for $1 \le N \le 25$, so $t(N) = \max(B(N), t_{\mathrm{ns}}(N))$. Explicit non-star witnesses of size $\binom{N}{2}+1$ for $3 \le N \le 11$ are archived in \texttt{erdos272\_nonstarred.log}, and exhaustive search at $T = \binom{N}{2}+2$ returns UNSAT ($5{,}698{,}490$ nodes at $N=11$). For $N = 12$ ($|V_{12}| = 4{,}083$) and $N = 13$ ($|V_{13}| = 8{,}178$), \texttt{erdos272\_bn\_fast} at $T = B(N)$ ($T=69$ and $T=82$, using only $\bigcap \mathcal{C} = \emptyset$ without auxiliary degree hypotheses) exhausts all reflection-canonical roots and returns UNSAT after $47{,}636{,}086$ nodes ($561.63\text{s}$) and $537{,}495{,}893$ nodes ($13{,}917.09\text{s}$), respectively, proving $t_{\mathrm{ns}}(12) \le 68$, $t_{\mathrm{ns}}(13) \le 81$, and $t(13) = 82$.
+By Szab\'o \cite[\S 5]{Szabo1999} and Yang \cite[Theorem 1.2]{Yang2026}, $t_\star(N) = B(N)$ for all $N \ge 4$ (and $t(3) = 4$), so $t(N) = \max(B(N), t_{\mathrm{ns}}(N))$. Explicit non-star witnesses of size $\binom{N}{2}+1$ for $3 \le N \le 11$ together with exact UNSAT certificates at $T = \binom{N}{2}+2$ ($5{,}698{,}490$ nodes at $N=11$) are archived in \path{erdos272_nonstarred.log}. For $N = 12$ ($|V_{12}| = 4{,}083$) and $N = 13$ ($|V_{13}| = 8{,}178$), \path{erdos272_bn_fast.cpp} at $T = B(N)$ ($T=69$ and $T=82$, using only $\bigcap \mathcal{C} = \emptyset$ without auxiliary degree hypotheses) exhausts all reflection-canonical roots and returns UNSAT after $47{,}636{,}086$ nodes ($561.63\text{s}$, independently reproduced via \path{erdos272_n14_v3.cpp}) and $537{,}495{,}893$ nodes ($13{,}917.09\text{s}$, archived in \path{e272_bn_fast.log}), respectively, proving $t_{\mathrm{ns}}(12) \le 68$, $t_{\mathrm{ns}}(13) \le 81$, and $t(13) = 82$. (For $N = 14$, where $B(14) = 95$ and $|V_{14}| = 16{,}369$, exhaustive verification across the $8{,}197$ reflection-canonical roots using Corollary~\ref{cor:avoid} is currently over $91\%$ complete with zero non-star witnesses of size $95$ found to date.)
 \end{proof}
 
-\section*{Code and Certificate Availability}
+\sloppy\section*{Code and Certificate Availability}
 
-Complete C++20 solvers (\texttt{erdos272\_bn\_fast.cpp}, \texttt{erdos272\_n14\_v3.cpp}) and chromatic verifier (\texttt{verify\_fz\_fast\_3\_14.cpp}), Lean~4 structural lemmas (\href{https://github.com/google-deepmind/formal-conjectures/pull/8917}{PR \#8917}), and verification logs are archived at \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}{github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
+Complete C++20 solvers (\path{erdos272_bn_fast.cpp}, \path{erdos272_n14_v3.cpp}), the chromatic verifier (\path{verify_fz_fast_3_14.cpp}), Lean~4 base-case lemmas (\href{https://github.com/google-deepmind/formal-conjectures/pull/8917}{PR \#8917}), and verification logs (\path{verify_fz_fast_3_14.log}, \path{e272_bn_fast.log}, \path{erdos272_nonstarred.log}) are archived at \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}{github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
 
 \section*{Acknowledgments}
 
@@ -165,16 +165,16 @@ Monographies de L'Enseignement Math\'ematique, vol.~28, Universit\'e de Gen\`eve
 \bibitem{SimonovitsSos1981}
 M.~Simonovits and V.~T.~S\'os,
 \emph{Intersection properties of subsets of integers},
-European J.\ Combin.\ \textbf{2} (1981), no.~4, 363--372.
+European J.\ Combin.\ \textbf{2} (1981), no.~4, 363--372, \href{https://doi.org/10.1016/S0195-6698(81)80044-3}{doi:10.1016/S0195-6698(81)80044-3}.
 
 \bibitem{Szabo1999}
 T.~Szab\'o,
 \emph{Intersection properties of subsets of integers},
-Combinatorica \textbf{19} (1999), 299--312; preprint available at \href{https://page.mi.fu-berlin.de/szabo/PDF/aps.pdf}{page.mi.fu-berlin.de/szabo/PDF/aps.pdf}.
+European J.\ Combin.\ \textbf{20} (1999), no.~5, 429--444, \href{https://doi.org/10.1006/eujc.1997.0176}{doi:10.1006/eujc.1997.0176}; preprint at \href{https://page.mi.fu-berlin.de/szabo/PDF/aps.pdf}{page.mi.fu-berlin.de/szabo/PDF/aps.pdf}.
 
 \bibitem{Yang2026}
 Z.~Yang,
-\emph{Intersecting families of sets with arithmetic progression intersections},
+\emph{Exact values and exact upper bounds for families of integers with arithmetic progression intersections (Erd\H{o}s Problem \#272)},
 arXiv preprint \href{https://arxiv.org/abs/2607.23004}{arXiv:2607.23004}, July 2026.
 
 \end{thebibliography}

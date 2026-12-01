@@ -5,12 +5,14 @@
 \usepackage{booktabs,tabularx}
 \usepackage{xcolor}
 \usepackage{microtype}
+\usepackage{url}
 \usepackage[colorlinks=true]{hyperref}
 
 \definecolor{primary}{RGB}{18,68,122}
 \hypersetup{linkcolor=primary,citecolor=primary,urlcolor=primary}
 \setlength{\parskip}{6pt plus 2pt minus 1pt}
 \setlength{\parindent}{0pt}
+\emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -31,22 +33,22 @@
 \author{Alp Albayrak\\
 \small Istanbul, T\"urkiye \quad\textbullet\quad ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}\\
 \small \href{mailto:alpalbayrak91@gmail.com}{alpalbayrak91@gmail.com}}
-\date{December 1, 2026}
+\date{December 2, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $f(k)$ denote the minimum order of a $3$-regular graph containing no cycle whose length is in $\{4,8,16,\dots,2^k\}$, corresponding to the finite truncation of \href{https://www.erdosproblems.com/64}{Erd\H{o}s Problem \#64} (Erd\H{o}s--Gy\'arf\'as, 1995). Following Garcia's vertex-replacement framework (\href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686}), recent mixed $\{H_7,H_{15}\}$ constructions lowered $f(6)$ from $32{,}640$ to $10{,}522$ (Henry, November 2026) and $8{,}660$ (Pillon, November 2026, via an independent set of $80$ copies of $H_7$ on the $620$-vertex girth-$15$ Biggs--Hoare graph $S(31)$). We observe that whenever the cubic base graph $B$ has girth $g(B)\ge 15$, every non-internal cycle in any $\{H_7,H_{15}\}$ expansion has length at least $3g(B)\ge 45 > 32$, so adjacent $H_7$ gadgets never introduce cycles of length $4,8,16,$ or $32$ and need not form an independent set. Dropping the independence constraint already lowers the expanded order on $S(31)$ to $8{,}604$ ($87$ copies of $H_7$), and on Pol\'{a}\v{c}ek's $702$-vertex cubic graph of girth $16$ from the House of Graphs database yields an explicit connected simple cubic graph of order $8{,}546$ ($248$ copies of $H_7$ and $454$ copies of $H_{15}$) avoiding all cycle lengths in $\{4,8,16,32,64\}$. Thus $f(6) \le 8{,}546$. Both witnesses are verified by two independent methods: base-cycle interval projection over all cycles of length at most $21$ and direct C++20 subgraph enumeration of all simple cycles up to length $16$ on the expanded graphs.
+Let $f(k)$ denote the minimum order of a simple $3$-regular graph containing no cycle whose length lies in $\{4,8,16,\dots,2^k\}$, corresponding to the finite truncation of \href{https://www.erdosproblems.com/64}{Erd\H{o}s Problem \#64} (Erd\H{o}s--Gy\'arf\'as, 1995). Following Garcia's vertex-replacement framework (\href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686}), recent mixed $\{H_7,H_{15}\}$ constructions lowered $f(6)$ from $32{,}640$ to $10{,}522$ (Henry, November 2026) and $8{,}660$ (Pillon, November 2026, via an independent set of $80$ copies of $H_7$ on the $620$-vertex girth-$15$ Biggs--Hoare graph $S(31)$). We observe that whenever a connected cubic base graph $B$ has girth $g(B)\ge 15$, every non-internal simple cycle in any $\{H_7,H_{15}\}$ expansion has length at least $3g(B)\ge 45 > 32$, so adjacent $H_7$ gadgets never introduce cycles of length $4,8,16,$ or $32$ and need not form an independent set. Dropping the independence constraint lowers the expanded order on $S(31)$ to $8{,}604$ ($87$ copies of $H_7$), and on Pol\'{a}\v{c}ek's $702$-vertex cubic graph of girth $16$ from the House of Graphs database yields an explicit connected simple cubic graph of order $8{,}546$ ($248$ copies of $H_7$ and $454$ copies of $H_{15}$) avoiding all cycle lengths in $\{4,8,16,32,64\}$. Thus $f(6) \le 8{,}546$. Both explicit witness files are certified end-to-end by a zero-trust C++20 contraction and full-spectrum verifier (\path{verify_f6_from_g6.cpp}) alongside direct OpenMP subgraph cycle enumeration up to length $16$ (\path{verify_f6_explicit.cpp}).
 \end{abstract}
 
 \section{Introduction and Summary of Bounds}
 
-In 1995, Erd\H{o}s and Gy\'arf\'as asked whether every graph of minimum degree at least $3$ contains a cycle whose length is a power of two (\href{https://www.erdosproblems.com/64}{Erd\H{o}s Problem \#64}). Define $f(k)$ to be the smallest number of vertices in a simple $3$-regular graph avoiding all cycle lengths in $\{2^2, 2^3, \dots, 2^k\} = \{4, 8, \dots, 2^k\}$. If $f(k)$ exists for arbitrarily large $k$, it quantifies the finite obstructions to the Erd\H{o}s--Gy\'arf\'as conjecture; if no such graph exists at some threshold $k_0$, the conjecture holds affirmatively.
+In 1995, Erd\H{o}s and Gy\'arf\'as asked whether every graph of minimum degree at least $3$ contains a cycle whose length is a power of two (\href{https://www.erdosproblems.com/64}{Erd\H{o}s Problem \#64}; formalized in Lean~4 in the Google DeepMind Formal Conjectures repository, where \href{https://github.com/google-deepmind/formal-conjectures/pull/8916}{PR \#8916} supplies base-case bounds). Define $f(k)$ to be the smallest number of vertices in a simple $3$-regular graph avoiding all cycle lengths in $\{2^2, 2^3, \dots, 2^k\} = \{4, 8, \dots, 2^k\}$.
 
-For small $k$, the Petersen graph establishes $f(2) = 10$ (since every cubic graph on at most $8$ vertices contains $C_4$, as formalized in Lean~4 in \href{https://github.com/google-deepmind/formal-conjectures/pull/8916}{Google DeepMind Formal Conjectures PR \#8916}), and Markstr\"om \cite{Markstrom2004} proved $f(3) = 24$. In September 2026, Garcia \cite{Garcia2026} introduced a systematic $3$-terminal gadget replacement method on high-girth cubic base graphs, establishing $f(4) \le 78$, $f(5) \le 690$, and $f(6) \le 32{,}640$, and showing that no $3$-regular graph on at most $23$ vertices avoids $\{C_4, C_8\}$. Subsequent November 2026 preprints mixed $7$-vertex and $15$-vertex gadgets ($H_7$ and $H_{15}$) on smaller cages and girth-$15$/$16$ graphs from House of Graphs \cite{HoG} and the catalog of Goedgebeur et al.\ \cite{Goedgebeur2025,SmallRegGirth}: Henry \cite{Henry2026} obtained $f(5) \le 370$ and $f(6) \le 10{,}522$, and Pillon \cite{Pillon2026} lowered the bound to $f(6) \le 8{,}660$ by placing $H_7$ on an independent set of $80$ vertices in the $620$-vertex girth-$15$ Biggs--Hoare graph $S(31)$.
+For small $k$, the Petersen graph establishes $f(2) = 10$ (as every cubic graph on at most $8$ vertices contains $C_4$), and Markstr\"om \cite{Markstrom2004} proved $f(3) = 24$ (see also \cite{Garcia2026}). In September 2026, Garcia \cite{Garcia2026} corrected an earlier construction of Exoo on the Tutte--Coxeter $(3,8)$-cage to confirm $f(5) \le 450$, established $f(4) \le 78$ and $f(6) \le 32{,}640$ via oriented $3$-terminal gadgets on high-girth cubic base graphs, and independently verified $f(3) = 24$. Subsequent November 2026 preprints mixed $7$-vertex and $15$-vertex gadgets ($H_7$ and $H_{15}$) on cages and girth-$15$/$16$ cubic graphs from House of Graphs \cite{HoG} and the catalog of Exoo, Goedgebeur, Jooken, Stubbe, and Van den Eede \cite{ExooGoedgebeur2025,SmallRegGirth}: Henry \cite{Henry2026} obtained $f(5) \le 370$ and $f(6) \le 10{,}522$, and Pillon \cite{Pillon2026} lowered the bound to $f(6) \le 8{,}660$ by placing $H_7$ on an independent set of $80$ vertices in the $620$-vertex girth-$15$ Biggs--Hoare graph $S(31)$.
 
-\takeaway{Main Result (Theorem \ref{thm:main})}{Removing the unnecessary independent-set restriction on $H_7$ placements whenever base girth satisfies $g(B)\ge 15$ yields $f(6) \le 8{,}604$ on Biggs--Hoare $S(31)$ ($n=620$) and \textbf{$f(6) \le 8{,}546$} on a $702$-vertex cubic graph of girth $16$, improving the best prior bound $8{,}660$ by $114$ vertices ($-73.82\%$ relative to Garcia's $32{,}640$).}
+\takeaway{Main Result (Theorem \ref{thm:main})}{Removing the unnecessary independent-set restriction on $H_7$ placements whenever base girth satisfies $g(B)\ge 15$ yields $f(6) \le 8{,}604$ on Biggs--Hoare $S(31)$ ($n=620$) and \textbf{$f(6) \le 8{,}546$} on Pol\'{a}\v{c}ek's $702$-vertex cubic graph of girth $16$, improving the best prior bound $8{,}660$ by $114$ vertices ($-73.82\%$ relative to Garcia's $32{,}640$).}
 
 \begin{table}[!htbp]
 \centering
@@ -58,9 +60,9 @@ For small $k$, the Petersen graph establishes $f(2) = 10$ (since every cubic gra
 $k$ & Excluded cycles & Base $(|V(B)|, g)$ & Bound & Source and construction \\
 \midrule
 $2$ & $\{4\}$ & $(10, 5)$ & $10$ & Petersen graph (exact; see \cite{Garcia2026}) \\
-$3$ & $\{4,8\}$ & --- & $24$ & Markstr\"om \cite{Markstrom2004} (exact) \\
+$3$ & $\{4,8\}$ & --- & $24$ & Markstr\"om \cite{Markstrom2004}; Garcia \cite{Garcia2026} (exact) \\
 $4$ & $\{4,8,16\}$ & $(26, 7)$ & $78$ & Garcia \cite{Garcia2026} (triangle replacement) \\
-$5$ & $\{4,\dots,32\}$ & $(90, 10)$ & $690$ & Garcia \cite{Garcia2026} ($30\,H_7 + 60\,H_{11}$) \\
+$5$ & $\{4,\dots,32\}$ & $(30, 8)$ & $450$ & Exoo / Garcia \cite{Garcia2026} ($30\,H_{15}$ on Tutte--Coxeter $(3,8)$-cage) \\
 $5$ & $\{4,\dots,32\}$ & $(30, 8)$ & $370$ & Henry \cite{Henry2026} ($10\,H_7 + 20\,H_{15}$ on Tutte--Coxeter $(3,8)$-cage) \\
 $6$ & $\{4,\dots,64\}$ & $(2176, 17)$ & $32{,}640$ & Garcia \cite{Garcia2026} (uniform $H_{15}$) \\
 $6$ & $\{4,\dots,64\}$ & $(702, 16)$ & $10{,}522$ & Henry \cite{Henry2026} ($1\,H_7 + 701\,H_{15}$) \\
@@ -73,7 +75,7 @@ $6$ & $\{4,\dots,64\}$ & $(702, 16)$ & $\mathbf{8{,}546}$ & \textbf{This work} (
 
 \section{Exact Gadget Traversal Intervals and Admissibility of Adjacent \texorpdfstring{$H_7$}{H7} Gadgets}
 
-Let $B = (V(B), E(B))$ be a simple connected $3$-regular graph. A $3$-pole gadget $G_x$ assigned to $x \in V(B)$ is a subcubic graph whose three degree-$2$ attachment vertices are bijectively matched to the three edges of $B$ incident with $x$, after which each base edge $xy \in E(B)$ joins the corresponding attachment ports of $G_x$ and $G_y$ by a single edge.
+Let $B = (V(B), E(B))$ be a simple connected $3$-regular graph. A $3$-pole gadget $G_x$ assigned to $x \in V(B)$ is a connected subcubic graph whose three degree-$2$ attachment vertices are bijectively matched to the three edges of $B$ incident with $x$, after which each base edge $xy \in E(B)$ joins the corresponding attachment ports of $G_x$ and $G_y$ by a single edge.
 
 We use Garcia's oriented gadgets $H_7$ and $H_{15}$ \cite{Garcia2026}:
 \begin{enumerate}
@@ -84,12 +86,12 @@ We use Garcia's oriented gadgets $H_7$ and $H_{15}$ \cite{Garcia2026}:
   \begin{equation}\label{eq:h7paths}
     S_{H_7}(u,v) = S_{H_7}(u,w) = \{2,3,4,5,6\}, \qquad S_{H_7}(v,w) = \{3,4,5,6\}.
   \end{equation}
-  In particular, a traversal entering or leaving through the distinguished pole $u$ has minimum internal edge count $s_{\min}(u) = 2$, whereas the $v$--$w$ traversal avoiding the $u$-edge has minimum internal edge count $s_{\min}(v\text{-}w) = 3$.
+  In particular, any traversal entering or leaving through the distinguished pole $u$ has minimum internal edge count $s_{\min}(u) = 2$, whereas the $v$--$w$ traversal avoiding the $u$-edge has minimum internal edge count $s_{\min}(v\text{-}w) = 3$.
 \end{itemize}
 
 \item \textbf{The $15$-vertex gadget $H_{15}$:} Built from two copies $H_7^{(A)}, H_7^{(B)}$ together with an apex vertex $z$ by adding edges $\{v_A v_B, w_A z, z w_B\}$, leaving attachment poles $(z, u_A, u_B)$ with distinguished pole $z$. Direct enumeration gives:
 \begin{itemize}
-  \item Internal simple cycles: lengths in $\{3,5,6,7,9,10,11,12,13,14,15\}$ ( specifically four $3$-cycles, two $5$-cycles, four $6$-cycles, two $7$-cycles, one $9$-cycle, six $10$-cycles, fifteen $11$-cycles, twenty $12$-cycles, fifteen $13$-cycles, six $14$-cycles, and one $15$-cycle; zero cycles of length $4, 8,$ or $16$).
+  \item Internal simple cycles: lengths in $\{3,5,6,7,9,10,11,12,13,14,15\}$ (four $3$-cycles, two $5$-cycles, four $6$-cycles, two $7$-cycles, one $9$-cycle, six $10$-cycles, fifteen $11$-cycles, twenty $12$-cycles, fifteen $13$-cycles, six $14$-cycles, and one $15$-cycle; zero cycles of length $4, 8,$ or $16$).
   \item Internal path-length sets between attachments:
   \begin{equation}\label{eq:h15paths}
     S_{H_{15}}(z, u_A) = S_{H_{15}}(z, u_B) = \{3,4,\dots,14\}, \qquad S_{H_{15}}(u_A, u_B) = \{5,6,\dots,14\}.
@@ -98,7 +100,7 @@ We use Garcia's oriented gadgets $H_7$ and $H_{15}$ \cite{Garcia2026}:
 \end{enumerate}
 
 \begin{lemma}[Non-Independent $H_7$ Admissibility for Girth $\ge 15$]\label{lem:nonind}
-Let $B$ be a simple $3$-regular graph of girth $g(B) \ge 15$, and let $\widehat{B}$ be obtained by replacing every vertex $x \in V(B)$ with either $H_7$ or $H_{15}$ under an arbitrary assignment of distinguished attachment edges $\eta: V(B) \to E(B)$ ($\eta(x) \ni x$). Let $I \subseteq V(B)$ be the set of vertices receiving $H_7$ ($I$ is \emph{not} required to be an independent set). For every simple cycle $C$ of $B$ of length $\ell = |C|$, define for $x \in V(C)$
+Let $B$ be a simple connected $3$-regular graph of girth $g(B) \ge 15$, and let $\widehat{B}$ be obtained by replacing every vertex $x \in V(B)$ with either $H_7$ or $H_{15}$ under an arbitrary assignment of distinguished attachment edges $\eta: V(B) \to E(B)$ ($\eta(x) \ni x$). Let $I \subseteq V(B)$ be the set of vertices receiving $H_7$ ($I$ is \emph{not} required to be an independent set). For every simple cycle $C$ of $B$ of length $\ell = |C|$, define for $x \in V(C)$
 \[
   \mathrm{off}_C(x) = \begin{cases} 1 & \text{if } \eta(x) \notin E(C),\\ 0 & \text{if } \eta(x) \in E(C),\end{cases}
   \qquad
@@ -114,51 +116,49 @@ Then $\widehat{B}$ is a simple connected $3$-regular graph of order $15|V(B)| - 
 \end{lemma}
 
 \begin{proof}
-Because each gadget has three distinct degree-$2$ attachment vertices and internal degrees $3$, $\widehat{B}$ is simple, connected, and $3$-regular of order $7|I| + 15(|V(B)|-|I|) = 15|V(B)| - 8|I|$. Any simple cycle $\widehat{C} \subseteq \widehat{B}$ either lies entirely inside one gadget $G_x$---in which case $|\widehat{C}| \in \{3,5,6,7,9,\dots,15\}$, missing $\{4,8,16,32,64\}$---or uses at least one inter-gadget edge. Because each $G_x$ has only three attachment vertices, $\widehat{C}$ can enter and leave $G_x$ at most once; contracting each $G_x$ therefore projects $\widehat{C}$ onto a simple cycle $C$ of $B$ of length $\ell \ge g(B) \ge 15$.
+Because $B$ and each gadget are connected and each gadget has three distinct degree-$2$ attachment vertices with all other internal degrees equal to $3$, $\widehat{B}$ is simple, connected, and $3$-regular of order $7|I| + 15(|V(B)|-|I|) = 15|V(B)| - 8|I|$. Any simple cycle $\widehat{C} \subseteq \widehat{B}$ either lies entirely inside one gadget $G_x$---in which case $|\widehat{C}| \in \{3,5,6,7,9,\dots,15\}$, missing $\{4,8,16,32,64\}$---or uses at least one inter-gadget edge. Each maximal segment of $\widehat{C}$ inside a gadget $G_x$ consumes two distinct incident inter-gadget edges from the three-edge boundary cut $\partial(V(G_x))$; since $2 + 2 = 4 > 3$, by the pigeonhole principle $\widehat{C}$ visits each gadget $G_x$ at most $\lfloor 3/2 \rfloor = 1$ time. Contracting every $G_x$ therefore projects $\widehat{C}$ bijectively onto a \emph{simple} cycle $C$ of $B$ of length $\ell \ge g(B) \ge 15$.
 
-By \eqref{eq:h7paths}--\eqref{eq:h15paths}, each $x \in V(C)$ contributes an contiguous integer interval $[c(x,C), m(x,C)]$ of internal edges, with $c(x,C) \ge 2$ for every $x \in V(C)$ regardless of whether adjacent vertices of $C$ both belong to $I$. Adding the $\ell$ inter-gadget edges of $C$, the set of expanded cycle lengths projecting to $C$ is the integer interval $[L_{\min}(C), L_{\max}(C)]$ where
+By \eqref{eq:h7paths}--\eqref{eq:h15paths}, each $x \in V(C)$ contributes a contiguous integer interval $[c(x,C), m(x,C)]$ of internal edges, with $c(x,C) \ge 2$ for every $x \in V(C)$ regardless of whether adjacent vertices of $C$ both belong to $I$. Adding the $\ell$ inter-gadget edges of $C$, the set of expanded cycle lengths projecting to $C$ is the integer interval $[L_{\min}(C), L_{\max}(C)]$ where
 \[
   L_{\min}(C) = \ell + \sum_{x \in V(C)} c(x, C) \ge \ell + 2\ell = 3\ell.
 \]
-Since $\ell \ge g(B) \ge 15$, we have $L_{\min}(C) \ge 45 > 32$ for \emph{every} projected cycle $C$, ruling out $4, 8, 16,$ and $32$ unconditionally (even when $I$ induces arbitrarily many edges in $B$). Moreover, if $\ell \ge 22$, then $L_{\min}(C) \ge 3 \cdot 22 = 66 > 64$, ruling out $64$ as well. Finally, for $g(B) \le \ell \le 21$, we have $L_{\max}(C) \ge \ell + 6\ell \ge 105 > 64$, so the interval $[L_{\min}(C), L_{\max}(C)]$ misses $64$ if and only if $L_{\min}(C) \ge 65$, which is \eqref{eq:window}.
+Since $\ell \ge g(B) \ge 15$, we have $L_{\min}(C) \ge 45 > 32$ for \emph{every} projected cycle $C$, ruling out $4, 8, 16,$ and $32$ unconditionally (even when $I$ induces arbitrarily many edges in $B$). Moreover, if $\ell \ge 22$, then $L_{\min}(C) \ge 3 \cdot 22 = 66 > 64$, ruling out $64$ as well. Finally, for $g(B) \le \ell \le 21$, we have $L_{\max}(C) \ge \ell + 6\ell \ge 105 > 64$, so $[L_{\min}(C), L_{\max}(C)]$ misses $64$ if and only if $L_{\min}(C) \ge 65$, which is \eqref{eq:window}.
 \end{proof}
 
-\section{Construction and Dual Verification of \texorpdfstring{$f(6) \le 8{,}546$}{f(6) <= 8,546}}
+\section{Construction and Zero-Trust Verification of \texorpdfstring{$f(6) \le 8{,}546$}{f(6) <= 8,546}}
 
 \begin{theorem}\label{thm:main}
 There exist explicit simple connected $3$-regular graphs avoiding all cycle lengths in $\{4,8,16,32,64\}$ of orders $8{,}604$ and $8{,}546$. Consequently, $f(6) \le 8{,}546$.
 \end{theorem}
 
 \begin{proof}
-We apply simulated annealing with per-vertex incidence lists followed by exact OR-Tools CP-SAT large-neighborhood polishing to maximize $|I|$ subject to \eqref{eq:window} over all base cycles of length at most $21$:
+We apply simulated annealing with per-vertex cycle-incidence lists followed by exact OR-Tools CP-SAT large-neighborhood polishing to maximize $|I|$ subject to \eqref{eq:window} over all base cycles of length at most $21$:
 
 \begin{enumerate}
-\item \textbf{Biggs--Hoare $S(31)$ ($|V(B)| = 620$, $g(B) = 15$):} Exhaustive depth-first search enumerates all $100{,}037$ simple cycles of length $15 \le \ell \le 21$ in $S(31)$ (\cite{SmallRegGirth}). Whereas restricting $I$ to an independent set caps $|I|$ at $80$ (order $8{,}660$ \cite{Pillon2026}), optimizing \eqref{eq:window} without independence yields a feasible placement with $|I| = 87$ copies of $H_7$ and $533$ copies of $H_{15}$, giving order $15 \cdot 620 - 8 \cdot 87 = 8{,}604$. Across all $100{,}037$ base cycles of length $\le 21$, zero violations occur and $\min_{C} L_{\min}(C) = 65$.
+\item \textbf{Biggs--Hoare $S(31)$ ($|V(B)| = 620$, $g(B) = 15$):} Exhaustive depth-first search enumerates all $100{,}037$ simple cycles of length $15 \le \ell \le 21$ in $S(31)$ (\cite{SmallRegGirth}). Whereas restricting $I$ to an independent set caps $|I|$ at $80$ (order $8{,}660$ \cite{Pillon2026}), optimizing \eqref{eq:window} without independence yields a feasible placement with $|I| = 87$ copies of $H_7$ and $533$ copies of $H_{15}$, giving order $15 \cdot 620 - 8 \cdot 87 = 8{,}604$ with $\min_{C} L_{\min}(C) = 65$ across all $100{,}037$ cycles.
 
-\item \textbf{Girth-$16$ Base Graph ($|V(B)| = 702$, $g(B) = 16$):} Using Pol\'{a}\v{c}ek's $702$-vertex cubic graph of girth $16$ (\texttt{k3\_g16\_n702.g6} from House of Graphs \cite{HoG}; see also \cite{Goedgebeur2025,SmallRegGirth}), exhaustive DFS enumerates all $84{,}708$ simple cycles of length $16 \le \ell \le 21$ ($9{,}828$ of length $16$, $13{,}104$ of length $18$, and $61{,}776$ of length $20$, as $B$ is bipartite). Optimizing \eqref{eq:window} yields a feasible placement with $|I| = 248$ copies of $H_7$ ($I$ induces edges in $B$, fully permitted by Lemma~\ref{lem:nonind}) and $454$ copies of $H_{15}$. Across all $84{,}708$ base cycles of length $\le 21$, zero violations occur and $\min_{C} L_{\min}(C) = 65$. By Lemma~\ref{lem:nonind}, the expanded graph $G_{8546}$ has order
+\item \textbf{Girth-$16$ Base Graph ($|V(B)| = 702$, $g(B) = 16$):} Using Pol\'{a}\v{c}ek's $702$-vertex cubic graph of girth $16$ (\path{k3_g16_n702.g6} from House of Graphs \cite{HoG}; see also \cite{ExooGoedgebeur2025,SmallRegGirth}), exhaustive DFS enumerates all $84{,}708$ simple cycles of length $16 \le \ell \le 21$ ($9{,}828$ of length $16$, $13{,}104$ of length $18$, and $61{,}776$ of length $20$, as $B$ is bipartite). Optimizing \eqref{eq:window} yields a feasible placement with $|I| = 248$ copies of $H_7$ ($I$ induces edges in $B$, permitted by Lemma~\ref{lem:nonind}) and $454$ copies of $H_{15}$. Across all $84{,}708$ base cycles of length $\le 21$, zero violations occur and $\min_{C} L_{\min}(C) = 65$. By Lemma~\ref{lem:nonind}, the expanded graph $G_{8546}$ has order
 \[
   |V(G_{8546})| = 15 \cdot 702 - 8 \cdot 248 = 10{,}530 - 1{,}984 = 8{,}546
 \]
 and avoids $\{4,8,16,32,64\}$.
 \end{enumerate}
 
-\textbf{Independent Graph-Level Cycle Verification.} To guard against any modeling or indexing discrepancy between base-cycle projections and explicit graph expansion, we materialized both $G_{8604}$ and $G_{8546}$ as explicit adjacency lists and \texttt{graph6} files (\texttt{G8546\_f6\_record.g6}, SHA-256 prefix \texttt{a3f141b78773de94...}) and ran a standalone OpenMP C++20 simple-cycle enumerator (\texttt{verify\_f6\_explicit.cpp}, sharing zero gadget code) up to length $16$. On $G_{8546}$, the verifier confirms exact $3$-regularity, simplicity, connectivity, and exact short-cycle spectrum:
-\[
-  C_3 = 2{,}312,\; C_4 = 0,\; C_5 = 1{,}156,\; C_6 = 2{,}312,\; C_7 = 1{,}156,\; C_8 = 0,\; C_9 = 454,\; C_{10} = 2{,}724,\; C_{11} = 6{,}810,
-\]
-\[
-  C_{12} = 9{,}080,\; C_{13} = 6{,}810,\; C_{14} = 2{,}724,\; C_{15} = 454,\; C_{16} = 0
-\]
-(matching $2\cdot 248 + 4\cdot 454 = 2{,}312$ triangles and $454$ copies of $H_{15}$ for $C_9,\dots,C_{15}$), while $G_{8604}$ likewise satisfies $C_4 = C_8 = C_{16} = 0$ ($C_3 = 2{,}306, C_9 = 533$). Together with Lemma~\ref{lem:nonind} for lengths $32$ and $64$, this completes the proof.
+\textbf{End-to-End Zero-Trust Verification Directly on Witness Files.} To eliminate any possible discrepancy between base-graph indexing and materialized witness files, we verified \path{G8546_f6_record.g6} (SHA-256 prefix \texttt{a3f141b78773de94...}) and \path{G8604_f6_S31.adj} via two standalone C++20 programs sharing zero solver code:
+\begin{itemize}
+  \item \textbf{Zero-trust contraction and full-spectrum verifier (\path{verify_f6_from_g6.cpp}):} Reads \emph{only} the raw $8{,}546$-vertex (resp.\ $8{,}604$-vertex) graph file, checks $3$-regularity, simplicity, and connectivity, separates internal gadget edges (shortest alternate path $\le 14$) from inter-gadget base edges (shortest alternate path $\ge 44$), confirms exact decomposition into $248\,H_7 + 454\,H_{15}$ (resp.\ $87\,H_7 + 533\,H_{15}$) with power-of-two-free internal cycles and exact port-to-port path intervals, recovers the contracted base graph of girth $16$ (resp.\ $15$) directly from the witness file, and enumerates all $84{,}708$ (resp.\ $100{,}037$) base cycles of length $\le 21$ to confirm $\min_C L_{\min}(C) = 65 \ge 65$ ($0$ violations, $1.48\text{s}$ and $2.98\text{s}$).
+  \item \textbf{Direct subgraph cycle enumerator (\path{verify_f6_explicit.cpp}):} Enumerates all simple cycles up to length $16$ directly on $G_{8546}$ via OpenMP DFS, confirming $C_3 = 2{,}312$, $C_4 = 0$, $C_5 = 1{,}156$, $C_6 = 2{,}312$, $C_7 = 1{,}156$, $C_8 = 0$, $C_9 = 454$, $C_{10} = 2{,}724$, $C_{11} = 6{,}810$, $C_{12} = 9{,}080$, $C_{13} = 6{,}810$, $C_{14} = 2{,}724$, $C_{15} = 454$, and $C_{16} = 0$ (and $C_4 = C_8 = C_{16} = 0$ on $G_{8604}$).
+\end{itemize}
+Together with Lemma~\ref{lem:nonind}, this certifies $C_{2^m} = 0$ for all $m \ge 2$ on both explicit graphs.
 \end{proof}
 
 \begin{remark}[Symmetric Affine Group Obstructions for Uniform $H_{15}$ Orientations]
-For purely group-invariant uniform $H_{15}$ orientations on bipartite voltage lifts over $\mathrm{AGL}(1,p)$, exhaustive CP-SAT verification over all generating triples of $\mathrm{AGL}(1,29)$ ($|G|=812$, bipartite cover order $1{,}624$) proves that \emph{every} $\mathrm{AGL}(1,29)$ generating triple is unsatisfiable for $C_{64}$-avoidance ($100\%$ UNSAT), whereas $\mathrm{AGL}(1,37)$ ($a \in \{17,24\}$, $|G|=1{,}332$) admits a valid orientation of order $15 \cdot 1{,}332 = 19{,}980$. Breaking full vertex-transitivity via non-uniform $\{H_7,H_{15}\}$ placements on smaller girth-$16$ graphs is therefore essential to reaching $8{,}546$.
+For group-invariant uniform $H_{15}$ orientations on bipartite Cayley voltage lifts of order $2|G|$ over $G = \mathrm{AGL}(1,p)$, exhaustive CP-SAT verification over all generating triples of $\mathrm{AGL}(1,29)$ ($|G|=812$, bipartite cover order $1{,}624$, expanded order $24{,}360$) proves that \emph{every} $\mathrm{AGL}(1,29)$ generating triple is unsatisfiable for $C_{64}$-avoidance ($100\%$ UNSAT), whereas $\mathrm{AGL}(1,37)$ ($a \in \{17,24\}$, $|G|=1{,}332$, bipartite cover order $2{,}664$) admits a valid uniform $H_{15}$ orientation of order $15 \cdot 2{,}664 = 39{,}960$. Breaking full vertex-transitivity via non-uniform $\{H_7,H_{15}\}$ placements on smaller girth-$16$ graphs is therefore essential to reaching $8{,}546$.
 \end{remark}
 
 \section*{Code and Data Availability}
 
-The explicit witness graphs (\texttt{G8546\_f6\_record.g6}, \texttt{G8604\_f6\_S31.adj}), placement certificates, and standalone C++20/Python verifiers are archived at \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}{github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
+The explicit witness graphs (\path{G8546_f6_record.g6}, \path{G8604_f6_S31.adj}), placement certificates, and standalone C++20 verifiers (\path{verify_f6_from_g6.cpp}, \path{verify_f6_explicit.cpp}) are archived at \href{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}{github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
 
 \section*{Acknowledgments}
 
@@ -167,29 +167,29 @@ This research was conducted by directing and coordinating interactive AI agents 
 \begin{thebibliography}{9}
 
 \bibitem{Garcia2026}
-L.~M.~Garcia,
-\emph{Avoiding cycles of power-of-two lengths in cubic graphs},
+D.~Garcia,
+\emph{Small graphs without power-of-two cycles: a lower bound of $24$, a correction to a construction of Exoo, and explicit bounds for $f(k)$},
 arXiv preprint \href{https://arxiv.org/abs/2609.04686}{arXiv:2609.04686}, September 2026.
 
-\bibitem{Goedgebeur2025}
-L.~M.~Garcia, J.~Goedgebeur, and J.~Jooken,
-\emph{New small regular graphs of given girth},
+\bibitem{ExooGoedgebeur2025}
+G.~Exoo, J.~Goedgebeur, J.~Jooken, L.~Stubbe, and T.~Van den Eede,
+\emph{New small regular graphs of given girth: the cage problem and beyond},
 arXiv preprint \href{https://arxiv.org/abs/2511.07247}{arXiv:2511.07247}, November 2025.
 
 \bibitem{SmallRegGirth}
-J.~Goedgebeur et al.,
+G.~Exoo, J.~Goedgebeur, J.~Jooken, L.~Stubbe, and T.~Van den Eede,
 \emph{Small regular graphs of given girth repository},
 \href{https://github.com/AGT-Kulak/smallRegGirthGraphs}{github.com/AGT-Kulak/smallRegGirthGraphs}.
 
 \bibitem{HoG}
 K.~Coolsaet, S.~D'hondt, and J.~Goedgebeur,
 \emph{House of Graphs 2.0: A database of interesting graphs and more},
-Discrete Appl.\ Math.\ \textbf{325} (2023), 97--107 (including M.~Pol\'{a}\v{c}ek's $702$-vertex cubic girth-$16$ entry, October 2026).
+Discrete Appl.\ Math.\ \textbf{325} (2023), 97--107, \href{https://doi.org/10.1016/j.dam.2022.10.013}{doi:10.1016/j.dam.2022.10.013} (including M.~Pol\'{a}\v{c}ek's $702$-vertex cubic girth-$16$ entry, October 2026).
 
 \bibitem{Henry2026}
 K.~Henry,
-\emph{Improved upper bounds for cubic graphs avoiding power-of-two cycles},
-Zenodo preprint (record 23886386), November 3, 2026 (cited via \href{https://github.com/google-deepmind/formal-conjectures/pull/8916}{Formal Conjectures PR \#8916}).
+\emph{Improved cubic graph constructions avoiding power-of-two cycle lengths},
+Zenodo preprint, November 3, 2026, \href{https://doi.org/10.5281/zenodo.23886386}{doi:10.5281/zenodo.23886386}.
 
 \bibitem{Markstrom2004}
 K.~Markstr\"om,
@@ -197,9 +197,9 @@ K.~Markstr\"om,
 Congr.\ Numer.\ \textbf{171} (2004), 179--192.
 
 \bibitem{Pillon2026}
-N.~Pillon,
-\emph{Smaller cubic graphs without cycles of length $4, 8, 16, 32, 64$},
-Zenodo preprint (record 24604702), November 26, 2026.
+B.~Pillon,
+\emph{Orientation Theorems and Improved Bounds for Power-of-Two-Cycle-Free Cubic Graphs},
+Zenodo preprint, November 26, 2026, \href{https://doi.org/10.5281/zenodo.24604702}{doi:10.5281/zenodo.24604702}.
 
 \end{thebibliography}
 
