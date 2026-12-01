@@ -1,0 +1,10 @@
+# Level 14 of the certified ladder, recomputed 1 Dec 2026 from adaylar/.../a14_merdiven/L13.g6.gz
+# e585 extend 44 -a < L13.g6: candidates=88395
+part part14.00: graphs=14733 good=1 bad=14732
+part part14.01: graphs=14732 good=4 bad=14728
+part part14.02: graphs=14733 good=6 bad=14727
+part part14.03: graphs=14732 good=0 bad=14732
+part part14.04: graphs=14733 good=0 bad=14733
+part part14.05: graphs=14732 good=2 bad=14730
+certificate verifier (missing = candidates without certificate, i.e. the good ones): certificates=88382 valid=88382 errors=0 missing=13
+good graphs: 13; classes after labelg: 3; identical to L14.g6: yes

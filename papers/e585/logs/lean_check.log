@@ -1,0 +1,18 @@
+# Lean 4.37.0-rc1, Mathlib 6ebcce37: lake env lean --trust=0 on formal/e585_lemma.lean, e585_esik.lean, e585_kubik_sayma.lean (with #print axioms appended), 1 Dec 2026
+== e585_lemma
+'E585.join_no_four_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== e585_esik
+'thr_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'table_check' depends on axioms: [propext, Classical.choice]
+'step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'table_check' depends on axioms: [propext, Classical.choice]
+'step' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+== e585_kubik_sayma
+'sayma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sayma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sayma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0
+
+[exited with code 0]

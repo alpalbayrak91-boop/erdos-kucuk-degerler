@@ -1,0 +1,1 @@
+# both solvers on the 45 stored extremal graphs n<=12 and the 3 for n=14: HiGHS four_regular_subgraph=0 (48/48), CP-SAT YOK (48/48)

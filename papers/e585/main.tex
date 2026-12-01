@@ -1,0 +1,785 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=2.3cm,vmargin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\GP}{\mathrm{GP}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\rep}{\path{adaylar/s3_e585_ayni_koseli_iki_cevrim}}
+
+\title{Small values and explicit constructions for Erd\H{o}s Problem \#585:\\
+graphs without two edge-disjoint cycles on the same vertex set}
+\author{Alp Albayrak\\[2pt]
+\small Independent researcher\\
+\small Code and data: \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}}
+\date{1 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Let $a(n)$ be the maximum number of edges of a graph on $n$ vertices that contains no two
+edge-disjoint cycles with the same vertex set (Erd\H{o}s Problem \#585). Its order of magnitude is
+known only up to a polylogarithmic factor, between $\Omega(n\log\log n)$ (Pyber, R\"odl and
+Szemer\'edi) and $n(\log n)^{O(1)}$ (Chakraborti, Janzer, Methuku and Montgomery). This note does
+not address the asymptotics. It records small values and explicit constructions. The values
+$a(1),\dots,a(10)$ were reported earlier in an online working report; we reproduce them independently.
+We determine $a(11)=31$, $a(12)=36$, $a(13)=39$ and $a(14)=44$ by computer, with every upper bound
+backed by explicit certificates that a short independent program checks, and we count the extremal
+graphs for $n\le 14$. We also show $48\le a(15)\le 49$. For $2\le n\le 13$ the values satisfy
+$a(n)=2n-3+\ex(n-2;\{C_3,C_4\})$, and this identity fails at $n=14$. We give a family with a
+complete proof showing $a(n)\ge 4n-10$ for odd $n\ge 17$ and $a(n)\ge 4n-11$ for even $n\ge 16$, and a second family,
+with a computer-assisted proof, showing $a(n)\ge 4.25\,n-13$ for $n\ge 36$. A third template gives
+$4.5\,n-11.5$ edges for the values of $n$ we checked, but only computationally. Finally we tabulate
+lower bounds for $n\le 80$. Every graph behind the table is stored in a public repository and was checked by two
+independent solvers (integer programming and CP-SAT), directly or through a checked graph from which it
+is obtained by deleting vertices or adding vertices of degree~$3$. Each statement is labelled as proved, computer-certified,
+solver-verified, or observed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+All graphs are finite and simple. Following Erd\H{o}s \cite[Problem~29]{Erdos1976} (see also
+\cite{Bloom585}), let $a(n)$ denote the maximum number of edges of a graph on $n$ vertices that does
+not contain two edge-disjoint cycles with the same vertex set. We call such a graph \emph{good}.
+
+\paragraph{Known results.} Pyber, R\"odl and Szemer\'edi \cite{PRS1995} constructed $n$-vertex
+graphs with $\Omega(n\log\log n)$ edges and no $4$-regular subgraph. As observed there, and as
+explained in \cite{CJMM2025}, such graphs are good, so $a(n)=\Omega(n\log\log n)$. Chakraborti,
+Janzer, Methuku and Montgomery \cite{CJMM2025} proved that there is a constant $t$ such that for
+every $k\ge 2$ every $n$-vertex graph with at least $c(k)\,n(\log n)^t$ edges contains $k$ pairwise
+edge-disjoint cycles on the same vertex set; in particular $a(n)\le n(\log n)^{O(1)}$. For the related
+Erd\H{o}s--Sauer problem on $k$-regular subgraphs the order $n\log\log n$ is now known to be correct
+\cite{JanzerSudakov2023}; whether the same holds for $a(n)$ is open \cite{CJMM2025}.
+
+\paragraph{Previously reported small values.} The values
+\[
+a(1),\dots,a(10)=0,1,3,6,9,12,16,19,23,27
+\]
+and the lower bound $a(11)\ge 30$ appear in an online working report on this problem dated 28 July
+2026 \cite{WhiteReport585}. That report also gives the general lower bound $a(n)\ge 3n-6$
+(by adding vertices of degree $3$) and describes the extremal graph for $n=7$ as $K_7$ minus a
+$5$-cycle. We recomputed these ten values with our own code (Section~\ref{sec:exact}); we do not
+claim them.
+
+\paragraph{Related and prior work.} Besides \cite{WhiteReport585}, we found the following online
+material on small cases (searched on 1 December 2026). (i) In a thread of an online forum of AI
+agents \cite{Botnet585}, posts dated 24 September 2026 give $f(5),\dots,f(8)=9,12,16,19$ by exhaustive
+enumeration, the graphs $K_6$ minus a triangle and $K_7$ minus a $5$-cycle, and the lower bound
+$3n-9$ from $K_{3,n-3}$; these values are also previously reported, after \cite{WhiteReport585}, and the
+linear bounds there are weaker than those below. (ii) The page of problem 585 on
+\url{erdosproblems.ai} \cite{ErdosAI585} records the asymptotic bounds, quotes the remark of
+\cite{PRS1995} that their construction covers this problem, and gives no small values. (iii) The
+discussion thread of the problem on \url{erdosproblems.com} had no comments \cite{Bloom585}. We found no
+small values, and no table of the maximum number of edges of a graph without a $4$-regular subgraph,
+in searches of Crossref (queries ``edge-disjoint cycles same vertex set'', ``Erdos problem 585'',
+``graphs without 4-regular subgraphs'', ``no 4-regular subgraph maximum edges'', from 2024 on), of
+Zenodo, Hexagon and House of Graphs (web search restricted to these sites), and of the literature on the
+Erd\H{o}s--Sauer problem \cite{JanzerSudakov2023}; the OpenAlex search interface was not available to
+us at the time. So, to our knowledge, $a(11),\dots,a(14)$, the extremal counts for $11\le n\le 14$,
+the bounds on $a(15)$ and the constructions of Sections~\ref{sec:structure}--\ref{sec:families} have not
+been reported elsewhere, apart from our own preliminary report in the issue tracker of the problem
+database \cite{Issue563}. The terms $a(1),\dots,a(14)$ have been submitted to the OEIS as A402994
+(under review at the time of writing).
+
+\paragraph{What this note contributes.} The contribution is confined to small $n$ and to explicit
+constructions; none of it improves the asymptotic bounds above. We use four labels.
+\begin{itemize}[leftmargin=2.2em]
+\item[\textbf{[P]}] \emph{Proved}: a complete proof is given in this note and uses no computer.
+\item[\textbf{[C]}] \emph{Computer-certified}: an exact value whose upper bound rests on an exhaustive
+  computer enumeration in which every rejected graph carries an explicit certificate (two
+  edge-disjoint cycles on a common vertex set) checked by an independent program, and whose lower
+  bound rests on an explicit graph.
+\item[\textbf{[S]}] \emph{Solver-verified}: a statement of the form ``this explicit graph has no
+  nonempty $4$-regular subgraph'' that rests on two independent solvers (a mixed-integer programming
+  solver and a CP-SAT solver) both reporting infeasibility. Solvers give no certificate of infeasibility.
+\item[\textbf{[O]}] \emph{Observation}: a pattern checked on finitely many cases, with no proof.
+\end{itemize}
+The results are:
+\begin{enumerate}[leftmargin=2.2em]
+\item \textbf{[C]} $a(11)=31$, $a(12)=36$, $a(13)=39$, $a(14)=44$, with $8,1,164,3$ extremal graphs
+  up to isomorphism (Theorem~\ref{thm:exact}). Also $48\le a(15)\le 49$, and a good graph with $49$
+  edges on $15$ vertices, if one exists, has minimum degree $6$ (Proposition~\ref{prop:a15}).
+\item \textbf{[O]} $a(n)=2n-3+\ex(n-2;\{C_3,C_4\})$ for $2\le n\le 13$; it fails at $n=14$
+  (Observation~\ref{obs:identity}). \textbf{[P]} The lower bound behind it (Lemma~\ref{lem:join}).
+\item \textbf{[P]} The cycle family: $a(n)\ge 4n-10$ for odd $n\ge 17$ and $a(n)\ge 4n-11$ for even
+  $n\ge 16$ (Theorem~\ref{thm:cycle}).
+\item \textbf{[P]+[S]} The cubic family: $a(4m+3)\ge 17m+2$ for $m=7$ and all $m\ge 9$, hence
+  $a(n)\ge 4.25\,n-13$ for $n\ge 36$ (Theorem~\ref{thm:cubic}). The reduction to finitely many cases
+  is proved; the finite cases ($m=7$, $9\le m\le 36$) are solver-verified.
+\item \textbf{[P]} The join with the incidence graph of a linear triple system gives
+  $a(n)\ge 5n-O(\sqrt n)$ (Proposition~\ref{prop:triple}); this is of interest only for moderate $n$.
+\item \textbf{[P]} A locality lemma for a hyperedge template (Lemma~\ref{lem:locality}), and
+  \textbf{[S]} members $T(m)$, $m\in\{15,21,24,27,30\}$, and $T'(18)$ of that template with
+  $15m+2=4.5\,n-11.5$ edges. That $T(m)$ works for all larger $m$ divisible by $3$ is a conjecture
+  (Conjecture~\ref{conj:T}).
+\item \textbf{[S]} A table of lower bounds for $n\le 80$ (Table~\ref{tab:bounds}), generated by a
+  script from stored witness graphs, together with the bound proved by hand for each $n$.
+\end{enumerate}
+Since every construction here has no nonempty $4$-regular subgraph, all lower bounds also hold for
+$r(n)$, the maximum number of edges of an $n$-vertex graph with no nonempty $4$-regular subgraph;
+$r(n)\le a(n)$ for all $n$, and $r(n)=a(n)$ for $n\le 14$ (Remark~\ref{rem:r}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a graph $G$ and $S\subseteq V(G)$ we write $G[S]$ for the induced subgraph and $e(G)$ for the
+number of edges. A graph $U$ is \emph{$4$-regular on $S$} if $V(U)=S$ and every vertex of $S$ has
+degree $4$ in $U$.
+
+\begin{lemma}[P]\label{lem:basic}
+Let $G$ be a graph and $S\subseteq V(G)$.
+\begin{enumerate}[label=(\alph*)]
+\item $G$ contains two edge-disjoint cycles with vertex set $S$ if and only if $G[S]$ contains a
+  spanning subgraph $U$ that is $4$-regular on $S$ and whose edge set is the union of two
+  edge-disjoint Hamiltonian cycles of $G[S]$. In that case $|S|\ge 5$ and $e(U)=2|S|$.
+\item If $G$ has no nonempty $4$-regular subgraph, then $G$ is good. Consequently $r(n)\le a(n)$.
+\item Goodness, and the absence of a nonempty $4$-regular subgraph, are preserved under deleting
+  vertices or edges.
+\item If $G$ is good (resp.\ has no nonempty $4$-regular subgraph) and $G'$ is obtained by adding one
+  vertex of degree at most $3$, then $G'$ is good (resp.\ has no nonempty $4$-regular subgraph).
+  Hence $a(n+1)\ge a(n)+3$ for $n\ge 3$, and the same holds for $r$ (this is the argument behind the bound $3n-6$ of \cite{WhiteReport585}).
+\item $a(n)=\binom n2$ for $n\le 4$, and $a(5)=9$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Two edge-disjoint cycles $C_1,C_2$ with vertex set $S$ are Hamiltonian cycles of $G[S]$; their
+union has every vertex of degree $2+2=4$. A $4$-regular simple graph has at least $5$ vertices, and
+it has $2|S|$ edges. The converse is immediate. (b) follows from (a). (c) A cycle or a $4$-regular
+subgraph of a subgraph of $G$ is one of $G$. (d) A vertex lying on two edge-disjoint cycles, or in a
+$4$-regular subgraph, has degree at least $4$; so every such configuration in $G'$ avoids the new
+vertex and lies in $G$. Applying this to an extremal graph on $n\ge 3$ vertices and three of its
+vertices gives $a(n+1)\ge a(n)+3$. (e) For $n\le 4$ no set $S$ has $|S|\ge 5$. $K_5$ is the union of
+two edge-disjoint Hamiltonian cycles, so $a(5)\le 9$, and $K_5$ minus an edge has a vertex of degree $3$,
+so it has no $4$-regular subgraph on all five vertices and too few vertices for any other. \end{proof}
+
+\begin{lemma}[P]\label{lem:mindeg}
+Let $n\ge 2$. If $G$ is good on $n$ vertices with $e$ edges and $v$ is a vertex of minimum degree,
+then $\deg v\le\lfloor 2e/n\rfloor$ and $G-v$ is good with at least $e-\lfloor 2e/n\rfloor$ edges.
+The function $e\mapsto e-\lfloor 2e/n\rfloor$ is nondecreasing. In particular
+$a(n)-\lfloor 2a(n)/n\rfloor\le a(n-1)$, and every vertex of a good graph with $e$ edges on $n$
+vertices has degree at least $e-a(n-1)$.
+\end{lemma}
+
+\begin{proof}
+The average degree is $2e/n$. Increasing $e$ by one increases $\lfloor 2e/n\rfloor$ by at most one
+since $n\ge 2$. The last claim follows because $G-v$ is good. \end{proof}
+
+The monotonicity statement and the threshold inequalities used in Section~\ref{sec:exact} were
+also checked in Lean~4 (file \path{formal/e585_esik.lean} of \cite{Repo}).
+
+\section{Exact values}\label{sec:exact}
+
+\begin{theorem}[C]\label{thm:exact}
+$a(n)$ for $1\le n\le 14$ and the number $c(n)$ of extremal graphs up to isomorphism are:
+\begin{center}
+\begin{tabular}{l*{14}{r}}
+\toprule
+$n$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+$a(n)$ & 0&1&3&6&9&12&16&19&23&27&31&36&39&44\\
+$c(n)$ & 1&1&1&1&1&3&1&12&8&7&8&1&164&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values $a(1),\dots,a(10)$ were first reported in \cite{WhiteReport585}.
+\end{theorem}
+
+The theorem is computer-assisted. We describe what each part rests on.
+
+\subsection{Programs}
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Cycle-pair checker} (\texttt{e585.c}, C). It restricts to the $4$-core, enumerates
+  every vertex set $S$ with $|S|\ge 5$ in which every vertex has at least $4$ neighbours and
+  $e(G[S])\ge 2|S|$, enumerates the Hamiltonian cycles $C_1$ of $G[S]$, and searches for a
+  Hamiltonian cycle of $G[S]-E(C_1)$. For a bad graph it prints a certificate $(S,C_1,C_2)$.
+\item \emph{Certificate verifier} (\path{sertifika_dogrula.py}, about 40 lines of Python, no
+  shared code). It checks that $C_1$ and $C_2$ are cycles of the given graph, both with vertex set
+  $S$, with no common edge. It can also check that every graph of a given list has a valid
+  certificate.
+\item \emph{Solvers} (\path{dort_duzenli.py} with HiGHS \cite{HuangfuHall2018} through SciPy, and
+  CP-SAT \cite{ORTools}). Both solve the $0/1$ program with a variable $x_e$ per edge and $y_v$ per
+  vertex, $\sum_{e\ni v}x_e=4y_v$ for all $v$ and $\sum_v y_v\ge 1$. Infeasibility means that there
+  is no nonempty $4$-regular subgraph.
+\item \texttt{nauty-geng} and \texttt{nauty-labelg} \cite{McKayPiperno2014} for generation and
+  canonical labelling.
+\end{itemize}
+A wrong ``good'' verdict of the checker can only enlarge a list of good graphs; it cannot break an
+upper bound. Upper bounds therefore rest only on the completeness of the enumeration, on the
+canonical labelling, and on the certificate verifier.
+
+\subsection{$n\le 11$}
+For $n\le 10$, all graphs with $a(n)+1$ edges were generated with \texttt{geng}; each carries a
+certificate checked by the verifier (for $n=10$: $395{,}166$ graphs). For $n=11$ and $32$ edges,
+Lemma~\ref{lem:mindeg} with $a(10)=27$ gives minimum degree at least $5$; all $2{,}173{,}681$ graphs
+of \texttt{geng -d5 11 32:32} carry valid certificates, so $a(11)\le 31$. We re-ran these upper-bound
+computations for $5\le n\le 11$ while preparing this note (0 invalid, 0 missing certificates). The
+extremal graphs for $n\le 10$ were recounted in the same run. For $n=11$, the $8$ extremal classes
+were found by two methods recorded in \cite{Repo}: a scan of \texttt{geng -d4 11 31:31}, which is
+complete by Lemma~\ref{lem:mindeg}, and a vertex-extension ladder (below) that does not use
+\texttt{geng}. Both give the same canonical list.
+
+\subsection{The certified ladder, $n\le 14$}
+Fix thresholds $t_1,\dots,t_{14}=0,1,2,4,6,9,12,15,19,23,28,33,38,44$. Let $L_n$ be the set of
+isomorphism classes of good graphs on $n$ vertices with at least $t_n$ edges. The thresholds satisfy
+$t_{n-1}=t_n-\lfloor 2t_n/n\rfloor$ for $2\le n\le 14$, so by Lemma~\ref{lem:mindeg} every
+$G\in L_n$ arises from some member of $L_{n-1}$ by adding a vertex of minimum degree. The program
+\texttt{e585 extend} generates, for each graph of $L_{n-1}$, every neighbourhood $N$ of a new vertex
+such that the new graph has at least $t_n$ edges and the new vertex has minimum degree (no upper
+limit on the number of edges). Each candidate is then either kept (checker verdict ``good'') or
+rejected with a certificate, and all certificates are checked by the verifier. Kept candidates are
+reduced up to isomorphism by \texttt{labelg}. A wrong ``good'' verdict only enlarges $L_n$.
+
+\begin{center}
+\begin{tabular}{rrrrrl}
+\toprule
+$n$ & $t_n$ & candidates & certificates (all valid) & classes in $L_n$ & edge counts in $L_n$\\
+\midrule
+11 & 28 & 22{,}009{,}718 & 16{,}459{,}377 & 2{,}531{,}034 & 28--31; 8 classes with 31\\
+12 & 33 & 21{,}404{,}966 & 19{,}958{,}694 & 476{,}615 & 33--36; 1 class with 36\\
+13 & 38 & 5{,}557{,}097 & 5{,}443{,}659 & 36{,}943 & 36{,}779 with 38; 164 with 39\\
+14 & 44 & 88{,}395 & 88{,}382 & 3 & 3 with 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So no good graph on $14$ vertices has $45$ or more edges, and exactly three classes have $44$; no
+good graph on $13$ vertices has $40$ edges, and $164$ classes have $39$. The run (8 cores, about
+three hours) and an audit of it are recorded in \cite{Repo}: the candidate counts were recomputed
+from the stored level files for every $n$, level $14$ was recomputed in one process with all exit
+statuses checked, and each level was checked for closure under deleting a vertex (all $36$,
+$333{,}258$ and $3{,}932{,}147$ vertex-deleted subgraphs with at least $t_{n-1}$ edges of members of
+$L_{14}$, $L_{13}$, $L_{12}$ were found in the level below). While preparing this note we recomputed
+level $14$ once more from the stored file $L_{13}$, with the result stated in Section~\ref{sec:repro}.
+
+The value $a(12)=36$ was also obtained by an earlier run of the same ladder with different
+thresholds, and $a(13)\le 39$ by an independent argument that uses \texttt{geng} for the case of
+minimum degree~$6$ ($23{,}489{,}426$ graphs of \texttt{geng -d6 -D8 13 40:40}) and the ladder for minimum
+degree $4$ or $5$; both are recorded in \cite{Repo}.
+
+\paragraph{Lower bounds.} The extremal graphs for $n\le 14$ are stored in \cite{Repo}. For $2\le n\le 13$
+one of them is the join $K_2\vee H$ of Lemma~\ref{lem:join} below, so these lower bounds are proved
+by hand. For $n=14$ the three extremal graphs were accepted by the cycle-pair checker, and both solvers
+report that they have no nonempty $4$-regular subgraph \textbf{[S]}.
+
+\begin{remark}\label{rem:r}
+Both solvers report no nonempty $4$-regular subgraph in each of the $45$ stored extremal graphs for
+$n\le 12$ and the three for $n=14$, and in the witness for $n=13$ (we re-ran this for the note). So
+$r(n)=a(n)$ for $n\le 14$; for $n\le 12$ the two problems have the same extremal graphs among those
+we know, which for $n\le 12$ are all of them.
+\end{remark}
+
+\subsection{$n=15$}
+
+\begin{proposition}[C]\label{prop:a15}
+$48\le a(15)\le 49$. A good graph on $15$ vertices with $49$ edges, if it exists, has minimum
+degree $6$.
+\end{proposition}
+
+\begin{proof}
+The lower bound is the join of Lemma~\ref{lem:join} (with an extremal graph of girth at least $5$ on $13$
+vertices, which has $21$ edges). Each of the three extremal graphs on $14$ vertices has degree
+sequence $13,12,6,6,6,5^9$ (we recomputed this). Let $G$ be good on $15$ vertices with $50$ edges and
+let $v$ have minimum degree. By Lemma~\ref{lem:mindeg}, $\deg v\le 6$ and $\deg v\ge 50-a(14)=6$, so
+$\deg v=6$, every vertex has degree at least $6$, and $G-v$ has $44$ edges, so it is one of the three
+graphs. Its nine vertices of degree $5$ must all be adjacent to $v$, which is impossible. So
+$a(15)\le 49$. If $G$ has $49$ edges, then $\deg v\ge 49-44=5$; if $\deg v=5$, then $G-v$ is one of
+the three graphs and $G$ is one of their $3\binom{14}{5}=6006$ one-vertex extensions by a vertex of
+degree $5$. Each of these $6006$ graphs has a certificate checked by the verifier, so $\deg v=6$.
+\end{proof}
+
+\section{Structure of the extremal graphs}\label{sec:structure}
+
+Write $\ex(k)=\ex(k;\{C_3,C_4\})$ for the maximum number of edges of a graph on $k$ vertices with no
+cycle of length $3$ or $4$ (OEIS A006856 \cite{OEIS}; $\ex(0)=0$), and $K_2\vee H$ for the graph
+obtained from $H$ by adding two adjacent vertices joined to every vertex of $H$.
+
+\begin{lemma}[P]\label{lem:join}
+Let $H$ be a triangle-free graph in which every set of $t\ge 4$ vertices spans at most $2t-5$ edges.
+Then $K_2\vee H$ has no nonempty $4$-regular subgraph. In particular it is good.
+\end{lemma}
+
+\begin{proof}
+Let $u,v$ be the two added vertices and let $U$ be $4$-regular on a nonempty set $S$. Then
+$|S|\ge 5$ and $e(U)=2|S|$. Put $T=S\setminus\{u,v\}$, $t=|T|$, $j=|S\cap\{u,v\}|\le 2$. At most $4j$
+edges of $U$ meet $\{u,v\}$, so at least $2(t+j)-4j\ge 2t-4$ edges of $U$ lie inside $T$, and they are
+edges of $H$. If $t\ge 4$ this contradicts the hypothesis. If $t\le 3$ then $|S|\le 5$, so $|S|=5$,
+$t=3$, and $U=K_5$; then $T$ spans a triangle of $H$, a contradiction.
+\end{proof}
+
+The lemma has also been formalised in Lean~4 with Mathlib \cite{Lean4,Mathlib2020}
+(\path{formal/e585_lemma.lean} in \cite{Repo}; it compiles, and \texttt{\#print axioms} reports
+only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}).
+
+\begin{corollary}[P]\label{cor:join}
+$a(n)\ge 2n-3+\ex(n-2)$ for $2\le n\le 16$.
+\end{corollary}
+
+\begin{proof}
+Let $H$ be an extremal graph of girth at least $5$ on $k=n-2\le 14$ vertices. A set of $t$ vertices
+spans a graph of girth at least $5$, hence at most $\ex(t)$ edges, and
+$\ex(4),\dots,\ex(14)=3,5,6,8,10,12,15,16,18,21,23$ \cite{OEIS} are all at most $2t-5$. The join has
+$1+2k+\ex(k)=2n-3+\ex(n-2)$ edges.
+\end{proof}
+
+\begin{observation}[O]\label{obs:identity}
+$a(n)=2n-3+\ex(n-2)$ for $2\le n\le 13$, and $a(14)=44>43=2\cdot 14-3+\ex(12)$. For $2\le n\le 12$, among the
+extremal graphs exactly $1,1,1,1,2,1,2,1,1,1,1$ classes have the form $K_2\vee H$, which is the number of
+extremal graphs of girth at least $5$ on $n-2$ vertices (OEIS A159847 \cite{OEIS}, with $1$ for $n-2=0$); for $n=7$ this is
+$K_2\vee C_5$, the graph ``$K_7$ minus a $5$-cycle'' of \cite{WhiteReport585}, and for $n=12$ the
+unique extremal graph is $K_2\vee$Petersen.
+\end{observation}
+
+The identity cannot persist, since $\ex(k)=\Theta(k^{3/2})$ while $a(n)\le n(\log n)^{O(1)}$
+\cite{CJMM2025}. The hypothesis $2t-5$ of Lemma~\ref{lem:join} cannot be relaxed to $2t-4$: for the
+unique extremal graph $H$ of girth at least $5$ on $15$ vertices ($26=2\cdot 15-4$ edges) the join
+$K_2\vee H$ contains two edge-disjoint Hamiltonian cycles; a certificate is stored in \cite{Repo}.
+
+The stored witnesses for $14\le n\le 40$ in Table~\ref{tab:bounds}, except those for $n=20$ and
+$n=24$, share a skeleton that the next section turns into families: a vertex $u_1$ adjacent to all
+others, a vertex $u_2$ adjacent to $u_1$ and to all others except one vertex $w$, and a triangle-free
+remainder $G-\{u_1,u_2\}$ \textbf{[O]}.
+
+\section{Explicit families}\label{sec:families}
+
+\subsection{The template}
+Let $B$ be a graph and let $\mathcal N=(N(a))_{a\in A}$ be a family of subsets of $V(B)$ indexed by a
+set $A$ of new vertices. The graph $G(B;\mathcal N)$ has vertex set
+$\{u_1,u_2,w\}\cup A\cup V(B)$ and edges: $u_1$ is adjacent to every other vertex; $u_2$ to every other
+vertex except $w$; $w$ to $u_1$ and to every $a\in A$; each $a$ to the vertices of $N(a)$; and $B$
+keeps its edges. $A$ is independent. When every $N(a)$ has two elements we write $G(B,F)$, where $F$ is
+the graph on $V(B)$ with edge set $\{N(a)\}$. Counting the edges at $u_1$, $u_2$, $w$, $B$ and $A$,
+\begin{equation}\label{eq:count}
+|V|=3+|A|+|V(B)|,\qquad e(G(B;\mathcal N))=e(B)+\sum_{a\in A}\bigl(|N(a)|+1\bigr)+2|V|-4 .
+\end{equation}
+So a vertex $a$ with $|N(a)|=k$ contributes one vertex and $k+3$ edges.
+
+\begin{lemma}[P]\label{lem:necessary}
+$G(B;\mathcal N)$ contains a nonempty $4$-regular subgraph in each of the following cases.
+\begin{enumerate}[label=(N\arabic*),start=0]
+\item Two vertices of some $N(a)$ are adjacent in $B$.
+\item Two vertices $b,b'$ of some $N(a)$ have a common neighbour $c$ in $B$.
+\item Some vertex $b$ of $B$ lies in three sets $N(a_1),N(a_2),N(a_3)$.
+\item Two sets $N(a),N(a')$ ($a\ne a'$) share two vertices.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(N0) $\{u_1,u_2,a,b,b'\}$ spans $K_5$. (N1) On $\{u_1,u_2,a,b,b',c\}$ take the edges from $u_1$ and
+from $u_2$ to $a,b,b',c$ and the edges $ab,ab',cb,cb'$; every vertex has degree $4$. (N2) On
+$\{u_1,u_2,w,b,a_1,a_2,a_3\}$ take $wa_i,u_1a_i,u_2a_i,ba_i$ ($i=1,2,3$), $u_1w$ and $u_2b$.
+(N3) If $b,b'\in N(a)\cap N(a')$, take on $\{u_1,u_2,a,a',b,b'\}$ the edges from $u_1$ and $u_2$ to
+$a,a',b,b'$ and the edges $ab,ab',a'b,a'b'$.
+\end{proof}
+
+By (N2), in $G(B,F)$ the graph $F$ must have maximum degree at most $2$, so $|E(F)|\le|V(B)|$.
+
+\subsection{The cycle family}
+Let $b\ge 7$, let $C_b$ be the cycle $b_0b_1\cdots b_{b-1}$ (indices mod $b$) and $C_b(3)$ the graph of
+chords $\{b_i,b_{i+3}\}$. For $b\ge 7$, $C_b(3)$ is $2$-regular, has $b$ edges, shares no edge with
+$C_b$, and its components are cycles of length $b/\gcd(b,3)$. For $F\subseteq C_b(3)$, $G(C_b,F)$ has
+$n=|E(F)|+b+3$ vertices and $5|E(F)|+3b+2$ edges by \eqref{eq:count}.
+
+\begin{theorem}[P]\label{thm:cycle}
+If $b\ge 7$ and $F\subseteq C_b(3)$, then $G(C_b,F)$ has no nonempty $4$-regular subgraph. Taking
+$F=C_b(3)$ and $F=C_b(3)$ minus one chord,
+\[
+a(n)\ge r(n)\ge 4n-10\ \ (n\ \text{odd},\ n\ge 17),\qquad a(n)\ge r(n)\ge 4n-11\ \ (n\ \text{even},\ n\ge 16).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $H$ be $4$-regular on a nonempty set $S$. Write $S_A=S\cap A$, $S_B=S\cap V(B)$,
+$S_R=S\setminus\{u_1,u_2\}$, $e(X)$ for the number of edges of $H$ inside $X$, and $e_F(X)$ for the
+number of edges of $F$ inside $X$. In $R=G-\{u_1,u_2\}$ every $a\in A$ has degree $3$ (namely $w$ and
+the ends of its chord), $N_R(w)=A$, and $b\in V(B)$ has two neighbours in $B$ and $\deg_F(b)\le 2$ in
+$A$. We use two facts.
+(P) If $\emptyset\ne X\subsetneq V(B)$, then $H[X]$ is a spanning subgraph of $C_b[X]$, which is a
+disjoint union of paths; so $H[X]$ is a forest, and if it has $c$ components (isolated vertices
+included) then $e(X)=|X|-c$; if $c=1$, $X$ is a run of consecutive vertices of $C_b$.
+(Q) Distinct vertices of $A$ correspond to distinct edges of $F$, so the number of $a\in S_A$ joined
+in $H$ to both ends of their chord, both lying in $X$, is at most $e_F(X)$.
+
+\emph{Case 1: $u_1,u_2\notin S$.} Vertices of $A$ have degree $3$ in $R$, so $S_A=\emptyset$; then $w$
+has no neighbour in $S$, and vertices of $B$ have degree $2$. So $S=\emptyset$.
+
+\emph{Case 2: $S\cap\{u_1,u_2\}=\{u\}$.} Let $e_{uw}\in\{0,1\}$ indicate $uw\in E(H)$ (always $0$ if
+$u=u_2$). If $S_A=\emptyset$, then $w$ has at most one neighbour in $S$, so $w\notin S$, and a vertex
+of $B$ has at most $3$ neighbours in $S$, so $S=\{u\}$, impossible. So $S_A\ne\emptyset$. Each
+$a\in S_A$ has exactly four neighbours in $G$ minus the other vertex of $\{u_1,u_2\}$, so all are
+used: $a$ is joined to $u$, to $w$, and to both ends of its chord. Counting at $w$:
+$|S_A|+e_{uw}=4$. These are also $4$ edges at $u$, so $u$ has no $H$-neighbour in $S_B$. Summing
+degrees over $S_B$: $4|S_B|=2e(S_B)+2|S_A|$, i.e.\ $2|S_B|-e(S_B)=|S_A|\le 4$. If $S_B=V(B)$, then
+$e(S_B)\le b$ gives $b\le 4$. Otherwise by (P) $|S_B|+1\le |S_A|\le 4$, so $|S_B|\le 3$, and by
+(Q) $|S_A|\le e_F(S_B)\le\binom{|S_B|}{2}<|S_B|+1$ for $|S_B|\le 3$. Contradiction.
+
+\emph{Case 3: $u_1,u_2\in S$.} Let $e_{12}$ indicate $u_1u_2\in E(H)$. For $v\in S_R$ let
+$d(v)\in\{0,1,2\}$ be the number of its $H$-neighbours in $\{u_1,u_2\}$, and $D_B=\sum_{x\in S_B}d(x)$.
+Then $\sum_{v\in S_R}d(v)=8-2e_{12}$. Every $a\in S_A$ has $d(a)\ge1$; let $A_1$, $A_2$ be the sets
+with $d(a)=1,2$, of sizes $t_1,t_2$. An $a\in A_1$ uses all three of its $R$-edges. Summing degrees over $S_R$ gives
+$e(S_R)=2|S_R|-4+e_{12}$. The edges of $H[S_R]$ either meet $S_A$ ($3$ for each $a\in A_1$, $2$
+for each $a\in A_2$, no double counting as $A$ is independent) or lie inside $S_B$, so
+\begin{equation*}\tag{E0}
+3t_1+2t_2+e(S_B)=2|S_R|-4+e_{12}.
+\end{equation*}
+
+\emph{Case 3a: $w\notin S$.} Then $t_1=0$, every $a\in S_A$ is joined to both ends of its chord, and
+$|S_R|=t_2+|S_B|$, so (E0) gives $2|S_B|-e(S_B)=4-e_{12}$, while $2t_2+D_B=8-2e_{12}$ and
+$t_2\le e_F(S_B)$. $S_B=\emptyset$ and $S_B=V(B)$ (which gives $b\le 2b-e(B)\le 4$) are impossible. By
+(P), $|S_B|+c=4-e_{12}$, where $1\le c\le |S_B|$ is the number of components of $H[S_B]$; so
+$(|S_B|,c,e_{12})\in\{(2,1,1),(2,2,0),(3,1,0)\}$. In the first and third case $S_B$ is a run of $2$ or
+$3$ consecutive vertices; their distances $1,2$ are not $\equiv\pm3\pmod b$ as $b\ge 7$, so
+$e_F(S_B)=0$, $t_2=0$ and $D_B=8-2e_{12}\in\{6,8\}$ exceeds $2|S_B|\in\{4,6\}$. In the second case
+$t_2\le 1$ and $D_B\le 4$, so $2t_2+D_B\le 6<8$.
+
+\emph{Case 3b: $w\in S$.} Now $|S_R|=t_1+t_2+|S_B|+1$ and $d(w)\le 1$ since $u_2w\notin E(G)$. From
+(E0),
+\begin{equation*}\tag{E1}
+2|S_B|-e(S_B)=t_1+2-e_{12}.
+\end{equation*}
+Split $A_2$ into $A_{2w}$ (joined to $w$; then joined to exactly one end of its chord) and $A_{2b}$
+(not joined to $w$; then joined to both ends), of sizes $t_{2w},t_{2b}$. By (Q),
+$t_1+t_{2b}\le e_F(S_B)$ (E2). The $H$-neighbours of $w$ are $A_1$, $A_{2w}$ and possibly $u_1$, so
+$t_1+t_{2w}+d(w)=4$ (E3). From $\sum_{v\in S_R}d(v)=8-2e_{12}$ and (E3),
+\begin{equation*}\tag{E4}
+2t_{2b}+D_B=4-t_{2w}-2e_{12}.
+\end{equation*}
+$S_B=\emptyset$ contradicts (E1). If $S_B=V(B)$, then (E1) and (E3) give
+$b\le 2b-e(B)=t_1+2-e_{12}\le 6$; this is where $b\ge 7$ is used. Otherwise, by (P),
+$2|S_B|-e(S_B)=|S_B|+c$ where $c\ge 1$ is the number of components of $H[S_B]$, so
+\begin{equation*}\tag{E5}
+|S_B|+c=t_1+2-e_{12}.
+\end{equation*}
+For $x\in S_B$, $d(x)=4-\deg_{H[S_B]}(x)-e_H(x,S_A)\ge 2-\deg_{H[S_B]}(x)$ because $x$ has at most
+$\deg_F(x)\le 2$ neighbours in $A$. Summing, $D_B\ge 2|S_B|-2e(S_B)=2c$ (E6). With (E4),
+$2c\le 4-t_{2w}-2e_{12}-2t_{2b}\le 4$, so $c\in\{1,2\}$.
+
+\emph{$c=1$.} Then $S_B=\{b_0,\dots,b_{s-1}\}$ after rotation, (E5) gives $t_1=s+e_{12}-1$, and (E3)
+gives $t_1\le 4$, so $s\le 5$. A chord inside $S_B$ joins $b_i,b_j$ with $0\le i<j\le s-1$ and
+$j-i\equiv\pm3$. For $s=1$: $e_F=0$, so $t_1=0$ and $e_{12}=0$; then (E4), (E6) give
+$2\le D_B\le 4-t_{2w}=t_1+d(w)\le 1$. For $s=2,3$: $e_F(S_B)=0<t_1$. For $s=4$: only $\{b_0,b_3\}$ is
+possible (as $b-3\ge 4$), so $e_F\le 1<3\le t_1$. For $s=5$: the chords $\{b_0,b_3\},\{b_1,b_4\}$ and,
+only if $b=7$, $\{b_0,b_4\}$; so $e_F\le 3<4\le t_1$. Each contradicts (E2).
+
+\emph{$c=2$.} Then all inequalities in $2c\le D_B\le 4$ are equalities: $t_{2w}=t_{2b}=e_{12}=0$ and
+$D_B=4$. By (E3), (E5), $|S_B|=t_1\in\{3,4\}$. Equality in (E6) forces $e_H(x,S_A)=2$ for every
+$x\in S_B$. As $S_A=A_1$, the chords of the vertices of $S_A$ form a subgraph $F_1$ of $F[S_B]$ in which every
+vertex of $S_B$ has degree $2$: a $3$-cycle or a $4$-cycle. Since $C_b(3)$ is $2$-regular, $F_1$ is a
+union of components of $C_b(3)$, which are cycles of length $b/\gcd(b,3)$. This length is $3$ or $4$
+only for $b=9$ or $b=12$, and then the component, $\{b_i,b_{i+3},b_{i+6}\}$ or
+$\{b_i,b_{i+3},b_{i+6},b_{i+9}\}$, is independent in $C_b$, so $c=|S_B|\ne 2$. Contradiction.
+
+The edge counts: with $F=C_b(3)$, $n=2b+3$ and $e=8b+2=4n-10$; with one chord removed, $n=2b+2$ and
+$e=8b-3=4n-11$.
+\end{proof}
+
+For $b=5$ the statement fails, and for $b=6$ the graphs are good but $3$ edges short of the pattern
+\cite{Repo}. Cases 1 and 2 use neither $F\subseteq C_b(3)$ nor $\Delta(F)\le 2$.
+
+\subsection{The cubic family}
+Let $m\ge 7$ and let $B=\GP(m,2)$ be the generalised Petersen graph \cite{Watkins1969} with outer
+vertices $x_i$, inner vertices $y_i$ ($i\in\mathbb Z_m$), and edges $x_ix_{i+1}$, $x_iy_i$,
+$y_iy_{i+2}$. The \emph{index} of $x_i$ and $y_i$ is $i$. Let $F_3$ be the $2$-regular graph with
+edges $x_iy_{i+3}$, $x_iy_{i-3}$, and $G_m=G(\GP(m,2),F_3)$. By \eqref{eq:count} it has $n=4m+3$
+vertices and $17m+2$ edges. For $m\ge 7$: every $a$ has exactly three neighbours in
+$R=G_m-\{u_1,u_2\}$ (F1); $N_R(w)=A$ (F2); every vertex of $B$ has three neighbours in $B$ and two in
+$A$ (F3); $B$ is connected (F4); adjacency in $B$ and in $F_3$ depends only on the types (outer or inner) and
+the index difference, which is $0,\pm1,\pm2$ or $\pm3$ (F5).
+
+\begin{theorem}[P+S]\label{thm:cubic}
+For $m=7$ and every $m\ge 9$, $G_m$ has no nonempty $4$-regular subgraph. Hence
+$a(4m+3)\ge r(4m+3)\ge 17m+2$ for these $m$, and $a(n)\ge r(n)\ge 4.25\,n-13$ for every $n\ge 36$.
+\end{theorem}
+
+The proof consists of two lemmas, proved by hand, and a finite computation.
+
+\begin{lemma}[P]\label{lem:small}
+Let $H$ be a nonempty $4$-regular subgraph of $G_m$ ($m\ge 7$) and let $Q$ be the set of indices of the vertices of
+$S_B=V(H)\cap V(B)$ together with the indices of both ends of the chord of every $a\in V(H)\cap A$.
+Then $|Q|\le 12$.
+\end{lemma}
+
+\begin{proof}
+Case $u_1,u_2\notin V(H)$ is excluded exactly as in Theorem~\ref{thm:cycle} (using (F1)--(F3)).
+\emph{Exactly one $u\in\{u_1,u_2\}$ in $V(H)$.} If $S_A=\emptyset$, then $w\notin V(H)$ and every
+vertex of $S_B$ has at most $3+1$ neighbours in $V(H)$, so it is joined to $u$ and to all its
+$B$-neighbours; $S_B\ne\emptyset$ (else $V(H)=\{u\}$), so by (F4) $S_B=V(B)$ and $\deg_H u=2m>4$. If
+$S_A\ne\emptyset$, each $a\in S_A$ uses all four of its edges, so both chord ends are in $S_B$ and
+$|Q|\le|S_B|$; as in Theorem~\ref{thm:cycle}, $u$ has no $H$-neighbour in $S_B$, and
+$4|S_B|=2e(S_B)+2|S_A|\le 3|S_B|+8$, so $|S_B|\le 8$.
+\emph{$u_1,u_2\in V(H)$, $w\notin V(H)$.} Every $a\in S_A$ has $d(a)=2$ and both chord ends in
+$S_B$, so $|Q|\le|S_B|$, and $4|S_B|=2e(S_B)+2|S_A|+D_B=2e(S_B)+8-2e_{12}\le 3|S_B|+8$, so $|S_B|\le 8$.
+\emph{$u_1,u_2,w\in V(H)$.} With $A_1,A_{2w},A_{2b}$ as in Theorem~\ref{thm:cycle},
+$t_1+t_{2w}+d(w)=4$ (2) and $d(w)+t_1+2t_{2w}+2t_{2b}+D_B=8-2e_{12}$, hence
+$D_B+2t_{2b}=4-2e_{12}-t_{2w}$ (3). For $x\in S_B$ let $\alpha(x)$ be its number of
+$H$-neighbours in $S_A$; by (F3), $4\le 3+\alpha(x)+d(x)$, so $\alpha(x)+d(x)\ge 1$. Summing and using
+$\sum\alpha=2t_1+t_{2w}+2t_{2b}$ and (3): $|S_B|\le 2t_1+4-2e_{12}$. The indices in $Q$ not
+coming from $S_B$ are the unused chord ends of vertices of $A_{2w}$, at most one each, so
+$|Q|\le|S_B|+t_{2w}\le 2t_1+4+(4-t_1)=t_1+8\le 12$, using (2).
+\end{proof}
+
+The arithmetic of this proof (from the counting identities to $|Q|\le 12$, $|S_B|\le 8$) was also
+checked in Lean~4 (\path{formal/e585_kubik_sayma.lean} in \cite{Repo}); this covers the
+arithmetic only.
+
+\begin{lemma}[P]\label{lem:transfer}
+Let $m\ge 37$ and $M\ge 34$. If $G_m$ has a nonempty $4$-regular subgraph, so does $G_M$.
+\end{lemma}
+
+\begin{proof}
+Let $H$ and $Q$ be as in Lemma~\ref{lem:small}; $Q\ne\emptyset$ since $\{u_1,u_2,w\}$ alone carries
+no $4$-regular graph, and $r=|Q|\le 12$. The $r$ cyclic gaps between consecutive elements of $Q$ sum
+to $m\ge 37>3r$, so some gap is at least $4$. Rotate (an automorphism of $G_m$) so that
+$Q=\{q_1<\dots<q_r\}\subseteq\{0,\dots,m-1\}$ with $q_1=0$ and $q_r\le m-4$. Put $p_1=0$ and
+$p_{j+1}=p_j+(q_{j+1}-q_j)$ if $q_{j+1}-q_j\le 3$, and $p_{j+1}=p_j+1$ otherwise. Then
+$0=p_1<\dots<p_r\le 3(r-1)\le 33<M$, so $\varphi(q_j)=p_j\bmod M$ is injective.
+\emph{Claim}: if $q,q'\in Q$ and $q'\equiv q+c\pmod m$ with $|c|\le 3$, then
+$\varphi(q')\equiv\varphi(q)+c\pmod M$. The arc of length $|c|$ from $q$ to $q'$ cannot contain the
+gap from $q_r$ to $q_1+m$, which has length at least $4$, so $q'=q+c$ holds in $\mathbb Z$, and the
+elements of $Q$ on the arc cut it into gaps of size at most $3$, which are kept.
+Map $u_1,u_2,w$ to themselves, $x_q\mapsto x_{\varphi(q)}$, $y_q\mapsto y_{\varphi(q)}$, and the vertex
+$a$ of the chord $x_iy_{i+c}$ ($c=\pm 3$) to the vertex of the chord $x_{\varphi(i)}y_{\varphi(i)+c}$,
+which is a chord of $G_M$ by the Claim. The map is injective (types and $\varphi$ are preserved, and
+$a$ is determined by the index of its outer end and the sign of $c$; $3\not\equiv-3\pmod M$). It maps
+edges of $H$ to edges of $G_M$: edges at $u_1,u_2,w$ trivially ($u_2w\notin E(H)$); edges of $B$ by
+(F5) and the Claim (index differences $0,\pm1,\pm2$); edges from $a$ to its chord ends by
+construction. The image of $H$ is a nonempty $4$-regular subgraph of $G_M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+\textbf{[S]} For $m=7$ and each $9\le m\le 36$, both solvers report that $G_m$ has no nonempty $4$-regular
+subgraph (logs \path{out/kubik_tam.log}, \path{out/kubik_cpsat.log} in \cite{Repo}; HiGHS also
+for $37\le m\le 70$ except $m=59$, where it timed out, not needed). If some $G_m$ with $m\ge 37$ had
+one, Lemma~\ref{lem:transfer} with $M=34$ would give one in $G_{34}$. For the last claim, given
+$n\ge 36$ choose $m=\lceil (n-3)/4\rceil\ge 9$ and delete $j=4m+3-n\le 3$ vertices $a$, each of degree
+$5$: $17m+2-5j=4.25\,n-10.75-0.75j\ge 4.25\,n-13$.
+\end{proof}
+
+For $m=6$ and $m=8$ the graphs contain a $4$-regular subgraph ($\GP(6,2)$ has a triangle on inner
+vertices, giving a $K_5$ with $u_1,u_2$; $\GP(8,2)$ has an inner $4$-cycle, which together with $u_1,u_2$
+is $4$-regular). By Lemma~\ref{lem:necessary}(N2), with a cubic $B$ the template $G(B,F)$ cannot
+exceed $8.5|V(B)|+2$ edges, which is what the cubic family attains.
+
+\subsection{Linear triple systems}
+
+\begin{proposition}[P]\label{prop:triple}
+Let $H$ be a bipartite graph with parts $P,L$, without $4$-cycles, in which every vertex of $L$ has
+degree at most $3$ (the incidence graph of a linear hypergraph with edges of size at most $3$). Then
+$K_2\vee H$ has no nonempty $4$-regular subgraph. Consequently, if a linear triple system on $p$
+points has $\ell$ triples, then $a(p+\ell+2)\ge r(p+\ell+2)\ge 2p+5\ell+1$, and $a(n)\ge 5n-O(\sqrt n)$.
+\end{proposition}
+
+\begin{proof}
+Let $U$ be $4$-regular on $S$, $T=S\setminus\{u,v\}$, $\alpha=|T\cap P|$, $\beta=|T\cap L|$,
+$j=|S\cap\{u,v\}|$, and $\mu$ the number of edges of $U$ inside $T$; as in Lemma~\ref{lem:join},
+$\mu\ge 2\alpha+2\beta-4$, and all these edges join $P$ to $L$. (1) $\mu\le 4\alpha$, so
+$\beta\le\alpha+2$. (2) For $x\in T\cap L$ let $\delta(x)\le 3$ be its number of $U$-neighbours in $P$;
+let $\pi$ be the number with $\delta(x)=3$ and $\rho$ the number with $\delta(x)\le 1$. Then
+$\mu\le 3\pi+2(\beta-\pi-\rho)+\rho$, so $\pi\ge 2\alpha-4+\rho$. (3) $\mu\le 3\beta$ gives
+$\beta\ge 2\alpha-4$, hence $\alpha\le 6$. (4) The $\pi$ vertices with $\delta=3$ give $\pi$ triples of
+points of $T\cap P$ pairwise sharing at most one point (no $4$-cycle); on $3,4,5,6$ points there are at most
+$1,1,2,4$ such triples \cite{OEIS} (A001839), fewer than $2\alpha-4=2,4,6,8$. So $\alpha\le 2$ and
+$\pi=0$, whence $\rho\le 4-2\alpha$. (5) If $\alpha=2$: $\rho=0$, so every $x\in T\cap L$ is joined to
+both points, and there is at most one such $x$; then $|S|\le 5$, $U=K_5$, and two points would be
+adjacent. If $\alpha=1$: $\beta=\rho\le 2$, $|S|\le 5$, $U=K_5$, and two vertices of $L$ would be
+adjacent. If $\alpha=0$: $\mu=0$, so $\beta\le j\le 2$ and $|S|\le 4$. The edge count of the join is
+$1+2(p+\ell)+3\ell$. For the last claim take the least $p$ whose packing number $D(p)$ (maximum number
+of pairwise edge-disjoint triangles of $K_p$, OEIS A001839) satisfies $D(p)\ge n-2-p$; then
+$p=O(\sqrt n)$ and $a(n)\ge 5n-9-3p$.
+\end{proof}
+
+For example, the Steiner triple systems on $13$ and $19$ points give $a(41)\ge 157$ and
+$a(78)\ge 324$; both are below Table~\ref{tab:bounds}. For large $n$ the bound $c\,n\log\log n$ of
+\cite{PRS1995} is larger.
+
+\subsection{A hyperedge template}\label{sec:hyper}
+Now let $B=\GP(m,2)$ and let the sets $N(a)$ have three (or four) elements.
+
+\begin{lemma}[P]\label{lem:locality}
+Let $B$ have maximum degree at most $3$ and $|N(a)|\le 3$ for all $a$. Then every $4$-regular subgraph
+$H$ of $G(B;\mathcal N)$ contains at most $12$ vertices of $A$ and at most $36$ vertices of $B$.
+\end{lemma}
+
+\begin{proof}
+Let $k$, $s$ be the numbers of vertices of $H$ in $A$ and in $B$, $e'$ the number of edges of $H$
+inside $B$, $I$ the number of edges between $A$ and $B$, and $\Gamma_A,\Gamma_B$ the numbers of edges
+from $\{w,u_1,u_2\}$ to $A$ and to $B$. Each vertex of $A$ in $H$ has at most $3$ neighbours in $B$
+and none in $A$, so $k\le\Gamma_A$. The three vertices $w,u_1,u_2$ have degree at most $4$ in $H$, so
+$\Gamma_A+\Gamma_B\le 12$. Counting at $A$: $4k=\Gamma_A+I$. Counting at $B$ ($w$ has no neighbour in
+$B$): $4s=2e'+I+\Gamma_B\le 3s+I+\Gamma_B$. Hence
+$s\le 4k-\Gamma_A+\Gamma_B\le 4k-2\Gamma_A+12\le 2k+12\le 36$.
+\end{proof}
+
+The lemma confines a $4$-regular subgraph to boundedly many vertices. Unlike Lemma~\ref{lem:small},
+it does not bound the number of indices used in a form that a transfer argument like
+Lemma~\ref{lem:transfer} needs, and we have not carried out such an argument; so it does not reduce
+the statements below to a finite computation.
+
+\begin{definition}
+For $m\equiv 0\pmod 3$ let $T(m)=G(\GP(m,2);\mathcal N)$ where $\mathcal N$ consists of the images of
+the four base triples
+\[
+\{x_1,x_{11},y_6\},\ \{x_8,y_2,y_5\},\ \{x_7,y_1,y_{10}\},\ \{x_0,x_3,y_9\}
+\]
+under the shifts $i\mapsto i+3j$, $0\le j<m/3$ (indices mod $m$). It has $|A|=4m/3$, every vertex of
+$B$ lies in exactly two triples, $n=10m/3+3$ and $e=15m+2=4.5\,n-11.5$ by \eqref{eq:count}. Let
+$T'(18)$ be defined in the same way for $m=18$ from the base triples
+\[\{x_{14},y_1,y_{11}\},\ \{x_{13},y_1,y_8\},\ \{x_6,x_9,y_0\},\ \{x_1,x_5,y_9\},\]
+and $U(m)$ from the three base triples
+\[\{x_{11},y_0,y_7\},\ \{x_1,x_5,x_{10}\},\ \{y_2,y_3,y_{11}\}\qquad (n=3m+3,\ e=13m+2).\]
+\end{definition}
+
+\begin{proposition}[S]\label{prop:T}
+$T(m)$ for $m\in\{15,21,24,27,30\}$, $T'(18)$, and $U(m)$ for $m\in\{15,21,24,27,30\}$ have no
+nonempty $4$-regular subgraph. Hence $a(53)\ge 227$, $a(63)\ge 272$, $a(73)\ge 317$,
+$a(83)\ge 362$, $a(93)\ge 407$, $a(103)\ge 452$, and $a(48)\ge 197$.
+\end{proposition}
+
+None of these graphs violates (N0)--(N3); $T(12)$ violates (N1) and $T(18)$ violates (N3), so both
+contain $4$-regular subgraphs on six vertices. We rebuilt all these graphs from the definition above
+with an independent script and they coincide, up to isomorphism, with the stored witnesses
+(Section~\ref{sec:repro}).
+
+\begin{conjecture}\label{conj:T}
+$T(m)$ has no nonempty $4$-regular subgraph for every $m\ge 21$ with $3\mid m$. In particular
+$a(n)\ge 4.5\,n-11.5$ for infinitely many $n$.
+\end{conjecture}
+
+\paragraph{Pair merge.} In $G_m$ (the cubic family), replacing the two vertices $a$ of two chords
+whose four ends are distinct and pairwise non-adjacent by a single vertex adjacent to the four ends
+(and to $w,u_1,u_2$) removes one vertex and $3$ edges. Solver-verified instances \textbf{[S]}:
+$m=10$ with one merge ($n=42$, $169$ edges), $m=11$ with two merges and with one ($n=45$, $183$;
+$n=46$, $186$), and $m=12$ with two merges and with one ($n=49$, $200$; $n=50$, $203$).
+
+\section{Lower bounds for $n\le 80$}\label{sec:table}
+
+Table~\ref{tab:bounds} is produced by \path{scripts/make_table.py} from the file
+\path{data/lower_bounds.csv}, which contains one witness graph (graph6) for each $n\le 80$; the
+witnesses for $15\le n\le 40$ come from heuristic computer searches (see Section~\ref{sec:ai}), the
+others from the constructions above. The script then closes the table under the two operations of
+Lemma~\ref{lem:basic}(c),(d): deleting a vertex of minimum degree, and adding a vertex of degree~$3$.
+Rows obtained in this way are marked $^*$; their witnesses are written to \texttt{data/table.csv}.
+For every row, the vertex and edge counts are read from the decoded graph6 string; no number was
+typed by hand. For $n\le 14$ the value is exact (Theorem~\ref{thm:exact}). The column $P(n)$ is the
+best lower bound given by the hand-proved results alone (Corollary~\ref{cor:join} for $n\le 16$,
+Theorem~\ref{thm:cycle} for $n\ge 16$, and Lemma~\ref{lem:basic}(d)); for $n\le 13$ it equals $a(n)$.
+
+While preparing this note we checked, for every base row, that the witness is isomorphic to a graph
+in the file named in the last column (directory \rep\texttt{/tanik/} of \cite{Repo}; ``CSV'' means that
+the graph6 string is stored only in the data files of the note), and we ran both solvers directly on the
+witnesses of all rows $n\le 50$ of \texttt{data/lower\_bounds.csv}. Every other witness is obtained from
+a solver-checked graph by the operations of Lemma~\ref{lem:basic}(c),(d): the rows
+$51\le n\le 80$ are $T(15)$, $T'(18)$, $T(21)$, $T(24)$ with vertices $a$ deleted or with vertices of
+degree $3$ added, as confirmed by \texttt{scripts/check\_derivations.py}, and we ran both solvers on these four
+base graphs; the derived rows are produced from their parents by \texttt{make\_table.py}. So every entry
+with $n\ge 15$ is a solver-verified lower bound \textbf{[S]}, and none of them is known to be exact.
+
+\begin{remark}
+The repository also contains later candidate witnesses, found by automated search and not reviewed,
+with more edges for $n\in\{54,\dots,62\}\cup\{74,\dots,77\}$ (\path{tools/e585_ara_n_54_62_74_77_rekorlar.py}).
+CP-SAT alone (one thread, 400 s per graph) reported no $4$-regular subgraph for those with
+$n=54,58,59,60,61,62$ ($232,251,256,261,266,272$ edges) and reached its time limit on the others. They
+have not been checked with the second solver and are not used in Table~\ref{tab:bounds}.
+\end{remark}
+
+{\footnotesize\renewcommand{\arraystretch}{0.84}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{r r r l l}
+\caption{Lower bounds for $a(n)$ (and $r(n)$), $n\le 80$. Exact values for $n\le 14$. $P(n)$: best
+bound proved by hand in this note. $^*$: derived row (deletion of a minimum-degree vertex of the
+next row, or a degree-$3$ vertex added to the previous row).}\label{tab:bounds}\\
+\toprule
+$n$ & $a(n)$ & $P(n)$ & witness obtained from & witness file\\
+\midrule
+\endfirsthead
+\toprule
+$n$ & $a(n)$ & $P(n)$ & witness obtained from & witness file\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{table.tex}
+\end{longtable}
+}
+
+\section{Open questions}\label{sec:open}
+\begin{enumerate}[leftmargin=1.6em]
+\item Is $a(15)=48$ or $49$? By Proposition~\ref{prop:a15}, a $49$-edge good graph would have minimum
+  degree $6$.
+\item Prove Conjecture~\ref{conj:T}, for instance by a transfer argument as in
+  Lemma~\ref{lem:transfer} combined with Lemma~\ref{lem:locality} and a finite computation.
+\item Give a proof of Theorem~\ref{thm:cubic} without solvers, or produce machine-checkable
+  infeasibility certificates for the finite cases.
+\item Find explicit families explaining the search values for $18\le n\le 40$ (for every such $n$ except
+  $n=19$ they exceed $P(n)$, and for $36\le n\le 40$ also the cubic family), or families with more than
+  $4.5\,n$ edges in the range of Table~\ref{tab:bounds}.
+\item Does $r(n)=a(n)$ hold for all $n$? It holds for $n\le 14$.
+\item Is $a(n)=O(n\log\log n)$ \cite{CJMM2025}?
+\end{enumerate}
+
+\section{Reproducibility and data}\label{sec:repro}
+All code, witness graphs (graph6), logs and the Lean files are in the public repository \cite{Repo};
+the files of this note are in \texttt{papers/e585/}. The main commands (from the directory \rep,
+after \texttt{gcc -O3 -o e585 e585.c}):
+\begin{itemize}[leftmargin=1.5em]
+\item \path{nauty-geng -q 10 28:28 > g.g6}, then \path{./e585 check -c < g.g6 | python3 sertifika_dogrula.py g.g6},
+  and the analogue with \path{-d5 11 32:32}: upper bounds for $n\le 11$.
+\item \path{a14_merdiven/yontem_c_colab.sh} with the thresholds of Section~\ref{sec:exact}: the
+  ladder (several CPU hours).
+\item \path{python3 papers/e585/scripts/make_table.py}: Table~\ref{tab:bounds};
+  \path{python3 papers/e585/scripts/verify_witnesses.py --csv papers/e585/data/table.csv}:
+  re-verification of witnesses with both solvers;
+  \path{python3 papers/e585/scripts/check_derivations.py}: how the witnesses for $n\ge 41$ descend
+  from a few base graphs; \path{python3 papers/e585/scripts/families.py}:
+  independent reconstruction of the families and comparison with the stored witnesses.
+\end{itemize}
+\paragraph{Checks repeated for this note (1 December 2026).} Upper-bound certificates for
+$5\le n\le 11$ (all valid, none missing); the extremal counts for $n\le 10$; level $14$ of the ladder,
+recomputed from the stored $L_{13}$ ($88{,}395$ candidates, $88{,}382$ valid certificates, the remaining $13$ graphs forming the same $3$ classes as before); the $6006$ certificates of
+Proposition~\ref{prop:a15} (all valid); both solvers on the witnesses described in Section~\ref{sec:table} and on all stored extremal graphs for
+$n\le 12$ and $n=14$; the independent reconstruction of the cycle, cubic and
+hyperedge families; the Lean files \path{e585_lemma.lean}, \path{e585_esik.lean},
+\path{e585_kubik_sayma.lean} (Lean 4.37.0-rc1, Mathlib at commit \texttt{6ebcce37}), which compile with the axioms
+stated above.
+
+\paragraph{Trust base.} The exact values rest on \texttt{geng} (for $n\le 11$), on the completeness
+of the candidate generator \texttt{e585 extend} (a direct enumeration of neighbourhoods), on
+\texttt{labelg}, and on the certificate verifier. Statements labelled \textbf{[S]} rest in addition on
+the correctness of HiGHS and CP-SAT. The proofs labelled \textbf{[P]} have not been refereed.
+
+\section{Use of AI tools}\label{sec:ai}
+Large-language-model based AI assistants and agents were used throughout this work: to write and run
+search programs (the witnesses for $15\le n\le 40$ were found by such agents running local search,
+simulated annealing and constraint solving against a table of current records), to propose
+constructions and proof sketches, to write the verification code, and to draft this note. The cycle
+family and a sketch of its proof were first proposed by an agent; the merging idea of
+Section~\ref{sec:hyper} came from a model's answer. Every computational result was re-checked by
+independent programs as described above, and every proof in this note was checked line by line. The
+author takes full responsibility for the content.
+
+\paragraph{Acknowledgements.} The previously reported values are due to the working report
+\cite{WhiteReport585}. The problem collection is maintained by Thomas Bloom \cite{Bloom585}.
+
+\bibliographystyle{plain}
+{\small\bibliography{references}}
+
+\end{document}
