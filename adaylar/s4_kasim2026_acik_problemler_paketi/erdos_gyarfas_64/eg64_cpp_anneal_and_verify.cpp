@@ -248,7 +248,7 @@ int main() {
     vector<int> f5_h7 = {1,1,0,0,0,0,1,0,0,0,0,0,1,1,0,0,0,0,0,1,1,0,0,1,0,1,1,0,0,0};
     vector<int> f5_u  = {29,22,3,4,5,18,5,8,9,2,9,10,29,4,15,8,15,16,17,18,27,14,21,6,11,24,27,28,7,28};
     auto G370 = expand_cubic_graph(tc_adj, f5_h7, f5_u);
-    write_g6((int)G370.size(), G370, "/home/alp/workspace/alplab-2026-frontier-math/eg64/G370_f5.g6");
+    write_g6((int)G370.size(), G370, "./eg64/G370_f5.g6");
     auto t0 = chrono::steady_clock::now();
     auto c4_16 = check_forbidden_cycles(G370, 16, {4, 8, 16});
     bool c32 = has_cycle_32_mitm(G370);
@@ -260,7 +260,7 @@ int main() {
     assert(c4_16[4] == 0 && c4_16[8] == 0 && c4_16[16] == 0 && !c32);
 
     // 2. Parallel C++20 Simulated Annealing / ILS on n936_k3_g16.g6 for f(6)!
-    auto [n6, g16_adj] = read_g6("/home/alp/workspace/alplab-2026-frontier-math/sources/cages_repo/genLifts/data/graphs/cage/n936_k3_g16.g6");
+    auto [n6, g16_adj] = read_g6("./sources/cages_repo/genLifts/data/graphs/cage/n936_k3_g16.g6");
     // Map (v, a, b) -> k_other
     vector<map<pair<int,int>, int>> p2o(n6);
     for (int v = 0; v < n6; ++v) {
@@ -273,7 +273,7 @@ int main() {
     vector<vector<CycItem>> cycles;
     vector<vector<pair<int,int>>> v_cycs(n6);
     {
-        ifstream cf("/home/alp/workspace/alplab-2026-frontier-math/eg64/cycles_g16.txt");
+        ifstream cf("./eg64/cycles_g16.txt");
         string line;
         while (getline(cf, line)) {
             istringstream iss(line);
@@ -297,7 +297,7 @@ int main() {
     // Load warm-start pure H15 orientation from sol_f6_pure_14040.json
     vector<int> base_u(n6, 0);
     {
-        ifstream jf("/home/alp/workspace/alplab-2026-frontier-math/eg64/sol_f6_pure_14040.json");
+        ifstream jf("./eg64/sol_f6_pure_14040.json");
         if (jf) {
             string js((istreambuf_iterator<char>(jf)), istreambuf_iterator<char>());
             size_t p = js.find("\"u_neighbor\"");
@@ -398,10 +398,10 @@ int main() {
     for (int v = 0; v < n6; ++v) f6_unbr[v] = g16_adj[v][best_u[v]];
     auto Gf6 = expand_cubic_graph(g16_adj, best_h7, f6_unbr);
     int Vf6 = (int)Gf6.size();
-    write_g6(Vf6, Gf6, "/home/alp/workspace/alplab-2026-frontier-math/eg64/G_f6_best.g6");
+    write_g6(Vf6, Gf6, "./eg64/G_f6_best.g6");
     // Save JSON
     {
-        ofstream jf("/home/alp/workspace/alplab-2026-frontier-math/eg64/sol_f6_cpp_best.json");
+        ofstream jf("./eg64/sol_f6_cpp_best.json");
         jf << "{\n  \"n_vertices\": " << Vf6 << ",\n  \"h7_count\": " << global_best_h7.load()
            << ",\n  \"h15_count\": " << (936 - global_best_h7.load()) << ",\n  \"is_h7\": [";
         for (int i = 0; i < n6; ++i) jf << best_h7[i] << (i + 1 < n6 ? "," : "");

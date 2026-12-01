@@ -4,8 +4,8 @@ import os, sys, time
 from pathlib import Path
 from subprocess import run
 
-ROOT = Path('/home/alp/workspace/alplab-2026-frontier-math/sources/zaran_repo')
-CACHE = Path('/home/alp/workspace/alplab-2026-frontier-math/zaran_cache')
+ROOT = Path(os.environ.get('FRONTIER_MATH_DIR', '.')) / 'sources/zaran_repo'
+CACHE = Path(os.environ.get('FRONTIER_MATH_DIR', '.')) / 'zaran_cache'
 CACHE.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / 'z21x23-k33'))
 from verify_209 import compile_cpp, projections, reject

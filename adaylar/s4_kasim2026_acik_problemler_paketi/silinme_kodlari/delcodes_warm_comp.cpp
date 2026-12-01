@@ -159,7 +159,7 @@ static vector<uint32_t> polish_comp(const ExplicitGraph& G, const vector<uint32_
 }
 
 int main() {
-    string dir = "/home/alp/workspace/alplab-2026-frontier-math/delcodes_out";
+    string dir = "./delcodes_out";
     int th = omp_get_max_threads();
     for (auto [n, seed_f] : vector<pair<int, string>>{{17, dir + "/delcode_n17_346.json"}, {18, dir + "/delcode_n18_556.json"}}) {
         auto warm = load_json_words(seed_f, n);
