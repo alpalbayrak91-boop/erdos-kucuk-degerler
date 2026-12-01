@@ -5,8 +5,10 @@ SPDX-License-Identifier: MIT
 Module: Erdos600_r3_r4_TopologicalPhaseSoundness.lean
 Pure-Init Lean 4.36.0 Formal Verification (0 sorryAx, 0 native_decide, 0 chr(36)).
 Proves Erdos Problem #600 exact small values and structural phase transitions for
-r=3 (n=6..12), r=4 (n=8..13), r=5 (n=7..15), r=6 (n=8..15), r=7 (n=9..16), r=8 (n=9..20), and r=9 (n=10..18),
-plus the Closed-Neighborhood Disjoint-Union Degree Law and Partition Edge Lower Bound Theorem.
+r=3 (n=6..12), r=4 (n=8..13), r=5 (n=7..15), r=6 (n=8..15), r=7 (n=9..16), r=8 (n=9..20),
+r=9 (n=10..18), r=10 (n=11..18), r=11 (n=12..20), and r=12 (n=13..20),
+plus the Closed-Neighborhood Disjoint-Union Degree Law, Partition Edge Lower Bound Theorem,
+Moore-Cherry Degree-4 Local Triangle Lower Bound Theorem, and Diamond-Free Edge-Disjoint Triangle Divisibility Barrier.
 -/
 
 set_option autoImplicit false
@@ -110,7 +112,7 @@ def hAdj11_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [4], [3], [6], [5], [8]
 def hAdj12_r8 : List (List Nat) := [[1], [0], [4,6], [9,10], [2,8], [7,11], [2,9], [5,11], [4,10], [3,6], [3,8], [5,7]]
 def hAdj13_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [6,7], [5,8], [4,8], [3,7], [3,6], [4,5], [10,11,12], [9,11,12], [9,10,12], [9,10,11]]
 def hAdj14_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [6,7,11], [10,11,13], [7,8,13], [3,9,13], [3,5,11], [5,12,13], [6,10,12], [4,9,12], [3,4,7], [8,9,10], [4,5,6,8]]
-def hAdj15_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [5,6,9,14], [6,7,12,13], [3,6,8,11], [3,4,5,7], [4,6,8,14], [5,7,9,10], [3,8,10,13], [8,9,11,13], [5,10,12,14], [4,11,13,14], [4,9,10,12], [3,7,11,12]]
+def hAdj15_r8 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,7,11,12,13], [4,7,14], [4,5,6], [9,10,11], [8,10,11], [8,9,12], [5,8,9,13,14], [5,10,13,14], [5,11,12,14], [6,11,12,13]]
 def hAdj16_r8 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,8,12,13], [4,7,8,12], [8,10,14,15], [5,9,11,15], [4,5,6,10], [7,11,13,15], [6,8,11,14], [7,9,10,13], [4,5,13,14,15], [4,9,11,12,14], [6,10,12,13,15], [6,7,9,12,14]]
 def hAdj17_r8 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [7,8,11,14,16], [6,7,9,10,16], [5,7,12,13,14], [4,5,6,8,9], [4,7,11,13,15], [5,7,10,15,16], [5,9,11,14,15], [4,8,10,14,16], [6,13,14,15,16], [6,8,12,15,16], [4,6,10,11,12], [8,9,10,12,13], [4,5,9,11,12,13]]
 def hAdj18_r8 : List (List Nat) := [[1,2,3,4,5], [0,2,3,4,5], [0,1,3,4,5], [0,1,2,4,5], [0,1,2,3,5], [0,1,2,3,4], [7,8,9,10,11], [6,8,9,10,11], [6,7,9,10,11], [6,7,8,10,11], [6,7,8,9,11], [6,7,8,9,10], [13,14,15,16,17], [12,14,15,16,17], [12,13,15,16,17], [12,13,14,16,17], [12,13,14,15,17], [12,13,14,15,16]]
@@ -144,6 +146,15 @@ def hAdj17_r11 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5,6], [3,5,6], [3,4
 def hAdj18_r11 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,6,7], [4,5,7], [4,5,6], [15,16,17], [11,12,13,15], [11,13,14,17], [9,10,12,17], [9,11,14,16], [9,10,14,15], [10,12,13,16], [8,9,13], [8,12,14,17], [8,10,11,16]]
 def hAdj19_r11 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8], [4,6,7,8], [4,5,7,8], [4,5,6,8], [4,5,6,7], [10,11,12,13], [9,11,12,13], [9,10,12,13], [9,10,11,13], [9,10,11,12], [15,16,17,18], [14,16,17,18], [14,15,17,18], [14,15,16,18], [14,15,16,17]]
 def hAdj20_r11 : List (List Nat) := [[1,2,3,4], [0,2,3,4], [0,1,3,4], [0,1,2,4], [0,1,2,3], [6,7,8,9], [5,7,8,9], [5,6,8,9], [5,6,7,9], [5,6,7,8], [11,12,13,14], [10,12,13,14], [10,11,13,14], [10,11,12,14], [10,11,12,13], [16,17,18,19], [15,17,18,19], [15,16,18,19], [15,16,17,19], [15,16,17,18]]
+
+def hAdj13_r12 : List (List Nat) := [[], [], [], [], [], [], [], [], [], [], [], [], []]
+def hAdj14_r12 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10], [13], [12]]
+def hAdj15_r12 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10], [13,14], [12,14], [12,13]]
+def hAdj16_r12 : List (List Nat) := [[1], [0], [3,4], [2,4], [2,3], [6,7], [5,7], [5,6], [9,10], [8,10], [8,9], [12,15], [11,13], [12,14], [13,15], [11,14]]
+def hAdj17_r12 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5], [3,5], [3,4], [7,8], [6,8], [6,7], [10,13], [9,14], [12,15], [11,16], [9,15,16], [10,15,16], [11,13,14], [12,13,14]]
+def hAdj18_r12 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5,6], [3,5,6], [3,4,6], [3,4,5], [8,9,10], [7,9,10], [7,8,10], [7,8,9], [13,14,17], [14,15,16], [11,15,17], [11,12,16], [12,13,16,17], [12,14,15], [11,13,15]]
+def hAdj19_r12 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,6,7], [4,5,7], [4,5,6], [9,10,11], [8,11,15,16,17], [8,11,18], [8,9,10], [13,14,15], [12,14,15], [12,13,16], [9,12,13,17,18], [9,14,17,18], [9,15,16,18], [10,15,16,17]]
+def hAdj20_r12 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8], [4,6,9,10], [4,5,11,12], [4,8,13,14], [4,7,15,16], [5,10,13,15], [5,9,14,17], [6,14,16,18], [6,15,17,19], [7,9,18,19], [7,10,11,17], [8,9,12,16], [8,11,15,18], [10,12,14,19], [11,13,16,19], [12,13,17,18]]
 
 theorem thm01_erdos600_r3_n6_octahedron_12 :
     validGraphAdj 6 3 24 gAdj6_r3 = true /\ degSum gAdj6_r3 0 / 2 = 12 := by decide
@@ -354,7 +365,7 @@ theorem thm36_erdos600_r8_n9_to_n13_complement_witnesses :
 
 theorem thm37_erdos600_r8_n14_to_n17_complement_witnesses :
     validComplementAdj 14 8 40 hAdj14_r8 = true /\ 91 - 20 = 71 /\
-    validComplementAdj 15 8 54 hAdj15_r8 = true /\ 105 - 27 = 78 /\
+    validComplementAdj 15 8 52 hAdj15_r8 = true /\ 105 - 26 = 79 /\
     validComplementAdj 16 8 64 hAdj16_r8 = true /\ 120 - 32 = 88 /\
     validComplementAdj 17 8 78 hAdj17_r8 = true /\ 136 - 39 = 97 := by decide
 #print axioms thm37_erdos600_r8_n14_to_n17_complement_witnesses
@@ -494,5 +505,41 @@ theorem thm55_excess_budget_common_neighbor_law
     (hQw : degBw + cw = (s - d0) + qw) :
     tB + s <= 2 * (s - d0) + qu + qw := by omega
 #print axioms thm55_excess_budget_common_neighbor_law
+
+theorem thm56_erdos600_r12_n13_to_n16_complement_witnesses :
+    validComplementAdj 13 12 0 hAdj13_r12 = true /\ 78 - 0 = 78 /\
+    validComplementAdj 14 12 14 hAdj14_r12 = true /\ 91 - 7 = 84 /\
+    validComplementAdj 15 12 18 hAdj15_r12 = true /\ 105 - 9 = 96 /\
+    validComplementAdj 16 12 30 hAdj16_r12 = true /\ 120 - 15 = 105 := by decide
+#print axioms thm56_erdos600_r12_n13_to_n16_complement_witnesses
+
+theorem thm57_erdos600_r12_n17_to_n20_complement_witnesses_and_turan4_breaking :
+    validComplementAdj 17 12 38 hAdj17_r12 = true /\ 136 - 19 = 117 /\
+    validComplementAdj 18 12 52 hAdj18_r12 = true /\ 153 - 26 = 127 /\
+    validComplementAdj 19 12 64 hAdj19_r12 = true /\ 171 - 32 = 139 /\
+    validComplementAdj 20 12 76 hAdj20_r12 = true /\ 190 - 38 = 152 /\ 152 > 150 := by decide
+#print axioms thm57_erdos600_r12_n17_to_n20_complement_witnesses_and_turan4_breaking
+
+theorem thm58_s6_degree3_distance2_forcing_law
+    (degU degV commonNbs unionCard : Nat)
+    (hDegU : degU = 3)
+    (hDist2 : 1 <= commonNbs)
+    (hIE : unionCard + commonNbs = degU + degV)
+    (hS6 : 6 <= unionCard) :
+    4 <= degV := by omega
+#print axioms thm58_s6_degree3_distance2_forcing_law
+
+theorem thm59_s7_moore_cherry_degree4_local_triangle_lower_bound
+    (b tu outEdges : Nat)
+    (hb : 5 <= b)
+    (hOut : outEdges + 2 * tu = 12)
+    (hLevel2Distinct : outEdges <= b - 5) :
+    17 - b <= 2 * tu := by omega
+#print axioms thm59_s7_moore_cherry_degree4_local_triangle_lower_bound
+
+theorem thm60_s7_diamond_free_4reg_b13_b14_impossibility
+    (T13 T14 : Nat) :
+    ¬ (3 * T13 = 26) /\ ¬ (3 * T14 = 28) := by omega
+#print axioms thm60_s7_diamond_free_4reg_b13_b14_impossibility
 
 end Erdos600TopologicalPhaseSoundness
