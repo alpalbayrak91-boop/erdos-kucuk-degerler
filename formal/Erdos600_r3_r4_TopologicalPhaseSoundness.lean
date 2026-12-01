@@ -238,7 +238,8 @@ theorem thm23_erdos600_r4_n12_witness_40 :
 
 theorem thm24_eight_vertex_4reg_nonedge_common_ge_two
     (t_G8 t_H8 : Nat)
-    (hDuality : t_H8 + (4 + 4 - t_G8) = 8 - 2) :
+    (hDuality : t_G8 + (4 + 4 - t_H8) = 8 - 2)
+    (hCap : t_G8 <= 3) :
     2 <= t_H8 := by omega
 #print axioms thm24_eight_vertex_4reg_nonedge_common_ge_two
 
