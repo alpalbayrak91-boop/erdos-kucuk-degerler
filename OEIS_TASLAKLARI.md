@@ -157,3 +157,31 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 3,1
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
+
+### Aday 20 (`Erdős #600`, `r = 13`): `e(n, 13)` (`n = 3..22`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,99,113,121,136,145,161,171,182
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 13 triangles.
+%C A000000 Erdos Problem #600 for r = 13. Equivalently, a(n) = M(n, 13) + 1 where M(n, 13) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 98, 112, 120, 135, 144, 160, 170, 181. For n = 3..14, M(n, 13) = C(n, 2) (K_n). For n = 15..22, extremal complements realize the universal s=1..8 diagonal laws, including K_3 + GP(8,3) at n=19 (M=144), K_4 + B_17^(34) at n=21 (M=170 > 165 Turan-4), and 2K_5 + 2K_6 at n=22 (M=181).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
+
+### Aday 21 (`Erdős #600`, Köşegen `s = 8`): `e(n, n - 9)` (`n = 12..22`)
+```text
+%I A000000
+%S A000000 37,46,61,76,86,98,113,129,151,166,182
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 9 triangles.
+%C A000000 Erdos Problem #600 along the diagonal r = n - 9 (complement neighborhood-union threshold s = 8). Satisfies the universal Mod-5 periodic closed form a(n) = C(n, 2) - 2*n - c(n mod 5) + 1 for all n >= 15 (n not in {17, 18}) where c(0..4) = [0, 3, 6, 6, 5]; at n = 19 (r = 10), H = K_5 + C_14^(33) (Twin-K4 Core-Bridge block of 33 edges) achieves M(19, 10) = 128, a(19) = 129, beating the 3-partite Turan bound 120 by 8 edges.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 12,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
