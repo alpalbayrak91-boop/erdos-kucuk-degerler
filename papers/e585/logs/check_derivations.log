@@ -1,0 +1,41 @@
+n=41 edges=166 label='+3 step' -> base (solver-verified directly)
+n=42 edges=169 label='pair merge' -> base (solver-verified directly)
+n=43 edges=172 label='cubic family m=10' -> base (solver-verified directly)
+n=44 edges=178 label='pair merge minus 1 hyperedge vertex' -> base (solver-verified directly)
+n=45 edges=183 label='pair merge' -> base (solver-verified directly)
+n=46 edges=186 label='pair merge' -> base (solver-verified directly)
+n=47 edges=190 label='pair merge minus 2 hyperedge vertices' -> base (solver-verified directly)
+n=48 edges=197 label='three-orbit system m=15' -> hiper_aile uc 15 minus 0
+n=49 edges=203 label='T(15) minus 4' -> hiper_aile tam 15 minus 4
+n=50 edges=209 label='T(15) minus 3' -> hiper_aile tam 15 minus 3
+n=51 edges=215 label='T(15) minus 2' -> hiper_aile tam 15 minus 2
+n=52 edges=221 label='T(15) minus 1' -> hiper_aile tam 15 minus 1
+n=53 edges=227 label='T(15)' -> hiper_aile tam 15 minus 0
+n=54 edges=230 label='+3 step' -> row 53 plus a vertex of degree 3
+n=55 edges=233 label='+3 step' -> row 54 plus a vertex of degree 3
+n=56 edges=236 label='+3 step' -> row 55 plus a vertex of degree 3
+n=57 edges=239 label='+3 step' -> row 56 plus a vertex of degree 3
+n=58 edges=242 label='+3 step' -> row 57 plus a vertex of degree 3
+n=59 edges=248 label='T'(18) minus 4' -> hiper_aile tam18 18 minus 4
+n=60 edges=254 label='T'(18) minus 3' -> hiper_aile tam18 18 minus 3
+n=61 edges=260 label='T'(18) minus 2' -> hiper_aile tam18 18 minus 2
+n=62 edges=266 label='T'(18) minus 1' -> hiper_aile tam18 18 minus 1
+n=63 edges=272 label='T'(18)' -> hiper_aile tam18 18 minus 0
+n=64 edges=275 label='+3 step' -> row 63 plus a vertex of degree 3
+n=65 edges=278 label='+3 step' -> row 64 plus a vertex of degree 3
+n=66 edges=281 label='+3 step' -> row 65 plus a vertex of degree 3
+n=67 edges=284 label='+3 step' -> row 66 plus a vertex of degree 3
+n=68 edges=287 label='T(21) minus 5' -> hiper_aile tam 21 minus 5
+n=69 edges=293 label='T(21) minus 4' -> hiper_aile tam 21 minus 4
+n=70 edges=299 label='T(21) minus 3' -> hiper_aile tam 21 minus 3
+n=71 edges=305 label='T(21) minus 2' -> hiper_aile tam 21 minus 2
+n=72 edges=311 label='T(21) minus 1' -> hiper_aile tam 21 minus 1
+n=73 edges=317 label='T(21)' -> hiper_aile tam 21 minus 0
+n=74 edges=320 label='+3 step' -> row 73 plus a vertex of degree 3
+n=75 edges=323 label='+3 step' -> row 74 plus a vertex of degree 3
+n=76 edges=326 label='+3 step' -> row 75 plus a vertex of degree 3
+n=77 edges=329 label='+3 step' -> row 76 plus a vertex of degree 3
+n=78 edges=332 label='T(24) minus 5' -> hiper_aile tam 24 minus 5
+n=79 edges=338 label='T(24) minus 4' -> hiper_aile tam 24 minus 4
+n=80 edges=344 label='T(24) minus 3' -> hiper_aile tam 24 minus 3
+done

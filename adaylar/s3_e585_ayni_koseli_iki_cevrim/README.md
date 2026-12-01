@@ -223,8 +223,8 @@ m >= 2(a + b) - 2j >= 2a + 2b - 4. Every edge of U inside T joins A to B.
 
 ## Theorem (cycle family)
 
-The family below and a proof sketch were found by an automated LLM agent search (Gemini). The proof
-was checked line by line by Claude, and the statement was confirmed for b = 7..20 by integer
+The family below and a proof sketch were found by an automated LLM agent search. The proof
+was checked line by line by an AI assistant, and the statement was confirmed for b = 7..20 by integer
 programming. The full proof is in [`aile_kaniti.md`](aile_kaniti.md).
 
 **Definition.** Let B = {b_0, ..., b_{b-1}} (indices mod b), let C_b be the cycle b_0 b_1 ... b_{b-1}
@@ -291,7 +291,7 @@ G(C_b, C_b(3)) and of G(C_b, C_b(3) minus the edge {b_0, b_3}).
 
 In the search witness for n = 31 (121 edges) the graph R = G - {u1, u2} has the same shape as in
 the cycle family, except that B carries a cubic graph of girth 5 instead of a cycle. The following
-explicit family was obtained by Claude from that observation. The proof is computer-assisted: two
+explicit family was obtained by an AI assistant from that observation. The proof is computer-assisted: two
 lemmas proved by hand and a finite computation. It is in [`kubik_kaniti.md`](kubik_kaniti.md).
 
 **Definition.** Let B = GP(m, 2) be the generalized Petersen graph: outer vertices x_i with the
@@ -624,7 +624,7 @@ checked any of this.
 ## Search (28 Nov 2026)
 
 After the table of lower bounds from the two constructions was fixed, it was given to AI agents
-(Gemini, in the lab's own fleet) as a target: find a graph with no 4-regular subgraph and more
+(LLM-based coding agents) as a target: find a graph with no 4-regular subgraph and more
 edges. Two sessions each started 10 subagents (local search, annealing, genetic search, constraint
 solving), about 10 minutes of computation each, with `dort_duzenli.py` as the acceptance test.
 Every submitted graph was checked again here: 37 graphs were submitted, 36 are valid and 1 has a

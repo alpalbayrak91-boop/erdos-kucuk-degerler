@@ -1,0 +1,9 @@
+# both solvers on the base graphs T(15), T'(18), T(21), T(24) (stored witnesses hiper_tam_m15_n53_e227.g6, hiper_tam18_m18_n63_e272.g6, hiper_tam_m21_n73_e317.g6, hiper_tam_m24_n83_e362.g6), 1 Dec 2026
+n=53 m=227 four_regular_subgraph=0
+n=63 m=272 four_regular_subgraph=0
+n=73 m=317 four_regular_subgraph=0
+n=83 m=362 four_regular_subgraph=0
+n=53 kenar=227 cpsat=YOK (69.2 s)
+n=63 kenar=272 cpsat=YOK (96.0 s)
+n=73 kenar=317 cpsat=YOK (120.0 s)
+n=83 kenar=362 cpsat=YOK (146.7 s)

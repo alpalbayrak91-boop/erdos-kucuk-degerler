@@ -1,8 +1,8 @@
 # Proof of the Theorem (cycle family)
 
 This file gives the full proof of the Theorem stated in `README.md`, section "Theorem (cycle
-family)". The family and a proof sketch were found by an automated LLM agent search (Gemini). The
-proof below follows that sketch; it was checked line by line by Claude, and the statement was
+family)". The family and a proof sketch were found by an automated LLM agent search. The
+proof below follows that sketch; it was checked line by line by an AI assistant, and the statement was
 confirmed for b = 7..20 by integer programming (`aile.py`, `out/aile.log`).
 
 ## The graphs

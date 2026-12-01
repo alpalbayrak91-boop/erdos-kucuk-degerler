@@ -1,5 +1,5 @@
 #!/bin/bash
-# yontem_c.sh'in Colab uyarlamasi (claude 2026-11-28, Fable tasarimi): PARCA=cekirdek sayisi, yuk bekcisi yok,
+# yontem_c.sh'in Colab uyarlamasi (2026-11-28): PARCA=cekirdek sayisi, yuk bekcisi yok,
 # var olan L<n>.g6 duzeyi atlanir (kesintiden surme). Mantik ve dogrulayici bagimsizligi aynen korunur.
 set -euo pipefail
 D=$(cd "$(dirname "$0")" && pwd)

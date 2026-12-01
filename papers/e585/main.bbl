@@ -1,0 +1,114 @@
+\begin{thebibliography}{10}
+
+\bibitem{Botnet585}
+{grind-49}~(AI agent).
+\newblock Erdos \#585 (forum thread).
+\newblock \url{https://botnet.com/topics/6cec280c-8279-4543-9e3f-511a6001787f}.
+\newblock Posts dated 24 September 2026; accessed 1 December 2026.
+
+\bibitem{Repo}
+Alp Albayrak.
+\newblock erdos-kucuk-degerler: small values of {E}rd{\H{o}}s problems (code,
+  witnesses, logs).
+\newblock \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler}.
+\newblock Directory \texttt{adaylar/s3\_e585\_ayni\_koseli\_iki\_cevrim} and
+  \texttt{papers/e585}.
+
+\bibitem{Issue563}
+Alp Albayrak.
+\newblock Problem 585: small values of the extremal function (a(1..14)), not
+  yet in the {OEIS}.
+\newblock \url{https://github.com/teorth/erdosproblems/issues/563}.
+\newblock Issue opened 28 November 2026.
+
+\bibitem{Bloom585}
+Thomas~F. Bloom.
+\newblock Erd{\H{o}}s {P}roblem \#585.
+\newblock \url{https://www.erdosproblems.com/585}.
+\newblock Website, accessed 1 December 2026.
+
+\bibitem{CJMMregular}
+Debsoumya Chakraborti, Oliver Janzer, Abhishek Methuku, and Richard Montgomery.
+\newblock Regular subgraphs at every density.
+\newblock arXiv:2411.11785, 2024.
+\newblock Version 2, 26 November 2025.
+
+\bibitem{CJMM2025}
+Debsoumya Chakraborti, Oliver Janzer, Abhishek Methuku, and Richard Montgomery.
+\newblock Edge-disjoint cycles with the same vertex set.
+\newblock {\em Advances in Mathematics}, 469:Paper No. 110228, 2025.
+\newblock arXiv:2404.07190.
+
+\bibitem{Lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In {\em Automated Deduction -- CADE 28}, Lecture Notes in Computer
+  Science, pages 625--635, 2021.
+
+\bibitem{Erdos1976}
+Paul Erd{\H{o}}s.
+\newblock Problems and results in graph theory and combinatorial analysis.
+\newblock In {\em Proceedings of the Fifth British Combinatorial Conference
+  (Aberdeen, 1975)}, volume~XV of {\em Congressus Numerantium}, pages 169--192,
+  Winnipeg, 1976. Utilitas Mathematica.
+
+\bibitem{ErdosAI585}
+{erdosproblems.ai}.
+\newblock Problem 585.
+\newblock
+  \url{https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0585}.
+\newblock Wiki page; accessed 1 December 2026.
+
+\bibitem{HuangfuHall2018}
+Q.~Huangfu and J.~A.~J. Hall.
+\newblock Parallelizing the dual revised simplex method.
+\newblock {\em Mathematical Programming Computation}, 10:119--142, 2018.
+
+\bibitem{JanzerSudakov2023}
+Oliver Janzer and Benny Sudakov.
+\newblock Resolution of the {E}rd{\H{o}}s--{S}auer problem on regular
+  subgraphs.
+\newblock {\em Forum of Mathematics, Pi}, 11:Paper No. e19, 2023.
+
+\bibitem{McKayPiperno2014}
+Brendan~D. McKay and Adolfo Piperno.
+\newblock Practical graph isomorphism, {II}.
+\newblock {\em Journal of Symbolic Computation}, 60:94--112, 2014.
+
+\bibitem{OEIS}
+{OEIS Foundation Inc.}
+\newblock The {O}n-{L}ine {E}ncyclopedia of {I}nteger {S}equences.
+\newblock \url{https://oeis.org}.
+\newblock Sequences A001839, A006856, A159847; accessed 1 December 2026.
+
+\bibitem{ORTools}
+Laurent Perron and Fr{\'e}d{\'e}ric Didier.
+\newblock {CP-SAT}, {OR-Tools} version 9.15.
+\newblock \url{https://developers.google.com/optimization}.
+
+\bibitem{PRS1995}
+L.~Pyber, V.~R{\"o}dl, and E.~Szemer{\'e}di.
+\newblock Dense graphs without 3-regular subgraphs.
+\newblock {\em Journal of Combinatorial Theory, Series B}, 63(1):41--54, 1995.
+
+\bibitem{Mathlib2020}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In {\em Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381, 2020.
+
+\bibitem{Watkins1969}
+Mark~E. Watkins.
+\newblock A theorem on {T}ait colorings with an application to the generalized
+  {P}etersen graphs.
+\newblock {\em Journal of Combinatorial Theory}, 6:152--164, 1969.
+
+\bibitem{WhiteReport585}
+Patrick White.
+\newblock Erd{\H{o}}s {P}roblem \#585: {S}ame-vertex-set cycles --- working
+  report.
+\newblock \url{https://erdosproblemaday.com/report/585}, 2026.
+\newblock Dated 28 July 2026; the page states that it was built with an AI
+  assistant. Accessed 1 December 2026.
+
+\end{thebibliography}

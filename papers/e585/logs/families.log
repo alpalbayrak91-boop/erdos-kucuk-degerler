@@ -1,0 +1,28 @@
+cycle family b=7..20: counts ok
+cubic m=7: n=31 e=121 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=9: n=39 e=155 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=10: n=43 e=172 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=11: n=47 e=189 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=12: n=51 e=206 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=13: n=55 e=223 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=14: n=59 e=240 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=15: n=63 e=257 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=16: n=67 e=274 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=17: n=71 e=291 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+cubic m=18: n=75 e=308 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+T(12): |A|=16 n=43 e=182 counts=ok {'N0': 0, 'N1': 4, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=None
+T(15): |A|=20 n=53 e=227 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+T(18): |A|=24 n=63 e=272 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 3, 'cover': [2], 'distinct': True} stored_witness_same=None
+T(21): |A|=28 n=73 e=317 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+T(24): |A|=32 n=83 e=362 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+T(27): |A|=36 n=93 e=407 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+T(30): |A|=40 n=103 e=452 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+U(12): |A|=12 n=39 e=158 counts=ok {'N0': 0, 'N1': 8, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=None
+U(15): |A|=15 n=48 e=197 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=True
+U(18): |A|=18 n=57 e=236 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 6, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=None
+U(21): |A|=21 n=66 e=275 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=True
+U(24): |A|=24 n=75 e=314 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=True
+U(27): |A|=27 n=84 e=353 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=True
+U(30): |A|=30 n=93 e=392 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [0, 1, 2], 'distinct': True} stored_witness_same=True
+T'(18): |A|=24 n=63 e=272 counts=ok {'N0': 0, 'N1': 0, 'N2': 0, 'N3': 0, 'cover': [2], 'distinct': True} stored_witness_same=True
+FAILURES 0

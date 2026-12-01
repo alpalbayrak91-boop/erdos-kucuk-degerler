@@ -1,0 +1,6 @@
+# a(15): all 6006 extensions of the three 44-edge graphs by a vertex of degree 5 (1 Dec 2026)
+graphs=2002 good=0 bad=2002
+graphs=2002 good=0 bad=2002
+graphs=2002 good=0 bad=2002
+certificates=6006 valid=6006 errors=0 missing=0
+# degree sequences of L14.g6: 13,12,6,6,6,5^9 (all three)

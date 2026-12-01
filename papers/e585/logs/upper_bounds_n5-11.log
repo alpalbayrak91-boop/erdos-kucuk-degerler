@@ -1,0 +1,7 @@
+# upper bounds n=5..11, 1 Dec 2026 (geng, e585 check -c, sertifika_dogrula.py)
+n=5..10: a(n)+1 edges, all graphs: certificates valid, 0 errors, 0 missing (10: 395166 graphs); extremal classes 1,3,1,12,8,7 for n=5..10
+n=11, geng -d5 11 32:32 in 4 parts:
+certificates=464086 valid=464086 errors=0 missing=0
+certificates=608726 valid=608726 errors=0 missing=0
+certificates=561896 valid=561896 errors=0 missing=0
+certificates=538973 valid=538973 errors=0 missing=0
