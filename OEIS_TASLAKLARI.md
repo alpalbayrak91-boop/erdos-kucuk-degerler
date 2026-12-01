@@ -115,3 +115,31 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 3,1
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
+
+### Aday 17 (`Erdős #600`, `r = 10`): `e(n, 10)` (`n = 3..18`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,61,71,79,91,98,109,119
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 10 triangles.
+%C A000000 Erdos Problem #600 for r = 10. Equivalently, a(n) = M(n, 10) + 1 where M(n, 10) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 60, 70, 78, 90, 97, 108, 118 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 9 triangles. For n = 3..11, M(n, 10) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 12..18 are 6K_2 = K_{2,2,2,2,2,2} (n=12, M=60, an r-insensitivity plateau e(12, 10) = e(12, 9) = 61), 5K_2 + K_3 (n=13, M=70), K_2 + 4K_3 (n=14, M=78, realizing the universal s=3 law e(n, n-4) = C(n-1, 2) + 1), 5K_3 = K_{3,3,3,3,3} (n=15, M=90, realizing the Mod-3 s=4 law), K_3 disjoint union a 13-vertex 20-edge graph (n=16, M=97, strictly beating the symmetric Turan graph K_{4,4,4,4} of 96 edges), 3K_4 + K_5 (n=17, M=108), and K_4 disjoint union a 14-vertex 29-edge graph (n=18, M=118, beating every clique union on 18 vertices by at least 10 edges).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
+
+### Aday 18 (`Erdős #600`, `r = 11`): `e(n, 11)` (`n = 3..20`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,67,73,85,92,103,113,123,136,151
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 11 triangles.
+%C A000000 Erdos Problem #600 for r = 11. Equivalently, a(n) = M(n, 11) + 1 where M(n, 11) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 72, 84, 91, 102, 112, 122, 135, 150 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 10 triangles. For n = 3..12, M(n, 11) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 13..20 are K_1 + 6K_2 (n=13, M=72), 7K_2 = K_{2,2,2,2,2,2,2} (n=14, M=84), K_2 + K_3 + 2C_5 (n=15, M=91, realizing the universal s=3 law), 4K_3 + K_4 (n=16, M=102, realizing the Mod-3 s=4 law), K_3 + K_4 + Petersen_10 (n=17, M=112, realizing the universal s=5 law), 2K_4 + bar(G_{10,r=3}) (n=18, M=122, realizing the s=6 cross-diagonal reduction m_H(18,s=6) = 12 + m_H(10,s=6) = 31), K_4 + 3K_5 = K_{4,5,5,5} (n=19, M=135), and 4K_5 = K_{5,5,5,5} (n=20, M=150).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 01 2026
+```
