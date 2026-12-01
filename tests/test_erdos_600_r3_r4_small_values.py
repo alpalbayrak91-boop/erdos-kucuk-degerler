@@ -128,3 +128,36 @@ def test_invalid_inputs_and_zero_chr36() -> None:
         assert ok
     for p in (ROOT_DIR / "erdos_600_r3_r4_small_values.py", Path(__file__).resolve()):
         assert chr(36) not in p.read_text(encoding="utf-8")
+
+
+import unittest
+
+
+class TestErdos600R3ToR9SmallValues(unittest.TestCase):
+    def test_01_r3(self) -> None:
+        test_erdos600_r3_exact_3_to_12_and_surface_transitions()
+
+    def test_02_r4(self) -> None:
+        test_erdos600_r4_exact_3_to_13_and_cubic_join_law()
+
+    def test_03_r5(self) -> None:
+        test_erdos600_r5_exact_3_to_15_and_complement_duality()
+
+    def test_04_r6(self) -> None:
+        test_erdos600_r6_exact_3_to_15_and_turan_peaks()
+
+    def test_05_r7(self) -> None:
+        test_erdos600_r7_exact_3_to_16_and_n15_plateau()
+
+    def test_06_r8(self) -> None:
+        test_erdos600_r8_exact_3_to_20_and_closed_neighborhood_partition()
+
+    def test_07_r9(self) -> None:
+        test_erdos600_r9_exact_3_to_18_and_parity_switch_phenomenon()
+
+    def test_08_invalid_and_chr36(self) -> None:
+        test_invalid_inputs_and_zero_chr36()
+
+
+if __name__ == "__main__":
+    unittest.main()
