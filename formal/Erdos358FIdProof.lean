@@ -248,6 +248,4 @@ theorem f_id : f id = fun n => #{d ∈ n.divisors | Odd d} := by
   · exact f_id_zero
   · exact f_id_pos n hn
 
-#print axioms f_id
-
 end Erdos358
