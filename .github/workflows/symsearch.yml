@@ -1,0 +1,66 @@
+name: zarankiewicz-symmetric-search
+# Exact search (CP-SAT) for 0/1 matrices without a 3x3 all-ones submatrix that are invariant under a cyclic group
+# acting with orbits of size p on rows and columns (plus fixed rows/columns), with weight above the known lower
+# bounds: 23x24 with >= 231 ones, 24x24 with >= 241 ones.  INFEASIBLE = no such invariant matrix exists.
+on:
+  push:
+    branches: ['ci/symsearch']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include:
+          - {m: 23, n: 24, p: 11, fr: 1, fc: 2, lb: 231}
+          - {m: 23, n: 24, p: 7, fr: 2, fc: 3, lb: 231}
+          - {m: 23, n: 24, p: 5, fr: 3, fc: 4, lb: 231}
+          - {m: 23, n: 24, p: 3, fr: 2, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 3, fr: 2, fc: 3, lb: 231}
+          - {m: 23, n: 24, p: 3, fr: 5, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 3, fr: 5, fc: 3, lb: 231}
+          - {m: 23, n: 24, p: 2, fr: 1, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 2, fr: 1, fc: 2, lb: 231}
+          - {m: 23, n: 24, p: 2, fr: 3, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 2, fr: 3, fc: 2, lb: 231}
+          - {m: 23, n: 24, p: 13, fr: 10, fc: 11, lb: 231}
+          - {m: 23, n: 24, p: 4, fr: 3, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 6, fr: 5, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 8, fr: 7, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 12, fr: 11, fc: 0, lb: 231}
+          - {m: 23, n: 24, p: 22, fr: 1, fc: 2, lb: 231}
+          - {m: 24, n: 24, p: 11, fr: 2, fc: 2, lb: 241}
+          - {m: 24, n: 24, p: 7, fr: 3, fc: 3, lb: 241}
+          - {m: 24, n: 24, p: 5, fr: 4, fc: 4, lb: 241}
+          - {m: 24, n: 24, p: 3, fr: 0, fc: 0, lb: 241}
+          - {m: 24, n: 24, p: 3, fr: 3, fc: 3, lb: 241}
+          - {m: 24, n: 24, p: 3, fr: 0, fc: 3, lb: 241}
+          - {m: 24, n: 24, p: 2, fr: 0, fc: 0, lb: 241}
+          - {m: 24, n: 24, p: 2, fr: 2, fc: 2, lb: 241}
+          - {m: 24, n: 24, p: 23, fr: 1, fc: 1, lb: 241}
+          - {m: 24, n: 24, p: 4, fr: 0, fc: 0, lb: 241}
+          - {m: 24, n: 24, p: 6, fr: 0, fc: 0, lb: 241}
+          - {m: 24, n: 24, p: 8, fr: 0, fc: 0, lb: 241}
+          - {m: 24, n: 24, p: 12, fr: 0, fc: 0, lb: 241}
+    steps:
+      - uses: actions/checkout@v4
+      - name: install solver
+        run: python3 -m pip install --quiet ortools
+      - name: self-test (best circulant on 20x20 is 180; nothing above)
+        run: |
+          python3 ci/symsearch/symsearch.py 20 20 20 0 0 300 4 | head -1 | tee t1.txt
+          grep -q "'weight': 180" t1.txt
+          python3 ci/symsearch/symsearch.py 20 20 20 0 0 300 4 181 | head -1 | tee t2.txt
+          grep -q "INFEASIBLE" t2.txt
+      - name: search
+        run: |
+          python3 ci/symsearch/symsearch.py ${{ matrix.m }} ${{ matrix.n }} ${{ matrix.p }} ${{ matrix.fr }} ${{ matrix.fc }} 19000 4 ${{ matrix.lb }} | tee result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sym-${{ matrix.m }}x${{ matrix.n }}-p${{ matrix.p }}-f${{ matrix.fr }}-${{ matrix.fc }}
+          path: result.txt
