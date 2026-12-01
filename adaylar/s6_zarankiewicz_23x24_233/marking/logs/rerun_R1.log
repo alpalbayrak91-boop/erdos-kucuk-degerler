@@ -1,0 +1,6 @@
+23:23:24 R1 raw=1696 le5=389 eq6=844 (paper 1696/389/844) [572s]
+00:10:17 R1a border outputs: ['excluded 130', 'excluded 130', 'excluded 129'] [130, 130, 129] [2813s]
+00:44:26 R1b border outputs: ['excluded 282', 'excluded 281', 'excluded 281'] [282, 281, 281] [2049s]
+00:44:51 R2 raw=1391 le5=1390 (paper 1391/1390) [26s]
+01:02:20 R2 border outputs: ['excluded 464', 'excluded 463', 'excluded 463'] [464, 463, 463] [1074s]
+01:02:20 DONE 6508s

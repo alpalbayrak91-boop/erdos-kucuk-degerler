@@ -1,0 +1,22 @@
+{"tag": "z4_13", "vars": 122, "clauses": 489, "status": "SATISFIABLE", "time": 0.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z4_14", "vars": 123, "clauses": 492, "status": "UNSATISFIABLE", "time": 0.1, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 0.5, "proof_bytes": 749, "ok": true}
+{"tag": "z4_13_sb", "vars": 146, "clauses": 561, "status": "SATISFIABLE", "time": 0.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z4_14_sb", "vars": 147, "clauses": 564, "status": "UNSATISFIABLE", "time": 0.6, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 3.9, "proof_bytes": 512, "ok": true}
+{"tag": "z5_20", "vars": 289, "clauses": 1274, "status": "SATISFIABLE", "time": 0.0, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z5_21", "vars": 290, "clauses": 1279, "status": "UNSATISFIABLE", "time": 0.2, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 0.9, "proof_bytes": 12569, "ok": true}
+{"tag": "z5_20_sb", "vars": 329, "clauses": 1394, "status": "SATISFIABLE", "time": 0.1, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z5_21_sb", "vars": 330, "clauses": 1399, "status": "UNSATISFIABLE", "time": 0.2, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 2.0, "proof_bytes": 2165, "ok": true}
+{"tag": "z6_26", "vars": 595, "clauses": 2784, "status": "SATISFIABLE", "time": 0.0, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z6_27", "vars": 596, "clauses": 2794, "status": "UNSATISFIABLE", "time": 5.1, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 2.9, "proof_bytes": 294639, "ok": true}
+{"tag": "z6_26_sb", "vars": 655, "clauses": 2964, "status": "SATISFIABLE", "time": 1.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "z6_27_sb", "vars": 656, "clauses": 2974, "status": "UNSATISFIABLE", "time": 1.4, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 2.6, "proof_bytes": 18490, "ok": true}
+{"tag": "w230_drop0_inject", "vars": 0, "clauses": 0, "status": "SATISFIABLE", "time": 0.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop0_sorted_inject_sb", "vars": 1034, "clauses": 773, "status": "SATISFIABLE", "time": 0.1, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop0_sorted_fix12_sb", "vars": 44036, "clauses": 154646, "status": "SATISFIABLE", "time": 38.5, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop0_case_like_fix12_sb", "vars": 43991, "clauses": 154929, "status": "SATISFIABLE", "time": 83.4, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop0_inject_plusK33", "vars": 0, "clauses": 14, "status": "UNSATISFIABLE", "time": 0.8, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 1.1, "proof_bytes": 26, "ok": true}
+{"tag": "w230_drop7_inject", "vars": 0, "clauses": 0, "status": "SATISFIABLE", "time": 0.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop7_sorted_inject_sb", "vars": 1034, "clauses": 776, "status": "SATISFIABLE", "time": 0.4, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop7_sorted_fix12_sb", "vars": 44032, "clauses": 154634, "status": "SATISFIABLE", "time": 4.3, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop7_case_like_fix12_sb", "vars": 43771, "clauses": 154050, "status": "SATISFIABLE", "time": 32.2, "expect": "SATISFIABLE", "check": "CHECK OK", "ok": true}
+{"tag": "w230_drop7_inject_plusK33", "vars": 0, "clauses": 15, "status": "UNSATISFIABLE", "time": 0.2, "expect": "UNSATISFIABLE", "drat": "s VERIFIED", "drat_time": 4.3, "proof_bytes": 28, "ok": true}

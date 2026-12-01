@@ -1,0 +1,315 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={The Zarankiewicz bounds z(23,24;3,3) <= 233 and z(24,24;3,3) <= 242},
+  pdfauthor={Alp Albayrak}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The Zarankiewicz bounds\\ $z(23,24;3,3)\le 233$ and $z(24,24;3,3)\le 242$}
+\author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. \texttt{alpalbayrak91@gmail.com}.
+ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $z(m,n;3,3)$ be the largest number of ones in an $m\times n$ zero-one matrix with no $3\times3$ all-ones
+submatrix. Davies recently determined $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ and left the next cases at
+$230\le z(23,24;3,3)\le 234$ and $240\le z(24,24;3,3)\le 243$. We show that weight $234$ is impossible on
+$23\times 24$, so that $z(23,24;3,3)\le 233$ and, by Davies's reduction, $z(24,24;3,3)\le 242$. The proof
+combines a deletion lemma (a row and a column of degree $9$ never meet), four exclusions obtained with Davies's
+line-marking programs, and a short counting argument. The last step of the counting argument is confirmed
+independently by a SAT computation with checked proofs.
+\end{abstract}
+
+\section{Introduction}
+
+The Zarankiewicz number $z(m,n;s,t)$ is the maximum number of ones in an $m\times n$ $\{0,1\}$-matrix without an
+$s\times t$ all-ones submatrix. For $s=t=3$ the exact values were recently pushed through order $23$ by
+Davies~\cite{Davies26}, who proved in particular $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$. Translating
+$\{0,1,2,3,5,8,11,13,17,18\}$ in $\mathbb{Z}/24$ gives $240$ ones on $24\times24$ and $230$ on $23\times24$;
+deleting columns gives $z(23,24;3,3)\le\lfloor 24\cdot225/23\rfloor=234$, and~\cite[Proposition~7]{Davies26} gives
+$z(24,24;3,3)\le\max\{240,\,z(23,24;3,3)+9\}$. Whether weight $234$ occurs on $23\times24$ was left open
+in~\cite{Davies26}.
+
+\begin{theorem}\label{thm:main}
+No $23\times24$ zero-one matrix with $234$ ones avoids a $3\times3$ all-ones submatrix. Consequently
+\[230\le z(23,24;3,3)\le 233\qquad\text{and}\qquad 240\le z(24,24;3,3)\le 242 .\]
+\end{theorem}
+
+The theorem depends on the two values of Davies quoted above. The proof has a computational part
+(Lemma~\ref{lem:marks}); what was computed, and how often it was repeated, is stated in Section~\ref{sec:data}.
+By the same reduction, $z(23,24;3,3)\le 231$ would give $z(24,24;3,3)=240$.
+
+\section{Notation and elementary facts}\label{sec:basic}
+
+Throughout, $M$ is a $23\times24$ zero-one matrix with $234$ ones and no $3\times3$ all-ones submatrix; $r_i$ and
+$c_j$ are its row and column sums (``degrees''). A row or column is a \emph{$d$-row} or \emph{$d$-column} if its
+degree is $d$, \emph{high} if its degree is at least $10$ and \emph{long} if it is at least $11$. Let $a$ be the
+number of $9$-rows, $b$ the number of $9$-columns, $C_9$ the set of $9$-columns and $X$ the set of high columns.
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item $r_i\ge 9$ and $c_j\ge 9$ for all $i,j$.
+\item If two rows both have ones in every column of a set $S$, then $\sum_{j\in S}c_j\le 2|S|+42$. In particular
+two rows share at most $5$ high columns, and at most $6$ columns in all.
+\item If two columns both have ones in every row of a set $T$, then $\sum_{i\in T}r_i\le 2|T|+44$.
+\item (Zero block.) A $9$-row and a $9$-column never meet.
+\item $\sum_{j\in X}(c_j-10)=b-6$ and $\sum_{i:\,r_i\ge10}(r_i-10)=a+4$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Averaging over column deletions, $z(22,24;3,3)\le\lfloor 24\cdot216/23\rfloor=225$; deleting a row or a
+column of $M$ leaves at most $225$ ones. (2) A third row has at most two ones in $S$, so the columns of $S$
+contain at most $2|S|+2\cdot21$ ones; with $c_j\ge10$ this gives $|S|\le5$, and with $c_j\ge 9$ it gives
+$|S|\le 6$. (3) is the same with $22$ other columns. (4) Deleting a $9$-row and a $9$-column that meet removes
+$17$ ones and leaves $217>z(22,23;3,3)$. (5) $\sum_j c_j=234=240-6$ and $\sum_i r_i=234=230+4$.
+\end{proof}
+
+\section{Four exclusions by line marking}\label{sec:marks}
+
+For a column $j$ let $W_j=\sum_{i:\,M_{ij}=1}(r_i-9)$.
+
+\begin{lemma}\label{lem:marks}
+\begin{enumerate}
+\item[(R1)] A long row meets at most $5$ high columns.
+\item[(R2)] If a $10$-row meets at least $5$ high columns, then $\sum (c_j-9)\le 8$, the sum being over the high
+columns it meets.
+\item[(T1)] Every $9$-column has $W_j\le 13$.
+\item[(T3)] A long column meets at most $9$ high rows; if it meets $8$ or $9$ high rows then $W_j\le 9$.
+\end{enumerate}
+\end{lemma}
+
+These are obtained with the line-marking method and programs of~\cite[Lemma~2]{Davies26}. One marks $p$ ones of a
+line; the other lines of the same kind induce a family of blocks on the $p$ marked points in which two blocks
+meet in at most two points, and point $x$ lies in $\deg(x)-1$ blocks (its \emph{load}). All such block systems
+with the required loads are generated up to isomorphism, and for each of them one searches for a completion to a
+full matrix of weight $234$ with all degrees at least $9$.
+
+\begin{itemize}
+\item (R1) Suppose a long row meets at least $6$ high columns and mark $11$ of its ones, six of them in high
+columns. The loads are at least $8$, sum to at least $6\cdot 9+5\cdot 8=94$, and at most five equal $8$. A block
+of six points would consist of $9$-columns by Lemma~\ref{lem:basic}(2), so blocks have at most $5$ points. There
+are $1{,}696$ block systems with $22$ blocks and these loads, $389$ of them with at most five loads equal to $8$;
+none can be completed.
+\item (R2) Suppose a $10$-row meets $s\ge5$ high columns with $\sum(c_j-9)\ge 9$ and mark its ten ones. The loads
+are at least $8$, sum to at least $80+9=89$, and at most five equal $8$; as before blocks have at most $5$
+points. There are $1{,}391$ block systems, $1{,}390$ of them with at most five loads equal to $8$; none can be
+completed.
+\item (T1) Mark the nine ones of a $9$-column with $W_j\ge14$. By the zero block its rows are high, so the loads
+are at least $9$ and sum to at least $72+14=86$; six marked rows have degree sum at least $60>56$, so by
+Lemma~\ref{lem:basic}(3) blocks have at most $5$ points. There are $276$ block systems with $23$ blocks; none can
+be completed.
+\item (T3) In a long column meeting at least $10$ high rows mark ten high rows and one more; in a long column
+meeting $8$ or $9$ high rows with $W_j\ge10$ mark all its high rows and enough $9$-rows to have $11$ marks. In
+both cases the loads sum to at least $98$ and at most three equal $8$; any six marked rows contain three high
+rows, so their degrees sum to at least $57>56$ and blocks have at most $5$ points. There are $1{,}193$ block
+systems, $489$ of them with at most three loads equal to $8$; none can be completed.
+\end{itemize}
+In (R2) and (T1) the marked line has no ones outside the marked points. In (R1) and (T3) a further one of the
+marked line would lie on a line of the other kind with at least eight further ones, whose blocks pairwise meet in
+at most one point; none of the block systems retained there contains eight blocks pairwise meeting in at most
+one point. So in all four cases the lines missing from the picture avoid the marked line, and the completion
+search (all ways of adding the $13$, $14$, $14$, $12$ missing lines, of degree at least $9$, to reach weight
+$234$) is exhaustive.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{lemma}\label{lem:excess}
+$b\ge 6+\tfrac32a$.
+\end{lemma}
+\begin{proof}
+Let $e_i=r_i-10$ for high rows. A long row meets at most $5$ high columns by (R1), hence at least $e_i+5$
+columns of $C_9$. By the zero block the nine rows of a $9$-column are high, and (T1) says that their $e_i$ sum to
+at most $4$. Counting incidences between long rows and $9$-columns with weight $e_i$,
+\begin{equation}\label{eq:excess}
+\sum_{i\text{ long}}e_i(e_i+5)\le 4b .
+\end{equation}
+Since $e_i(e_i+5)\ge 6e_i$ and $\sum e_i=a+4$ by Lemma~\ref{lem:basic}(5), $6(a+4)\le 4b$.
+\end{proof}
+
+\begin{lemma}\label{lem:a01}
+$a\ge 2$.
+\end{lemma}
+\begin{proof}
+By (T3) a long column meets at most $9$ high rows, so it meets at least two $9$-rows. If $a\le1$ there is no long
+column, all high columns have degree $10$, and $b=6$ by Lemma~\ref{lem:basic}(5). Lemma~\ref{lem:excess} then
+forces $a=0$ with equality throughout: every long row has degree $11$, meets exactly $6$ columns of $C_9$, that is
+all of them, and there are $a+4=4$ long rows. Three of them share six columns, a $3\times3$ all-ones submatrix.
+\end{proof}
+
+\begin{lemma}\label{lem:A}
+If $a\ge2$ then $b\le 11$.
+\end{lemma}
+\begin{proof}
+Two $9$-rows have their supports inside $X$ by the zero block, so they share at least $18-(24-b)=b-6$ columns,
+all high. By Lemma~\ref{lem:basic}(2) they share at most $5$.
+\end{proof}
+
+By Lemmas~\ref{lem:excess}--\ref{lem:A}, $(a,b)\in\{(2,9),(2,10),(2,11),(3,11)\}$.
+
+\begin{lemma}\label{lem:311}
+$(a,b)=(3,11)$ is impossible.
+\end{lemma}
+\begin{proof}
+Here $|X|=13$ and the three $9$-rows have supports $P_0,P_1,P_2\subseteq X$ of size $9$. Any two share at least
+$5$ columns, and at most $5$ by Lemma~\ref{lem:basic}(2), so exactly $5$. If $n_s$ columns of $X$ lie in exactly
+$s$ of the $P_t$, then $n_1+2n_2+3n_3=27$, $n_2+3n_3=15$ and $n_0+\dots+n_3=13$, whence $n_0=1-n_3$ and
+$n_1=3n_3-3$; so $n_3=1$, $n_2=12$. Let $q$ be the column in all three supports. Adding
+Lemma~\ref{lem:basic}(2) for the three pairs gives $2c_q+\sum_{j\in X}c_j\le 156$, and
+$\sum_{j\in X}c_j=234-99=135$, so $c_q=10$. For a row $i$ outside the three, let $x(i)$ be its number of ones
+in $X\setminus\{q\}$. For each pair $s<t$ the row $i$ has at most two ones in $P_s\cap P_t$, which consists of
+$q$ and four columns; summing over the three pairs, $x(i)\le 6-3M_{iq}$. Summing over the $20$ rows,
+$\sum_i x(i)\le 120-3(c_q-3)=99$. But the columns of $X\setminus\{q\}$ contain $135-10=125$ ones, of which
+$27-3=24$ lie in the three $9$-rows, so $\sum_i x(i)=101$.
+\end{proof}
+
+\subsection*{The case $a=2$}
+
+\begin{lemma}\label{lem:long}
+If $a=2$, every long column has degree exactly $11$, contains both $9$-rows, and its other nine rows have degree
+$10$. There are exactly $b-6$ such columns, and the other columns of $X$ have degree $10$.
+\end{lemma}
+\begin{proof}
+By (T3) a long column meets at most $9$ high rows, and it meets at most two $9$-rows, so its degree is $11$ and
+it contains both $9$-rows; then (T3) gives $W_j\le 9$, so its nine high rows have degree $10$. The count
+follows from Lemma~\ref{lem:basic}(5).
+\end{proof}
+
+\begin{proposition}\label{prop:a2}
+$a=2$ is impossible.
+\end{proposition}
+\begin{proof}
+Let $L$ be the set of long rows and $D$ the set of $10$-rows, so that $|D|=21-|L|$ and $\sum_{i\in L}e_i=6$.
+For a row $i$ let $s_i$ be the number of high columns it meets and $t_i$ the number of $11$-columns it meets.
+By Lemma~\ref{lem:long}, the $11$-columns contain no long row and $\sum_{i\in D}t_i=9(b-6)$. By (R1) a long row
+$i$ has at least $e_i+5$ ones in $C_9$, so the long rows have at least $6+5|L|$ ones in $C_9$ altogether. By the
+zero block all $9b$ ones of $C_9$ lie in high rows; hence the rows of $D$ have at most $9b-6-5|L|$ ones in $C_9$
+and
+\begin{align*}
+\sum_{i\in D}s_i\ &\ge\ 10\,(21-|L|)-9b+6+5|L| ,\\
+\sum_{i\in D}(s_i+t_i)\ &\ge\ 210-10|L|-9b+6+5|L|+9b-54\ =\ 162-5|L| .
+\end{align*}
+On the other hand, for $i\in D$ the quantity $s_i+t_i$ equals $\sum(c_j-9)$ over the high columns met by row
+$i$, because these columns have degree $10$ or $11$. If $s_i\ge5$ this is at most $8$ by (R2); if $s_i\le4$ it
+is at most $2s_i\le 8$. Therefore $162-5|L|\le 8\,(21-|L|)$, that is $|L|\le 2$. Then
+$\sum_{i\in L}e_i^2\ge 6^2/2=18$, and~\eqref{eq:excess} gives $4b\ge \sum_{i\in L}e_i^2+5\cdot 6\ge 48$, so
+$b\ge 12$, contradicting Lemma~\ref{lem:A}.
+\end{proof}
+
+Lemmas~\ref{lem:excess}--\ref{lem:311} and Proposition~\ref{prop:a2} show that $M$ does not exist. This proves
+$z(23,24;3,3)\le 233$, and $z(24,24;3,3)\le\max\{240,233+9\}=242$ follows from~\cite[Proposition~7]{Davies26}.
+The lower bounds are those of~\cite{Davies26}.
+
+\section{An independent check of the case $a=2$}\label{sec:sat}
+
+As a check of Proposition~\ref{prop:a2} that is independent of its counting argument, the case $a=2$ was also
+decided by SAT solving, with machine-checked proofs. Let rows $0,1$ be the $9$-rows, with supports $P_0,P_1\subseteq X$, and
+$U=P_0\cap P_1$. By Lemma~\ref{lem:long} the $b-6$ columns of degree $11$ lie in $U$, and
+Lemma~\ref{lem:basic}(2) applied to rows $0,1$ gives $10|U|+(b-6)\le 2|U|+42$, that is $8|U|\le 48-b$. For
+$b=11$ we have $|U|\ge 18-13=5$ but $8|U|\le 37$, which is impossible. For $b=10$, $|U|\ge4$ and $8|U|\le 38$
+give $|U|=4$. For $b=9$, $3\le|U|\le4$. The high rows have total excess $\sum e_i=6$, and~\eqref{eq:excess}
+leaves the profiles $(1^6)$ for $b=9$ and $(1^6)$, $(2,1^4)$, $(2,2,1,1)$ for $b=10$. In each of the resulting
+five cases all row and column degrees are known and rows $0,1$ are determined up to permuting columns:
+
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+case & $b$ & $|U|$ & long rows & column degrees in $X$\\
+\midrule
+1 & 9 & 3 & six of degree $11$ & three of degree $11$ (in $U$), twelve of $10$\\
+2 & 9 & 4 & six of degree $11$ & three of degree $11$ (in $U$), twelve of $10$\\
+3 & 10 & 4 & six of degree $11$ & four of degree $11$ ($=U$), ten of $10$\\
+4 & 10 & 4 & one of degree $12$, four of degree $11$ & as in case 3\\
+5 & 10 & 4 & two of degree $12$, two of degree $11$ & as in case 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each case is a finite problem: decide whether rows $2,\dots,22$ can be filled in with the prescribed degrees so
+that no three rows share three columns, long rows avoid the $11$-columns (Lemma~\ref{lem:long}) and meet at most
+five columns of $X$ (R1), every $9$-column contains long rows of total excess at most $4$ (T1), and every row
+meeting at least five columns of $X$ satisfies (R2).
+
+The five problems were encoded in conjunctive normal form: one variable per cell of rows $2,\dots,22$; totalizer
+encodings of the row and column degrees; for every triple of rows and every column an auxiliary variable implied
+by the conjunction of the three cells, with at most two of these $24$ variables true; the constraints above; and
+symmetry breaking by ordering lexicographically the rows of equal degree and the columns that have equal degree
+and agree in rows $0,1$ (a matrix that is lexicographically least in its orbit satisfies both orderings). All
+five formulas are unsatisfiable:
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+case & variables & clauses & solving (s) & proof (MB) & checking (s)\\
+\midrule
+1 & 132{,}278 & 476{,}989 & 68 & 18.4 & 28\\
+2 & 132{,}273 & 477{,}057 & 108 & 23.0 & 90\\
+3 & 132{,}281 & 476{,}719 & 33 & 13.4 & 9\\
+4 & 132{,}211 & 476{,}365 & 50 & 14.9 & 9\\
+5 & 132{,}165 & 476{,}083 & 6 & 2.3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The solver is CaDiCaL~2.1.2~\cite{cadical}; it writes DRAT proofs, which were checked by
+\texttt{drat-trim}~\cite{drattrim} (``\texttt{s VERIFIED}'' in all five cases).
+
+\section{Computations and their verification}\label{sec:data}
+
+\begin{itemize}
+\item \emph{Line marking.} The block systems and completion searches of Lemma~\ref{lem:marks} were run with
+Davies's programs \texttt{fives}, \texttt{ten\_points}, \texttt{borders}~\cite{DaviesCode}; the only change is
+the bound on the number of blocks ($22\to25$), needed for the column marks with $23$ blocks. Each of the four
+computations was executed at least twice, the second time with independently written drivers, and the counts of
+block systems agree. As controls, counts published in~\cite{Davies26,DaviesCode} were reproduced ($21$ families of
+at least seven five-blocks on eleven points; $98$ and $338$ block systems in two of Davies's own cases), and the
+completion program recovers the hidden lines of known matrices (Davies's $137$-one $16\times18$ control; a
+circulant $20\times20$ matrix with $180$ ones, for which it also reports that weight $181$ is impossible).
+These searches return ``no completion'' without a machine-checkable certificate.
+\item \emph{The five cases of Section~\ref{sec:sat}.} The encoder was tested before use: it reproduces $z(4,4;3,3)=13$, $z(5,5;3,3)=20$ and $z(6,6;3,3)=26$ (satisfiable at the
+value, unsatisfiable with a checked proof one above, with and without symmetry breaking), it accepts the known
+$230$-one $23\times24$ matrices when their own degrees are prescribed, and it rejects a matrix with a planted
+$3\times3$ all-ones submatrix. The clauses of each constraint family were compared with a direct evaluation of
+the constraint on random assignments. An independently written constraint-programming model (CP-SAT) of
+the same five cases returns ``infeasible'' for all of them. Formulas, proofs and their SHA-256 digests are archived with
+this note.
+\item \emph{Inputs.} The values $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ and Proposition~7 of~\cite{Davies26}
+are taken from~\cite{Davies26} and were not re-derived.
+\end{itemize}
+
+\begin{remark}
+An earlier version of this note (1 December 2026) described the last step as a solver elimination of $456$
+degree patterns without giving the model, and contained incorrect statements about group matrices of order $24$
+and about a formal verification; it should not be cited.
+\end{remark}
+
+\paragraph{Author's role and use of AI systems.} The author initiated and directed this project, set its goals,
+built and supervises the workflow of AI systems in which it was carried out (Claude; Gemini; open models through
+Open Math OS), and is responsible for the content and for the decision to release it. Within that workflow the AI
+systems contributed substantially to the search for the arguments, to writing and running the programs, and to
+drafting the text.
+
+\begin{thebibliography}{9}
+\bibitem{cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks and F.~Pollitt, CaDiCaL 2.0,
+\emph{Computer Aided Verification (CAV 2024)}, LNCS 14681, 133--152.
+\bibitem{Davies26} J.~Davies, Exact square and near-square Zarankiewicz numbers for $K_{3,3}$ through order 23,
+Hexagon preprint \href{https://hexagonmath.org/2611.01224v1}{2611.01224v1}, November 2026.
+\bibitem{DaviesCode} J.~Davies, \texttt{zarankiewicz-numbers}, revision \texttt{b33dcd2},
+\url{https://github.com/jasondavies/zarankiewicz-numbers}.
+\bibitem{drattrim} N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt, DRAT-trim: efficient checking and trimming using
+expressive clausal proofs, \emph{SAT 2014}, LNCS 8561, 422--429.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+17:50:11 T1 projections = 276 (paper: 276) [3.9s]
+17:57:08 T1 border outputs: ['excluded 138', 'excluded 138'] [138, 138] [420.1s]
+17:57:16 T2 raw = 24 filtered = 24 (paper: 24/24) [8.9s]
+17:57:55 T2 border outputs: ['excluded 12', 'excluded 12'] [12, 12] [47.7s]
+17:57:55 DONE total 467.8s
+EXIT 0
