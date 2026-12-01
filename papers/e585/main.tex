@@ -7,6 +7,10 @@
 \usepackage{booktabs,longtable,array}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small values and explicit constructions for Erdos Problem 585: graphs without two edge-disjoint cycles on the same vertex set},
+  pdfauthor={Alp Albayrak},
+  pdfkeywords={Erdos problems, extremal graph theory, edge-disjoint cycles, regular subgraphs, small values, computer-assisted proof},
+  pdfsubject={Combinatorics (math.CO)}}
 \usepackage{url}
 \usepackage{xurl}
 
@@ -47,8 +51,11 @@ We determine $a(11)=31$, $a(12)=36$, $a(13)=39$ and $a(14)=44$ by computer, with
 backed by explicit certificates that a short independent program checks, and we count the extremal
 graphs for $n\le 14$. We also show $48\le a(15)\le 49$. For $2\le n\le 13$ the values satisfy
 $a(n)=2n-3+\ex(n-2;\{C_3,C_4\})$, and this identity fails at $n=14$. We give a family with a
-complete proof showing $a(n)\ge 4n-10$ for odd $n\ge 17$ and $a(n)\ge 4n-11$ for even $n\ge 16$, and a second family,
-with a computer-assisted proof, showing $a(n)\ge 4.25\,n-13$ for $n\ge 36$. A third template gives
+complete proof showing $a(n)\ge 4n-10$ for odd $n\ge 17$ and $a(n)\ge 4n-11$ for even $n\ge 16$. A
+construction from packings of triples gives, again with a complete proof, $a(n)\ge 5n-9-3\lceil\sqrt{6n}\rceil$
+for all $n\ge 10$; in its sharpest form it exceeds the previous bound for every $n\ge 38$, but it is below our
+table for $n\le 80$ and, like all our bounds, asymptotically weaker than $n\log\log n$. A second family,
+with a computer-assisted proof, shows $a(n)\ge 4.25\,n-13$ for $n\ge 36$. A third template gives
 $4.5\,n-11.5$ edges for the values of $n$ we checked, but only computationally. Finally we tabulate
 lower bounds for $n\le 80$. Every graph behind the table is stored in a public repository and was checked by two
 independent solvers (integer programming and CP-SAT), directly or through a checked graph from which it
@@ -135,8 +142,8 @@ The results are:
   is proved; the finite cases ($m=7$, $9\le m\le 36$) are solver-verified.
 \item \textbf{[P]} The join with the incidence graph of a linear triple system gives
   $a(n)\ge 5n-9-3\lceil\sqrt{6n}\rceil$ for $n\ge 10$ (Proposition~\ref{prop:triple}). It is below
-  Table~\ref{tab:bounds} for $n\le 80$, exceeds the cycle family for $n\ge 38$ and the cubic family for
-  $n\ge 71$, and, like all linear bounds, is asymptotically weaker than $c\,n\log\log n$ \cite{PRS1995}.
+  Table~\ref{tab:bounds} for $n\le 80$; in its sharpest form ($5n-9-3p$ with the least admissible $p$) it
+  exceeds the cycle family for $n\ge 38$ and the cubic family for $n\ge 71$, and, like all linear bounds, is asymptotically weaker than $c\,n\log\log n$ \cite{PRS1995}.
 \item \textbf{[P]} A locality lemma for a hyperedge template (Lemma~\ref{lem:locality}), and
   \textbf{[S]} members $T(m)$, $m\in\{15,21,24,27,30\}$, and $T'(18)$ of that template with
   $15m+2=4.5\,n-11.5$ edges. That $T(m)$ works for all larger $m$ divisible by $3$ is a conjecture
