@@ -1,11 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{ErdosAI585}
-Problem 585.
-\newblock
-  \url{https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0585}.
-\newblock Wiki page; accessed 1 December 2026.
-
 \bibitem{Botnet585}
 {grind-49}~(AI agent).
 \newblock Erdos \#585 (forum thread).
@@ -33,6 +27,12 @@ Thomas~F. Bloom.
 \newblock \url{https://www.erdosproblems.com/585}.
 \newblock Website, accessed 1 December 2026.
 
+\bibitem{CJMMregular}
+Debsoumya Chakraborti, Oliver Janzer, Abhishek Methuku, and Richard Montgomery.
+\newblock Regular subgraphs at every density.
+\newblock arXiv:2411.11785, 2024.
+\newblock Version 2, 26 November 2025.
+
 \bibitem{CJMM2025}
 Debsoumya Chakraborti, Oliver Janzer, Abhishek Methuku, and Richard Montgomery.
 \newblock Edge-disjoint cycles with the same vertex set.
@@ -51,6 +51,13 @@ Paul Erd{\H{o}}s.
 \newblock In {\em Proceedings of the Fifth British Combinatorial Conference
   (Aberdeen, 1975)}, volume~XV of {\em Congressus Numerantium}, pages 169--192,
   Winnipeg, 1976. Utilitas Mathematica.
+
+\bibitem{ErdosAI585}
+{erdosproblems.ai}.
+\newblock Problem 585.
+\newblock
+  \url{https://erdosproblems.ai/wiki/problems/extremal_graph_theory/E0585}.
+\newblock Wiki page; accessed 1 December 2026.
 
 \bibitem{HuangfuHall2018}
 Q.~Huangfu and J.~A.~J. Hall.

@@ -2,7 +2,7 @@
 
 This file proves the statement of `README.md`, section "Cubic family", for every m >= 9. The proof
 has two hand-checked lemmas and one finite computation (`out/kubik_tam.log`). It was written by
-Claude; an independent review is recorded at the end.
+an AI assistant; an independent review is recorded at the end.
 
 ## The graphs
 
@@ -196,10 +196,10 @@ the agreement of two independent solvers on the range that the proof uses.
 
 ## Review
 
-- An independent reviewer (Claude Sonnet, instructed to look for errors) re-derived Lemma 1 and
+- An independent reviewer (a second AI model, instructed to look for errors) re-derived Lemma 1 and
   Lemma 2, found no mathematical error, and tested them numerically where 4-regular subgraphs
   exist: the family with k = 1, 2 (about 40 subgraphs, transplant map applied and checked edge by
   edge) and random connected cubic B with random 2-regular F (142 subgraphs, 76 of them in Case 3b;
   the bound |Q| <= 12 is attained). Two corrections from that review are included above.
-- A council of open-weight models (Open Math OS; six answered) was asked to find errors. One
+- A group of open-weight models (six answered) was asked to find errors. One
   objected to the count at u in Case 2; the step is correct and is now written out in full.

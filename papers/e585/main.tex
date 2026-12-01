@@ -1,5 +1,5 @@
 \documentclass[11pt]{article}
-\usepackage[a4paper,hmargin=2.3cm,vmargin=2.1cm]{geometry}
+\usepackage[a4paper,hmargin=2.2cm,vmargin=1.9cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -63,13 +63,14 @@ All graphs are finite and simple. Following Erd\H{o}s \cite[Problem~29]{Erdos197
 not contain two edge-disjoint cycles with the same vertex set. We call such a graph \emph{good}.
 
 \paragraph{Known results.} Pyber, R\"odl and Szemer\'edi \cite{PRS1995} constructed $n$-vertex
-graphs with $\Omega(n\log\log n)$ edges and no $4$-regular subgraph. As observed there, and as
-explained in \cite{CJMM2025}, such graphs are good, so $a(n)=\Omega(n\log\log n)$. Chakraborti,
+graphs with $\Omega(n\log\log n)$ edges and no $4$-regular subgraph. As explained in
+\cite{CJMM2025}, such graphs are good, so $a(n)=\Omega(n\log\log n)$. Chakraborti,
 Janzer, Methuku and Montgomery \cite{CJMM2025} proved that there is a constant $t$ such that for
 every $k\ge 2$ every $n$-vertex graph with at least $c(k)\,n(\log n)^t$ edges contains $k$ pairwise
 edge-disjoint cycles on the same vertex set; in particular $a(n)\le n(\log n)^{O(1)}$. For the related
 Erd\H{o}s--Sauer problem on $k$-regular subgraphs the order $n\log\log n$ is now known to be correct
-\cite{JanzerSudakov2023}; whether the same holds for $a(n)$ is open \cite{CJMM2025}.
+\cite{JanzerSudakov2023}, and the dependence on $k$ has since been studied in \cite{CJMMregular}; whether the
+order $n\log\log n$ is correct for $a(n)$ is open \cite{CJMM2025}.
 
 \paragraph{Previously reported small values.} The values
 \[
@@ -102,13 +103,19 @@ database \cite{Issue563}. The terms $a(1),\dots,a(14)$ have been submitted to th
 (under review at the time of writing).
 
 \paragraph{What this note contributes.} The contribution is confined to small $n$ and to explicit
-constructions; none of it improves the asymptotic bounds above. We use four labels.
+constructions; none of it improves the asymptotic bounds above. Since $a(n)=\Omega(n\log\log n)$, every
+linear lower bound in this note is asymptotically weaker than the known one; its interest is in the range
+of small and moderate $n$ that we can compute or tabulate. We use four labels.
 \begin{itemize}[leftmargin=2.2em]
 \item[\textbf{[P]}] \emph{Proved}: a complete proof is given in this note and uses no computer.
 \item[\textbf{[C]}] \emph{Computer-certified}: an exact value whose upper bound rests on an exhaustive
   computer enumeration in which every rejected graph carries an explicit certificate (two
   edge-disjoint cycles on a common vertex set) checked by an independent program, and whose lower
-  bound rests on an explicit graph.
+  bound rests on an explicit graph. ``Bad'' verdicts carry certificates; ``good'' verdicts (no two
+  edge-disjoint cycles on a common vertex set) do not. So the counts $c(n)$ of extremal graphs, and
+  the lower bound for $n=14$, rest on the exhaustive search of the checker; they were re-checked by a
+  second, independently written exhaustive checker (and, where stated, by solvers), but they are not
+  certified.
 \item[\textbf{[S]}] \emph{Solver-verified}: a statement of the form ``this explicit graph has no
   nonempty $4$-regular subgraph'' that rests on two independent solvers (a mixed-integer programming
   solver and a CP-SAT solver) both reporting infeasibility. Solvers give no certificate of infeasibility.
@@ -127,7 +134,9 @@ The results are:
   $a(n)\ge 4.25\,n-13$ for $n\ge 36$ (Theorem~\ref{thm:cubic}). The reduction to finitely many cases
   is proved; the finite cases ($m=7$, $9\le m\le 36$) are solver-verified.
 \item \textbf{[P]} The join with the incidence graph of a linear triple system gives
-  $a(n)\ge 5n-O(\sqrt n)$ (Proposition~\ref{prop:triple}); this is of interest only for moderate $n$.
+  $a(n)\ge 5n-9-3\lceil\sqrt{6n}\rceil$ for $n\ge 10$ (Proposition~\ref{prop:triple}). It is below
+  Table~\ref{tab:bounds} for $n\le 80$, exceeds the cycle family for $n\ge 38$ and the cubic family for
+  $n\ge 71$, and, like all linear bounds, is asymptotically weaker than $c\,n\log\log n$ \cite{PRS1995}.
 \item \textbf{[P]} A locality lemma for a hyperedge template (Lemma~\ref{lem:locality}), and
   \textbf{[S]} members $T(m)$, $m\in\{15,21,24,27,30\}$, and $T'(18)$ of that template with
   $15m+2=4.5\,n-11.5$ edges. That $T(m)$ works for all larger $m$ divisible by $3$ is a conjecture
@@ -279,7 +288,11 @@ degree $4$ or $5$; both are recorded in \cite{Repo}.
 \paragraph{Lower bounds.} The extremal graphs for $n\le 14$ are stored in \cite{Repo}. For $2\le n\le 13$
 one of them is the join $K_2\vee H$ of Lemma~\ref{lem:join} below, so these lower bounds are proved
 by hand. For $n=14$ the three extremal graphs were accepted by the cycle-pair checker, and both solvers
-report that they have no nonempty $4$-regular subgraph \textbf{[S]}.
+report that they have no nonempty $4$-regular subgraph \textbf{[S]}. The ``good'' verdicts behind
+$c(11)=8$, $c(13)=164$ and $c(14)=3$ carry no certificate; all $8+164+3$ graphs were independently
+re-checked, and found good, by a second exhaustive checker written separately from \texttt{e585.c}
+(\path{papers/e585/scripts/second_checker.c}; it enumerates all Hamiltonian cycles of each admissible
+vertex set as edge masks and looks for a disjoint pair).
 
 \begin{remark}\label{rem:r}
 Both solvers report no nonempty $4$-regular subgraph in each of the $45$ stored extremal graphs for
@@ -391,7 +404,9 @@ $\{u_1,u_2,w,b,a_1,a_2,a_3\}$ take $wa_i,u_1a_i,u_2a_i,ba_i$ ($i=1,2,3$), $u_1w$
 $a,a',b,b'$ and the edges $ab,ab',a'b,a'b'$.
 \end{proof}
 
-By (N2), in $G(B,F)$ the graph $F$ must have maximum degree at most $2$, so $|E(F)|\le|V(B)|$.
+In each case the $4$-regular subgraph exhibited is itself the union of two edge-disjoint Hamiltonian
+cycles (checked by \path{scripts/necessary_configs.py}), so $G(B;\mathcal N)$ is not even good.
+By (N2), in a good graph $G(B,F)$ the graph $F$ has maximum degree at most $2$, so $|E(F)|\le|V(B)|$.
 
 \subsection{The cycle family}
 Let $b\ge 7$, let $C_b$ be the cycle $b_0b_1\cdots b_{b-1}$ (indices mod $b$) and $C_b(3)$ the graph of
@@ -492,8 +507,8 @@ The edge counts: with $F=C_b(3)$, $n=2b+3$ and $e=8b+2=4n-10$; with one chord re
 $e=8b-3=4n-11$.
 \end{proof}
 
-For $b=5$ the statement fails, and for $b=6$ the graphs are good but $3$ edges short of the pattern
-\cite{Repo}. Cases 1 and 2 use neither $F\subseteq C_b(3)$ nor $\Delta(F)\le 2$.
+For $b=5$ the statement fails. For $b=6$, $C_6(3)$ is a perfect matching, and the graph with $F=C_6(3)$
+($n=12$, $35=4n-13$ edges) has no $4$-regular subgraph \cite{Repo} but is below the pattern. Cases 1 and 2 use neither $F\subseteq C_b(3)$ nor $\Delta(F)\le 2$.
 
 \subsection{The cubic family}
 Let $m\ge 7$ and let $B=\GP(m,2)$ be the generalised Petersen graph \cite{Watkins1969} with outer
@@ -585,7 +600,8 @@ exceed $8.5|V(B)|+2$ edges, which is what the cubic family attains.
 Let $H$ be a bipartite graph with parts $P,L$, without $4$-cycles, in which every vertex of $L$ has
 degree at most $3$ (the incidence graph of a linear hypergraph with edges of size at most $3$). Then
 $K_2\vee H$ has no nonempty $4$-regular subgraph. Consequently, if a linear triple system on $p$
-points has $\ell$ triples, then $a(p+\ell+2)\ge r(p+\ell+2)\ge 2p+5\ell+1$, and $a(n)\ge 5n-O(\sqrt n)$.
+points has $\ell$ triples, then $a(p+\ell+2)\ge r(p+\ell+2)\ge 2p+5\ell+1$, and
+$a(n)\ge r(n)\ge 5n-9-3\lceil\sqrt{6n}\rceil$ for $n\ge 10$.
 \end{proposition}
 
 \begin{proof}
@@ -602,14 +618,20 @@ $\pi=0$, whence $\rho\le 4-2\alpha$. (5) If $\alpha=2$: $\rho=0$, so every $x\in
 both points, and there is at most one such $x$; then $|S|\le 5$, $U=K_5$, and two points would be
 adjacent. If $\alpha=1$: $\beta=\rho\le 2$, $|S|\le 5$, $U=K_5$, and two vertices of $L$ would be
 adjacent. If $\alpha=0$: $\mu=0$, so $\beta\le j\le 2$ and $|S|\le 4$. The edge count of the join is
-$1+2(p+\ell)+3\ell$. For the last claim take the least $p$ whose packing number $D(p)$ (maximum number
-of pairwise edge-disjoint triangles of $K_p$, OEIS A001839) satisfies $D(p)\ge n-2-p$; then
-$p=O(\sqrt n)$ and $a(n)\ge 5n-9-3p$.
+$1+2(p+\ell)+3\ell$. For the last claim let $D(p)$ be the packing number (maximum number of pairwise
+edge-disjoint triangles of $K_p$), $D(p)=\lfloor\frac p3\lfloor\frac{p-1}2\rfloor\rfloor-[p\equiv 5\bmod 6]$
+(OEIS A001839). Put $p=\lceil\sqrt{6n}\rceil$, so $6n\le p^2$, and $p\le n-2$ for $n\ge 10$. Since
+$\lfloor (p-1)/2\rfloor\ge (p-2)/2$, we get $D(p)>p(p-2)/6-2=p^2/6-p/3-2\ge n-2-p$. Taking $\ell=n-2-p$
+of the triples of a maximum packing (a subfamily of a linear system is linear) gives
+$2p+5(n-2-p)+1=5n-9-3p$ edges.
 \end{proof}
 
 For example, the Steiner triple systems on $13$ and $19$ points give $a(41)\ge 157$ and
-$a(78)\ge 324$; both are below Table~\ref{tab:bounds}. For large $n$ the bound $c\,n\log\log n$ of
-\cite{PRS1995} is larger.
+$a(78)\ge 324$; both are below Table~\ref{tab:bounds}. With the least admissible $p$ instead of
+$\lceil\sqrt{6n}\rceil$, the bound $5n-9-3p$ exceeds $4n-10$ (odd $n$) and $4n-11$ (even $n$) for every
+$n\ge 38$, $4.25\,n-13$ for every $n\ge 71$ and $4.5\,n-11.5$ for every $n\ge 182$
+(\path{scripts/triple_bounds.py}, checked up to $2\cdot10^5$, beyond which it follows from the explicit form).
+For large $n$ the bound $c\,n\log\log n$ of \cite{PRS1995} is larger.
 
 \subsection{A hyperedge template}\label{sec:hyper}
 Now let $B=\GP(m,2)$ and let the sets $N(a)$ have three (or four) elements.
@@ -680,16 +702,18 @@ Lemma~\ref{lem:basic}(c),(d): deleting a vertex of minimum degree, and adding a 
 Rows obtained in this way are marked $^*$; their witnesses are written to \texttt{data/table.csv}.
 For every row, the vertex and edge counts are read from the decoded graph6 string; no number was
 typed by hand. For $n\le 14$ the value is exact (Theorem~\ref{thm:exact}). The column $P(n)$ is the
-best lower bound given by the hand-proved results alone (Corollary~\ref{cor:join} for $n\le 16$,
-Theorem~\ref{thm:cycle} for $n\ge 16$, and Lemma~\ref{lem:basic}(d)); for $n\le 13$ it equals $a(n)$.
+maximum of the bounds given by the hand-proved results (Corollary~\ref{cor:join} for $n\le 16$,
+Theorem~\ref{thm:cycle} for $n\ge 16$, Proposition~\ref{prop:triple} with a maximum packing of triples,
+that is $\max_p\,(2p+5\min(D(p),n-2-p)+1)$), closed under Lemma~\ref{lem:basic}(d); for $n\le 13$ it
+equals $a(n)$. It is computed by \path{make_table.py} from these formulas.
 
 While preparing this note we checked, for every base row, that the witness is isomorphic to a graph
 in the file named in the last column (directory \rep\texttt{/tanik/} of \cite{Repo}; ``CSV'' means that
 the graph6 string is stored only in the data files of the note), and we ran both solvers directly on the
 witnesses of all rows $n\le 50$ of \texttt{data/lower\_bounds.csv}. Every other witness is obtained from
 a solver-checked graph by the operations of Lemma~\ref{lem:basic}(c),(d): the rows
-$51\le n\le 80$ are $T(15)$, $T'(18)$, $T(21)$, $T(24)$ with vertices $a$ deleted or with vertices of
-degree $3$ added, as confirmed by \texttt{scripts/check\_derivations.py}, and we ran both solvers on these four
+$51\le n\le 80$ are $T(15)$, $T'(18)$, $T(21)$, $T(24)$ with vertices deleted (vertices $a$, or a vertex of
+minimum degree) or with vertices of degree $3$ added, as confirmed by \texttt{scripts/check\_derivations.py}, and we ran both solvers on these four
 base graphs; the derived rows are produced from their parents by \texttt{make\_table.py}. So every entry
 with $n\ge 15$ is a solver-verified lower bound \textbf{[S]}, and none of them is known to be exact.
 
@@ -704,8 +728,8 @@ have not been checked with the second solver and are not used in Table~\ref{tab:
 {\footnotesize\renewcommand{\arraystretch}{0.84}
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{r r r l l}
-\caption{Lower bounds for $a(n)$ (and $r(n)$), $n\le 80$. Exact values for $n\le 14$. $P(n)$: best
-bound proved by hand in this note. $^*$: derived row (deletion of a minimum-degree vertex of the
+\caption{Lower bounds for $a(n)$ (and $r(n)$), $n\le 80$. Exact values for $n\le 14$. $P(n)$: bound
+from Corollary~\ref{cor:join}, Theorem~\ref{thm:cycle}, Proposition~\ref{prop:triple} and Lemma~\ref{lem:basic}(d). $^*$: derived row (deletion of a minimum-degree vertex of the
 next row, or a degree-$3$ vertex added to the previous row).}\label{tab:bounds}\\
 \toprule
 $n$ & $a(n)$ & $P(n)$ & witness obtained from & witness file\\
@@ -722,6 +746,8 @@ $n$ & $a(n)$ & $P(n)$ & witness obtained from & witness file\\
 }
 
 \section{Open questions}\label{sec:open}
+We repeat that the linear lower bounds of this note are asymptotically weaker than the bound
+$\Omega(n\log\log n)$ of \cite{PRS1995}; their interest is for small and moderate $n$.
 \begin{enumerate}[leftmargin=1.6em]
 \item Is $a(15)=48$ or $49$? By Proposition~\ref{prop:a15}, a $49$-edge good graph would have minimum
   degree $6$.
@@ -746,8 +772,8 @@ after \texttt{gcc -O3 -o e585 e585.c}):
 \item \path{a14_merdiven/yontem_c_colab.sh} with the thresholds of Section~\ref{sec:exact}: the
   ladder (several CPU hours).
 \item \path{python3 papers/e585/scripts/make_table.py}: Table~\ref{tab:bounds};
-  \path{python3 papers/e585/scripts/verify_witnesses.py --csv papers/e585/data/table.csv}:
-  re-verification of witnesses with both solvers;
+  \path{python3 papers/e585/scripts/verify_witnesses.py --csv papers/e585/data/lower_bounds.csv --nmax 50}:
+  re-verification of witnesses with both solvers (the run in \path{logs/});
   \path{python3 papers/e585/scripts/check_derivations.py}: how the witnesses for $n\ge 41$ descend
   from a few base graphs; \path{python3 papers/e585/scripts/families.py}:
   independent reconstruction of the families and comparison with the stored witnesses.
@@ -773,8 +799,10 @@ simulated annealing and constraint solving against a table of current records), 
 constructions and proof sketches, to write the verification code, and to draft this note. The cycle
 family and a sketch of its proof were first proposed by an agent; the merging idea of
 Section~\ref{sec:hyper} came from a model's answer. Every computational result was re-checked by
-independent programs as described above, and every proof in this note was checked line by line. The
-author takes full responsibility for the content.
+independent programs as described above. The proofs were written with AI agents and re-checked
+independently, line by line, by AI agents working in a separate context, including a referee pass that
+also re-ran the computations with its own code; no proof has been checked by an independent human
+referee. The author takes full responsibility for the content.
 
 \paragraph{Acknowledgements.} The previously reported values are due to the working report
 \cite{WhiteReport585}. The problem collection is maintained by Thomas Bloom \cite{Bloom585}.

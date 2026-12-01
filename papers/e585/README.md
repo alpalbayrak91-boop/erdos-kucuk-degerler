@@ -27,6 +27,10 @@ Status: preprint draft, not peer reviewed.
 - `scripts/families.py`: independent re-implementation of the cycle, cubic and hyperedge families from the
   definitions in the note; checks vertex and edge counts and the conditions (N0)-(N3), and compares with the
   stored witnesses.
+- `scripts/triple_bounds.py`: arithmetic of Proposition 5.6 (thresholds, explicit form of the bound).
+- `scripts/necessary_configs.py`: the configurations (N0)-(N3) are 4-regular and split into two edge-disjoint
+  Hamiltonian cycles.
+- `scripts/second_checker.c`: a second exhaustive checker, written independently of `e585.c` (n <= 16).
 - `logs/`: outputs of the checks run while preparing the note.
 
 ## Reproduce
@@ -37,7 +41,10 @@ From the repository root (needs nauty, Python 3 with scipy and ortools, a LaTeX 
 python3 papers/e585/scripts/make_table.py
 python3 papers/e585/scripts/families.py
 python3 papers/e585/scripts/check_derivations.py
-python3 papers/e585/scripts/verify_witnesses.py --csv papers/e585/data/table.csv --nmax 50   # minutes per graph for n > 45
+python3 papers/e585/scripts/verify_witnesses.py --csv papers/e585/data/lower_bounds.csv --nmax 50   # minutes per graph for n > 45
+python3 papers/e585/scripts/triple_bounds.py
+python3 papers/e585/scripts/necessary_configs.py
+gcc -O2 -o second_checker papers/e585/scripts/second_checker.c && ./second_checker -s < graphs.g6
 cd papers/e585 && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
@@ -46,5 +53,6 @@ sections "Methods" and "a(14) = 44").
 
 ## Use of AI tools
 
-AI assistants and agents based on large language models were used for searches, code and drafting. All results
-were checked with independent programs; responsibility lies with the author.
+AI assistants and agents based on large language models were used for searches, code, proofs and drafting. All
+computational results were checked with independent programs, and the proofs were re-checked by AI agents in a
+separate context; no independent human referee has checked them yet. Responsibility lies with the author.

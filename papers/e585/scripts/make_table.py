@@ -61,20 +61,38 @@ def add_degree3(n, edges):
 A006856 = [0, 0, 1, 2, 3, 5, 6, 8, 10, 12, 15, 16, 18, 21, 23]
 
 
+# A001839(p), p = 0..40: packing numbers D(p), the maximum number of triples on p points pairwise
+# sharing at most one point (OEIS b-file; D(0) = 0).
+A001839 = [0, 0, 0, 1, 1, 2, 4, 7, 8, 12, 13, 17, 20, 26, 28, 35, 37, 44, 48, 57, 60, 70, 73, 83, 88,
+           100, 104, 117, 121, 134, 140, 155, 160, 176, 181, 197, 204, 222, 228, 247, 253]
+
+
+def triple_bound(n):
+    """Proposition 5.6 with a maximum packing: max over p of 2p + 5l + 1, l = min(D(p), n - 2 - p) >= 0."""
+    best = 0
+    for p in range(0, min(n - 2, len(A001839) - 1) + 1):
+        l = min(A001839[p], n - 2 - p)
+        if l >= 0:
+            best = max(best, 2 * p + 5 * l + 1)
+    return best
+
+
 def proved(n):
-    """Best lower bound given by the hand-proved constructions of the note (no solver):
-    the join K_2 v H (Lemma 4.2; H extremal of girth >= 5 on n - 2 <= 14 vertices),
-    the cycle family (Theorem 5.2: 4n - 10 for odd n >= 17, 4n - 11 for even n >= 16),
-    closed under adding a vertex of degree 3."""
+    """P(n): the maximum of the bounds of the hand-proved results of the note, namely
+    Corollary 4.2 (join K_2 v H, n <= 16), Theorem 5.2 (cycle family: 4n - 10 for odd n >= 17,
+    4n - 11 for even n >= 16) and Proposition 5.6 (join with a maximum triple packing),
+    closed under Lemma 2.1(d) (adding a vertex of degree 3)."""
     best = {}
     for k in range(1, n + 1):
         v = 0
-        if k <= 16:
-            v = 2 * k - 3 + A006856[k - 2] if k >= 2 else 0
+        if 2 <= k <= 16:
+            v = 2 * k - 3 + A006856[k - 2]
         if k >= 16:
             v = max(v, 4 * k - 10 if k % 2 else 4 * k - 11)
         if k >= 2:
-            v = max(v, best[k - 1] + 3 if k - 1 >= 3 else 0)
+            v = max(v, triple_bound(k))
+        if k >= 4:
+            v = max(v, best[k - 1] + 3)
         best[k] = v
     return best[n]
 

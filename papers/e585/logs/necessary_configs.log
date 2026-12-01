@@ -1,0 +1,4 @@
+N0 vertices 5 edges 10 4-regular True two edge-disjoint Hamiltonian cycles: (('u1', 'a', 'u2', 'b', "b'"), ('u1', 'b', 'a', "b'", 'u2'))
+N1 vertices 6 edges 12 4-regular True two edge-disjoint Hamiltonian cycles: (('u1', 'a', 'u2', 'b', 'c', "b'"), ('u1', 'b', 'a', "b'", 'u2', 'c'))
+N2 vertices 7 edges 14 4-regular True two edge-disjoint Hamiltonian cycles: (('u1', 'a1', 'u2', 'b', 'a2', 'w', 'a3'), ('u1', 'a2', 'u2', 'a3', 'b', 'a1', 'w'))
+N3 vertices 6 edges 12 4-regular True two edge-disjoint Hamiltonian cycles: (('u1', 'a', 'u2', 'b', "a'", "b'"), ('u1', "a'", 'u2', "b'", 'a', 'b'))

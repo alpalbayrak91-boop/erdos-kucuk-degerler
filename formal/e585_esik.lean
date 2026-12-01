@@ -6,7 +6,7 @@ n vertices with e edges has a vertex of degree at most floor(2e/n), whose deleti
 edges. `thr_mono` and `step` show that e - floor(2e/n) is monotone in e, and `table_check` checks the thirteen
 threshold inequalities t_{n-1} <= t_n - floor(2 t_n / n) for n = 2..14 used by the ladder.
 
-Provenance: proof written by Kimi K3.1 Pro through Open Math OS (AlpLab Formal Math team, 28 Nov 2026); the only
+Provenance: proof written by an AI model (28 Nov 2026); the only
 edit is the removal of the obsolete line `import Mathlib.Tactic.Omega` (omega is a core tactic).
 Checked: `lake env lean --trust=0 formal/e585_esik.lean`, Lean 4.37.0-rc1, Mathlib 6ebcce37, exit code 0;
 axioms: thr_mono [propext, Classical.choice, Quot.sound], table_check [propext, Classical.choice],

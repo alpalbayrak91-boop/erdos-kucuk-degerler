@@ -1,4 +1,4 @@
-"""Erdos 585 a(14) sertifikali merdiven (Fable tasarimi, 28 Kas). CPU calisma zamani."""
+"""Erdos 585 a(14) sertifikali merdiven (28 Kas). CPU calisma zamani."""
 import os
 import pathlib
 import shutil
