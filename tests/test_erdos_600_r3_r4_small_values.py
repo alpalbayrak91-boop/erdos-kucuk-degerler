@@ -16,6 +16,7 @@ from erdos_600_r3_r4_small_values import (
     EXACT_E_R9,
     EXACT_E_R10,
     EXACT_E_R11,
+    EXACT_E_R12,
     WITNESS_EDGES_R3,
     WITNESS_EDGES_R4,
     WITNESS_EDGES_R5,
@@ -25,11 +26,14 @@ from erdos_600_r3_r4_small_values import (
     WITNESS_EDGES_R9,
     WITNESS_EDGES_R10,
     WITNESS_EDGES_R11,
+    WITNESS_EDGES_R12,
     closed_neighborhood_partition_upper_bound,
     double_counting_upper_bounds,
     diagonal_s3_exact_formula,
     diagonal_s4_mod3_exact_formula,
     diagonal_s5_exact_formula,
+    diagonal_s6_mod4_exact_formula,
+    diagonal_s7_exact_formula,
     lateral_inhibition_triad_cap_audit,
     verify_erdos600_witness,
 )
@@ -92,13 +96,15 @@ def test_erdos600_r7_exact_3_to_16_and_n15_plateau() -> None:
 
 def test_erdos600_r8_exact_3_to_20_and_closed_neighborhood_partition() -> None:
     seq8 = [verify_erdos600_witness(n, WITNESS_EDGES_R8[n], r=8)["implied_e_lower_bound"] for n in range(3, 21)]
-    assert seq8 == [4, 7, 11, 16, 22, 29, 37, 41, 49, 56, 64, 72, 79, 89, 98, 109, 121, 134]
+    assert seq8 == [4, 7, 11, 16, 22, 29, 37, 41, 49, 56, 64, 72, 80, 89, 98, 109, 121, 134]
     assert [EXACT_E_R8[n] for n in range(3, 21)] == seq8
     assert EXACT_E_R8[10] == EXACT_E_R7[10] == 41
     for n in (3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 20):
         assert closed_neighborhood_partition_upper_bound(n, r=8)["partition_e_ub"] == EXACT_E_R8[n]
     c12_r8 = verify_erdos600_witness(12, WITNESS_EDGES_R8[12], r=8)
     assert c12_r8["m"] == 55 and c12_r8["book_histogram"] == {6: 28, 7: 27}
+    c15_r8 = verify_erdos600_witness(15, WITNESS_EDGES_R8[15], r=8)
+    assert c15_r8["m"] == 79 and c15_r8["implied_e_lower_bound"] == 80
     c18_r8 = verify_erdos600_witness(18, WITNESS_EDGES_R8[18], r=8)
     assert c18_r8["m"] == 108 and c18_r8["book_histogram"] == {6: 108}
     c19_r8 = verify_erdos600_witness(19, WITNESS_EDGES_R8[19], r=8)
@@ -138,15 +144,14 @@ def test_invalid_inputs_and_zero_chr36() -> None:
     for p in (ROOT_DIR / "erdos_600_r3_r4_small_values.py", Path(__file__).resolve()):
         assert chr(36) not in p.read_text(encoding="utf-8")
 
+
 def test_erdos600_r10_exact_3_to_18_and_symmetric_turan_breaking() -> None:
     seq10 = [verify_erdos600_witness(n, WITNESS_EDGES_R10[n], r=10)["implied_e_lower_bound"] for n in range(3, 19)]
     assert seq10 == [4, 7, 11, 16, 22, 29, 37, 46, 56, 61, 71, 79, 91, 98, 109, 119]
     assert [EXACT_E_R10[n] for n in range(3, 19)] == seq10
-    # r-insensitivity plateau at n=12: e(12, 10) == e(12, 9) == 61
     assert EXACT_E_R10[12] == EXACT_E_R9[12] == 61
     for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 16):
         assert closed_neighborhood_partition_upper_bound(n, r=10)["partition_e_ub"] == EXACT_E_R10[n]
-    # At n=16, r=10: M(16, 10) = 97 strictly beats symmetric Turan T(16, 4) = K_{4,4,4,4} (96 edges)!
     c16_r10 = verify_erdos600_witness(16, WITNESS_EDGES_R10[16], r=10)
     assert c16_r10["m"] == 97 > 96 and c16_r10["implied_e_lower_bound"] == 98
     c18_r10 = verify_erdos600_witness(18, WITNESS_EDGES_R10[18], r=10)
@@ -158,18 +163,14 @@ def test_diagonal_s3_s4_closed_forms_and_lateral_inhibition_operator() -> None:
         3: EXACT_E_R3, 4: EXACT_E_R4, 5: EXACT_E_R5, 6: EXACT_E_R6,
         7: EXACT_E_R7, 8: EXACT_E_R8, 9: EXACT_E_R9, 10: EXACT_E_R10,
     }
-    # Universal s=3 (r = n - 4) closed form across all r=3..10 (n=7..14)
     for r in range(3, 11):
         n = r + 4
         assert exact_tables[r][n] == diagonal_s3_exact_formula(n)
-    # Universal s=4 (r = n - 5) Mod-3 periodic closed form across all r=3..10 (n=8..15)
     for r in range(3, 11):
         n = r + 5
         assert exact_tables[r][n] == diagonal_s4_mod3_exact_formula(n)
-    # Non-monotonicity of m(n, s=4) = C(n,2) - (e(n,n-5)-1) across n=10,11,12,13,14,15: 12,13,12,15,16,15
     mh_s4 = [n * (n - 1) // 2 - (diagonal_s4_mod3_exact_formula(n) - 1) for n in range(10, 16)]
     assert mh_s4 == [12, 13, 12, 15, 16, 15]
-    # Lateral-inhibition triad-amplification cap audit at n=16, max_triad_gain=9 (r=10)
     g16_set = set(WITNESS_EDGES_R10[16])
     h16_edges = [(i, j) for i in range(16) for j in range(i + 1, 16) if (i, j) not in g16_set]
     aud = lateral_inhibition_triad_cap_audit(16, h16_edges, max_triad_gain=9)
@@ -197,6 +198,30 @@ def test_erdos600_r11_exact_3_to_20_and_diagonal_s5_universal_law() -> None:
         assert exact_tables[r][r + 4] == diagonal_s3_exact_formula(r + 4)
         assert exact_tables[r][r + 5] == diagonal_s4_mod3_exact_formula(r + 5)
         assert exact_tables[r][r + 6] == diagonal_s5_exact_formula(r + 6)
+
+
+def test_erdos600_r12_exact_3_to_20_and_diagonal_s6_s7_universal_laws() -> None:
+    seq12 = [verify_erdos600_witness(n, WITNESS_EDGES_R12[n], r=12)["implied_e_lower_bound"] for n in range(3, 21)]
+    assert seq12 == [4, 7, 11, 16, 22, 29, 37, 46, 56, 67, 79, 85, 97, 106, 118, 128, 140, 153]
+    assert [EXACT_E_R12[n] for n in range(3, 21)] == seq12
+    assert EXACT_E_R12[14] == EXACT_E_R11[14] == 85
+    for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20):
+        assert closed_neighborhood_partition_upper_bound(n, r=12)["partition_e_ub"] == EXACT_E_R12[n]
+    c19_r12 = verify_erdos600_witness(19, WITNESS_EDGES_R12[19], r=12)
+    assert c19_r12["m"] == 139 and c19_r12["implied_e_lower_bound"] == 140
+    c20_r12 = verify_erdos600_witness(20, WITNESS_EDGES_R12[20], r=12)
+    assert c20_r12["m"] == 152 > 150 and c20_r12["book_histogram"] == {10: 16, 11: 136}
+    exact_tables = {
+        3: EXACT_E_R3, 4: EXACT_E_R4, 5: EXACT_E_R5, 6: EXACT_E_R6,
+        7: EXACT_E_R7, 8: EXACT_E_R8, 9: EXACT_E_R9, 10: EXACT_E_R10,
+        11: EXACT_E_R11, 12: EXACT_E_R12,
+    }
+    for r in range(3, 13):
+        assert exact_tables[r][r + 4] == diagonal_s3_exact_formula(r + 4)
+        assert exact_tables[r][r + 5] == diagonal_s4_mod3_exact_formula(r + 5)
+        assert exact_tables[r][r + 6] == diagonal_s5_exact_formula(r + 6)
+        assert exact_tables[r][r + 7] == diagonal_s6_mod4_exact_formula(r + 7)
+        assert exact_tables[r][r + 8] == diagonal_s7_exact_formula(r + 8)
 
 
 class TestErdos600SmallValues(unittest.TestCase):
@@ -229,6 +254,9 @@ class TestErdos600SmallValues(unittest.TestCase):
 
     def test_r11_and_s5(self) -> None:
         test_erdos600_r11_exact_3_to_20_and_diagonal_s5_universal_law()
+
+    def test_r12_and_s6_s7(self) -> None:
+        test_erdos600_r12_exact_3_to_20_and_diagonal_s6_s7_universal_laws()
 
     def test_guards(self) -> None:
         test_invalid_inputs_and_zero_chr36()
