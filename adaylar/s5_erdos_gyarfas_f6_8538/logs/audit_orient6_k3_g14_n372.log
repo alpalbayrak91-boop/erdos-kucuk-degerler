@@ -1,0 +1,4 @@
+bases/k3_g14_n372.g6 n 372 cycles<=16 {14: 2304, 16: 5520} 0s
+  l=14: N=2304 cap=9 sum c_min=21120 vs cap*N=20736 -> BLOCKED
+  l=16: N=5520 cap=15 sum c_min=56832 vs cap*N=82800 -> passes
+  orientation: INFEASIBLE 33s

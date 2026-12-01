@@ -1,0 +1,2 @@
+line 0 n=30 -> OPTIMAL order=370 bound=370 cyc=162 types=F77FFF77FFFF7FFFFF77FFFFF77FF7
+done bases/base_tutte_coxeter.g6 k=5 best=370 time=348.5s
