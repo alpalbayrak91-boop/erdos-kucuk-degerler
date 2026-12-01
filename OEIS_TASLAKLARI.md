@@ -14,9 +14,9 @@ OEIS Style Sheet kuralı uyarınca `LINKS` satırları **yazar soyadına göre a
 
 ---
 
-## Erdős #600 — `r = 3` (`n = 3..12`), `r = 4` (`n = 3..13`), `r = 5` (`n = 3..15`), `r = 6` (`n = 3..15`), `r = 7` (`n = 3..16`) ve `r = 8` (`n = 3..17`) Yeni OEIS Adayları (30 Kasım 2026)
+## Erdős #600 — `r = 3` (`n = 3..12`), `r = 4` (`n = 3..13`), `r = 5` (`n = 3..15`), `r = 6` (`n = 3..15`), `r = 7` (`n = 3..16`), `r = 8` (`n = 3..20`) ve `r = 9` (`n = 3..18`) Yeni OEIS Adayları (30 Kasım 2026)
 
-Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `e(n,3)`, `e(n,4)`, `e(n,5)`, `e(n,6)`, `e(n,7)`, `e(n,8)` ve bunların ekstremal `(r-1)`-locally-linear kenar sayıları `M(n,r) = e(n,r) - 1` için **0 eşleşme** bulunmuştur. Tüm değerler tümleyen çizge dualite teoremi (`t_G(uv) = (n - 2) - (deg_H(u) + deg_H(v) - t_H(uv))`), kapalı komşuluk ayrık birleşim derece yasası (`|N_H(v_0) U N_H(b)| = d_0 + deg_{H[B]}(b)`), dal-sınır tam arama (`erdos_600_r3_r4_small_values.py`) ve Pure-Init Lean 4.36.0 (`formal/Erdos600_r3_r4_TopologicalPhaseSoundness.lean`, 40 teorem, `0 sorryAx`) ile doğrulanmıştır.
+Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `e(n,3)`, `e(n,4)`, `e(n,5)`, `e(n,6)`, `e(n,7)`, `e(n,8)`, `e(n,9)` ve bunların ekstremal `(r-1)`-locally-linear kenar sayıları `M(n,r) = e(n,r) - 1` için **0 eşleşme** bulunmuştur. Tüm değerler tümleyen çizge dualite teoremi (`t_G(uv) = (n - 2) - (deg_H(u) + deg_H(v) - t_H(uv))`), kapalı komşuluk ayrık birleşim derece yasası (`|N_H(v_0) U N_H(b)| = d_0 + deg_{H[B]}(b)`), dal-sınır tam arama (`erdos_600_r3_r4_small_values.py`) ve Pure-Init Lean 4.36.0 (`formal/Erdos600_r3_r4_TopologicalPhaseSoundness.lean`, 45 teorem, `0 sorryAx`) ile doğrulanmıştır.
 
 ### Aday 10 (`Erdős #600`, `r = 3`): `e(n, 3)` (`n = 3..12`)
 ```text
@@ -88,12 +88,26 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Nov 30 2026
 ```
 
-### Aday 15 (`Erdős #600`, `r = 8`): `e(n, 8)` (`n = 3..17`)
+### Aday 15 (`Erdős #600`, `r = 8`): `e(n, 8)` (`n = 3..20`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,41,49,56,64,72,79,89,98
+%S A000000 4,7,11,16,22,29,37,41,49,56,64,72,79,89,98,109,121,134
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 8 triangles.
-%C A000000 Erdos Problem #600 for r = 8. Equivalently, a(n) = M(n, 8) + 1 where M(n, 8) = 3, 6, 10, 15, 21, 28, 36, 40, 48, 55, 63, 71, 78, 88, 97 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 7 triangles. For n = 3..9, M(n, 8) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 10..17 are 5K_2 = K_{2,2,2,2,2} (n=10, M=40, an r-insensitivity plateau e(10, 8) = e(10, 7) = 41), 4K_2 + K_3 (n=11, M=48), K_2 + K_3 + C_7 (n=12, M=55, where C_7 with 7 edges beats any clique union K_3 + K_4 with 9 edges), 3K_3 + K_4 (n=13, M=63), K_3 + H_{11}^{(17)} (n=14, M=71), K_3 + H_{12}^{(4-reg)} (n=15, M=78), K_4 + H_{12}^{(26)} or connected 16-vertex 4-regular H_{16}^{(32)} (n=16, M=88), and K_4 + H_{13}^{(33)} (n=17, M=97).
+%C A000000 Erdos Problem #600 for r = 8. Equivalently, a(n) = M(n, 8) + 1 where M(n, 8) = 3, 6, 10, 15, 21, 28, 36, 40, 48, 55, 63, 71, 78, 88, 97, 108, 120, 133 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 7 triangles. For n = 3..9, M(n, 8) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 10..20 are 5K_2 = K_{2,2,2,2,2} (n=10, M=40, an r-insensitivity plateau e(10, 8) = e(10, 7) = 41), 4K_2 + K_3 (n=11, M=48), K_2 + K_3 + C_7 (n=12, M=55, where C_7 with 7 edges beats any clique union K_3 + K_4 with 9 edges), 3K_3 + K_4 (n=13, M=63), K_3 + H_{11}^{(17)} (n=14, M=71), K_3 + H_{12}^{(4-reg)} (n=15, M=78), K_4 + H_{12}^{(26)} or connected 16-vertex 4-regular H_{16}^{(32)} (n=16, M=88), K_4 + H_{13}^{(33)} (n=17, M=97), 3K_6 = K_{6,6,6} (n=18, M=108), 2K_6 + K_7 = K_{6,6,7} (n=19, M=120), and K_6 + 2K_7 = K_{6,7,7} (n=20, M=133).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Nov 30 2026
+```
+
+### Aday 16 (`Erdős #600`, `r = 9`): `e(n, 9)` (`n = 3..18`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,51,61,67,76,85,97,104,113
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 9 triangles.
+%C A000000 Erdos Problem #600 for r = 9. Equivalently, a(n) = M(n, 9) + 1 where M(n, 9) = 3, 6, 10, 15, 21, 28, 36, 45, 50, 60, 66, 75, 84, 96, 103, 112 is the maximum number of edges in an n-vertex graph in which every edge belongs to between 1 and 8 triangles. For n = 3..10, M(n, 9) = C(n, 2) (K_n). Extremal complements H = bar(G) for n = 11..18 are K_1 + 5K_2 (n=11, M=50), 6K_2 = K_{2,2,2,2,2,2} (n=12, M=60), K_2 + 2K_3 + C_5 (n=13, M=66), K_3 + H_{11}^{(13)} (n=14, M=75), K_3 + 3K_4 = K_{3,4,4,4} (n=15, M=84), 4K_4 = K_{4,4,4,4} (n=16, M=96), K_4 + H_{13}^{(27)} (n=17, M=103), and K_4 + H_{14}^{(35)} (n=18, M=112, a parity-switch phenomenon where d_0 = 3 with even b = 14 admits a 5-regular 14-vertex component of 35 edges beating d_0 = 4).
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.

@@ -12,12 +12,14 @@ from erdos_600_r3_r4_small_values import (
     EXACT_E_R6,
     EXACT_E_R7,
     EXACT_E_R8,
+    EXACT_E_R9,
     WITNESS_EDGES_R3,
     WITNESS_EDGES_R4,
     WITNESS_EDGES_R5,
     WITNESS_EDGES_R6,
     WITNESS_EDGES_R7,
     WITNESS_EDGES_R8,
+    WITNESS_EDGES_R9,
     closed_neighborhood_partition_upper_bound,
     double_counting_upper_bounds,
     verify_erdos600_witness,
@@ -79,17 +81,37 @@ def test_erdos600_r7_exact_3_to_16_and_n15_plateau() -> None:
     assert c16_r7["m"] == 85 and c16_r7["implied_e_lower_bound"] == 86
 
 
-def test_erdos600_r8_exact_3_to_17_and_closed_neighborhood_partition() -> None:
-    seq8 = [verify_erdos600_witness(n, WITNESS_EDGES_R8[n], r=8)["implied_e_lower_bound"] for n in range(3, 18)]
-    assert seq8 == [4, 7, 11, 16, 22, 29, 37, 41, 49, 56, 64, 72, 79, 89, 98]
-    assert [EXACT_E_R8[n] for n in range(3, 18)] == seq8
+def test_erdos600_r8_exact_3_to_20_and_closed_neighborhood_partition() -> None:
+    seq8 = [verify_erdos600_witness(n, WITNESS_EDGES_R8[n], r=8)["implied_e_lower_bound"] for n in range(3, 21)]
+    assert seq8 == [4, 7, 11, 16, 22, 29, 37, 41, 49, 56, 64, 72, 79, 89, 98, 109, 121, 134]
+    assert [EXACT_E_R8[n] for n in range(3, 21)] == seq8
     assert EXACT_E_R8[10] == EXACT_E_R7[10] == 41
-    for n in (3, 4, 5, 6, 7, 8, 9, 10, 12, 14):
+    for n in (3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 20):
         assert closed_neighborhood_partition_upper_bound(n, r=8)["partition_e_ub"] == EXACT_E_R8[n]
     c12_r8 = verify_erdos600_witness(12, WITNESS_EDGES_R8[12], r=8)
     assert c12_r8["m"] == 55 and c12_r8["book_histogram"] == {6: 28, 7: 27}
-    c17_r8 = verify_erdos600_witness(17, WITNESS_EDGES_R8[17], r=8)
-    assert c17_r8["m"] == 97 and c17_r8["implied_e_lower_bound"] == 98
+    c18_r8 = verify_erdos600_witness(18, WITNESS_EDGES_R8[18], r=8)
+    assert c18_r8["m"] == 108 and c18_r8["book_histogram"] == {6: 108}
+    c19_r8 = verify_erdos600_witness(19, WITNESS_EDGES_R8[19], r=8)
+    assert c19_r8["m"] == 120 and c19_r8["book_histogram"] == {6: 84, 7: 36}
+    c20_r8 = verify_erdos600_witness(20, WITNESS_EDGES_R8[20], r=8)
+    assert c20_r8["m"] == 133 and c20_r8["book_histogram"] == {6: 49, 7: 84}
+
+
+def test_erdos600_r9_exact_3_to_18_and_parity_switch_phenomenon() -> None:
+    seq9 = [verify_erdos600_witness(n, WITNESS_EDGES_R9[n], r=9)["implied_e_lower_bound"] for n in range(3, 19)]
+    assert seq9 == [4, 7, 11, 16, 22, 29, 37, 46, 51, 61, 67, 76, 85, 97, 104, 113]
+    assert [EXACT_E_R9[n] for n in range(3, 19)] == seq9
+    for n in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16):
+        assert closed_neighborhood_partition_upper_bound(n, r=9)["partition_e_ub"] == EXACT_E_R9[n]
+    for n in (3, 4, 5, 6, 7, 8, 9, 10, 12, 16):
+        assert double_counting_upper_bounds(n, r=9)["best_e_ub"] == EXACT_E_R9[n]
+    c16_r9 = verify_erdos600_witness(16, WITNESS_EDGES_R9[16], r=9)
+    assert c16_r9["m"] == 96 and c16_r9["book_histogram"] == {8: 96}
+    c17_r9 = verify_erdos600_witness(17, WITNESS_EDGES_R9[17], r=9)
+    assert c17_r9["m"] == 103 and c17_r9["implied_e_lower_bound"] == 104
+    c18_r9 = verify_erdos600_witness(18, WITNESS_EDGES_R9[18], r=9)
+    assert c18_r9["m"] == 112 and c18_r9["implied_e_lower_bound"] == 113
 
 
 def test_invalid_inputs_and_zero_chr36() -> None:

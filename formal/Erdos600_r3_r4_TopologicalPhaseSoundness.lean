@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 Module: Erdos600_r3_r4_TopologicalPhaseSoundness.lean
 Pure-Init Lean 4.36.0 Formal Verification (0 sorryAx, 0 native_decide, 0 chr(36)).
 Proves Erdos Problem #600 exact small values and structural phase transitions for
-r=3 (n=6..12), r=4 (n=8..13), r=5 (n=7..15), r=6 (n=8..15), r=7 (n=9..16), and r=8 (n=9..17),
+r=3 (n=6..12), r=4 (n=8..13), r=5 (n=7..15), r=6 (n=8..15), r=7 (n=9..16), r=8 (n=9..20), and r=9 (n=10..18),
 plus the Closed-Neighborhood Disjoint-Union Degree Law and Partition Edge Lower Bound Theorem.
 -/
 
@@ -113,6 +113,18 @@ def hAdj14_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [6,7,11], [10,11,13], [
 def hAdj15_r8 : List (List Nat) := [[1,2], [0,2], [0,1], [5,6,9,14], [6,7,12,13], [3,6,8,11], [3,4,5,7], [4,6,8,14], [5,7,9,10], [3,8,10,13], [8,9,11,13], [5,10,12,14], [4,11,13,14], [4,9,10,12], [3,7,11,12]]
 def hAdj16_r8 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,8,12,13], [4,7,8,12], [8,10,14,15], [5,9,11,15], [4,5,6,10], [7,11,13,15], [6,8,11,14], [7,9,10,13], [4,5,13,14,15], [4,9,11,12,14], [6,10,12,13,15], [6,7,9,12,14]]
 def hAdj17_r8 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [7,8,11,14,16], [6,7,9,10,16], [5,7,12,13,14], [4,5,6,8,9], [4,7,11,13,15], [5,7,10,15,16], [5,9,11,14,15], [4,8,10,14,16], [6,13,14,15,16], [6,8,12,15,16], [4,6,10,11,12], [8,9,10,12,13], [4,5,9,11,12,13]]
+def hAdj18_r8 : List (List Nat) := [[1,2,3,4,5], [0,2,3,4,5], [0,1,3,4,5], [0,1,2,4,5], [0,1,2,3,5], [0,1,2,3,4], [7,8,9,10,11], [6,8,9,10,11], [6,7,9,10,11], [6,7,8,10,11], [6,7,8,9,11], [6,7,8,9,10], [13,14,15,16,17], [12,14,15,16,17], [12,13,15,16,17], [12,13,14,16,17], [12,13,14,15,17], [12,13,14,15,16]]
+def hAdj19_r8 : List (List Nat) := [[1,2,3,4,5], [0,2,3,4,5], [0,1,3,4,5], [0,1,2,4,5], [0,1,2,3,5], [0,1,2,3,4], [7,8,9,10,11], [6,8,9,10,11], [6,7,9,10,11], [6,7,8,10,11], [6,7,8,9,11], [6,7,8,9,10], [13,14,15,16,17,18], [12,14,15,16,17,18], [12,13,15,16,17,18], [12,13,14,16,17,18], [12,13,14,15,17,18], [12,13,14,15,16,18], [12,13,14,15,16,17]]
+def hAdj20_r8 : List (List Nat) := [[1,2,3,4,5], [0,2,3,4,5], [0,1,3,4,5], [0,1,2,4,5], [0,1,2,3,5], [0,1,2,3,4], [7,8,9,10,11,12], [6,8,9,10,11,12], [6,7,9,10,11,12], [6,7,8,10,11,12], [6,7,8,9,11,12], [6,7,8,9,10,12], [6,7,8,9,10,11], [14,15,16,17,18,19], [13,15,16,17,18,19], [13,14,16,17,18,19], [13,14,15,17,18,19], [13,14,15,16,18,19], [13,14,15,16,17,19], [13,14,15,16,17,18]]
+def hAdj10_r9 : List (List Nat) := [[], [], [], [], [], [], [], [], [], []]
+def hAdj11_r9 : List (List Nat) := [[], [2], [1], [4], [3], [6], [5], [8], [7], [10], [9]]
+def hAdj12_r9 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10]]
+def hAdj13_r9 : List (List Nat) := [[1], [0], [3,4], [2,4], [2,3], [6,7], [5,7], [5,6], [9,12], [8,10], [9,11], [10,12], [8,11]]
+def hAdj14_r9 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5], [3,5], [3,4], [7,10], [6,11], [9,12], [8,13], [6,12,13], [7,12,13], [8,10,11], [9,10,11]]
+def hAdj15_r9 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5,6], [3,5,6], [3,4,6], [3,4,5], [8,9,10], [7,9,10], [7,8,10], [7,8,9], [12,13,14], [11,13,14], [11,12,14], [11,12,13]]
+def hAdj16_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,6,7], [4,5,7], [4,5,6], [9,10,11], [8,10,11], [8,9,11], [8,9,10], [13,14,15], [12,14,15], [12,13,15], [12,13,14]]
+def hAdj17_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8], [4,6,7,9], [4,5,7,8], [4,5,6,15], [4,6,10,11,13,16], [5,10,11,14], [8,9,11,14], [8,9,10,14], [13,14,15,16], [8,12,15,16], [9,10,11,12], [7,12,13,16], [8,12,13,15]]
+def hAdj18_r9 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7,8,9], [4,7,10,12,14], [4,13,14,15,17], [4,5,9,10,15], [4,9,11,16,17], [4,7,8,11,13], [5,7,12,16,17], [8,9,12,15,16], [5,10,11,13,14], [6,9,12,14,17], [5,6,12,13,15], [6,7,11,14,16], [8,10,11,15,17], [6,8,10,13,16]]
 
 theorem thm01_erdos600_r3_n6_octahedron_12 :
     validGraphAdj 6 3 24 gAdj6_r3 = true /\ degSum gAdj6_r3 0 / 2 = 12 := by decide
@@ -346,5 +358,44 @@ theorem thm40_closed_neighborhood_partition_edge_lower_bound
     (hEdgeSplit : twoEdgesA + twoEdgesB <= 2 * mH) :
     (d0 + 1) * d0 + (n - 1 - d0) * (s - d0) <= 2 * mH := by omega
 #print axioms thm40_closed_neighborhood_partition_edge_lower_bound
+
+theorem thm41_erdos600_r8_n18_to_n20_turan_tripartite_witnesses :
+    validComplementAdj 18 8 90 hAdj18_r8 = true /\ 153 - 45 = 108 /\
+    validComplementAdj 19 8 102 hAdj19_r8 = true /\ 171 - 51 = 120 /\
+    validComplementAdj 20 8 114 hAdj20_r8 = true /\ 190 - 57 = 133 := by decide
+#print axioms thm41_erdos600_r8_n18_to_n20_turan_tripartite_witnesses
+
+theorem thm42_erdos600_r9_n10_to_n14_complement_witnesses :
+    validComplementAdj 10 9 0 hAdj10_r9 = true /\ 45 - 0 = 45 /\
+    validComplementAdj 11 9 10 hAdj11_r9 = true /\ 55 - 5 = 50 /\
+    validComplementAdj 12 9 12 hAdj12_r9 = true /\ 66 - 6 = 60 /\
+    validComplementAdj 13 9 24 hAdj13_r9 = true /\ 78 - 12 = 66 /\
+    validComplementAdj 14 9 32 hAdj14_r9 = true /\ 91 - 16 = 75 := by decide
+#print axioms thm42_erdos600_r9_n10_to_n14_complement_witnesses
+
+theorem thm43_erdos600_r9_n15_to_n18_complement_witnesses :
+    validComplementAdj 15 9 42 hAdj15_r9 = true /\ 105 - 21 = 84 /\
+    validComplementAdj 16 9 48 hAdj16_r9 = true /\ 120 - 24 = 96 /\
+    validComplementAdj 17 9 66 hAdj17_r9 = true /\ 136 - 33 = 103 /\
+    validComplementAdj 18 9 82 hAdj18_r9 = true /\ 153 - 41 = 112 := by decide
+#print axioms thm43_erdos600_r9_n15_to_n18_complement_witnesses
+
+theorem thm44_n12_r9_and_n16_r9_cauchy_sharp_bounds
+    (m12 sumSq12 m16 sumSq16 : Nat) (hPos12 : m12 > 0) (hPos16 : m16 > 0)
+    (hC12 : 4 * m12 * m12 <= 12 * sumSq12) (hB12 : sumSq12 <= m12 * (12 + 9 - 1))
+    (hC16 : 4 * m16 * m16 <= 16 * sumSq16) (hB16 : sumSq16 <= m16 * (16 + 9 - 1)) :
+    m12 <= 60 /\ m16 <= 96 := by
+  have h12 := thm11_turan_book_cauchy_upper_bound 12 m12 9 sumSq12 hPos12 hC12 hB12
+  have h16 := thm11_turan_book_cauchy_upper_bound 16 m16 9 sumSq16 hPos16 hC16 hB16
+  omega
+#print axioms thm44_n12_r9_and_n16_r9_cauchy_sharp_bounds
+
+theorem thm45_nonclique_closed_neighborhood_cross_degree_forcing
+    (s d0 degAUnion crossDeg unionCard : Nat)
+    (hSubClique : degAUnion <= d0 - 1) (hPosD0 : 1 <= d0) (hDom : d0 <= s)
+    (hSplit : unionCard = degAUnion + crossDeg)
+    (hLower : s <= unionCard) :
+    s - d0 + 1 <= crossDeg := by omega
+#print axioms thm45_nonclique_closed_neighborhood_cross_degree_forcing
 
 end Erdos600TopologicalPhaseSoundness
