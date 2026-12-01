@@ -1,0 +1,5 @@
+start H7=249 order=8538 cycles=84708 minW=65
+570s it=50 H7=249 (best 249) tight=879
+1332s it=91 |F|=32 cons=1295 H7=250 order=8530 status=OPTIMAL
+1458s it=100 H7=250 (best 250) tight=877
+2453s it=150 H7=250 (best 250) tight=892
