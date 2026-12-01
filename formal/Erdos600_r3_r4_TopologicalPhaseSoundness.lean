@@ -542,4 +542,58 @@ theorem thm60_s7_diamond_free_4reg_b13_b14_impossibility
     ¬ (3 * T13 = 26) /\ ¬ (3 * T14 = 28) := by omega
 #print axioms thm60_s7_diamond_free_4reg_b13_b14_impossibility
 
+def hAdj19_r10 : List (List Nat) := [[1,2,3,4], [0,2,3,4], [0,1,3,4], [0,1,2,4], [0,1,2,3], [6,7,8,13], [5,7,8,17], [5,6,8,17], [5,6,7,17], [10,11,12,14], [9,11,12,18], [9,10,12,18], [9,10,11,18], [5,14,15,16,18], [9,13,15,16,17], [13,14,16,17,18], [13,14,15,17,18], [6,7,8,14,15,16,18], [10,11,12,13,15,16,17]]
+def hAdj21_r12 : List (List Nat) := [[1,2,3,4], [0,2,3,4], [0,1,3,4], [0,1,2,4], [0,1,2,3], [6,7,8,9], [5,7,8,9], [5,6,8,9], [5,6,7,9], [5,6,7,8], [11,12,13,14], [10,12,13,14], [10,11,13,14], [10,11,12,14], [10,11,12,13], [16,17,18,19,20], [15,17,18,19,20], [15,16,18,19,20], [15,16,17,19,20], [15,16,17,18,20], [15,16,17,18,19]]
+def hAdj14_r13 : List (List Nat) := [[], [], [], [], [], [], [], [], [], [], [], [], [], []]
+def hAdj15_r13 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10], [13], [12], []]
+def hAdj16_r13 : List (List Nat) := [[1], [0], [3], [2], [5], [4], [7], [6], [9], [8], [11], [10], [13], [12], [15], [14]]
+def hAdj17_r13 : List (List Nat) := [[1], [0], [3,6], [2,4], [3,5], [4,6], [2,5], [8,11], [7,9], [8,10], [9,11], [7,10], [13,16], [12,14], [13,15], [14,16], [12,15]]
+def hAdj18_r13 : List (List Nat) := [[1,2], [0,2], [0,1], [4,5], [3,5], [3,4], [7,8], [6,8], [6,7], [10,11], [9,11], [9,10], [13,14], [12,14], [12,13], [16,17], [15,17], [15,16]]
+def hAdj19_r13 : List (List Nat) := [[1,2], [0,2], [0,1], [4,10,11], [3,5,12], [4,6,13], [5,7,14], [6,8,15], [7,9,16], [8,10,17], [3,9,18], [3,14,16], [4,15,17], [5,16,18], [6,11,17], [7,12,18], [8,11,13], [9,12,14], [10,13,15]]
+def hAdj20_r13 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [5,6,7], [4,6,7], [4,5,7], [4,5,6], [9,10,11], [8,10,11], [8,9,11], [8,9,10], [13,14,15], [12,14,15], [12,13,15], [12,13,14], [17,18,19], [16,18,19], [16,17,19], [16,17,18]]
+def hAdj21_r13 : List (List Nat) := [[1,2,3], [0,2,3], [0,1,3], [0,1,2], [11,15,17,20], [7,11,12,13], [8,10,13,16], [5,14,16,19], [6,11,14,18], [10,12,14,20], [6,9,16,20], [4,5,8,20], [5,9,13,18], [5,6,12,17], [7,8,9,17], [4,17,18,19], [6,7,10,19], [4,13,14,15], [8,12,15,19], [7,15,16,18], [4,9,10,11]]
+def hAdj22_r13 : List (List Nat) := [[1,2,3,4], [0,2,3,4], [0,1,3,4], [0,1,2,4], [0,1,2,3], [6,7,8,9], [5,7,8,9], [5,6,8,9], [5,6,7,9], [5,6,7,8], [11,12,13,14,15], [10,12,13,14,15], [10,11,13,14,15], [10,11,12,14,15], [10,11,12,13,15], [10,11,12,13,14], [17,18,19,20,21], [16,18,19,20,21], [16,17,19,20,21], [16,17,18,20,21], [16,17,18,19,21], [16,17,18,19,20]]
+
+theorem thm61_s8_degree4_distance2_impossibility
+    (degU degV commonNbs unionCard : Nat)
+    (hDegU : degU = 4)
+    (hDegV : degV = 4)
+    (hIE : unionCard + commonNbs = degU + degV)
+    (hS8 : 8 <= unionCard) :
+    commonNbs = 0 := by omega
+#print axioms thm61_s8_degree4_distance2_impossibility
+
+theorem thm62_s8_degree3_degree4_nonedge_impossibility
+    (degU degV commonNbs unionCard : Nat)
+    (hDegU : degU = 3)
+    (hDegV : degV <= 4)
+    (hIE : unionCard + commonNbs = degU + degV) :
+    ¬ (8 <= unionCard) := by omega
+#print axioms thm62_s8_degree3_degree4_nonedge_impossibility
+
+theorem thm63_closed_neighborhood_cross_edge_excess_law
+    (n s d0 twoMH twoEA twoEB crossEdges : Nat)
+    (hDegSumA : (d0 + 1) * d0 <= twoEA + crossEdges)
+    (hDegSumB : (n - 1 - d0) * (s - d0) <= twoEB)
+    (hTotal : twoMH = twoEA + 2 * crossEdges + twoEB) :
+    (d0 + 1) * d0 + (n - 1 - d0) * (s - d0) + crossEdges <= twoMH := by omega
+#print axioms thm63_closed_neighborhood_cross_edge_excess_law
+
+theorem thm64_erdos600_r10_n19_and_r12_n21_s8_diagonal_witnesses :
+    validComplementAdj 19 10 86 hAdj19_r10 = true /\ 171 - 43 = 128 /\ 128 > 120 /\
+    validComplementAdj 21 12 90 hAdj21_r12 = true /\ 210 - 45 = 165 := by decide
+#print axioms thm64_erdos600_r10_n19_and_r12_n21_s8_diagonal_witnesses
+
+theorem thm65_erdos600_r13_n14_to_n22_complement_witnesses :
+    validComplementAdj 14 13 0 hAdj14_r13 = true /\ 91 - 0 = 91 /\
+    validComplementAdj 15 13 14 hAdj15_r13 = true /\ 105 - 7 = 98 /\
+    validComplementAdj 16 13 16 hAdj16_r13 = true /\ 120 - 8 = 112 /\
+    validComplementAdj 17 13 32 hAdj17_r13 = true /\ 136 - 16 = 120 /\
+    validComplementAdj 18 13 36 hAdj18_r13 = true /\ 153 - 18 = 135 /\
+    validComplementAdj 19 13 54 hAdj19_r13 = true /\ 171 - 27 = 144 /\
+    validComplementAdj 20 13 60 hAdj20_r13 = true /\ 190 - 30 = 160 /\
+    validComplementAdj 21 13 80 hAdj21_r13 = true /\ 210 - 40 = 170 /\ 170 > 165 /\
+    validComplementAdj 22 13 100 hAdj22_r13 = true /\ 231 - 50 = 181 := by decide
+#print axioms thm65_erdos600_r13_n14_to_n22_complement_witnesses
+
 end Erdos600TopologicalPhaseSoundness
