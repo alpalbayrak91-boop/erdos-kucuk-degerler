@@ -1,0 +1,6 @@
+Compiled C++20/nauty binaries in 43.07s
+[Row mark p=11 tot=94] raw=1696 le5=389 eq6=844 (140.10s)
+inside 11 22 13 9 22 234 --gain excluded 389
+  *** w=234 p=11 le5: ALL 389 EXCLUDED! (412.58s) ***
+inside 11 22 13 9 22 234 --gain excluded 844
+  *** w=234 p=11 eq6: ALL 844 EXCLUDED! (418.54s) ***
