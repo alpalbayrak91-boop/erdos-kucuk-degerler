@@ -131,7 +131,7 @@ def verify_wave2_certificates():
     log13 = (HERE / 'erdos_272/t13_unconditional_82_log.txt').read_text()
     assert 'PROVED t(13)=82 & STRONG KERNEL! | nodes=537495893' in log13
     # 4) If Lean 4.36.0 is installed locally, run kernel --trust=0 check on AlpLabWave2_2026.lean
-    lean_bin = pathlib.Path('/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean')
+    lean_bin = pathlib.Path.home() / '.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean'
     if lean_bin.exists():
         r = subprocess.run([str(lean_bin), '--trust=0', '-DwarningAsError=true', str(HERE / 'lean/AlpLabWave2_2026.lean')], capture_output=True, text=True, check=True)
     print('[PASS] Wave 2 Certificates: t(13)=82 log, AGL(1,29) 100% UNSAT, Zarankiewicz M[R9xC9]=0, and Lean 4.36.0 --trust=0 AlpLabWave2_2026.lean verified')

@@ -1,0 +1,20 @@
+[PASS] W1_C24: 24x24 weight=240, K_{3,3}-free, row/col-profile-sym=True
+[PASS] W2_C12xC2: 24x24 weight=240, K_{3,3}-free, row/col-profile-sym=True
+[PASS] W3_C12xC2: 24x24 weight=240, K_{3,3}-free, row/col-profile-sym=True
+[PASS] W4_Dic6: 24x24 weight=240, K_{3,3}-free, row/col-profile-sym=True
+Distinct invariant classes among W1..W4 (already by 2/3-overlap multisets!): 3
+  W1_C24 vs W2_C12xC2: distinct=True
+  W1_C24 vs W3_C12xC2: distinct=True
+  W1_C24 vs W4_Dic6: distinct=True
+  W2_C12xC2 vs W3_C12xC2: distinct=True
+  W2_C12xC2 vs W4_Dic6: distinct=False
+  W3_C12xC2 vs W4_Dic6: distinct=True
+[T1: 9-col p=9 b=23 tot>=86 floor=9] projections = 276 (1.34s)
+inside 9 23 14 9 23 234 --gain excluded 276
+  *** T1 CERTIFIED: 0 completions at w=234 => EVERY 9-column has W_j <= 13! ***
+[T2: High-col p=10 b=23 tot>=93 c8<=3] raw=24 filtered=24 (5.48s)
+inside 10 23 13 9 23 234 --gain excluded 24
+  *** T2 CERTIFIED: 0 completions at w=234! ***
+[T3: Long-col p=11 b=23 tot>=98 c8<=3] raw=1193 filtered=489 (103.45s)
+inside 11 23 12 9 23 234 --gain excluded 489
+  *** T3 CERTIFIED: 0 completions at w=234! ***
