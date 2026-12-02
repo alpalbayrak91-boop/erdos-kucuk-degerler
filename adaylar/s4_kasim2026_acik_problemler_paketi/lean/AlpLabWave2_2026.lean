@@ -107,7 +107,7 @@ def isK33Free24 : List Nat → Bool
         | [] => true
         | r2 :: rs2 =>
             let inter12 := r1 &&& r2
-            rs2.all (fun r3 => let m := inter12 &&& r3; let m1 := m &&& (m - 1); let m2 := m1 &&& (m1 - 1); (m2 &&& (m2 - 1)) == 0) && go2 rs2
+            rs2.all (fun r3 => let m := inter12 &&& r3; let m1 := m &&& (m - 1); (m1 &&& (m1 - 1)) == 0) && go2 rs2
       go2 rs1 && isK33Free24 rs1
 
 -- W2: C_12 x C_2 (and S_4), self-transpose, weight 240
@@ -156,3 +156,7 @@ end ZaranNewWitnesses240
 #print axioms AlpLabWave2_2026.zarankiewicz_234_zero_block_arithmetic
 #print axioms ZaranNewWitnesses240.new_zarankiewicz_240_witnesses_verified
 #print axioms ZaranNewWitnesses240.zaran_233_implies_242
+
+-- Regression check (record 50777): fixed isK33Free24 rejects K_{3,3} and K_{3,4}
+theorem k33_rejected_regression : ZaranNewWitnesses240.isK33Free24 [0b111, 0b111, 0b111] = false := by decide
+theorem k34_rejected_regression : ZaranNewWitnesses240.isK33Free24 [0b1111, 0b1111, 0b1111] = false := by decide

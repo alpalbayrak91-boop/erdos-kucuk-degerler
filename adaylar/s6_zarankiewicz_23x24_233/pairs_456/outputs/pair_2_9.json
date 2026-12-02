@@ -1,0 +1,70 @@
+{
+  "arithmetic_filter_eliminated": false,
+  "arithmetic_filter_reason": null,
+  "closure_method": "Proposition 8 (prop:a2 -9b/+9b algebraic closure) + Independent CaDiCaL 2.1.2 DRAT SAT",
+  "in_referee_15_survivors": true,
+  "pair": [
+    2,
+    9
+  ],
+  "referee_aggregated_status": "OPTIMAL",
+  "reproducible_command": "python3 adaylar/s6_zarankiewicz_23x24_233/pairs_456/verify_456_pairs.py --pair 2,9",
+  "status": "ELIMINATED",
+  "verification": {
+    "algebraic_closure": {
+      "contradiction": "48 <= 36 is false (forces b >= 12)",
+      "forced_L_bound": "|L| <= 2",
+      "lean_theorem": "formal/Zarankiewicz234AlgebraicClosure.lean::zarankiewicz_234_a2_impossible",
+      "lower_bound_sum_s_plus_t": "162 - 5|L| (after -9b/+9b cancellation)",
+      "min_quad_excess_for_L_le_2": 48,
+      "upper_bound_4b": 36,
+      "upper_bound_sum_s_plus_t": "8*(21 - |L|) = 168 - 8|L| (via R2)"
+    },
+    "assumptions": [
+      "Lemma 1(4)",
+      "Lemma 1(5)",
+      "(R1)",
+      "(R2)",
+      "(T1)",
+      "(T3)"
+    ],
+    "independent_sat_drat_logs": [
+      {
+        "clauses": 476989,
+        "cnf_sha256": "b549b452dae54f337228eccb02b49ab8a6d8cf126dad4f72879dae0d30f444bf",
+        "drat": "s VERIFIED",
+        "drat_wall": 27.6,
+        "log_file": "adaylar/s6_zarankiewicz_23x24_233/sat/logs/lem4_b9_k3_1x6.json",
+        "proof_bytes": 18350442,
+        "proof_sha256": "d6c6b4a6b9d28cc17e8eba7c7507c91e8a6df13baa8642899f54c36dea8eee17",
+        "solve_wall": 68.4,
+        "status": "UNSATISFIABLE",
+        "tag": "lem4_b9_k3_1x6",
+        "vars": 132278
+      },
+      {
+        "clauses": 477057,
+        "cnf_sha256": "7f805e3c09dd6c7f2ab86f39a55226e6579313442313fc6942e7c7d6e698bdfe",
+        "drat": "s VERIFIED",
+        "drat_wall": 89.9,
+        "log_file": "adaylar/s6_zarankiewicz_23x24_233/sat/logs/lem4_b9_k4_1x6.json",
+        "proof_bytes": 22951362,
+        "proof_sha256": "49c63b108b9c8707f2267e21476465ee2a3d6d450a93ed872424855767488ee9",
+        "solve_wall": 108.0,
+        "status": "UNSATISFIABLE",
+        "tag": "lem4_b9_k4_1x6",
+        "vars": 132273
+      }
+    ],
+    "surviving_row_excess_profiles_without_R2": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

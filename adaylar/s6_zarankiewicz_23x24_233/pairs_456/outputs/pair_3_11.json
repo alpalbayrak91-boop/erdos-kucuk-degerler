@@ -1,0 +1,32 @@
+{
+  "arithmetic_filter_eliminated": false,
+  "arithmetic_filter_reason": null,
+  "closure_method": "Lemma 6 (lem:311 / Lemma C): triple-support double counting",
+  "in_referee_15_survivors": true,
+  "pair": [
+    3,
+    11
+  ],
+  "referee_aggregated_status": "OPTIMAL",
+  "reproducible_command": "python3 adaylar/s6_zarankiewicz_23x24_233/pairs_456/verify_456_pairs.py --pair 3,11",
+  "status": "ELIMINATED",
+  "verification": {
+    "X_size": 13,
+    "assumptions": [
+      "Lemma 1(2)",
+      "Lemma 1(4) zero block"
+    ],
+    "contradiction": "101 <= 99 is false",
+    "exact_sum_x_i": 101,
+    "forced_c_q": 10,
+    "lean_theorem": "formal/Zarankiewicz234AlgebraicClosure.lean::lemma_C_3_11_impossible",
+    "sum_deg_X": 135,
+    "unique_column_distribution": {
+      "n0": 0,
+      "n1": 0,
+      "n2": 12,
+      "n3": 1
+    },
+    "upper_bound_sum_x_i": 99
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "arithmetic_filter_eliminated": false,
+  "arithmetic_filter_reason": null,
+  "closure_method": "Proposition 8 (prop:a2 -9b/+9b algebraic closure) + Independent CaDiCaL 2.1.2 DRAT SAT",
+  "in_referee_15_survivors": true,
+  "pair": [
+    2,
+    10
+  ],
+  "referee_aggregated_status": "OPTIMAL",
+  "reproducible_command": "python3 adaylar/s6_zarankiewicz_23x24_233/pairs_456/verify_456_pairs.py --pair 2,10",
+  "status": "ELIMINATED",
+  "verification": {
+    "algebraic_closure": {
+      "contradiction": "48 <= 40 is false (forces b >= 12)",
+      "forced_L_bound": "|L| <= 2",
+      "lean_theorem": "formal/Zarankiewicz234AlgebraicClosure.lean::zarankiewicz_234_a2_impossible",
+      "lower_bound_sum_s_plus_t": "162 - 5|L| (after -9b/+9b cancellation)",
+      "min_quad_excess_for_L_le_2": 48,
+      "upper_bound_4b": 40,
+      "upper_bound_sum_s_plus_t": "8*(21 - |L|) = 168 - 8|L| (via R2)"
+    },
+    "assumptions": [
+      "Lemma 1(4)",
+      "Lemma 1(5)",
+      "(R1)",
+      "(R2)",
+      "(T1)",
+      "(T3)"
+    ],
+    "independent_sat_drat_logs": [
+      {
+        "clauses": 476719,
+        "cnf_sha256": "45b40ade7363ffa0b4a89209865f86f0201db117f10ffd5fd30405679a00d638",
+        "drat": "s VERIFIED",
+        "drat_wall": 9.1,
+        "log_file": "adaylar/s6_zarankiewicz_23x24_233/sat/logs/lem4_b10_k4_1x6.json",
+        "proof_bytes": 13400792,
+        "proof_sha256": "f069537107afdb939fc5090f08269e915c25f3f6ee7f8bbe1bb03f395fdd867a",
+        "solve_wall": 32.9,
+        "status": "UNSATISFIABLE",
+        "tag": "lem4_b10_k4_1x6",
+        "vars": 132281
+      },
+      {
+        "clauses": 476365,
+        "cnf_sha256": "f747787bc5a878a79773b5f269e0d3cd3ed6e96b1e69544262156684cfe09af7",
+        "drat": "s VERIFIED",
+        "drat_wall": 9.2,
+        "log_file": "adaylar/s6_zarankiewicz_23x24_233/sat/logs/lem4_b10_k4_2_1x4.json",
+        "proof_bytes": 14882493,
+        "proof_sha256": "88bdbb98c691b3e4e4144112502f254a4f7abf655005ee73f0efe079e569185d",
+        "solve_wall": 50.2,
+        "status": "UNSATISFIABLE",
+        "tag": "lem4_b10_k4_2_1x4",
+        "vars": 132211
+      },
+      {
+        "clauses": 476083,
+        "cnf_sha256": "b66a19d8bb95fd5a58bdac2ffefa384419a66d782cdfe51ef1c623b7b075c429",
+        "drat": "s VERIFIED",
+        "drat_wall": 2.6,
+        "log_file": "adaylar/s6_zarankiewicz_23x24_233/sat/logs/lem4_b10_k4_2x2_1x2.json",
+        "proof_bytes": 2281361,
+        "proof_sha256": "5f68195a5cff40bb7c69f18a4949ebe2d1335ea566e81a572ce03e5d891032a8",
+        "solve_wall": 6.0,
+        "status": "UNSATISFIABLE",
+        "tag": "lem4_b10_k4_2x2_1x2",
+        "vars": 132165
+      }
+    ],
+    "surviving_row_excess_profiles_without_R2": [
+      [
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

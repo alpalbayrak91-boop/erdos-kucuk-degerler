@@ -1,0 +1,40 @@
+{
+  "closure_method_counts": {
+    "Lemma 3 (lem:excess): 6(a+4) <= 4b": 327,
+    "Lemma 4 (lem:a01) + Lemma 3 (lem:excess)": 38,
+    "Lemma 5 (lem:A): a >= 2 implies b <= 11": 87,
+    "Lemma 6 (lem:311 / Lemma C): triple-support double counting": 1,
+    "Lemma D (Section 5 capacity 8|U| <= 48-b) + Proposition 8 (prop:a2 -9b/+9b closure)": 1,
+    "Proposition 8 (prop:a2 -9b/+9b algebraic closure) + Independent CaDiCaL 2.1.2 DRAT SAT": 2
+  },
+  "elapsed_seconds": 0.01,
+  "eliminated_total": 456,
+  "open_pairs": 0,
+  "record_id": 50777,
+  "referee_15_survivors": [
+    "2,9",
+    "2,10",
+    "2,11",
+    "2,12",
+    "3,11",
+    "3,12",
+    "3,13",
+    "3,14",
+    "3,15",
+    "4,12",
+    "4,13",
+    "4,14",
+    "4,15",
+    "5,14",
+    "5,15"
+  ],
+  "referee_arithmetic_breakdown": {
+    "column capacity (T3)": 27,
+    "row capacity (R1)": 5,
+    "zero-block: 23-a<9": 90,
+    "zero-block: 24-b<9": 207
+  },
+  "referee_arithmetic_eliminated": 329,
+  "referee_post_arithmetic": 127,
+  "total_pairs": 456
+}
