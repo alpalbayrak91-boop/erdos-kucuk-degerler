@@ -1,0 +1,20 @@
+  it=2 m=30 k=4 s=6 boundary=6 n3=1 maxgap=27 mapped=True
+  it=3 m=30 k=3 s=2 boundary=4 n3=1 maxgap=30 mapped=True
+  it=4 m=24 k=3 s=1 boundary=3 n3=1 maxgap=24 mapped=True
+  it=5 m=24 k=4 s=7 boundary=7 n3=1 maxgap=18 mapped=True
+  it=9 m=24 k=4 s=5 boundary=7 n3=1 maxgap=18 mapped=True
+  it=12 m=30 k=5 s=7 boundary=11 n3=1 maxgap=23 mapped=True
+  it=13 m=30 k=4 s=5 boundary=5 n3=1 maxgap=28 mapped=True
+  it=15 m=27 k=8 s=17 boundary=7 n3=1 maxgap=19 mapped=True
+  it=16 m=24 k=6 s=9 boundary=9 n3=1 maxgap=20 mapped=True
+  it=18 m=27 k=5 s=9 boundary=7 n3=1 maxgap=23 mapped=True
+  it=21 m=24 k=6 s=9 boundary=11 n3=1 maxgap=18 mapped=True
+  it=22 m=24 k=4 s=7 boundary=7 n3=1 maxgap=21 mapped=True
+  it=25 m=27 k=4 s=7 boundary=9 n3=1 maxgap=23 mapped=True
+  it=36 m=27 k=5 s=8 boundary=8 n3=1 maxgap=19 mapped=True
+4-regular subgraphs found: 14; mapped to T(m-3) and verified: 14
+max k, s, boundary seen: 8 17 11
+
+real	6m54.464s
+user	1m52.712s
+sys	0m1.349s

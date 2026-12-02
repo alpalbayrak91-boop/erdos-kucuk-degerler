@@ -1,0 +1,5 @@
+# dogrusal alt sinir: aciklik L, agirlik <= L + 7 olan kume var mi (INFEASIBLE = W(L) >= L + 8)
+L=19 ust=26 INFEASIBLE
+L=20 ust=27 INFEASIBLE
+L=21 ust=28 INFEASIBLE
+L=22 ust=29 INFEASIBLE

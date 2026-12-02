@@ -1,0 +1,12 @@
+it=15: m=27 base=[[(0, 5), (0, 6), (1, 6)], [(0, 10), (1, 7), (1, 8)], [(0, 10), (1, 2), (1, 4)], [(0, 7), (1, 0), (1, 5)]]
+n=93 e=407 |A|=36 |B|=54
+rho (indeks +3, a_{t,j} -> a_{t,j+1}) bu varyantin otomorfizmi: True
+B-kose ucluye girme sayilari (K3 bu varyantta gerekmez): [1, 2, 3]
+cozucu=highs kesme=0 ek=- sonuc=VAR sure=2.3s cpu=0.9s | dogrulandi=True k=1 s=2 sinir=4 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 1, 's': 2, 'sinir': 4}
+cozucu=highs kesme=2 ek=- sonuc=VAR sure=0.1s cpu=0.1s | dogrulandi=True k=1 s=2 sinir=4 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 1, 's': 2, 'sinir': 4}
+cozucu=highs kesme=0 ek=k>=8 sonuc=VAR sure=23.5s cpu=13.6s | dogrulandi=True k=8 s=17 sinir=7 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 8, 's': 17, 'sinir': 7}
+cozucu=highs kesme=2 ek=k>=8 sonuc=VAR sure=0.1s cpu=0.0s | dogrulandi=True k=8 s=17 sinir=7 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 8, 's': 17, 'sinir': 7}
+cozucu=cpsat kesme=0 ek=- sonuc=VAR sure=2.0s cpu=0.6s | dogrulandi=True k=3 s=1 sinir=3 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 3, 's': 1, 'sinir': 3}
+cozucu=cpsat kesme=2 ek=- sonuc=VAR sure=0.1s cpu=0.1s | dogrulandi=True k=3 s=1 sinir=3 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 3, 's': 1, 'sinir': 3}
+cozucu=cpsat kesme=0 ek=k>=8 sonuc=VAR sure=17.1s cpu=9.3s | dogrulandi=True k=8 s=17 sinir=7 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 8, 's': 17, 'sinir': 7}
+cozucu=cpsat kesme=2 ek=k>=8 sonuc=VAR sure=42.7s cpu=24.9s | dogrulandi=True k=8 s=17 sinir=7 | rotasyon sonrasi kesmeler: {'C1': True, 'C2': True, 'C3': True, 'C4': True, 'C5': True, 'k': 8, 's': 17, 'sinir': 7}

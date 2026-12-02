@@ -1,0 +1,4 @@
+2026-12-01T23:12:28 m=18 n=63 kenar=272 cozucu=highs kip=tam kesme=0 sonuc=VAR sure=85.0s cpu=14.5s
+2026-12-01T23:15:00 m=18 n=63 kenar=272 cozucu=cpsat kip=tam kesme=0 sonuc=VAR sure=151.9s cpu=22.8s
+2026-12-01T23:16:05 m=18 n=63 kenar=272 cozucu=highs kip=tam kesme=2 sonuc=VAR sure=61.8s cpu=7.7s
+2026-12-01T23:16:41 m=18 n=63 kenar=272 cozucu=cpsat kip=tam kesme=2 sonuc=VAR sure=36.5s cpu=9.3s

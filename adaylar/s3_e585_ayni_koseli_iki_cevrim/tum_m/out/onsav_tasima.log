@@ -1,0 +1,2 @@
+gap threshold 14: runs=3000 non-injective=0 edge-not-kept=0
+gap threshold 13: runs=3000 non-injective=7 edge-not-kept=0

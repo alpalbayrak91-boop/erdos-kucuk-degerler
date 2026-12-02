@@ -1,0 +1,162 @@
+# dogrusal W(L)
+L= 0 W= 8 W-L=8
+L= 1 W=10 W-L=9
+L= 2 W=10 W-L=8
+L= 3 W=14 W-L=11
+L= 4 W=12 W-L=8
+L= 5 W=16 W-L=11
+L= 6 W=14 W-L=8
+L= 7 W=18 W-L=11
+L= 8 W=16 W-L=8
+L= 9 W=20 W-L=11
+L=10 W=18 W-L=8
+L=11 W=22 W-L=11
+L=12 W=20 W-L=8
+L=13 W=24 W-L=11
+L=14 W=22 W-L=8
+L=15 W=26 W-L=11
+L=16 W=24 W-L=8
+L=17 W=28 W-L=11
+L=18 W=26 W-L=8
+L=19 W=30 W-L=11
+L=20 W=28 W-L=8
+L=21 W=32 W-L=11
+L=22 W=30 W-L=8
+L=23 W=34 W-L=11
+L=24 W=32 W-L=8
+L=25 W=36 W-L=11
+L=26 W=34 W-L=8
+L=27 W=38 W-L=11
+L=28 W=36 W-L=8
+L=29 W=40 W-L=11
+L=30 W=38 W-L=8
+L=31 W=42 W-L=11
+L=32 W=40 W-L=8
+L=33 W=44 W-L=11
+L=34 W=42 W-L=8
+L=35 W=46 W-L=11
+L=36 W=44 W-L=8
+L=37 W=48 W-L=11
+L=38 W=46 W-L=8
+L=39 W=50 W-L=11
+L=40 W=48 W-L=8
+L=41 W=52 W-L=11
+L=42 W=50 W-L=8
+L=43 W=54 W-L=11
+L=44 W=52 W-L=8
+L=45 W=56 W-L=11
+L=46 W=54 W-L=8
+L=47 W=58 W-L=11
+L=48 W=56 W-L=8
+L=49 W=60 W-L=11
+L=50 W=58 W-L=8
+L=51 W=62 W-L=11
+L=52 W=60 W-L=8
+L=53 W=64 W-L=11
+L=54 W=62 W-L=8
+L=55 W=66 W-L=11
+L=56 W=64 W-L=8
+L=57 W=68 W-L=11
+L=58 W=66 W-L=8
+L=59 W=70 W-L=11
+L=60 W=68 W-L=8
+L=61 W=72 W-L=11
+L=62 W=70 W-L=8
+L=63 W=74 W-L=11
+L=64 W=72 W-L=8
+L=65 W=76 W-L=11
+L=66 W=74 W-L=8
+L=67 W=78 W-L=11
+L=68 W=76 W-L=8
+L=69 W=80 W-L=11
+L=70 W=78 W-L=8
+L=71 W=82 W-L=11
+L=72 W=80 W-L=8
+L=73 W=84 W-L=11
+L=74 W=82 W-L=8
+L=75 W=86 W-L=11
+# min (W(L) - L) = 8  (L = 0..75)
+# kumeli durum: m <= 56; ornek aciklik listesi [4, 0, 0, 0], agirlik 36
+# dairesel Wc(m)
+m= 5 Wc=10  <= 36
+m= 6 Wc=6  <= 36
+m= 7 Wc=12  <= 36
+m= 8 Wc=8  <= 36
+m= 9 Wc=14  <= 36
+m=10 Wc=10  <= 36
+m=11 Wc=16  <= 36
+m=12 Wc=12  <= 36
+m=13 Wc=18  <= 36
+m=14 Wc=14  <= 36
+m=15 Wc=20  <= 36
+m=16 Wc=16  <= 36
+m=17 Wc=22  <= 36
+m=18 Wc=18  <= 36
+m=19 Wc=24  <= 36
+m=20 Wc=20  <= 36
+m=21 Wc=26  <= 36
+m=22 Wc=22  <= 36
+m=23 Wc=28  <= 36
+m=24 Wc=24  <= 36
+m=25 Wc=30  <= 36
+m=26 Wc=26  <= 36
+m=27 Wc=32  <= 36
+m=28 Wc=28  <= 36
+m=29 Wc=34  <= 36
+m=30 Wc=30  <= 36
+m=31 Wc=36  <= 36
+m=32 Wc=32  <= 36
+m=33 Wc=38
+m=34 Wc=34  <= 36
+m=35 Wc=40
+m=36 Wc=36  <= 36
+m=37 Wc=42
+m=38 Wc=38
+m=39 Wc=44
+m=40 Wc=40
+m=41 Wc=46
+m=42 Wc=42
+m=43 Wc=48
+m=44 Wc=44
+m=45 Wc=50
+m=46 Wc=46
+m=47 Wc=52
+m=48 Wc=48
+m=49 Wc=54
+m=50 Wc=50
+m=51 Wc=56
+m=52 Wc=52
+m=53 Wc=58
+m=54 Wc=54
+m=55 Wc=60
+m=56 Wc=56
+m=57 Wc=62
+m=58 Wc=58
+m=59 Wc=64
+m=60 Wc=60
+m=61 Wc=66
+m=62 Wc=62
+m=63 Wc=68
+m=64 Wc=64
+m=65 Wc=70
+m=66 Wc=66
+m=67 Wc=72
+m=68 Wc=68
+m=69 Wc=74
+m=70 Wc=70
+m=71 Wc=76
+m=72 Wc=72
+m=73 Wc=78
+m=74 Wc=74
+m=75 Wc=80
+m=76 Wc=76
+m=77 Wc=82
+m=78 Wc=78
+m=79 Wc=84
+m=80 Wc=80
+# dairesel durum: Wc(m) <= 36 olan en buyuk m = 36 (m <= 80 tarandi; Wc(m) >= m/2 oldugundan m > 72 zaten olmaz)
+# SONUC: butun bosluklar <= 13 ise m <= 56; 3 | m icin m <= 54
+# ek: dogrusal W(L), L = 0..75; min(W(L) - L) = 8 ; W(L) <= 36 olan en buyuk L = 28 ; L >= 29 icin min W = 38
+# bicim denetimi (cift L: L+8; tek L>=3: L+11; W(1)=10): True
+# Lemma T(a): W(L) >= L + 8 her 0 <= L <= 75: True ; W(L) > 36 her 29 <= L <= 75: True
+# Lemma T(b): Wc(m) > 36 her 37 <= m <= 80: True

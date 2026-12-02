@@ -1,0 +1,6 @@
+tm(m) == kendi kurgum, |E|=15m+2, her B kosesi tam 2 a'ya komsu, uclular farkli 3-kume (m=15..60): True []
+acikliklar: [10, 6, 9, 9]
+x ofsetleri [1, 11, 8, 7, 0, 3] mod3 sayimi [2, 2, 2]
+y ofsetleri [6, 2, 5, 1, 10, 9] mod3 sayimi [2, 2, 2]
+T(18) tanigi: kenarlar T(18)'de: True derece: {0: 4, 1: 4, 15: 4, 18: 4, 46: 4, 55: 4}
+  B-indisleri [1, 10] k = 2 s = 2 sinir = 6 C1: True C2-C5: True
