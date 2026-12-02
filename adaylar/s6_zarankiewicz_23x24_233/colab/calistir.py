@@ -15,13 +15,14 @@ K = IS / 'kaynak'; C = IS / 'cikti'; C.mkdir(exist_ok=True)
 log = open(C / 'gunluk.txt', 'a')
 def P(*a):
     print(*a, flush=True); print(*a, file=log, flush=True)
-def sh(cmd, **kw):
-    P('+', cmd); return subprocess.run(cmd, shell=True, **kw)
-sh('apt-get install -y -qq libnauty-dev > /dev/null 2>&1 || apt-get install -y -qq libnauty2-dev > /dev/null 2>&1 || true')
+def run(args, **kw):
+    P('+', ' '.join(map(str, args))); return subprocess.run(list(map(str, args)), **kw)
+for pkg in ('libnauty-dev', 'libnauty2-dev'):
+    if run(['apt-get', 'install', '-y', '-qq', pkg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0: break
 B = IS / 'bin'; B.mkdir(exist_ok=True)
 for src, nauty in (('z17x18-k33/fives.cpp', True), ('z18-k33/ten_points24.cpp', True), ('z16x18-k33/borders.cpp', False), ('z16x18-k33/borders24.cpp', False)):
     out = B / pathlib.Path(src).stem
-    sh(f"c++ -std=c++20 -O3 -march=native {K/src} -o {out} {'-lnauty' if nauty else ''}", check=True)
+    run(['c++', '-std=c++20', '-O3', '-march=native', K / src, '-o', out] + (['-lnauty'] if nauty else []), check=True)
 os.environ['ZBIN'] = str(B)
 sys.path.insert(0, str(K))
 import zmark, zcontrols

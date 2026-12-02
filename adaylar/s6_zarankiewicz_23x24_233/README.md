@@ -53,7 +53,7 @@ The five cases left by the hand reduction when (R2) is not used in the counting 
 
 ## colab/
 
-`calistir.py` is the job file of an additional run on a different machine (it also contains a further computation,
+`calistir.py` is the job file of an additional run on a different machine (the sources are expected in `kaynak/`, i.e. the contents of `marking/`; the file is kept as a record) (it also contains a further computation,
 weight 225 on 22 × 24, which is not part of the note).
 
 ## What is taken on trust
