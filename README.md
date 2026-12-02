@@ -25,6 +25,9 @@ doğrulama betiklerini yayımlar (`v1.1.0`). Betikler `betikler/`, `e600/`, `e64
 | [#34](https://www.erdosproblems.com/34) | `T_{34}(n)`, `C_{min,34}(n)`, `C_{max,34}(n)`, n = 1..8 | `T = 1,6,32,200,1444,11672,105316,1057246`; `C_min = 1,2,4,2,4,4,12,2`; `C_max = 1,2,2,10,34,2,4,2` | Hesaplandı + Lean 4 (`0 sorry`) | `A390187`/`A389241` tamamlayıcı 3 yeni OEIS-dışı dizi + `S_max(4) = 9 < 10` örtenlik kırılması. `betikler/e13_34_52_73_kucuk_degerler.py` |
 | [#52](https://www.erdosproblems.com/52) | `S_{mul>add}(n)`, `S_{eq}(n)`, `Sigma_{52}(n)`, n = 1..10 | `S_{mul>add} = 0,0,1,3,9,25,67,154,344,766`; `S_{eq} = 1,3,6,11,21,37,59,96,154,233`; `Sigma = 1,5,18,55,157,417,1089,2695,6512,15582` | Hesaplandı + Lean 4 (`0 sorry`) | `n = 4..7` tekil toplamsal baskınlık tanığı `A = {1,2,4}` (`6 > 5`) + canlı OEIS 0 eşleşme. `formal/Erdos13_34_52_73SmallValuesSoundness.lean` |
 | [#73](https://www.erdosproblems.com/73) | `N_{73,1}(n)` ve `E_{73,1}(n)`, n = 1..6 | `N = 1,2,8,63,958,24814`; `E = 0,1,3,5,8,11` (`floor((n+1)^2/4) - 1`) | Hesaplandı + Lean 4 (`0 sorry`) | `k = 1` Reed (Mangoes and Blueberries) tam etiketli graf sayımı + canlı OEIS 0 eşleşme. `betikler/e13_34_52_73_kucuk_degerler.py` |
+| [#895](https://www.erdosproblems.com/895) | `e_895(n)` ve `c_895(n)`, n = 1..17 (n ≥ 18 imkânsız) | `e = 0,0,1,1,2,4,6,7,9,11,15,19,23,27,30,34,40`; `c = 1,2,6,27,134,712,3278,17392,46753,112186,164891,275028,171377,93071,44423,27809,2307` | Hesaplandı + Lean 4 | Köşe-genişletmeli tam sayım (toplam 959.397 graf, n = 18 için 0) + canlı oeis.org 0 eşleşme. `tools/erdos_895_932_1206_small_values.py`, `formal/Erdos895_932_1206_SmallValuesSoundness.lean` |
+| [#932](https://www.erdosproblems.com/932) | `a_932(r)` (r = 1..60), `p_ge1` ve `r_ge1` (ilk 30 terim) | `a = 0,0,0,2,0,1,0,0,3,0,2,0,0,0,2,...`; `p_ge1 = 7,13,23,31,47,53,61,...`; `r_ge1 = 4,6,9,11,15,16,18,...` | Hesaplandı + Lean 4 | İkili elek/bölme doğrulaması (`A387863`/`A387864` ile uyumlu, canlı oeis.org 0 eşleşme). `tools/erdos_895_932_1206_small_values.py` |
+| [#1206](https://www.erdosproblems.com/1206) | `s_1206(N)` (`OEIS A401479`, N = 1..120) ve `drop_1206` (ilk 20 terim) | `drop = 12,24,32,34,39,51,53,55,60,68,69,80,82,84,96,99,102,108,109,113` | Hesaplandı + Lean 4 | Baskın-köşe hipergraf çekirdekleştirmesi; `s_1206` 2 Kasım 2026 tarihli `OEIS A401479` ile 120/120 eşleşir, `drop_1206` canlı oeis.org'da 0 eşleşme. `tools/erdos_895_932_1206_small_values.py` |
 
 ### Kısmi / açık
 
@@ -102,7 +105,7 @@ Hazırlayan: AlpLab (Alp Albayrak) — hesaplar Claude ve Gemini ajanlarıyla, b
 Every simple cycle $C$ in an $n$-vertex simple graph must satisfy $\text{chords}(C) < |V(C)|$ (`Erdos642.maxEdges` in `formal-conjectures`). Full details, C canonical-enumeration solver, Python verifier, and proof of $f(n) \ge 3n - 7$ ($n \ge 3$) via $K_{3,n-3} \cup P_3$ are in [`e642/THEORY.md`](e642/THEORY.md).
 
 | n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---|---|---|
 | f(n) | 0 | 0 | 1 | 3 | 6 | 9 | 11 | 14 | 17 | 20 |
 
 ---
