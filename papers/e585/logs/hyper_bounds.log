@@ -1,0 +1,44 @@
+# 1. T(m) from the definition (families.py template)
+m= 9 n= 33 (10m/3+3= 33) e=134 (15m+2=137) triple sizes=[2, 3] degenerate triples=[[('x', 7), ('y', 1), ('y', 1)], [('x', 1), ('y', 4), ('y', 4)], [('x', 4), ('y', 7), ('y', 7)]]
+m=12 n= 43 (10m/3+3= 43) e=182 (15m+2=182) triple sizes=[3] degenerate triples=[]
+m=15 n= 53 (10m/3+3= 53) e=227 (15m+2=227) triple sizes=[3] degenerate triples=[]
+m=18 n= 63 (10m/3+3= 63) e=272 (15m+2=272) triple sizes=[3] degenerate triples=[]
+m=21 n= 73 (10m/3+3= 73) e=317 (15m+2=317) triple sizes=[3] degenerate triples=[]
+m=24 n= 83 (10m/3+3= 83) e=362 (15m+2=362) triple sizes=[3] degenerate triples=[]
+m=27 n= 93 (10m/3+3= 93) e=407 (15m+2=407) triple sizes=[3] degenerate triples=[]
+m=30 n=103 (10m/3+3=103) e=452 (15m+2=452) triple sizes=[3] degenerate triples=[]
+# 2. hyper(n) - 4.5 n by n mod 10 (n >= 73)
+  n = 0 mod 10: hyper(n) - 4.5n = [-16.0]
+  n = 1 mod 10: hyper(n) - 4.5n = [-14.5]
+  n = 2 mod 10: hyper(n) - 4.5n = [-13.0]
+  n = 3 mod 10: hyper(n) - 4.5n = [-11.5]
+  n = 4 mod 10: hyper(n) - 4.5n = [-13.0]
+  n = 5 mod 10: hyper(n) - 4.5n = [-14.5]
+  n = 6 mod 10: hyper(n) - 4.5n = [-16.0]
+  n = 7 mod 10: hyper(n) - 4.5n = [-17.5]
+  n = 8 mod 10: hyper(n) - 4.5n = [-19.0]
+  n = 9 mod 10: hyper(n) - 4.5n = [-17.5]
+min over n >= 73 of hyper(n) - 4.5n = -19.0  (so a(n) >= 4.5n -19.0 for n >= 73)
+hyper(n) = 4.5n - 11.5 exactly when n = 3 mod 10: True
+# 3. thresholds (checked for n < N = 200000 )
+hyper(n) > cubic(n) for all n >= 73
+hyper(n) > 4.25n - 13 for all n >= 73
+hyper(n) > cycle(n) for all n >= 73
+triple(n) > hyper(n) for all n >= 176
+triple(n) > 4.5n - 11.5 for all n >= 182
+triple(n) > cubic(n) for all n >= 72
+triple(n) > 4.25n - 13 for all n >= 71
+largest n < N with triple(n) <= hyper(n): 175
+Table (data/table.csv) >= hyper(n) for 73 <= n <= 80: True [(73, 317, 317), (74, 320, 320), (75, 323, 323), (76, 326, 326), (77, 329, 329), (78, 334, 332), (79, 339, 338), (80, 344, 344)]
+n=73: cycle 282, cubic 298, triple 299, hyper 317
+n=78: cycle 301, cubic 320, triple 324, hyper 332
+n=83: cycle 322, cubic 342, triple 343, hyper 362
+n=103: cycle 402, cubic 427, triple 437, hyper 452
+n=123: cycle 482, cubic 512, triple 531, hyper 542
+n=153: cycle 602, cubic 638, triple 669, hyper 677
+n=183: cycle 722, cubic 767, triple 813, hyper 812
+n=203: cycle 802, cubic 852, triple 907, hyper 902
+n=303: cycle 1202, cubic 1277, triple 1383, hyper 1352
+n=503: cycle 2002, cubic 2127, triple 2347, hyper 2252
+n=1003: cycle 4002, cubic 4252, triple 4778, hyper 4502
+written papers/e585/hyper_table.tex

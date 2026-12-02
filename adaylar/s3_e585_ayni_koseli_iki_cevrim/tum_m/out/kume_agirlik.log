@@ -1,0 +1,22 @@
+# dogrusal: aciklik L -> en kucuk agirlik W(L)
+L= 0 W=8 OPTIMAL x0
+L= 1 W=10 OPTIMAL x0 x1
+L= 2 W=10 OPTIMAL x0 x1 x2 y0 y2
+L= 3 W=14 OPTIMAL x0 x1 x2 x3
+L= 4 W=12 OPTIMAL y0 y2 y4
+L= 5 W=16 OPTIMAL x0 x1 y1 y3 y5
+L= 6 W=14 OPTIMAL y0 y2 y4 y6
+L= 7 W=18 OPTIMAL x0 x1 y1 y3 y5 y7
+L= 8 W=16 OPTIMAL y0 y2 y4 y6 y8
+L= 9 W=20 OPTIMAL x8 x9 y0 y2 y4 y6 y8
+L=10 W=18 OPTIMAL y0 y2 y4 y6 y8 y10
+L=11 W=22 OPTIMAL x0 x1 y1 y3 y5 y7 y9 y11
+L=12 W=20 OPTIMAL y0 y2 y4 y6 y8 y10 y12
+L=13 W=24 OPTIMAL x12 x13 y0 y2 y4 y6 y8 y10 y12
+L=14 W=22 OPTIMAL y0 y2 y4 y6 y8 y10 y12 y14
+L=15 W=26 OPTIMAL x14 x15 y0 y2 y4 y6 y8 y10 y12 y14
+L=16 W=24 OPTIMAL y0 y2 y4 y6 y8 y10 y12 y14 y16
+L=17 W=28 OPTIMAL x16 x17 y0 y2 y4 y6 y8 y10 y12 y14 y16
+L=18 W=26 OPTIMAL y0 y2 y4 y6 y8 y10 y12 y14 y16 y18
+L=19 W=None FEASIBLE 
+KESIN DEGIL: tablo burada durdu

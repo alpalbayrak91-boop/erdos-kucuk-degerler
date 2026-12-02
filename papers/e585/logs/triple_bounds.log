@@ -1,6 +1,8 @@
 N = 200000
 exceeds 4n-10 (odd) / 4n-11 (even) for all n >= 38
 exceeds 4.25n-13 for all n >= 71
+exceeds the cubic family itself (17m+2-5j, n >= 36) for all n >= 72
+at n = 70..73: triple bound [284, 289, 294, 299] cubic family [286, 291, 293, 298] 4.25n-13 [284.5, 288.75, 293.0, 297.25]
 exceeds 4.5n-11.5 for all n >= 182
 5n-9-3*ceil(sqrt(6n)) <= bound for all 10 <= n < N: True []
 examples: {16: 50, 23: 79, 41: 157, 78: 324}

@@ -31,7 +31,8 @@ independent code. **New in this work:**
   n >= 36; for example a(39) >= 155 and a(59) >= 240;**
 - **a fifth construction, the hyperedge template (29 November, section "Hyperedge template (29 November 2026)"):
   the family T(m) for m divisible by 3 has n = 10m/3 + 3 vertices and 15m + 2 = 4.5 n - 11.5 edges and no 4-regular
-  subgraph for m = 15, 21, 24, 27, 30 (two solvers, no certificates; a conjecture for every larger such m), so
+  subgraph for m = 15, 21, 24, 27, 30 (two solvers, no certificates; for every m >= 21 divisible by 3 this is now a
+  computer-assisted theorem, 2 December 2026, see the section "Hyperedge template" and `tum_m/`), so
   a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452 (and a(63) >= 272 from a different base for m = 18); with a three-orbit partial system, a pair
   merge, and vertex deletion, the table of lower bounds now runs to n = 80 and is no smaller than any earlier
   bound in this README for 14 <= n <= 80. To our knowledge new; not peer reviewed;**
@@ -353,7 +354,8 @@ below the table was the best bound known here for 44 <= n <= 71; that is no long
 Witnesses: `tanik/kubik_m<m>_n<n>_e<edges>.g6`.
 
 **Open.** A proof without computation; which cubic graphs B and which 2-regular F work; an
-explicit family with more than 4.25 n edges (done on 29 November, section "Hyperedge template", but only computationally).
+explicit family with more than 4.25 n edges (done on 29 November, section "Hyperedge template"; computer-assisted
+proof for all m on 2 December 2026, `tum_m/`).
 
 **Best lower bounds known here (updated 29 November 2026).**
 
@@ -455,7 +457,7 @@ exact value, except a(14) = 44 (below); for n = 15 the value is 48 or 49.
 The collision check of 28 November (section below) was not repeated for this section. What is proved
 here: the edge count, the conditions N1-N3 and the locality lemma. What is only computed: the
 statements about T(m) and the other witnesses, each for the listed values of m only. The statement
-for all m is a conjecture.
+for all m was a conjecture until 2 December 2026; it is now a computer-assisted theorem (below and `tum_m/`).
 
 **Definition.** Let B = GP(m, 2) as in the cubic family (outer vertices x_i with the cycle x_i x_{i+1},
 inner vertices y_i with the edges y_i y_{i+2}, spokes x_i y_i, indices mod m). For a family of
@@ -532,10 +534,18 @@ e(G) = 15m + 2 = 4.5 n - 11.5 (edge count above). `hiper_aile.py tam M` prints t
 - **m = 12 and m = 18 are bad for these base triples** (`out/hiper_karsi_ornekler.log`): T(12) violates N1 (x_1 and x_11 have the
   common neighbour x_0), and T(18) violates N3 (the triples {x_7, y_1, y_10} and its shift by 9 share y_1
   and y_10). Both contain a 4-regular subgraph on 6 vertices.
-- **Conjecture:** T(m) has no 4-regular subgraph for every m >= 21 divisible by 3 (and m = 15). It is
-  verified for m = 15, 21, 24, 27, 30 only. The pattern of the failures (N1 and N3 for small m) is consistent
-  with this, but nothing here proves it. For m = 15, 21, 24, 27, 30 no triple violates N1, N2 or N3
-  (`out/hiper_karsi_ornekler.log`).
+- **Theorem (computer-assisted, 2 December 2026):** T(m) has no 4-regular subgraph for every m >= 21 divisible
+  by 3 (and m = 15, separately by two solvers). Proof: a compression lemma (a 4-regular subgraph whose index set
+  has a cyclic gap >= 14 maps into T(m - 3)), a counting lemma and a weight lemma (proved by hand), a small table
+  computed exactly by dynamic programming without solvers (two independent programs), which together reduce
+  everything to m <= 54, and a check of m = 21, 24, ..., 54 by two solvers (HiGHS, CP-SAT; no certificates).
+  Full proofs: `papers/e585/main.tex` (version 1.1, section "All members of T(m)"); scripts and logs:
+  `tum_m/` (`denetim.py`, `kume_agirlik_dp.py`, `onsav_sina.py`, `kume_agirlik.py`, `out/kontrol_*.jsonl`,
+  referee checks in `tum_m/hakem/`). Hence a(n) >= 4.5 n - 11.5 for n = 3 mod 10, n >= 73, and
+  a(n) >= 4.5 n - 19 for all n >= 73. (Earlier text: "Conjecture: T(m) has no 4-regular subgraph for every
+  m >= 21 divisible by 3 (and m = 15). It is verified for m = 15, 21, 24, 27, 30 only.") For m = 15, 21, 24, 27,
+  30 no triple violates N1, N2 or N3 (`out/hiper_karsi_ornekler.log`). The definition needs m >= 12: for m = 9
+  the shifted triple {x_7, y_1, y_10} has only two elements (y_10 = y_1).
 - Values: a(53) >= 227, a(73) >= 317, a(83) >= 362, a(93) >= 407, a(103) >= 452. The older bounds in this
   README (triple systems, cubic family, cycle family) are lower at these n (`out/hiper_tablo_kontrol.log`),
   and e(G)/n tends to 4.5 against 4.25 for the cubic family.

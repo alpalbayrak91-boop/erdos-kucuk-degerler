@@ -1,0 +1,26 @@
+base triples of T(m) (hiper_aile.py BASE['tam']):
+  t=0 [(0, 1), (0, 11), (1, 6)]: index span 10
+  t=1 [(0, 8), (1, 2), (1, 5)]: index span 6
+  t=2 [(0, 7), (1, 1), (1, 10)]: index span 9
+  t=3 [(0, 0), (0, 3), (1, 9)]: index span 9
+L = max span = 10
+  m=21: cyclic index differences of B-edges: [0, 1, 2]
+  m=24: cyclic index differences of B-edges: [0, 1, 2]
+  m=27: cyclic index differences of B-edges: [0, 1, 2]
+  m=30: cyclic index differences of B-edges: [0, 1, 2]
+  m=15: |A|=20 distinct triples=20 B-vertex multiplicities=[2]
+  m=18: |A|=24 distinct triples=24 B-vertex multiplicities=[2]
+  m=21: |A|=28 distinct triples=28 B-vertex multiplicities=[2]
+  m=24: |A|=32 distinct triples=32 B-vertex multiplicities=[2]
+  m=27: |A|=36 distinct triples=36 B-vertex multiplicities=[2]
+  m=30: |A|=40 distinct triples=40 B-vertex multiplicities=[2]
+  m=33: |A|=44 distinct triples=44 B-vertex multiplicities=[2]
+  m=36: |A|=48 distinct triples=48 B-vertex multiplicities=[2]
+  m=39: |A|=52 distinct triples=52 B-vertex multiplicities=[2]
+  m=42: |A|=56 distinct triples=56 B-vertex multiplicities=[2]
+  m=45: |A|=60 distinct triples=60 B-vertex multiplicities=[2]
+  m=48: |A|=64 distinct triples=64 B-vertex multiplicities=[2]
+  m=51: |A|=68 distinct triples=68 B-vertex multiplicities=[2]
+  m=54: |A|=72 distinct triples=72 B-vertex multiplicities=[2]
+  m=57: |A|=76 distinct triples=76 B-vertex multiplicities=[2]
+  m=60: |A|=80 distinct triples=80 B-vertex multiplicities=[2]
