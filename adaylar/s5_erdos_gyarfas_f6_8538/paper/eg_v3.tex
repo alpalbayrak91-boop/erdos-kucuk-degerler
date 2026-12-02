@@ -7,7 +7,7 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
-  pdftitle={Vertex-replacement constructions avoiding power-of-two cycles: f(6) <= 8530, uniqueness of H15, and obstructions},
+  pdftitle={Vertex-replacement constructions avoiding power-of-two cycles: f(6) <= 8514, uniqueness of H15, and obstructions},
   pdfauthor={Alp Albayrak}]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -20,16 +20,16 @@
 \newcommand{\Hf}{H_{15}}
 \newcommand{\TC}{\mathrm{TC}}
 % headline numbers (kept as macros so that they are changed in one place)
-\newcommand{\bestsix}{8{,}530}
-\newcommand{\bestsixHs}{250}
-\newcommand{\bestsixHf}{452}
+\newcommand{\bestsix}{8{,}514}
+\newcommand{\bestsixHs}{252}
+\newcommand{\bestsixHf}{450}
 
 
 \title{Vertex-replacement constructions avoiding power-of-two cycles:\\
 $f(6)\le \bestsix$, uniqueness of the gadget $\Hf$, and obstructions}
 \author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. \texttt{alpalbayrak91@gmail.com}.
 ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
-\date{December 2026}
+\date{2 December 2026 (version 1.1)}
 
 \begin{document}
 \maketitle
@@ -42,7 +42,7 @@ Exoo. We report computer-assisted results on this method.
 (i) $f(6)\le \bestsix$: on the $702$-vertex cubic graph of girth $16$ of Pol\'a\v{c}ek, $\bestsixHs$ copies of
 $\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed; the previous best bound was $8{,}660$ (Pillon). No design
 on this base has more than $318$ copies of $\Hs$; that is, every design on it has order at least $7{,}986$.
-On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $87$ are possible.
+On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $88$ are possible.
 (ii) $\Hf$ is unique: among all connected graphs on at most $23$ vertices with three vertices of degree $2$
 (the attachments), all others of degree $3$, no cycle of length $4$, $8$ or $16$, and attachments pairwise at
 distance at least $3$, the only one is $\Hf$.
@@ -87,7 +87,7 @@ on 1 December 2026.
 There is a cubic graph on $\bestsix$ vertices with no cycle of length $4$, $8$, $16$, $32$ or $64$. Hence
 $f(6)\le \bestsix$. It is obtained from Pol\'a\v{c}ek's $702$-vertex graph of girth $16$ by replacing
 $\bestsixHs$ vertices by $\Hs$ and $\bestsixHf$ vertices by $\Hf$.
-Moreover $S(31)$ admits a design with $87$ copies of $\Hs$ and $533$ copies of $\Hf$ (order $8{,}604$).
+Moreover $S(31)$ admits a design with $88$ copies of $\Hs$ and $532$ copies of $\Hf$ (order $8{,}596$).
 \end{theorem}
 
 \begin{theorem}\label{thm:census}
@@ -152,7 +152,7 @@ For $k=6$ and $\Hf$ only, $W(C)=6|C|-2a(C)$, where $a(C)$ is the number of verti
 lies on $C$; the condition reads $a(C)\le 3|C|-33$ (Garcia). In particular girth at least $11$ is necessary, and
 cycles of length $11,12,13,14,15,16$ may have at most $0,3,6,9,12,15$ such vertices.
 
-\section{The bound \texorpdfstring{$f(6)\le\bestsix$}{f(6) <= 8530}}\label{sec:f6}
+\section{The bound \texorpdfstring{$f(6)\le\bestsix$}{f(6) <= 8514}}\label{sec:f6}
 
 Let $B$ be the cubic graph of girth $16$ on $702$ vertices listed in the House of Graphs table of
 cages~\cite{HoGcages} (file \texttt{k3\_g16\_n702.g6}); it is bipartite and has $9{,}828$, $13{,}104$ and
@@ -160,19 +160,19 @@ $61{,}776$ cycles of length $16$, $18$ and $20$. By Lemma~\ref{lem:window} only 
 We maximised the number of copies of $\Hs$ by simulated annealing over pairs (gadget type, $u(x)$), keeping for
 every cycle the exact value of $W(C)$, followed by a large-neighbourhood search in which balls of $24$ to $60$
 base vertices are re-optimised exactly by CP-SAT while all other vertices stay fixed. The best design found has $\bestsixHs$ copies of $\Hs$ and $\bestsixHf$ of
-$\Hf$, that is $15\cdot 702-8\cdot \bestsixHs=\bestsix$ vertices. The minimum of $W(C)$ is $65$, attained by $907$
+$\Hf$, that is $15\cdot 702-8\cdot \bestsixHs=\bestsix$ vertices. The minimum of $W(C)$ is $65$, attained by $950$
 cycles.
 
-\paragraph{Verification.} The design (file \texttt{F6\_8530.json}) was checked by a second program written
+\paragraph{Verification.} The design (file \texttt{F6\_8514.json}) was checked by a second program written
 independently of the optimiser: it rebuilds the explicit graph, recovers the partition into blocks from the
 graph, checks that every block is isomorphic to $\Hs$ or $\Hf$ with the right attachments and that the quotient
 is $B$, recomputes all path sets inside the blocks, and evaluates the exact set of lifted lengths of all
-$84{,}708$ base cycles. No forbidden length occurs. A direct count on the $\bestsix$-vertex graph gives $2{,}308$
+$84{,}708$ base cycles. No forbidden length occurs. A direct count on the $\bestsix$-vertex graph gives $2{,}304$
 triangles and no cycle of length $4$, $8$ or $16$.
 
 \paragraph{The graph $S(31)$.} The same procedure on the $620$-vertex graph of girth $15$ (file
-\texttt{k3\_g15\_n620.g6}; $100{,}037$ cycles of length $15$ to $21$) gives a design with $87$ copies of $\Hs$,
-of order $8{,}604$, verified in the same way. Pillon's design has $80$ copies; the improvement
+\texttt{k3\_g15\_n620.g6}; $100{,}037$ cycles of length $15$ to $21$) gives a design with $88$ copies of $\Hs$,
+of order $8{,}596$, verified in the same way. Pillon's design has $80$ copies; the improvement
 comes from choosing the orientation and the gadget types together.
 
 \paragraph{How far can these two bases go?} Let $\lambda_C$ be non-negative integers attached to some cycles of
@@ -196,7 +196,7 @@ problem (optimal value $318.09$), scaled and rounded to integers; the bound is t
 arithmetic from the list of cycles and multipliers ($1{,}053$ cycles of length $16$; file
 \texttt{floor\_certificate\_b702.json}), so it does not depend on the LP solver. For $S(31)$ the linear relaxation
 gives nothing better than $155$. So the best order obtainable from the $702$-vertex base lies between $7{,}986$
-and $\bestsix$, and from $S(31)$ between $8{,}060$ and $8{,}604$; closing these gaps from either side is open.
+and $\bestsix$, and from $S(31)$ between $8{,}060$ and $8{,}596$; closing these gaps from either side is open.
 
 \section{Uniqueness of \texorpdfstring{$\Hf$}{H15}}\label{sec:census}
 
@@ -322,8 +322,8 @@ cannot go below $7{,}986$ and $8{,}060$ (Proposition~\ref{prop:floor}).
 \section{Data and verification}\label{sec:data}
 
 The repository \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler} (directory
-\texttt{adaylar/s5\_erdos\_gyarfas\_f6\_8538}; the name refers to an earlier design with $249$ copies of $\Hs$) contains the designs (\texttt{F6\_8530.json},
-\texttt{S31\_8604.json}: gadget type and $u$-neighbour of every base vertex), the expanded graphs in graph6
+\texttt{adaylar/s5\_erdos\_gyarfas\_f6\_8538}; the name refers to an earlier design with $249$ copies of $\Hs$) contains the designs (\texttt{F6\_8514.json},
+\texttt{S31\_8596.json}: gadget type and $u$-neighbour of every base vertex), the expanded graphs in graph6
 format, the certificate of Proposition~\ref{prop:floor}, the logs of the runs, and the programs: a cycle lister,
 the annealer, the CP-SAT models, the gadget census, and two independent verifiers of designs. Base graphs are
 taken from the House of Graphs~\cite{HoGcages}; gadget definitions from~\cite{Garcia26}.
@@ -346,6 +346,10 @@ directly. In (3) the cycle types were computed by two independently written prog
 CP-SAT verdict or follows from~\eqref{eq:orbit}.
 \end{itemize}
 Solver verdicts (CP-SAT, HiGHS) are not accompanied by machine-checkable certificates.
+
+\paragraph{Version 1.1.} The first version of this note (2 December 2026) had $f(6)\le 8{,}530$ and a design of
+order $8{,}604$ on $S(31)$; the two designs reported here were found by longer runs of the same search and were
+verified in the same way. Nothing else has changed.
 
 \paragraph{Author's role and use of AI systems.} The author initiated and directed this project, set its goals,
 built and supervises the workflow of AI systems in which it was carried out (Claude; Gemini; open models through

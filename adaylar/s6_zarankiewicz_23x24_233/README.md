@@ -1,5 +1,12 @@
 # z(23,24;3,3) ≤ 233 and z(24,24;3,3) ≤ 242
 
+> **Superseded the same day (2 December 2026).** J. Davies published z(23,24;3,3) ≤ 232 and z(24,24;3,3) = 240 in
+> revision 021ba59 of [zarankiewicz-numbers](https://github.com/jasondavies/zarankiewicz-numbers) (directory `z24-k33`),
+> about fifty minutes before the first version of this note appeared. The bounds below are therefore not the best
+> known and no priority is claimed. This directory remains as an independent derivation of the exclusion of weight
+> 234 on 23 × 24, by a route that does not use z(22,24;3,3) ≤ 224. Preprint:
+> [doi:10.5281/zenodo.24734360](https://doi.org/10.5281/zenodo.24734360) (all versions).
+
 Material for the note `paper/zar_v3.pdf`: no 23 × 24 zero-one matrix with 234 ones avoids a 3 × 3 all-ones
 submatrix. With Davies's values z(22,23;3,3) = 216, z(23,23;3,3) = 225 and his Proposition 7
 (Hexagon preprint 2611.01224v1) this gives 230 ≤ z(23,24;3,3) ≤ 233 and 240 ≤ z(24,24;3,3) ≤ 242.

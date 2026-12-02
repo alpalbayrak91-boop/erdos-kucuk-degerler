@@ -7,7 +7,7 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
-  pdftitle={The Zarankiewicz bounds z(23,24;3,3) <= 233 and z(24,24;3,3) <= 242},
+  pdftitle={An independent exclusion of weight 234 on 23 x 24: z(23,24;3,3) <= 233},
   pdfauthor={Alp Albayrak}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -16,22 +16,24 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The Zarankiewicz bounds\\ $z(23,24;3,3)\le 233$ and $z(24,24;3,3)\le 242$}
+\title{An independent exclusion of weight $234$ on $23\times24$:\\ the Zarankiewicz bound $z(23,24;3,3)\le 233$}
 \author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. \texttt{alpalbayrak91@gmail.com}.
 ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
-\date{2 December 2026}
+\date{2 December 2026 (version 1.1)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 Let $z(m,n;3,3)$ be the largest number of ones in an $m\times n$ zero-one matrix with no $3\times3$ all-ones
-submatrix. Davies recently determined $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ and left the next cases at
-$230\le z(23,24;3,3)\le 234$ and $240\le z(24,24;3,3)\le 243$. We show that weight $234$ is impossible on
-$23\times 24$, so that $z(23,24;3,3)\le 233$ and, by Davies's reduction, $z(24,24;3,3)\le 242$. The proof
-combines a deletion lemma (a row and a column of degree $9$ never meet), four exclusions obtained with Davies's
-line-marking programs, and a short counting argument. The last step of the counting argument is confirmed
-independently by a SAT computation with checked proofs.
+submatrix. Davies determined $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ and, in the first version of his
+preprint, left the next cases at $230\le z(23,24;3,3)\le 234$ and $240\le z(24,24;3,3)\le 243$. We show that weight
+$234$ is impossible on $23\times 24$, so that $z(23,24;3,3)\le 233$ and, by Davies's reduction,
+$z(24,24;3,3)\le 242$. \emph{These bounds are not the best known}: on 2 December 2026, shortly before the first
+version of this note was posted, Davies published $z(23,24;3,3)\le 232$ and $z(24,24;3,3)=240$. The present note
+is an independent derivation of the exclusion of weight $234$ by a different route: a deletion lemma (a row and a
+column of degree $9$ never meet), four exclusions obtained with Davies's line-marking programs, and a short
+counting argument whose last step is confirmed independently by a SAT computation with checked proofs.
 \end{abstract}
 
 \section{Introduction}
@@ -42,7 +44,7 @@ Davies~\cite{Davies26}, who proved in particular $z(22,23;3,3)=216$ and $z(23,23
 $\{0,1,2,3,5,8,11,13,17,18\}$ in $\mathbb{Z}/24$ gives $240$ ones on $24\times24$ and $230$ on $23\times24$;
 deleting columns gives $z(23,24;3,3)\le\lfloor 24\cdot225/23\rfloor=234$, and~\cite[Proposition~7]{Davies26} gives
 $z(24,24;3,3)\le\max\{240,\,z(23,24;3,3)+9\}$. Whether weight $234$ occurs on $23\times24$ was left open
-in~\cite{Davies26}.
+in the first version of~\cite{Davies26}.
 
 \begin{theorem}\label{thm:main}
 No $23\times24$ zero-one matrix with $234$ ones avoids a $3\times3$ all-ones submatrix. Consequently
@@ -51,7 +53,15 @@ No $23\times24$ zero-one matrix with $234$ ones avoids a $3\times3$ all-ones sub
 
 The theorem depends on the two values of Davies quoted above. The proof has a computational part
 (Lemma~\ref{lem:marks}); what was computed, and how often it was repeated, is stated in Section~\ref{sec:data}.
-By the same reduction, $z(23,24;3,3)\le 231$ would give $z(24,24;3,3)=240$.
+
+
+\paragraph{Note added in version 1.1 (2 December 2026).} While the first version of this note was being posted,
+Davies published a revision of his repository~\cite{DaviesRev} (commit \texttt{021ba59}, 2 December 2026,
+00:20 UTC) which proves $z(21,24;3,3)\le 216$, $z(22,24;3,3)\le 224$, $z(23,24;3,3)\le 232$ and
+$z(24,24;3,3)=240$. Theorem~\ref{thm:main} is therefore superseded, and no priority is claimed for its bounds.
+Davies's exclusion of weight $234$ first establishes $z(22,24;3,3)\le 224$, which forces all row degrees to be at
+least $10$. The argument below does not use that bound: rows of degree $9$ are allowed and are handled through the
+zero block and the exclusions (R2), (T1), (T3). We keep the note as an independent check of this step.
 
 \section{Notation and elementary facts}\label{sec:basic}
 
@@ -280,7 +290,11 @@ block systems agree. As controls, counts published in~\cite{Davies26,DaviesCode}
 at least seven five-blocks on eleven points; $98$ and $338$ block systems in two of Davies's own cases), and the
 completion program recovers the hidden lines of known matrices (Davies's $137$-one $16\times18$ control; a
 circulant $20\times20$ matrix with $180$ ones, for which it also reports that weight $181$ is impossible).
-These searches return ``no completion'' without a machine-checkable certificate.
+The test for eight blocks pairwise meeting in at most
+one point is a direct clique search in the drivers. The drivers, the logs of all runs and the two modified source
+files are in the directory \texttt{adaylar/s6\_zarankiewicz\_23x24\_233} of the repository
+\url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler} and in the Zenodo record of this note. These
+searches return ``no completion'' without a machine-checkable certificate.
 \item \emph{The five cases of Section~\ref{sec:sat}.} The encoder was tested before use: it reproduces $z(4,4;3,3)=13$, $z(5,5;3,3)=20$ and $z(6,6;3,3)=26$ (satisfiable at the
 value, unsatisfiable with a checked proof one above, with and without symmetry breaking), it accepts the known
 $230$-one $23\times24$ matrices when their own degrees are prescribed, and it rejects a matrix with a planted
@@ -310,6 +324,9 @@ drafting the text.
 \bibitem{Davies26} J.~Davies, Exact square and near-square Zarankiewicz numbers for $K_{3,3}$ through order 23,
 Hexagon preprint \href{https://hexagonmath.org/2611.01224v1}{2611.01224v1}, November 2026.
 \bibitem{DaviesCode} J.~Davies, \texttt{zarankiewicz-numbers}, revision \texttt{b33dcd2},
+\url{https://github.com/jasondavies/zarankiewicz-numbers}.
+\bibitem{DaviesRev} J.~Davies, \texttt{zarankiewicz-numbers}, revision \texttt{021ba59} and later (2 December 2026),
+directory \texttt{z24-k33}: exact value $z(24,24;3,3)=240$ and order-$24$ rectangular bounds,
 \url{https://github.com/jasondavies/zarankiewicz-numbers}.
 \bibitem{drattrim} N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt, DRAT-trim: efficient checking and trimming using
 expressive clausal proofs, \emph{SAT 2014}, LNCS 8561, 422--429.
