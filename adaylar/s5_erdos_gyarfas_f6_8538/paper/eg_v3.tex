@@ -37,8 +37,8 @@ ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
 \begin{abstract}
 Let $f(k)$ be the least order of a cubic graph with no cycle of length $2^m$ for $2\le m\le k$; the
 Erd\H{o}s--Gy\'arf\'as conjecture for cubic graphs says that $f(k)\ge 2^{k+1}$ for all $k$. All known finite
-upper bounds for $k\ge 4$ come from replacing the vertices of a cubic base graph by the gadgets $\Hs$ and $\Hf$ of
-Exoo. We report computer-assisted results on this method.
+upper bounds for $k\ge 4$ come from replacing the vertices of a cubic base graph by small gadgets, above all the
+graphs $\Hs$ and $\Hf$ of Exoo. We report computer-assisted results on this method.
 (i) $f(6)\le \bestsix$: on the $702$-vertex cubic graph of girth $16$ of Pol\'a\v{c}ek, $\bestsixHs$ copies of
 $\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed. The best previous bounds were $8{,}660$ (Pillon) and
 $8{,}644$ (de Vallibus), both on the Biggs--Hoare graph $S(31)$, with $80$ and $82$ copies of $\Hs$; on $S(31)$ we
@@ -314,16 +314,16 @@ $16{,}192>15{,}939$, $18{,}722>18{,}216$, $28{,}336>27{,}324$ for the three grap
 observed in~\cite{Garcia26} for the first graph on $506$ vertices and in~\cite{deVallibus26b} for that graph and
 the one on $406$ vertices; the two graphs on $602$ vertices pass it ($19{,}264\le 20{,}124$ and
 $11{,}438\le 11{,}997$).
-The same inequality applies to the instances left open in~\cite[Section~5]{Garcia26}, for
-which~\cite{deVallibus26b} excludes the orientations invariant under $\mathbb{Z}_p$, and it settles all but one of
-them without any invariance assumption: both classes of girth-$14$
+For the Cayley graphs of $\mathrm{AGL}(1,29)$ and $\mathrm{AGL}(1,31)$ left open
+in~\cite[Section~5]{Garcia26}, de Vallibus~\cite{deVallibus26b} rules out the orientations invariant under
+$\mathbb{Z}_p$. Inequality~\eqref{eq:orbit} removes the invariance assumption in all cases but one: both classes of girth-$14$
 generating sets of $\mathrm{AGL}(1,29)$ ($812$ vertices) contain $14$-cycles with $n_t=4$ and $n_t=6$ and are
-infeasible; for $\mathrm{AGL}(1,31)$ three of the four classes are infeasible in the same way and the class
-$a\in\{7,9\}$ remains undecided (its $14$-cycles have $n_t=6$ and it has $15$-cycles consisting of $g$-edges
-only, which leaves $1/5\le p\le 1/4$); for $\mathrm{AGL}(1,37)$ the class $a\in\{17,24\}$, whose $14$-cycles all
+infeasible; for $\mathrm{AGL}(1,31)$ three of the four classes are infeasible in the same way, and for the class
+$a\in\{7,9\}$ the existence of a valid orientation that is not invariant remains undecided (its $14$-cycles have
+$n_t=6$ and it has $15$-cycles consisting of $g$-edges only, which leaves $1/5\le p\le 1/4$); for $\mathrm{AGL}(1,37)$ the class $a\in\{17,24\}$, whose $14$-cycles all
 have $n_t=6$, has a valid orientation, namely the constant choice $u(x)=\{x,xg\}$, for which the minimum of $W$
-over all cycles is $68$. This gives a $19{,}980$-vertex graph and is therefore not competitive; the same graph
-was found earlier by de Vallibus~\cite{deVallibus26b}. The other two classes of girth $14$ for
+over all cycles is $68$. This gives a $19{,}980$-vertex graph, which does not improve the bound for $f(6)$; the
+orientation and the graph are due to de Vallibus~\cite{deVallibus26b}. The other two classes of girth $14$ for
 $\mathrm{AGL}(1,37)$, $a\in\{5,15\}$ and $a\in\{22,32\}$, contain $14$-cycles with $n_t=4$ and with $n_t=6$ and are
 infeasible.
 
@@ -348,16 +348,21 @@ For bases of girth $9$ this argument does not apply, because of the exception in
 Several statements of this section are not new. The failure of the counting lemma for the $272$-vertex graph and
 for a Cayley graph of $\mathrm{AGL}(1,23)$ on $506$ vertices is in~\cite[Section~5]{Garcia26}. The
 preprint~\cite{deVallibus26b} appeared on 1 December 2026, before the first version of this note, and we were not
-aware of it. It contains the failure of the counting lemma for graphs of girth $14$ on $372$, $380$, $384$, $406$
-and $506$ vertices; the non-existence of valid orientations invariant under the translation subgroup
+aware of it. It contains the failure of the counting lemma for the graphs of girth $14$ on $372$ and $380$
+vertices of Exoo and Kolokolnikov, for Exoo's graph on $384$ vertices, and for the Cayley graphs on $406$ and $506$
+vertices; the non-existence of valid orientations invariant under the translation subgroup
 $\mathbb{Z}_p$ for the girth-$14$ Cayley graphs of $\mathrm{AGL}(1,29)$ and $\mathrm{AGL}(1,31)$, obtained by
 integer programming; and the valid orientation of the Cayley graph of $\mathrm{AGL}(1,37)$ with minimum $68$ and
-the resulting graph on $19{,}980$ vertices. Its statements are formulated for expansions by single vertices,
-triangles, $\Hs$ and $\Hf$. Priority for all of this belongs to~\cite{Garcia26,deVallibus26b}. For the gadget
+the resulting graph on $19{,}980$ vertices. It also excludes, by integer programming, two modifications of the
+$380$-vertex graph on $384$ and $386$ vertices, and the $\mathbb{Z}_{43}$-invariant orientations of a $602$-vertex
+graph for which its table gives $1{,}806$ cycles of length $14$; the two graphs of girth $14$ on $602$ vertices
+in~(3) have $2{,}236$ and $1{,}333$ such cycles, and we could not match that graph with either of them. Its main
+obstruction theorem is stated for expansions by single vertices, triangles, $\Hs$ and $\Hf$. Priority for all of
+this belongs to~\cite{Garcia26,deVallibus26b}. For the gadget
 $\Hf$ our computations agree with these statements wherever they overlap: the graphs on $272$, $372$, $384$, $406$
 and $506$ vertices, $\mathrm{AGL}(1,29)$, three of the four classes of $\mathrm{AGL}(1,31)$, and the orientation of
-$\mathrm{AGL}(1,37)$. We did not examine the $380$-vertex graph or the invariant orientations of the fourth class of
-$\mathrm{AGL}(1,31)$.
+$\mathrm{AGL}(1,37)$. We did not examine the $380$-vertex graph, its two modifications, or the invariant
+orientations of the fourth class of $\mathrm{AGL}(1,31)$.
 
 To our knowledge the following are new: inequality~\eqref{eq:orbit}; the non-existence of any valid orientation,
 invariant or not, for both classes of $\mathrm{AGL}(1,29)$, for three of the four classes of $\mathrm{AGL}(1,31)$
@@ -405,10 +410,9 @@ Solver verdicts (CP-SAT, HiGHS) are not accompanied by machine-checkable certifi
 \paragraph{Versions.} Version 1.0 (2 December 2026) had $f(6)\le 8{,}530$ and a design of order $8{,}604$ on
 $S(31)$; the two designs reported here were found by longer runs of the same search, were verified in the same
 way, and first appeared in version 1.1. Version 1.2 corrects the account of earlier work. Versions 1.0 and 1.1
-named $8{,}660$ as the best previous bound and presented part~(1) of Theorem~\ref{thm:obs} and the orientation of
-$\mathrm{AGL}(1,37)$ without reference to~\cite{deVallibus26b}, which had appeared shortly before and contains the
-bound $8{,}644$ and those statements, and without saying that the case of the $272$-vertex graph is
-in~\cite{Garcia26}; and they attributed the optimality of $370$ on the Tutte--Coxeter graph to~\cite{deVallibus26}
+named $8{,}660$ as the best previous bound, although~\cite{deVallibus26b} had appeared shortly before with the
+bound $8{,}644$; they failed to cite~\cite{deVallibus26b} for the obstructions on $372$ and $384$ vertices and
+for the orientation of $\mathrm{AGL}(1,37)$, and~\cite{Garcia26} for the obstruction on $272$ vertices; and they attributed the optimality of $370$ on the Tutte--Coxeter graph to~\cite{deVallibus26}
 only, although it had been proved before in~\cite{Marszalek26}. Version 1.2 also repairs two statements:
 Lemma~\ref{lem:window} now records the exceptional $9$-cycles for $k=6$, and the bound $2{,}167$ in
 Theorem~\ref{thm:obs}(5), whose proof needs $W(C)\ge 65$ for all base cycles, is stated for bases of girth at
