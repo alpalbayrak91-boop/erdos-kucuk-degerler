@@ -41,7 +41,7 @@ upper bounds for $k\ge 4$ come from replacing the vertices of a cubic base graph
 Exoo. We report computer-assisted results on this method.
 (i) $f(6)\le \bestsix$: on the $702$-vertex cubic graph of girth $16$ of Pol\'a\v{c}ek, $\bestsixHs$ copies of
 $\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed; the previous best bound was $8{,}660$ (Pillon). No design
-on this base has more than $318$ copies of $\Hs$, that is order less than $7{,}986$.
+on this base has more than $318$ copies of $\Hs$; that is, every design on it has order at least $7{,}986$.
 On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $87$ are possible.
 (ii) $\Hf$ is unique: among all connected graphs on at most $23$ vertices with three vertices of degree $2$
 (the attachments), all others of degree $3$, no cycle of length $4$, $8$ or $16$, and attachments pairwise at
@@ -94,14 +94,14 @@ Moreover $S(31)$ admits a design with $87$ copies of $\Hs$ and $533$ copies of $
 Let $P$ be a connected graph with exactly three vertices of degree $2$ and all other vertices of degree $3$,
 with no cycle of length $4$, $8$ or $16$, in which the three vertices of degree $2$ are pairwise at distance at
 least $3$. If $|V(P)|\le 23$ then $P\cong \Hf$.
-If the distance condition is dropped and $|V(P)|\le 19$, then $P$ is one of $\Hs$, $\Hs'$, $\Hf$.
+If the distance condition is dropped and $|V(P)|\le 19$, then $P$ is a triangle or one of $\Hs$, $\Hs'$, $\Hf$.
 \end{theorem}
 
 \begin{theorem}\label{thm:small}
 \begin{enumerate}
 \item The minimum order of an $\{\Hs,\Hf\}$-expansion of the Tutte--Coxeter graph with no cycle of length
 $4,8,16,32$ is exactly $370$.
-\item No cubic graph on at most $22$ vertices, and not the McGee graph, has an $\{\Hs,\Hf\}$-expansion with
+\item No cubic graph on at most $22$ vertices, nor the McGee graph, has an $\{\Hs,\Hf\}$-expansion with
 no cycle of length $4,8,16,32$.
 \item No cubic graph on at most $12$ vertices has an expansion by single vertices, triangles, $\Hs$ and $\Hf$
 with no cycle of length $4,8,16$ and fewer than $78$ vertices.
@@ -186,7 +186,7 @@ right-hand side.
 
 \begin{proposition}\label{prop:floor}
 Every $\{\Hs,\Hf\}$-design for the target $64$ on the $702$-vertex base has at most $318$ copies of $\Hs$. Hence
-every expansion of this base with no cycle of length $4,\dots,64$ has at least $7{,}986$ vertices.
+every $\{\Hs,\Hf\}$-expansion of this base with no cycle of length $4,\dots,64$ has at least $7{,}986$ vertices.
 \end{proposition}
 
 With $\lambda_C=1$ on all cycles of length equal to the girth one obtains at most $337$ copies for the $702$-vertex
@@ -202,9 +202,11 @@ and $\bestsix$, and from $S(31)$ between $8{,}060$ and $8{,}604$; closing these 
 
 A vertex gadget $P$ on $n$ vertices is the same thing as a cubic graph $G$ on $n+1$ vertices with a marked vertex
 $v$: add a new vertex adjacent to the three attachments. $P$ has no cycle of length $4$, $8$, $16$ exactly when
-every such cycle of $G$ passes through $v$, and the attachments are pairwise at distance at least $3$ in $P$
-exactly when $G$ has no $4$-cycle at all. So Theorem~\ref{thm:census} reduces to a search over squarefree cubic
-graphs. We generated them with \texttt{geng}~\cite{nauty} and, for each graph, intersected the vertex sets of all
+every such cycle of $G$ passes through $v$. A $4$-cycle of $G$ through $v$ gives two attachments with a common
+neighbour in $P$; so if the attachments are pairwise at distance at least $3$ in $P$, then $G$ has no $4$-cycle
+at all, and the first statement of Theorem~\ref{thm:census} reduces to a search over squarefree cubic graphs
+(there are none on fewer than $10$ vertices). The search in fact covers all $P$ in which no two attachments have a
+common neighbour. We generated them with \texttt{geng}~\cite{nauty} and, for each graph, intersected the vertex sets of all
 $8$-cycles; every vertex in the intersection was tested for cycles of length $4$, $8$, $16$ in its complement.
 
 \begin{center}
@@ -219,7 +221,8 @@ gadgets found & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\
 
 The single hit is $\Hf$. Without the distance condition (all connected cubic graphs on $8,\dots,20$ vertices:
 $5$, $19$, $85$, $509$, $4{,}060$, $41{,}301$, $510{,}489$ graphs) the search returns $\Hs$, the symmetric $7$-vertex gadget $\Hs'$
-of~\cite{Garcia26} and $\Hf$. This extends Proposition~6.2 of~\cite{Garcia26} (orders $5$ to $11$) and
+of~\cite{Garcia26} and $\Hf$. For $|V(P)|\le 5$ the graph $G$ is $K_4$, which gives the triangle, or one of the two
+cubic graphs on $6$ vertices, in which every vertex-deleted subgraph has a $4$-cycle. This extends Proposition~6.2 of~\cite{Garcia26} (orders $5$ to $11$) and
 Proposition~7.1 of~\cite{Pillon26} (orders $13$ and $15$, for prescribed distances).
 
 We also searched for \emph{composite} gadgets: a small cubic graph with a marked vertex whose other vertices are
@@ -238,7 +241,7 @@ when single vertices and triangles are allowed). We solved these programs with C
 
 For the Tutte--Coxeter graph ($90$, $72$, $300$ cycles of length $8$, $10$, $12$) the optimum for $\{\Hs,\Hf\}$ and
 $k=5$ is $370$, with $10$ copies of $\Hs$; optimality was confirmed by a second model solved with
-HiGHS. For $k=5$ a base must have girth at least $6$, since a $5$-cycle has $W\le 30$. Among all cubic graphs of
+HiGHS. For $k=5$ a base must have girth at least $6$, since a cycle of length $\ell\le 5$ has $W\le 6\ell\le 30<33$. Among all cubic graphs of
 girth at least $6$ on $14$ to $22$ vertices ($1$, $1$, $5$, $32$, $385$ graphs) and the McGee graph, none has a
 design. For $k=4$ and the library of single vertices, triangles, $\Hs$, $\Hf$, all $112$ connected cubic graphs on
 at most $12$ vertices were treated with all their cycles; no design has fewer than $78$ vertices.
@@ -286,7 +289,7 @@ least $11$ the instance is infeasible: by~\eqref{eq:orbit} or its analogue for s
 by CP-SAT, except for the graphs of girth $14$ on $406$, $506$ and $602$ vertices, where CP-SAT did not finish and
 \eqref{eq:orbit} applies: the $14$-cycles have $n_t\in\{0,4,5,6,7\}$, $\{3,4,6\}$ and $\{0,5,6,7\}$ respectively.
 The $406$-vertex graph is $\mathrm{Cay}(\mathbb{Z}_{29}\rtimes\mathbb{Z}_{14})$ with $a=4$.
-The same inequality settles the instances left open in~\cite[Section~5]{Garcia26}: both classes of girth-$14$
+The same inequality applies to the instances left open in~\cite[Section~5]{Garcia26} and settles all but one of them: both classes of girth-$14$
 generating sets of $\mathrm{AGL}(1,29)$ ($812$ vertices) contain $14$-cycles with $n_t=4$ and $n_t=6$ and are
 infeasible; for $\mathrm{AGL}(1,31)$ three of the four classes are infeasible in the same way and the class
 $a\in\{7,9\}$ remains undecided (its $14$-cycles have $n_t=6$ and it has $15$-cycles consisting of $g$-edges
@@ -312,14 +315,14 @@ The graphs on $372$ and $384$ vertices would give $f(6)\le 5{,}580$ and $5{,}760
 $14$-cycles are almost uniformly distributed over the edges. Subdividing two distant edges and joining the new
 vertices relieves the $14$-cycles but creates $12$-cycles through the new edge, which cannot be oriented.
 Whether some cubic graph on fewer than $570$ vertices has a valid orientation is the main open question about
-the method for $k=6$; by~(5) and Theorem~\ref{thm:census} the answer decides whether the method can go
-substantially below $8{,}500$.
+the method for $k=6$: a positive answer would bring the bound well below $8{,}500$, while the two bases used here
+cannot go below $7{,}986$ and $8{,}060$ (Proposition~\ref{prop:floor}).
 \end{remark}
 
 \section{Data and verification}\label{sec:data}
 
 The repository \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler} (directory
-\texttt{adaylar/s5\_erdos\_gyarfas\_f6\_8538}) contains the designs (\texttt{F6\_8530.json},
+\texttt{adaylar/s5\_erdos\_gyarfas\_f6\_8538}; the name refers to an earlier design with $249$ copies of $\Hs$) contains the designs (\texttt{F6\_8530.json},
 \texttt{S31\_8604.json}: gadget type and $u$-neighbour of every base vertex), the expanded graphs in graph6
 format, the certificate of Proposition~\ref{prop:floor}, the logs of the runs, and the programs: a cycle lister,
 the annealer, the CP-SAT models, the gadget census, and two independent verifiers of designs. Base graphs are
