@@ -1,0 +1,33 @@
+{
+  "arithmetic_filter_eliminated": false,
+  "arithmetic_filter_reason": null,
+  "closure_method": "Lemma D (Section 5 capacity 8|U| <= 48-b) + Proposition 8 (prop:a2 -9b/+9b closure)",
+  "in_referee_15_survivors": true,
+  "pair": [
+    2,
+    11
+  ],
+  "referee_aggregated_status": "OPTIMAL",
+  "reproducible_command": "python3 adaylar/s6_zarankiewicz_23x24_233/pairs_456/verify_456_pairs.py --pair 2,11",
+  "status": "ELIMINATED",
+  "verification": {
+    "assumptions": [
+      "Lemma 1(2)",
+      "Lemma 1(4)",
+      "Lemma 1(5)",
+      "(T3)",
+      "(R1)",
+      "(R2)",
+      "(T1)"
+    ],
+    "capacity_rhs_48_minus_b": 37,
+    "contradiction_capacity": "8*5 = 40 > 37",
+    "lean_theorems": [
+      "formal/Zarankiewicz234AlgebraicClosure.lean::lemma_D_2_11_capacity_impossible",
+      "formal/Zarankiewicz234AlgebraicClosure.lean::zarankiewicz_234_a2_impossible"
+    ],
+    "max_intersection_U_from_capacity": 4,
+    "min_intersection_U": 5,
+    "prop_a2_forces_b_ge_12": true
+  }
+}

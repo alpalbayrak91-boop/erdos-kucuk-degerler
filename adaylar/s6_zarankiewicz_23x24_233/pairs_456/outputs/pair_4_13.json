@@ -1,0 +1,25 @@
+{
+  "arithmetic_filter_eliminated": false,
+  "arithmetic_filter_reason": null,
+  "closure_method": "Lemma 5 (lem:A): a >= 2 implies b <= 11",
+  "in_referee_15_survivors": true,
+  "pair": [
+    4,
+    13
+  ],
+  "referee_aggregated_status": "OPTIMAL",
+  "reproducible_command": "python3 adaylar/s6_zarankiewicz_23x24_233/pairs_456/verify_456_pairs.py --pair 4,13",
+  "status": "ELIMINATED",
+  "verification": {
+    "assumptions": [
+      "Lemma 1(2)",
+      "Lemma 1(4) zero block"
+    ],
+    "contradiction": "7 > 5",
+    "high_columns_count": 11,
+    "independent_check": "OM swarm CaDiCaL 2.1.2 + drat-trim s VERIFIED (zero symmetry breaking & SB1)",
+    "lean_theorem": "formal/Zarankiewicz234AlgebraicClosure.lean::lemma_A_a_ge_2_implies_b_le_11",
+    "max_allowed_shared_high_columns": 5,
+    "min_shared_high_columns_two_9rows": 7
+  }
+}
