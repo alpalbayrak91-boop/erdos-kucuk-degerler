@@ -3,3 +3,13 @@ start H7=249 order=8538 cycles=84708 minW=65
 1332s it=91 |F|=32 cons=1295 H7=250 order=8530 status=OPTIMAL
 1458s it=100 H7=250 (best 250) tight=877
 2453s it=150 H7=250 (best 250) tight=892
+3617s it=200 H7=250 (best 250) tight=906
+4118s it=225 |F|=60 cons=2801 H7=251 order=8522 status=FEASIBLE
+4678s it=250 H7=251 (best 251) tight=934
+5724s it=300 H7=251 (best 251) tight=897
+6652s it=350 H7=251 (best 251) tight=898
+7085s it=375 |F|=60 cons=2725 H7=252 order=8514 status=OPTIMAL
+7466s it=400 H7=252 (best 252) tight=895
+8218s it=450 H7=252 (best 252) tight=888
+9421s it=500 H7=252 (best 252) tight=922
+10532s it=550 H7=252 (best 252) tight=935

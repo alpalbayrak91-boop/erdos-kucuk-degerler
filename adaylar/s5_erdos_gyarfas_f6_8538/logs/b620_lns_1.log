@@ -1,0 +1,15 @@
+start H7=87 order=8604 cycles=100037 minW=65
+769s it=50 H7=87 (best 87) tight=382
+1250s it=100 H7=87 (best 87) tight=397
+1410s it=121 |F|=32 cons=671 H7=88 order=8596 status=OPTIMAL
+1680s it=150 H7=88 (best 88) tight=394
+2316s it=200 H7=88 (best 88) tight=396
+2972s it=250 H7=88 (best 88) tight=416
+3601s it=300 H7=88 (best 88) tight=402
+4138s it=350 H7=88 (best 88) tight=396
+4789s it=400 H7=88 (best 88) tight=404
+5395s it=450 H7=88 (best 88) tight=405
+6294s it=500 H7=88 (best 88) tight=408
+7355s it=550 H7=88 (best 88) tight=383
+8144s it=600 H7=88 (best 88) tight=391
+8740s it=650 H7=88 (best 88) tight=410

@@ -1,0 +1,65 @@
+building g++ -O2 -std=c++20 -fopenmp enumcyc.cpp -o enumcyc
+building g++ -O2 -std=c++20 -fopenmp cyc_mitm.cpp -o cyc_mitm
+F6_8514: base n=702 (bases/k3_g16_n702.g6), H7=252, H15=450, expanded order=8514 (expected 8514, json says 8514)
+rebuilt graph identical to shipped graphs/F6_8514.g6.gz: True
+L=16 sayi=9828
+L=18 sayi=13104
+L=20 sayi=61776
+{
+ "label": "F6_8514",
+ "n": 8514,
+ "blocks": 702,
+ "partition_valid": true,
+ "problems": [],
+ "types": {
+  "H7": 252,
+  "H15": 450
+ },
+ "all_blocks_match_garcia": true,
+ "min_internal_traversal": 2,
+ "internal_cycle_lengths": [
+  3,
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "internal_forbidden": [],
+ "quotient_cubic": true,
+ "quotient_equals_base_identity": true,
+ "H7_count": 252,
+ "H7_edges_inside_I": 151,
+ "base_cycle_counts": {
+  "16": 9828,
+  "18": 13104,
+  "20": 61776
+ },
+ "forbidden_hits_from_base_cycles": {},
+ "bad_examples": [],
+ "min_lift_over_enumerated_cycles": 65,
+ "lmin_histogram_low": {
+  "65": 950,
+  "66": 2406,
+  "67": 3107,
+  "68": 2175,
+  "69": 869,
+  "70": 251,
+  "71": 54,
+  "72": 190
+ },
+ "tail_bound": "l >= 21 icin uzunluk >= (1+2)*21 = 63"
+}
+window verification time 12s
+SUMMARY {"blocks": 702, "types": {"H7": 252, "H15": 450}, "H7_count": 252, "H7_edges_inside_I": 151, "base_cycle_counts": {"16": 9828, "18": 13104, "20": 61776}, "min_lift_over_enumerated_cycles": 65, "lmin_histogram_low": {"65": 950, "66": 2406, "67": 3107, "68": 2175, "69": 869, "70": 251, "71": 54, "72": 190}, "forbidden_hits_from_base_cycles": {}, "internal_forbidden": [], "quotient_equals_base_identity": true}
+direct counts (cyc_mitm): L=3 sayi=2304 (0.01s)
+L=4 sayi=0 (0.00s)
+L=8 sayi=0 (0.01s)
+L=16 sayi=0 (0.07s)  [0s]
+triangles (L=3): 2304
+VERDICT F6_8514 PASS

@@ -1,6 +1,6 @@
-# S5. Erdős–Gyárfás (Erdős problem #64): vertex-replacement constructions, f(6) ≤ 8,530
+# S5. Erdős–Gyárfás (Erdős problem #64): vertex-replacement constructions, f(6) ≤ 8,514
 
-**Status: candidate. Computer-assisted; not peer reviewed.** Computed 1–2 December 2026.
+**Status: candidate. Computer-assisted; not peer reviewed.** Preprint: [doi:10.5281/zenodo.24734250](https://doi.org/10.5281/zenodo.24734250) (all versions). Computed 1–2 December 2026.
 Problem page: [erdosproblems.com/64](https://www.erdosproblems.com/64). Manuscript: [`paper/eg_v3.pdf`](paper/eg_v3.pdf)
 (source `paper/eg_v3.tex`). Author: Alp Albayrak. The programs were written with the help of AI systems
 (see the "Author's role and use of AI systems" paragraph of the manuscript).
@@ -13,22 +13,22 @@ f(5) ≤ 370 is due to K. Henry
 had already been published by B. Pillon
 ([Zenodo, doi:10.5281/zenodo.24604702](https://doi.org/10.5281/zenodo.24604702); f(6) ≤ 8,660). That
 manuscript should not be cited. (The Erdős–Gyárfás parts of the s4 README and the weaker f(6) ≤ 8,546 record in
-`papers/erdos_gyarfas_8546/` are likewise superseded by the f(6) ≤ 8,530 design here, on the same 702-vertex base graph;
+`papers/erdos_gyarfas_8546/` are likewise superseded by the f(6) ≤ 8,514 design here, on the same 702-vertex base graph;
 those directories were not modified.)
 
 ## What is claimed
 
 Let f(k) be the least order of a cubic graph with no cycle of length 4, 8, …, 2^k.
 
-1. **f(6) ≤ 8,530.** Take the 702-vertex cubic graph of girth 16 (Poláček, House of Graphs), replace 250 vertices
-   by the gadget H7 and 452 by H15 (Exoo's gadgets, in Garcia's notation). The result is a cubic graph on
-   15·702 − 8·250 = 8,530 vertices with no cycle of length 4, 8, 16, 32, 64. The previous best published bound was 8,660 (Pillon).
-   (The package also contains the earlier design with 249 copies of H7, order 8,538, found by annealing alone; the
-   250-copy design was obtained from it by a large-neighbourhood search, `src/lns.py`.)
+1. **f(6) ≤ 8,514.** Take the 702-vertex cubic graph of girth 16 (Poláček, House of Graphs), replace 252 vertices
+   by the gadget H7 and 450 by H15 (Exoo's gadgets, in Garcia's notation). The result is a cubic graph on
+   15·702 − 8·252 = 8,514 vertices with no cycle of length 4, 8, 16, 32, 64. The previous best published bound was 8,660 (Pillon).
+   (The package also contains the earlier designs with 249 and 250 copies of H7, orders 8,538 and 8,530; the first was
+   found by annealing alone, the others by a large-neighbourhood search started from it, `src/lns.py`.)
    **No design on this base has more than 318 copies of H7** (order at least 7,986): `certificates/floor_certificate_b702.json`,
    checked by `src/floor_check.py`.
-2. The Biggs–Hoare graph S(31) (620 vertices, girth 15) admits a design with 87 copies of H7 and 533 of H15
-   (order 8,604); Pillon's placement uses 80 copies of H7.
+2. The Biggs–Hoare graph S(31) (620 vertices, girth 15) admits a design with 88 copies of H7 and 532 of H15
+   (order 8,596; an earlier design with 87 copies, order 8,604, is also included); Pillon's placement uses 80 copies of H7.
 3. **H15 is unique** among connected graphs on at most 23 vertices with three attachments (degree 2), all other
    vertices of degree 3, no cycle of length 4, 8 or 16, and attachments pairwise at distance at least 3.
 4. On the Tutte–Coxeter graph, the order 370 is optimal for the library {H7, H15} (target 32), and no cubic graph on
@@ -40,9 +40,9 @@ Let f(k) be the least order of a cubic graph with no cycle of length 4, 8, …, 
 
 | Claim | Status | Evidence in this package |
 | --- | --- | --- |
-| Explicit graphs `graphs/F6_8530.g6.gz` (8,530 vertices), `graphs/F6_8538.g6.gz` (8,538 vertices) and `graphs/S31_8604.g6.gz` (8,604 vertices) are cubic, simple, connected, with no cycle of length 4, 8, 16 | **Verified by two independently written programs.** (a) `src/referee/decomp.py` + `enumcyc`: recovers the block partition from the explicit graph, checks every block against H7/H15, the quotient against the base graph, recomputes all path sets inside blocks and the exact set of lifted lengths of every base cycle of length ≤ 21 (84,708 cycles for F6; 100,037 for S31). (b) `src/referee/cyc_mitm`: direct meet-in-the-middle count of cycles of length 3, 4, 8, 16 on the explicit graph (no gadget theory). | `reproduce.sh` step 2, `logs/verify_*.log`, `logs/reproduce_output.txt` |
+| Explicit graphs `graphs/F6_8514.g6.gz` (8,514 vertices), `graphs/S31_8596.g6.gz` (8,596 vertices) and the earlier `F6_8530`, `F6_8538`, `S31_8604` are cubic, simple, connected, with no cycle of length 4, 8, 16 | **Verified by two independently written programs.** (a) `src/referee/decomp.py` + `enumcyc`: recovers the block partition from the explicit graph, checks every block against H7/H15, the quotient against the base graph, recomputes all path sets inside blocks and the exact set of lifted lengths of every base cycle of length ≤ 21 (84,708 cycles for F6; 100,037 for S31). (b) `src/referee/cyc_mitm`: direct meet-in-the-middle count of cycles of length 3, 4, 8, 16 on the explicit graph (no gadget theory). | `reproduce.sh` step 2, `logs/verify_*.log`, `logs/reproduce_output.txt` |
 | No cycle of length **32 or 64** in those graphs | Follows from the window lemma (Garcia, Lemma 3.2; paper Lemma 2) as evaluated by (a): every lifted length of every base cycle of length ≤ 21 avoids 32 and 64, and longer base cycles lift to length ≥ 66. **Lengths 32 and 64 were not counted directly on the explicit graph** (program (b) was run for 3, 4, 8, 16 only). | `logs/verify_*.log` |
-| Minimum lift 65, attained by 907 base cycles, and triangle count 2,308 (F6_8530; for F6_8538: 868 cycles and 2,310 triangles) | Reproduced by (a) and (b) | `logs/verify_F6_8530.log`, `logs/verify_F6_8538.log` |
+| Minimum lift 65, attained by 950 base cycles, and triangle count 2,304 (F6_8514; for F6_8530: 907 and 2,308; for F6_8538: 868 and 2,310; for S31_8596: 380 and 2,304) | Reproduced by (a) and (b) | `logs/verify_F6_8514.log`, `logs/verify_S31_8596.log`, `logs/verify_F6_8530.log`, `logs/verify_F6_8538.log` |
 | At most 318 copies of H7 in any design on the 702-vertex base; at most 155 on S(31) (paper Proposition 3) | **Exact integer certificate.** Multipliers on 1,053 (resp. 930) cycles; `src/floor_check.py` checks that the listed cycles are cycles of the base and recomputes the bound in integer arithmetic. The multipliers were found with an LP solver (`src/floor_bound.py`), which is not trusted. | `certificates/`, `logs/floor_check_*.log`, `logs/floor_b702.log`, `logs/floor_s31.log` |
 | H15 uniqueness (item 3) | **Exhaustive search** (nauty `geng` + `src/gadget_scan.c`) over squarefree connected cubic graphs on 10..24 vertices. The 24-vertex census (9,467,449 graphs, no gadget) was run in 96 parts on GitHub Actions (`src/census24_workflow.yml`, public run linked in `logs/gad_24_chunks.txt`); 68 parts were repeated on a second machine with identical graph counts. `reproduce.sh` re-runs the census for 10..18 vertices and diffs it against `logs/`; the 20- and 22-vertex rows are from the logs only (not re-run in the packaging session). The `geng` options used for the original runs were not recorded; `-f` (4-cycle-free) reproduces the logged graph counts and outputs byte for byte for 10..18. | `logs/gad_*.{txt,err}`, `logs/gad2_*.{txt,err}`, `logs/gad_24_chunks.txt` |
 | No composite gadget on small bases (paper Section 4, last paragraph) | Search by CP-SAT over all connected cubic graphs on 4 to 12 vertices, all marked vertices, all block assignments and all orders of the distance triple, order bound 63; every instance was proved infeasible (a non-infeasible status would be printed). The patterns (3,4,5) and (4,4,4) of the paper are covered directly; the logs for (3,5,5), (4,4,5), (5,5,5) on 10 and 12 vertices are implied by (3,4,5). | `logs/gadsearch_*.log` |
@@ -64,7 +64,7 @@ bash reproduce.sh          # about 10 minutes on a loaded machine; prints a PASS
 ```
 
 Steps: (1) compile `src/cyc.c`, `src/gadget_scan.c`, `src/anneal2.c`, `src/referee/{enumcyc,cyc_mitm}.cpp`
-into `src/bin/`; (2) `src/verify_design.py designs/<name>.json` for the three designs; (3) gadget census for cubic graphs on
+into `src/bin/`; (2) `src/verify_design.py designs/<name>.json` for the five designs; (3) gadget census for cubic graphs on
 10..18 vertices, diffed against `logs/`; (4) `src/egopt.py bases/base_tutte_coxeter.g6 --k 5 --lib H7,H15 --time 300`.
 Environment variables: `PY` (python), `OMP_NUM_THREADS` (default 2), `F5_TIME` (step 4 time limit, default 300; on a
 loaded machine use `F5_TIME=900` to get a proved optimum), `NICE` (default `nice -n 10`). Scratch files go to `work/`
@@ -74,7 +74,7 @@ Individual numbers:
 
 | Number | Command |
 | --- | --- |
-| design orders, gadget counts, 84,708 / 100,037 base cycles, min lift 65, triangles | `python3 src/verify_design.py designs/F6_8530.json` (same for `F6_8538`, `S31_8604`); the script rebuilds the graph and compares it with `graphs/*.g6.gz` |
+| design orders, gadget counts, 84,708 / 100,037 base cycles, min lift 65, triangles | `python3 src/verify_design.py designs/F6_8514.json` (same for `S31_8596`, `F6_8530`, `F6_8538`, `S31_8604`); the script rebuilds the graph and compares it with `graphs/*.g6.gz` |
 | census (squarefree, attachment distance ≥ 3) | `nauty-geng -q -c -d3 -D3 -f 16 \| src/bin/gadget_scan 3` |
 | census (all connected cubic graphs, no distance condition) | `nauty-geng -q -c -d3 -D3 16 \| src/bin/gadget_scan 2` |
 | f(5) on Tutte–Coxeter | `python3 src/egopt.py bases/base_tutte_coxeter.g6 --k 5 --lib H7,H15 --time 900` |
@@ -94,9 +94,9 @@ but its log is not: that run had not finished when the package was assembled.
 ```
 README.md  reproduce.sh
 paper/     eg_v3.tex, eg_v3.pdf
-designs/   F6_8530.json, F6_8538.json, S31_8604.json   (gadget type and u-neighbour of every base vertex; "base" is a relative path)
+designs/   F6_8514.json, S31_8596.json (current), F6_8530.json, F6_8538.json, S31_8604.json (earlier)   (gadget type and u-neighbour of every base vertex; "base" is a relative path)
 bases/     base graphs in graph6
-graphs/    the three expanded graphs, graph6, gzip
+graphs/    the five expanded graphs, graph6, gzip
 certificates/  integer certificates for the upper bounds on the number of H7 gadgets (Proposition 3)
 src/       programs; src/referee/ is the second, independently written verifier
 logs/      logs of the original runs, of the reproduction runs, and of the audit runs (audit_*.log)

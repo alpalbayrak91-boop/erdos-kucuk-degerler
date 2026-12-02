@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Reproduce the checks of this package. Run from anywhere:  bash reproduce.sh
 #   1. compile the C/C++ tools
-#   2. verify the three designs (F6_8530, F6_8538, S31_8604) with both verifiers (see README)
+#   2. verify the five designs (F6_8514, S31_8596, F6_8530, F6_8538, S31_8604) with both verifiers (see README)
 #   3. re-run the gadget census for cubic graphs on 10..18 vertices and diff it against logs/
 #   4. re-run the f(5) optimum on the Tutte-Coxeter graph (CP-SAT, 300 s limit)
 # Environment: PY=<python3 with networkx and ortools> (auto-detected), OMP_NUM_THREADS (default 2),
@@ -38,7 +38,7 @@ tail -3 work/compile.log
 
 # ---------------------------------------------------------------- 2. verify designs
 echo; echo "== 2. verify both designs with both verifiers"
-for lab in F6_8530 F6_8538 S31_8604; do
+for lab in F6_8514 S31_8596 F6_8530 F6_8538 S31_8604; do
   echo "-- $lab"
   $NICE $PY src/verify_design.py designs/$lab.json --work work > work/verify_$lab.log 2>&1
   rc=$?
