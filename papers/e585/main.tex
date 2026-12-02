@@ -432,7 +432,7 @@ $G(B;\mathcal N)$ contains a nonempty $4$-regular subgraph in each of the follow
 \begin{enumerate}[label=(N\arabic*),start=0]
 \item Two vertices of some $N(a)$ are adjacent in $B$.
 \item Two vertices $b,b'$ of some $N(a)$ have a common neighbour $c$ in $B$.
-\item Some vertex $b$ of $B$ lies in three sets $N(a_1),N(a_2),N(a_3)$.
+\item Some vertex $b$ of $B$ lies in three sets $N(a_1),N(a_2),N(a_3)$ with $a_1,a_2,a_3$ distinct.
 \item Two sets $N(a),N(a')$ ($a\ne a'$) share two vertices.
 \end{enumerate}
 \end{lemma}
@@ -712,7 +712,7 @@ triple $\{x_7,y_1,y_{10}\}$ and its two shifts collapse to two elements and thes
 ``Version 1.1'' in Section~\ref{sec:intro}.) Let
 $T'(18)$ be defined in the same way for $m=18$ from the base triples
 \[\{x_{14},y_1,y_{11}\},\ \{x_{13},y_1,y_8\},\ \{x_6,x_9,y_0\},\ \{x_1,x_5,y_9\},\]
-and $U(m)$ from the three base triples
+and $U(m)$ (again for $3\mid m$, $m\ge 12$) from the three base triples
 \[\{x_{11},y_0,y_7\},\ \{x_1,x_5,x_{10}\},\ \{y_2,y_3,y_{11}\}\qquad (n=3m+3,\ e=13m+2).\]
 \end{definition}
 
@@ -821,8 +821,8 @@ since $A$ is independent.
 type of a vertex of $B$. On $S_B$ it is injective because the integer indices lie in $[0,m-12]\subseteq[0,m'-1]$.
 Let $a_1=a_{t_1,j_1}\ne a_2=a_{t_2,j_2}$ with $\varphi(a_1)=\varphi(a_2)$. Then $t_1=t_2=:t$ and
 $J(a_1)\equiv J(a_2)\pmod{m'/3}$. As $a_1\ne a_2$, $j_1\not\equiv j_2\pmod{m/3}$, so $J(a_1)\ne J(a_2)$, and
-therefore $|J(a_1)-J(a_2)|\ge m'/3$. Choose $b_i=(c_i,u_i)\in U(a_i)$ (Lemma~\ref{lem:fact0}) and let
-$o_i=o(a_i,b_i)$; both pairs lie in $P_t$. Then $|u_1-u_2|=|(o_1-o_2)+3(J(a_1)-J(a_2))|\ge m'-10=m-13$, against
+therefore $|J(a_1)-J(a_2)|\ge m'/3$. Choose $b_i=(c_i,\nu_i)\in U(a_i)$ (Lemma~\ref{lem:fact0}) and let
+$o_i=o(a_i,b_i)$; both pairs lie in $P_t$. Then $|\nu_1-\nu_2|=|(o_1-o_2)+3(J(a_1)-J(a_2))|\ge m'-10=m-13$, against
 \eqref{eq:arc}.
 
 So $\varphi(H)$ is a subgraph of $T(m')$ isomorphic to $H$, hence $4$-regular.
@@ -858,10 +858,10 @@ If $H$ is a nonempty $4$-regular subgraph of $T(m)$, then $\sum_{v\in S_B}\omega
 
 \begin{proof}
 For $v\in S_B$ let $h_B(v)$, $h_A(v)$, $h_{\mathrm{sp}}(v)$ be its numbers of $H$-neighbours in $B$, in $A$ and in
-$\{u_1,u_2,w\}$; they sum to $4$. We have $h_{\mathrm{sp}}(v)\le 2$, since $w$ has no neighbour in $B$. Also
+$\{u_1,u_2,w\}$; they sum to $4$. We have
 $h_A(v)\le 2$: if $v=(c,i)$ is adjacent to $a_{t,j}$, then $(c,o)\in P_t$ and $o+3j\equiv i\pmod m$ for some $o$, so
-$o\equiv i\pmod 3$; by (K3) exactly two pairs $(c,o)$ in $P_0\cup\dots\cup P_3$ have $o\equiv i\pmod 3$, and each
-determines $j\in\mathbb Z_{m/3}$. And $h_B(v)\le\delta_v\le 3$. Hence $h_{\mathrm{sp}}(v)\ge 2-h_B(v)$, so
+$o\equiv i\pmod 3$; the sets $P_0,\dots,P_3$ are pairwise disjoint (the twelve pairs are distinct), by (K3) exactly two pairs $(c,o)$ in
+$P_0\cup\dots\cup P_3$ have $o\equiv i\pmod 3$, and each determines $t$ and $j\in\mathbb Z_{m/3}$. And $h_B(v)\le\delta_v\le 3$. Hence $h_{\mathrm{sp}}(v)\ge 2-h_B(v)$, so
 $z_v=\max(0,2-h_B(v))$ satisfies $\sum_v z_v\le\sum_v h_{\mathrm{sp}}(v)=\Gamma_B$. With the notation and relations
 of the proof of Lemma~\ref{lem:count} and $\sum_v h_A(v)=I$,
 \[
@@ -1006,8 +1006,8 @@ $14$, Lemma~\ref{lem:compress} gives a $4$-regular subgraph of $T(m^*-3)$ with $
 $m^*$. Otherwise all cyclic gaps are at most $13$, and Corollary~\ref{cor:M0} gives $m^*\le 54$, a contradiction.
 The edge counts are those of the definition. For the last claim let $n\ge 73$ and let $n_0=10m_0/3+3$ with $m_0\ge
 21$, $3\mid m_0$, be such that $n_0\le n<n_0+10$. Adding $n-n_0$ vertices of degree $3$ to $T(m_0)$
-(Lemma~\ref{lem:basic}(d)) gives $4.5\,n-11.5-1.5(n-n_0)$ edges; if $n>n_0$, deleting $n_0+10-n$ vertices of $A$,
-each of degree $6$, from $T(m_0+3)$ (Lemma~\ref{lem:basic}(c)) gives $4.5\,n-11.5-1.5(n_0+10-n)$ edges. The better of
+(Lemma~\ref{lem:basic}(d)) gives $4.5\,n-11.5-1.5(n-n_0)$ edges; if $n>n_0$, deleting $n_0+10-n\le 9$ vertices of $A$,
+each of degree $6$, from $T(m_0+3)$ (Lemma~\ref{lem:basic}(c); $A$ is independent and $|A|=4(m_0+3)/3\ge 32$) gives $4.5\,n-11.5-1.5(n_0+10-n)$ edges. The better of
 the two loses at most $1.5\cdot 5=7.5$.
 \end{proof}
 
