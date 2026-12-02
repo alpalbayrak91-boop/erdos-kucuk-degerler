@@ -1,20 +1,30 @@
 cff-version: 1.2.0
 message: "If you use these values, witnesses, or scripts, please cite them as below."
-title: "Small values of Erdős problems (#600, #642, #934, #983) and A032766/A380408 Lean 4 audit: data and scripts"
+title: "Small values of Erdős problems (#585, #600, #642, #643, #934, #983) and A032766/A380408/A400028 Lean 4 audit: data and scripts"
 type: software
 authors:
   - family-names: Albayrak
     given-names: Alp
-    # orcid: "https://orcid.org/0000-0000-0000-0000"   # <- Alp's real ORCID iD
+    orcid: "https://orcid.org/0009-0008-9737-4477"
 version: "1.1.0"
-date-released: "2026-11-25"
+date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler"
+url: "https://doi.org/10.5281/zenodo.24457110"
 doi: "10.5281/zenodo.24457110"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24457110"
-    description: "Zenodo DOI for release v1.0.0."
+    description: "Zenodo DOI for dataset and solver suite release."
+  - type: doi
+    value: "10.5281/zenodo.24736092"
+    description: "Zenodo preprint v1.1 for Erdos Problem 585 (T(m) theorem and small values a(1..14))."
+  - type: doi
+    value: "10.5281/zenodo.24735880"
+    description: "Zenodo preprint v1.2 for Erdos-Gyarfas f(6) <= 8514 upper bound."
+  - type: doi
+    value: "10.5281/zenodo.24734930"
+    description: "Zenodo preprint v1.1 for Zarankiewicz 23x24 weight-234 exclusion."
 keywords:
   - Erdős problems
   - Ruzsa–Szemerédi problem
@@ -24,12 +34,29 @@ keywords:
   - Z3 SMT solver
   - Lean 4
   - integer sequences
-abstract: >-
-  Exact small values, certified witnesses, and self-contained verification suites for several
-  problems from erdosproblems.com aligned with google-deepmind/formal-conjectures: #600 (e(n,2)
-  for n = 3..14 via CP-SAT), #642 (f(n) for n = 0..9 via canonical graph enumeration and
-  branch-and-bound, with general 3n - 7 lower bound), #934 (t = 2 closed form), #983
-  (f(pi(n)+1, n) for n = 2..46 via Z3 CEGAR under both |S| <= r and |S| == r), and a standalone
-  Lean 4 audit of even-cycle-free extremal edge counts (floor(3(n-1)/2) = OEIS A032766,
-  diverging from A380408 at index 24 and disambiguated from Erdős #151). Computations were
-  assisted by AI agents; all values are checked by independent verifiers.
+  - oeis-a400028
+references:
+  - type: article
+    title: "Small Values and Explicit Constructions for Erdos Problem 585 (v1.1)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24736092"
+    year: 2026
+  - type: article
+    title: "An Improved Upper Bound f(6) <= 8514 for the Erdos-Gyarfas Function (v1.2)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24735880"
+    year: 2026
+  - type: article
+    title: "An Independent Exclusion of Weight 234 on 23 x 24 for Zarankiewicz z(23,24;3,3) (v1.1)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24734930"
+    year: 2026
