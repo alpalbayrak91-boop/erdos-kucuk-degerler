@@ -10,7 +10,13 @@ unchanged.** Versions 1.0 and 1.1 named 8,660 (Pillon) as the best previous boun
 f(6) ≤ 8,644 on 1 December 2026 ([doi:10.5281/zenodo.24731318](https://doi.org/10.5281/zenodo.24731318); design on S(31)
 with 82 copies of H7), together with obstruction results for girth-14 bases that overlap with Theorem 6 of the
 manuscript; and the failure of the 272-vertex graph is already in Garcia's paper (arXiv:2609.04686, Section 5).
-Remark 7 of the manuscript states exactly which statements are theirs and which are new here.
+Remark 7 of the manuscript states exactly which statements are theirs and which are new here. The optimality of 370
+on the Tutte–Coxeter graph had also been proved before, by A. Marszałek
+([doi:10.5281/zenodo.24588312](https://doi.org/10.5281/zenodo.24588312), release 1.2.0; larger gadget library, DRAT
+certificates). Version 1.2 also repairs two statements after an external reading: the window lemma (Lemma 4) now
+records the one exception for the target 64 (a base 9-cycle all of whose vertices carry H7 is admissible when
+33 ≤ W ≤ 36; `src/window_cases.py`), and the lower bound 2,167 of Theorem 6(5) is stated for bases of girth at
+least 10, which its proof needs.
 
 **This package supersedes the earlier manuscript**
 [`adaylar/s4_kasim2026_acik_problemler_paketi/makaleler/albayrak_erdos_gyarfas_370_11568.tex`](../s4_kasim2026_acik_problemler_paketi/makaleler/albayrak_erdos_gyarfas_370_11568.tex)
@@ -38,7 +44,8 @@ Let f(k) be the least order of a cubic graph with no cycle of length 4, 8, …, 
    (order 8,596; an earlier design with 87 copies, order 8,604, is also included); Pillon's placement uses 80 copies of H7 and that of de Vallibus 82.
 3. **H15 is unique** among connected graphs on at most 23 vertices with three attachments (degree 2), all other
    vertices of degree 3, no cycle of length 4, 8 or 16, and attachments pairwise at distance at least 3.
-4. On the Tutte–Coxeter graph, the order 370 is optimal for the library {H7, H15} (target 32), and no cubic graph on
+4. On the Tutte–Coxeter graph, the order 370 is optimal for the library {H7, H15} (target 32) — an independent
+   confirmation of a result of Marszałek (doi:10.5281/zenodo.24588312), also announced by de Vallibus — and no cubic graph on
    at most 22 vertices supports an {H7, H15} design for target 32.
 5. Obstructions for target 64 on bases of girth below 15. See Theorem 6 and Remark 7 of the paper. **Not new:** the
    failure of the record graphs on 272 vertices (Garcia, arXiv:2609.04686) and on 372 and 384 vertices (de Vallibus,
@@ -62,7 +69,8 @@ Let f(k) be the least order of a cubic graph with no cycle of length 4, 8, …, 
 | No {H7, H15} design for k = 5 on cubic graphs of girth ≥ 6 with 14..22 vertices and on McGee; no design for k = 4 below 78 vertices on the 112 cubic graphs with at most 12 vertices | **Solver verdicts without certificates** (CP-SAT). `logs/res_k*.json` only record the (empty) result lists of the original runs. In the packaging session the k = 5 runs were repeated for the graphs of girth ≥ 6 on 14, 16, 18, 20, 22 vertices (1, 1, 5, 32, 385 graphs, counts also confirmed with `geng` + `nauty-pickg`) and for McGee: all infeasible. The k = 4 runs were not repeated. | `logs/res_k4_*.json`, `logs/res_k5_*.json`, `logs/audit_k5_n*.log`, `logs/audit_f5_mcgee.log`, `logs/audit_girth6_counts.log` |
 | Counting obstruction for the 272-, 372-, 384-vertex graphs (paper Thm 6(1); known: Garcia for 272, de Vallibus for 372 and 384) | The inequalities (4,352 > 3,264; 21,120 > 20,736; 26,112 > 25,488) are exact arithmetic on cycle counts computed by `src/cyc.c`; the CP-SAT infeasibility of the orientation problem is a solver verdict | `logs/audit_orient6_*.log` |
 | Orbit inequality, n_t sets on the 406-, 506-, 602-vertex Cayley graphs (Thm 6(2),(3)) | The inequality is a hand proof (not machine checked); the n_t sets are computed by `src/caynt.py`. The CP-SAT scan over all Cayley graphs with at most 720 vertices (`src/cayscan.py`, 120 s per graph) was re-run on 2 December: 23 graphs of girth at least 11, of which 17 are infeasible by CP-SAT and 6 (on 406, 506, 602 vertices) are undecided by CP-SAT and infeasible by the orbit inequality (`src/orbit_ineq.py`). The cycle types of the AGL(1,29), AGL(1,31), AGL(1,37) graphs are in `logs/agl_types.log`; the constant orientation on AGL(1,37), a = 17, is checked by `src/agl37_check.py`. | `logs/audit_caynt.log`, `logs/cayscan_720.log`, `logs/cay_orbit_ineq.log`, `logs/agl_types.log`, `logs/agl37_check.log` |
-| Thm 6(4),(5) (contraction bound 322, lower bounds 193 and 2,167) | Hand proofs; the two recurrences were evaluated numerically (s(26) = 64, 1 + 3·64 = 193; F(26) = 720, 7 + 3·720 = 2,167) | paper |
+| Thm 6(4),(5) (contraction bound 322; lower bound 193 for H15-only designs; lower bound 2,167 for {H7, H15} on bases of girth at least 10) | Hand proofs; the two recurrences were evaluated numerically (s(26) = 64, 1 + 3·64 = 193; F(26) = 720, 7 + 3·720 = 2,167). The girth hypothesis in the second bound was missing in versions 1.0 and 1.1 | paper |
+| Window lemma (Lemma 4), finite case check | Enumeration of all (length, number of H7, orientation counts): no exception for target 32; for target 64 only 9-cycles carrying H7 everywhere with 33 ≤ W ≤ 36 | `src/window_cases.py`, `logs/window_cases.log` |
 
 Nothing here is a formal (Lean) proof. Solver verdicts (CP-SAT) come without machine-checkable certificates.
 
