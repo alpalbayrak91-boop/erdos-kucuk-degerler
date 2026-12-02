@@ -1,0 +1,383 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,
+  pdftitle={Vertex-replacement constructions avoiding power-of-two cycles: f(6) <= 8530, uniqueness of H15, and obstructions},
+  pdfauthor={Alp Albayrak}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Hs}{H_{7}}
+\newcommand{\Hf}{H_{15}}
+\newcommand{\TC}{\mathrm{TC}}
+% headline numbers (kept as macros so that they are changed in one place)
+\newcommand{\bestsix}{8{,}530}
+\newcommand{\bestsixHs}{250}
+\newcommand{\bestsixHf}{452}
+
+
+\title{Vertex-replacement constructions avoiding power-of-two cycles:\\
+$f(6)\le \bestsix$, uniqueness of the gadget $\Hf$, and obstructions}
+\author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. \texttt{alpalbayrak91@gmail.com}.
+ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f(k)$ be the least order of a cubic graph with no cycle of length $2^m$ for $2\le m\le k$; the
+Erd\H{o}s--Gy\'arf\'as conjecture for cubic graphs says that $f(k)\ge 2^{k+1}$ for all $k$. All known finite
+upper bounds for $k\ge 4$ come from replacing the vertices of a cubic base graph by the gadgets $\Hs$ and $\Hf$ of
+Exoo. We report computer-assisted results on this method.
+(i) $f(6)\le \bestsix$: on the $702$-vertex cubic graph of girth $16$ of Pol\'a\v{c}ek, $\bestsixHs$ copies of
+$\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed; the previous best bound was $8{,}660$ (Pillon). No design
+on this base has more than $318$ copies of $\Hs$, that is order less than $7{,}986$.
+On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $87$ are possible.
+(ii) $\Hf$ is unique: among all connected graphs on at most $23$ vertices with three vertices of degree $2$
+(the attachments), all others of degree $3$, no cycle of length $4$, $8$ or $16$, and attachments pairwise at
+distance at least $3$, the only one is $\Hf$.
+(iii) On the Tutte--Coxeter graph the order $370$ of Henry and Pillon is optimal for $\{\Hs,\Hf\}$, and no cubic
+graph on at most $22$ vertices supports any $\{\Hs,\Hf\}$-design for the target $32$.
+(iv) Below girth $15$ the method meets obstructions for the target $64$: the record graphs of girth $13$ and $14$
+on $272$, $372$ and $384$ vertices admit no orientation (the last two miss by about $2\%$), a generator-stratified
+orbit inequality rules out the Cayley graphs of $\mathrm{AGL}(1,29)$ left open by Garcia, and no Cayley graph
+$\mathrm{Cay}(\mathbb{Z}_p\rtimes\mathbb{Z}_m;\,t,g^{\pm1})$ on at most $720$ vertices works.
+All graphs, designs, certificates and programs are provided. The two record graphs were checked by two
+independently written programs; the scope of verification of the other computations is stated in
+Section~\ref{sec:data}.
+\end{abstract}
+
+\section{Introduction}
+
+Erd\H{o}s and Gy\'arf\'as asked whether every graph of minimum degree at least $3$ contains a cycle whose length
+is a power of two~\cite{Erdos97}; this is Problem~64 in the Erd\H{o}s problems database. Following
+Exoo~\cite{Exoo14}, let $f(k)$ denote the minimum order of a cubic graph with no cycle of length
+$4,8,\dots,2^k$. A cubic graph on fewer than $2^{k+1}$ vertices with this property would be a counterexample, so
+upper bounds on $f(k)$ measure how far explicit constructions are from one. It is known that $f(2)=10$,
+$f(3)=24$ (Markstr\"om~\cite{Markstrom04}) and $f(4)\le 78$~\cite{Exoo14}.
+
+For $k\ge 5$ all known bounds use \emph{vertex replacement}: every vertex of a cubic base graph is replaced by
+a small graph with three attachment vertices. Exoo~\cite{Exoo14} introduced the gadgets $\Hs$ and $\Hf$ and obtained
+$f(4)\le 78$ and a $450$-vertex graph for $k=5$; Garcia~\cite{Garcia26} repaired the latter and proved
+$f(6)\le 32{,}640$. Henry~\cite{Henry26} obtained $f(5)\le 370$ and $f(k)\le 15\,n_3(2^{k-2})-8$, where
+$n_3(g)$ is the least known order of a cubic graph of girth $g$; with the $702$-vertex graph of girth $16$ found
+by Pol\'a\v{c}ek~\cite{HoGcages} this gives $f(6)\le 10{,}522$. Pillon~\cite{Pillon26} proved
+$f(k)\le 15\,n_3(\lceil 0.99\cdot 2^{k-2}\rceil)$ for $k\ge 12$, rederived $f(5)\le 370$, and obtained
+$f(6)\le 8{,}660$ from the $620$-vertex graph $S(31)$ of girth $15$~\cite{BiggsHoare83}, together with lower
+bounds (``floors'') $354$ and $8{,}060$ for expansions of the two base graphs.
+The problem is currently very active: within the last days of November 2026 several further computer-assisted
+preprints appeared, among them $f(6)\le 10{,}498$ and bounds for non-cubic graphs of minimum degree
+$3$~\cite{Marszalek26}, and a $370$-vertex graph together with the statement that $370$ cannot be improved on
+the Tutte--Coxeter graph~\cite{deVallibus26}. To our knowledge $8{,}660$ was the best published bound for $f(6)$
+on 1 December 2026.
+
+\paragraph{Results.} We study the method by exhaustive and exact computation.
+
+\begin{theorem}\label{thm:f6}
+There is a cubic graph on $\bestsix$ vertices with no cycle of length $4$, $8$, $16$, $32$ or $64$. Hence
+$f(6)\le \bestsix$. It is obtained from Pol\'a\v{c}ek's $702$-vertex graph of girth $16$ by replacing
+$\bestsixHs$ vertices by $\Hs$ and $\bestsixHf$ vertices by $\Hf$.
+Moreover $S(31)$ admits a design with $87$ copies of $\Hs$ and $533$ copies of $\Hf$ (order $8{,}604$).
+\end{theorem}
+
+\begin{theorem}\label{thm:census}
+Let $P$ be a connected graph with exactly three vertices of degree $2$ and all other vertices of degree $3$,
+with no cycle of length $4$, $8$ or $16$, in which the three vertices of degree $2$ are pairwise at distance at
+least $3$. If $|V(P)|\le 23$ then $P\cong \Hf$.
+If the distance condition is dropped and $|V(P)|\le 19$, then $P$ is one of $\Hs$, $\Hs'$, $\Hf$.
+\end{theorem}
+
+\begin{theorem}\label{thm:small}
+\begin{enumerate}
+\item The minimum order of an $\{\Hs,\Hf\}$-expansion of the Tutte--Coxeter graph with no cycle of length
+$4,8,16,32$ is exactly $370$.
+\item No cubic graph on at most $22$ vertices, and not the McGee graph, has an $\{\Hs,\Hf\}$-expansion with
+no cycle of length $4,8,16,32$.
+\item No cubic graph on at most $12$ vertices has an expansion by single vertices, triangles, $\Hs$ and $\Hf$
+with no cycle of length $4,8,16$ and fewer than $78$ vertices.
+\end{enumerate}
+\end{theorem}
+
+Part~(3) extends Proposition~6.1 of~\cite{Garcia26} to bases containing $4$-cycles and to the gadget $\Hf$;
+part~(1) closes, for the library $\{\Hs,\Hf\}$, the gap between $370$ and the floor $354$ of~\cite{Pillon26};
+the same optimality statement was announced independently in~\cite{deVallibus26} while this note was being written.
+
+Theorem~\ref{thm:obs} in Section~\ref{sec:obs} collects the obstructions for bases of girth less than $15$.
+The programs are short and are described in Section~\ref{sec:data}; the statements above are results of
+exhaustive computer searches and of exact solvers, not formal proofs.
+
+\section{Gadgets, weights and the window condition}\label{sec:prelim}
+
+A \emph{vertex gadget} is a connected graph with three \emph{attachments} of degree $2$ and all other vertices of
+degree $3$. $\Hs$ has vertices $u,v,w,a,b,c,d$, attachments $u,v,w$, and edges
+$va$, $ab$, $bw$, $cv$, $wd$, $ac$, $cu$, $ud$, $db$. $\Hf$ consists of two copies $A,B$ of $\Hs$ and a vertex $z$, with the extra edges
+$v_Av_B$, $w_Az$, $zw_B$ and attachments $u:=z$, $v:=u_B$, $w:=u_A$~\cite{Exoo14,Garcia26}. The cycle lengths of
+$\Hs$ are $3,5,6,7$ and those of $\Hf$ are $3,5,6,7,9,\dots,15$. The sets of lengths of paths between two
+attachments are
+\begin{align*}
+\Hs&:\quad (u,v),(u,w)\mapsto\{2,\dots,6\},\qquad (v,w)\mapsto\{3,\dots,6\};\\
+\Hf&:\quad (u,v),(u,w)\mapsto\{3,\dots,14\},\qquad (v,w)\mapsto\{5,\dots,14\}.
+\end{align*}
+
+Let $B$ be a cubic graph. A \emph{design} assigns to each vertex $x$ a gadget and one incident edge $u(x)$; the
+expansion replaces $x$ by its gadget, attaching $u(x)$ to $u$ and the other two edges to $v$ and $w$.
+Since a gadget has exactly three outgoing edges, a cycle of the expansion either stays inside one gadget or
+passes through each gadget at most once and projects to a cycle $C$ of $B$ (Lemma~3.2 of~\cite{Garcia26}).
+Define the \emph{weight} of $x$ on $C$ as $w_x(C)=1+{}$(minimum internal path length), that is
+\[
+w_x(C)=\begin{cases}6 & \text{$\Hf$, $u(x)\notin E(C)$}\\ 4 & \text{$\Hf$, $u(x)\in E(C)$}\end{cases}
+\qquad
+w_x(C)=\begin{cases}4 & \text{$\Hs$, $u(x)\notin E(C)$}\\ 3 & \text{$\Hs$, $u(x)\in E(C)$,}\end{cases}
+\]
+and $W(C)=\sum_{x\in C}w_x(C)$. Because all path sets are intervals, the lengths of the cycles projecting to
+$C$ form the interval from $W(C)$ to $\sum_{x\in C}(1+\max)$, and the upper end is at least $7|C|$. Hence:
+
+\begin{lemma}[Window condition]\label{lem:window}
+Let $B$ have girth at least $5$ if $k=5$ and at least $10$ if $k=6$. An $\{\Hs,\Hf\}$-expansion of $B$ has no
+cycle of length $4,\dots,2^k$ if and only if $W(C)\ge 2^k+1$ for every cycle $C$ of $B$. Cycles of length at
+least $(2^k+1)/3$ satisfy this automatically.
+\end{lemma}
+
+For $k=6$ and $\Hf$ only, $W(C)=6|C|-2a(C)$, where $a(C)$ is the number of vertices of $C$ whose edge $u(x)$
+lies on $C$; the condition reads $a(C)\le 3|C|-33$ (Garcia). In particular girth at least $11$ is necessary, and
+cycles of length $11,12,13,14,15,16$ may have at most $0,3,6,9,12,15$ such vertices.
+
+\section{The bound \texorpdfstring{$f(6)\le\bestsix$}{f(6) <= 8530}}\label{sec:f6}
+
+Let $B$ be the cubic graph of girth $16$ on $702$ vertices listed in the House of Graphs table of
+cages~\cite{HoGcages} (file \texttt{k3\_g16\_n702.g6}); it is bipartite and has $9{,}828$, $13{,}104$ and
+$61{,}776$ cycles of length $16$, $18$ and $20$. By Lemma~\ref{lem:window} only these $84{,}708$ cycles matter.
+We maximised the number of copies of $\Hs$ by simulated annealing over pairs (gadget type, $u(x)$), keeping for
+every cycle the exact value of $W(C)$, followed by a large-neighbourhood search in which balls of $24$ to $60$
+base vertices are re-optimised exactly by CP-SAT while all other vertices stay fixed. The best design found has $\bestsixHs$ copies of $\Hs$ and $\bestsixHf$ of
+$\Hf$, that is $15\cdot 702-8\cdot \bestsixHs=\bestsix$ vertices. The minimum of $W(C)$ is $65$, attained by $907$
+cycles.
+
+\paragraph{Verification.} The design (file \texttt{F6\_8530.json}) was checked by a second program written
+independently of the optimiser: it rebuilds the explicit graph, recovers the partition into blocks from the
+graph, checks that every block is isomorphic to $\Hs$ or $\Hf$ with the right attachments and that the quotient
+is $B$, recomputes all path sets inside the blocks, and evaluates the exact set of lifted lengths of all
+$84{,}708$ base cycles. No forbidden length occurs. A direct count on the $\bestsix$-vertex graph gives $2{,}308$
+triangles and no cycle of length $4$, $8$ or $16$.
+
+\paragraph{The graph $S(31)$.} The same procedure on the $620$-vertex graph of girth $15$ (file
+\texttt{k3\_g15\_n620.g6}; $100{,}037$ cycles of length $15$ to $21$) gives a design with $87$ copies of $\Hs$,
+of order $8{,}604$, verified in the same way. Pillon's design has $80$ copies; the improvement
+comes from choosing the orientation and the gadget types together.
+
+\paragraph{How far can these two bases go?} Let $\lambda_C$ be non-negative integers attached to some cycles of
+the base. Every design satisfies $\sum_C\lambda_CW(C)\ge 65\sum_C\lambda_C$. The left-hand side equals
+$\sum_x g(x)$ with $g(x)=\sum_{C\ni x}\lambda_Cw_x(C)$, which depends only on the choice made at $x$; let $G_{15}(x)$
+and $G_7(x)$ be the maxima of $g(x)$ over the three choices of $u(x)$ for the gadgets $\Hf$ and $\Hs$. If $T$ is the
+set of vertices carrying $\Hs$, then
+\[\sum_{x\in T}\bigl(G_{15}(x)-G_7(x)\bigr)\ \le\ \sum_x G_{15}(x)-65\sum_C\lambda_C ,\]
+so $|T|$ is at most the largest $k$ for which the $k$ smallest differences $G_{15}(x)-G_7(x)$ sum to at most the
+right-hand side.
+
+\begin{proposition}\label{prop:floor}
+Every $\{\Hs,\Hf\}$-design for the target $64$ on the $702$-vertex base has at most $318$ copies of $\Hs$. Hence
+every expansion of this base with no cycle of length $4,\dots,64$ has at least $7{,}986$ vertices.
+\end{proposition}
+
+With $\lambda_C=1$ on all cycles of length equal to the girth one obtains at most $337$ copies for the $702$-vertex
+base and at most $155$ for $S(31)$; the latter is the floor $8{,}060$ of~\cite[Proposition~6.2]{Pillon26}. The
+multipliers behind Proposition~\ref{prop:floor} are obtained from the dual of the linear relaxation of the design
+problem (optimal value $318.09$), scaled and rounded to integers; the bound is then recomputed in exact integer
+arithmetic from the list of cycles and multipliers ($1{,}053$ cycles of length $16$; file
+\texttt{floor\_certificate\_b702.json}), so it does not depend on the LP solver. For $S(31)$ the linear relaxation
+gives nothing better than $155$. So the best order obtainable from the $702$-vertex base lies between $7{,}986$
+and $\bestsix$, and from $S(31)$ between $8{,}060$ and $8{,}604$; closing these gaps from either side is open.
+
+\section{Uniqueness of \texorpdfstring{$\Hf$}{H15}}\label{sec:census}
+
+A vertex gadget $P$ on $n$ vertices is the same thing as a cubic graph $G$ on $n+1$ vertices with a marked vertex
+$v$: add a new vertex adjacent to the three attachments. $P$ has no cycle of length $4$, $8$, $16$ exactly when
+every such cycle of $G$ passes through $v$, and the attachments are pairwise at distance at least $3$ in $P$
+exactly when $G$ has no $4$-cycle at all. So Theorem~\ref{thm:census} reduces to a search over squarefree cubic
+graphs. We generated them with \texttt{geng}~\cite{nauty} and, for each graph, intersected the vertex sets of all
+$8$-cycles; every vertex in the intersection was tested for cycles of length $4$, $8$, $16$ in its complement.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+order of $G$ & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24\\
+squarefree connected cubic graphs & 3 & 8 & 36 & 269 & 2{,}761 & 36{,}101 & 553{,}227 & 9{,}467{,}449\\
+gadgets found & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The single hit is $\Hf$. Without the distance condition (all connected cubic graphs on $8,\dots,20$ vertices:
+$5$, $19$, $85$, $509$, $4{,}060$, $41{,}301$, $510{,}489$ graphs) the search returns $\Hs$, the symmetric $7$-vertex gadget $\Hs'$
+of~\cite{Garcia26} and $\Hf$. This extends Proposition~6.2 of~\cite{Garcia26} (orders $5$ to $11$) and
+Proposition~7.1 of~\cite{Pillon26} (orders $13$ and $15$, for prescribed distances).
+
+We also searched for \emph{composite} gadgets: a small cubic graph with a marked vertex whose other vertices are
+replaced by single vertices, triangles, $\Hs$ or $\Hf$, with exact windows for the internal cycles (no internal
+cycle of length $4,8,\dots,64$). For all connected cubic graphs on at most $12$ vertices, all marked vertices and
+all assignments of blocks, no composite gadget on at most $63$ vertices has attachment distances at least
+$(3,4,5)$ or at least $(4,4,4)$, in any order; all instances were proved infeasible by CP-SAT. The attachment
+distances of $\Hf$ are $(3,3,5)$, and a gadget with larger distances would have large consequences
+(Section~\ref{sec:obs}); in this range $\Hf$ is isolated.
+
+\section{Exact optima on small bases}\label{sec:small}
+
+For a fixed base the search for a design of minimum order is an integer program: one $0/1$ choice of gadget and
+of $u(x)$ per vertex, and one linear inequality per base cycle (more generally, a choice of window per cycle
+when single vertices and triangles are allowed). We solved these programs with CP-SAT~\cite{ortools}.
+
+For the Tutte--Coxeter graph ($90$, $72$, $300$ cycles of length $8$, $10$, $12$) the optimum for $\{\Hs,\Hf\}$ and
+$k=5$ is $370$, with $10$ copies of $\Hs$; optimality was confirmed by a second model solved with
+HiGHS. For $k=5$ a base must have girth at least $6$, since a $5$-cycle has $W\le 30$. Among all cubic graphs of
+girth at least $6$ on $14$ to $22$ vertices ($1$, $1$, $5$, $32$, $385$ graphs) and the McGee graph, none has a
+design. For $k=4$ and the library of single vertices, triangles, $\Hs$, $\Hf$, all $112$ connected cubic graphs on
+at most $12$ vertices were treated with all their cycles; no design has fewer than $78$ vertices.
+
+\section{Obstructions below girth 15}\label{sec:obs}
+
+A base on $N$ vertices carrying a design with $\Hf$ only gives $f(6)\le 15N$, and $N<570$ would improve
+Theorem~\ref{thm:f6}. The smallest known cubic graphs of girth $13$ and $14$ have $272$, $372$ and $384$ vertices.
+
+\begin{theorem}\label{thm:obs}
+For the target $64$ and the gadget $\Hf$:
+\begin{enumerate}
+\item The cubic graphs of girth $13$ on $272$ vertices and of girth $14$ on $372$ and $384$ vertices
+\cite{HoGcages} have no valid orientation.
+\item Let $B=\mathrm{Cay}(G;\{t,g,g^{-1}\})$ with $t^2=1$, of girth at least $14$. If $B$ has a $14$-cycle with
+$n_t$ edges labelled $t$ and a valid orientation in which a fraction $p$ of the vertices choose their $t$-edge, then
+\begin{equation}\label{eq:orbit}
+(14-n_t)+(3n_t-14)\,p\ \le\ 9 .
+\end{equation}
+In particular $14$-cycles with $n_t=4$ and with $n_t=6$ cannot both occur, nor can $n_t=0$ and $n_t\ge 5$.
+\item No Cayley graph $\mathrm{Cay}(\mathbb{Z}_p\rtimes\mathbb{Z}_m;\{t,g,g^{-1}\})$ with $p$ prime, $t=(-1,0)$,
+$g=(a,1)$ and at most $720$ vertices has a valid orientation.
+\item If the edges $u(x)$ form a perfect matching $M$ of $B$, then contracting $M$ gives a $4$-regular graph of
+girth at least $9$; hence $|V(B)|\ge 322$.
+\item Every $\{\Hs,\Hf\}$-expansion with no cycle of length $4,\dots,64$ has at least $2{,}167$ vertices, and a
+base carrying a design with $\Hf$ only has at least $193$ vertices.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof and comments]
+(1) Garcia's counting lemma~\cite[Lemma~5.2]{Garcia26}: if $c_{\min}(x)$ is the least number of $\ell$-cycles
+through an edge at $x$, a valid orientation needs $\sum_x c_{\min}(x)\le (3\ell-33)N_\ell$. For the three graphs
+the two sides are $4{,}352>3{,}264$ ($\ell=13$), $21{,}120>20{,}736$ and $26{,}112>25{,}488$ ($\ell=14$).
+The last two fail by $1.9\%$ and $2.4\%$; CP-SAT confirms infeasibility in all three cases.
+
+(2) Left translations are automorphisms. For a $14$-cycle $C$, summing $a(\gamma C)$ over $\gamma\in G$, a
+$t$-edge is the $t$-edge of both its ends and contributes $2p$ on average, while an edge $\{x,xg\}$ is the
+$g$-edge of $x$ and the $g^{-1}$-edge of $xg$ and contributes $1-p$. So the average of $a$ over the orbit is
+$2n_tp+(14-n_t)(1-p)$, which must be at most $9$. With $n_t=4$ this gives $p\ge 1/2$, with $n_t=6$ it gives
+$p\le 1/4$, with $n_t=0$ it gives $p\ge 5/14$ and with $n_t=5$ it gives $p\le 0$.
+
+(3) For each pair $(p,m)$ with $m$ even, $m\mid p-1$, $pm\le 720$ and each $a$ of order at least $11$ in the
+subgroup of order $m$ we computed the girth and the cycles of length at most $16$. Whenever the girth is at
+least $11$ the instance is infeasible: by~\eqref{eq:orbit} or its analogue for shorter cycles, and in every case
+by CP-SAT, except for the graphs of girth $14$ on $406$, $506$ and $602$ vertices, where CP-SAT did not finish and
+\eqref{eq:orbit} applies: the $14$-cycles have $n_t\in\{0,4,5,6,7\}$, $\{3,4,6\}$ and $\{0,5,6,7\}$ respectively.
+The $406$-vertex graph is $\mathrm{Cay}(\mathbb{Z}_{29}\rtimes\mathbb{Z}_{14})$ with $a=4$.
+The same inequality settles the instances left open in~\cite[Section~5]{Garcia26}: both classes of girth-$14$
+generating sets of $\mathrm{AGL}(1,29)$ ($812$ vertices) contain $14$-cycles with $n_t=4$ and $n_t=6$ and are
+infeasible; for $\mathrm{AGL}(1,31)$ three of the four classes are infeasible in the same way and the class
+$a\in\{7,9\}$ remains undecided (its $14$-cycles have $n_t=6$ and it has $15$-cycles consisting of $g$-edges
+only, which leaves $1/5\le p\le 1/4$); for $\mathrm{AGL}(1,37)$ the class $a\in\{17,24\}$, whose $14$-cycles all
+have $n_t=6$, has a valid orientation, namely the constant choice $u(x)=\{x,xg\}$, for which the minimum of $W$
+over all cycles is $68$. This gives a $19{,}980$-vertex graph and is therefore not competitive.
+
+(4) If $u(x)\in M$ for all $x$, a cycle with $\gamma$ edges outside $M$ and $k$ edges in $M$ has
+$W=6\gamma+2k$, and $k\le\gamma$. A cycle of the contracted graph of length $\gamma\le 8$ lifts to a cycle with
+$W\le 8\gamma\le 64$. The Moore bound for $4$-regular graphs of girth $9$ is $161$.
+
+(5) Fix a base vertex $x_0$ and call the weight of a path from $x_0$ the sum of the weights of its internal
+vertices. Two different paths of weight at most $26$ ending at the same vertex would give a cycle of weight at
+most $26+26+12<65$. From a vertex reached through an edge, the two continuations cost at most $4$ and $6$ for
+$\Hf$ and at most $3$ and $4$ for $\Hs$. Hence the number $s(w)$ of vertices reached with budget $w$ after the
+first edge satisfies $s(w)\ge 1+s(w-4)+s(w-6)$ for $\Hf$ only, which gives $s(26)\ge 64$ and $1+3\cdot 64=193$
+vertices. With both gadgets, the cheapest possible content $F(w)$ of the subtree satisfies
+$F(w)=\min\{15+F(w-4)+F(w-6),\,7+F(w-3)+F(w-4)\}$, $F(w)=0$ for $w<0$, and $7+3F(26)=2{,}167$.
+\end{proof}
+
+\begin{remark}
+The graphs on $372$ and $384$ vertices would give $f(6)\le 5{,}580$ and $5{,}760$. They fail only because their
+$14$-cycles are almost uniformly distributed over the edges. Subdividing two distant edges and joining the new
+vertices relieves the $14$-cycles but creates $12$-cycles through the new edge, which cannot be oriented.
+Whether some cubic graph on fewer than $570$ vertices has a valid orientation is the main open question about
+the method for $k=6$; by~(5) and Theorem~\ref{thm:census} the answer decides whether the method can go
+substantially below $8{,}500$.
+\end{remark}
+
+\section{Data and verification}\label{sec:data}
+
+The repository \url{https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler} (directory
+\texttt{adaylar/s5\_erdos\_gyarfas\_f6\_8538}) contains the designs (\texttt{F6\_8530.json},
+\texttt{S31\_8604.json}: gadget type and $u$-neighbour of every base vertex), the expanded graphs in graph6
+format, the certificate of Proposition~\ref{prop:floor}, the logs of the runs, and the programs: a cycle lister,
+the annealer, the CP-SAT models, the gadget census, and two independent verifiers of designs. Base graphs are
+taken from the House of Graphs~\cite{HoGcages}; gadget definitions from~\cite{Garcia26}.
+
+\paragraph{Scope of verification.}
+\begin{itemize}
+\item Theorem~\ref{thm:f6}: both graphs were checked by two independently written programs (block decomposition
+with exact path sets; direct counting of cycles of length $3,4,8,16$). The absence of cycles of length $32$ and
+$64$ rests on Lemma~\ref{lem:window} and the exact lifted length sets, not on a direct count.
+\item Proposition~\ref{prop:floor}: exact integer arithmetic on the certificate; the certificate itself comes from
+an LP solver and needs no trust.
+\item Theorem~\ref{thm:census} and the composite search: one program each; the census runs for orders $10$ to $18$
+were repeated with identical output. The run for order $24$ was split into $96$ parts and executed on public
+continuous-integration machines; $68$ of the parts were repeated on a second machine, with identical counts of
+graphs.
+\item Theorem~\ref{thm:small}: CP-SAT verdicts; the Tutte--Coxeter optimum was also obtained by an independently
+written model solved with HiGHS.
+\item Theorem~\ref{thm:obs}: (2), (4), (5) are proofs. In (1) the two sides of the counting inequality are computed
+directly. In (3) the cycle types were computed by two independently written programs, and infeasibility is a
+CP-SAT verdict or follows from~\eqref{eq:orbit}.
+\end{itemize}
+Solver verdicts (CP-SAT, HiGHS) are not accompanied by machine-checkable certificates.
+
+\paragraph{Author's role and use of AI systems.} The author initiated and directed this project, set its goals,
+built and supervises the workflow of AI systems in which it was carried out (Claude; Gemini; open models through
+Open Math OS), and is responsible for the content and for the decision to release it. Within that workflow the AI
+systems contributed substantially to the search for constructions and arguments, to writing and running the
+programs, and to drafting the text. An earlier version of this manuscript (1 December 2026) claimed $f(5)\le 370$
+and $f(6)\le 11{,}568$ as new; both were already superseded by~\cite{Henry26,Pillon26}, and that version should not
+be cited.
+
+\begin{thebibliography}{99}
+\bibitem{BiggsHoare83} N.~L.~Biggs and M.~J.~Hoare, The sextet construction for cubic graphs,
+\emph{Combinatorica} 3 (1983), 153--165.
+\bibitem{Erdos97} P.~Erd\H{o}s, Some old and new problems in various branches of combinatorics,
+\emph{Discrete Math.} 165/166 (1997), 227--231.
+\bibitem{Exoo14} G.~Exoo, Three graphs and the Erd\H{o}s--Gy\'arf\'as conjecture, arXiv:1403.5636 (2014).
+\bibitem{Garcia26} D.~Garcia, Small graphs without power-of-two cycles: a lower bound of 24, a correction to a
+construction of Exoo, and explicit bounds for $f(k)$, arXiv:2609.04686 (2026).
+\bibitem{Henry26} K.~Henry, Improved cubic graph constructions avoiding power-of-two cycle lengths, Zenodo
+(3 November 2026), \href{https://doi.org/10.5281/zenodo.23886386}{doi:10.5281/zenodo.23886386}.
+\bibitem{HoGcages} House of Graphs, Cages, \url{https://houseofgraphs.org/meta-directory/cages} (accessed
+1 December 2026); the $702$-vertex graph of girth $16$ is credited there to Pol\'a\v{c}ek (21 October 2026),
+the $372$-vertex graph of girth $14$ to Exoo and Kolokolnikov, arXiv:2611.09000.
+\bibitem{deVallibus26} de Vallibus, The de Vallibus $f(5)$-graph: a $\mathbb{Z}_5$-symmetric $370$-vertex cubic
+graph avoiding cycles of length $4$, $8$, $16$, $32$, Zenodo (1 December 2026),
+\href{https://doi.org/10.5281/zenodo.24726839}{doi:10.5281/zenodo.24726839}.
+\bibitem{Marszalek26} A.~Marsza\l{}ek, Machina Mathematica: computer-assisted and formally verified results on
+open problems in mathematics, Zenodo (30 November 2026),
+\href{https://doi.org/10.5281/zenodo.24688884}{doi:10.5281/zenodo.24688884}.
+\bibitem{Markstrom04} K.~Markstr\"om, Extremal graphs for some problems on cycles in graphs,
+\emph{Congr. Numer.} 171 (2004), 179--192.
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism, II, \emph{J. Symbolic Comput.} 60
+(2014), 94--112.
+\bibitem{ortools} L.~Perron and F.~Didier, CP-SAT, Google OR-Tools, version 9.15.
+\bibitem{Pillon26} B.~Pillon, Orientation theorems and improved bounds for power-of-two-cycle-free cubic
+graphs, Zenodo (26 November 2026),
+\href{https://doi.org/10.5281/zenodo.24604702}{doi:10.5281/zenodo.24604702}.
+\end{thebibliography}
+\end{document}

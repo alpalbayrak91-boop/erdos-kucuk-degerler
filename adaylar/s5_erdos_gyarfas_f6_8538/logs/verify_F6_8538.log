@@ -1,0 +1,63 @@
+F6_8538: base n=702 (bases/k3_g16_n702.g6), H7=249, H15=453, expanded order=8538 (expected 8538, json says 8538)
+rebuilt graph identical to shipped graphs/F6_8538.g6.gz: True
+L=16 sayi=9828
+L=18 sayi=13104
+L=20 sayi=61776
+{
+ "label": "F6_8538",
+ "n": 8538,
+ "blocks": 702,
+ "partition_valid": true,
+ "problems": [],
+ "types": {
+  "H15": 453,
+  "H7": 249
+ },
+ "all_blocks_match_garcia": true,
+ "min_internal_traversal": 2,
+ "internal_cycle_lengths": [
+  3,
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "internal_forbidden": [],
+ "quotient_cubic": true,
+ "quotient_equals_base_identity": true,
+ "H7_count": 249,
+ "H7_edges_inside_I": 143,
+ "base_cycle_counts": {
+  "16": 9828,
+  "18": 13104,
+  "20": 61776
+ },
+ "forbidden_hits_from_base_cycles": {},
+ "bad_examples": [],
+ "min_lift_over_enumerated_cycles": 65,
+ "lmin_histogram_low": {
+  "65": 868,
+  "66": 2266,
+  "67": 3005,
+  "68": 2276,
+  "69": 1022,
+  "70": 318,
+  "71": 68,
+  "72": 196
+ },
+ "tail_bound": "l >= 21 icin uzunluk >= (1+2)*21 = 63"
+}
+window verification time 67s
+SUMMARY {"blocks": 702, "types": {"H15": 453, "H7": 249}, "H7_count": 249, "H7_edges_inside_I": 143, "base_cycle_counts": {"16": 9828, "18": 13104, "20": 61776}, "min_lift_over_enumerated_cycles": 65, "lmin_histogram_low": {"65": 868, "66": 2266, "67": 3005, "68": 2276, "69": 1022, "70": 318, "71": 68, "72": 196}, "forbidden_hits_from_base_cycles": {}, "internal_forbidden": [], "quotient_equals_base_identity": true}
+direct counts (cyc_mitm): L=3 sayi=2310 (0.04s)
+L=4 sayi=0 (0.22s)
+L=8 sayi=0 (0.18s)
+L=16 sayi=0 (0.96s)  [2s]
+triangles (L=3): 2310
+VERDICT F6_8538 PASS

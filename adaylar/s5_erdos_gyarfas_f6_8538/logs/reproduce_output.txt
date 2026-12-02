@@ -1,0 +1,46 @@
+python: /usr/bin/python3 (Python 3.11.2); threads: 2; 2026-12-01T20:53:09Z
+
+== 1. compile C/C++ tools
+
+== 2. verify both designs with both verifiers
+-- F6_8538
+F6_8538: base n=702 (bases/k3_g16_n702.g6), H7=249, H15=453, expanded order=8538 (expected 8538, json says 8538)
+rebuilt graph identical to shipped graphs/F6_8538.g6.gz: True
+window verification time 67s
+SUMMARY {"blocks": 702, "types": {"H15": 453, "H7": 249}, "H7_count": 249, "H7_edges_inside_I": 143, "base_cycle_counts": {"16": 9828, "18": 13104, "20": 61776}, "min_lift_over_enumerated_cycles": 65, "lmin_histogram_low": {"65": 868, "66": 2266, "67": 3005, "68": 2276, "69": 1022, "70": 318, "71": 68, "72": 196}, "forbidden_hits_from_base_cycles": {}, "internal_forbidden": [], "quotient_equals_base_identity": true}
+direct counts (cyc_mitm): L=3 sayi=2310 (0.04s)
+triangles (L=3): 2310
+VERDICT F6_8538 PASS
+-- S31_8604
+S31_8604: base n=620 (bases/k3_g15_n620.g6), H7=87, H15=533, expanded order=8604 (expected 8604, json says 8604)
+rebuilt graph identical to shipped graphs/S31_8604.g6.gz: True
+window verification time 74s
+SUMMARY {"blocks": 620, "types": {"H15": 533, "H7": 87}, "H7_count": 87, "H7_edges_inside_I": 4, "base_cycle_counts": {"15": 1984, "16": 4185, "17": 7440, "18": 6200, "19": 14880, "20": 25668, "21": 39680}, "min_lift_over_enumerated_cycles": 65, "lmin_histogram_low": {"65": 374, "66": 506, "67": 525, "68": 507, "69": 617, "70": 712, "71": 851, "72": 943}, "forbidden_hits_from_base_cycles": {}, "internal_forbidden": [], "quotient_equals_base_identity": true}
+direct counts (cyc_mitm): L=3 sayi=2306 (0.12s)
+triangles (L=3): 2306
+VERDICT S31_8604 PASS
+
+== 3. gadget census, cubic graphs on 10..18 vertices
+G on 10 vertices [gad]: graphs read 3, usable (G,v) reported 0  (identical-to-logs)
+G on 10 vertices [gad2]: graphs read 19, usable (G,v) reported 0  (identical-to-logs)
+G on 12 vertices [gad]: graphs read 8, usable (G,v) reported 0  (identical-to-logs)
+G on 12 vertices [gad2]: graphs read 85, usable (G,v) reported 0  (identical-to-logs)
+G on 14 vertices [gad]: graphs read 36, usable (G,v) reported 0  (identical-to-logs)
+G on 14 vertices [gad2]: graphs read 509, usable (G,v) reported 0  (identical-to-logs)
+G on 16 vertices [gad]: graphs read 269, usable (G,v) reported 1  (identical-to-logs)
+G on 16 vertices [gad2]: graphs read 4060, usable (G,v) reported 1  (identical-to-logs)
+G on 18 vertices [gad]: graphs read 2761, usable (G,v) reported 0  (identical-to-logs)
+G on 18 vertices [gad2]: graphs read 41301, usable (G,v) reported 0  (identical-to-logs)
+
+== 4. f(5) optimum on the Tutte-Coxeter graph, library {H7,H15}, time limit 300s
+line 0 n=30 -> FEASIBLE order=370 bound=362 cyc=162 types=F7FFFFF77FFF77FFFF77FF7FF77FFF
+done bases/base_tutte_coxeter.g6 k=5 best=370 time=300.2s
+
+================ SUMMARY ================
+STEP                         RESULT   NOTE
+1 compile                    PASS     cyc gadget_scan anneal2 enumcyc cyc_mitm
+2 verify F6_8538             PASS     block decomposition + direct count
+2 verify S31_8604            PASS     block decomposition + direct count
+3 gadget census 10..18       PASS     counts and hits identical to logs/
+4 f(5) Tutte-Coxeter         PARTIAL  order 370 found, optimality not proved within 300s
+RC=1

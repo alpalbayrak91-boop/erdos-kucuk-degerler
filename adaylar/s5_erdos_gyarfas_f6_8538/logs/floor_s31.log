@@ -1,0 +1,15 @@
+vertices 620 cycles used 100037
+uniform weights on the 1984 cycles of length 15: #H7 <= 155  (order >= 8060)
+uniform weights on the 4185 cycles of length 16: #H7 <= 280  (order >= 7060)
+uniform weights on the 7440 cycles of length 17: #H7 <= 392  (order >= 6164)
+uniform weights on the 6200 cycles of length 18: #H7 <= 490  (order >= 5380)
+uniform weights on the 14880 cycles of length 19: #H7 <= 579  (order >= 4668)
+uniform weights on the 25668 cycles of length 20: #H7 <= 620  (order >= 4340)
+uniform weights on the 39680 cycles of length 21: #H7 <= 620  (order >= 4340)
+LP built (100037, 3720) 11784960 [93s]
+LP status 0 Optimization terminated successfully. (HiGHS Status 7: Optimal) value 155.00000000124334 [742s]
+scale 10000: 930 cycles with positive integer multiplier, #H7 <= 155 (order >= 8060)
+scale 100000: 930 cycles with positive integer multiplier, #H7 <= 155 (order >= 8060)
+scale 100: 905 cycles with positive integer multiplier, #H7 <= 165 (order >= 7980)
+scale 10: 179 cycles with positive integer multiplier, #H7 <= 345 (order >= 6540)
+certificate written: #H7 <= 155 order >= 8060

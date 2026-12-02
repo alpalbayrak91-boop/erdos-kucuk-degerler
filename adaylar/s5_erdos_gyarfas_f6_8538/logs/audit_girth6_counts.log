@@ -1,0 +1,11 @@
+# connected cubic graphs, girth >= 5 (geng -c -d3 -D3 -t -f) and girth >= 6 (python girth filter / nauty-pickg -g6:)
+n=14 girth>=5: 9  girth>=6: 1
+n=16 girth>=5: 49  girth>=6: 1
+n=18 girth>=5: 455  girth>=6: 5
+n=20 girth>=5: 5783  girth>=6: 32
+# nauty-pickg cross-check
+n=14 girth>=5: 9 girth>=6: 1
+n=16 girth>=5: 49 girth>=6: 1
+n=18 girth>=5: 455 girth>=6: 5
+n=20 girth>=5: 5783 girth>=6: 32
+n=22 girth>=6: 385 (geng -c -d3 -D3 -t -f 22 | nauty-pickg -g6:)

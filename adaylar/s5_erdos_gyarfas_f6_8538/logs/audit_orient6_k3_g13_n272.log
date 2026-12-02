@@ -1,0 +1,6 @@
+bases/k3_g13_n272.g6 n 272 cycles<=16 {13: 544, 14: 1632, 15: 1360, 16: 2465} 0s
+  l=13: N=544 cap=6 sum c_min=4352 vs cap*N=3264 -> BLOCKED
+  l=14: N=1632 cap=9 sum c_min=14688 vs cap*N=14688 -> passes
+  l=15: N=1360 cap=12 sum c_min=12512 vs cap*N=16320 -> passes
+  l=16: N=2465 cap=15 sum c_min=25024 vs cap*N=36975 -> passes
+  orientation: INFEASIBLE 46s

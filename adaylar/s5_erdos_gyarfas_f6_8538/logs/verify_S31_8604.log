@@ -1,0 +1,71 @@
+S31_8604: base n=620 (bases/k3_g15_n620.g6), H7=87, H15=533, expanded order=8604 (expected 8604, json says 8604)
+rebuilt graph identical to shipped graphs/S31_8604.g6.gz: True
+L=15 sayi=1984
+L=16 sayi=4185
+L=17 sayi=7440
+L=18 sayi=6200
+L=19 sayi=14880
+L=20 sayi=25668
+L=21 sayi=39680
+{
+ "label": "S31_8604",
+ "n": 8604,
+ "blocks": 620,
+ "partition_valid": true,
+ "problems": [],
+ "types": {
+  "H15": 533,
+  "H7": 87
+ },
+ "all_blocks_match_garcia": true,
+ "min_internal_traversal": 2,
+ "internal_cycle_lengths": [
+  3,
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15
+ ],
+ "internal_forbidden": [],
+ "quotient_cubic": true,
+ "quotient_equals_base_identity": true,
+ "H7_count": 87,
+ "H7_edges_inside_I": 4,
+ "base_cycle_counts": {
+  "15": 1984,
+  "16": 4185,
+  "17": 7440,
+  "18": 6200,
+  "19": 14880,
+  "20": 25668,
+  "21": 39680
+ },
+ "forbidden_hits_from_base_cycles": {},
+ "bad_examples": [],
+ "min_lift_over_enumerated_cycles": 65,
+ "lmin_histogram_low": {
+  "65": 374,
+  "66": 506,
+  "67": 525,
+  "68": 507,
+  "69": 617,
+  "70": 712,
+  "71": 851,
+  "72": 943
+ },
+ "tail_bound": "l >= 22 icin uzunluk >= (1+2)*22 = 66"
+}
+window verification time 74s
+SUMMARY {"blocks": 620, "types": {"H15": 533, "H7": 87}, "H7_count": 87, "H7_edges_inside_I": 4, "base_cycle_counts": {"15": 1984, "16": 4185, "17": 7440, "18": 6200, "19": 14880, "20": 25668, "21": 39680}, "min_lift_over_enumerated_cycles": 65, "lmin_histogram_low": {"65": 374, "66": 506, "67": 525, "68": 507, "69": 617, "70": 712, "71": 851, "72": 943}, "forbidden_hits_from_base_cycles": {}, "internal_forbidden": [], "quotient_equals_base_identity": true}
+direct counts (cyc_mitm): L=3 sayi=2306 (0.12s)
+L=4 sayi=0 (0.19s)
+L=8 sayi=0 (0.38s)
+L=16 sayi=0 (0.77s)  [2s]
+triangles (L=3): 2306
+VERDICT S31_8604 PASS

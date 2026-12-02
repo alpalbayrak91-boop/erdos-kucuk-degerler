@@ -1,0 +1,46 @@
+name: gadget-census-24
+# Exhaustive census of vertex gadgets on 23 vertices for the Erdos-Gyarfas replacement method:
+# every squarefree connected cubic graph on 24 vertices (nauty geng, 96 residue classes) is scanned for a
+# vertex whose deletion leaves no cycle of length 4, 8 or 16. Runs only on pushes to this branch.
+on:
+  push:
+    branches: ['ci/census24']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95]
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq nauty
+          gcc -O2 -o gadget_scan ci/census24/gadget_scan.c
+      - name: self-test (orders 16 and 18 must give exactly one gadget, H15)
+        run: |
+          GENG=$(command -v nauty-geng || command -v geng)
+          $GENG -q -c -d3 -D3 -f 16 | ./gadget_scan 2 > t16.txt 2> t16.err
+          $GENG -q -c -d3 -D3 -f 18 | ./gadget_scan 2 > t18.txt 2> t18.err
+          cat t16.err t18.err
+          test "$(wc -l < t16.txt)" = "1"
+          test "$(cut -d' ' -f1-4 t16.txt)" = "15 3 3 5"
+          test "$(wc -l < t18.txt)" = "0"
+      - name: census chunk
+        run: |
+          set -o pipefail
+          GENG=$(command -v nauty-geng || command -v geng)
+          $GENG -q -c -d3 -D3 -f 24 ${{ matrix.chunk }}/96 | ./gadget_scan 2 > gad_24_${{ matrix.chunk }}.txt 2> gad_24_${{ matrix.chunk }}.err
+          cat gad_24_${{ matrix.chunk }}.err
+          echo "hits: $(wc -l < gad_24_${{ matrix.chunk }}.txt)"
+          cat gad_24_${{ matrix.chunk }}.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gad24-${{ matrix.chunk }}
+          path: gad_24_*
