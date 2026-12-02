@@ -6,11 +6,14 @@ Purpose:
      Procrustes: min_{R in O(d)} ||X_u R - X_v||_F.
   2. Constructs the cellular sheaf coboundary operator delta^0 in R^{(|E|d) x (|V|d)}
      and Sheaf Laplacian L_F = (delta^0)^T delta^0.
-  3. Measures smallest eigenvalue lambda_0(L_F), spectral gap, dim H^0, dim H^1,
-     Procrustes orthogonality error ||R^T R - I_d||_F, cycle holonomy defect
-     ||M_gamma - I_d||_F, and Dirichlet energy under harmonic diffusion.
-  4. Provides a Modal 30 USD/month serverless entrypoint (`run_on_modal`) guarded
-     so local deterministic execution runs without Modal credentials.
+  3. Computes exact gauge-invariant spanning-tree fundamental cycle basis holonomies
+     over all cycles in H_1(G), measuring max ||M_gamma - I_d||_F (fixes single-outer-cycle
+     blindspot on chorded graphs like diamond-with-chord).
+  4. Measures smallest eigenvalue lambda_0(L_F), spectral gap, dim H^0, dim H^1,
+     Procrustes orthogonality error ||R^T R - I_d||_F, SO(d) rotation holonomy
+     spectrum 2*(1 - cos(theta/3)), and Dirichlet energy under harmonic diffusion.
+  5. Provides a Modal 30 USD/month serverless entrypoint (`run_modal_procrustes_suite`)
+     guarded so local deterministic execution runs without Modal credentials.
 
 Currency policy: USD only (zero ASCII dollar symbols).
 """
@@ -18,6 +21,7 @@ Currency policy: USD only (zero ASCII dollar symbols).
 from __future__ import annotations
 
 import argparse
+from collections import deque
 from dataclasses import dataclass, asdict
 import hashlib
 import json
@@ -48,6 +52,70 @@ def orthogonal_procrustes(X_u: np.ndarray, X_v: np.ndarray) -> Tuple[np.ndarray,
     return R, fit_res, ortho_err
 
 
+def block_rotation_matrix(d: int, theta: float) -> np.ndarray:
+    """Construct a block-diagonal SO(d) rotation matrix rotating each 2D plane by theta."""
+    R = np.eye(d, dtype=np.float64)
+    c, s = math.cos(theta), math.sin(theta)
+    for i in range(0, d - 1, 2):
+        R[i, i] = c
+        R[i, i + 1] = -s
+        R[i + 1, i] = s
+        R[i + 1, i + 1] = c
+    return R
+
+
+def compute_fundamental_cycle_holonomies(
+    num_verts: int,
+    edge_pairs: Sequence[Tuple[int, int]],
+    R_list: Sequence[np.ndarray],
+    d: int,
+) -> Tuple[float, List[float], int]:
+    """Compute exact gauge-invariant holonomy defects ||M_gamma - I_d||_F for every
+    fundamental cycle in a BFS spanning forest of the graph.
+    """
+    adj: List[List[Tuple[int, int, bool]]] = [[] for _ in range(num_verts)]
+    for idx, (u, v) in enumerate(edge_pairs):
+        adj[u].append((v, idx, True))
+        adj[v].append((u, idx, False))
+
+    visited = [False] * num_verts
+    potential: List[Optional[np.ndarray]] = [None] * num_verts
+    tree_edges = set()
+
+    for root in range(num_verts):
+        if visited[root]:
+            continue
+        visited[root] = True
+        potential[root] = np.eye(d, dtype=np.float64)
+        q: deque[int] = deque([root])
+        while q:
+            curr = q.popleft()
+            p_curr = potential[curr]
+            assert p_curr is not None
+            for nxt, e_idx, forward in adj[curr]:
+                if not visited[nxt]:
+                    visited[nxt] = True
+                    tree_edges.add(e_idx)
+                    R_step = R_list[e_idx] if forward else R_list[e_idx].T
+                    potential[nxt] = R_step @ p_curr
+                    q.append(nxt)
+
+    I_d = np.eye(d, dtype=np.float64)
+    defects: List[float] = []
+    for idx, (u, v) in enumerate(edge_pairs):
+        if idx in tree_edges:
+            continue
+        p_u = potential[u]
+        p_v = potential[v]
+        assert p_u is not None and p_v is not None
+        # Transport from root -> u (p_u), across chord u->v (R_list[idx]), back v -> root (p_v.T)
+        M_hol = p_v.T @ R_list[idx] @ p_u
+        defects.append(float(np.linalg.norm(M_hol - I_d, ord="fro")))
+
+    max_defect = max(defects) if defects else 0.0
+    return max_defect, [round(x, 8) for x in defects], len(defects)
+
+
 def build_sheaf_coboundary(
     num_verts: int,
     edges: Sequence[Tuple[int, int, np.ndarray, np.ndarray]],
@@ -74,9 +142,12 @@ class SheafProcrustesWitness:
     num_edges: int
     stalk_dim: int
     noise_sigma: float
+    holonomy_angle_rad: float
+    num_fundamental_cycles: int
     max_procrustes_ortho_err: float
     mean_procrustes_fit_res: float
     cycle_holonomy_defect_fro: float
+    fundamental_cycle_defects: List[float]
     lambda_0: float
     spectral_gap: float
     dim_h0_num: int
@@ -104,6 +175,7 @@ def evaluate_scenario(
     *,
     noise_sigma: float = 0.0,
     twist_last_edge: bool = False,
+    rotation_angle_rad: float = 0.0,
     seed: int = 20261202,
     execution_env: str = "local_cpu_numpy",
     tol: float = 1e-9,
@@ -111,11 +183,8 @@ def evaluate_scenario(
     t0 = time.perf_counter()
     rng = np.random.default_rng(seed)
     n_samples = max(4 * d, 32)
-    # Latent shared signal Z in R^{n_samples x d}
     Z = rng.standard_normal((n_samples, d))
-    # Per-agent orthogonal local basis Q_v in O(d)
     Q_list = [_random_orthogonal(rng, d) for _ in range(num_verts)]
-    # Local observations X_v = Z @ Q_v^T
     X_list = [Z @ Q.T for Q in Q_list]
 
     edges_with_maps: List[Tuple[int, int, np.ndarray, np.ndarray]] = []
@@ -123,30 +192,28 @@ def evaluate_scenario(
     fit_residuals: List[float] = []
     R_list: List[np.ndarray] = []
     I_d = np.eye(d, dtype=np.float64)
+    rot_mat = block_rotation_matrix(d, rotation_angle_rad) if rotation_angle_rad != 0.0 else None
 
     for idx, (u, v) in enumerate(edge_pairs):
         Xu = X_list[u]
         Xv = X_list[v]
-        if twist_last_edge and idx == len(edge_pairs) - 1:
-            # Inject polarity inversion (-I_d holonomy twist) on the closing edge
-            Xv = -Xv
+        if idx == len(edge_pairs) - 1:
+            if twist_last_edge:
+                Xv = -Xv
+            elif rot_mat is not None:
+                # Inject SO(d) holonomy rotation on the closing edge
+                Xv = Xv @ rot_mat
         if noise_sigma > 0.0:
             Xv = Xv + rng.normal(0.0, noise_sigma, size=Xv.shape)
         R_uv, fit_res, ortho_err = orthogonal_procrustes(Xu, Xv)
-        # Xu @ R_uv ~= Xv => R_uv^T maps u-frame to v-frame: (R_uv^T x_u) ~= x_v
         edges_with_maps.append((u, v, R_uv.T, I_d))
         R_list.append(R_uv.T)
         ortho_errs.append(ortho_err)
         fit_residuals.append(fit_res)
 
-    # Compute cycle holonomy if graph contains a primary cycle (0->1->...->k->0)
-    holonomy_defect = 0.0
-    if len(edge_pairs) >= num_verts and num_verts >= 3:
-        # Compose maps along the first num_verts edges assuming primary cycle
-        M_hol = np.eye(d, dtype=np.float64)
-        for idx in range(num_verts):
-            M_hol = R_list[idx] @ M_hol
-        holonomy_defect = float(np.linalg.norm(M_hol - I_d, ord="fro"))
+    holonomy_defect, fund_defects, num_cycles = compute_fundamental_cycle_holonomies(
+        num_verts, edge_pairs, R_list, d
+    )
 
     delta = build_sheaf_coboundary(num_verts, edges_with_maps, d)
     L_F = delta.T @ delta
@@ -164,9 +231,8 @@ def evaluate_scenario(
     dim_h1 = dim_c1 - rank_d0
     euler_char = dim_c0 - dim_c1
 
-    # Measure Dirichlet energy before and after 25 steps of sheaf heat diffusion
     x0 = rng.standard_normal(dim_c0)
-    x0 /= max(1e-12, float(np.linalg.norm(x0)))  # unit norm
+    x0 /= max(1e-12, float(np.linalg.norm(x0)))
     energy_init = float(x0 @ (L_F @ x0))
     max_eval = float(evals[-1]) if evals.size > 0 else 1.0
     step = 0.5 / max(1.0, max_eval)
@@ -175,6 +241,7 @@ def evaluate_scenario(
         xt = xt - step * (L_F @ xt)
     energy_diff = float(xt @ (L_F @ xt))
 
+    eff_angle = math.pi if twist_last_edge else rotation_angle_rad
     runtime_ms = round((time.perf_counter() - t0) * 1000.0, 3)
     return SheafProcrustesWitness(
         scenario=scenario,
@@ -182,9 +249,12 @@ def evaluate_scenario(
         num_edges=len(edge_pairs),
         stalk_dim=d,
         noise_sigma=noise_sigma,
+        holonomy_angle_rad=round(eff_angle, 8),
+        num_fundamental_cycles=num_cycles,
         max_procrustes_ortho_err=round(max(ortho_errs) if ortho_errs else 0.0, 14),
         mean_procrustes_fit_res=round(float(np.mean(fit_residuals)) if fit_residuals else 0.0, 8),
         cycle_holonomy_defect_fro=round(holonomy_defect, 8),
+        fundamental_cycle_defects=fund_defects,
         lambda_0=round(lambda_0, 12),
         spectral_gap=round(spectral_gap, 8),
         dim_h0_num=dim_h0,
@@ -235,7 +305,7 @@ def run_procrustes_suite(
             )
         )
 
-    # 3. Twisted 3-agent cycle (holonomy M = -I_d: lambda_0 > 0, dim H^0 = 0 over R)
+    # 3. Twisted 3-agent cycle (holonomy M = -I_d: lambda_0 = 1.0, dim H^0 = 0 over R)
     for d in (2, 8, 16):
         witnesses.append(
             evaluate_scenario(
@@ -250,7 +320,7 @@ def run_procrustes_suite(
             )
         )
 
-    # 4. Frustrated 4-agent diamond-with-chord (5 edges, M = -I_d on closing edge: lambda_0 > 0 AND dim H^1 = d > 0)
+    # 4. Frustrated 4-agent diamond-with-chord (5 edges, 2 fundamental cycles, chord (0,2) twisted by -I_4)
     diamond5 = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)]
     witnesses.append(
         evaluate_scenario(
@@ -281,15 +351,33 @@ def run_procrustes_suite(
             )
         )
 
+    # 6. Continuous SO(d) rotation holonomy sweep on 3-agent cycle: analytical lambda_0 = 2*(1 - cos(theta/3))
+    for name, d, theta, offset in (
+        ("so2_cycle3_theta_pi4", 2, math.pi / 4.0, 501),
+        ("so2_cycle3_theta_pi2", 2, math.pi / 2.0, 502),
+        ("so4_cycle3_theta_pi2", 4, math.pi / 2.0, 503),
+    ):
+        witnesses.append(
+            evaluate_scenario(
+                name,
+                3,
+                cycle3,
+                d,
+                noise_sigma=0.0,
+                rotation_angle_rad=theta,
+                seed=seed + offset,
+                execution_env=execution_env,
+            )
+        )
+
     rows = [asdict(w) for w in witnesses]
-    # Deterministic digest excluding wall-clock runtime_ms
     det_rows = [{k: v for k, v in r.items() if k != "runtime_ms"} for r in rows]
     digest = hashlib.sha256(
         json.dumps(det_rows, sort_keys=True).encode("utf-8")
     ).hexdigest()[:16]
 
     return {
-        "suite": "AlpLab Sheaf Laplacian O(d) Procrustes Measurement v1.0",
+        "suite": "AlpLab Sheaf Laplacian O(d) Procrustes Measurement v1.1",
         "paket": "STRAT-EA96D09EDD",
         "seed": seed,
         "execution_env": execution_env,

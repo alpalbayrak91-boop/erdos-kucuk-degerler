@@ -53,6 +53,32 @@ abbrev intAbGroup : AbGroup where
   add_comm  := Int.add_comm
   add_neg   := Int.add_right_neg
 
+abbrev int2AbGroup : AbGroup where
+  carrier   := Int × Int
+  zero      := (0, 0)
+  add       := fun a b => (a.1 + b.1, a.2 + b.2)
+  neg       := fun a => (-a.1, -a.2)
+  add_assoc := by
+    intro ⟨a1, a2⟩ ⟨b1, b2⟩ ⟨c1, c2⟩
+    show (a1 + b1 + c1, a2 + b2 + c2) = (a1 + (b1 + c1), a2 + (b2 + c2))
+    rw [Int.add_assoc, Int.add_assoc]
+  zero_add  := by
+    intro ⟨a1, a2⟩
+    show (0 + a1, 0 + a2) = (a1, a2)
+    rw [Int.zero_add, Int.zero_add]
+  add_zero  := by
+    intro ⟨a1, a2⟩
+    show (a1 + 0, a2 + 0) = (a1, a2)
+    rw [Int.add_zero, Int.add_zero]
+  add_comm  := by
+    intro ⟨a1, a2⟩ ⟨b1, b2⟩
+    show (a1 + b1, a2 + b2) = (b1 + a1, b2 + a2)
+    rw [Int.add_comm a1 b1, Int.add_comm a2 b2]
+  add_neg   := by
+    intro ⟨a1, a2⟩
+    show (a1 + (-a1), a2 + (-a2)) = (0, 0)
+    rw [Int.add_right_neg, Int.add_right_neg]
+
 structure GroupHom (G H : AbGroup) where
   fn      : G.carrier -> H.carrier
   map_add : ∀ a b, fn (G.add a b) = H.add (fn a) (fn b)
@@ -115,7 +141,6 @@ def H1Vanishes (K : ParamSheaf1) : Prop :=
 def eulerChar (K : ParamSheaf1) : Int :=
   sumRanks K.rank0 K.verts - sumRanks K.rank1 K.edges
 
-/-- Witness A: Acyclic 3-capsule chain (v0 --e0--> v1 --e1--> v2) with Int stalk: H^1 = 0, chi = 1. -/
 abbrev chain3Sheaf : ParamSheaf1 where
   verts    := [0, 1, 2]
   edges    := [0, 1]
@@ -156,17 +181,86 @@ theorem chain3_h1_vanishes : H1Vanishes chain3Sheaf := by
       omega
     | tail _ h2 => cases h2
 
-/-- Witness B: Twisted 3-agent holonomy cycle (v0 --e0(+)--> v1 --e1(+)--> v2 --e2(-)--> v0):
-    Over Int, c = (0, 0, 1) yields 2*s0 = 1, impossible (Z/2Z torsion H^1 != 0). -/
+abbrev chain2Sheaf : ParamSheaf1 where
+  verts    := [1, 2]
+  edges    := [1]
+  verts_nd := NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1)
+                (NoDup.cons (by intro h; cases h) NoDup.nil)
+  edges_nd := NoDup.cons (by intro h; cases h) NoDup.nil
+  stalk0   := fun _ => intAbGroup
+  stalk1   := fun _ => intAbGroup
+  rank0    := fun _ => 1
+  rank1    := fun _ => 1
+  block    := fun v e =>
+    if e = 1 then
+      if v = 2 then GroupHom.id intAbGroup
+      else if v = 1 then GroupHom.negHom intAbGroup
+      else GroupHom.zeroHom intAbGroup intAbGroup
+    else GroupHom.zeroHom intAbGroup intAbGroup
+
+abbrev pointSheaf : ParamSheaf1 where
+  verts    := [2]
+  edges    := []
+  verts_nd := NoDup.cons (by intro h; cases h) NoDup.nil
+  edges_nd := NoDup.nil
+  stalk0   := fun _ => intAbGroup
+  stalk1   := fun _ => intAbGroup
+  rank0    := fun _ => 1
+  rank1    := fun _ => 1
+  block    := fun _ _ => GroupHom.zeroHom intAbGroup intAbGroup
+
+theorem morse_collapse_chain3_euler_inv :
+    eulerChar chain3Sheaf = eulerChar chain2Sheaf ∧
+    eulerChar chain2Sheaf = eulerChar pointSheaf := ⟨rfl, rfl⟩
+
+def restrictChain3ToPoint (s : Cochain0 chain3Sheaf) : Int := s 2
+def liftPointToChain3 (x : Int) : Cochain0 chain3Sheaf := fun _ => x
+
+theorem morse_lift_is_global_section (x : Int) :
+    IsGlobalSection chain3Sheaf (liftPointToChain3 x) := by
+  intro e he
+  cases he with
+  | head =>
+    change (-x + (x + ((0 : Int) + (0 : Int)))) = (0 : Int)
+    omega
+  | tail _ h1 =>
+    cases h1 with
+    | head =>
+      change ((0 : Int) + (-x + (x + (0 : Int)))) = (0 : Int)
+      omega
+    | tail _ h2 => cases h2
+
+theorem morse_restrict_lift_id (x : Int) :
+    restrictChain3ToPoint (liftPointToChain3 x) = x := rfl
+
+theorem morse_lift_restrict_id (s : Cochain0 chain3Sheaf)
+    (hs : IsGlobalSection chain3Sheaf s) :
+    ∀ v, v ∈ chain3Sheaf.verts -> liftPointToChain3 (restrictChain3ToPoint s) v = s v := by
+  let a : Int := s 0
+  let b : Int := s 1
+  let d : Int := s 2
+  have h0 : (-a + (b + (0 + 0))) = 0 := hs 0 (List.Mem.head _)
+  have h1 : (0 + (-b + (d + 0))) = 0 := hs 1 (List.Mem.tail _ (List.Mem.head _))
+  intro v hv
+  cases hv with
+  | head =>
+    show d = a
+    omega
+  | tail _ hv1 =>
+    cases hv1 with
+    | head =>
+      show d = b
+      omega
+    | tail _ hv2 =>
+      cases hv2 with
+      | head => rfl
+      | tail _ hv3 => cases hv3
+
 abbrev twistedCycle3Sheaf : ParamSheaf1 where
   verts    := [0, 1, 2]
   edges    := [0, 1, 2]
-  verts_nd := NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2)
-                (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1)
-                  (NoDup.cons (by intro h; cases h) NoDup.nil))
-  edges_nd := NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2)
-                (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1)
-                  (NoDup.cons (by intro h; cases h) NoDup.nil))
+  verts_nd := chain3Sheaf.verts_nd
+  edges_nd := chain3Sheaf.verts_nd
   stalk0   := fun _ => intAbGroup
   stalk1   := fun _ => intAbGroup
   rank0    := fun _ => 1
@@ -213,7 +307,6 @@ theorem twistedCycle3_only_zero_global_section :
   show a = 0 ∧ b = 0 ∧ d = 0
   omega
 
-/-- Witness C: Untwisted 3-agent cycle (holonomy +1): H^1 != 0 even over Q (sum of coboundaries = 0). -/
 abbrev untwistedCycle3Sheaf : ParamSheaf1 where
   verts    := [0, 1, 2]
   edges    := [0, 1, 2]
@@ -252,12 +345,112 @@ theorem untwistedCycle3_not_h1_vanishes : ¬ H1Vanishes untwistedCycle3Sheaf := 
   have h2 : (a + (0 + (-d + 0))) = 1 := hs 2 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))
   omega
 
+abbrev frustratedDiamond5Sheaf : ParamSheaf1 where
+  verts    := [0, 1, 2, 3]
+  edges    := [0, 1, 2, 3, 4]
+  verts_nd := NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2 with | tail _ h3 => cases h3)
+                (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2)
+                  (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1)
+                    (NoDup.cons (by intro h; cases h) NoDup.nil)))
+  edges_nd := NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2 with | tail _ h3 => cases h3 with | tail _ h4 => cases h4)
+                (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2 with | tail _ h3 => cases h3)
+                  (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1 with | tail _ h2 => cases h2)
+                    (NoDup.cons (by intro h; cases h with | tail _ h1 => cases h1)
+                      (NoDup.cons (by intro h; cases h) NoDup.nil))))
+  stalk0   := fun _ => int2AbGroup
+  stalk1   := fun _ => int2AbGroup
+  rank0    := fun _ => 2
+  rank1    := fun _ => 2
+  block    := fun v e =>
+    if e = 0 then
+      if v = 1 then GroupHom.id int2AbGroup
+      else if v = 0 then GroupHom.negHom int2AbGroup
+      else GroupHom.zeroHom int2AbGroup int2AbGroup
+    else if e = 1 then
+      if v = 2 then GroupHom.id int2AbGroup
+      else if v = 1 then GroupHom.negHom int2AbGroup
+      else GroupHom.zeroHom int2AbGroup int2AbGroup
+    else if e = 2 then
+      if v = 3 then GroupHom.id int2AbGroup
+      else if v = 2 then GroupHom.negHom int2AbGroup
+      else GroupHom.zeroHom int2AbGroup int2AbGroup
+    else if e = 3 then
+      if v = 0 then GroupHom.id int2AbGroup
+      else if v = 3 then GroupHom.negHom int2AbGroup
+      else GroupHom.zeroHom int2AbGroup int2AbGroup
+    else if e = 4 then
+      if v = 0 then GroupHom.id int2AbGroup
+      else if v = 2 then GroupHom.id int2AbGroup
+      else GroupHom.zeroHom int2AbGroup int2AbGroup
+    else GroupHom.zeroHom int2AbGroup int2AbGroup
+
+theorem frustratedDiamond5_euler : eulerChar frustratedDiamond5Sheaf = -2 := rfl
+
+theorem frustratedDiamond5_not_h1_vanishes : ¬ H1Vanishes frustratedDiamond5Sheaf := by
+  intro h
+  let c : Cochain1 frustratedDiamond5Sheaf := fun e => if e = 0 then ((1 : Int), (0 : Int)) else ((0 : Int), (0 : Int))
+  obtain ⟨s, hs⟩ := h c
+  let a1 : Int := (s 0).1
+  let b1 : Int := (s 1).1
+  let c1 : Int := (s 2).1
+  let d1 : Int := (s 3).1
+  have h0 : (-a1 + (b1 + (0 + (0 + 0)))) = 1 :=
+    congrArg Prod.fst (hs 0 (List.Mem.head _))
+  have h1 : (0 + (-b1 + (c1 + (0 + 0)))) = 0 :=
+    congrArg Prod.fst (hs 1 (List.Mem.tail _ (List.Mem.head _)))
+  have h2 : (0 + (0 + (-c1 + (d1 + 0)))) = 0 :=
+    congrArg Prod.fst (hs 2 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+  have h3 : (a1 + (0 + (0 + (-d1 + 0)))) = 0 :=
+    congrArg Prod.fst (hs 3 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+  omega
+
+theorem frustratedDiamond5_only_zero_global_section :
+    ∀ s : Cochain0 frustratedDiamond5Sheaf, IsGlobalSection frustratedDiamond5Sheaf s ->
+      s 0 = (0, 0) ∧ s 1 = (0, 0) ∧ s 2 = (0, 0) ∧ s 3 = (0, 0) := by
+  intro s hs
+  have h0 := hs 0 (List.Mem.head _)
+  have h1 := hs 1 (List.Mem.tail _ (List.Mem.head _))
+  have h2 := hs 2 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))
+  have h3 := hs 3 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _))))
+  have h4 := hs 4 (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.tail _ (List.Mem.head _)))))
+  have f0 : (-(s 0).1 + ((s 1).1 + (0 + (0 + 0)))) = 0 := congrArg Prod.fst h0
+  have f1 : (0 + (-(s 1).1 + ((s 2).1 + (0 + 0)))) = 0 := congrArg Prod.fst h1
+  have f2 : (0 + (0 + (-(s 2).1 + ((s 3).1 + 0)))) = 0 := congrArg Prod.fst h2
+  have f3 : ((s 0).1 + (0 + (0 + (-(s 3).1 + 0)))) = 0 := congrArg Prod.fst h3
+  have f4 : ((s 0).1 + (0 + ((s 2).1 + (0 + 0)))) = 0 := congrArg Prod.fst h4
+  have g0 : (-(s 0).2 + ((s 1).2 + (0 + (0 + 0)))) = 0 := congrArg Prod.snd h0
+  have g1 : (0 + (-(s 1).2 + ((s 2).2 + (0 + 0)))) = 0 := congrArg Prod.snd h1
+  have g2 : (0 + (0 + (-(s 2).2 + ((s 3).2 + 0)))) = 0 := congrArg Prod.snd h2
+  have g3 : ((s 0).2 + (0 + (0 + (-(s 3).2 + 0)))) = 0 := congrArg Prod.snd h3
+  have g4 : ((s 0).2 + (0 + ((s 2).2 + (0 + 0)))) = 0 := congrArg Prod.snd h4
+  cases hs0 : s 0 with
+  | mk x0 y0 =>
+    cases hs1 : s 1 with
+    | mk x1 y1 =>
+      cases hs2 : s 2 with
+      | mk x2 y2 =>
+        cases hs3 : s 3 with
+        | mk x3 y3 =>
+          simp only [hs0, hs1, hs2, hs3] at f0 f1 f2 f3 f4 g0 g1 g2 g3 g4
+          refine ⟨?_, ?_, ?_, ?_⟩
+          · rw [show x0 = 0 by omega, show y0 = 0 by omega]
+          · rw [show x1 = 0 by omega, show y1 = 0 by omega]
+          · rw [show x2 = 0 by omega, show y2 = 0 by omega]
+          · rw [show x3 = 0 by omega, show y3 = 0 by omega]
+
 #print axioms chain3_euler
 #print axioms chain3_h1_vanishes
+#print axioms morse_collapse_chain3_euler_inv
+#print axioms morse_lift_is_global_section
+#print axioms morse_restrict_lift_id
+#print axioms morse_lift_restrict_id
 #print axioms twistedCycle3_euler
 #print axioms twistedCycle3_not_h1_vanishes
 #print axioms twistedCycle3_only_zero_global_section
 #print axioms untwistedCycle3_euler
 #print axioms untwistedCycle3_not_h1_vanishes
+#print axioms frustratedDiamond5_euler
+#print axioms frustratedDiamond5_not_h1_vanishes
+#print axioms frustratedDiamond5_only_zero_global_section
 
 end AlpLab.BitemporalSheafMorseSync
