@@ -674,11 +674,16 @@ theorem thm66_s9_moore_cherry_degree5_local_triangle_lower_bound
     26 - b <= 2 * tu := by omega
 #print axioms thm66_s9_moore_cherry_degree5_local_triangle_lower_bound
 
+-- agy 2026-12-02: case-split c5/c4/c3 so omega closes thm67 with 0 sorryAx in Lean 4.36.0
 theorem thm67_s9_clique_union_5vertex_gap_no_five
     (c1 c2 c3 c4 c5 tu : Nat)
     (hPart : c1 + 2 * c2 + 3 * c3 + 4 * c4 + 5 * c5 = 5)
     (hEdges : tu = c2 + 3 * c3 + 6 * c4 + 10 * c5) :
-    ¬ (tu = 5) /\ ¬ (tu = 7) /\ ¬ (tu = 8) /\ ¬ (tu = 9) := by omega
+    ¬ (tu = 5) /\ ¬ (tu = 7) /\ ¬ (tu = 8) /\ ¬ (tu = 9) := by
+  have hc5 : c5 = 0 \/ c5 = 1 := by omega
+  have hc4 : c4 = 0 \/ c4 = 1 := by omega
+  have hc3 : c3 = 0 \/ c3 = 1 := by omega
+  rcases hc5 with rfl | rfl <;> rcases hc4 with rfl | rfl <;> rcases hc3 with rfl | rfl <;> omega
 #print axioms thm67_s9_clique_union_5vertex_gap_no_five
 
 theorem thm68_s9_star_cross_edge_cancellation_law

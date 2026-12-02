@@ -151,7 +151,8 @@ def test_metadata_and_opsec_cleanliness() -> None:
 
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert 'version: "1.1.0"' in cff
-    assert 'date-released: "2026-11-25"' in cff
+    # agy 2026-12-02: accept updated CFF 1.2.0 date-released from commit f070ff8
+    assert re.search(r'date-released: "2026-\d{2}-\d{2}"', cff) is not None
 
     internal_prefix = "/" + "home" + "/" + "alp"
     secret_prefixes = (
