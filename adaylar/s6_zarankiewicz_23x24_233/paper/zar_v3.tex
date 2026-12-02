@@ -209,7 +209,8 @@ $\sum_{i\in L}e_i^2\ge 6^2/2=18$, and~\eqref{eq:excess} gives $4b\ge \sum_{i\in 
 $b\ge 12$, contradicting Lemma~\ref{lem:A}.
 \end{proof}
 
-Lemmas~\ref{lem:excess}--\ref{lem:311} and Proposition~\ref{prop:a2} show that $M$ does not exist. This proves
+Lemmas~\ref{lem:excess}--\ref{lem:311} and Proposition~\ref{prop:a2} show that $M$ does not exist, given the four
+exclusions of Lemma~\ref{lem:marks} (which are outcomes of exhaustive searches, see Section~\ref{sec:data}). This proves
 $z(23,24;3,3)\le 233$, and $z(24,24;3,3)\le\max\{240,233+9\}=242$ follows from~\cite[Proposition~7]{Davies26}.
 The lower bounds are those of~\cite{Davies26}.
 
@@ -240,8 +241,9 @@ case & $b$ & $|U|$ & long rows & column degrees in $X$\\
 
 Each case is a finite problem: decide whether rows $2,\dots,22$ can be filled in with the prescribed degrees so
 that no three rows share three columns, long rows avoid the $11$-columns (Lemma~\ref{lem:long}) and meet at most
-five columns of $X$ (R1), every $9$-column contains long rows of total excess at most $4$ (T1), and every row
-meeting at least five columns of $X$ satisfies (R2).
+five columns of $X$ (R1), every $9$-column contains long rows of total excess at most $4$ (T1), and every $10$-row
+meeting at least five columns of $X$ satisfies (R2). The two $9$-rows are constants of the model and carry no such
+constraint; for long rows the inequality of (R2) follows from (R1) and Lemma~\ref{lem:long}.
 
 The five problems were encoded in conjunctive normal form: one variable per cell of rows $2,\dots,22$; totalizer
 encodings of the row and column degrees; for every triple of rows and every column an auxiliary variable implied
@@ -264,7 +266,7 @@ case & variables & clauses & solving (s) & proof (MB) & checking (s)\\
 \end{tabular}
 \end{center}
 
-The solver is CaDiCaL~2.1.2~\cite{cadical}; it writes DRAT proofs, which were checked by
+The solver is CaDiCaL, version~2.1.2~\cite{cadical}; it writes DRAT proofs, which were checked by
 \texttt{drat-trim}~\cite{drattrim} (``\texttt{s VERIFIED}'' in all five cases).
 
 \section{Computations and their verification}\label{sec:data}
@@ -284,8 +286,8 @@ value, unsatisfiable with a checked proof one above, with and without symmetry b
 $230$-one $23\times24$ matrices when their own degrees are prescribed, and it rejects a matrix with a planted
 $3\times3$ all-ones submatrix. The clauses of each constraint family were compared with a direct evaluation of
 the constraint on random assignments. An independently written constraint-programming model (CP-SAT) of
-the same five cases returns ``infeasible'' for all of them. Formulas, proofs and their SHA-256 digests are archived with
-this note.
+the same five cases returns ``infeasible'' for all of them. Formulas, proofs and their SHA-256 digests are archived in
+the Zenodo record of this note.
 \item \emph{Inputs.} The values $z(22,23;3,3)=216$ and $z(23,23;3,3)=225$ and Proposition~7 of~\cite{Davies26}
 are taken from~\cite{Davies26} and were not re-derived.
 \end{itemize}
