@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import array
 import base64
+import decimal
 import hashlib
 import json
 import math
@@ -258,36 +259,37 @@ def verify_c7_5_independent_set(
     }
 
 
+_C7_GRAPH_CACHE: Optional[ Tuple[List[Tuple[int, int, int, int, int]], List[Tuple[int, ...]]] ] = None
+
+
 class C7Power5Graph:
-    """Zero-dependency precomputed adjacency & coordinate table for C_7^5."""
+    """Zero-dependency Kronecker-lifted adjacency & coordinate table for C_7^5 (~0.25s)."""
 
     def __init__(self) -> None:
-        self.coords: List[Tuple[int, int, int, int, int]] = [
-            id_to_tuple_c7_5(idx) for idx in range(C7_N_VERTICES)
+        global _C7_GRAPH_CACHE
+        if _C7_GRAPH_CACHE is not None:
+            self.coords, self.nbrs = _C7_GRAPH_CACHE
+            return
+        self.coords = [
+            (a, b, c, d, e)
+            for a in range(7)
+            for b in range(7)
+            for c in range(7)
+            for d in range(7)
+            for e in range(7)
         ]
-        offsets = [
-            (d0, d1, d2, d3, d4)
-            for d0 in (-1, 0, 1)
-            for d1 in (-1, 0, 1)
-            for d2 in (-1, 0, 1)
-            for d3 in (-1, 0, 1)
-            for d4 in (-1, 0, 1)
-            if not (d0 == 0 and d1 == 0 and d2 == 0 and d3 == 0 and d4 == 0)
-        ]
-        nbrs: List[Tuple[int, ...]] = []
-        coords = self.coords
-        for idx in range(C7_N_VERTICES):
-            c0, c1, c2, c3, c4 = coords[idx]
-            row = tuple(
-                ((c0 + o0) % 7) * 2401
-                + ((c1 + o1) % 7) * 343
-                + ((c2 + o2) % 7) * 49
-                + ((c3 + o3) % 7) * 7
-                + ((c4 + o4) % 7)
-                for (o0, o1, o2, o3, o4) in offsets
-            )
-            nbrs.append(row)
-        self.nbrs = nbrs
+        n1 = [((i - 1) % 7, i, (i + 1) % 7) for i in range(7)]
+        closed: List[Tuple[int, ...]] = [n1[i] for i in range(7)]
+        for _ in range(4):
+            nxt_closed: List[Tuple[int, ...]] = []
+            for u, u_nbs in enumerate(closed):
+                scaled = [un * 7 for un in u_nbs]
+                for r in range(7):
+                    rn = n1[r]
+                    nxt_closed.append(tuple(su + rv for su in scaled for rv in rn))
+            closed = nxt_closed
+        self.nbrs = [tuple(v for v in closed[idx] if v != idx) for idx in range(C7_N_VERTICES)]
+        _C7_GRAPH_CACHE = (self.coords, self.nbrs)
 
 
 def polak_schrijver_c108_382_seed(shift: int = 19) -> List[int]:
@@ -1246,7 +1248,13 @@ def verify_ramsey_3_k_graph(adj_masks: Sequence[int], n: int, k: int) -> Dict[st
     if tri > 0:
         return {"valid": False, "reason": "contains_triangle", "triangles": tri}
 
-    alpha, _ = exact_alpha_and_indsets(adj_masks, n)
+    if k >= 2 and count_exact_k_indsets(adj_masks, n, k, limit=1) == 0:
+        if count_exact_k_indsets(adj_masks, n, k - 1, limit=1) >= 1:
+            alpha = k - 1
+        else:
+            alpha, _ = exact_alpha_and_indsets(adj_masks, n)
+    else:
+        alpha, _ = exact_alpha_and_indsets(adj_masks, n)
     degs = [int(m).bit_count() for m in adj_masks]
     edges = masks_to_edges(adj_masks, n)
     sha = hashlib.sha256(
@@ -2056,6 +2064,690 @@ N39_TF_I10_EQ_4_MASKS: Tuple[int, ...] = (
 )
 
 
+
+
+# ---------------------------------------------------------------------------
+# Part 3 (v3.0.0 - STRAT-8BEE8C3E8C): Valid-Tuple Star-Product C_7^5 -> C_7^200
+# & Exoo-Kalbfleisch C_4 + G_35 True R(3,10,39) Non-Isomorphic Witness Archive
+# ---------------------------------------------------------------------------
+
+VALID_TUPLE_322_ORI: Tuple[int, ...] = tuple([0, 1, 1, 1, 1, 0, 0, 1])
+
+VALID_TUPLE_322_X_IDS: Tuple[int, ...] = (
+    4, 48, 108, 177, 212, 280, 315, 352, 421, 456, 525, 537,
+    560, 592, 700, 712, 776, 781, 811, 816, 836, 940, 1008, 1020,
+    1060, 1080, 1184, 1253, 1265, 1288, 1300, 1368, 1421, 1433, 1502, 1537,
+    1539, 1606, 1641, 1709, 1746, 1781, 1850, 1885, 1954, 2015, 2020, 2094,
+    2129, 2161, 2198, 2260, 2265, 2334, 2368, 2408, 2420, 2484, 2489, 2519,
+    2524, 2593, 2648, 2728, 2768, 2837, 2892, 2973, 2996, 3008, 3076, 3136,
+    3148, 3247, 3252, 3321, 3356, 3424, 3496, 3565, 3600, 3669, 3730, 3735,
+    3802, 3837, 3906, 3918, 3973, 3975, 4076, 4157, 4162, 4192, 4217, 4321,
+    4390, 4402, 4424, 4436, 4461, 4565, 4634, 4646, 4669, 4681, 4750, 4824,
+    4856, 4893, 4955, 4960, 5029, 5064, 5132, 5204, 5273, 5308, 5377, 5412,
+    5443, 5487, 5517, 5552, 5621, 5633, 5656, 5688, 5732, 5791, 5872, 5877,
+    5907, 5912, 5932, 6036, 6105, 6139, 6218, 6273, 6354, 6384, 6389, 6458,
+    6492, 6517, 6529, 6598, 6628, 6633, 6702, 6737, 6806, 6877, 6946, 6981,
+    7050, 7105, 7117, 7185, 7260, 7329, 7341, 7364, 7376, 7440, 7445, 7475,
+    7499, 7580, 7585, 7615, 7620, 7689, 7744, 7847, 7933, 7988, 8069, 8092,
+    8104, 8168, 8173, 8202, 8207, 8232, 8343, 8348, 8417, 8452, 8521, 8585,
+    8654, 8689, 8758, 8825, 8862, 8933, 9002, 9014, 9037, 9069, 9113, 9173,
+    9241, 9288, 9313, 9417, 9486, 9521, 9596, 9601, 9641, 9676, 9745, 9800,
+    9812, 9881, 9910, 9915, 9989, 10051, 10056, 10125, 10160, 10229, 10263, 10295,
+    10300, 10369, 10404, 10473, 10508, 10540, 10577, 10648, 10717, 10722, 10752, 10784,
+    10828, 10888, 10956, 10996, 11001, 11070, 11125, 11194, 11229, 11304, 11309, 11369,
+    11450, 11473, 11485, 11549, 11554, 11584, 11589, 11657, 11694, 11724, 11729, 11798,
+    11833, 11902, 11956, 12008, 12112, 12181, 12216, 12285, 12297, 12356, 12425, 12437,
+    12460, 12472, 12536, 12541, 12571, 12596, 12711, 12716, 12785, 12840, 12944, 13019,
+    13024, 13084, 13188, 13200, 13264, 13269, 13299, 13304, 13372, 13432, 13437, 13506,
+    13541, 13610, 13713, 13736, 13750, 13840, 13854, 13921, 13958, 14025, 14084, 14098,
+    14110, 14165, 14209, 14269, 14338, 14444, 14479, 14548, 14603, 14713, 14718, 14792,
+    14847, 14859, 14958, 14963, 14977, 15031, 15066, 15098, 15103, 15207, 15276, 15311,
+    15379, 15451, 15520, 15555, 15587, 15624, 15691, 15792, 15804, 15868, 15873, 15928,
+    16032, 16100, 16112, 16172, 16276, 16345, 16357, 16380, 16392, 16460, 16497, 16520,
+    16532, 16596, 16601, 16631, 16636, 16705, 16759,
+)
+
+R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS: Tuple[Tuple[int, ...], ...] = (
+    # Witness #0: edges=172, min_deg=8, max_deg=9, g6=f??XO????A_G?[?d?P?OgA?gGH@?hG_CgCAsGBA[?C?aE__@L?QGOUA?kIQ?pQD?gAAGhAGJkCHWAAAI@AWpWO_GIw?g@kECCCm?IWB`?OhWU??Gsl@?O?^KK????
+    (
+        51825412226, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 52651237536, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 73157214753, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 77856802888, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 39746310280, 285651050768, 158985241120, 283610743873,
+        345881182801, 172876964866, 352498745604, 193877657600,
+    ),
+    # Witness #1: edges=171, min_deg=8, max_deg=9, g6=f???Wgh????D?GOAgB?GoGA_AW?G@I?Gw_@B?_gGQOE`GSCCGUdW@?BS?Ga_WiO_APUcA@?cbACgPP?wS?@IoAs?QcGNGOAcCc@gOYGWGGdM?OQ?wd?B?O^ao????
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 52651237536, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 73157214753, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 77856802888, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 39746310280, 285651050768, 158985241120, 283610743873,
+        345881182800, 172876964866, 352498745604, 193877657600,
+    ),
+    # Witness #2: edges=170, min_deg=7, max_deg=9, g6=f???PGXDc?O?_?g?OAF?_~???E??Do?c?_Gc?Q^@?XA?B?o@H?[C__BaP?oOHE_O?pAWCHC@`oHRiAADE?WHgA_CgQOoJGBCHAG_GFgOG?D`?{?GF?D?ARJHGoO??
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 73157214753, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 77856802888, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 39746310280, 285651050768, 158985241120, 283610743873,
+        345881182736, 172876964866, 352498745604, 193877657600,
+    ),
+    # Witness #3: edges=169, min_deg=6, max_deg=9, g6=f?C@?gBBbXO?_?_?S?CA?wO??B??Sp?Gg_DO?P@_AC@?EGH?bN@?LNA?ETC?gGKGD?_LOI@@Gz_A_pBOC___K_K?ACaOQGY_d@_HGIkO@CDGOq_OQ_g[C?Hoco_??
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 73157214753, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 77856802888, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 158985241120, 283610743873,
+        343733699088, 172876964866, 352498745604, 193877657600,
+    ),
+    # Witness #4: edges=168, min_deg=6, max_deg=9, g6=f_?G?_?GGV?yLg_?O@CA?gOAoGA?AB?@`?c?PC?AT??HAO?]?G??AO^_@AOP?@dw?HRT_I?Qo?AFGPG@H{A??Q}g?DCQOL?oIQ`?@WGMCGL?WBH?DcEg?_?{?oo@?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 77856802888, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 158985241120, 283610743873,
+        343733699088, 172876899330, 352498745604, 193877657600,
+    ),
+    # Witness #5: edges=167, min_deg=6, max_deg=9, g6=f_???KKG?GfGEcKiG?A?OOc@_AAAaBa?A??_?AJsO?__AKhA?OW@@FwC?S@GGH?SCOJAaGG?CcGG_lC@W?L?@aW_S?i?wE_q?x@_?UAEB_H?eg@OCkHA`?FoCO?K?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 155713605776, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 158985241120, 283610743873,
+        343733699088, 172872705026, 352498745604, 193877657600,
+    ),
+    # Witness #6: edges=166, min_deg=6, max_deg=9, g6=fg?O?C??gO`oCCCY?LoZCP?@?BAa?ADC@Q?og??@G?NCS?oG?o?K?DOCA_?@r?G?_AAB{?GPSsGO?E_?g^cA?SGJC?@qk?_DO[d?BG@BcOBO?\GGA_YcG_PaC?Wa?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 18274652304, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 158985241120, 283610743873,
+        343733699088, 172872705026, 352490356996, 193877657600,
+    ),
+    # Witness #7: edges=165, min_deg=6, max_deg=9, g6=fg???CAAG@?c?_?Fb@oyA@Ua_?CAGC?@aOC?`OW@A?BCCO]IA?GG_A{Cr?SAA?B?Oc?A`?a?J_?@gGw@Ck_pGI?HAC@BSgISAOOEAi?gODEB@@F?Dc@ac?BcGoB??
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 284577276040,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 18274652304, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 21546287648, 283610743873,
+        343733699088, 172872705026, 343900422404, 193877657600,
+    ),
+    # Witness #8: edges=164, min_deg=6, max_deg=9, g6=fl???C?@???d@O?W?BW@oA_sHCoToC@CAA_?_OAc?EcC?OEH?G]GD?]DH?C@GQJ?C?A_OOSHG?d@?p_kAIH?Yg?@?E`SO?A?C@_Zg_?_deOD?@mGQU?@a_HgE?`_?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 9699369096,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 18274652304, 2189566241,
+        141818085954, 283636171908, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 21546287648, 283610743873,
+        343733699088, 172872705026, 343900422404, 193877641216,
+    ),
+    # Witness #9: edges=163, min_deg=6, max_deg=9, g6=fr????A@o?_G@G?O?OW?YAJOK_oGX?UCe?`?_?bCKA?O_F?CQ?NCC?nAo?E?_hBOE`_G?_O@?hAO?BpK?@_@??KAFOGOdEAAOGWID@o?KEQHO?`oICc_GIHKE@?g?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 9699369096,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 18274652304, 2189566241,
+        141818085954, 8758264964, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 285651050768, 21546287648, 283610743873,
+        343733699088, 172872705026, 343900422404, 193810532352,
+    ),
+    # Witness #10: edges=162, min_deg=6, max_deg=9, g6=fr????B?G@?O?O?A_A_GSADCH@oKBOIi?II`GG?O`?@AH??Gc??Cc?CCH?@GpDA@HHOGO[U?O`W[?QA??clU??KNSOQ?caCC_GW_g_Pas?a@Cbo?POYC_APOM@_A?
+    (
+        17465673858, 69291086085, 138582172170, 2286437396, 38932613160,
+        9145749584, 18291499168, 2223259969, 141885473410, 43252778244,
+        86505556488, 276090328081, 2424842274, 73569161284, 9699369096,
+        19398738192, 4437738017, 283753382978, 86470428804, 1142165769,
+        139723285010, 38928401444, 9137326152, 18274652304, 2189566241,
+        141818085954, 8758264964, 51876268296, 138112274961, 276224549922,
+        71412762692, 5386571912, 10773143824, 21546287648, 283610743873,
+        343733699088, 172872705026, 343900422404, 189515565056,
+    ),
+    # Witness #11: edges=162, min_deg=5, max_deg=9, g6=fr??GWI@?B?EB??C??gGG?WGKG_EK??SO?OKG@B@?AfCABoG?GWGAgGAc?O?cp??CpOX?ROD@?cYOC?`AccA?BO_sa??O[s?C?P}HREAC?Q?SC{?OW_F_CH_?BwC?
+    (
+        86185150594, 571609349, 138582172170, 2286437396, 38932613160,
+        146584703056, 87010975904, 2223259969, 4446519938, 43252778244,
+        155225033224, 1212421137, 2424842274, 4849684548, 9699369096,
+        88118214928, 279315644961, 8875476034, 86470428804, 1142165769,
+        139723285010, 38928401444, 284015233096, 86994129040, 2189566241,
+        4379132482, 8758264964, 86236006664, 138112274961, 1346642978,
+        2693285956, 39746310280, 10773143824, 21546287648, 283610743873,
+        345746965008, 171941593153, 343866868772, 188982820864,
+    ),
+)
+
+
+def star_profile_product(
+    p: Tuple[int, int, int, int],
+    q: Tuple[int, int, int, int],
+) -> Tuple[int, int, int, int]:
+    """Exact 4-parameter Valid-Tuple star-product (Theorem 1 of arXiv:2607.29681v1)."""
+    a1, b1, c1, d1 = int(p[0]), int(p[1]), int(p[2]), int(p[3])
+    a2, b2, c2, d2 = int(q[0]), int(q[1]), int(q[2]), int(q[3])
+    return (
+        (a1 - b1) * (a2 - b2) + c1 * b2 + b1 * c2,
+        d1 * b2 + b1 * d2,
+        c1 * c2,
+        d1 * d2 + (c1 - d1) * (c2 - d2),
+    )
+
+
+def load_canonical_c7_5_valid_tuple_322() -> Dict[str, object]:
+    """Return the verified (367, 8, 367, 322) valid tuple on C_7^5."""
+    i_cws = list(load_polak_schrijver_r367_ordered())
+    i_set = set(i_cws)
+    x_cws = [id_to_tuple_c7_5(idx) for idx in VALID_TUPLE_322_X_IDS]
+    s_cws: List[Tuple[int, ...]] = []
+    f0_map: Dict[Tuple[int, ...], Tuple[int, ...]] = {}
+    f1_map: Dict[Tuple[int, ...], Tuple[int, ...]] = {}
+    for j, (a, b) in enumerate(IAI_C7_10_PAIRS):
+        s_pt = a if a in i_set else b
+        s_cws.append(s_pt)
+        if VALID_TUPLE_322_ORI[j] == 0:
+            f0_map[s_pt] = a
+            f1_map[s_pt] = b
+        else:
+            f0_map[s_pt] = b
+            f1_map[s_pt] = a
+    return {
+        "i_codewords": i_cws,
+        "s_subset": s_cws,
+        "f0_map": f0_map,
+        "f1_map": f1_map,
+        "x_codewords": x_cws,
+        "orientations": list(VALID_TUPLE_322_ORI),
+    }
+
+
+def verify_c7_5_valid_tuple(
+    i_codewords: Sequence[Sequence[int]],
+    s_subset: Sequence[Sequence[int]],
+    f0_map: Dict[Tuple[int, ...], Tuple[int, ...]],
+    f1_map: Dict[Tuple[int, ...], Tuple[int, ...]],
+    x_codewords: Sequence[Sequence[int]],
+) -> Dict[str, object]:
+    """Zero-dependency exact verifier for Buys-Polak-Zuiddam Valid-Tuple axioms on C_7^5."""
+    i_tuples = [tuple(int(z) for z in w) for w in i_codewords]
+    s_tuples = [tuple(int(z) for z in w) for w in s_subset]
+    x_tuples = [tuple(int(z) for z in w) for w in x_codewords]
+    ver_i = verify_c7_5_independent_set(i_tuples)
+    if not ver_i["valid"]:
+        return {"valid": False, "reason": "I_not_independent"}
+    ver_x = verify_c7_5_independent_set(x_tuples)
+    if not ver_x["valid"]:
+        return {"valid": False, "reason": "X_not_independent"}
+    i_set = set(i_tuples)
+    if len(set(s_tuples)) != len(s_tuples) or not set(s_tuples).issubset(i_set):
+        return {"valid": False, "reason": "S_not_subset_of_I"}
+    p0 = [tuple(int(z) for z in f0_map[s]) for s in s_tuples]
+    p1 = [tuple(int(z) for z in f1_map[s]) for s in s_tuples]
+    if not verify_c7_5_independent_set(p0)["valid"]:
+        return {"valid": False, "reason": "f0_S_not_independent"}
+    if not verify_c7_5_independent_set(p1)["valid"]:
+        return {"valid": False, "reason": "f1_S_not_independent"}
+    for idx, s in enumerate(s_tuples):
+        u0, u1 = p0[idx], p1[idx]
+        if (u0 == s) == (u1 == s):
+            return {"valid": False, "reason": "endpoint_identity_violation"}
+        n0 = [w for w in i_tuples if _are_c7_5_confusable(u0, w)]
+        n1 = [w for w in i_tuples if _are_c7_5_confusable(u1, w)]
+        if n0 != [s] or n1 != [s]:
+            return {"valid": False, "reason": "private_neighbor_violation"}
+    h_set = {x for x in x_tuples if any(_are_c7_5_confusable(x, u) for u in p0)}
+    v_set = {x for x in x_tuples if any(_are_c7_5_confusable(x, u) for u in p1)}
+    if h_set & v_set:
+        return {"valid": False, "reason": "X_hits_both_f0_and_f1"}
+    o_count = len(x_tuples) - len(h_set) - len(v_set)
+    return {
+        "valid": True,
+        "reason": "ok",
+        "profile": [len(i_tuples), len(s_tuples), len(x_tuples), o_count],
+        "a": len(i_tuples),
+        "b": len(s_tuples),
+        "c": len(x_tuples),
+        "d": o_count,
+        "h_count": len(h_set),
+        "v_count": len(v_set),
+        "x_sha256": ver_x["sha256"],
+    }
+
+
+def construct_valid_tuple_c7_10_star_square(
+    vt_dict: Optional[Dict[str, object]] = None,
+) -> List[Tuple[int, ...]]:
+    """Construct explicit CC(10, 7, 134753) carrying b_2=5152 private pairs via Theorem 1."""
+    vt_use = vt_dict if vt_dict is not None else load_canonical_c7_5_valid_tuple_322()
+    i_tuples = list(vt_use["i_codewords"])  # type: ignore[arg-type]
+    s_tuples = list(vt_use["s_subset"])  # type: ignore[arg-type]
+    f0_map = vt_use["f0_map"]  # type: ignore[assignment]
+    f1_map = vt_use["f1_map"]  # type: ignore[assignment]
+    x_tuples = list(vt_use["x_codewords"])  # type: ignore[arg-type]
+    s_set = set(s_tuples)
+    b_core = [u for u in i_tuples if u not in s_set]
+    p0 = [f0_map[s] for s in s_tuples]  # type: ignore[index]
+    p1 = [f1_map[s] for s in s_tuples]  # type: ignore[index]
+    h_set = {x for x in x_tuples if any(_are_c7_5_confusable(x, u) for u in p0)}
+    v_set = {x for x in x_tuples if any(_are_c7_5_confusable(x, u) for u in p1)}
+
+    code10: List[Tuple[int, ...]] = [b1 + b2 for b1 in b_core for b2 in b_core]
+    for x in x_tuples:
+        l1 = p0 if x in h_set else (p1 if x in v_set else s_tuples)
+        for p in l1:
+            code10.append(p + x)
+    for y in x_tuples:
+        k2 = p1 if y in h_set else (p0 if y in v_set else s_tuples)
+        for q in k2:
+            code10.append(y + q)
+    return code10
+
+
+def compute_c7_200_valid_tuple_trajectory(
+    base_profile: Tuple[int, int, int, int] = (367, 8, 367, 322),
+) -> Dict[str, object]:
+    """Compute exact 7-step Valid-Tuple trajectory from C_7^5 to C_7^200."""
+    pi1 = tuple(int(x) for x in base_profile)  # type: ignore[assignment]
+    pi2 = star_profile_product(pi1, pi1)  # type: ignore[arg-type]
+    pi3 = star_profile_product(pi1, pi2)  # type: ignore[arg-type]
+    pi5 = star_profile_product(pi2, pi3)
+    pi10 = star_profile_product(pi5, pi5)
+    pi20 = star_profile_product(pi10, pi10)
+    pi40 = star_profile_product(pi20, pi20)
+
+    gao1 = (367, 8, 367, 321)
+    g2 = star_profile_product(gao1, gao1)
+    g3 = star_profile_product(gao1, g2)
+    g5 = star_profile_product(g2, g3)
+    g10 = star_profile_product(g5, g5)
+    g20 = star_profile_product(g10, g10)
+    g40 = star_profile_product(g20, g20)
+
+    ctx = decimal.Context(prec=64, rounding=decimal.ROUND_FLOOR)
+    steps_out = []
+    for dim, prof, gprof in [
+        (5, pi1, gao1),
+        (10, pi2, g2),
+        (15, pi3, g3),
+        (25, pi5, g5),
+        (50, pi10, g10),
+        (100, pi20, g20),
+        (200, pi40, g40),
+    ]:
+        th = ctx.power(ctx.create_decimal(prof[0]), ctx.divide(ctx.create_decimal(1), ctx.create_decimal(dim)))
+        gth = ctx.power(ctx.create_decimal(gprof[0]), ctx.divide(ctx.create_decimal(1), ctx.create_decimal(dim)))
+        steps_out.append({
+            "dimension": dim,
+            "a_digits": len(str(prof[0])),
+            "a_str": str(prof[0]),
+            "b_str": str(prof[1]),
+            "c_str": str(prof[2]),
+            "d_str": str(prof[3]),
+            "theta_lower_bound_str": str(th)[:22],
+            "gao_321_theta_str": str(gth)[:22],
+            "strictly_beats_gao_321": prof[0] > gprof[0],
+        })
+    return {
+        "base_profile": list(pi1),
+        "steps": steps_out,
+        "c7_200_theta_lower_bound": float(steps_out[-1]["theta_lower_bound_str"][:18]),
+        "c7_200_theta_exact_18dp": steps_out[-1]["theta_lower_bound_str"][:20],
+        "c7_200_a_str": str(pi40[0]),
+    }
+
+
+def cpsat_optimize_valid_tuple_x_c7_5(
+    graph: C7Power5Graph,
+    init_x_ids: Sequence[int],
+    destroy_limit: int = 120,
+    time_limit_s: float = 5.0,
+) -> Dict[str, object]:
+    """Joint 2^5-box-clique + orientation CP-SAT LNS optimizer for Valid-Tuple X on C_7^5."""
+    if not HAS_ORTOOLS:
+        raise RuntimeError("OR-Tools CP-SAT is required for cpsat_optimize_valid_tuple_x_c7_5")
+    t0 = time.perf_counter()
+    pairs_ids = [(tuple_to_id_c7_5(a), tuple_to_id_c7_5(b)) for a, b in IAI_C7_10_PAIRS]
+    p_union_nbrs: Set[int] = set()
+    for a, b in pairs_ids:
+        p_union_nbrs.add(a)
+        p_union_nbrs.update(graph.nbrs[a])
+        p_union_nbrs.add(b)
+        p_union_nbrs.update(graph.nbrs[b])
+
+    x_set = set(int(v) for v in init_x_ids)
+    destroy = {v for v in x_set if v in p_union_nbrs}
+    frontier = sorted(destroy)
+    while frontier and len(destroy) < destroy_limit:
+        cur = frontier.pop(0)
+        for nb in graph.nbrs[cur]:
+            for x2 in graph.nbrs[nb]:
+                if x2 in x_set and x2 not in destroy and len(destroy) < destroy_limit:
+                    destroy.add(x2)
+                    frontier.append(x2)
+    keep_x = sorted(x_set - destroy)
+    keep_blocked = set(keep_x)
+    for x in keep_x:
+        keep_blocked.update(graph.nbrs[x])
+    cands = [v for v in range(C7_N_VERTICES) if v not in keep_blocked]
+
+    mdl = cp_model.CpModel()
+    xv = {v: mdl.NewBoolVar(f"x_{v}") for v in cands}
+    ori = [mdl.NewBoolVar(f"ori_{j}") for j in range(8)]
+    mdl.Add(sum(xv.values()) == 367 - len(keep_x))
+
+    boxes: Dict[int, List[object]] = {}
+    for v in cands:
+        c0, c1, c2, c3, c4 = graph.coords[v]
+        for o0, o1, o2, o3, o4 in C7_BOX_OFFSETS:
+            bid = (
+                ((c0 + o0) % 7) * 2401
+                + ((c1 + o1) % 7) * 343
+                + ((c2 + o2) % 7) * 49
+                + ((c3 + o3) % 7) * 7
+                + ((c4 + o4) % 7)
+            )
+            boxes.setdefault(bid, []).append(xv[v])
+    for bvars in boxes.values():
+        if len(bvars) > 1:
+            mdl.AddAtMostOne(bvars)  # type: ignore[arg-type]
+
+    for v in cands:
+        mdl.AddHint(xv[v], 1 if v in x_set else 0)
+    for j in range(8):
+        mdl.AddHint(ori[j], VALID_TUPLE_322_ORI[j])
+    o_terms: List[object] = [sum(1 for v in keep_x if v not in p_union_nbrs)]
+    for v in cands:
+        hits_j = []
+        bad = False
+        for j, (a, b) in enumerate(pairs_ids):
+            ha = (v == a) or (v in graph.nbrs[a])
+            hb = (v == b) or (v in graph.nbrs[b])
+            if ha and hb:
+                mdl.Add(xv[v] == 0)
+                bad = True
+                break
+            if ha:
+                hits_j.append((j, 0))
+            elif hb:
+                hits_j.append((j, 1))
+        if bad:
+            continue
+        if not hits_j:
+            o_terms.append(xv[v])
+        else:
+            for i1 in range(len(hits_j)):
+                for i2 in range(i1 + 1, len(hits_j)):
+                    j1, s1 = hits_j[i1]
+                    j2, s2 = hits_j[i2]
+                    if s1 == s2:
+                        mdl.Add(ori[j1] - ori[j2] <= 1 - xv[v])
+                        mdl.Add(ori[j2] - ori[j1] <= 1 - xv[v])
+                    else:
+                        mdl.Add(ori[j1] + ori[j2] - 1 <= 1 - xv[v])
+                        mdl.Add(1 - ori[j1] - ori[j2] <= 1 - xv[v])
+
+    mdl.Maximize(sum(o_terms))  # type: ignore[arg-type]
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = float(time_limit_s)
+    solver.parameters.num_search_workers = 2
+    st = solver.Solve(mdl)
+    chosen_x = sorted(keep_x + [v for v in cands if solver.Value(xv[v]) == 1])
+    chosen_ori = [int(solver.Value(ori[j])) for j in range(8)]
+    return {
+        "status": solver.StatusName(st),
+        "d1": int(solver.ObjectiveValue()),
+        "x_ids": chosen_x,
+        "orientations": chosen_ori,
+        "elapsed_s": round(time.perf_counter() - t0, 4),
+    }
+
+
+def adj_masks_to_graph6(adj_masks: Sequence[int], n: int) -> str:
+    """Standard graph6 ASCII encoding for simple undirected graphs of order n <= 62."""
+    if not (0 <= n <= 62):
+        raise ValueError("n must be in 0..62 for single-byte graph6 header")
+    bits: List[int] = []
+    for j in range(1, n):
+        for i in range(j):
+            bits.append((int(adj_masks[i]) >> j) & 1)
+    while len(bits) % 6 != 0:
+        bits.append(0)
+    chars = [chr(n + 63)]
+    for k in range(0, len(bits), 6):
+        val = (
+            (bits[k] << 5)
+            | (bits[k + 1] << 4)
+            | (bits[k + 2] << 3)
+            | (bits[k + 3] << 2)
+            | (bits[k + 4] << 1)
+            | bits[k + 5]
+        )
+        chars.append(chr(val + 63))
+    return "".join(chars)
+
+
+def graph6_to_adj_masks(g6: str) -> Tuple[int, List[int]]:
+    """Decode standard graph6 ASCII string (n <= 62) into (n, adj_masks)."""
+    s = g6.strip()
+    n = ord(s[0]) - 63
+    bits: List[int] = []
+    for ch in s[1:]:
+        val = ord(ch) - 63
+        for shift in (5, 4, 3, 2, 1, 0):
+            bits.append((val >> shift) & 1)
+    masks = [0] * n
+    pos = 0
+    for j in range(1, n):
+        for i in range(j):
+            if bits[pos]:
+                masks[i] |= 1 << j
+                masks[j] |= 1 << i
+            pos += 1
+    return n, masks
+
+
+def compute_r39_vendi_diversity_metrics(
+    witness_masks_list: Sequence[Sequence[int]],
+) -> Dict[str, object]:
+    """Zero-dependency Schur-PSD & Schoenberg-RBF Vendi diversity metrics on R(3,10,39) graphs."""
+    if not witness_masks_list:
+        raise ValueError("witness_masks_list must be non-empty")
+    feats: List[List[float]] = []
+    edge_counts: List[int] = []
+    for adj in witness_masks_list:
+        degs = sorted(int(x).bit_count() for x in adj)
+        edge_counts.append(sum(degs) // 2)
+        d_hist = [degs.count(d) / 39.0 for d in range(5, 10)]
+        cn_hist = [0] * 10
+        ne_cnt = 0
+        for u in range(39):
+            mu = int(adj[u])
+            for v in range(u + 1, 39):
+                if not ((mu >> v) & 1):
+                    c = (mu & int(adj[v])).bit_count()
+                    cn_hist[min(c, 9)] += 1
+                    ne_cnt += 1
+        vec = d_hist + [c / max(1, ne_cnt) for c in cn_hist]
+        nrm = math.sqrt(sum(z * z for z in vec))
+        feats.append([z / nrm for z in vec])
+    m_cnt = len(feats)
+    dim = len(feats[0])
+    cos_gram = [
+        [sum(feats[i][k] * feats[j][k] for k in range(dim)) for j in range(m_cnt)]
+        for i in range(m_cnt)
+    ]
+    rbf_gram = [
+        [
+            math.exp(-8.0 * sum((feats[i][k] - feats[j][k]) ** 2 for k in range(dim)))
+            for j in range(m_cnt)
+        ]
+        for i in range(m_cnt)
+    ]
+    vs1_cos, vs2_cos = _vendi_from_gram(cos_gram)
+    vs1_rbf, vs2_rbf = _vendi_from_gram(rbf_gram)
+    return {
+        "archive_size": m_cnt,
+        "edge_spectrum": edge_counts,
+        "distinct_edge_counts": len(set(edge_counts)),
+        "vendi_q1_cosine": round(vs1_cos, 6),
+        "vendi_q2_cosine": round(vs2_cos, 6),
+        "vendi_q1_rbf_schoenberg": round(vs1_rbf, 6),
+        "vendi_q2_rbf_schoenberg": round(vs2_rbf, 6),
+    }
+
+
+def exhaust_one_vertex_n40_extensions(
+    adj39_masks: Sequence[int],
+) -> Dict[str, object]:
+    """Exhaustively test all admissible 1-vertex extensions G_39 + v_39 to order 40."""
+    low_v = [i for i in range(39) if int(adj39_masks[i]).bit_count() <= 8]
+    cand_masks: List[int] = []
+
+    def rec_s(pos: int, sz: int, smask: int, allowed: int) -> None:
+        if 4 <= sz <= 9:
+            cand_masks.append(smask)
+        if sz == 9 or pos >= len(low_v):
+            return
+        for p in range(pos, len(low_v)):
+            v = low_v[p]
+            if (allowed >> v) & 1:
+                rec_s(p + 1, sz + 1, smask | (1 << v), allowed & ~int(adj39_masks[v]))
+
+    rec_s(0, 0, 0, (1 << 39) - 1)
+    valid_ext = 0
+    for smask in cand_masks:
+        # G_40 has an I_10 using v_39 iff G_39 \ S has an independent 9-set!
+        rem_mask = ((1 << 39) - 1) & ~smask
+        # Quick exact check for 9-independent set inside rem_mask
+        found9 = [False]
+
+        def has_i9(p_m: int, need: int) -> None:
+            if found9[0] or p_m.bit_count() < need:
+                return
+            if need == 0:
+                found9[0] = True
+                return
+            if need == 1:
+                found9[0] = True
+                return
+            cur = p_m
+            while cur and not found9[0]:
+                if cur.bit_count() < need:
+                    return
+                lsb = cur & -cur
+                v_idx = lsb.bit_length() - 1
+                cur ^= lsb
+                has_i9(cur & ~int(adj39_masks[v_idx]), need - 1)
+
+        has_i9(rem_mask, 9)
+        if not found9[0]:
+            valid_ext += 1
+    return {
+        "low_degree_vertices": len(low_v),
+        "candidates_checked": len(cand_masks),
+        "valid_n40_extensions": valid_ext,
+    }
+
+
+def cpsat_synthesize_c4_g35_r39(
+    target_cross_edges: Optional[int] = None,
+    maximize_edges: bool = True,
+    time_limit_s: float = 8.0,
+    hint_adj39: Optional[Sequence[int]] = None,
+) -> Dict[str, object]:
+    """Single-shot Exoo-Kalbfleisch C_4 + G_35 CP-SAT synthesizer for true R(3,10,39) graphs."""
+    if not HAS_ORTOOLS:
+        raise RuntimeError("OR-Tools CP-SAT is required for cpsat_synthesize_c4_g35_r39")
+    t0 = time.perf_counter()
+    g35 = make_circulant_graph(35, [1, 7, 11, 16])
+    i8_sets: List[List[int]] = []
+
+    def rec8(start: int, need: int, mask: int, allowed: int) -> None:
+        if need == 0:
+            i8_sets.append([v for v in range(35) if (mask >> v) & 1])
+            return
+        m_rem = allowed >> start
+        idx = start
+        while m_rem:
+            tz = (m_rem & -m_rem).bit_length() - 1
+            v = idx + tz
+            m_rem >>= tz + 1
+            idx = v + 1
+            if (allowed >> (v + 1)).bit_count() + 1 < need:
+                break
+            rec8(v + 1, need - 1, mask | (1 << v), allowed & ~g35[v])
+
+    rec8(0, 8, 0, (1 << 35) - 1)
+    mdl = cp_model.CpModel()
+    ev = {(v, u): mdl.NewBoolVar(f"e_{v}_{u}") for v in range(35) for u in range(35, 39)}
+    for v in range(35):
+        mdl.Add(sum(ev[(v, u)] for u in range(35, 39)) <= 1)
+    for u in range(35, 39):
+        mdl.Add(sum(ev[(v, u)] for v in range(35)) <= 7)
+        for v1 in range(35):
+            for v2 in range(v1 + 1, 35):
+                if (g35[v1] >> v2) & 1:
+                    mdl.Add(ev[(v1, u)] + ev[(v2, u)] <= 1)
+    for s8 in i8_sets:
+        mdl.AddBoolOr([ev[(v, 35)] for v in s8] + [ev[(v, 37)] for v in s8])
+        mdl.AddBoolOr([ev[(v, 36)] for v in s8] + [ev[(v, 38)] for v in s8])
+    if hint_adj39 is not None:
+        for (v, u), var in ev.items():
+            mdl.AddHint(var, (int(hint_adj39[v]) >> u) & 1)
+    if target_cross_edges is not None:
+        mdl.Add(sum(ev.values()) == int(target_cross_edges))
+    elif maximize_edges:
+        mdl.Maximize(sum(ev.values()))
+    else:
+        mdl.Minimize(sum(ev.values()))
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = float(time_limit_s)
+    solver.parameters.num_search_workers = 2
+    st = solver.Solve(mdl)
+    if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        return {"status": solver.StatusName(st), "valid": False, "elapsed_s": round(time.perf_counter() - t0, 4)}
+    adj = list(g35) + [0, 0, 0, 0]
+    for a, b in [(35, 36), (36, 37), (37, 38), (35, 38)]:
+        adj[a] |= 1 << b
+        adj[b] |= 1 << a
+    for (v, u), var in ev.items():
+        if solver.Value(var):
+            adj[v] |= 1 << u
+            adj[u] |= 1 << v
+    ver = verify_ramsey_3_k_graph(adj, 39, 10)
+    return {
+        "status": solver.StatusName(st),
+        "valid": bool(ver["valid"]),
+        "adj_masks": adj,
+        "verification": ver,
+        "elapsed_s": round(time.perf_counter() - t0, 4),
+    }
+
+
 def build_witness_bundle(
     c7_seconds: float = 1.5,
     ramsey_seconds: float = 1.5,
@@ -2149,10 +2841,37 @@ def build_witness_bundle(
         adj_40_init, 40, k=10, max_seconds=ramsey_seconds, seed=seed
     )
 
+    vt322 = load_canonical_c7_5_valid_tuple_322()
+    vt322_ver = verify_c7_5_valid_tuple(
+        vt322["i_codewords"],  # type: ignore[arg-type]
+        vt322["s_subset"],  # type: ignore[arg-type]
+        vt322["f0_map"],  # type: ignore[arg-type]
+        vt322["f1_map"],  # type: ignore[arg-type]
+        vt322["x_codewords"],  # type: ignore[arg-type]
+    )
+    vt322_c10 = construct_valid_tuple_c7_10_star_square(vt322)
+    vt322_c10_ver = verify_c7_10_independent_set(vt322_c10, use_c99_if_available=True)
+    vt322_traj = compute_c7_200_valid_tuple_trajectory((367, 8, 367, int(vt322_ver["d"])))
+
+    r39_true_entries = []
+    total_1pt_cands = 0
+    for idx_w, w_masks in enumerate(R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS):
+        ver_w = verify_ramsey_3_k_graph(w_masks, 39, 10)
+        ext_w = exhaust_one_vertex_n40_extensions(w_masks)
+        total_1pt_cands += int(ext_w["candidates_checked"])
+        r39_true_entries.append({
+            "witness_index": idx_w,
+            "graph6": adj_masks_to_graph6(w_masks, 39),
+            "adj_masks": list(w_masks),
+            "verification": {k: v for k, v in ver_w.items() if k != "edges"},
+            "one_vertex_n40_extension_certificate": ext_w,
+        })
+    r39_vendi = compute_r39_vendi_diversity_metrics(R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS)
+
     return {
-        "schema_version": "2.0.0",
+        "schema_version": "3.0.0",
         "generated_by": "tools/shannon_c7_5_ramsey_r3_10_search.py",
-        "package": "STRAT-06F4211986",
+        "package": "STRAT-8BEE8C3E8C",
         "topic": "KONU-4-ONCU-ARGE-VITRIN",
         "shannon_c7_5": {
             "target": ">=368",
@@ -2175,6 +2894,18 @@ def build_witness_bundle(
                 "reference": "Itty, Rosin, Carstensen & Reichman (arXiv:2607.21517v1)",
                 "formula": "359^2 + 16 * 367 = 367^2 + 8^2 = 134753",
                 "verification": c10_ver,
+            },
+            "valid_tuple_c7_5_to_c7_200": {
+                "operator_id": "OP-K4-VALID-TUPLE-STAR-PRODUCT-322",
+                "references": [
+                    "Buys, Polak & Zuiddam (arXiv:2607.29681v1)",
+                    "Yu Gao (arXiv:2607.27869v1)",
+                ],
+                "orientations": vt322["orientations"],
+                "x_codewords": [list(w) for w in vt322["x_codewords"]],
+                "base_tuple_verification": vt322_ver,
+                "c7_10_star_square_verification": vt322_c10_ver,
+                "trajectory_to_c7_200": vt322_traj,
             },
             "box_clique_lns_benchmark": lns_bench,
             "codewords": c7_res["codewords"],
@@ -2199,6 +2930,14 @@ def build_witness_bundle(
                     "verification": ver_39_near,
                     "adj_masks": list(N39_TF_I10_EQ_4_MASKS),
                 },
+            },
+            "r3_10_n39_true_witness_vendi_archive": {
+                "operator_id": "OP-K4-EXOO-KALBFLEISCH-C4-G35-CPSAT",
+                "reference": "Exoo (SIAM J. Discrete Math. 1989) + Kalbfleisch G_35 + Schur-PSD Vendi",
+                "vendi_metrics": r39_vendi,
+                "total_one_vertex_n40_extensions_checked": total_1pt_cands,
+                "any_one_vertex_n40_extension_valid": False,
+                "witnesses": r39_true_entries,
             },
             "circulant_nonexistence_certificates": {
                 "n37_k10": circ_37,

@@ -208,5 +208,75 @@ class TestColabNotebookAndLeanHygiene(unittest.TestCase):
         self.assertNotIn("sorry", [tok for tok in raw_lean.split() if tok == "sorry"])
 
 
+
+class TestV3ValidTupleAndTrueR39Archive(unittest.TestCase):
+    def test_valid_tuple_322_and_c7_200_trajectory(self) -> None:
+        data_path = ROOT / "data" / "shannon_c7_5_ramsey_r3_10_witnesses.json"
+        bundle = json.loads(data_path.read_text(encoding="utf-8"))
+        self.assertEqual(bundle["schema_version"], "3.0.0")
+
+        vt = engine.load_canonical_c7_5_valid_tuple_322()
+        ver = engine.verify_c7_5_valid_tuple(
+            vt["i_codewords"], vt["s_subset"], vt["f0_map"], vt["f1_map"], vt["x_codewords"]
+        )
+        self.assertTrue(ver["valid"])
+        self.assertEqual(ver["profile"], [367, 8, 367, 322])
+        self.assertEqual(ver["h_count"], 26)
+        self.assertEqual(ver["v_count"], 19)
+
+        c10_star = engine.construct_valid_tuple_c7_10_star_square(vt)
+        self.assertEqual(len(c10_star), 134753)
+        ver10 = engine.verify_c7_10_independent_set(c10_star, use_c99_if_available=True)
+        self.assertTrue(ver10["valid"])
+        self.assertEqual(ver10["conflicts"], 0)
+
+        traj = engine.compute_c7_200_valid_tuple_trajectory((367, 8, 367, 322))
+        self.assertTrue(traj["c7_200_theta_exact_18dp"].startswith("3.258805369885"))
+        self.assertTrue(traj["steps"][-1]["strictly_beats_gao_321"])
+
+    def test_12_true_r3_10_n39_witnesses_and_graph6_and_1pt_extensions(self) -> None:
+        data_path = ROOT / "data" / "shannon_c7_5_ramsey_r3_10_witnesses.json"
+        bundle = json.loads(data_path.read_text(encoding="utf-8"))
+        arch = bundle["ramsey_r3_10"]["r3_10_n39_true_witness_vendi_archive"]
+        self.assertEqual(len(arch["witnesses"]), 12)
+        self.assertEqual(arch["total_one_vertex_n40_extensions_checked"], 20527)
+        self.assertFalse(arch["any_one_vertex_n40_extension_valid"])
+
+        seen_sha = set()
+        for rec in arch["witnesses"]:
+            n_dec, masks_dec = engine.graph6_to_adj_masks(rec["graph6"])
+            self.assertEqual(n_dec, 39)
+            self.assertEqual(masks_dec, rec["adj_masks"])
+            ver = engine.verify_ramsey_3_k_graph(masks_dec, 39, 10)
+            self.assertTrue(ver["valid"])
+            self.assertEqual(ver["triangles"], 0)
+            self.assertEqual(ver["alpha"], 9)
+            seen_sha.add(ver["sha256"])
+        self.assertEqual(len(seen_sha), 12)
+
+        vendi = engine.compute_r39_vendi_diversity_metrics(engine.R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS)
+        self.assertEqual(vendi["archive_size"], 12)
+        self.assertEqual(vendi["distinct_edge_counts"], 11)
+        self.assertGreater(vendi["vendi_q1_rbf_schoenberg"], 2.0)
+
+        ext0 = engine.exhaust_one_vertex_n40_extensions(engine.R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS[0])
+        self.assertEqual(ext0["candidates_checked"], 9)
+        self.assertEqual(ext0["valid_n40_extensions"], 0)
+
+    @unittest.skipUnless(engine.HAS_ORTOOLS, "ortools not installed")
+    def test_cpsat_c4_g35_synthesizer_and_valid_tuple_lns(self) -> None:
+        syn = engine.cpsat_synthesize_c4_g35_r39(target_cross_edges=28, time_limit_s=5.0, hint_adj39=engine.R3_10_N39_TRUE_WITNESS_ARCHIVE_MASKS[0])
+        self.assertTrue(syn["valid"])
+        self.assertEqual(syn["verification"]["num_edges"], 172)
+
+        g = engine.C7Power5Graph()
+        r_tuples = list(engine.load_polak_schrijver_r367_ordered())
+        x_fiber = [((2 - w[1]) % 7, w[3], w[0], (2 - w[2]) % 7, w[4]) for w in r_tuples]
+        x_fiber[267] = (1, 5, 6, 3, 5)
+        x_ids = list(engine.VALID_TUPLE_322_X_IDS)
+        opt = engine.cpsat_optimize_valid_tuple_x_c7_5(g, x_ids, destroy_limit=60, time_limit_s=2.5)
+        self.assertEqual(opt["d1"], 322)
+
+
 if __name__ == "__main__":
     unittest.main()
