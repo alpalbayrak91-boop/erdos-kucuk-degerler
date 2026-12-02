@@ -1,0 +1,20 @@
+highs satir: 19 yinelenen anahtar: 0 kip/kesme: [('tam', 2)] cozucu alani: ['highs']
+cpsat satir: 12 yinelenen anahtar: 0 kip/kesme: [('tam', 2)] cozucu alani: ['cpsat']
+24 hucre mevcut: True  hepsi YOK: True
+n=10m/3+3, e=15m+2: True
+benim tablom == finite_check_table.tex: True
+21 & 73 & 317 & 81 & 71 \\
+24 & 83 & 362 & 55 & 57 \\
+27 & 93 & 407 & 110 & 100 \\
+30 & 103 & 452 & 127 & 295 \\
+33 & 113 & 497 & 128 & 171 \\
+36 & 123 & 542 & 104 & 285 \\
+39 & 133 & 587 & 98 & 989 \\
+42 & 143 & 632 & 256 & 1131 \\
+45 & 153 & 677 & 352 & 486 \\
+48 & 163 & 722 & 550 & 3929 \\
+51 & 173 & 767 & 517 & 3228 \\
+54 & 183 & 812 & 568 & 4358 \\
+toplam duvar suresi (s): highs 2947.0 cpsat 15099.3
+HiGHS ek (gerekmeyen): [(57, 'YOK'), (60, 'YOK'), (63, 'YOK'), (66, 'YOK'), (69, 'YOK'), (72, 'YOK'), (75, 'YOK')]
+denetim.tm(m) kenar kumesi == bagimsiz T(m), m=15..60: True

@@ -101,6 +101,10 @@ print("triple(n) > hyper(n) for all n >=", first_always(triple, hyper, 73))
 print("triple(n) > 4.5n - 11.5 for all n >=", first_always(triple, lambda n: 4.5 * n - 11.5, 10))
 print("triple(n) > cubic(n) for all n >=", first_always(triple, cubic, 36))
 print("triple(n) > 4.25n - 13 for all n >=", first_always(triple, lambda n: 4.25 * n - 13, 10))
+print("explicit forms (v1.1, for n >= N): 5n-9-3ceil(sqrt(6n)) > 4.5n-11.5 for all n >=",
+      first_always(lambda n: 5 * n - 9 - 3 * math.isqrt(6 * n - 1) - 3, lambda n: 4.5 * n - 11.5, 10),
+      "(ceil(sqrt(6n)) = isqrt(6n-1)+1); cubic(n) <= 4.25n-10.75 for 36 <= n < N:",
+      all(cubic(n) <= 4.25 * n - 10.75 for n in range(36, N)))
 print("largest n < N with triple(n) <= hyper(n):", max(n for n in range(73, N) if triple(n) <= hyper(n)))
 
 import csv  # noqa: E402

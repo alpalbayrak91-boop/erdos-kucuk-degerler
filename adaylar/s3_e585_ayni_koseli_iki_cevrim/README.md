@@ -541,7 +541,8 @@ e(G) = 15m + 2 = 4.5 n - 11.5 (edge count above). `hiper_aile.py tam M` prints t
   everything to m <= 54, and a check of m = 21, 24, ..., 54 by two solvers (HiGHS, CP-SAT; no certificates).
   Full proofs: `papers/e585/main.tex` (version 1.1, section "All members of T(m)"); scripts and logs:
   `tum_m/` (`denetim.py`, `kume_agirlik_dp.py`, `onsav_sina.py`, `kume_agirlik.py`, `out/kontrol_*.jsonl`,
-  referee checks in `tum_m/hakem/`). Hence a(n) >= 4.5 n - 11.5 for n = 3 mod 10, n >= 73, and
+  referee checks in `tum_m/hakem/` and, for the text of version 1.1, `tum_m/hakem_v11/`, including a test of the
+  cuts C1-C5 on a bad variant with a large 4-regular subgraph). Hence a(n) >= 4.5 n - 11.5 for n = 3 mod 10, n >= 73, and
   a(n) >= 4.5 n - 19 for all n >= 73. (Earlier text: "Conjecture: T(m) has no 4-regular subgraph for every
   m >= 21 divisible by 3 (and m = 15). It is verified for m = 15, 21, 24, 27, 30 only.") For m = 15, 21, 24, 27,
   30 no triple violates N1, N2 or N3 (`out/hiper_karsi_ornekler.log`). The definition needs m >= 12: for m = 9

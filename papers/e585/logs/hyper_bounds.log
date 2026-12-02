@@ -28,6 +28,7 @@ triple(n) > hyper(n) for all n >= 176
 triple(n) > 4.5n - 11.5 for all n >= 182
 triple(n) > cubic(n) for all n >= 72
 triple(n) > 4.25n - 13 for all n >= 71
+explicit forms (v1.1, for n >= N): 5n-9-3ceil(sqrt(6n)) > 4.5n-11.5 for all n >= 218 (ceil(sqrt(6n)) = isqrt(6n-1)+1); cubic(n) <= 4.25n-10.75 for 36 <= n < N: True
 largest n < N with triple(n) <= hyper(n): 175
 Table (data/table.csv) >= hyper(n) for 73 <= n <= 80: True [(73, 317, 317), (74, 320, 320), (75, 323, 323), (76, 326, 326), (77, 329, 329), (78, 334, 332), (79, 339, 338), (80, 344, 344)]
 n=73: cycle 282, cubic 298, triple 299, hyper 317
