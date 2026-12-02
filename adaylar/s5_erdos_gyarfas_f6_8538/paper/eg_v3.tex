@@ -29,7 +29,7 @@
 $f(6)\le \bestsix$, uniqueness of the gadget $\Hf$, and obstructions}
 \author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. \texttt{alpalbayrak91@gmail.com}.
 ORCID \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
-\date{2 December 2026 (version 1.1)}
+\date{2 December 2026 (version 1.2)}
 
 \begin{document}
 \maketitle
@@ -40,17 +40,19 @@ Erd\H{o}s--Gy\'arf\'as conjecture for cubic graphs says that $f(k)\ge 2^{k+1}$ f
 upper bounds for $k\ge 4$ come from replacing the vertices of a cubic base graph by the gadgets $\Hs$ and $\Hf$ of
 Exoo. We report computer-assisted results on this method.
 (i) $f(6)\le \bestsix$: on the $702$-vertex cubic graph of girth $16$ of Pol\'a\v{c}ek, $\bestsixHs$ copies of
-$\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed; the previous best bound was $8{,}660$ (Pillon). No design
-on this base has more than $318$ copies of $\Hs$; that is, every design on it has order at least $7{,}986$.
-On the base used by Pillon, the Biggs--Hoare graph $S(31)$, his placement of $80$ copies of $\Hs$ is not optimal: $88$ are possible.
+$\Hs$ and $\bestsixHf$ copies of $\Hf$ can be placed. The best previous bounds were $8{,}660$ (Pillon) and
+$8{,}644$ (de Vallibus), both on the Biggs--Hoare graph $S(31)$, with $80$ and $82$ copies of $\Hs$; on $S(31)$ we
+place $88$. No design on the $702$-vertex base has more than $318$ copies of $\Hs$; that is, every design on it has
+order at least $7{,}986$.
 (ii) $\Hf$ is unique: among all connected graphs on at most $23$ vertices with three vertices of degree $2$
 (the attachments), all others of degree $3$, no cycle of length $4$, $8$ or $16$, and attachments pairwise at
 distance at least $3$, the only one is $\Hf$.
 (iii) On the Tutte--Coxeter graph the order $370$ of Henry and Pillon is optimal for $\{\Hs,\Hf\}$, and no cubic
 graph on at most $22$ vertices supports any $\{\Hs,\Hf\}$-design for the target $32$.
-(iv) Below girth $15$ the method meets obstructions for the target $64$: the record graphs of girth $13$ and $14$
-on $272$, $372$ and $384$ vertices admit no orientation (the last two miss by about $2\%$), a generator-stratified
-orbit inequality rules out the Cayley graphs of $\mathrm{AGL}(1,29)$ left open by Garcia, and no Cayley graph
+(iv) Below girth $15$ the method meets obstructions for the target $64$. It was known that the record graphs of
+girth $13$ and $14$ on $272$, $372$ and $384$ vertices admit no orientation (Garcia; de Vallibus). We add a
+generator-stratified orbit inequality, which shows that the Cayley graphs of $\mathrm{AGL}(1,29)$ left open by
+Garcia have no valid orientation at all, and a scan showing that no Cayley graph
 $\mathrm{Cay}(\mathbb{Z}_p\rtimes\mathbb{Z}_m;\,t,g^{\pm1})$ on at most $720$ vertices works.
 All graphs, designs, certificates and programs are provided. The two record graphs were checked by two
 independently written programs; the scope of verification of the other computations is stated in
@@ -78,8 +80,11 @@ bounds (``floors'') $354$ and $8{,}060$ for expansions of the two base graphs.
 The problem is currently very active: within the last days of November 2026 several further computer-assisted
 preprints appeared, among them $f(6)\le 10{,}498$ and bounds for non-cubic graphs of minimum degree
 $3$~\cite{Marszalek26}, and a $370$-vertex graph together with the statement that $370$ cannot be improved on
-the Tutte--Coxeter graph~\cite{deVallibus26}. To our knowledge $8{,}660$ was the best published bound for $f(6)$
-on 1 December 2026.
+the Tutte--Coxeter graph~\cite{deVallibus26}. On 1 December 2026 de Vallibus~\cite{deVallibus26b} announced
+$f(6)\le 8{,}644$, from a design on $S(31)$ with $82$ copies of $\Hs$, together with obstructions for bases of
+girth $14$. To our knowledge this was the best published bound when the first version of the present note appeared
+(2 December 2026). Versions 1.0 and 1.1 of this note overlooked~\cite{deVallibus26b}; its results overlap with
+Section~\ref{sec:obs}, and Remark~\ref{rem:prior} says exactly where.
 
 \paragraph{Results.} We study the method by exhaustive and exact computation.
 
@@ -172,8 +177,8 @@ triangles and no cycle of length $4$, $8$ or $16$.
 
 \paragraph{The graph $S(31)$.} The same procedure on the $620$-vertex graph of girth $15$ (file
 \texttt{k3\_g15\_n620.g6}; $100{,}037$ cycles of length $15$ to $21$) gives a design with $88$ copies of $\Hs$,
-of order $8{,}596$, verified in the same way. Pillon's design has $80$ copies; the improvement
-comes from choosing the orientation and the gadget types together.
+of order $8{,}596$, verified in the same way. Pillon's design~\cite{Pillon26} has $80$ copies of $\Hs$ and that
+of de Vallibus~\cite{deVallibus26b} has $82$.
 
 \paragraph{How far can these two bases go?} Let $\lambda_C$ be non-negative integers attached to some cycles of
 the base. Every design satisfies $\sum_C\lambda_CW(C)\ge 65\sum_C\lambda_C$. The left-hand side equals
@@ -254,8 +259,8 @@ Theorem~\ref{thm:f6}. The smallest known cubic graphs of girth $13$ and $14$ hav
 \begin{theorem}\label{thm:obs}
 For the target $64$ and the gadget $\Hf$:
 \begin{enumerate}
-\item The cubic graphs of girth $13$ on $272$ vertices and of girth $14$ on $372$ and $384$ vertices
-\cite{HoGcages} have no valid orientation.
+\item \textup{(Garcia~\cite{Garcia26}; de Vallibus~\cite{deVallibus26b})} The cubic graphs of girth $13$ on $272$
+vertices and of girth $14$ on $372$ and $384$ vertices \cite{HoGcages} have no valid orientation.
 \item Let $B=\mathrm{Cay}(G;\{t,g,g^{-1}\})$ with $t^2=1$, of girth at least $14$. If $B$ has a $14$-cycle with
 $n_t$ edges labelled $t$ and a valid orientation in which a fraction $p$ of the vertices choose their $t$-edge, then
 \begin{equation}\label{eq:orbit}
@@ -275,7 +280,9 @@ base carrying a design with $\Hf$ only has at least $193$ vertices.
 (1) Garcia's counting lemma~\cite[Lemma~5.2]{Garcia26}: if $c_{\min}(x)$ is the least number of $\ell$-cycles
 through an edge at $x$, a valid orientation needs $\sum_x c_{\min}(x)\le (3\ell-33)N_\ell$. For the three graphs
 the two sides are $4{,}352>3{,}264$ ($\ell=13$), $21{,}120>20{,}736$ and $26{,}112>25{,}488$ ($\ell=14$).
-The last two fail by $1.9\%$ and $2.4\%$; CP-SAT confirms infeasibility in all three cases.
+The last two fail by $1.9\%$ and $2.4\%$; CP-SAT confirms infeasibility in all three cases. The first case is
+in~\cite[Section~5]{Garcia26} and the other two are in~\cite{deVallibus26b}, with the same numbers; we include
+them because the remark below starts from them.
 
 (2) Left translations are automorphisms. For a $14$-cycle $C$, summing $a(\gamma C)$ over $\gamma\in G$, a
 $t$-edge is the $t$-edge of both its ends and contributes $2p$ on average, while an edge $\{x,xg\}$ is the
@@ -289,13 +296,21 @@ least $11$ the instance is infeasible: by~\eqref{eq:orbit} or its analogue for s
 by CP-SAT, except for the graphs of girth $14$ on $406$, $506$ and $602$ vertices, where CP-SAT did not finish and
 \eqref{eq:orbit} applies: the $14$-cycles have $n_t\in\{0,4,5,6,7\}$, $\{3,4,6\}$ and $\{0,5,6,7\}$ respectively.
 The $406$-vertex graph is $\mathrm{Cay}(\mathbb{Z}_{29}\rtimes\mathbb{Z}_{14})$ with $a=4$.
-The same inequality applies to the instances left open in~\cite[Section~5]{Garcia26} and settles all but one of them: both classes of girth-$14$
+For the graphs on $406$ and $506$ vertices the counting lemma of (1) fails as well ($17{,}864>17{,}226$, and
+$16{,}192>15{,}939$, $18{,}722>18{,}216$, $28{,}336>27{,}324$ for the three graphs on $506$ vertices), as was
+observed in~\cite{Garcia26} for the first graph on $506$ vertices and in~\cite{deVallibus26b} for that graph and
+the one on $406$ vertices; the two graphs on $602$ vertices pass it ($19{,}264\le 20{,}124$ and
+$11{,}438\le 11{,}997$).
+The same inequality applies to the instances left open in~\cite[Section~5]{Garcia26}, for
+which~\cite{deVallibus26b} excludes the orientations invariant under $\mathbb{Z}_p$, and it settles all but one of
+them without any invariance assumption: both classes of girth-$14$
 generating sets of $\mathrm{AGL}(1,29)$ ($812$ vertices) contain $14$-cycles with $n_t=4$ and $n_t=6$ and are
 infeasible; for $\mathrm{AGL}(1,31)$ three of the four classes are infeasible in the same way and the class
 $a\in\{7,9\}$ remains undecided (its $14$-cycles have $n_t=6$ and it has $15$-cycles consisting of $g$-edges
 only, which leaves $1/5\le p\le 1/4$); for $\mathrm{AGL}(1,37)$ the class $a\in\{17,24\}$, whose $14$-cycles all
 have $n_t=6$, has a valid orientation, namely the constant choice $u(x)=\{x,xg\}$, for which the minimum of $W$
-over all cycles is $68$. This gives a $19{,}980$-vertex graph and is therefore not competitive.
+over all cycles is $68$. This gives a $19{,}980$-vertex graph and is therefore not competitive; the same graph
+was found earlier by de Vallibus~\cite{deVallibus26b}.
 
 (4) If $u(x)\in M$ for all $x$, a cycle with $\gamma$ edges outside $M$ and $k$ edges in $M$ has
 $W=6\gamma+2k$, and $k\le\gamma$. A cycle of the contracted graph of length $\gamma\le 8$ lifts to a cycle with
@@ -309,6 +324,26 @@ first edge satisfies $s(w)\ge 1+s(w-4)+s(w-6)$ for $\Hf$ only, which gives $s(26
 vertices. With both gadgets, the cheapest possible content $F(w)$ of the subtree satisfies
 $F(w)=\min\{15+F(w-4)+F(w-6),\,7+F(w-3)+F(w-4)\}$, $F(w)=0$ for $w<0$, and $7+3F(26)=2{,}167$.
 \end{proof}
+
+\begin{remark}[Relation to~\cite{Garcia26} and~\cite{deVallibus26b}]\label{rem:prior}
+Several statements of this section are not new. The failure of the counting lemma for the $272$-vertex graph and
+for a Cayley graph of $\mathrm{AGL}(1,23)$ on $506$ vertices is in~\cite[Section~5]{Garcia26}. The
+preprint~\cite{deVallibus26b} appeared on 1 December 2026, before the first version of this note, and we were not
+aware of it. It contains the failure of the counting lemma for graphs of girth $14$ on $372$, $380$, $384$, $406$
+and $506$ vertices; the non-existence of valid orientations invariant under the translation subgroup
+$\mathbb{Z}_p$ for the girth-$14$ Cayley graphs of $\mathrm{AGL}(1,29)$ and $\mathrm{AGL}(1,31)$, obtained by
+integer programming; and the valid orientation of the Cayley graph of $\mathrm{AGL}(1,37)$ with minimum $68$ and
+the resulting graph on $19{,}980$ vertices. Its statements are formulated for expansions by single vertices,
+triangles, $\Hs$ and $\Hf$. Priority for all of this belongs to~\cite{Garcia26,deVallibus26b}. For the gadget
+$\Hf$ our computations agree with these statements wherever they overlap: the graphs on $272$, $372$, $384$, $406$
+and $506$ vertices, $\mathrm{AGL}(1,29)$, three of the four classes of $\mathrm{AGL}(1,31)$, and the orientation of
+$\mathrm{AGL}(1,37)$. We did not examine the $380$-vertex graph or the invariant orientations of the fourth class of
+$\mathrm{AGL}(1,31)$.
+
+To our knowledge the following are new: inequality~\eqref{eq:orbit}; the non-existence of any valid orientation,
+invariant or not, for both classes of $\mathrm{AGL}(1,29)$, for three of the four classes of $\mathrm{AGL}(1,31)$
+and for the two graphs of girth $14$ on $602$ vertices in~(3); the scan in~(3) as a whole; and parts (4) and~(5).
+\end{remark}
 
 \begin{remark}
 The graphs on $372$ and $384$ vertices would give $f(6)\le 5{,}580$ and $5{,}760$. They fail only because their
@@ -347,9 +382,13 @@ CP-SAT verdict or follows from~\eqref{eq:orbit}.
 \end{itemize}
 Solver verdicts (CP-SAT, HiGHS) are not accompanied by machine-checkable certificates.
 
-\paragraph{Version 1.1.} The first version of this note (2 December 2026) had $f(6)\le 8{,}530$ and a design of
-order $8{,}604$ on $S(31)$; the two designs reported here were found by longer runs of the same search and were
-verified in the same way. Nothing else has changed.
+\paragraph{Versions.} Version 1.0 (2 December 2026) had $f(6)\le 8{,}530$ and a design of order $8{,}604$ on
+$S(31)$; the two designs reported here were found by longer runs of the same search, were verified in the same
+way, and first appeared in version 1.1. Version 1.2 corrects the account of earlier work. Versions 1.0 and 1.1
+named $8{,}660$ as the best previous bound and presented part~(1) of Theorem~\ref{thm:obs} and the orientation of
+$\mathrm{AGL}(1,37)$ without reference to~\cite{deVallibus26b}, which had appeared shortly before and contains the
+bound $8{,}644$ and those statements, and without saying that the case of the $272$-vertex graph is
+in~\cite{Garcia26}. The designs, the theorems and the data are unchanged.
 
 \paragraph{Author's role and use of AI systems.} The author initiated and directed this project, set its goals,
 built and supervises the workflow of AI systems in which it was carried out (Claude; Gemini; open models through
@@ -375,6 +414,9 @@ the $372$-vertex graph of girth $14$ to Exoo and Kolokolnikov, arXiv:2611.09000.
 \bibitem{deVallibus26} de Vallibus, The de Vallibus $f(5)$-graph: a $\mathbb{Z}_5$-symmetric $370$-vertex cubic
 graph avoiding cycles of length $4$, $8$, $16$, $32$, Zenodo (1 December 2026),
 \href{https://doi.org/10.5281/zenodo.24726839}{doi:10.5281/zenodo.24726839}.
+\bibitem{deVallibus26b} de Vallibus, Breaking the 10,000 barrier for the Erd\H{o}s--Gy\'arf\'as function $f(6)$:
+an $8{,}644$-vertex $(C_4,C_8,C_{16},C_{32},C_{64})$-free cubic graph and complete girth-$14$ obstructions, Zenodo
+(1 December 2026), \href{https://doi.org/10.5281/zenodo.24731318}{doi:10.5281/zenodo.24731318}.
 \bibitem{Marszalek26} A.~Marsza\l{}ek, Machina Mathematica: computer-assisted and formally verified results on
 open problems in mathematics, Zenodo (30 November 2026),
 \href{https://doi.org/10.5281/zenodo.24688884}{doi:10.5281/zenodo.24688884}.
