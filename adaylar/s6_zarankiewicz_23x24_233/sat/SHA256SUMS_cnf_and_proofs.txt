@@ -1,0 +1,12 @@
+# SHA-256 of the five formulas (DIMACS) and of their binary DRAT proofs (CaDiCaL 2.1.2), constraint families
+# "Lemma long, R1, T1, R2" + symmetry breaking.  Regenerate with:  python3 enc.py CASE out.cnf T3,R1,T1,R2
+b549b452dae54f337228eccb02b49ab8a6d8cf126dad4f72879dae0d30f444bf  lem4_b9_k3_1x6.cnf
+d6c6b4a6b9d28cc17e8eba7c7507c91e8a6df13baa8642899f54c36dea8eee17  lem4_b9_k3_1x6.drat
+7f805e3c09dd6c7f2ab86f39a55226e6579313442313fc6942e7c7d6e698bdfe  lem4_b9_k4_1x6.cnf
+49c63b108b9c8707f2267e21476465ee2a3d6d450a93ed872424855767488ee9  lem4_b9_k4_1x6.drat
+45b40ade7363ffa0b4a89209865f86f0201db117f10ffd5fd30405679a00d638  lem4_b10_k4_1x6.cnf
+f069537107afdb939fc5090f08269e915c25f3f6ee7f8bbe1bb03f395fdd867a  lem4_b10_k4_1x6.drat
+f747787bc5a878a79773b5f269e0d3cd3ed6e96b1e69544262156684cfe09af7  lem4_b10_k4_2_1x4.cnf
+88bdbb98c691b3e4e4144112502f254a4f7abf655005ee73f0efe079e569185d  lem4_b10_k4_2_1x4.drat
+b66a19d8bb95fd5a58bdac2ffefa384419a66d782cdfe51ef1c623b7b075c429  lem4_b10_k4_2x2_1x2.cnf
+5f68195a5cff40bb7c69f18a4949ebe2d1335ea566e81a572ce03e5d891032a8  lem4_b10_k4_2x2_1x2.drat

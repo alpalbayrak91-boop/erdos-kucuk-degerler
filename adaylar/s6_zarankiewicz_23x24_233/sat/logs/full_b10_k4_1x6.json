@@ -1,0 +1,14 @@
+{
+ "tag": "full_b10_k4_1x6",
+ "cnf_sha256": "2441cc80b8ea5b202ffcf285404515205f86973ec72b31c0a1730a3f435bd7ba",
+ "started": "2026-12-02 00:08:59",
+ "vars": 132281,
+ "clauses": 476869,
+ "status": "UNSATISFIABLE",
+ "solve_wall": 24.5,
+ "proof_bytes": 13483330,
+ "proof_sha256": "321f4a0b6f8d39605aaaf1581dc573cd9ce79c96bbf01c798fa539cbd484419e",
+ "drat": "s VERIFIED",
+ "drat_wall": 11.4,
+ "drat_tail": "\nc turning on binary mode checking\n\nc parsing input formula with 132281 variables and 476869 clauses\n\nc finished parsing, read 13483330 bytes from proof file\n\nc detected empty clause; start verification via backward checking\n\nc 913 of 476869 clauses in core                            \n\nc 2739 of 464255 lemmas in core using 59728 resolution steps\n\nc 0 RAT lemmas in core; 366 redundant literals in core lemmas\n\ns VERIFIED\n\nc verification time: 11.050 seconds\n"
+}

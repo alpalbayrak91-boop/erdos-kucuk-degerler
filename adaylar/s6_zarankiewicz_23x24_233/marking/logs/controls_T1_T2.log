@@ -1,0 +1,4 @@
+17:44:29 CONTROL fives 11 >=7 : 21 (Davies: 21)
+17:44:47 CONTROL projections(10,22,89,8,9) : 98 (Davies: 98)
+17:45:08 CONTROL same with ten_points24 : 98 identical: True
+EXIT 143

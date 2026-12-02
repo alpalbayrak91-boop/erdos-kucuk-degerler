@@ -1,0 +1,31 @@
+card/totalizer checks 67058 fails 0
+card-const checks 93150 fails 0
+lex checks 243234 fails 0
+weighted checks 635136 fails 0
+k33 checks 638136 fails 0
+  b9_k3_1x6 T3: clauses=18 evaluator true/false = 1/399
+  b9_k3_1x6 R1: clauses=1494 evaluator true/false = 66/334
+  b9_k3_1x6 T1: clauses=54 evaluator true/false = 253/147
+  b9_k3_1x6 T2: clauses=180 evaluator true/false = 102/298
+  b9_k3_1x6 R2: clauses=6741 evaluator true/false = 77/323
+  b9_k4_1x6 T3: clauses=18 evaluator true/false = 0/400
+  b9_k4_1x6 R1: clauses=1494 evaluator true/false = 71/329
+  b9_k4_1x6 T1: clauses=54 evaluator true/false = 235/165
+  b9_k4_1x6 T2: clauses=176 evaluator true/false = 101/299
+  b9_k4_1x6 R2: clauses=6741 evaluator true/false = 77/323
+  b10_k4_1x6 T3: clauses=24 evaluator true/false = 1/399
+  b10_k4_1x6 R1: clauses=1380 evaluator true/false = 80/320
+  b10_k4_1x6 T1: clauses=60 evaluator true/false = 258/142
+  b10_k4_1x6 T2: clauses=150 evaluator true/false = 133/267
+  b10_k4_1x6 R2: clauses=6363 evaluator true/false = 83/317
+  b10_k4_2_1x4 T3: clauses=20 evaluator true/false = 4/396
+  b10_k4_2_1x4 R1: clauses=1150 evaluator true/false = 77/323
+  b10_k4_2_1x4 T1: clauses=40 evaluator true/false = 209/191
+  b10_k4_2_1x4 T2: clauses=70 evaluator true/false = 76/324
+  b10_k4_2_1x4 R2: clauses=6363 evaluator true/false = 71/329
+  b10_k4_2x2_1x2 T3: clauses=16 evaluator true/false = 3/397
+  b10_k4_2x2_1x2 R1: clauses=920 evaluator true/false = 108/292
+  b10_k4_2x2_1x2 T1: clauses=20 evaluator true/false = 147/253
+  b10_k4_2x2_1x2 T2: clauses=30 evaluator true/false = 73/327
+  b10_k4_2x2_1x2 R2: clauses=6363 evaluator true/false = 74/326
+ALL checks 648136 fails 0
