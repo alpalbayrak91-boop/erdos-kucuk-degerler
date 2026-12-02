@@ -1,4 +1,4 @@
-"""Stdlib-only unit test suite for STRAT-CF6546CC5B unified mod-4 cubic polyhedra, SMS, and n=7..11 manifest."""
+"""Stdlib-only unit test suite for STRAT-DA0C1EDEA8 (v2.0.0) unified mod-4 cubic polyhedra (full N=4..20), SMS CaDiCaL195 calibration, and n=7..11 manifest."""
 
 from __future__ import annotations
 
@@ -22,15 +22,21 @@ from tools.mod4_cubic_sms_n7_11_verifier import (
 
 
 class TestMod4CubicSmsN711Unified(unittest.TestCase):
-    def test_manifest_sha256_and_counts(self) -> None:
+    def test_manifest_sha256_counts_and_full_n4_to_n20(self) -> None:
         res = verify_manifest_file(DEFAULT_MANIFEST_PATH)
         self.assertTrue(res["verified"])
         self.assertTrue(res["manifest_payload_sha256_ok"])
         self.assertTrue(res["n1_to_n11_counts_ok"])
         self.assertEqual(res["n7_to_n11_counts"], [57, 175, 642, 2430, 9882])
         self.assertTrue(res["cubic_polyhedra_counts_ok"])
+        self.assertTrue(res["prog12_full_n4_to_n20_ok"])
+        self.assertTrue(res["sms_cadical195_calibration_12_ok"])
         self.assertTrue(res["all_witnesses_ok"])
         self.assertEqual(res["witnesses_checked"], 6)
+        self.assertTrue(res["random_3_mod4_ok"])
+        self.assertEqual(res["random_3_mod4_checked"], 15)
+        self.assertTrue(res["random_3_poly_ok"])
+        self.assertEqual(res["random_3_poly_checked"], 22)
 
     def test_k4_prog12_h7_prime_uniqueness(self) -> None:
         res = verify_k4_prog12_h7_prime_uniqueness()
@@ -56,7 +62,7 @@ class TestMod4CubicSmsN711Unified(unittest.TestCase):
             n, adj = decode_graph6(g6)
             self.assertEqual(encode_graph6(n, adj), g6)
 
-    def test_notebook_schema_and_zero_forbidden_currency_chars(self) -> None:
+    def test_notebook_executed_outputs_and_zero_forbidden_currency_chars(self) -> None:
         rel_files = (
             "tools/mod4_cubic_sms_n7_11_verifier.py",
             "data/mod4_cubic_sms_n7_11_verified_witnesses.json",
@@ -70,7 +76,11 @@ class TestMod4CubicSmsN711Unified(unittest.TestCase):
             if rel.endswith(".ipynb"):
                 parsed = json.loads(txt)
                 self.assertEqual(parsed["nbformat"], 4)
-                self.assertGreaterEqual(len(parsed["cells"]), 5)
+                code_cells = [c for c in parsed["cells"] if c["cell_type"] == "code"]
+                self.assertGreaterEqual(len(code_cells), 6)
+                for cc in code_cells:
+                    self.assertIsNotNone(cc.get("execution_count"))
+                    self.assertTrue(len(cc.get("outputs", [])) >= 1)
 
 
 if __name__ == "__main__":
