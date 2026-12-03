@@ -1,0 +1,364 @@
+{
+  "packet_id": "STRAT-A9474C7424",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "cost_usd": 0.0,
+  "tab_C3eD_sha256": "349056a0ea869130d63d33cb4604f8e25d599c3623f0cf166a3926d3ae0b54f8",
+  "count_audit": {
+    "total_wang_classes": 496,
+    "rr_exact": 359,
+    "tomar_routes_tsv_rows": 110,
+    "tomar_table1_raised_total": 111,
+    "tomar_paper_new_exact_from_table1": 106,
+    "class_495_exact_rank23": true,
+    "strict_rr_plus_tomar_exact_baseline": 466,
+    "strict_after_240_241_399": 469,
+    "classes_240_241_399_in_routes_tsv": {
+      "240": false,
+      "241": false,
+      "399": false
+    },
+    "gemini_claimed_transition": "469->472/496",
+    "baseline_note": "Classes 240, 241, 399 are absent from Tomar routes.tsv and each is closed at exact rank 18 (+3 exact classes). On strict RR (359) + Tomar Table 1 new exact (106) + class 495 (1) = 466, this gives 466->469/496. Gemini's 469->472/496 number counted 359 + 110 (all routes.tsv rows) = 469 as baseline instead of 466."
+  },
+  "classes": {
+    "240": {
+      "class_id": 240,
+      "dimension": 5,
+      "primal_basis_E": [
+        10,
+        19,
+        68,
+        161,
+        261
+      ],
+      "dual_basis_cV": [
+        299,
+        160,
+        111,
+        26
+      ],
+      "stabilizer_order": 48,
+      "run1_cpsat_bc7": {
+        "raw_solutions": 10824,
+        "canonical_profiles": 391,
+        "profiles_sha256": "28afb50423f87e613a8595ded5fd339746fb105c5fc3d1d902a10876c2463f3c",
+        "cpsat_elapsed_sec": 15.476,
+        "gen7c": {
+          "total_profiles": 391,
+          "valid_certificates": 391,
+          "sat_count": 0,
+          "big_count": 0,
+          "total_bits": 3124920,
+          "min_bits": 42,
+          "max_bits": 968583,
+          "total_nodes": 132521,
+          "max_nodes": 35524,
+          "deterministic_bc7_sha256": "d7a8f27abbf783a49194a834e0c570bc2705fbaac5986daa3a6ebd0ceb3b5c11",
+          "elapsed_sec": 8.757
+        },
+        "independent_bc7_checker": {
+          "verified_certificates": 391,
+          "total_certificates": 391,
+          "verified_total_bits": 3124920,
+          "verified_total_nodes": 132521,
+          "elapsed_sec": 14.526,
+          "adversarial_bitflip_rejected": true,
+          "adversarial_reason": "OVER X=294 not in domain"
+        }
+      },
+      "run2_pure_python_tsolve4": {
+        "raw_solutions": 10824,
+        "canonical_profiles": 391,
+        "profiles_sha256": "28afb50423f87e613a8595ded5fd339746fb105c5fc3d1d902a10876c2463f3c",
+        "bnb_elapsed_sec": 0.687,
+        "tsolve4": {
+          "quotinstc_stdout": "E=[10, 19, 68, 161, 261] dim 5 profiles 391 sizes [17] target entries 36",
+          "q_t_sha256": "2287d4d8914cca6b8e1a848f29711a26e2a6830c14b3c088211c0436f9d7a601",
+          "q_a_sha256": "7149478188a3c7a39ce77d904058cc5fa77d1165522e5fb38698a035f475e24a",
+          "unsat_count": 391,
+          "sat_count": 0,
+          "abort_count": 0,
+          "elapsed_sec": 62.924,
+          "first_line": "UNSAT 0: 1 1 1 1 1 8 9 9 10 11 11 12 12 13 14 15 15| nodes 5 time 0.00s",
+          "last_line": "UNSAT 390: 1 8 8 9 9 10 10 11 11 12 12 13 13 14 14 15 15| nodes 40225 time 0.17s"
+        }
+      },
+      "cross_run_parity": {
+        "raw_sets_identical": true,
+        "canonical_profiles_identical": true,
+        "profiles_sha256_identical": true,
+        "bc7_all_verified_and_tsolve4_all_unsat": true
+      },
+      "proven_lower_bound": 18,
+      "exact_rank_with_rr_ub": 18
+    },
+    "241": {
+      "class_id": 241,
+      "dimension": 5,
+      "primal_basis_E": [
+        10,
+        19,
+        68,
+        162,
+        258
+      ],
+      "dual_basis_cV": [
+        299,
+        160,
+        68,
+        17
+      ],
+      "stabilizer_order": 4,
+      "run1_cpsat_bc7": {
+        "raw_solutions": 2352,
+        "canonical_profiles": 761,
+        "profiles_sha256": "407e59d9b326d70126fe766356206b56db32631bf27b357fbbf2b86a9fa75cd8",
+        "cpsat_elapsed_sec": 3.378,
+        "gen7c": {
+          "total_profiles": 761,
+          "valid_certificates": 761,
+          "sat_count": 0,
+          "big_count": 0,
+          "total_bits": 1559034,
+          "min_bits": 42,
+          "max_bits": 72471,
+          "total_nodes": 58239,
+          "max_nodes": 4322,
+          "deterministic_bc7_sha256": "1966fc9431a760e248d88e359dbc0028d79e78d2a38a74824a4ed38da68a8001",
+          "elapsed_sec": 3.016
+        },
+        "independent_bc7_checker": {
+          "verified_certificates": 761,
+          "total_certificates": 761,
+          "verified_total_bits": 1559034,
+          "verified_total_nodes": 58239,
+          "elapsed_sec": 4.638,
+          "adversarial_bitflip_rejected": true,
+          "adversarial_reason": "OVER X=43 not in domain"
+        }
+      },
+      "run2_pure_python_tsolve4": {
+        "raw_solutions": 2352,
+        "canonical_profiles": 761,
+        "profiles_sha256": "407e59d9b326d70126fe766356206b56db32631bf27b357fbbf2b86a9fa75cd8",
+        "bnb_elapsed_sec": 0.301,
+        "tsolve4": {
+          "quotinstc_stdout": "E=[10, 19, 68, 162, 258] dim 5 profiles 761 sizes [17] target entries 33",
+          "q_t_sha256": "e19efb81d045c276dd0805f5cdd36ec25aa8b60ce36d9958f0c8ff564221f7de",
+          "q_a_sha256": "f0a1452cca1750ba76a497d82179ee0ad27270fe24422c3ef1597701b8fdab35",
+          "unsat_count": 761,
+          "sat_count": 0,
+          "abort_count": 0,
+          "elapsed_sec": 22.504,
+          "first_line": "UNSAT 0: 1 1 2 2 3 4 4 5 6 7 7 8 9 10 11 12 14| nodes 5 time 0.00s",
+          "last_line": "UNSAT 760: 3 5 6 8 8 9 9 10 10 11 11 12 12 13 14 14 15| nodes 736 time 0.02s"
+        }
+      },
+      "cross_run_parity": {
+        "raw_sets_identical": true,
+        "canonical_profiles_identical": true,
+        "profiles_sha256_identical": true,
+        "bc7_all_verified_and_tsolve4_all_unsat": true
+      },
+      "proven_lower_bound": 18,
+      "exact_rank_with_rr_ub": 18
+    },
+    "399": {
+      "class_id": 399,
+      "dimension": 4,
+      "primal_basis_E": [
+        10,
+        20,
+        96,
+        164
+      ],
+      "dual_basis_cV": [
+        256,
+        148,
+        116,
+        10,
+        1
+      ],
+      "monotonicity_into_class_241": {
+        "P_hex": "0x15c",
+        "P_inv_hex": "0x7d",
+        "Q_hex": "0x197",
+        "Q_inv_hex": "0x195",
+        "P_det": 1,
+        "Q_det": 1,
+        "P_mul_P_inv": 273,
+        "Q_mul_Q_inv": 273,
+        "all_16_points_in_K241": true,
+        "injective": true,
+        "valid": true
+      },
+      "proven_lower_bound": 18,
+      "exact_rank_with_rr_ub": 18
+    }
+  },
+  "schema_version": "1.0.0",
+  "verdict": "KANITLI_SINIF_240_241_399_R18_EXACT__SAYIM_TABANI_466_TO_469",
+  "execution_environment": "isolated_sandbox_vm (2 vCPU, 7.8 GiB RAM, 0.00 USD; Colab Pro/Ultra OAuth/credentials unavailable in sandbox)",
+  "verified_bc7_certificate_samples": {
+    "240": [
+      {
+        "label": "smallest_bits",
+        "profile_index": 2,
+        "profile": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          32,
+          33,
+          33,
+          34,
+          35,
+          35,
+          36,
+          37,
+          37,
+          38,
+          39,
+          39
+        ],
+        "hex_cert": "7fbc93134b",
+        "nbits": 42,
+        "nodes": 1
+      },
+      {
+        "label": "median_bits",
+        "profile_index": 343,
+        "profile": [
+          1,
+          1,
+          4,
+          5,
+          6,
+          7,
+          7,
+          32,
+          33,
+          35,
+          36,
+          37,
+          37,
+          38,
+          38,
+          39,
+          39
+        ],
+        "hex_cert": "57a56d5353",
+        "nbits": 42,
+        "nodes": 1
+      },
+      {
+        "label": "last_profile",
+        "profile_index": 390,
+        "profile": [
+          1,
+          32,
+          32,
+          33,
+          33,
+          34,
+          34,
+          35,
+          35,
+          36,
+          36,
+          37,
+          37,
+          38,
+          38,
+          39,
+          39
+        ],
+        "hex_cert": "3c8ba2851fef21428ff2e8a147fbc840a3fde42851fef21028ff7908147917450a3fde42051fef21028ff7908147fbc850a3fde42051fef21028ff2e8a147fbc850a3fde42051fef21028ff7908147f97450a3fde42851fef21028ff790a147fbc840a3fde42051fef21028ff7908147917450a3c8ba2851fef21028ff790a147f97450a3c8ba2851fef22e8c147f97440a3fcba2051e45d1028f22e88147917450a3fde42051e45d1428ff7908147fbc840a3c8ba2851e45d1428ff2e8a142e84147f97440a3fcba2051fe5d1028ff2e88147f97440a3fcba2051fe5d10285d0828ff2e88142e86147f97440a3fde42051fef21028ff7908147f84147fbc840a3fde42051fef21028ff7908147f84147fbc840a3fde42051fe1851fef21428ff7908147917440a3fcba2851e45d1028ff2e88147917450a3fde42051fef21028ff2e88147917450a3fde42051fef21428ff2e8a147917440a3c8ba2051e45d1028f20828f22e88147917440a3c8ba2051e45d1028f20828f20c28f22e88147917440a3c8ba2051e45d1028f22e88147917440a3c8ba2051fe5d1428ff2e8a147917440a3fcba2851fef21028ff7908147f97440a3fde45d1828ff7908147f97440a3c8ba2051fef21428ff2e8a147f97450a3fde42051fef21028ff0828ff7908147f84147f97440a3fcba2051fe5d1028ff2e88147f97440a3c8ba2051fef21428ff2e88147fbc840a3fde42851fef21428ff7917460a3fde42851fef21028ff7908147fbc850a3fcba2051e45d1428ff790a147f97440a17420a3fcba2051fe5d10285d0828ff7908147fbc840a3fde42051fef21028ff7908147917440a3c8ba2051e41051e45d1028f2082898cacea6f443",
+        "nbits": 5025,
+        "nodes": 155
+      }
+    ],
+    "241": [
+      {
+        "label": "smallest_bits",
+        "profile_index": 2,
+        "profile": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          5,
+          5,
+          6,
+          6,
+          7,
+          32,
+          33,
+          33,
+          34,
+          34,
+          35
+        ],
+        "hex_cert": "77afc4434b",
+        "nbits": 42,
+        "nodes": 1
+      },
+      {
+        "label": "median_bits",
+        "profile_index": 633,
+        "profile": [
+          2,
+          2,
+          3,
+          3,
+          5,
+          5,
+          6,
+          7,
+          32,
+          33,
+          34,
+          35,
+          35,
+          36,
+          36,
+          37,
+          38
+        ],
+        "hex_cert": "2c441c2c441c2c461c2c441c22401c5f9ea55345",
+        "nbits": 162,
+        "nodes": 6
+      },
+      {
+        "label": "last_profile",
+        "profile_index": 760,
+        "profile": [
+          3,
+          5,
+          6,
+          32,
+          32,
+          33,
+          33,
+          34,
+          34,
+          35,
+          35,
+          36,
+          36,
+          37,
+          38,
+          38,
+          39
+        ],
+        "hex_cert": "e791086473c8843239e442191cf2210c80211cf2214c8e7910a6473c88532088242443cf1991cf2214c8e791086473c8853239e442191cf2210c910f3c66473c8853239e442991cf2214c8e7910a6401080211cf2210c8e791086473c8843208824208824239e33239e442191cf2210c8220908220908e788c8e791086473c8843200840108e791086473c8843239e442191cf2210c8e791086473c88432443cf1191cf2210c80211cf2210c8e791086473c8843239e442190441210441211cf1991cf2214c8e78908e78908e78908e78908e78908e78908e78908e7890f3c91046473c88432443cf1991cf2210c8e791086473c8843239e442191cf2210c8e791086473c88432443cf1191cf2210c910f3c46411048411048473c4648879e232443cf1990441210441211cf199221e788c910f3c46411048411048473c46473efc5530b1cf2214c8e791086473c8853239e442191cf2210c822090910f3c4648879e23208824208824239e23208824208824239e23239eb120fe79cd77a752b457",
+        "nbits": 3087,
+        "nodes": 105
+      }
+    ]
+  }
+}
