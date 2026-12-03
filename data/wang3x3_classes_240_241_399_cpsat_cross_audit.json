@@ -1,0 +1,171 @@
+{
+  "schema_version": "1.1.0",
+  "packet_id": "STRAT-BF0B37011D",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "hortazork",
+  "verdict": "DOGRULANDI_SINIF_240_241_399_RANK_18_EXACT",
+  "cost_usd": 0.0,
+  "execution_environment": "isolated_sandbox_vm (2 vCPU, 7.8 GiB RAM; Colab Pro/Ultra credentials unavailable in sandbox)",
+  "upstream_reference": {
+    "repo": "https://github.com/tejasvi/rank333-f2",
+    "papers": [
+      "arXiv:2610.01639 (Rudich-Rousseau)",
+      "arXiv:2610.11823v3 (Tomar)"
+    ],
+    "tab_C3eD_entries": 8283457,
+    "tab_C3eD_sha256": "349056a0ea869130d63d33cb4604f8e25d599c3623f0cf166a3926d3ae0b54f8"
+  },
+  "count_audit": {
+    "total_wang_classes": 496,
+    "rudich_rousseau_exact": 359,
+    "tomar_routes_tsv_rows": 110,
+    "tomar_total_raised_incl_495": 111,
+    "tomar_new_exact_excl_495": 106,
+    "classes_240_241_399_in_tomar_routes_tsv": false,
+    "delta_new_exact_classes": 3,
+    "count_note": "Classes 240, 241, and 399 are absent from Tomar routes.tsv and each is closed at exact rank 18 (LB 17->18 matching RR UB 18). This adds +3 exact classes (466->469 on strict RR+Tomar baseline, or 469->472 when 3 prior non-routes exact classes are included in the 469 baseline)."
+  },
+  "negative_finding_naive_bilinear_cpsat": {
+    "tested_profiles": [
+      "class_240_idx_0",
+      "class_240_idx_390"
+    ],
+    "result": "UNKNOWN (timeout at 3.0s per profile)",
+    "reason": "Direct bilinear F2 XOR encoding (b_ty * c_tz) in CP-SAT lacks F2 Gaussian/flattening cuts, whereas OR-Tools CP-SAT exhaustively solved the 65-constraint profile IP in 16.554s (class 240) and 4.409s (class 241), and gen7c (BC7) + tsolve4 independently refuted all 391 + 761 profiles."
+  },
+  "class_240": {
+    "class_id": 240,
+    "dimension": 5,
+    "primal_basis_E": [10, 19, 68, 161, 261],
+    "dual_basis_cV": [299, 160, 111, 26],
+    "coset_reps_15": [1, 2, 3, 4, 5, 6, 7, 32, 33, 34, 35, 36, 37, 38, 39],
+    "stabilizer_order_total": 48,
+    "stabilizer_order_on_15_cosets": 48,
+    "subspace_constraints_count": 65,
+    "cpsat_enumeration": {
+      "engine": "OR-Tools CP-SAT",
+      "raw_17term_solutions": 10824,
+      "canonical_profiles": 391,
+      "profiles_file": "data/wang3x3_class240_profiles_391.txt",
+      "profiles_sha256": "4ea76a202b9573e783263b03208105c396460af98c757bf3ce43668b47db9d85",
+      "matches_repo_profiles_sha256": true,
+      "elapsed_sec": 16.554
+    },
+    "bc7_engine": {
+      "engine": "tejasvi/rank333-f2 gen7c (BC7)",
+      "total": 391,
+      "valid_certificates": 391,
+      "sat_count": 0,
+      "big_count": 0,
+      "enc_count": 0,
+      "total_bits": 3124920,
+      "min_bits": 42,
+      "max_bits": 968583,
+      "total_nodes": 132521,
+      "max_nodes": 35524,
+      "deterministic_bc7_sha256": "7095d5d53e22e98a23c80e84d488e4f76b525c3e5763b8538d2ecc331e29514d",
+      "elapsed_sec": 12.349
+    },
+    "tsolve4_engine": {
+      "engine": "tejasvi/rank333-f2 quotinstc + tsolve4",
+      "quotient_target_entries": 36,
+      "q_t_sha256": "2287d4d8914cca6b8e1a848f29711a26e2a6830c14b3c088211c0436f9d7a601",
+      "matches_repo_q_t_sha256": true,
+      "q_a_sha256": "66a4ba76fccd76c80c8e89ef79c5a1f838bdfda60e54df778d2e85d10247773a",
+      "matches_repo_q_a_sha256": true,
+      "unsat_count": 391,
+      "sat_count": 0,
+      "abort_count": 0,
+      "elapsed_sec": 80.532
+    },
+    "proven_lower_bound": 18,
+    "exact_rank_with_rr_ub": 18,
+    "full_assignments_compact_json_sha256": "4e1b4ea342de5172b5feb27eb7cabcd46684a89f057fe90aebf3a5c782273fc1"
+  },
+  "class_241": {
+    "class_id": 241,
+    "dimension": 5,
+    "primal_basis_E": [10, 19, 68, 162, 258],
+    "dual_basis_cV": [299, 160, 68, 17],
+    "coset_reps_15": [1, 2, 3, 4, 5, 6, 7, 32, 33, 34, 35, 36, 37, 38, 39],
+    "stabilizer_order_total": 4,
+    "stabilizer_order_on_15_cosets": 4,
+    "subspace_constraints_count": 65,
+    "cpsat_enumeration": {
+      "engine": "OR-Tools CP-SAT",
+      "raw_17term_solutions": 2352,
+      "canonical_profiles": 761,
+      "profiles_file": "data/wang3x3_class241_profiles_761.txt",
+      "profiles_sha256": "c5e8a62c6485299a12c00e9ade2527181a9b892e9424425f560281cb073376a5",
+      "matches_repo_profiles_sha256": true,
+      "elapsed_sec": 4.409
+    },
+    "bc7_engine": {
+      "engine": "tejasvi/rank333-f2 gen7c (BC7)",
+      "total": 761,
+      "valid_certificates": 761,
+      "sat_count": 0,
+      "big_count": 0,
+      "enc_count": 0,
+      "total_bits": 1559034,
+      "min_bits": 42,
+      "max_bits": 72471,
+      "total_nodes": 58239,
+      "max_nodes": 4322,
+      "deterministic_bc7_sha256": "01c9b7157490aed7294118c0c1da6ec5602a056263aa1d669df66fd17e816fcb",
+      "elapsed_sec": 4.239
+    },
+    "tsolve4_engine": {
+      "engine": "tejasvi/rank333-f2 quotinstc + tsolve4",
+      "quotient_target_entries": 33,
+      "q_t_sha256": "e19efb81d045c276dd0805f5cdd36ec25aa8b60ce36d9958f0c8ff564221f7de",
+      "matches_repo_q_t_sha256": true,
+      "q_a_sha256": "cae50d1cea4ec3a90d1ff521b66a06ad0f3e50d4eb08a6bb2c4cd46ea290c33a",
+      "matches_repo_q_a_sha256": true,
+      "unsat_count": 761,
+      "sat_count": 0,
+      "abort_count": 0,
+      "elapsed_sec": 27.412
+    },
+    "proven_lower_bound": 18,
+    "exact_rank_with_rr_ub": 18,
+    "full_assignments_compact_json_sha256": "4e1b4ea342de5172b5feb27eb7cabcd46684a89f057fe90aebf3a5c782273fc1"
+  },
+  "class_399": {
+    "class_id": 399,
+    "dimension": 4,
+    "primal_basis_E": [10, 20, 96, 164],
+    "dual_basis_cV": [256, 148, 116, 10, 1],
+    "target_superspace_class": 241,
+    "P_hex": "0x15c",
+    "P_inv_hex": "0x7d",
+    "Q_hex": "0x197",
+    "Q_inv_hex": "0x195",
+    "transpose_t": false,
+    "P_invertible": true,
+    "Q_invertible": true,
+    "all_16_points_in_K241": true,
+    "injective": true,
+    "valid": true,
+    "proven_lower_bound": 18,
+    "exact_rank_with_rr_ub": 18,
+    "point_mapping": [
+      {"v": 0, "image": 0, "in_K241": true},
+      {"v": 10, "image": 168, "in_K241": true},
+      {"v": 20, "image": 416, "in_K241": true},
+      {"v": 30, "image": 264, "in_K241": true},
+      {"v": 96, "image": 503, "in_K241": true},
+      {"v": 106, "image": 351, "in_K241": true},
+      {"v": 116, "image": 87, "in_K241": true},
+      {"v": 126, "image": 255, "in_K241": true},
+      {"v": 164, "image": 258, "in_K241": true},
+      {"v": 174, "image": 426, "in_K241": true},
+      {"v": 176, "image": 162, "in_K241": true},
+      {"v": 186, "image": 10, "in_K241": true},
+      {"v": 196, "image": 245, "in_K241": true},
+      {"v": 206, "image": 93, "in_K241": true},
+      {"v": 208, "image": 341, "in_K241": true},
+      {"v": 218, "image": 509, "in_K241": true}
+    ]
+  }
+}
