@@ -1,0 +1,16 @@
+# Lean 4.33.1 Verification Log — Erdos867Freud.lean (SAAT-mahokardas1-202612030105)
+LEAN_VERSION=v4.33.1
+LEAN_FLAGS=-DwarningAsError=true
+LEAN_EXIT_CODE=0
+LEAN_OUTPUT:
+'Erdos867.erdos_867.variants.freud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos867.erdos_867' depends on axioms: [propext, Classical.choice, Quot.sound]
+PYTHON_CROSSCHECK:
+LEAN_SHA256=e7519edaa17128ffe94d51904fb98a9ff8445ac5f49d1aa8964de314aacf22ed BYTES=37510 CHR36=0
+VERIFICATION_STATUS=PASS Y_RANGE=1..30 EPS_CASES=16/16
+GIT_APPLY_CHECK_ON_FC_MAIN=PASS (rc=0)
+SHA256_MANIFEST:
+  Erdos867Freud.lean: sha256=e7519edaa17128ffe94d51904fb98a9ff8445ac5f49d1aa8964de314aacf22ed bytes=37510 chr36=0
+  867_freud_and_main.patch: sha256=747f2da4a52c416b0e9088811b948dd7b975cca2bfc818abec8db9b17cd2c740 bytes=37338 chr36=6
+  verify_erdos867_freud.py: sha256=af4953f9042733625748c960e2997297e26cfc6400a9dcb96b68bcc8c2095f3c bytes=2503 chr36=0
+  orig_867.lean: sha256=cd130052a4b570f3596cc11cf6c58cac9ca200365cacc6ac8f4e84cd7ac0fdc9 bytes=5494 chr36=56
