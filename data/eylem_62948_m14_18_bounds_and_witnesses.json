@@ -1,0 +1,273 @@
+{
+  "package": "STRAT-59E5D81C20",
+  "action_id": "EYLEM-62948",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "alchengtang7",
+  "date": "2026-12-03",
+  "compute_cost_usd": 0.0,
+  "compute_env": "isolated_sandbox_vm_2vcpu (alp-bulut CPU untouched)",
+  "oeis_reference": {
+    "sequence": "A004132",
+    "url": "https://oeis.org/A004132",
+    "known_terms_m2_13": [3, 5, 9, 13, 19, 21, 30, 35, 43, 51, 63, 67],
+    "local_oeis_2026_01_match_for_80_90_105_112_130": 0
+  },
+  "summary_m14_18": {
+    "N_sym_diff_exact_proved": {
+      "14": 80,
+      "15": 90,
+      "16": 105,
+      "17": 112,
+      "18": 130
+    },
+    "A004132_lower_bounds_proved": {
+      "14": 80,
+      "15": 90,
+      "16": 105,
+      "17": 112,
+      "18": 130
+    },
+    "A004132_reverse_inequality_verdict": "BOSLUK (ACIK)"
+  },
+  "results": {
+    "14": {
+      "m": 14,
+      "N_sym_diff_exact": 80,
+      "N_sym_diff_status": "KANITLI",
+      "sym_upper_bound_formula": 99,
+      "general_upper_bound_trivial": 105,
+      "A004132_lower_bound": 80,
+      "A004132_upper_bound_trivial": 105,
+      "reverse_inequality_status": "ACIK_BOSLUK",
+      "exact_bitmask_proof": {
+        "unsat_range_proved": [81, 99],
+        "total_nodes": 3468515,
+        "elapsed_s": 0.225,
+        "shift": 0,
+        "witness": [0, 1, 3, 9, 20, 25, 33, 40, 47, 55, 60, 71, 77, 79],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_sym_at_N_star": {
+        "N": 80,
+        "status": "SAT",
+        "elapsed_s": 0.1211,
+        "witness": [0, 11, 15, 20, 23, 33, 39, 40, 41, 47, 57, 60, 65, 69],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_general_reverse_probes": {
+        "81": {"status": "UNKNOWN", "elapsed_s": 8.0838, "witness": null, "verification": null},
+        "82": {"status": "UNKNOWN", "elapsed_s": 8.1011, "witness": null, "verification": null}
+      },
+      "cpp_tabu_scan": {
+        "sym_sat_N": 80,
+        "sym_witness": [0, 7, 11, 19, 20, 35, 37, 40, 43, 45, 60, 61, 69, 73],
+        "gen_sat_N": 80,
+        "gen_witness": [0, 2, 7, 18, 26, 27, 30, 44, 47, 48, 56, 67, 72, 74],
+        "gen_is_sym": true,
+        "gen_sym_shift": 74,
+        "gen_miss_above": {"81": 2, "82": 2, "83": 2, "84": 3}
+      }
+    },
+    "15": {
+      "m": 15,
+      "N_sym_diff_exact": 90,
+      "N_sym_diff_status": "KANITLI",
+      "sym_upper_bound_formula": 113,
+      "general_upper_bound_trivial": 120,
+      "A004132_lower_bound": 90,
+      "A004132_upper_bound_trivial": 120,
+      "reverse_inequality_status": "ACIK_BOSLUK",
+      "exact_bitmask_proof": {
+        "unsat_range_proved": [91, 113],
+        "total_nodes": 4543694,
+        "elapsed_s": 0.306,
+        "shift": 0,
+        "witness": [0, 1, 4, 10, 17, 26, 29, 41, 49, 61, 64, 73, 80, 86, 89],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_sym_at_N_star": {
+        "N": 90,
+        "status": "SAT",
+        "elapsed_s": 4.6736,
+        "witness": [0, 1, 25, 29, 34, 38, 41, 44, 46, 49, 52, 56, 61, 65, 89],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_general_reverse_probes": {
+        "91": {"status": "UNKNOWN", "elapsed_s": 8.1058, "witness": null, "verification": null},
+        "92": {"status": "UNKNOWN", "elapsed_s": 8.1109, "witness": null, "verification": null}
+      },
+      "cpp_tabu_scan": {
+        "sym_sat_N": 90,
+        "sym_witness": [0, 8, 10, 17, 19, 22, 23, 43, 47, 67, 68, 71, 73, 80, 82],
+        "gen_sat_N": 90,
+        "gen_witness": [0, 2, 11, 16, 19, 25, 26, 31, 59, 64, 65, 71, 74, 79, 88],
+        "gen_is_sym": true,
+        "gen_sym_shift": 0,
+        "gen_miss_above": {"91": 2, "92": 2, "93": 2, "94": 3}
+      }
+    },
+    "16": {
+      "m": 16,
+      "N_sym_diff_exact": 105,
+      "N_sym_diff_status": "KANITLI",
+      "sym_upper_bound_formula": 129,
+      "general_upper_bound_trivial": 136,
+      "A004132_lower_bound": 105,
+      "A004132_upper_bound_trivial": 136,
+      "reverse_inequality_status": "ACIK_BOSLUK",
+      "exact_bitmask_proof": {
+        "unsat_range_proved": [106, 129],
+        "total_nodes": 74588805,
+        "elapsed_s": 5.943,
+        "shift": 0,
+        "witness": [1, 5, 8, 13, 30, 40, 41, 45, 60, 64, 65, 75, 92, 97, 100, 104],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_sym_at_N_star": {
+        "N": 105,
+        "status": "UNKNOWN",
+        "elapsed_s": 8.0409,
+        "witness": null,
+        "verification": null
+      },
+      "cpsat_general_reverse_probes": {
+        "106": {"status": "UNKNOWN", "elapsed_s": 8.1438, "witness": null, "verification": null},
+        "107": {"status": "UNKNOWN", "elapsed_s": 8.1654, "witness": null, "verification": null}
+      },
+      "cpp_tabu_scan": {
+        "sym_sat_N": 105,
+        "sym_witness": [4, 15, 20, 30, 32, 46, 50, 52, 53, 55, 59, 73, 75, 85, 90, 101],
+        "gen_sat_N": 105,
+        "gen_witness": [0, 6, 8, 15, 26, 28, 29, 31, 42, 49, 51, 57, 61, 66, 96, 101],
+        "gen_is_sym": true,
+        "gen_sym_shift": 57,
+        "gen_miss_above": {"106": 1, "107": 2, "108": 3, "109": 4}
+      }
+    },
+    "17": {
+      "m": 17,
+      "N_sym_diff_exact": 112,
+      "N_sym_diff_status": "KANITLI",
+      "sym_upper_bound_formula": 145,
+      "general_upper_bound_trivial": 153,
+      "A004132_lower_bound": 112,
+      "A004132_upper_bound_trivial": 153,
+      "reverse_inequality_status": "ACIK_BOSLUK",
+      "exact_bitmask_proof": {
+        "unsat_range_proved": [113, 145],
+        "total_nodes": 140321884,
+        "elapsed_s": 10.66,
+        "shift": 0,
+        "witness": [0, 1, 4, 10, 17, 29, 36, 45, 52, 60, 67, 76, 83, 95, 102, 108, 111],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_sym_at_N_star": {
+        "N": 112,
+        "status": "UNKNOWN",
+        "elapsed_s": 8.0901,
+        "witness": null,
+        "verification": null
+      },
+      "cpsat_general_reverse_probes": {
+        "113": {"status": "UNKNOWN", "elapsed_s": 8.2111, "witness": null, "verification": null},
+        "114": {"status": "UNKNOWN", "elapsed_s": 8.167, "witness": null, "verification": null}
+      },
+      "cpp_tabu_scan": {
+        "sym_sat_N": 112,
+        "sym_witness": [0, 1, 4, 11, 17, 27, 36, 46, 52, 60, 66, 76, 85, 95, 101, 108, 111],
+        "gen_sat_N": 112,
+        "gen_witness": [0, 14, 25, 43, 54, 68, 70, 71, 75, 77, 78, 90, 102, 103, 105, 109, 110],
+        "gen_is_sym": true,
+        "gen_sym_shift": 68,
+        "gen_miss_above": {"113": 2, "114": 1, "115": 2, "116": 3}
+      }
+    },
+    "18": {
+      "m": 18,
+      "N_sym_diff_exact": 130,
+      "N_sym_diff_status": "KANITLI",
+      "sym_upper_bound_formula": 163,
+      "general_upper_bound_trivial": 171,
+      "A004132_lower_bound": 130,
+      "A004132_upper_bound_trivial": 171,
+      "reverse_inequality_status": "ACIK_BOSLUK",
+      "exact_bitmask_proof": {
+        "unsat_range_proved": [131, 163],
+        "total_nodes": 2255189227,
+        "elapsed_s": 106.734,
+        "shift": 0,
+        "witness": [0, 1, 7, 26, 37, 47, 49, 52, 61, 65, 69, 78, 81, 83, 93, 104, 123, 129],
+        "verification": {
+          "size_ok": true,
+          "in_range": true,
+          "diff_basis": true,
+          "add_basis": true,
+          "reflection_shift": 0,
+          "is_reflection_symmetric": true
+        }
+      },
+      "cpsat_sym_at_N_star": {
+        "N": 130,
+        "status": "UNKNOWN",
+        "elapsed_s": 24.2578,
+        "witness": null,
+        "verification": null
+      },
+      "cpsat_general_reverse_probes": {
+        "131": {"status": "UNKNOWN", "elapsed_s": 8.2193, "witness": null, "verification": null},
+        "132": {"status": "UNKNOWN", "elapsed_s": 8.2504, "witness": null, "verification": null}
+      },
+      "cpp_tabu_scan": {
+        "sym_sat_N": 130,
+        "sym_witness": [0, 3, 11, 17, 19, 21, 26, 52, 53, 65, 77, 78, 104, 109, 111, 113, 119, 127],
+        "gen_sat_N": null,
+        "gen_witness": null,
+        "gen_is_sym": null,
+        "gen_sym_shift": null,
+        "gen_miss_above": {"130": 2, "131": 2, "132": 2, "133": 2, "134": 2}
+      }
+    }
+  }
+}
