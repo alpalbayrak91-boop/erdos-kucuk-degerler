@@ -1,0 +1,113 @@
+{
+  "task_id": "EYLEM-64949",
+  "package_code": "STRAT-511D1F951A",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "veira8897",
+  "date": "2026-12-03",
+  "cost_usd": 0.0,
+  "compute_backend": "isolated_sandbox_vm_2vcpu_zero_alp_bulut_cpu",
+  "solver": "scipy.optimize.milp (HiGHS, scipy 1.15.2)",
+  "bosluk_h4_2_global_milp": {
+    "N": 33,
+    "z": 17,
+    "C_translated": [-8, -2, 1, 4, 16],
+    "C_original": [9, 15, 18, 21, 33],
+    "c": 5,
+    "q": 27,
+    "choose_N_2": 528,
+    "base_pairs_G2": 27,
+    "base_triples_G3": 486,
+    "base_total": 513,
+    "valid_q_aps": 672,
+    "total_big_candidates": 20991,
+    "confs_le_4_candidates": 3938,
+    "confs_ge_5_candidates": 17053,
+    "confs_ge_5_ap": 2,
+    "confs_ge_5_non_ap": 17051,
+    "bad_pairs_BQ": 454,
+    "bad_pairs_BC": 10,
+    "milp_binary_variables": 21445,
+    "milp_base_constraints": 3760,
+    "milp_base_nonzeros": 294160,
+    "s0_bq_clique_covered_candidates": 20959,
+    "cutting_plane_rounds": [
+      {
+        "round": 1,
+        "highs_status": "Status 7: Optimal",
+        "obj_G": 532,
+        "Z_size": 26,
+        "R_size": 7,
+        "mip_gap": 0.0,
+        "solve_time_s": 115.48,
+        "pairwise_ap_violations": 16,
+        "cuts_added": 16
+      },
+      {
+        "round": 2,
+        "highs_status": "Status 7: Optimal",
+        "obj_G": 524,
+        "Z_size": 18,
+        "R_size": 7,
+        "mip_gap": 0.0,
+        "solve_time_s": 118.873,
+        "pairwise_ap_violations": 0,
+        "cuts_added": 0
+      }
+    ],
+    "total_cuts": 16,
+    "prep_time_s": 0.28,
+    "total_elapsed_s": 234.763,
+    "certified_global_max_G": 524,
+    "certified_min_deficit": 4,
+    "certified_optimality_gap": 0.0,
+    "full_family_pairwise_ap_checks": 137026,
+    "witness_Z_translated": [
+      [-16, -8, -4, 0],
+      [-16, -8, 0, 8],
+      [-4, -2, -1, 0],
+      [-4, -2, 0, 2],
+      [-1, 0, 1, 2],
+      [-4, 0, 4, 8],
+      [0, 2, 4, 8],
+      [-8, -4, -2, 0],
+      [-8, -4, 0, 4],
+      [-8, -4, 0, 4, 8],
+      [-8, 0, 8, 16],
+      [-16, -8, 0, 8, 16],
+      [-2, -1, 0, 1],
+      [-2, -1, 0, 1, 2],
+      [-2, 0, 2, 4],
+      [-4, -2, 0, 2, 4],
+      [0, 1, 2, 4],
+      [0, 4, 8, 16]
+    ],
+    "witness_R_translated_pairs": [
+      [-16, -4],
+      [-16, 8],
+      [-4, -1],
+      [-4, 2],
+      [-4, 8],
+      [-1, 2],
+      [2, 8]
+    ]
+  },
+  "bosluk_h4_1_analytical_and_multi_orbit_checks": {
+    "lemmas": [
+      "Lemma 1: Master Deficit Identity for Arbitrary R (Delta >= (q-|X|) + (|R|-|K_Q|) + (c-g_wide) + g_good + |B(C)\\K_C^*| + |K_Q\\K_Q^*|)",
+      "Lemma 2: Odd-Part Orbit & Dyadic-Block Decomposition ((c_j-g_j)+g_good(C_j) >= 1, Type I zigzag / Type II symmetric even pair classification)",
+      "Lemma 3: Subcase r >= 3 or (c-g_wide)+g_good >= 3 => Delta >= 3 (closed unconditionally)",
+      "Lemma 4: Subcase (c-g_wide)+g_good = 1, c >= 5, arbitrary R => disjoint far pairs p1={s*d0,-8*s*d0} & p2={-2*s*d0,16*s*d0} yield Delta >= 1 + 2 = 3 (closed universally)",
+      "Lemma 5: Subcase (c-g_wide)+g_good = 2, c >= 5, arbitrary R => Subcase 5a (r=1) closed for g_good=0 universally and 46/46 c=5 single-orbit configs; Subcase 5b-i (same-orbit r=2, c1>=4) closed algebraically; Subcase 5b-ii (cross-orbit r=2 interference) computationally verified Delta >= 6 on extremal configs and flagged honestly as narrow sub-gap BOSLUK-H4-1-CROSS-ORBIT"
+    ],
+    "p2_shifted_scale_step6_7_violations": 0,
+    "single_orbit_c5_cost2_unblocked": 0,
+    "multi_orbit_exact_milp_checks": [
+      {"C": [-8, -3, -2, 1, 4], "interval": [-8, 8], "N": 17, "choose_N_2": 136, "exact_max_G": 130, "deficit": 6},
+      {"C": [-8, -6, -2, 1, 4], "interval": [-8, 8], "N": 17, "choose_N_2": 136, "exact_max_G": 129, "deficit": 7},
+      {"C": [-3, -2, 1, 4, 6], "interval": [-6, 6], "N": 13, "choose_N_2": 78, "exact_max_G": 72, "deficit": 6},
+      {"C": [-6, -2, 1, 4, 6], "interval": [-6, 6], "N": 13, "choose_N_2": 78, "exact_max_G": 70, "deficit": 8},
+      {"C": [-3, -2, 1, 4, 6], "interval": [-8, 8], "N": 17, "choose_N_2": 136, "exact_max_G": 130, "deficit": 6},
+      {"C": [-6, -2, 1, 4, 6], "interval": [-6, 8], "N": 15, "choose_N_2": 105, "exact_max_G": 97, "deficit": 8}
+    ]
+  }
+}
