@@ -1,0 +1,173 @@
+{
+  "C_shifted": [
+    -8,
+    -2,
+    1,
+    4,
+    16
+  ],
+  "M_global_exact_ap_bound": 14,
+  "M_global_solve_time_sec": 0.0703,
+  "N": 33,
+  "ap_candidates": 32,
+  "ap_candidates_confs_ge_5": 2,
+  "c": 5,
+  "certified_global_max_G": 524,
+  "certified_min_deficit": 4,
+  "certified_optimal_Z_minus_R": 11,
+  "confs_ge_5_candidates": 17053,
+  "confs_le_4_candidates": 3938,
+  "iterations": [
+    {
+      "chosen_ap": 12,
+      "chosen_nonap": 7,
+      "chosen_total": 19,
+      "conflicts": 8,
+      "implied_G": 528.0,
+      "iter": 1,
+      "mip_gap": 0.0,
+      "obj_Z_minus_R": 15.0,
+      "solve_time_sec": 3.8672,
+      "status": 0
+    },
+    {
+      "chosen_ap": 12,
+      "chosen_nonap": 3,
+      "chosen_total": 15,
+      "conflicts": 0,
+      "implied_G": 524.0,
+      "iter": 2,
+      "mip_gap": 0.0,
+      "obj_Z_minus_R": 11.0,
+      "solve_time_sec": 3.8522,
+      "status": 0
+    }
+  ],
+  "lossless_u_strict_threshold": 4,
+  "milp_base_constraints": 754,
+  "milp_cuts_added": 8,
+  "milp_total_vars": 3856,
+  "nonap_kc_zero_pruned_by_theorem1": 3501,
+  "optimal_Z_shifted": [
+    [
+      -8,
+      -4,
+      0,
+      4
+    ],
+    [
+      -2,
+      -1,
+      0,
+      1
+    ],
+    [
+      -2,
+      0,
+      2,
+      4
+    ],
+    [
+      -8,
+      0,
+      8,
+      16
+    ],
+    [
+      -16,
+      -8,
+      0,
+      8
+    ],
+    [
+      -16,
+      -8,
+      0,
+      8,
+      16
+    ],
+    [
+      -4,
+      -2,
+      0,
+      2
+    ],
+    [
+      -4,
+      -2,
+      0,
+      2,
+      4
+    ],
+    [
+      -4,
+      0,
+      4,
+      8
+    ],
+    [
+      -8,
+      -4,
+      0,
+      4,
+      8
+    ],
+    [
+      -1,
+      0,
+      1,
+      2
+    ],
+    [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    [
+      -8,
+      -4,
+      -2,
+      0
+    ],
+    [
+      0,
+      1,
+      2,
+      4
+    ],
+    [
+      0,
+      4,
+      8,
+      16
+    ]
+  ],
+  "optimality_gap": 0.0,
+  "removed_KQ_pairs_shifted": [
+    [
+      -16,
+      8
+    ],
+    [
+      -4,
+      2
+    ],
+    [
+      -4,
+      8
+    ],
+    [
+      -1,
+      2
+    ]
+  ],
+  "surviving_nonap_candidates": 3370,
+  "surviving_nonap_confs_ge_5": 1346,
+  "total_big_candidates": 20991,
+  "total_wall_time_sec": 8.3435,
+  "valid_q_aps": 672,
+  "verified_pairwise_ap_checks": 137026,
+  "z": 17
+}
