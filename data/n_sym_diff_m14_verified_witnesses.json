@@ -1,0 +1,72 @@
+{
+  "package_id": "STRAT-1E5A08489A",
+  "sequence": "N_sym_diff(m)",
+  "oeis_reference": "https://oeis.org/A004132",
+  "oeis_known_terms_m2_to_m13": [3, 5, 9, 13, 19, 21, 30, 35, 43, 51, 63, 67],
+  "m14_exact_n_sym_diff": 80,
+  "m14_upper_bound_floor_m2_div_2_plus_1": 99,
+  "m14_status": {
+    "N_sym_diff_14_eq_80": "KANITLI",
+    "A004132_14_ge_80": "KANITLI",
+    "weak_reverse_bound_A004132_m_le_N_sym_diff_2m": "KANITLI",
+    "full_reverse_inequality_A004132_m_le_N_sym_diff_m": "ACIK",
+    "A004132_14_eq_80_upper_bound": "ACIK"
+  },
+  "m14_exact_unsat_verification": {
+    "modulus_range_checked": "81..99",
+    "symmetry_classes_checked": ["s0_odd", "s0_f0", "s0_f2", "s1"],
+    "orbit_reduction": "exact lossless Z_N^* min-gcd canonical anchor",
+    "unpruned_leaves_checked_N81_to_N99": 208199455,
+    "unpruned_runtime_seconds": 1.316,
+    "pruned_runtime_seconds": 0.25,
+    "cpsat_independent_unsat_sample": {
+      "N82_s0_f2": {"status": "INFEASIBLE", "wall_time_s": 11.11}
+    }
+  },
+  "verified_witnesses_m14_N80": [
+    {
+      "id": "m14_N80_s0_f0_exact",
+      "m": 14,
+      "N": 80,
+      "shift": 0,
+      "fixed_points": 0,
+      "method": "C++17 exact lossless orbit search",
+      "marks": [1, 3, 9, 10, 25, 30, 33, 47, 50, 55, 70, 71, 77, 79]
+    },
+    {
+      "id": "m14_N80_s0_f2_cpsat",
+      "m": 14,
+      "N": 80,
+      "shift": 0,
+      "fixed_points": 2,
+      "method": "OR-Tools CP-SAT (0.47s, no gcd symmetry breaking)",
+      "marks": [0, 20, 21, 23, 25, 31, 33, 40, 47, 49, 55, 57, 59, 60]
+    },
+    {
+      "id": "m14_N80_s0_f0_cpsat",
+      "m": 14,
+      "N": 80,
+      "shift": 0,
+      "fixed_points": 0,
+      "method": "OR-Tools CP-SAT (0.56s, no gcd symmetry breaking)",
+      "marks": [3, 5, 10, 21, 29, 30, 33, 47, 50, 51, 59, 70, 75, 77]
+    },
+    {
+      "id": "m14_N80_s0_f0_tabu",
+      "m": 14,
+      "N": 80,
+      "shift": 0,
+      "fixed_points": 0,
+      "method": "Tabu search",
+      "marks": [10, 15, 23, 29, 30, 33, 39, 41, 47, 50, 51, 57, 65, 70]
+    }
+  ],
+  "general_nonsym_a004132_m14_tabu_best_coverage": {
+    "81": "79/81",
+    "82": "79/82",
+    "83": "79/83",
+    "84": "81/84",
+    "85": "83/85",
+    "86": "82/86"
+  }
+}
