@@ -47,9 +47,10 @@ class TestMirrorSymCyclicDiffM14(unittest.TestCase):
         self.assertTrue(verify_unit_orbit_invariance(marks, 80))
 
     def test_04_symmetrization_weak_reverse_bound(self) -> None:
-        # Non-symmetric modular 2-additive basis in Z_9: {0, 1, 2, 5} (M + M = Z_9)
-        non_sym = [0, 1, 2, 5]
+        # Non-symmetric modular 2-additive basis in Z_9: {0, 1, 2, 4, 5} (M + M = Z_9)
+        non_sym = [0, 1, 2, 4, 5]
         self.assertTrue(is_add_basis_mod_n(non_sym, 9))
+        self.assertFalse(any(is_reflection_symmetric(non_sym, 9, sh) for sh in range(9)))
         sym = symmetrize_marks(non_sym, 9, shift=0)
         self.assertTrue(is_reflection_symmetric(sym, 9, 0))
         self.assertTrue(is_diff_basis_mod_n(sym, 9))
