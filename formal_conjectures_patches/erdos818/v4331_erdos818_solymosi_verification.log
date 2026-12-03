@@ -1,0 +1,27 @@
+# Lean 4.33.1 Verification Log -- Erdos818Solymosi.lean (SAAT-mahokardas1-202612030450)
+LEAN_VERSION=v4.33.1
+LEAN_FLAGS=-DwarningAsError=true
+LEAN_EXIT_CODE=0
+LEAN_OUTPUT:
+'Erdos818.erdos_818.variants.solymosi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos818.erdos_818' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+PYTHON_CROSSCHECK:
+small_2: |A|=2 |A+A|=3 K=1.500 |A*A|=2 lhs=0.0028 PASS
+small_3_neg: |A|=3 |A+A|=6 K=2.000 |A*A|=4 lhs=0.0023 PASS
+small_4: |A|=4 |A+A|=10 K=2.500 |A*A|=7 lhs=0.0020 PASS
+ap_1_12: |A|=12 |A+A|=23 K=1.917 |A*A|=59 lhs=0.0175 PASS
+ap_1_25: |A|=25 |A+A|=49 K=1.960 |A*A|=225 lhs=0.0561 PASS
+neg_ap_20: |A|=20 |A+A|=39 K=1.950 |A*A|=152 lhs=0.0389 PASS
+mixed_sym_15: |A|=15 |A+A|=29 K=1.933 |A*A|=51 lhs=0.0247 PASS
+shifted_ap: |A|=18 |A+A|=35 K=1.944 |A*A|=171 lhs=0.0329 PASS
+geom_2: |A|=12 |A+A|=78 K=6.500 |A*A|=23 lhs=0.0015 PASS
+grid_2d: |A|=20 |A+A|=53 K=2.650 |A*A|=182 lhs=0.0211 PASS
+ALL 10/10 CASES PASSED
+VERIFICATION_STATUS=PASS
+GIT_APPLY_CHECK_ON_FC_MAIN=PASS (rc=0)
+SHA256_MANIFEST:
+  Erdos818Solymosi.lean: sha256=9d09cbba204efc496e6c5601af1dad017e5e9eadcdc6ee7dd624ff8ef456972e bytes=30828 chr36=0
+  818_solymosi_and_main.patch: sha256=b8bf4ad6a6931d85d23e784678a4c8892f09cdb6812ca7ad19b91731d71eb0cb bytes=29993 chr36=4
+  verify_erdos818_solymosi.py: sha256=fd4d2a55df80509763378ce738d87c6e3408bd6348861cc91cc9b607d0372386 bytes=3841 chr36=0
+  orig_818.lean: sha256=c7483f86cb260add7a704acadfea1a5dfbf069f41939cdea27f5a063d7a6bde7 bytes=2219 chr36=18
