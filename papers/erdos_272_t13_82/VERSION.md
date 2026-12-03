@@ -1,11 +1,16 @@
 # Version of this folder
 
-This folder mirrors, file for file, version 1.0 of the Zenodo record
+This folder mirrors version 1.0 of the Zenodo record
 
 > Alp Albayrak, *The value t(13) = 82 in Erdős Problem #272 and families with no common element*,
 > 3 December 2026, [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738).
 
-`sha256sum -c SHA256SUMS` checks every file here except this one. Start with `README.md`.
+`sha256sum -c --ignore-missing SHA256SUMS` checks every file here except this one. Start with `README.md`.
+
+One file of the record is not mirrored: `code/enumeration/struct_max.py`. It is a formatting helper that reads an
+intermediate file which is not part of the archive, so it cannot be run from the archive, and this repository's CI
+does not accept its use of `pickle`. Nothing in the note depends on it. It will be dropped from the next version of
+the record.
 
 ## What it replaces
 
