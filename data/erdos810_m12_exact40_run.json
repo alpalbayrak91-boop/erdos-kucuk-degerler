@@ -1,0 +1,141 @@
+{
+  "problem": "Erdos #810",
+  "package": "STRAT-3181EF3BC9",
+  "action_merged": "EYLEM-59799",
+  "cost_usd": "0.0000 USD",
+  "m12_bounds": {
+    "lower": 40,
+    "upper": 40,
+    "exact": 40,
+    "prior_lower": 39,
+    "reiman_codeg_upper": 51
+  },
+  "cert40_verification": {
+    "n": 12,
+    "edges": 40,
+    "rainbow_c4_count": 164,
+    "max_codegree": 5,
+    "max_6subset_edges": 13,
+    "k6_free": true,
+    "degree_sequence": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      4
+    ],
+    "valid": true
+  },
+  "f12_6_to_10_nauty": {
+    "f12_6": {
+      "exact": 13,
+      "scan": {
+        "15": {
+          "total_noniso": 1,
+          "colorable_12": 0
+        },
+        "14": {
+          "total_noniso": 1,
+          "colorable_12": 0
+        },
+        "13": {
+          "total_noniso": 2,
+          "colorable_12": 1
+        }
+      }
+    },
+    "f12_7": {
+      "exact": 16,
+      "checked_ge17_all_unsat": 19,
+      "witnesses_at_16": 7
+    },
+    "f12_8": {
+      "exact": 20,
+      "checked_ge21_all_unsat": 215,
+      "witnesses_at_20": 17
+    },
+    "f12_9": {
+      "exact": 25,
+      "handshaking_upper": 25,
+      "checked_25_d5": 210,
+      "witnesses_at_25": 6
+    },
+    "f12_10": {
+      "exact": 30,
+      "handshaking_upper": 31,
+      "checked_31_d6": 140,
+      "colorable_at_31": 0
+    }
+  },
+  "hstar_11_36_extensions": {
+    "hstar_g6": "JEhvTv{vr|?",
+    "hstar_degs": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "hstar_edges": 36,
+    "m42_deg6": {
+      "tested": 462,
+      "colorable_12": 0
+    },
+    "m41_deg5": {
+      "tested": 462,
+      "colorable_12": 0
+    },
+    "m40_deg4": {
+      "tested": 330,
+      "colorable_12": 32
+    }
+  },
+  "m41_dmin6_exact_closure": {
+    "theorem": "M(12) = 40 (m=41 d_min>=6 closed: 0/37 hereditary survivors 12-colorable)",
+    "backend": "local_sharded_fallback",
+    "modal_preflight": {
+      "ready": false,
+      "status": "ALP_GEREKLI_MISSING_MODAL_TOKEN",
+      "has_env_tokens": false,
+      "has_modal_toml": false,
+      "modal_sdk_installed": false
+    },
+    "modal_budget": {
+      "admitted": true,
+      "estimated_nano_usd": 284200,
+      "spent_nano_usd": 0,
+      "daily_alarm_nano_usd": 500000000,
+      "hard_cap_nano_usd": 28500000000,
+      "free_pool_nano_usd": 30000000000
+    },
+    "num_shards": 4,
+    "total_deg6_hereditary_survivors_checked": 37,
+    "infeasible_by_dsatur": 37,
+    "infeasible_by_cpsat": 37,
+    "feasible_12_colorable": 0,
+    "bases_11_35_count": 183,
+    "canon_354_omega_le12_count": 354,
+    "canon_14_all12_hereditary_count": 14,
+    "witness_json_sha256": "24622daa058aca543147c0fc213a9ad09e7550078a77fc26c1cc7b513c0ae360",
+    "elapsed_s": 13.145
+  },
+  "cpsat_structural_comparison": {
+    "status": "OPTIMAL",
+    "feasible_edges_structural_only": 42,
+    "elapsed_s": 0.51,
+    "conclusion": "Local degree-seq + codeg<=6 + |E(S6)|<=13 CP-SAT relaxation admits >=42 edges; global Q(G) coloring + nauty hereditary cascade proves M(12) = 40."
+  }
+}
