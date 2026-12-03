@@ -1,0 +1,61 @@
+{
+  "paket_kodu": "STRAT-FBB6C30E83",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "hortazork",
+  "tarih_utc": "2026-12-03",
+  "maliyet_usd": 0.0,
+  "flex_tavan_notu": "FLEX-202612031027-ED00A9 tavani asildigi icin yeni flex acilmadi; hesaplamalar yerel sandbox VM'de (C++ -O3 ve OR-Tools CP-SAT 9.14.6206) ve Pure-Init Lean 4 derleyici kutusunda (hub_sandbox_lean) yapildi.",
+  "lean_files": [
+    {
+      "bosluk": "BOSLUK 1",
+      "path": "formal/Erdos272TwoStarBosluk1DivisorPairClosure.lean",
+      "sha256": "3e43d5e8d1afa563d7c3a476bfc6238ca74fddf5ecb3e616a942db21db77bcad",
+      "exit_code": 0,
+      "theorem_count": 10,
+      "decide_used": false,
+      "status": "KAPATILDI_EVRENSEL_ASAL_VE_BILESIK_D",
+      "bound": "|C*_{a,b}| <= 2 * tau(D)^2 <= 8 * D <= 8 * (N - 1) = O(N); |C_all| <= 45 * N"
+    },
+    {
+      "bosluk": "BOSLUK 2",
+      "path": "formal/Erdos272TwoStarBosluk2UnifiedBridge.lean",
+      "sha256": "0d288cb6535d730a5a3c1d6db455c6f133e6f6ce5d515d7e60350e64845157ca",
+      "exit_code": 0,
+      "theorem_count": 4,
+      "decide_used": false,
+      "status": "KAPATILDI_BIRLESIK_KOPRU",
+      "bound": "|F_x^*| + 1 <= C(N,2) < C(N,2) + 1 (soyut hstrict hipotezi (-dmax, +dmax) tanigiyla kaldirildi)"
+    },
+    {
+      "bosluk": "BOSLUK 3",
+      "path": "formal/Erdos272TwoStarBosluk3CorrectedAssembly.lean",
+      "sha256": "ee4308aae3a4636968890e9a10d3ff140d0ee63f1592ec0cfe35d716e96b4d90",
+      "exit_code": 0,
+      "theorem_count": 6,
+      "decide_used": true,
+      "decide_scope": "Yalniz sonlu karsi-ornek taniklari (ce_n6, ce_n7_ty_empty, ce_n8_ty_empty); bosluk3_corrected_assembly ve bosluk3_slack_preservation evrenseldir.",
+      "status": "ESKI_HGAP3_CURUTULDU__DUZELTILMIS_KSTAR_GENEL_N_ACIK"
+    }
+  ],
+  "bosluk1_exact_max_n4_to_n16": {
+    "N": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "max_C_star_ab": [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6],
+    "new_exact_terms": {
+      "N=15": {"max_C_star_ab": 5, "pair": [3, 9], "D": 6, "divisor_pair_bound": 11},
+      "N=16": {"max_C_star_ab": 6, "pair": [4, 10], "D": 6, "divisor_pair_bound": 11}
+    },
+    "divisor_pair_bound_violations_n4_to_n16": 0
+  },
+  "global_twostar_exact_bb_n7_to_n12": {
+    "7": {"C_N_2_plus_1": 22, "target_ge": 23, "symmetry_pairs": 12, "status": "INFEASIBLE", "nodes": 611, "time_s": 0.0025},
+    "8": {"C_N_2_plus_1": 29, "target_ge": 30, "symmetry_pairs": 16, "status": "INFEASIBLE", "nodes": 2432, "time_s": 0.0128},
+    "9": {"C_N_2_plus_1": 37, "target_ge": 38, "symmetry_pairs": 20, "status": "INFEASIBLE", "nodes": 9902, "time_s": 0.0836},
+    "10": {"C_N_2_plus_1": 46, "target_ge": 47, "symmetry_pairs": 25, "status": "INFEASIBLE", "nodes": 44731, "time_s": 0.6588},
+    "11": {"C_N_2_plus_1": 56, "target_ge": 57, "symmetry_pairs": 30, "status": "INFEASIBLE", "nodes": 228007, "time_s": 5.9016},
+    "12": {"C_N_2_plus_1": 67, "target_ge": 68, "symmetry_pairs": 36, "status": "INFEASIBLE", "nodes": 1042906, "time_s": 54.3354}
+  },
+  "cpsat_cross_check_ortools_9_14_6206": {
+    "7": {"target_ge": 23, "symmetry_pairs": 12, "all_infeasible": true, "time_s": 1.067},
+    "8": {"target_ge": 30, "symmetry_pairs": 16, "all_infeasible": true, "time_s": 3.425}
+  }
+}
