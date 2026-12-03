@@ -1,0 +1,5 @@
+kip=ns N=13 T=82 M=8178 kanonik=4152 bitmis=0 bu_parca_kalan=4152 parca=0/1 esik=82 kurulum=0.03s is_parcacigi=24
+SONUC kip=ns N=13 T=82 sonuc=UNSAT(bu_parca) dugum=370640821 sure=1090.79s parca=0/1 kok_is=4152
+kip=all N=13 T=83 M=8191 kanonik=4159 bitmis=0 bu_parca_kalan=4159 parca=0/1 esik=83 kurulum=0.03s is_parcacigi=24
+SONUC kip=all N=13 T=83 sonuc=UNSAT(bu_parca) dugum=109986553 sure=1117.63s parca=0/1 kok_is=4159
+BITTI

@@ -1,0 +1,15 @@
+window [-0,13] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=3 cands=1012 conflicts=134226 yang_floor=0
+window [-1,12] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=4 cands=1020 conflicts=138499 yang_floor=0
+window [-2,11] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=6 cands=1028 conflicts=141865 yang_floor=1
+window [-3,10] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=7 cands=1034 conflicts=143813 yang_floor=1
+window [-4,9] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=11 cands=1039 conflicts=144667 yang_floor=2
+window [-5,8] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=25 cands=1043 conflicts=145224 yang_floor=2
+window [-6,7] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=10 cands=1045 conflicts=144557 yang_floor=3
+window [-0,14] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=3 cands=1378 conflicts=221747 yang_floor=0
+window [-1,13] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=4 cands=1386 conflicts=229780 yang_floor=0
+window [-2,12] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=7 cands=1397 conflicts=234217 yang_floor=1
+window [-3,11] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=7 cands=1402 conflicts=238584 yang_floor=1
+window [-4,10] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=25 cands=1411 conflicts=240088 yang_floor=2
+window [-5,9] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=11 cands=1413 conflicts=241859 yang_floor=2
+window [-6,8] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=12 cands=1419 conflicts=240991 yang_floor=3
+window [-7,7] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=10 cands=1417 conflicts=240200 yang_floor=3

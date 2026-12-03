@@ -1,0 +1,4 @@
+(a) members checked=194 injection_ok=True
+(b) one-sided intervals l,r<=6: 18 intervals, 262144 subfamilies, max |S|-P(S) = 0 at []  (lemma claims <= 0)
+(c) all intervals l,r<=3: 10 intervals, 1024 subfamilies, max |S|-P(S) = 1 at [(1, 2), (2, 1), (2, 2)]  (Fact claims <= 1)
+(c') all intervals l,r<=4: 19 intervals, 524288 subfamilies, max |S|-P(S) = 1 at [(1, 2), (2, 1), (2, 2)]  (Fact claims <= 1)

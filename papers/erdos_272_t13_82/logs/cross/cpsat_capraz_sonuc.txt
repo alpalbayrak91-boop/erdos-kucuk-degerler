@@ -1,0 +1,28 @@
+CPSAT kip=ns N=3 T=4 sonuc=SAT sure=0.0s tanik=3,5,6,7
+CPSAT kip=ns N=3 T=5 sonuc=UNSAT sure=0.0s
+CPSAT kip=ns N=4 T=7 sonuc=SAT sure=0.0s tanik=7,9,10,11,12,13,14
+CPSAT kip=ns N=4 T=8 sonuc=UNSAT sure=0.0s
+CPSAT kip=ns N=5 T=11 sonuc=SAT sure=0.0s tanik=5,7,9,11,12,13,14,21,25,28,30
+CPSAT kip=ns N=5 T=12 sonuc=UNSAT sure=0.0s
+CPSAT kip=ns N=6 T=16 sonuc=SAT sure=0.1s tanik=5,7,9,11,13,17,19,21,25,33,35,37,41,49,60,62
+CPSAT kip=ns N=6 T=17 sonuc=UNSAT sure=0.4s
+CPSAT kip=ns N=7 T=22 sonuc=SAT sure=0.2s tanik=6,7,10,11,14,18,19,22,26,34,35,38,42,50,66,67,70,74,82,98,124,125
+CPSAT kip=ns N=7 T=23 sonuc=UNSAT sure=1.5s
+CPSAT kip=all N=3 T=4 sonuc=SAT sure=0.0s tanik=3,5,6,7
+CPSAT kip=all N=3 T=5 sonuc=UNSAT sure=0.0s
+CPSAT kip=all N=4 T=7 sonuc=SAT sure=0.0s tanik=4,5,6,7,12,13,14
+CPSAT kip=all N=4 T=8 sonuc=UNSAT sure=0.0s
+CPSAT kip=all N=5 T=12 sonuc=SAT sure=0.3s tanik=4,5,6,7,12,14,15,20,21,28,30,31
+CPSAT kip=all N=5 T=13 sonuc=UNSAT sure=0.4s
+CPSAT kip=all N=6 T=17 sonuc=SAT sure=0.0s tanik=4,5,6,7,12,14,15,20,21,28,30,31,36,37,38,44,52
+CPSAT kip=all N=6 T=18 sonuc=UNSAT sure=0.6s
+CPSAT kip=all N=7 T=23 sonuc=SAT sure=0.1s tanik=16,17,18,19,20,21,22,24,25,26,28,48,49,50,56,60,80,81,82,84,112,120,124
+CPSAT kip=all N=7 T=24 sonuc=UNSAT sure=0.5s
+CPSAT kip=ns N=8 T=29 sonuc=SAT sure=0.5s tanik=6,7,10,11,14,18,19,22,26,34,35,38,42,50,66,67,70,74,82,98,130,131,134,138,146,162,194,252,253
+CPSAT kip=ns N=8 T=30 sonuc=UNSAT sure=12.4s
+CPSAT kip=all N=8 T=30 sonuc=SAT sure=0.5s tanik=32,33,34,35,36,37,38,40,41,42,44,48,49,50,52,56,96,97,98,100,112,120,160,161,164,168,170,224,240,248
+CPSAT kip=all N=8 T=31 sonuc=UNSAT sure=25.6s
+CPSAT kip=all N=9 T=39 sonuc=SAT sure=3.9s tanik=16,17,18,19,20,21,22,24,25,26,28,48,49,50,56,60,80,82,84,85,112,120,124,144,145,146,148,152,176,208,272,273,274,280,304,336,340,341,400
+CPSAT kip=all N=9 T=40 sonuc=UNSAT sure=367.2s
+CPSAT kip=ns N=9 T=37 sonuc=SAT sure=2.2s tanik=3,5,7,9,11,13,17,19,21,25,33,35,37,41,49,65,67,69,73,81,97,129,131,133,137,145,161,193,257,259,261,265,273,289,321,385,510
+CPSAT kip=ns N=9 T=38 sonuc=UNSAT sure=432.1s

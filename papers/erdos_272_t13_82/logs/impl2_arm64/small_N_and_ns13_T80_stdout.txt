@@ -1,0 +1,107 @@
+741ec27a1920c981573dbf2af656f7779bf314ba11196d6651a66db69a07c9d4  e272_hizli.c
+kip=ns N=3 T=4 M=4 kanonik=3 bitmis=0 bu_parca_kalan=3 parca=0/1 esik=4 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=3 T=4 sonuc=SAT dugum=4 sure=0.00s parca=0/1 kok_is=3
+WITNESS 3 6 5 7
+kip=ns N=3 T=5 M=4 kanonik=3 bitmis=0 bu_parca_kalan=3 parca=0/1 esik=5 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=3 T=5 sonuc=UNSAT(bu_parca) dugum=0 sure=0.00s parca=0/1 kok_is=3
+kip=all N=3 T=4 M=7 kanonik=5 bitmis=0 bu_parca_kalan=5 parca=0/1 esik=4 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=3 T=4 sonuc=SAT dugum=4 sure=0.00s parca=0/1 kok_is=5
+WITNESS 1 7 5 3
+kip=all N=3 T=5 M=7 kanonik=5 bitmis=0 bu_parca_kalan=5 parca=0/1 esik=5 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=3 T=5 sonuc=UNSAT(bu_parca) dugum=0 sure=0.00s parca=0/1 kok_is=5
+kip=ns N=4 T=7 M=11 kanonik=7 bitmis=0 bu_parca_kalan=7 parca=0/1 esik=7 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=4 T=7 sonuc=SAT dugum=7 sure=0.00s parca=0/1 kok_is=7
+WITNESS 3 14 5 13 11 9 7
+kip=ns N=4 T=8 M=11 kanonik=7 bitmis=0 bu_parca_kalan=7 parca=0/1 esik=8 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=4 T=8 sonuc=UNSAT(bu_parca) dugum=2 sure=0.00s parca=0/1 kok_is=7
+kip=all N=4 T=7 M=15 kanonik=9 bitmis=0 bu_parca_kalan=9 parca=0/1 esik=7 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=4 T=7 sonuc=SAT dugum=7 sure=0.00s parca=0/1 kok_is=9
+WITNESS 3 13 11 9 10 14 7
+kip=all N=4 T=8 M=15 kanonik=9 bitmis=0 bu_parca_kalan=9 parca=0/1 esik=8 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=4 T=8 sonuc=UNSAT(bu_parca) dugum=4 sure=0.00s parca=0/1 kok_is=9
+kip=ns N=5 T=11 M=26 kanonik=16 bitmis=0 bu_parca_kalan=16 parca=0/1 esik=11 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=5 T=11 sonuc=SAT dugum=11 sure=0.00s parca=0/1 kok_is=16
+WITNESS 3 14 21 25 13 30 19 11 9 5 7
+kip=ns N=5 T=12 M=26 kanonik=16 bitmis=0 bu_parca_kalan=16 parca=0/1 esik=12 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=5 T=12 sonuc=UNSAT(bu_parca) dugum=9 sure=0.00s parca=0/1 kok_is=16
+kip=all N=5 T=12 M=31 kanonik=19 bitmis=0 bu_parca_kalan=19 parca=0/1 esik=12 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=5 T=12 sonuc=SAT dugum=18 sure=0.00s parca=0/1 kok_is=19
+WITNESS 4 31 30 15 21 14 28 7 12 6 20 5
+kip=all N=5 T=13 M=31 kanonik=19 bitmis=0 bu_parca_kalan=19 parca=0/1 esik=13 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=5 T=13 sonuc=UNSAT(bu_parca) dugum=12 sure=0.00s parca=0/1 kok_is=19
+kip=ns N=6 T=16 M=57 kanonik=32 bitmis=0 bu_parca_kalan=32 parca=0/1 esik=16 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=6 T=16 sonuc=SAT dugum=29 sure=0.00s parca=0/1 kok_is=32
+WITNESS 3 14 61 38 26 22 50 35 19 11 18 34 10 6 42 7
+kip=ns N=6 T=17 M=57 kanonik=32 bitmis=0 bu_parca_kalan=32 parca=0/1 esik=17 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=6 T=17 sonuc=UNSAT(bu_parca) dugum=33 sure=0.00s parca=0/1 kok_is=32
+kip=all N=6 T=17 M=63 kanonik=35 bitmis=0 bu_parca_kalan=35 parca=0/1 esik=17 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=6 T=17 sonuc=SAT dugum=39 sure=0.00s parca=0/1 kok_is=35
+WITNESS 4 31 37 38 44 52 30 15 21 28 14 7 12 20 36 6 5
+kip=all N=6 T=18 M=63 kanonik=35 bitmis=0 bu_parca_kalan=35 parca=0/1 esik=18 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=6 T=18 sonuc=UNSAT(bu_parca) dugum=22 sure=0.00s parca=0/1 kok_is=35
+kip=ns N=7 T=22 M=120 kanonik=67 bitmis=0 bu_parca_kalan=67 parca=0/1 esik=22 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=7 T=22 sonuc=SAT dugum=33 sure=0.00s parca=0/1 kok_is=67
+WITNESS 3 14 125 70 74 50 38 82 98 26 22 67 35 19 11 34 66 18 10 6 42 7
+kip=ns N=7 T=23 M=120 kanonik=67 bitmis=0 bu_parca_kalan=67 parca=0/1 esik=23 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=7 T=23 sonuc=UNSAT(bu_parca) dugum=200 sure=0.00s parca=0/1 kok_is=67
+kip=all N=7 T=23 M=127 kanonik=71 bitmis=0 bu_parca_kalan=71 parca=0/1 esik=23 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=7 T=23 sonuc=SAT dugum=127 sure=0.00s parca=0/1 kok_is=71
+WITNESS 4 31 70 38 37 44 92 52 100 69 30 15 28 84 21 14 7 20 36 68 12 6 5
+kip=all N=7 T=24 M=127 kanonik=71 bitmis=0 bu_parca_kalan=71 parca=0/1 esik=24 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=7 T=24 sonuc=UNSAT(bu_parca) dugum=63 sure=0.00s parca=0/1 kok_is=71
+kip=ns N=8 T=29 M=247 kanonik=131 bitmis=0 bu_parca_kalan=131 parca=0/1 esik=29 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=8 T=29 sonuc=SAT dugum=750 sure=0.00s parca=0/1 kok_is=131
+WITNESS 3 14 253 134 138 82 74 98 70 162 194 50 38 26 22 131 67 35 19 11 66 130 34 18 10 6 146 42 7
+kip=ns N=8 T=30 M=247 kanonik=131 bitmis=0 bu_parca_kalan=131 parca=0/1 esik=30 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=8 T=30 sonuc=UNSAT(bu_parca) dugum=1286 sure=0.00s parca=0/1 kok_is=131
+kip=all N=8 T=30 M=255 kanonik=135 bitmis=0 bu_parca_kalan=135 parca=0/1 esik=30 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=8 T=30 sonuc=SAT dugum=471 sure=0.00s parca=0/1 kok_is=135
+WITNESS 4 31 133 134 70 92 140 52 44 148 100 38 164 37 196 69 30 15 84 28 21 14 7 36 68 132 20 12 6 5
+kip=all N=8 T=31 M=255 kanonik=135 bitmis=0 bu_parca_kalan=135 parca=0/1 esik=31 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=8 T=31 sonuc=UNSAT(bu_parca) dugum=289 sure=0.00s parca=0/1 kok_is=135
+kip=ns N=9 T=37 M=502 kanonik=266 bitmis=0 bu_parca_kalan=266 parca=0/1 esik=37 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=9 T=37 sonuc=SAT dugum=3508 sure=0.00s parca=0/1 kok_is=266
+WITNESS 3 14 509 82 98 50 22 162 194 26 322 274 74 70 138 290 386 38 262 19 67 266 134 259 11 131 35 130 258 66 34 18 10 6 146 42 7
+kip=ns N=9 T=38 M=502 kanonik=266 bitmis=0 bu_parca_kalan=266 parca=0/1 esik=38 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=9 T=38 sonuc=UNSAT(bu_parca) dugum=13207 sure=0.01s parca=0/1 kok_is=266
+kip=all N=9 T=39 M=511 kanonik=271 bitmis=0 bu_parca_kalan=271 parca=0/1 esik=39 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=9 T=39 sonuc=SAT dugum=1867 sure=0.00s parca=0/1 kok_is=271
+WITNESS 16 341 124 510 511 255 254 508 127 504 63 252 126 496 31 248 62 240 30 340 85 120 60 273 146 84 56 112 28 336 21 48 24 80 20 144 18 272 17
+kip=all N=9 T=40 M=511 kanonik=271 bitmis=0 bu_parca_kalan=271 parca=0/1 esik=40 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=9 T=40 sonuc=UNSAT(bu_parca) dugum=1173 sure=0.00s parca=0/1 kok_is=271
+kip=ns N=10 T=46 M=1013 kanonik=522 bitmis=0 bu_parca_kalan=522 parca=0/1 esik=46 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=10 T=46 sonuc=SAT dugum=2767 sure=0.01s parca=0/1 kok_is=522
+WITNESS 3 14 1021 82 162 98 194 50 322 386 74 26 22 274 290 642 138 70 578 770 38 522 262 266 67 19 530 134 259 11 518 515 131 35 258 514 130 66 34 18 10 6 546 146 42 7
+kip=ns N=10 T=47 M=1013 kanonik=522 bitmis=0 bu_parca_kalan=522 parca=0/1 esik=47 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=10 T=47 sonuc=UNSAT(bu_parca) dugum=130694 sure=0.05s parca=0/1 kok_is=522
+kip=all N=10 T=48 M=1023 kanonik=527 bitmis=0 bu_parca_kalan=527 parca=0/1 esik=48 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=10 T=48 sonuc=SAT dugum=18419 sure=0.02s parca=0/1 kok_is=527
+WITNESS 16 341 124 529 530 511 592 560 536 532 656 784 510 255 508 254 127 504 63 252 126 496 31 248 62 240 30 340 120 85 60 273 146 84 112 56 336 28 21 48 80 144 272 528 24 20 18 17
+kip=all N=10 T=49 M=1023 kanonik=527 bitmis=0 bu_parca_kalan=527 parca=0/1 esik=49 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=10 T=49 sonuc=UNSAT(bu_parca) dugum=12614 sure=0.02s parca=0/1 kok_is=527
+kip=ns N=11 T=56 M=2036 kanonik=1049 bitmis=0 bu_parca_kalan=1049 parca=0/1 esik=56 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=11 T=56 sonuc=SAT dugum=3737 sure=0.02s parca=0/1 kok_is=1049
+WITNESS 3 14 2045 82 322 194 162 98 386 50 274 642 22 770 290 74 26 578 70 1282 1090 138 262 1042 522 1154 1538 38 530 266 1058 67 19 1030 134 259 1034 518 1027 11 515 35 131 514 1026 258 130 66 34 18 10 6 546 146 42 7
+kip=ns N=11 T=57 M=2036 kanonik=1049 bitmis=0 bu_parca_kalan=1049 parca=0/1 esik=57 kurulum=0.00s is_parcacigi=24
+SONUC kip=ns N=11 T=57 sonuc=UNSAT(bu_parca) dugum=1809151 sure=0.98s parca=0/1 kok_is=1049
+kip=all N=11 T=58 M=2047 kanonik=1055 bitmis=0 bu_parca_kalan=1055 parca=0/1 esik=58 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=11 T=58 sonuc=SAT dugum=308174 sure=0.23s parca=0/1 kok_is=1055
+WITNESS 32 682 248 1058 545 1020 49 97 41 1120 1072 1184 161 1064 1022 510 254 126 62 37 35 289 1312 1060 1568 508 1016 1008 504 252 992 496 124 480 60 680 170 240 120 1057 546 292 168 112 224 56 672 42 96 48 160 40 288 36 544 34 1056 33
+kip=all N=11 T=59 M=2047 kanonik=1055 bitmis=0 bu_parca_kalan=1055 parca=0/1 esik=59 kurulum=0.00s is_parcacigi=24
+SONUC kip=all N=11 T=59 sonuc=UNSAT(bu_parca) dugum=256909 sure=0.35s parca=0/1 kok_is=1055
+kip=ns N=12 T=67 M=4083 kanonik=2073 bitmis=0 bu_parca_kalan=2073 parca=0/1 esik=67 kurulum=0.01s is_parcacigi=24
+SONUC kip=ns N=12 T=67 sonuc=SAT dugum=3557331 sure=4.15s parca=0/1 kok_is=2073
+WITNESS 3 14 4093 322 82 162 194 642 386 98 770 50 290 274 1282 578 1090 1538 74 26 22 138 1154 70 2562 1042 2178 522 262 1058 2306 530 38 2082 3074 266 1030 134 67 19 2058 1034 2066 518 259 2054 1027 11 515 35 2051 131 1026 2050 514 258 130 66 34 18 10 6 2114 546 146 42 7
+kip=ns N=12 T=68 M=4083 kanonik=2073 bitmis=0 bu_parca_kalan=2073 parca=0/1 esik=68 kurulum=0.01s is_parcacigi=24
+SONUC kip=ns N=12 T=68 sonuc=UNSAT(bu_parca) dugum=30087302 sure=31.11s parca=0/1 kok_is=2073
+kip=all N=12 T=69 M=4095 kanonik=2079 bitmis=0 bu_parca_kalan=2079 parca=0/1 esik=69 kurulum=0.01s is_parcacigi=24
+SONUC kip=all N=12 T=69 sonuc=SAT dugum=6301040 sure=14.67s parca=0/1 kok_is=2079
+WITNESS 16 341 124 2065 2066 1041 1044 2068 560 511 1104 3088 2128 1072 2096 1552 592 1296 1048 2192 2320 2576 2072 784 532 536 656 530 529 1042 510 255 508 254 504 496 127 63 252 248 126 31 62 240 30 340 120 85 60 273 336 1168 146 112 84 56 28 21 144 272 528 1040 2064 80 48 24 20 18 17
+kip=all N=12 T=70 M=4095 kanonik=2079 bitmis=0 bu_parca_kalan=2079 parca=0/1 esik=70 kurulum=0.01s is_parcacigi=24
+SONUC kip=all N=12 T=70 sonuc=UNSAT(bu_parca) dugum=5220210 sure=21.56s parca=0/1 kok_is=2079
+kip=ns N=12 T=69 M=4083 kanonik=2073 bitmis=0 bu_parca_kalan=2073 parca=0/1 esik=69 kurulum=0.01s is_parcacigi=24
+SONUC kip=ns N=12 T=69 sonuc=UNSAT(bu_parca) dugum=24092530 sure=25.40s parca=0/1 kok_is=2073
+ASAMA2_BASLADI 2026-12-03T09:16:56Z
+kip=ns N=13 T=80 M=8178 kanonik=4152 bitmis=0 bu_parca_kalan=4152 parca=0/1 esik=80 kurulum=0.03s is_parcacigi=24
+SONUC kip=ns N=13 T=80 sonuc=UNSAT(bu_parca) dugum=490501206 sure=1336.89s parca=0/1 kok_is=4152
+HEPSI_BITTI 2026-12-03T09:39:13Z

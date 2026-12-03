@@ -1,0 +1,29 @@
+z=1 Q=2,3,4, nv=7 max=6 EQ
+z=1 Q=3,4, nv=6 max=5
+z=1 Q=2,4, nv=6 max=5
+z=1 Q=4, nv=4 max=3
+z=1 Q=2,3, nv=6 max=5
+z=1 Q=3, nv=4 max=3
+z=1 Q=2, nv=4 max=3
+z=2 Q=1,3,4, nv=6 max=6 EQ
+z=2 Q=3,4, nv=6 max=5
+z=2 Q=1,4, nv=6 max=5
+z=2 Q=4, nv=4 max=3
+z=2 Q=1,3, nv=6 max=5
+z=2 Q=3, nv=4 max=4
+z=2 Q=1, nv=4 max=3
+z=3 Q=1,2,4, nv=6 max=6 EQ
+z=3 Q=2,4, nv=6 max=5
+z=3 Q=1,4, nv=6 max=5
+z=3 Q=4, nv=4 max=3
+z=3 Q=1,2, nv=6 max=5
+z=3 Q=2, nv=4 max=4
+z=3 Q=1, nv=4 max=3
+z=4 Q=1,2,3, nv=7 max=6 EQ
+z=4 Q=2,3, nv=6 max=5
+z=4 Q=1,3, nv=6 max=5
+z=4 Q=3, nv=4 max=3
+z=4 Q=1,2, nv=6 max=5
+z=4 Q=2, nv=4 max=3
+z=4 Q=1, nv=4 max=3
+SUMMARY N=4 pairs=28 max=6 C(N,2)=6 eq_pairs=4
