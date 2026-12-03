@@ -1,0 +1,62 @@
+{
+  "package": "STRAT-1E5A08489A",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "date": "2026-12-03",
+  "m": 14,
+  "N_sym_diff_14": 80,
+  "N_sym_diff_14_status": "KANITLI",
+  "A004132_14_lower_bound": 80,
+  "A004132_14_exact_status": "ACIK",
+  "reverse_inequality_general_status": "ACIK",
+  "sym_upper_bound_m14": 99,
+  "oeis_a004132_known_m2_13": [3, 5, 9, 13, 19, 21, 30, 35, 43, 51, 63, 67],
+  "nsymdiff_m2_14": [3, 5, 9, 13, 19, 21, 30, 35, 43, 51, 63, 67, 80],
+  "m14_N80_witnesses": {
+    "exact_bitmask_canon": {
+      "shift": 0,
+      "fixed_points": 2,
+      "marks": [0, 1, 3, 9, 20, 25, 33, 40, 47, 55, 60, 71, 77, 79]
+    },
+    "ortools_cpsat": {
+      "shift": 0,
+      "fixed_points": 2,
+      "marks": [0, 11, 15, 20, 23, 33, 39, 40, 41, 47, 57, 60, 65, 69]
+    },
+    "tabu_general_add_basis": {
+      "shift": 34,
+      "fixed_points": 2,
+      "marks": [0, 4, 6, 12, 17, 22, 28, 30, 34, 36, 37, 57, 77, 78]
+    }
+  },
+  "exact_unpruned_unsat_N81_99": {
+    "total_nodes": 31861902,
+    "total_time_s": 0.692,
+    "status_by_N": {
+      "99": {"status": "UNSAT", "nodes": 1720930},
+      "98": {"status": "UNSAT", "nodes": 3505353},
+      "97": {"status": "UNSAT", "nodes": 1533939},
+      "96": {"status": "UNSAT", "nodes": 3277935},
+      "95": {"status": "UNSAT", "nodes": 1371007},
+      "94": {"status": "UNSAT", "nodes": 2775158},
+      "93": {"status": "UNSAT", "nodes": 1224763},
+      "92": {"status": "UNSAT", "nodes": 2477962},
+      "91": {"status": "UNSAT", "nodes": 1086065},
+      "90": {"status": "UNSAT", "nodes": 2411008},
+      "89": {"status": "UNSAT", "nodes": 962598},
+      "88": {"status": "UNSAT", "nodes": 1960193},
+      "87": {"status": "UNSAT", "nodes": 852671},
+      "86": {"status": "UNSAT", "nodes": 1721686},
+      "85": {"status": "UNSAT", "nodes": 749525},
+      "84": {"status": "UNSAT", "nodes": 1664108},
+      "83": {"status": "UNSAT", "nodes": 658008},
+      "82": {"status": "UNSAT", "nodes": 1331521},
+      "81": {"status": "UNSAT", "nodes": 576551},
+      "80": {"status": "SAT", "nodes": 921}
+    }
+  },
+  "tabu_general_N81_85_summary": {
+    "restarts_per_N": 60,
+    "max_steps_per_restart": 4000,
+    "best_miss_by_N": {"81": 2, "82": 2, "83": 2, "84": 3, "85": 2}
+  }
+}
