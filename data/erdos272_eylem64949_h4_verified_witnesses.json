@@ -1,0 +1,111 @@
+{
+  "task_id": "EYLEM-64949",
+  "packet_id": "STRAT-511D1F951A",
+  "date_utc": "2026-12-03",
+  "bosluk_h4_2_n33_global_milp": {
+    "N": 33,
+    "z": 17,
+    "c": 5,
+    "C_shifted": [-8, -2, 1, 4, 16],
+    "C_1based": [9, 15, 18, 21, 33],
+    "valid_q_aps": 672,
+    "total_big_candidates": 20991,
+    "confs_le_4_candidates": 3938,
+    "confs_ge_5_candidates": 17053,
+    "ap_candidates": 32,
+    "ap_candidates_confs_ge_5": 2,
+    "nonap_kc_zero_pruned_by_theorem1": 3501,
+    "M_global_exact_ap_bound": 14,
+    "M_global_mip_gap": 0.0,
+    "M_global_solve_time_sec": 0.0051,
+    "exact_U_bound_threshold": 3,
+    "surviving_nonap_candidates": 984,
+    "surviving_nonap_confs_ge_5": 36,
+    "milp_solver": "SciPy 1.15.2 HiGHS (scipy.optimize.milp)",
+    "milp_total_vars": 2222,
+    "milp_base_constraints": 2371,
+    "milp_lifted_cuts_added": 6,
+    "branch_and_cut_iterations": [
+      {"iter": 1, "status": 0, "obj_Z_minus_R": 12.0, "implied_G": 525.0, "mip_gap": 0.0, "chosen_total": 18, "chosen_ap": 12, "chosen_nonap": 6, "conflicts": 1, "solve_time_sec": 1.3268},
+      {"iter": 2, "status": 0, "obj_Z_minus_R": 12.0, "implied_G": 525.0, "mip_gap": 0.0, "chosen_total": 18, "chosen_ap": 12, "chosen_nonap": 6, "conflicts": 1, "solve_time_sec": 1.3184},
+      {"iter": 3, "status": 0, "obj_Z_minus_R": 12.0, "implied_G": 525.0, "mip_gap": 0.0, "chosen_total": 18, "chosen_ap": 12, "chosen_nonap": 6, "conflicts": 2, "solve_time_sec": 1.3342},
+      {"iter": 4, "status": 0, "obj_Z_minus_R": 12.0, "implied_G": 525.0, "mip_gap": 0.0, "chosen_total": 18, "chosen_ap": 12, "chosen_nonap": 6, "conflicts": 1, "solve_time_sec": 1.3761},
+      {"iter": 5, "status": 0, "obj_Z_minus_R": 12.0, "implied_G": 525.0, "mip_gap": 0.0, "chosen_total": 18, "chosen_ap": 12, "chosen_nonap": 6, "conflicts": 1, "solve_time_sec": 1.3752},
+      {"iter": 6, "status": 0, "obj_Z_minus_R": 11.0, "implied_G": 524.0, "mip_gap": 0.0, "chosen_total": 15, "chosen_ap": 12, "chosen_nonap": 3, "conflicts": 0, "solve_time_sec": 1.3865}
+    ],
+    "certified_optimal_obj_Z_minus_R": 11,
+    "certified_global_max_G": 524,
+    "choose_33_2": 528,
+    "certified_min_deficit": 4,
+    "optimality_gap": 0.0,
+    "total_wall_time_sec": 8.7999,
+    "optimal_Z_shifted": [
+      [-16, -8, 0, 8], [-16, -8, 0, 8, 16], [-8, -4, -2, 0], [-8, -4, 0, 4],
+      [-8, -4, 0, 4, 8], [-8, 0, 8, 16], [-4, -2, 0, 2], [-4, -2, 0, 2, 4],
+      [-4, 0, 4, 8], [-2, -1, 0, 1], [-2, -1, 0, 1, 2], [-2, 0, 2, 4],
+      [-1, 0, 1, 2], [0, 1, 2, 4], [0, 4, 8, 16]
+    ],
+    "optimal_Z_1based": [
+      [1, 9, 17, 25], [1, 9, 17, 25, 33], [9, 13, 15, 17], [9, 13, 17, 21],
+      [9, 13, 17, 21, 25], [9, 17, 25, 33], [13, 15, 17, 19], [13, 15, 17, 19, 21],
+      [13, 17, 21, 25], [15, 16, 17, 18], [15, 16, 17, 18, 19], [15, 17, 19, 21],
+      [16, 17, 18, 19], [17, 18, 19, 21], [17, 21, 25, 33]
+    ],
+    "removed_KQ_pairs_shifted": [[-16, 8], [-4, 2], [-4, 8], [-1, 2]],
+    "removed_triples_1based": [[1, 17, 25], [13, 17, 19], [13, 17, 25], [16, 17, 19]]
+  },
+  "bosluk_h4_1_n25_c5_counterexample": {
+    "N": 25,
+    "z": 13,
+    "c": 5,
+    "C_shifted": [-6, -4, 2, 6, 8],
+    "C_1based": [7, 9, 15, 19, 21],
+    "odd_part_components": {"m=1": [-4, 2, 8], "m=3": [-6, 6]},
+    "Delta": 2,
+    "X_count": 19,
+    "Y_count": 250,
+    "Z_count": 29,
+    "R_count_KQ": 16,
+    "Z_minus_R": 13,
+    "refuted_upper_bound_Z_minus_R": 12,
+    "G_size": 298,
+    "choose_25_2": 300,
+    "deficit": 2,
+    "verified_q_intersections": 298,
+    "verified_pairwise_intersections": 44253,
+    "Z_shifted": [
+      [-12, -6, 0, 6], [-12, -6, 0, 6, 12], [-8, -6, -4, -2, 0],
+      [-8, -6, -4, -2, 0, 2], [-8, -6, -4, -2, 0, 2, 4],
+      [-8, -6, -4, -2, 0, 2, 4, 6], [-8, -6, -4, -2, 0, 2, 4, 6, 8],
+      [-8, -4, 0, 4], [-8, -4, 0, 4, 8], [-6, -4, -2, 0],
+      [-6, -4, -2, 0, 2], [-6, -4, -2, 0, 2, 4], [-6, -4, -2, 0, 2, 4, 6],
+      [-6, -4, -2, 0, 2, 4, 6, 8], [-6, -3, 0, 3], [-6, -3, 0, 3, 6],
+      [-6, 0, 6, 12], [-4, -2, 0, 2], [-4, -2, 0, 2, 4],
+      [-4, -2, 0, 2, 4, 6], [-4, -2, 0, 2, 4, 6, 8], [-4, 0, 4, 8],
+      [-3, 0, 3, 6], [-2, 0, 2, 4], [-2, 0, 2, 4, 6], [-2, 0, 2, 4, 6, 8],
+      [-1, 0, 1, 2], [0, 2, 4, 6], [0, 2, 4, 6, 8]
+    ],
+    "Z_1based": [
+      [1, 7, 13, 19], [1, 7, 13, 19, 25], [5, 7, 9, 11, 13],
+      [5, 7, 9, 11, 13, 15], [5, 7, 9, 11, 13, 15, 17],
+      [5, 7, 9, 11, 13, 15, 17, 19], [5, 7, 9, 11, 13, 15, 17, 19, 21],
+      [5, 9, 13, 17], [5, 9, 13, 17, 21], [7, 9, 11, 13],
+      [7, 9, 11, 13, 15], [7, 9, 11, 13, 15, 17], [7, 9, 11, 13, 15, 17, 19],
+      [7, 9, 11, 13, 15, 17, 19, 21], [7, 10, 13, 16], [7, 10, 13, 16, 19],
+      [7, 13, 19, 25], [9, 11, 13, 15], [9, 11, 13, 15, 17],
+      [9, 11, 13, 15, 17, 19], [9, 11, 13, 15, 17, 19, 21], [9, 13, 17, 21],
+      [10, 13, 16, 19], [11, 13, 15, 17], [11, 13, 15, 17, 19], [11, 13, 15, 17, 19, 21],
+      [12, 13, 14, 15], [13, 15, 17, 19], [13, 15, 17, 19, 21]
+    ],
+    "R_KQ_shifted": [
+      [-12, 6], [-8, -6], [-8, -2], [-8, 2], [-8, 4], [-8, 6],
+      [-6, -2], [-6, 3], [-6, 4], [-6, 12], [-3, 6], [-2, 4],
+      [-2, 6], [-2, 8], [-1, 2], [4, 6]
+    ]
+  },
+  "bosluk_h4_1_single_comp_delta2_audit": {
+    "tower_levels": "k=0..6 (normalized +-1 in C)",
+    "total_delta2_configs_tested": 46,
+    "unblocked_under_lemma2_closure": 0
+  }
+}
