@@ -1,0 +1,67 @@
+{
+  "paket_kodu": "STRAT-1AA362A8D3",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "mahokardas1@gmail.com",
+  "tarih_utc": "2026-12-03T13:36:13Z",
+  "problem": "Erdos #272 (iki-yildiz rejimi: BOSLUK 1, BOSLUK 2, BOSLUK 3)",
+  "toolchain": "Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) + Lake 5.0.0-src+611c117",
+  "lean_flags": ["--trust=0", "-DwarningAsError=true"],
+  "lake_build_exit_code": 0,
+  "lake_build_jobs": 10,
+  "flex_policy": "FLEX-202612031027-ED00A9 tavani (61/60) nedeniyle yeni flex acilmadi",
+  "rate_limit_policy": "TRT-67B232B9 atomik kilidi ve 1-2-4-8 dk ussel geri cekilme",
+  "maliyet_usd": 0.0,
+  "moduller": [
+    {
+      "bosluk": "BOSLUK-1",
+      "dosya": "formal/Erdos272TwoStarBosluk1Crooked.lean",
+      "sha256": "ef8ba71d578b8a01b16935ec162c03425e8e2812098c28cbfd76ab37722d50c2",
+      "durum": "ACIK_KISMI",
+      "teorem_sayisi": 6,
+      "teoremler": [
+        "Erdos272.Bosluk1.extensionSetList_length_le_three",
+        "Erdos272.Bosluk1.not_three_ap_of_not_mem_extensionSet",
+        "Erdos272.Bosluk1.spanned_divisor_constraint",
+        "Erdos272.Bosluk1.nodup_inj_card_le",
+        "Erdos272.Bosluk1.unspanned_crooked_card_le",
+        "Erdos272.Bosluk1.five_pair_crooked_reduction"
+      ],
+      "aksiyomlar": ["propext", "Classical.choice", "Quot.sound"],
+      "gerekce": "Bilesik b-a degerleri icin A in C*_{a,b} uyeleri d | (b-a) bolenlerinin birden cok araligini birlestirebilir; tum N icin |C*_{a,b}| = O(N) genel klik siniri aciktir."
+    },
+    {
+      "bosluk": "BOSLUK-2",
+      "dosya": "formal/Erdos272TwoStarBosluk2SingleAvoider.lean",
+      "sha256": "fe8021c766f901f388df9fc530d32fb968ec5ec20aa98d03ee51faa67f03ee48",
+      "durum": "KAPATILDI_YANG_KOSULLU",
+      "teorem_sayisi": 7,
+      "teoremler": [
+        "Erdos272.Bosluk2.no_three_ap_in_punctured_window",
+        "Erdos272.Bosluk2.window_missing_ge_two",
+        "Erdos272.Bosluk2.window_double_count_sharp",
+        "Erdos272.Bosluk2.window_double_count_le",
+        "Erdos272.Bosluk2.strictness_all_abs_in_D",
+        "Erdos272.Bosluk2.strictness_tight_max_pair",
+        "Erdos272.Bosluk2.bosluk2_single_avoider_closed"
+      ],
+      "aksiyomlar": ["propext", "Classical.choice", "Quot.sound"],
+      "gerekce": "|F_y|=1 ve 1 <= m <= N-1 (tum 2 <= m < eps_x ara bandi dahil) icin delikli 5-pencere AP engeli, 2|D_+| <= m + m_even cift sayimi ve m>=1 keskinlik -1 adimiyla |F| <= C(N,2) < C(N,2)+1 kapatildi (Yang Lemma 3.3 ve Teorem 5.2 hZ hipotezi altinda)."
+    },
+    {
+      "bosluk": "BOSLUK-3",
+      "dosya": "formal/Erdos272TwoStarBosluk3MultiAvoider.lean",
+      "sha256": "5a07867b9570cf64ce85545534c7e900484eb60f4ecf6e51ceb8f1935352d7ad",
+      "durum": "ACIK_KISMI",
+      "teorem_sayisi": 5,
+      "teoremler": [
+        "Erdos272.Bosluk3.nodup_inj_card_le",
+        "Erdos272.Bosluk3.multi_avoider_window_min_bound",
+        "Erdos272.Bosluk3.small_missing_sets_closed",
+        "Erdos272.Bosluk3.prefix_suffix_interval_avoider_closed",
+        "Erdos272.Bosluk3.bosluk3_conditional_assembly"
+      ],
+      "aksiyomlar": ["propext", "Classical.choice", "Quot.sound"],
+      "gerekce": "|M_B|<=2 ve onek-sonek aralik kacinici alt-rejimleri (K_x cap Q_{F_y} = bos) tum m_y >= 3 icin kapatildi; aralik olmayan |M_B| >= 3 ve K_x cap Q_{F_y} != bos genel rejimi aciktir."
+    }
+  ]
+}
