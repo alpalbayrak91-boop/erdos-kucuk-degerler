@@ -269,3 +269,86 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 15,1
 %A A000000 Alp Albayrak, Dec 03 2026
 ```
+
+---
+
+## KONU-10 — Ağaçlarda Tek Kirişli Jeodezik ve Mostar-Braess Paradoksu Yeni OEIS Adayları (3 Aralık 2026)
+
+Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan taramada `n = 3..15` (`A000055` üzerindeki `13.185` etiketsiz ağaç ve `1.071.076` tek kirişli unicyclic uzantı) için Jeodezik-Braess (`g(T+e) > g(T)`, devir `K10-GEODETIC-BRAESS-OEIS-VERIFY-01`) ve Mostar-Braess (`Mo(T+e) > Mo(T)`) tam sayım dizilerinde **0 eşleşme** bulunmuştur.
+
+### Aday 28 (`KONU-10`, Jeodezik-Braess Kiriş Sayısı `GB_C(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,1,3,13,37,114,291,829,2153,5899,15364,41236
+%N A000000 Total number of non-edge chords e in all unlabeled trees T on n vertices such that adding e strictly increases the geodetic number, g(T + e) > g(T).
+%C A000000 Geodetic-Braess chords on unlabeled trees of order n = 3..15 (A000055). By the Unicyclic Semicircle Leaf-Absorption Theorem, adding chord e = (u, v) at distance k = dist_T(u, v) >= 2 increases g(T) by 1 if and only if u and v are leaves of T and at least floor(k/2) + 1 consecutive internal vertices along the u-v path have degree 2 in T.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_geodetic_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Frank Harary, Emmanuel Loukakis, and Constantine Tsouros, <a href="https://doi.org/10.1016/0895-7177(93)90259-2">The geodetic number of a graph</a>, Math. Comput. Modelling 17(11) (1993), 89-95.
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
+
+### Aday 29 (`KONU-10`, Jeodezik-Braess Ağaç Sayısı `GB_T(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,1,2,6,14,34,79,185,442,1069,2637,6545
+%N A000000 Number of unlabeled trees T on n vertices that admit at least one non-edge chord e such that g(T + e) > g(T), where g(G) is the geodetic number.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_geodetic_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
+
+### Aday 30 (`KONU-10`, Mostar-Braess Kiriş Sayısı `MB_C(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,0,6,16,48,203,560,1874,5118,16392,44903,141227
+%N A000000 Total number of non-edge chords e in all unlabeled trees T on n vertices such that adding e strictly increases the Mostar index, Mo(T + e) > Mo(T).
+%C A000000 By the Unicyclic Cycle-Mass Reduction Theorem, all bridges outside the unique cycle C_L formed by e = (u, v) preserve their exact Mostar contribution in T + e, so Mo(T + e) - Mo(T) depends only on the L hanging subtree masses along the u-v path. For n <= 5, MB_C(n) = 0; at n = 6, MB_C(6) = 6 (3 triangle chords with masses (3,1,2) and 3 four-cycle chords with masses (3,1,1,1)).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Tomislav Doslic, Ivica Martinjak, Riste Skrekovski, Sanja Tipuric Spuzevic, and Ilija Vukicevic, <a href="https://doi.org/10.1007/s10910-018-0928-z">Mostar index</a>, J. Math. Chem. 56 (2018), 2995-3013.
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
+
+### Aday 31 (`KONU-10`, Mostar-Braess Ağaç Sayısı `MB_T(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,0,2,5,14,39,96,228,541,1291,3146,7732
+%N A000000 Number of unlabeled trees T on n vertices that admit at least one non-edge chord e such that Mo(T + e) > Mo(T), where Mo(G) is the Mostar index.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
+
+### Aday 32 (`KONU-10`, Üçgen Kirişli `L=3` Mostar-Braess Sayısı `MB_L3(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,0,3,8,21,53,160,438,1181,3126,8819,24427
+%N A000000 Total number of distance-2 non-edge chords e = (u, v) in all unlabeled trees T on n vertices such that adding e strictly increases the Mostar index, Mo(T + e) > Mo(T).
+%C A000000 By the Triangle-Chord Mostar-Braess Theorem, a distance-2 chord with hanging subtree masses (s_0, s_1, s_2) satisfies Mo(T + e) > Mo(T) if and only if s_1 < min(s_0, s_2) and 2*s_1 < max(s_0, s_2), with exact even gain 2*min(min(s_0, s_2) - s_1, max(s_0, s_2) - 2*s_1).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
+
+### Aday 33 (`KONU-10`, Mostar-Nötr Kiriş Sayısı `ME_C(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,2,4,13,23,116,178,740,1242,5052,9285,34815,67371
+%N A000000 Total number of non-edge chords e in all unlabeled trees T on n vertices such that adding e leaves the Mostar index unchanged, Mo(T + e) = Mo(T).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 03 2026
+```
