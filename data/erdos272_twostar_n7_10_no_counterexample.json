@@ -1,0 +1,55 @@
+{
+  "task_id": "EYLEM-62571",
+  "package_code": "STRAT-69AE77F028",
+  "problem": "Erdos 272 (two-star non-starred AP-intersecting families)",
+  "claim_tested": "No non-starred AP-intersecting family F on [N] containing a 2-element member {x,y} has |F| >= C(N,2) + 2 for N in {7, 8, 9, 10}.",
+  "verdict": "NO_COUNTEREXAMPLE_IN_N_7_TO_10",
+  "bosluk1_bruteforce_n3_to_n6": {
+    "3": {"N": 3, "pairs_checked": 3, "max_C_ab": 0, "max_C_star_ab": 0, "N_minus_3": 0, "best_C_star_example": null, "time_s": 0.0},
+    "4": {"N": 4, "pairs_checked": 6, "max_C_ab": 0, "max_C_star_ab": 0, "N_minus_3": 1, "best_C_star_example": null, "time_s": 0.0},
+    "5": {"N": 5, "pairs_checked": 10, "max_C_ab": 2, "max_C_star_ab": 1, "N_minus_3": 2, "best_C_star_example": {"pair": [1, 3], "sets": [[1, 2, 3, 5]]}, "time_s": 0.0001},
+    "6": {"N": 6, "pairs_checked": 15, "max_C_ab": 3, "max_C_star_ab": 1, "N_minus_3": 3, "best_C_star_example": {"pair": [1, 3], "sets": [[1, 2, 3, 5]]}, "time_s": 0.0025}
+  },
+  "cpsat_n7_to_n10": {
+    "7": {"C_N_2_plus_1": 22, "counterexample_target_ge": 23, "symmetry_pairs": 12, "cpsat_proved_infeasible": 12, "exact_bb_proved_infeasible": 12, "cpsat_time_s": 1.4587, "exact_bb": {"pairs": 12, "target_ge": 23, "counterexample": false, "total_nodes": 631, "time_s": 0.0009}},
+    "8": {"C_N_2_plus_1": 29, "counterexample_target_ge": 30, "symmetry_pairs": 16, "cpsat_proved_infeasible": 16, "exact_bb_proved_infeasible": 16, "cpsat_time_s": 3.5096, "exact_bb": {"pairs": 16, "target_ge": 30, "counterexample": false, "total_nodes": 1988, "time_s": 0.0047}},
+    "9": {"C_N_2_plus_1": 37, "counterexample_target_ge": 38, "symmetry_pairs": 20, "cpsat_proved_infeasible": 20, "exact_bb_proved_infeasible": 20, "cpsat_time_s": 41.6892, "exact_bb": {"pairs": 20, "target_ge": 38, "counterexample": false, "total_nodes": 5999, "time_s": 0.0229}},
+    "10": {
+      "C_N_2_plus_1": 46,
+      "counterexample_target_ge": 47,
+      "symmetry_pairs": 25,
+      "cpsat_proved_infeasible": 23,
+      "exact_bb_proved_infeasible": 25,
+      "note": "23/25 symmetry pairs proved INFEASIBLE directly by OR-Tools CP-SAT; remaining 2/25 pairs ((3,8) and (5,6)) plus all 25/25 pairs independently proved INFEASIBLE by exact C++ bit-parallel coloring branch-and-bound.",
+      "exact_bb": {"pairs": 25, "target_ge": 47, "counterexample": false, "total_nodes": 16806, "time_s": 0.1179},
+      "pair_breakdown": [
+        {"pair": [1, 2], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 3497, "time_s": 11.2448},
+        {"pair": [1, 3], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 3841, "time_s": 10.3147},
+        {"pair": [1, 4], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4608, "time_s": 10.8346},
+        {"pair": [1, 5], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4722, "time_s": 20.0591},
+        {"pair": [1, 6], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_xy_theoremA_cuts", "cliques": 5239, "time_s": 21.8702},
+        {"pair": [1, 7], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 5075, "time_s": 30.0822},
+        {"pair": [1, 8], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_all_z_theoremA_cuts", "cliques": 5304, "time_s": 15.0751},
+        {"pair": [1, 9], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 5212, "time_s": 22.8093},
+        {"pair": [1, 10], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 5134, "time_s": 27.0689},
+        {"pair": [2, 3], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 3731, "time_s": 7.0137},
+        {"pair": [2, 4], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4262, "time_s": 12.9174},
+        {"pair": [2, 5], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4562, "time_s": 15.1518},
+        {"pair": [2, 6], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_xy_theoremA_cuts", "cliques": 4692, "time_s": 14.9276},
+        {"pair": [2, 7], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_all_z_theoremA_cuts", "cliques": 5073, "time_s": 68.3114},
+        {"pair": [2, 8], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4949, "time_s": 13.1969},
+        {"pair": [2, 9], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_xy_theoremA_cuts", "cliques": 5119, "time_s": 19.6374},
+        {"pair": [3, 4], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4318, "time_s": 12.527},
+        {"pair": [3, 5], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4239, "time_s": 11.1437},
+        {"pair": [3, 6], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_with_xy_theoremA_cuts", "cliques": 4746, "time_s": 29.7624},
+        {"pair": [3, 7], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4806, "time_s": 18.5235},
+        {"pair": [3, 8], "cpsat_status": "UNKNOWN_90S_TIMEOUT", "cpsat_method": "ortools_cpsat_base", "cliques": 4936, "time_s": 31.8358, "exact_bb_status": "INFEASIBLE", "exact_bb_nodes": 1925, "exact_bb_time_s": 0.0119},
+        {"pair": [4, 5], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4451, "time_s": 21.6651},
+        {"pair": [4, 6], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4583, "time_s": 21.3434},
+        {"pair": [4, 7], "cpsat_status": "INFEASIBLE", "cpsat_method": "ortools_cpsat_base", "cliques": 4756, "time_s": 20.962},
+        {"pair": [5, 6], "cpsat_status": "UNKNOWN_90S_TIMEOUT", "cpsat_method": "ortools_cpsat_base", "cliques": 4608, "time_s": 31.0998, "exact_bb_status": "INFEASIBLE", "exact_bb_nodes": 904, "exact_bb_time_s": 0.0059}
+      ]
+    }
+  },
+  "environment_note": "Executed locally in sandbox VM using Google OR-Tools CP-SAT and g++ -O3 exact branch-and-bound (Colab Pro/Ultra runtime was not directly accessible from this session)."
+}
