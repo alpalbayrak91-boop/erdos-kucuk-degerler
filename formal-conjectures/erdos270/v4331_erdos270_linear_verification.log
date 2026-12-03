@@ -1,0 +1,16 @@
+=== Lean 4.33.1 (-DwarningAsError=true) ===
+COMMAND: cd /home/alp/.gemini/antigravity/scratch/formal-conjectures && lake env lean -DwarningAsError=true /home/alp/workspace/agent-hub/projects/gpt_hasat/GPTH-FC-SORRY/Erdos270Linear.lean
+EXIT_CODE=0
+'Erdos270.erdos_270.variants.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== git apply --check 270_linear_irrational.patch ===
+EXIT_CODE=0
+
+=== python3 verify_erdos270_linear.py ===
+PASS verify_erdos270_linear.py
+RECURRENCE_CHECKS=61 DIV_CHECKS=496 GEOM_CHECKS=231 TAIL_CHECKS=25
+FIRST_6_DENOMS=[2, 12, 120, 1680, 30240, 665280]
+SERIES_ID_APPROX=0.592296536469326575660415054539062
+LEAN_SHA256=591efd66c77ff268ccc40ad5b4db7b6bf6262ffda3b4cd9ce420532760402d2b
+LEAN_BYTES=10828
+LEAN_CHR36=0
