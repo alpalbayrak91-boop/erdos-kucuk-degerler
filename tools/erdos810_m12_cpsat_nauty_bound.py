@@ -333,7 +333,7 @@ def verify_m41_dmin6_closure(
     if witness_json_path is None:
         candidates = [
             Path(__file__).resolve().parents[1] / "data" / "erdos810_m12_exact40_witnesses.json",
-            Path("/home/alp/agent-hub/projects/data/erdos810_m12_exact40_witnesses.json"),
+            # agy 2026-12-03: ic mutlak yol yedegi kaldirildi (OPSEC testi test_metadata_and_opsec_cleanliness)
         ]
         for p in candidates:
             if p.is_file():
