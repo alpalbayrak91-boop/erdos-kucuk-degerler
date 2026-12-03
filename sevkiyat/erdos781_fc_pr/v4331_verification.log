@@ -1,0 +1,1 @@
+'Erdos781.erdos_781.variants.brown_erdos_freedman' depends on axioms: [propext, Classical.choice, Quot.sound]
