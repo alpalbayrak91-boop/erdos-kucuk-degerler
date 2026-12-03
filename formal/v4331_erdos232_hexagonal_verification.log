@@ -1,0 +1,18 @@
+# Lean 4.33.1 Verification Log -- Erdos232Hexagonal.lean (SAAT-mahokardas1-202612030420)
+LEAN_VERSION=v4.33.1
+LEAN_FLAGS=-DwarningAsError=true
+LEAN_EXIT_CODE=0
+LEAN_OUTPUT:
+'Erdos232.erdos_232.variants.hexagonal_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT=0
+PYTHON_CROSSCHECK:
+LEAN_SHA256=a2ac67f35462962466a7af6344b5b93bc370c38633842f9f52c2a404f3297a37 BYTES=18733 CHR36=0
+LATTICE_MIN_DIST_SQ=4 TARGET=0.22672492
+PACKING_CHECKS=R=10:count=85:lb=0.212500 R=50:count=2221:lb=0.222100 R=100:count=8983:lb=0.224575 R=200:count=36121:lb=0.225756 R=500:count=226255:lb=0.226255
+VERIFICATION_STATUS=PASS
+GIT_APPLY_CHECK_ON_FC_MAIN=PASS (rc=0)
+SHA256_MANIFEST:
+  Erdos232Hexagonal.lean: sha256=a2ac67f35462962466a7af6344b5b93bc370c38633842f9f52c2a404f3297a37 bytes=18733 chr36=0
+  232_hexagonal_lower_bound.patch: sha256=8d0c793965c3d568d8b5c7c3f9d93612101ebf618690ced900b8f6a58c62eca4 bytes=16982 chr36=4
+  verify_erdos232_hexagonal.py: sha256=241813b7c829c751633a3cb9f9fea381c5e1e5d6eb4c214c9f1fd8818dc682b4 bytes=2044 chr36=0
+  orig_232.lean: sha256=8c34869c90117964a72e98f07744b48eab42bc17a019705cd896867ba45dbac0 bytes=5207 chr36=62
