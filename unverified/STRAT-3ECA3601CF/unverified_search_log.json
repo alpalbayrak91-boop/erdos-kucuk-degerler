@@ -1,0 +1,48 @@
+{
+  "schema_version": "5.0.0",
+  "package_code": "STRAT-3ECA3601CF",
+  "account": "alchengtang7",
+  "currency": "USD",
+  "spent_usd": 0.0,
+  "ortools_version": "9.14.6206",
+  "verified_target_reached": false,
+  "note": "Dogrulanmamis / hedef-alti yakin-tanik ve ara arama sonuclari. Dogrulanmis tanik klasorunden ayri tutulur.",
+  "shannon_c7_5_target_368": {
+    "target_codeword_count": 368,
+    "smoke_window_196v_size": 40,
+    "smoke_window_196v_status": "OPTIMAL",
+    "smoke_window_196v_elapsed_sec": 0.0545,
+    "full_c7_5_ge_368_status": "UNVERIFIED_PENDING_COLAB_TPU_RUN"
+  },
+  "ramsey_r3_6_n17_circulant_check": {
+    "n": 17,
+    "k": 6,
+    "status": "INFEASIBLE",
+    "cuts": 15,
+    "elapsed_sec": 0.0216
+  },
+  "ramsey_r3_10_n40_tabu_2opt": {
+    "n": 40,
+    "initial_I10": 53,
+    "best_I10": 53,
+    "best_edges": 185,
+    "best_triangles": 0,
+    "evaluated_moves": 1355,
+    "elapsed_sec": 8.068,
+    "status": "NEAR_WITNESS_UNVERIFIED_I10_GT_0"
+  },
+  "compute_telemetry": {
+    "local_vm_smoke_elapsed_sec": 12.1115,
+    "local_vm_tabu_elapsed_sec": 8.068,
+    "total_local_elapsed_sec": 20.1795,
+    "colab_cu_consumed_this_turn": 0.0,
+    "projected_colab_cu_for_same_smoke_on_tpu_96core": 0.009866,
+    "projected_colab_cu_per_hour_reference": {
+      "cpu_highram": 0.5,
+      "tpu_96core": 1.76,
+      "t4_gpu": 1.96,
+      "a100_gpu": 14.0
+    },
+    "recommendation": "OR-Tools CP-SAT cok-cekirdekli CPU cozucusudur; Colab'da A100 (~14 CU/saat) yerine TPU 96-cekirdek (~1.76 CU/saat) veya High-RAM CPU (~0.50 CU/saat) kullanin."
+  }
+}
