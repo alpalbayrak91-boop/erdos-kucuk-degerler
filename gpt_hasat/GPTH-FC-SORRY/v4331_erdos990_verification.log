@@ -1,0 +1,19 @@
+# Lean 4.33.1 Verification Log — Erdos990Counterexample.lean (SAAT-mahokardas1-202612030105)
+LEAN_VERSION=v4.33.1
+LEAN_FLAGS=-DwarningAsError=true
+LEAN_EXIT_CODE=0
+LEAN_OUTPUT:
+'Erdos990.erdos_990.variants.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos990.erdos_990' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE=0
+PYTHON_CROSSCHECK:
+LEAN_SHA256=6f5d20bbcec35c497b07e8cb629039ee239106c816d7b3f5dfff551bf78751a0 BYTES=51273 CHR36=0
+VANDERMONDE_EXACT=PASS (12/12 N=1..4, K in {2,3,5})
+M_BOUNDS=N=1,K=50:M=2.912151<3 N=2,K=20:M=2.949078<3 N=3,K=100:M=2.842899<3 N=4,K=200:M=2.835570<3 N=5,K=500:M=2.831267<3
+VERIFICATION_STATUS=PASS
+GIT_APPLY_CHECK_ON_FC_MAIN=PASS (rc=0)
+SHA256_MANIFEST:
+  Erdos990Counterexample.lean: sha256=6f5d20bbcec35c497b07e8cb629039ee239106c816d7b3f5dfff551bf78751a0 bytes=51273 chr36=0
+  990_counterexample_and_main.patch: sha256=c2c274cc0f760d3e4893224a7dee958e41c4e827f36211d1d8ba787005af3091 bytes=50663 chr36=8
+  verify_erdos990.py: sha256=3cf75e8cf9fb4fe28f4f9735951c3bd52dd7654c98c18e0e52072f1cc6d21dbb bytes=3079 chr36=0
+  orig_990.lean: sha256=35191dd6245fd127dcb17de43021d37faeb39299a66ce5ce87b9e2d773b0837e bytes=4904 chr36=74
