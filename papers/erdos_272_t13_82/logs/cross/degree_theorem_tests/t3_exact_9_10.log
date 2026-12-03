@@ -1,0 +1,22 @@
+window [-0,9] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=2 cands=466 conflicts=81627 yang_floor=0
+window [-0,9] |Z|-|K|   max=0 bound=0 status=OPTIMAL |Z|=2 cands=466 conflicts=81627 yang_floor=0
+window [-1,8] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=3 cands=466 conflicts=80482 yang_floor=0
+window [-1,8] |Z|-|K|   max=0 bound=0 status=OPTIMAL |Z|=3 cands=466 conflicts=80482 yang_floor=0
+window [-2,7] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=5 cands=466 conflicts=78610 yang_floor=1
+window [-2,7] |Z|-|K|   max=1 bound=1 status=OPTIMAL |Z|=5 cands=466 conflicts=78610 yang_floor=1 fam=[[-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-2, -1, 0, 1, 2]]
+window [-3,6] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=6 cands=466 conflicts=76742 yang_floor=1
+window [-3,6] |Z|-|K|   max=1 bound=1 status=OPTIMAL |Z|=6 cands=466 conflicts=76742 yang_floor=1 fam=[[-3, 0, 3, 6], [-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-2, -1, 0, 1, 2]]
+window [-4,5] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=7 cands=466 conflicts=75979 yang_floor=2
+window [-4,5] |Z|-|K|   max=2 bound=2 status=OPTIMAL |Z|=8 cands=466 conflicts=75979 yang_floor=2 fam=[[-4, -2, -1, 0], [-4, -2, 0, 2], [-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-4, -2, 0, 2, 4], [-2, -1, 0, 1, 2]]
+window [-0,10] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=2 cands=968 conflicts=364935 yang_floor=0
+window [-0,10] |Z|-|K|   max=0 bound=0 status=OPTIMAL |Z|=2 cands=968 conflicts=364935 yang_floor=0
+window [-1,9] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=3 cands=968 conflicts=363420 yang_floor=0
+window [-1,9] |Z|-|K|   max=0 bound=0 status=OPTIMAL |Z|=3 cands=968 conflicts=363420 yang_floor=0
+window [-2,8] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=6 cands=968 conflicts=355250 yang_floor=1
+window [-2,8] |Z|-|K|   max=1 bound=1 status=OPTIMAL |Z|=6 cands=968 conflicts=355250 yang_floor=1 fam=[[-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [0, 2, 4, 8], [-2, -1, 0, 1, 2]]
+window [-3,7] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=6 cands=968 conflicts=353011 yang_floor=1
+window [-3,7] |Z|-|K|   max=1 bound=1 status=OPTIMAL |Z|=6 cands=968 conflicts=353011 yang_floor=1 fam=[[-3, 0, 3, 6], [-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-2, -1, 0, 1, 2]]
+window [-4,6] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=9 cands=968 conflicts=344858 yang_floor=2
+window [-4,6] |Z|-|K|   max=2 bound=2 status=OPTIMAL |Z|=9 cands=968 conflicts=344858 yang_floor=2 fam=[[-4, -2, -1, 0], [-4, -2, 0, 2], [-3, 0, 3, 6], [-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-4, -2, 0, 2, 4], [-2, -1, 0, 1, 2]]
+window [-5,5] |Z|-|K|-g max=0 bound=0 status=OPTIMAL |Z|=7 cands=968 conflicts=347408 yang_floor=2
+window [-5,5] |Z|-|K|   max=2 bound=2 status=OPTIMAL |Z|=8 cands=968 conflicts=347408 yang_floor=2 fam=[[-4, -2, -1, 0], [-4, -2, 0, 2], [-2, -1, 0, 1], [-2, 0, 2, 4], [-1, 0, 1, 2], [0, 1, 2, 4], [-4, -2, 0, 2, 4], [-2, -1, 0, 1, 2]]

@@ -1,0 +1,14 @@
+HEADER kip=ns N=10 T=46 M=1013 kanonik_kok=522 sira=2 orderhash=d5cbe997929ff877 renum=1 reidx=1
+ROOT idx=51 mask=14 cand=865 nodes=5421 res=UNSAT sec=0.077
+ROOT idx=45 mask=7 cand=868 nodes=6297 res=UNSAT sec=0.086
+ROOT idx=55 mask=21 cand=863 nodes=4493 res=UNSAT sec=0.062
+ROOT idx=63 mask=28 cand=859 nodes=4796 res=UNSAT sec=0.072
+ROOT idx=73 mask=42 cand=849 nodes=3543 res=UNSAT sec=0.053
+ROOT idx=91 mask=73 cand=836 nodes=2992 res=UNSAT sec=0.047
+ROOT idx=101 mask=84 cand=825 nodes=970 res=UNSAT sec=0.017
+ROOT idx=83 mask=56 cand=835 nodes=1671 res=UNSAT sec=0.029
+ROOT idx=147 mask=273 cand=798 nodes=401 res=UNSAT sec=0.007
+ROOT idx=0 mask=3 cand=765 nodes=64 res=SAT sec=0.005
+WITNESS N=10 T=46 masks=3,14,1021,82,162,98,194,50,322,386,74,26,22,274,290,642,138,70,578,770,38,522,262,266,67,19,530,134,259,11,518,515,131,35,258,514,130,66,34,18,10,6,546,146,42,7
+ROOT idx=125 mask=146 cand=811 nodes=811 res=SAT sec=0.013
+WITNESS N=10 T=46 masks=3,14,1021,82,162,98,194,50,322,386,74,26,22,274,290,642,138,70,578,770,38,522,262,266,67,19,530,134,259,11,518,515,131,35,258,514,130,66,34,18,10,6,546,146,42,7

@@ -1,0 +1,10 @@
+HEADER kip=all N=4 T=8 M=15 kanonik_kok=9 sira=4 orderhash=54eec67542f8994b renum=1 reidx=1
+ROOT idx=4 mask=3 cand=9 nodes=1 res=UNSAT sec=0.000
+ROOT idx=0 mask=1 cand=7 nodes=1 res=UNSAT sec=0.000
+ROOT idx=2 mask=2 cand=7 nodes=1 res=UNSAT sec=0.000
+ROOT idx=6 mask=5 cand=7 nodes=1 res=UNSAT sec=0.000
+ROOT idx=8 mask=6 cand=5 nodes=0 res=UNSAT sec=0.000
+ROOT idx=9 mask=9 cand=5 nodes=0 res=UNSAT sec=0.000
+ROOT idx=10 mask=7 cand=4 nodes=0 res=UNSAT sec=0.000
+ROOT idx=12 mask=11 cand=1 nodes=0 res=UNSAT sec=0.000
+ROOT idx=14 mask=15 cand=0 nodes=0 res=UNSAT sec=0.000

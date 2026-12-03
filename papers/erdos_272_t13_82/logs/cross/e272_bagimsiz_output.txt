@@ -1,0 +1,36 @@
+# Claude denetci, 2026-12-02, VM, nice -n 19, tek is parcacigi. e272_bagimsiz.c (kendi kodum).
+# (a) t(N) tam maksimum klik (tum bos olmayan alt kumeler, budamasiz tam arama)
+t N=1 t(N)=1 B(N)=1 dugum=1 sure=0.00s
+t N=2 t(N)=2 B(N)=2 dugum=4 sure=0.00s
+t N=3 t(N)=4 B(N)=4 dugum=13 sure=0.00s
+t N=4 t(N)=7 B(N)=7 dugum=36 sure=0.00s
+t N=5 t(N)=12 B(N)=12 dugum=109 sure=0.00s
+t N=6 t(N)=17 B(N)=17 dugum=726 sure=0.00s
+t N=7 t(N)=23 B(N)=23 dugum=4703 sure=0.01s
+t N=8 t(N)=30 B(N)=30 dugum=54613 sure=0.16s
+t N=9 t(N)=39 B(N)=39 dugum=575535 sure=5.30s
+t N=10 t(N)=48 B(N)=48 dugum=17051291 sure=294.12s
+# t_ns(N) tam (yildiz budamali karar dizisi, yansimasiz)
+nsmax N=3 t_ns(N)=4 C(N,2)+1=4
+nsmax N=4 t_ns(N)=7 C(N,2)+1=7
+nsmax N=5 t_ns(N)=11 C(N,2)+1=11
+nsmax N=6 t_ns(N)=16 C(N,2)+1=16
+nsmax N=7 t_ns(N)=22 C(N,2)+1=22
+nsmax N=8 t_ns(N)=29 C(N,2)+1=29 toplam=2.44s
+nsmax N=9 t_ns(N)=37 C(N,2)+1=37 toplam=51.76s
+# nsp (yansimali kok ayrisimi) capraz kontrol
+nsp N=8 T=29 SAT ; T=30 UNSAT dugum=30633
+nsp N=9 T=37 SAT ; T=38 UNSAT dugum=639403 sure=2.99s (yansima=1) ; dugum=1200010 sure=7.04s (yansima=0)
+nsp N=10 T=47 : 150 sn'de bitmedi (zaman siniri; VM butcesi nedeniyle kesildi)
+# (b) Albayrak gunlugundeki yildizsiz taniklar (N=3..11) kendi denetleyicimle
+wit N=3..11: hepsi gecerli AP-kesisimli, cekirdek bos, boyut C(N,2)+1 (4,7,11,16,22,29,37,46,56)
+# (b') t(13) >= 82: kendi aramamla bulunan merkez-7 yildizli tanik -> t13_tanik_82.txt (gecerli)
+# (d) omega(S_{z,Q}) <= C(N,2), TUM z (yansimasiz) ve tum bos olmayan Q, TAM klik (renk sezgisi degil)
+fz N=3 ciftler=9 max_omega=3 C(N,2)=3 TUTUYOR
+fz N=4 ciftler=28 max_omega=6 TUTUYOR
+fz N=5 ciftler=75 max_omega=10 TUTUYOR
+fz N=6 ciftler=186 max_omega=15 TUTUYOR
+fz N=7 ciftler=441 max_omega=21 TUTUYOR
+fz N=8 ciftler=1016 max_omega=28 TUTUYOR
+fz N=9 ciftler=2295 max_omega=36 TUTUYOR sure=3.54s
+fz N=10 ciftler=5110 max_omega=45 TUTUYOR sure=35.56s

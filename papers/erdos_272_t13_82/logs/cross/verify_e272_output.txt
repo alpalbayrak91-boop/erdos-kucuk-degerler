@@ -1,0 +1,37 @@
+=== 1. Exact t(N) for N = 1..9 ===
+N=1: t(N)=1 (B(N)=1, match=True, nodes=1, time=0.000s, witness_kernel_mask=1)
+N=2: t(N)=2 (B(N)=2, match=True, nodes=2, time=0.000s, witness_kernel_mask=2)
+N=3: t(N)=4 (B(N)=4, match=True, nodes=4, time=0.000s, witness_kernel_mask=1)
+N=4: t(N)=7 (B(N)=7, match=True, nodes=7, time=0.000s, witness_kernel_mask=4)
+N=5: t(N)=12 (B(N)=12, match=True, nodes=26, time=0.000s, witness_kernel_mask=4)
+N=6: t(N)=17 (B(N)=17, match=True, nodes=56, time=0.001s, witness_kernel_mask=8)
+N=7: t(N)=23 (B(N)=23, match=True, nodes=631, time=0.010s, witness_kernel_mask=8)
+N=8: t(N)=30 (B(N)=30, match=True, nodes=16568, time=0.335s, witness_kernel_mask=16)
+N=9: t(N)=39 (B(N)=39, match=True, nodes=186721, time=7.037s, witness_kernel_mask=16)
+
+=== 2. Exact t_ns(N) for N = 3..9 ===
+N=3: t_ns(N)=4 (C(N,2)+1=4, match=True, nodes=4, time=0.000s)
+N=4: t_ns(N)=7 (C(N,2)+1=7, match=True, nodes=12, time=0.000s)
+N=5: t_ns(N)=11 (C(N,2)+1=11, match=True, nodes=69, time=0.000s)
+N=6: t_ns(N)=16 (C(N,2)+1=16, match=True, nodes=432, time=0.004s)
+N=7: t_ns(N)=22 (C(N,2)+1=22, match=True, nodes=2534, time=0.034s)
+N=8: t_ns(N)=29 (C(N,2)+1=29, match=True, nodes=16209, time=0.410s)
+N=9: t_ns(N)=37 (C(N,2)+1=37, match=True, nodes=105227, time=4.984s)
+
+=== 3. Witness t(13) >= 82 verification ===
+t(13) witness: size=82, all 3321 pairs valid AP, kernel=[7], size_dist={1: 1, 2: 12, 3: 58, 4: 8, 5: 3}
+
+=== 4. Canonical root counts and Szabo bound B(N) ===
+N= 1: B(N)= 1, C(N,2)+1= 1, M_all=   1, can_all=   1, M_ns=   0, can_ns=   0
+N= 2: B(N)= 2, C(N,2)+1= 2, M_all=   3, can_all=   2, M_ns=   1, can_ns=   1
+N= 3: B(N)= 4, C(N,2)+1= 4, M_all=   7, can_all=   5, M_ns=   4, can_ns=   3
+N= 4: B(N)= 7, C(N,2)+1= 7, M_all=  15, can_all=   9, M_ns=  11, can_ns=   7
+N= 5: B(N)=12, C(N,2)+1=11, M_all=  31, can_all=  19, M_ns=  26, can_ns=  16
+N= 6: B(N)=17, C(N,2)+1=16, M_all=  63, can_all=  35, M_ns=  57, can_ns=  32
+N= 7: B(N)=23, C(N,2)+1=22, M_all= 127, can_all=  71, M_ns= 120, can_ns=  67
+N= 8: B(N)=30, C(N,2)+1=29, M_all= 255, can_all= 135, M_ns= 247, can_ns= 131
+N= 9: B(N)=39, C(N,2)+1=37, M_all= 511, can_all= 271, M_ns= 502, can_ns= 266
+N=10: B(N)=48, C(N,2)+1=46, M_all=1023, can_all= 527, M_ns=1013, can_ns= 522
+N=11: B(N)=58, C(N,2)+1=56, M_all=2047, can_all=1055, M_ns=2036, can_ns=1049
+N=12: B(N)=69, C(N,2)+1=67, M_all=4095, can_all=2079, M_ns=4083, can_ns=2073
+N=13: B(N)=82, C(N,2)+1=79, M_all=8191, can_all=4159, M_ns=8178, can_ns=4152

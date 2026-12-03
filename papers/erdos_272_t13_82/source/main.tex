@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[unicode]{hyperref}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage{array}
+\emergencystretch=1.6em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tns}{t_{\mathrm{ns}}}
+\newcommand{\tstar}{t_{\star}}
+\newcommand{\PENDING}[1]{\textbf{[PENDING: #1]}}
+
+\title{The value $t(13)=82$ in Erd\H{o}s Problem \#272\\ and families with no common element}
+\author{Alp Albayrak\thanks{Independent researcher, Istanbul, T\"urkiye. ORCID: \href{https://orcid.org/0009-0008-9737-4477}{0009-0008-9737-4477}.}}
+\date{December 3, 2026 (version 1.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $N \ge 1$ let $t(N)$ be the largest size of a family of distinct subsets of $[N]=\{1,\dots,N\}$ in which any two members intersect in a nonempty arithmetic progression (Erd\H{o}s Problem \#272).
+Szab\'o's construction gives $t(N) \ge B(N) := \binom{N}{2} + \lfloor (N-1)/4 \rfloor + 1$.
+Equality is known for $N \le 12$ (Yang), for all $N \ge 19227$ (Li, with a formalization in Lean; a proof for $N \ge 4000$ has been announced by Wu), and, for every $N$, among families with a common element (\emph{starred} families; Yang).
+We report an exhaustive computer search showing that
+\[
+  t(13) = 82 = B(13).
+\]
+We also determine the largest size $\tns(N)$ of a family with \emph{no} common element: $\tns(N) = \binom{N}{2}+1$ for all $3 \le N \le 13$.
+Consequently every maximum family is starred when $5 \le N \le 13$, whereas for $N = 3, 4$ there are maximum families with no common element.
+We also prove, for every $N$, that in a family with no common element each element lies in at most $\binom{N}{2}$ members.
+The upper bounds for $N \le 13$ come from two separately written branch-and-bound programs that agree on every decision they share; the second program also bounds $t(13)$ directly, without using Yang's theorem on starred families.
+No machine-checkable certificate is produced, and we state explicitly what has and has not been verified.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A finite set of integers is an \emph{arithmetic progression} (AP) if it has the form $\{a, a+d, \dots, a+(k-1)d\}$ with $k \ge 1$ and $d \ge 1$; in particular every set with one or two elements is an AP.
+Throughout, a \emph{family} is a nonempty set of nonempty subsets of $[N]$. A family $\mathcal{F}$ is \emph{AP-intersecting} if $A \cap B$ is a nonempty AP for all distinct $A, B \in \mathcal{F}$, and $t(N)$ denotes the largest size of such a family.
+Determining $t(N)$ is Problem \#272 in the Erd\H{o}s problems database~\cite{ErdosProblems272}; it goes back to Simonovits and S\'os~\cite{SimonovitsSos1981} and appears in Erd\H{o}s and Graham~\cite{ErdosGraham1980}.
+
+Call $\mathcal{F}$ \emph{starred} if $\bigcap_{A \in \mathcal{F}} A \neq \emptyset$ and \emph{non-starred} otherwise, and write $\tstar(N)$ and $\tns(N)$ for the largest sizes of starred and of non-starred AP-intersecting families on $[N]$, so that $t(N) = \max(\tstar(N), \tns(N))$ for $N \ge 3$ (for $N \le 2$ every AP-intersecting family is starred).
+
+\paragraph{Known results.}
+Simonovits and S\'os~\cite{SimonovitsSos1981} proved $t(N) = O(N^2)$. They observed that the subsets of size at most $3$ containing a fixed element give $t(N) \ge \binom{N}{2}+1$, and conjectured this to be best possible.
+Szab\'o~\cite{Szabo1999} disproved this by constructing starred families of size
+\[
+  B(N) := \binom{N}{2} + \left\lfloor \frac{N-1}{4} \right\rfloor + 1,
+\]
+proved $t(N) = N^2/2 + O(N^{5/3}\log^3 N)$, and asked whether $t(N) = \binom{N}{2} + O(N)$ and whether every extremal family has an element common to all its members (the \emph{kernel question}).
+Yang~\cite{Yang2026} determined $t(N) = B(N)$ for $3 \le N \le 12$ by exhaustive computation,
+\[
+  t(3), \dots, t(12) = 4, 7, 12, 17, 23, 30, 39, 48, 58, 69
+\]
+(now OEIS A401861~\cite{OEISA401861}, which at the time of writing ends at $a(12) = 69$).
+The values for $N \le 9$ had been reported earlier in the discussion thread of the problem~\cite{ErdosProblems272}, where it is also reported that the maximum is $B(N)$ for $10 \le N \le 14$ among families containing a singleton, and that for $N = 13$ there are five such extremal families, all containing $7$.
+Yang also conjectured $t(N) = B(N)$ for every $N \ge 1$ and proved the following.
+
+\begin{theorem}[Yang {\cite[Theorem~1.4]{Yang2026}}]\label{thm:yang}
+For every $N \ge 1$, $\tstar(N) = B(N)$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:yang} in~\cite{Yang2026} is partly computer-assisted (an exact dynamic program for parameters up to $500$, with an analytic argument beyond); in addition, \cite[\S 6]{Yang2026} reports a direct exhaustive computation of $\tstar(N) = B(N)$ for all $N \le 13$ and every choice of the common element.
+By Theorem~\ref{thm:yang}, for $N \ge 3$ the conjecture $t(N) = B(N)$ is equivalent to $\tns(N) \le B(N)$; compare~\cite[Corollary~5.4]{Yang2026}.
+The value of $t(13)$ is not determined in~\cite{Yang2026}: non-starred families on $[13]$ are not treated there.
+
+Three further recent developments concern large $N$.
+A manuscript of Kohlmeyer and Kruer~\cite{KohlmeyerKruer2026} gives a proof, formalized in Lean, that $t(N) = \binom{N}{2} + O(N)$, which answers the first of Szab\'o's questions.
+A manuscript of Li~\cite{Li2026} gives a computer-assisted proof, formalized in Lean, that $t(N) = B(N)$ for all $N \ge 19227$; as stated there, the argument shows that some maximum family has a common element, not that every maximum family does, and the range $N < 19227$ is left open.
+A manuscript of Wu~\cite{Wu2026} gives a computer-assisted proof of the same equality for all $N \ge 4000$, with certificates but without a formalization; it likewise leaves the smaller values and the classification of extremal families open.
+So before the present note the equality $t(N) = B(N)$ was known for $N \le 12$ and for $N \ge 19227$, and had been announced for $N \ge 4000$.
+The methods of~\cite{KohlmeyerKruer2026,Li2026,Wu2026} are asymptotic in nature; the search below is of a different kind and can only reach very small $N$.
+
+\paragraph{Results.}
+\begin{theorem}\label{thm:main}
+$t(13) = 82 = B(13)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:ns}
+$\tns(N) = \binom{N}{2} + 1$ for every $3 \le N \le 13$.
+\end{theorem}
+
+Since $B(N) - \binom{N}{2} - 1 = \lfloor (N-1)/4 \rfloor$ is zero for $N \le 4$ and positive for $N \ge 5$, Theorem~\ref{thm:ns} and Szab\'o's lower bound $t(N) \ge B(N)$, together with $t(3) = 4$ and $t(4) = 7$, give the following; Theorem~\ref{thm:yang} is not needed for it.
+
+\begin{corollary}\label{cor:kernel}
+For $5 \le N \le 13$ every AP-intersecting family of size $t(N)$ on $[N]$ is starred.
+For $N = 3$ and $N = 4$ there exist non-starred AP-intersecting families of size $t(N)$, namely those of Proposition~\ref{prop:nslower}, whose size is $\binom{N}{2}+1 = B(N) = t(N)$ (the values $t(3) = 4$ and $t(4) = 7$ are confirmed by brute force).
+\end{corollary}
+
+For instance $\{\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\}$ is a non-starred AP-intersecting family of size $4 = t(3)$.
+Problem~7.1 of~\cite{Yang2026} notes that, by the computations there, every maximum family has a common element for $N \le 12$; as the example shows, this requires $N \ge 5$.
+Corollary~\ref{cor:kernel} gives a self-contained verification of the statement for $5 \le N \le 12$ and extends it to $N = 13$. The case $N = 13$ of the corollary needs only the bound $\tns(13) \le 81$, that is, the \texttt{ns} run with $T = 82$, which both programs carried out.
+To our knowledge the value $t(13)$, the values $\tns(N)$, the case $N = 13$ of Corollary~\ref{cor:kernel}, and Theorem~\ref{thm:degree} are new; we searched arXiv, Zenodo, GitHub, the OEIS and the problem's page and discussion thread~\cite{ErdosProblems272} on 3 December 2026.
+
+Theorem~\ref{thm:ns} says that, in the range computed, the value $\binom{N}{2}+1$ that Simonovits and S\'os conjectured for $t(N)$ is exactly the maximum over families \emph{without} a common element.
+The lower bound holds for all $N$ (Proposition~\ref{prop:nslower}).
+
+\begin{question}\label{q:ns}
+Is $\tns(N) = \binom{N}{2} + 1$ for every $N \ge 3$?
+\end{question}
+
+By Theorem~\ref{thm:yang}, a positive answer would give $t(N) = B(N)$ for all $N$ and would show that every maximum family is starred for all $N \ge 5$; it is therefore a strengthening, for $N \ge 5$, of a positive answer to Szab\'o's kernel question.
+For large $N$ the equality $t(N) = B(N)$ is known~\cite{Li2026,Wu2026}, but, as far as we are aware, it is not known whether every maximum family is starred, so Question~\ref{q:ns} is open there as well.
+A partial result valid for every $N$ is proved in Section~\ref{sec:side}: in a non-starred family every element lies in at most $\binom{N}{2}$ members (Theorem~\ref{thm:degree} and Corollary~\ref{cor:degree}).
+
+The upper bounds in Theorems~\ref{thm:main} and~\ref{thm:ns} are computational: they rest on exhaustive computer search. Section~\ref{sec:scope} lists what was checked and how.
+
+\section{Lower bounds}\label{sec:lower}
+
+\paragraph{The bound $t(13) \ge 82$.}
+This is Szab\'o's bound~\cite{Szabo1999}; see also \cite[\S 2]{Yang2026} for a short self-contained account.
+For completeness, Appendix~\ref{app:witness} lists an explicit starred family $\mathcal{W}_{82}$ of $82$ subsets of $[13]$, all containing $7$, with $1, 12, 58, 8, 3$ members of sizes $1, 2, 3, 4, 5$.
+A short program that works directly from the definition (sorted lists, no bit operations) confirms that all $\binom{82}{2} = 3321$ pairwise intersections are nonempty APs.
+
+\begin{proposition}\label{prop:nslower}
+For every $N \ge 3$ and every $z \in [N]$, the family consisting of $Q = [N] \setminus \{z\}$ together with all $2$-element and all $3$-element subsets of $[N]$ that contain $z$ is a non-starred AP-intersecting family of size $\binom{N}{2} + 1$. Hence $\tns(N) \ge \binom{N}{2} + 1$.
+\end{proposition}
+\begin{proof}
+Two distinct members containing $z$ intersect in a set of size $1$ or $2$ that contains $z$; a member $A \ni z$ meets $Q$ in $A \setminus \{z\}$, of size $1$ or $2$.
+All these intersections are nonempty APs.
+No element lies in all members: $z \notin Q$, and for $x \neq z$ the family contains a pair $\{z, y\}$ with $y \notin \{x, z\}$, because $N \ge 3$.
+The size is $1 + (N-1) + \binom{N-1}{2} = \binom{N}{2} + 1$.
+\end{proof}
+
+\section{Upper bounds: the search}\label{sec:search}
+
+\subsection{Formulation}
+Let $G_N$ be the graph whose vertices are the nonempty subsets of $[N]$, two distinct subsets being adjacent when their intersection is a nonempty AP.
+AP-intersecting families are exactly the cliques of $G_N$, and $t(N) = \omega(G_N)$.
+We decide, for given $N$ and $T$, two questions:
+\begin{itemize}
+  \item mode \texttt{all}: does $G_N$ have a clique of size $T$?
+  \item mode \texttt{ns}: is there a non-starred AP-intersecting family of size $T$ on $[N]$?
+\end{itemize}
+A family containing a singleton $\{x\}$ is starred, since every other member must meet $\{x\}$.
+So in mode \texttt{ns} only the $2^N - N - 1$ subsets of size at least $2$ are used as vertices.
+
+\begin{lemma}\label{lem:mono}
+If there is a non-starred AP-intersecting family of size $s \ge N$ on $[N]$, then there is one of every size $T$ with $N \le T \le s$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal{F}$ be such a family. For each $e \in [N]$ choose a member avoiding $e$; this gives a subfamily $\mathcal{F}_0$ with at most $N$ members and empty intersection.
+Any $\mathcal{F}'$ with $\mathcal{F}_0 \subseteq \mathcal{F}' \subseteq \mathcal{F}$ is AP-intersecting and non-starred.
+\end{proof}
+
+Thus a negative answer in mode \texttt{ns} for some $T \ge N$ gives $\tns(N) \le T - 1$, and similarly a negative answer in mode \texttt{all} gives $t(N) \le T-1$.
+
+\subsection{Root decomposition and reflection}
+Let $\rho$ be the reflection $i \mapsto N+1-i$, acting on subsets of $[N]$.
+It is an automorphism of $G_N$ that preserves size, and it maps non-starred families to non-starred families.
+Identify a subset with its bitmask $m \in \{1, \dots, 2^N - 1\}$.
+Both programs fix a total order $\prec$ on the vertices by comparing lexicographically the triple $(\kappa(A), \min(m, \rho(m)), m)$, where $\kappa(A) = |A|$ in Implementation~1 and $\kappa(A) = (|A|, -\deg_{G_N}(A))$ in Implementation~2 (Table~\ref{tab:diffs}). (In mode \texttt{ns} the program takes the degree in the graph it searches, which omits singletons; within a size class this orders the vertices exactly as $\deg_{G_N}$ does.) In both cases $\kappa(\rho(A)) = \kappa(A)$, because $\rho$ is an automorphism of $G_N$ that preserves size.
+Every clique $K$ has a $\prec$-least member, its \emph{root}; the cliques with root $r$ are $\{r\} \cup K'$ with $K'$ a clique inside $N(r) \cap \{v : r \prec v\}$.
+Call $r$ \emph{canonical} if $m(r) \le \rho(m(r))$.
+
+\begin{lemma}\label{lem:refl}
+If a clique $K$ has a non-canonical root $r$, then $\rho(K)$ has root $\rho(r)$, which is canonical.
+Hence, to decide either question above, it suffices to search the cliques with canonical root.
+\end{lemma}
+\begin{proof}
+Two vertices $x, y$ have the same pair $(\kappa, \min(m, \rho(m)))$ exactly when $y \in \{x, \rho(x)\}$: equality of $\min(m,\rho(m))$ already forces this, and $\kappa$ is $\rho$-invariant.
+Let $r$ be non-canonical, so $m(\rho(r)) = \rho(m(r)) < m(r)$. If $\rho(r) \in K$, then $\rho(r) \prec r$, because the two triples agree in this pair and $m(\rho(r)) < m(r)$; this contradicts the choice of $r$.
+So every $x \in K \setminus \{r\}$ exceeds $r$ already in the pair $(\kappa, \min(m,\rho(m)))$.
+This pair is $\rho$-invariant, so every $\rho(x)$ with $x \in K \setminus\{r\}$ exceeds $\rho(r)$ in it, and $\rho(r)$ is the root of $\rho(K)$.
+Finally $m(\rho(r)) < m(r) = \rho(m(\rho(r)))$.
+\end{proof}
+
+Whether a vertex is canonical does not depend on the order. The canonical vertices are the $\rho$-symmetric ones together with one from each pair $\{A, \rho(A)\}$ with $A \neq \rho(A)$; for $N = 13$ this gives $(8178 + 126)/2 = 4152$ canonical roots in mode \texttt{ns} and $(8191 + 127)/2 = 4159$ in mode \texttt{all}, and for $N = 12$ it gives $(4083+63)/2 = 2073$ and $(4095+63)/2 = 2079$.
+
+\subsection{Avoider branching in mode \texttt{ns}}
+Let $C \neq \emptyset$ be the current partial clique (it always contains the root), $P$ the set of candidates (common neighbours of $C$ that are still allowed), and $c = \bigcap_{A \in C} A$.
+If $c = \emptyset$, every extension of $C$ is non-starred and an ordinary exhaustive clique search on $P$ is run.
+If $c \neq \emptyset$, the programs compute, for each $e \in c$, the set $P_e = \{q \in P : e \notin q\}$ of \emph{avoiders} of $e$; they prune the node if some $P_e$ is empty, and otherwise choose $e^* \in c$ with $|P_{e^*}|$ least, list $P_{e^*} = \{q_1, \dots, q_k\}$, and for $i = 1, \dots, k$ recurse on $C \cup \{q_i\}$ with candidates $(P \setminus \{q_1, \dots, q_{i-1}\}) \cap N(q_i)$.
+
+\begin{lemma}\label{lem:avoid}
+The procedure visits every non-starred clique $K$ with $C \subseteq K \subseteq C \cup P$.
+\end{lemma}
+\begin{proof}
+We may assume $c \neq \emptyset$. Since $\bigcap_{A \in K} A = \emptyset$, every $e \in c$ is avoided by some member of $K \setminus C \subseteq P$ (in particular $K \neq C$); so no $P_e$ is empty, and $K$ contains an avoider of $e^*$.
+Let $i$ be least with $q_i \in K$.
+Then $K \setminus (C \cup \{q_i\})$ lies in $(P \setminus \{q_1, \dots, q_{i-1}\}) \cap N(q_i)$, so $K$ is an extension considered in the $i$-th branch; apply induction on $|K \setminus C|$.
+\end{proof}
+
+The programs never extend a clique beyond size $T$: a clique of size $T$ is reported if its common intersection is empty and is abandoned otherwise.
+This loses nothing, because the path to a non-starred clique $K$ of size exactly $T$ adds only members of $K$, and, for $T \ge N$, Lemma~\ref{lem:mono} reduces larger non-starred families to size $T$.
+
+The pruning test ``some $P_e$ is empty'' says that an element lies in all members of $C$ and in all candidates; this is the \emph{star pruning} test that Yang uses in his search for a $70$-clique at $N = 12$~\cite[\S 6]{Yang2026}.
+There a branch all of whose completions are starred may be discarded because starred families were already known to have at most $69$ members.
+Here the search space is restricted to non-starred cliques from the outset, which is what makes it possible to decide sizes $T$ below $B(N)+1$ and so to obtain Theorem~\ref{thm:ns}; the branching rule on avoiders is the additional ingredient.
+
+\subsection{Bounds}
+At a node with $|C| = s$ the programs prune when an upper bound for $\omega(G_N[P])$ is less than $T - s$.
+All bounds used are of the following standard kinds.
+\begin{enumerate}
+  \item[(a)] \emph{Colouring}: if $P$ is partitioned into $k$ independent sets, then $\omega(G_N[P]) \le k$. Both programs use greedy colourings in the style of Tomita et~al.~\cite{Tomita2010}, implemented with bit operations.
+  \item[(b)] \emph{Re-NUMBER}~\cite{Tomita2010}: a vertex $v$ outside the first $k$ classes is moved into a class $C_i$ in which it has a single neighbour $w$, after $w$ is moved to another class $C_j$ in which $w$ has no neighbour. The result is again a partition into independent sets, so (a) applies.
+  \item[(c)] \emph{A three-class test}, in the spirit of the infra-chromatic bound of San Segundo et~al.~\cite{SanSegundo2015}: let $C_i, C_j, E$ be three distinct classes of a partition of $P$ into independent sets, such that every $u \in E$ has exactly one neighbour $w_u$ in $C_i$, and $u$ and $w_u$ have no common neighbour in $C_j$. A clique has at most one vertex in each independent set, so a clique with three vertices in $C_i \cup C_j \cup E$ would consist of some $u \in E$, its only neighbour $w_u$ in $C_i$, and a common neighbour of $u$ and $w_u$ in $C_j$, which does not exist. So these three classes together contribute at most $2$ to any clique. Consequently, if $h$ such triples are formed from one partition of $P$ into $k$ independent sets, and the $3h$ classes involved are pairwise distinct, then $\omega(G_N[P]) \le k - h$.
+  \item[(d)] \emph{Inherited classes}: the classes of a partition of the parent's candidate set, restricted to a child's candidate set, form a partition of the latter into independent sets; the number of classes that meet it bounds the child's clique number before the child is expanded.
+\end{enumerate}
+Implementation~1 uses (a) only; Implementation~2 uses (a)--(d).
+
+\subsection{The two implementations}
+\emph{Implementation~1} (\texttt{erdos272\_bn\_fast.cpp}, C++) was written first.
+\emph{Implementation~2} (\texttt{e272\_hizli.c}, C) was written afterwards by an AI agent that had read the source of Implementation~1 and took over its two reductions (root decomposition with reflection, and avoider branching); no code was copied.
+Table~\ref{tab:diffs} lists the differences.
+Because the vertex orders differ, the two programs assign cliques to different roots and explore different search trees; their node counts differ accordingly.
+
+\begin{table}[htbp]
+\centering
+\caption{The two implementations.}
+\label{tab:diffs}
+\small
+\begin{tabular}{@{}p{2.7cm}p{5.2cm}p{6.3cm}@{}}
+\toprule
+ & Implementation 1 & Implementation 2 \\
+\midrule
+Vertex order (key) & $(|A|,\, \min(m,\rho(m)),\, m)$ & $(|A|,\, -\deg_{G_N}(A),\, \min(m,\rho(m)),\, m)$; alternatives selectable for testing \\
+Adjacency & one global bit matrix & a compact bit matrix per root, re-indexed again when the candidate set has shrunk by a factor of four \\
+Bounds & (a) & (a)--(d) \\
+Avoider branches & in global index order; bound (a) & in decreasing local degree; bounds (a)--(d) \\
+Modes & \texttt{ns} & \texttt{ns} and \texttt{all}; reflection can be switched off; each of (b), (c), (d) can be switched off \\
+Output & one summary line per decision & one line per root (root, number of candidates, nodes, verdict), resumable and shardable \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two programs share the mathematical reductions of Lemmas~\ref{lem:refl} and~\ref{lem:avoid}.
+A mistake in one of these would affect both, so Implementation~2 was also compared with computations that do not use them (Section~\ref{sec:cross}).
+
+\subsection{Results of the decisive runs}
+Table~\ref{tab:runs} lists the runs on which Theorems~\ref{thm:main} and~\ref{thm:ns} rest for $N = 12, 13$.
+Every one returned ``no''; for Implementation~2 this can be checked root by root in the logs, while Implementation~1 reports one verdict and one node count per run.
+
+\begin{table}[htbp]
+\centering
+\caption{Decisive runs ($N = 12, 13$). All verdicts are ``no such family''. Node counts are total search nodes over all canonical roots; a dash means the run is not available for that program.}
+\label{tab:runs}
+\small
+\begin{tabular}{@{}rlrrrl@{}}
+\toprule
+$N$ & mode & $T$ & Impl.~1 nodes & Impl.~2 nodes & consequence \\
+\midrule
+12 & \texttt{ns}  & 68 & $56{,}920{,}786$ & $30{,}087{,}302$ & $\tns(12) \le 67$ \\
+12 & \texttt{ns}  & 69 & $47{,}636{,}086$ & $24{,}092{,}530$ & $\tns(12) \le 68$ \\
+12 & \texttt{all} & 70 & --- & $5{,}220{,}210$ & $t(12) \le 69$ (known~\cite{Yang2026}) \\
+13 & \texttt{ns}  & 80 & $743{,}217{,}483$ & $490{,}501{,}206$ & $\tns(13) \le 79$ \\
+13 & \texttt{ns}  & 82 & $537{,}495{,}893$ & $370{,}640{,}821$ & $\tns(13) \le 81$ \\
+13 & \texttt{all} & 83 & --- & $109{,}986{,}553$ & $t(13) \le 82$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}, given the computations]
+The lower bound is in Section~\ref{sec:lower}. For the upper bound there are two routes.
+\emph{Route A}: the \texttt{ns} run with $T = 82$ gives $\tns(13) \le 81$, and $\tstar(13) = 82$ by Theorem~\ref{thm:yang} (or by the direct computation reported in~\cite[\S 6]{Yang2026}); hence $t(13) \le 82$.
+\emph{Route B}: the \texttt{all} run with $T = 83$ shows directly that $G_{13}$ has no clique of size $83$, with no appeal to~\cite{Yang2026}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ns}, given the computations]
+The lower bound is Proposition~\ref{prop:nslower}.
+For $3 \le N \le 11$ the \texttt{ns} runs with $T = \binom{N}{2}+2$ return ``no'' (Table~\ref{tab:calib}); for $N = 12, 13$ these are the runs with $T = 68$ and $T = 80$ in Table~\ref{tab:runs}. Lemma~\ref{lem:mono} applies since $T \ge N$.
+\end{proof}
+
+The Implementation~2 runs for $N = 13$, $T \in \{82, 83\}$ were carried out twice, on a $24$-core ARM64 machine and on x86-64 cloud machines (two shards of the root set).
+The two sets of logs agree root by root in both modes: the same $4152$ (respectively $4159$) roots, and for every root the same number of candidates, the same node count and the same verdict. The search is deterministic for a ``no'' answer, so this is the expected outcome; it guards against faults specific to one machine or compiler setting, not against an error in the program.
+
+\section{Cross-checks}\label{sec:cross}
+
+\paragraph{Small cases.}
+Table~\ref{tab:calib} gives the node counts of Implementation~2 for $3 \le N \le 11$.
+In each case the run one below the listed $T$ returns a family, which is then checked by a separate program directly from the definition (and, in mode \texttt{ns}, checked to have empty intersection), and the listed $T$ returns ``no''.
+The resulting values $t(N)$ agree with~\cite{Yang2026}.
+
+\begin{table}[htbp]
+\centering
+\caption{Implementation~2 for $3 \le N \le 11$: nodes of the ``no'' runs, in mode \texttt{ns} at $T = \binom{N}{2}+2$ and in mode \texttt{all} at $T = B(N)+1$.}
+\label{tab:calib}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$N$ & $\binom{N}{2}+1$ & $B(N)$ & \texttt{ns}: $T$ & nodes & \texttt{all}: $T$ & nodes \\
+\midrule
+3  & 4  & 4  & 5  & 0             & 5  & 0 \\
+4  & 7  & 7  & 8  & 2             & 8  & 4 \\
+5  & 11 & 12 & 12 & 9             & 13 & 12 \\
+6  & 16 & 17 & 17 & 33            & 18 & 22 \\
+7  & 22 & 23 & 23 & 200           & 24 & 63 \\
+8  & 29 & 30 & 30 & 1{,}286       & 31 & 289 \\
+9  & 37 & 39 & 38 & 13{,}207      & 40 & 1{,}173 \\
+10 & 46 & 48 & 47 & 130{,}694     & 49 & 12{,}614 \\
+11 & 56 & 58 & 57 & 1{,}809{,}151 & 59 & 256{,}909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checks that avoid the shared reductions.}
+\begin{enumerate}
+  \item A constraint-programming model (OR-Tools CP-SAT; one Boolean variable per nonempty subset, a clause for each non-adjacent pair, and in mode \texttt{ns} a clause for each element requiring a member that avoids it; no symmetry reduction) reproduces the values $t(N)$ and $\tns(N)$ for $3 \le N \le 9$.
+  \item A plain Python branch-and-bound program, written separately, reproduces $t(N)$ for $1 \le N \le 9$ and $\tns(N)$ for $3 \le N \le 9$.
+  \item Implementation~2 with the reflection reduction switched off gives the same decisions for $N = 8, 9, 10$, in both modes, at the largest $T$ with answer ``yes'' and the smallest $T$ with answer ``no'' (twelve decisions).
+  \item Implementation~2 gives the same twelve decisions with each of the bounds (b), (c), (d) switched off in turn, with the re-indexing of candidate sets switched off, with either of its two local ordering rules changed, and with two alternative vertex orders. Together with the previous item and the default setting this makes $120$ runs, all in agreement; the node counts differ, as expected.
+\end{enumerate}
+
+\paragraph{Agreement of the two implementations.}
+The two programs agree on every decision both have run: mode \texttt{ns} at $N = 10$, $T = 47$ ($677{,}043$ nodes for Implementation~1 against $130{,}694$), at $N = 11$, $T = 57$ ($5{,}698{,}490$ against $1{,}809{,}151$), and the \texttt{ns} rows of Table~\ref{tab:runs}. The Implementation~1 counts for $N = 12$, $T = 69$ and $N = 13$, $T = 82$ were obtained twice, in its original run (x86-64, 6 threads) and in a rerun through a driver that leaves the source unchanged (ARM64, 24 threads), with identical node counts.
+
+\section{Scope of verification}\label{sec:scope}
+
+\begin{itemize}
+  \item \textbf{Proved in the text (not formalized):} Proposition~\ref{prop:nslower} and Lemmas~\ref{lem:mono}, \ref{lem:refl}, \ref{lem:avoid}; the justification of bounds (a)--(d) in Section~\ref{sec:search}; Lemma~\ref{lem:onesided}, Theorem~\ref{thm:degree} and Corollary~\ref{cor:degree}, which depend on Lemmas~3.3 and~5.1 and Theorem~5.2 of~\cite{Yang2026} (Lemma~3.3 is computer-assisted there).
+  \item \textbf{Checked by a short independent program:} the family $\mathcal{W}_{82}$ (all $3321$ pairs); the families returned in the small cases.
+  \item \textbf{Exhaustive search, two implementations:} the \texttt{ns} rows of Table~\ref{tab:runs}. The two programs share the reductions of Lemmas~\ref{lem:refl} and~\ref{lem:avoid}, so their agreement does not test these.
+  \item \textbf{Small cases ($3 \le N \le 11$):} the runs of Table~\ref{tab:calib} are by Implementation~2. The resulting values of $t(N)$ agree with~\cite{Yang2026}; the values of $t(N)$ and $\tns(N)$ agree with the two cross-checks of Section~\ref{sec:cross} for $N \le 9$; and Implementation~1 agrees on the \texttt{ns} decisions at $N = 10, 11$.
+  \item \textbf{Exhaustive search, Implementation~2 only:} the \texttt{all} rows of Table~\ref{tab:runs}. For $t(13) \le 82$ this is Route~B; Route~A does not depend on it.
+  \item \textbf{Taken from the literature:} Theorem~\ref{thm:yang}. For the upper bound in Theorem~\ref{thm:main} it is needed only in Route~A; it is also used in the background discussion of Section~\ref{sec:intro}. For $N \le 13$ it can be replaced by the direct computation reported in~\cite[\S 6]{Yang2026}, or by the \texttt{all}-mode bounds $t(N) \le B(N)$ of this note. Corollary~\ref{cor:kernel} does not use it.
+\end{itemize}
+
+\textbf{No proof certificate.}
+Neither program emits a proof object that a small trusted checker could verify (such as a DRAT/LRAT refutation), and nothing here has been formalized in a proof assistant.
+The upper bounds for $N = 12, 13$ are therefore computer-search results in the usual sense: their reliability rests on the correctness of the programs, supported by the agreement of two separately written implementations with different search trees, by the cross-checks of Section~\ref{sec:cross}, and by the complete per-root logs of Implementation~2, which for $N = 13$, $T \in \{82, 83\}$ were reproduced on two processor architectures.
+Compiler or hardware faults are made unlikely, not excluded, by this.
+
+\section{Element degrees in non-starred families}\label{sec:side}
+
+The results of this section hold for every $N$. Their proof is given in the text, except for two statements from~\cite{Yang2026}, quoted below as Facts~\ref{fact:yang33} and~\ref{fact:yang52}. The proof of the first of these in~\cite{Yang2026} is partly computer-assisted (an exact dynamic program for windows up to $500$, with an analytic argument beyond).
+
+\begin{theorem}\label{thm:degree}
+Let $N \ge 2$, let $z \in [N]$, let $Q \subseteq [N] \setminus \{z\}$ be nonempty, and let $\mathcal{G}$ be an AP-intersecting family on $[N]$ such that every member of $\mathcal{G}$ contains $z$ and meets $Q$ in a nonempty AP.
+Then $|\mathcal{G}| \le \binom{N}{2}$. If moreover $Q \neq [N] \setminus \{z\}$, then $|\mathcal{G}| \le \binom{N}{2} - 1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:degree}
+In a non-starred AP-intersecting family $\mathcal{F}$ on $[N]$ every element lies in at most $\binom{N}{2}$ members; for $N \ge 3$ this is best possible, and an element $z$ can lie in $\binom{N}{2}$ members only if $[N] \setminus \{z\}$ is the unique member avoiding $z$.
+Hence $|\mathcal{F}| \le \binom{N}{2} + a_z$ for every $z \in [N]$, where $a_z$ is the number of members of $\mathcal{F}$ avoiding $z$.
+In particular, in a non-starred family with more than $B(N)$ members every element is avoided by at least $\lfloor (N-1)/4 \rfloor + 2$ members.
+\end{corollary}
+\begin{proof}
+Given $z$, some $Q \in \mathcal{F}$ avoids $z$; if no member contains $z$ there is nothing to prove, and otherwise apply Theorem~\ref{thm:degree} to this $Q$ and to the members of $\mathcal{F}$ containing $z$. The families of Proposition~\ref{prop:nslower} show that the bound is attained. If a member other than $[N] \setminus \{z\}$ avoids $z$, the second part of Theorem~\ref{thm:degree} applies to it. The remaining two statements follow by counting the members containing $z$ and those avoiding $z$.
+\end{proof}
+
+So a single member avoiding $z$ already removes the whole surplus $\lfloor (N-1)/4 \rfloor + 1$ by which starred families can exceed $\binom{N}{2}$.
+Corollary~\ref{cor:degree} does not settle Question~\ref{q:ns}: it leaves open families in which every element is avoided by many members.
+
+\paragraph{Notation.}
+Translate everything, including $Q$, by $-z$, so that every member of $\mathcal{G}$ contains $0$ and the remaining elements lie in $I = \{-(z-1), \dots, N-z\} \setminus \{0\}$, a set of $N-1$ integers. Thus $Q \subseteq I$. Put $C = I \setminus Q$, $c = |C|$ and $q = |Q| = N-1-c$.
+Following~\cite[\S 3]{Yang2026}, call a pair $\{u,v\} \subseteq I$ \emph{bad} if $\{0,u,v\}$ is not an AP, that is, if $v \notin \{-u, 2u, u/2\}$.
+Write $\mathcal{G} = X \cup Y \cup Z$ for the members of size at most $2$, exactly $3$, and at least $4$.
+Let $K$ be the set of bad pairs contained in at least one member of $Z$, and split $K = K_Q \cup K_C$ into the pairs that meet $Q$ and the pairs contained in $C$.
+A member of $Z$ that is an AP has a unique difference $d \ge 1$ and is then of the form $\{-ld, \dots, -d, 0, d, \dots, rd\}$ with $l, r \ge 0$ and $l + r \ge 3$; call it \emph{two-sided wide} if $l \ge 2$ and $r \ge 2$, that is, if it contains $W_d \cup \{0\}$, where $W_d = \{-2d, -d, d, 2d\}$. Let $g$ be the number of $d \ge 1$ for which $Z$ has a two-sided wide member of difference $d$.
+
+\begin{remark}[Fact; {\cite[Lemma~3.3]{Yang2026}}]\label{fact:yang33}
+Let $S$ be a finite family of integer intervals $[-l, r]$ with $l, r \ge 0$ and $l + r \ge 3$, and let $P(S)$ be the number of pairs $\{a,b\}$ of nonzero integers with $\gcd(|a|,|b|) = 1$ and $b \notin \{-a, 2a, a/2\}$ that are contained in at least one member of $S$. Then $|S| \le P(S) + 1$. (In~\cite{Yang2026} the intervals lie in a window $[-\Lambda, \mathrm{P}]$ and the bound is $P(S) + \varepsilon$ with $\varepsilon \le 1$; taking $\Lambda$ and $\mathrm{P}$ to be the largest $l$ and $r$ occurring in $S$ gives the form stated here.)
+\end{remark}
+
+\begin{remark}[Fact; {\cite[Lemma~5.1 and Theorem~5.2]{Yang2026}}]\label{fact:yang52}
+In a finite family of finite sets of integers of size at least $4$ that contain $0$ and pairwise intersect in APs, every member that is not an AP contains a bad pair lying in no other member of the family.
+\end{remark}
+
+\begin{lemma}\label{lem:onesided}
+In the setting of Fact~\ref{fact:yang33}, if every member of $S$ has $\min(l, r) \le 1$, then $|S| \le P(S)$.
+\end{lemma}
+\begin{proof}
+Map the member $[-l,r]$ to the pair $\{-l, 1\}$ if $r = 1$ and $l \ge 2$; to $\{-l, -1\}$ if $r = 0$ (then $l \ge 3$); to $\{-1, r\}$ if $l = 1$ and $r \ge 2$; and to $\{1, r\}$ if $l = 0$ (then $r \ge 3$).
+These four cases are exclusive and cover all members. Each image is contained in its member, has coprime entries, and is bad: for instance $\{-l, 1\}$ is bad unless $l = 1$, and $\{-l,-1\}$ is bad unless $l = 2$.
+The images determine their members: the four cases give pairs with different sign patterns or different entries equal to $\pm 1$, and within a case the image determines $l$ or $r$.
+(This is the map of~\cite[\S 4.1]{Yang2026}, where it is used for windows with $\min(\Lambda, \mathrm{P}) \le 1$, so that only two of the four cases occur together. Here all four can occur, and injectivity uses the additional observation about the entries equal to $\pm 1$.)
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+\emph{Step 1: $|X| \le q$.} The set $\{0\}$ does not meet $Q$, and $\{0,u\}$ meets $Q$ only if $u \in Q$.
+
+\emph{Step 2: $|Y| \le \binom{N-1}{2} - \binom{c}{2} - |K_Q|$.} A member $\{0,u,v\}$ meets $Q$, so $\{u,v\}$ is one of the $\binom{N-1}{2} - \binom{c}{2}$ pairs not contained in $C$. If $\{u,v\} \in K_Q$, then $\{0,u,v\}$ is contained in a member $A \in Z$ and is not an AP, so it cannot be a member, since its intersection with $A$ would be itself.
+
+\emph{Step 3: $|Z| \le |K| + g$.} This is the proof of~\cite[Theorem~5.3]{Yang2026} with one refinement.
+For $d \ge 1$ let $S_d$ be the set of members of $Z$ that are APs of difference $d$, and let $P_d$ be the number of bad pairs $\{ad, bd\}$ with $\gcd(|a|,|b|) = 1$ contained in a member of $S_d$. Dividing by $d$ turns $S_d$ into a family of intervals as in Fact~\ref{fact:yang33} and preserves badness, so $|S_d| \le P_d + 1$; and if $S_d$ has no two-sided wide member, Lemma~\ref{lem:onesided} gives $|S_d| \le P_d$.
+The pairs counted by $P_d$ have greatest common divisor exactly $d$, so the pairs counted for different $d$ are different.
+By Fact~\ref{fact:yang52}, every member of $Z$ that is not an AP contains a bad pair lying in no other member of $Z$; these pairs are distinct for distinct members and are not among the pairs counted by any $P_d$.
+All pairs mentioned lie in $K$. Hence $|K| \ge \sum_d P_d + |Z \setminus \bigcup_d S_d|$ and $|Z| \le \sum_d P_d + g + |Z \setminus \bigcup_d S_d| \le |K| + g$.
+
+\emph{Step 4: $g \le c$.} Let $A \in Z$ be two-sided wide of difference $d$. Then $R = A \cap Q$ is a nonempty AP, $R \subseteq A \subseteq d\mathbb{Z}$ and $0 \notin R$.
+We claim $|R \cap W_d| \le 2$. If $R$ contains elements $-ad$ and $bd$ of $W_d$ of opposite signs ($a, b \in \{1,2\}$), then its difference $\delta$ is a multiple of $d$ dividing $(a+b)d$, and $\delta$ does not divide $ad$ because $0 \notin R$. Writing $\delta = kd$, we have $k \mid a+b$ and $k \nmid a$, which for $a, b \in \{1,2\}$ forces $k = a+b$; so $\delta = (a+b)d$, and then $-ad$ and $bd$ are the only elements of $W_d$ in their residue class modulo $\delta$. If the elements of $R \cap W_d$ all have the same sign there are at most two of them.
+So $|C \cap W_d| \ge 2$ for each of the $g$ values of $d$ in question. On the other hand an element $x \in C$ lies in $W_d$ only for $d = |x|$ and $d = |x|/2$. Counting the pairs $(x, d)$ with $x \in C \cap W_d$ gives $2g \le 2c$.
+
+\emph{Step 5.} Since $|K_C| \le \binom{c}{2}$,
+\[
+  |\mathcal{G}| \le q + \tbinom{N-1}{2} - \tbinom{c}{2} - |K_Q| + |K_Q| + |K_C| + g = \tbinom{N}{2} - \Bigl(\tbinom{c}{2} - |K_C|\Bigr) - (c - g) \le \tbinom{N}{2}.
+\]
+
+\emph{Step 6: if $c \ge 1$, the bound is $\binom{N}{2} - 1$.} By the last display it suffices to show that $g = c \ge 1$ implies $|K_C| < \binom{c}{2}$.
+If $g = c$, there is equality in the count of Step~4: every $x \in C$ lies in $W_d$ both for $d = |x|$ and for $d = |x|/2$, both values being among the $g$ values of $d$ counted, and $|C \cap W_d| = 2$ for each of these values.
+Choose $x \in C$ with $|x|$ least and put $d = |x|/2$. The other element $y$ of $C \cap W_d$ has $|y| \ge |x| = 2d$, so $y = -x$.
+The pair $\{x, -x\}$ is contained in $C$ and is not bad, so it is not in $K_C$, and $|K_C| \le \binom{c}{2} - 1$.
+\end{proof}
+
+\paragraph{Maximum non-starred families for $N \le 10$.}
+All non-starred AP-intersecting families of size $\binom{N}{2}+1$ were enumerated for $4 \le N \le 10$; up to reflection there are $4, 11, 8, 9, 9, 10, 10$ of them (two programs agree for $N \le 7$; one program, rerun with different vertex orders, for $8 \le N \le 10$).
+For $6 \le N \le 10$ they are of four types. In each there is one element $z$ avoided by at most four members, the members containing $z$ have size $2$ or $3$, and the members avoiding $z$ are $[N] \setminus \{z\}$ together with at most three further sets, each obtained from $[N] \setminus \{z\}$ by deleting one or both of its end points. With no further set these are the families of Proposition~\ref{prop:nslower}; further sets occur only for $z \in \{1, 2, N-1, N\}$.
+Every one of these families contains a $2$-element member. The lists are in the archive.
+
+\paragraph{Computational cross-check.}
+Before this proof was found, the statement of Theorem~\ref{thm:degree} had been tested by exhaustive search: a separate branch-and-bound program (\texttt{verify\_fz\_\allowbreak fast\_3\_14.cpp}; one implementation) finds no family $\mathcal{G}$ as in the theorem with $\binom{N}{2}+1$ members for $3 \le N \le 14$, over all $z$ up to reflection and all nonempty $Q$ ($109{,}105$ pairs $(z,Q)$ for $6 \le N \le 14$, and $6$, $14$, $45$ pairs for $N = 3, 4, 5$), and a separately written exact program, run over all $z$ and $Q$ without symmetry reduction, gives the maximum $\binom{N}{2}$ for $3 \le N \le 10$. A third exact search, written for the refereeing of this section, covers all $z$ and all nonempty $Q$ for $2 \le N \le 12$: the maximum of $|\mathcal{G}|$ is $\binom{N}{2}$ in every case, and it is attained only for $Q = [N] \setminus \{z\}$. The same tests checked Steps~1--4 separately on about $36{,}000$ families for $N \le 11$, and the inequality $g \le c$ for all $(z,Q)$ with $N \le 18$, without finding a violation.
+
+\section{Author contribution and use of AI systems}\label{sec:ai}
+
+The author initiated and directed this project: he set its goals and priorities, built and supervised the workflow of AI systems used here (Gemini and Claude models, run as agents with access to compilers and compute), decided which results to release, and is responsible for the content.
+Within that workflow the AI systems wrote and ran the programs (both implementations, the constraint-programming cross-check and the checking scripts), carried out the searches, and drafted the text, including the proofs in Sections~\ref{sec:search} and~\ref{sec:side}.
+What has been verified, and how, is stated in Section~\ref{sec:scope}.
+
+\section{Data and code}\label{sec:data}
+
+The archive accompanying this note contains the two implementations, the driver used to run Implementation~1 at other values of $(N, T)$, the checking scripts, the cross-check programs of Sections~\ref{sec:cross} and~\ref{sec:side}, the family $\mathcal{W}_{82}$, and the complete logs of all runs in Tables~\ref{tab:runs} and~\ref{tab:calib}, with a file \texttt{SHA256SUMS}.
+Table~\ref{tab:hashes} records the digests of the main files.
+\input{hashes}
+
+Implementation~2 is compiled with \texttt{gcc -O3 -fopenmp}, with or without \texttt{-march=native} depending on the run (the archive records the command of each run; the node counts do not depend on it), and run as
+\begin{verbatim}
+./e272 ns  13 82 n13_ns_T82.log
+./e272 all 13 83 all13_T83.log
+./e272 ns  13 80 ns13_T80.log
+\end{verbatim}
+On $24$ ARM64 cores the first two runs took about $18$ and $19$ minutes.
+
+\appendix
+\section{A family of size 82 on $[13]$}\label{app:witness}
+
+The following $82$ subsets of $[13]$ all contain $7$ and form an AP-intersecting family $\mathcal{W}_{82}$ (file \texttt{data/W82.txt} in the archive).
+
+\begin{itemize}
+  \item \textbf{Size 1 (1 set):} $\{7\}$.
+  \item \textbf{Size 2 (12 sets):} $\{1,7\}$, $\{2,7\}$, $\{3,7\}$, $\{4,7\}$, $\{5,7\}$, $\{6,7\}$, $\{7,8\}$, $\{7,9\}$, $\{7,10\}$, $\{7,11\}$, $\{7,12\}$, $\{7,13\}$.
+  \item \textbf{Size 3 (58 sets):}
+  $\{1,2,7\}$, $\{1,3,7\}$, $\{2,3,7\}$, $\{1,4,7\}$, $\{2,4,7\}$, $\{3,4,7\}$, $\{1,5,7\}$, $\{2,5,7\}$, $\{3,5,7\}$, $\{4,5,7\}$, $\{1,6,7\}$, $\{2,6,7\}$, $\{4,6,7\}$, $\{5,6,7\}$, $\{1,7,8\}$, $\{2,7,8\}$, $\{3,7,8\}$, $\{4,7,8\}$, $\{6,7,8\}$, $\{1,7,9\}$, $\{2,7,9\}$, $\{4,7,9\}$, $\{5,7,9\}$, $\{7,8,9\}$, $\{2,7,10\}$, $\{3,7,10\}$, $\{4,7,10\}$, $\{5,7,10\}$, $\{6,7,10\}$, $\{7,8,10\}$, $\{7,9,10\}$, $\{1,7,11\}$, $\{2,7,11\}$, $\{3,7,11\}$, $\{4,7,11\}$, $\{6,7,11\}$, $\{7,9,11\}$, $\{7,10,11\}$, $\{1,7,12\}$, $\{2,7,12\}$, $\{3,7,12\}$, $\{4,7,12\}$, $\{5,7,12\}$, $\{6,7,12\}$, $\{7,8,12\}$, $\{7,9,12\}$, $\{7,10,12\}$, $\{7,11,12\}$, $\{1,7,13\}$, $\{2,7,13\}$, $\{3,7,13\}$, $\{5,7,13\}$, $\{6,7,13\}$, $\{7,8,13\}$, $\{7,9,13\}$, $\{7,10,13\}$, $\{7,11,13\}$, $\{7,12,13\}$.
+  \item \textbf{Size 4 (8 sets):} $\{3,5,6,7\}$, $\{5,6,7,8\}$, $\{3,5,7,9\}$, $\{6,7,8,9\}$, $\{1,4,7,10\}$, $\{5,7,9,11\}$, $\{7,8,9,11\}$, $\{4,7,10,13\}$.
+  \item \textbf{Size 5 (3 sets):} $\{5,6,7,8,9\}$, $\{3,5,7,9,11\}$, $\{1,4,7,10,13\}$.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

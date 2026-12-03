@@ -1,0 +1,12 @@
+26e1f8b42991a588b6be3809a27a58f5da4d7af88c8dfbbf562fc05d6049a0b1  erdos272_bn_fast.cpp
+02b37c8a1447030a13d71a9712207a68a478ce12ead2816313cc32dc0b4918c2  impl1_driver.cpp
+IMPL1 ns N=10 T=47 result=UNSAT nodes=677043 wall=0.289s threads=24
+IMPL1 ns N=11 T=57 result=UNSAT nodes=5698490 wall=4.301s threads=24
+IMPL1 ns N=11 T=56 result=SAT nodes=509 wall=0.032s threads=24
+BASLADI 2026-12-03T09:39:21Z
+IMPL1 ns N=12 T=69 result=UNSAT nodes=47636086 wall=36.464s threads=24
+IMPL1 ns N=12 T=68 result=UNSAT nodes=56920786 wall=43.603s threads=24
+IMPL1 ns N=12 T=67 result=SAT nodes=4387 wall=0.020s threads=24
+IMPL1 ns N=13 T=82 result=UNSAT nodes=537495893 wall=1516.495s threads=24
+IMPL1 ns N=13 T=80 result=UNSAT nodes=743217483 wall=2008.305s threads=24
+HEPSI_BITTI 2026-12-03T10:39:25Z
