@@ -1,0 +1,24 @@
+{
+  "package_code": "STRAT-845061A8D6",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "gugilokan7",
+  "theorem": "No Cayley graph on any of the 11 non-Abelian groups of order 40 witnesses R(3,10) > 40 (d in {8,9}; combined with STRAT-076BBD7388's 3 Abelian groups, completes all 14/14 groups of order 40).",
+  "currency": "USD",
+  "cost_usd": 0.0,
+  "distinct_nonabelian_isomorphism_classes": 11,
+  "total_triangle_free_d8_9_checked": 1330780,
+  "total_r3_10_witnesses": 0,
+  "groups": [
+    {"group": "D_20", "num_orbits": 30, "involutions": 21, "tf_d8_9_checked": 505464, "r3_10_witnesses": 0},
+    {"group": "Dic_10_Q40", "num_orbits": 20, "involutions": 1, "tf_d8_9_checked": 1792, "r3_10_witnesses": 0},
+    {"group": "Z5_sd2_Z8", "num_orbits": 20, "involutions": 1, "tf_d8_9_checked": 950, "r3_10_witnesses": 0},
+    {"group": "Z5_sd4_Z8", "num_orbits": 20, "involutions": 1, "tf_d8_9_checked": 1522, "r3_10_witnesses": 0},
+    {"group": "D5_x_Z4", "num_orbits": 25, "involutions": 11, "tf_d8_9_checked": 28128, "r3_10_witnesses": 0},
+    {"group": "D5_x_Z2xZ2", "num_orbits": 31, "involutions": 23, "tf_d8_9_checked": 721972, "r3_10_witnesses": 0},
+    {"group": "Z5_x_D4", "num_orbits": 22, "involutions": 5, "tf_d8_9_checked": 4676, "r3_10_witnesses": 0},
+    {"group": "Z5_x_Q8", "num_orbits": 20, "involutions": 1, "tf_d8_9_checked": 1452, "r3_10_witnesses": 0},
+    {"group": "Dic5_x_Z2", "num_orbits": 21, "involutions": 3, "tf_d8_9_checked": 3408, "r3_10_witnesses": 0},
+    {"group": "F20_x_Z2", "num_orbits": 25, "involutions": 11, "tf_d8_9_checked": 13456, "r3_10_witnesses": 0},
+    {"group": "Z5_sd_D4_rot", "num_orbits": 26, "involutions": 13, "tf_d8_9_checked": 47960, "r3_10_witnesses": 0}
+  ]
+}
