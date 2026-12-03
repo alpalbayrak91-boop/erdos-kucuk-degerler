@@ -1,656 +1,131 @@
 {
-  "schema_version": "1.0.0",
-  "package_code": "STRAT-CF6546CC5B",
+  "schema_version": "2.0.0",
+  "package_code": "STRAT-DA0C1EDEA8",
+  "supersedes_package": "STRAT-CF6546CC5B",
+  "action_id": "EYLEM-55641",
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "alchengtang7",
+  "account": "hortazork",
   "currency": "USD",
   "spent_usd": 0.0,
   "paper_zenodo_v1_1_doi": "10.5281/zenodo.24748198",
   "paper_zenodo_concept_doi": "10.5281/zenodo.24741650",
   "unified_colab_notebook": "erdos-kucuk-degerler/notebooks/colab_mod4_cubic_polyhedra_sms_and_n7_11_unified.ipynb",
   "oeis_candidate": {
-    "terms_n1_to_n11": [
-      1,
-      1,
-      2,
-      3,
-      8,
-      19,
-      57,
-      175,
-      642,
-      2430,
-      9882
-    ],
-    "terms_n7_to_n11": [
-      57,
-      175,
-      642,
-      2430,
-      9882
-    ],
+    "terms_n1_to_n11": [1, 1, 2, 3, 8, 19, 57, 175, 642, 2430, 9882],
+    "terms_n7_to_n11": [57, 175, 642, 2430, 9882],
     "definition": "Number of connected simple graphs on n vertices with no cycle of length divisible by 4",
     "local_oeis_2026_01_matches": 0
   },
   "n1_to_n11_connected_mod4_free_counts": [
-    {
-      "n": 1,
-      "count": 1,
-      "max_edges_filter": 0,
-      "g6_sorted_sha256": "ecf5de1a2ecc66a1876a832804c64f6b5125784e94c82285d9720621c613ab46",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 2,
-      "count": 1,
-      "max_edges_filter": 1,
-      "g6_sorted_sha256": "fae4bfc454bd04363dcd5222772f2973b1193e1ff6f676e822a427323a677ef9",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 3,
-      "count": 2,
-      "max_edges_filter": 3,
-      "g6_sorted_sha256": "5966edf890849db6cb03626431916231a81a30c9db9a4781a4a8f2e5dc7e6129",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 4,
-      "count": 3,
-      "max_edges_filter": 4,
-      "g6_sorted_sha256": "c9a6d56715f31b445018435de2988136eb0e79b9bc3415cafd5069ddafbafdc8",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 5,
-      "count": 8,
-      "max_edges_filter": 6,
-      "g6_sorted_sha256": "f33b1b6d362f1db0c15fa0bcb910d944f375bbb12f741f7deaf3998604ae670e",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 6,
-      "count": 19,
-      "max_edges_filter": 7,
-      "g6_sorted_sha256": "7faef1897a187ceade5e2d74f82190fa1d57548c80a2c9563c6d012fa80eb5a1",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 7,
-      "count": 57,
-      "max_edges_filter": 9,
-      "g6_sorted_sha256": "0824e13ade52f7ec451ba95f4163771c49a5b465f45d6127bef56544ef73eea5",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [
-        "FCZTO",
-        "FCptO"
-      ],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [
-        "FCZTO",
-        "FCptO"
-      ],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 8,
-      "count": 175,
-      "max_edges_filter": 11,
-      "g6_sorted_sha256": "e5abb3164f7790a0a81acabf17a2d03e7fc50ffea93a4a26e67c128e8a388cad",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [
-        "GCQbeW",
-        "GCQeJo"
-      ],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 9,
-      "count": 642,
-      "max_edges_filter": 12,
-      "g6_sorted_sha256": "03c1de4652067e334d41d44f3e8bda4094181e2a364e18c0261e6c29363ed100",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 10,
-      "count": 2430,
-      "max_edges_filter": 14,
-      "g6_sorted_sha256": "5bbd0fe85ac7786a74002ebd1f01104039c236a9e14a4c65e42e4ab8b5e037a8",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    },
-    {
-      "n": 11,
-      "count": 9882,
-      "max_edges_filter": 15,
-      "g6_sorted_sha256": "fdc60c887892c37c67bc5c40efcb929e2da93a38838eeafd30e255832b907a81",
-      "thm4_violations": 0,
-      "thm4_equality_g6": [],
-      "conj21_violations": 0,
-      "conj21_equality_g6": [],
-      "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11"
-    }
+    {"n": 1, "count": 1, "max_edges_filter": 0, "g6_sorted_sha256": "ecf5de1a2ecc66a1876a832804c64f6b5125784e94c82285d9720621c613ab46", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["@"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 2, "count": 1, "max_edges_filter": 1, "g6_sorted_sha256": "fae4bfc454bd04363dcd5222772f2973b1193e1ff6f676e822a427323a677ef9", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["A_"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 3, "count": 2, "max_edges_filter": 3, "g6_sorted_sha256": "5966edf890849db6cb03626431916231a81a30c9db9a4781a4a8f2e5dc7e6129", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["BW", "Bw"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 4, "count": 3, "max_edges_filter": 4, "g6_sorted_sha256": "c9a6d56715f31b445018435de2988136eb0e79b9bc3415cafd5069ddafbafdc8", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["CV", "CF", "CU"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 5, "count": 8, "max_edges_filter": 6, "g6_sorted_sha256": "f33b1b6d362f1db0c15fa0bcb910d944f375bbb12f741f7deaf3998604ae670e", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["D?{", "DC{", "DEk"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 6, "count": 19, "max_edges_filter": 7, "g6_sorted_sha256": "7faef1897a187ceade5e2d74f82190fa1d57548c80a2c9563c6d012fa80eb5a1", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["EEho", "E?bo", "ECZ?"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 7, "count": 57, "max_edges_filter": 9, "g6_sorted_sha256": "0824e13ade52f7ec451ba95f4163771c49a5b465f45d6127bef56544ef73eea5", "thm4_violations": 0, "thm4_equality_g6": ["FCZTO", "FCptO"], "conj21_violations": 0, "conj21_equality_g6": ["FCZTO", "FCptO"], "random_3_witnesses_g6": ["FCQeG", "F?`Fo", "F?BDo"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 8, "count": 175, "max_edges_filter": 11, "g6_sorted_sha256": "e5abb3164f7790a0a81acabf17a2d03e7fc50ffea93a4a26e67c128e8a388cad", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": ["GCQbeW", "GCQeJo"], "random_3_witnesses_g6": ["G?bBDs", "G?ABE{", "G?`DbG"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 9, "count": 642, "max_edges_filter": 12, "g6_sorted_sha256": "03c1de4652067e334d41d44f3e8bda4094181e2a364e18c0261e6c29363ed100", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["H?AEL`i", "H?`@CRu", "H?`D@bG"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 10, "count": 2430, "max_edges_filter": 14, "g6_sorted_sha256": "5bbd0fe85ac7786a74002ebd1f01104039c236a9e14a4c65e42e4ab8b5e037a8", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["I?ABA_gqO", "I?AA@_grO", "I?ABAaoq?"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"},
+    {"n": 11, "count": 9882, "max_edges_filter": 15, "g6_sorted_sha256": "fdc60c887892c37c67bc5c40efcb929e2da93a38838eeafd30e255832b907a81", "thm4_violations": 0, "thm4_equality_g6": [], "conj21_violations": 0, "conj21_equality_g6": [], "random_3_witnesses_g6": ["J?AAD?cSEO?", "J??CBAWP`c_", "J?AA@AOq`q_"], "verification_provenance": "sandbox_reproduced_live_nauty_geng_c11_and_nx_random3"}
   ],
   "cubic_polyhedra_n4_to_n20_manifest": [
-    {
-      "N": 4,
-      "polyhedra_count": 1,
-      "g6_sorted_sha256": "62073900de6d9451c02333f80b3c4de1105edb4559989fee6cfa91c1365d102b",
-      "sandbox_prog1_n13_nodes": 106,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 158,
-      "sandbox_prog1_n14_hits": 4,
-      "sandbox_prog2_n13_nodes": 106,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 158,
-      "sandbox_prog2_n14_hits": 4,
-      "zenodo_v1_1_ref_prog1_n13_nodes": null,
-      "zenodo_v1_1_ref_prog1_n14_nodes": null,
-      "zenodo_v1_1_ref_prog2_n13_nodes": null,
-      "zenodo_v1_1_ref_prog2_n14_nodes": null,
-      "search_provenance": "sandbox_reproduced_live_both_programs"
-    },
-    {
-      "N": 6,
-      "polyhedra_count": 1,
-      "g6_sorted_sha256": "c44df790576b79e52454c12999c33e2ea0e2ba18b3e197ea4e4f7c5d6650510c",
-      "sandbox_prog1_n13_nodes": 471,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 567,
-      "sandbox_prog1_n14_hits": 0,
-      "sandbox_prog2_n13_nodes": 447,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 543,
-      "sandbox_prog2_n14_hits": 0,
-      "zenodo_v1_1_ref_prog1_n13_nodes": null,
-      "zenodo_v1_1_ref_prog1_n14_nodes": null,
-      "zenodo_v1_1_ref_prog2_n13_nodes": null,
-      "zenodo_v1_1_ref_prog2_n14_nodes": null,
-      "search_provenance": "sandbox_reproduced_live_both_programs"
-    },
-    {
-      "N": 8,
-      "polyhedra_count": 2,
-      "g6_sorted_sha256": "b7c9d11ee4ec43909633d1352a1866140bfbf645cfe571249cf7cdcefecd53f9",
-      "sandbox_prog1_n13_nodes": 3112,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 4743,
-      "sandbox_prog1_n14_hits": 0,
-      "sandbox_prog2_n13_nodes": 2766,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 4302,
-      "sandbox_prog2_n14_hits": 0,
-      "zenodo_v1_1_ref_prog1_n13_nodes": null,
-      "zenodo_v1_1_ref_prog1_n14_nodes": null,
-      "zenodo_v1_1_ref_prog2_n13_nodes": null,
-      "zenodo_v1_1_ref_prog2_n14_nodes": null,
-      "search_provenance": "sandbox_reproduced_live_both_programs"
-    },
-    {
-      "N": 10,
-      "polyhedra_count": 5,
-      "g6_sorted_sha256": "fef96fa142c2b4c715883e243e3b81889ebeb8aa1355c4b115ccdfac5ff5ffaa",
-      "sandbox_prog1_n13_nodes": 27531,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 38385,
-      "sandbox_prog1_n14_hits": 0,
-      "sandbox_prog2_n13_nodes": 24056,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 30105,
-      "sandbox_prog2_n14_hits": 0,
-      "zenodo_v1_1_ref_prog1_n13_nodes": null,
-      "zenodo_v1_1_ref_prog1_n14_nodes": null,
-      "zenodo_v1_1_ref_prog2_n13_nodes": null,
-      "zenodo_v1_1_ref_prog2_n14_nodes": null,
-      "search_provenance": "sandbox_reproduced_live_both_programs"
-    },
-    {
-      "N": 12,
-      "polyhedra_count": 14,
-      "g6_sorted_sha256": "74933f487badb13978966b11d65dc7f2add548247a71c35bac15e096c7394695",
-      "sandbox_prog1_n13_nodes": 198755,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 298174,
-      "sandbox_prog1_n14_hits": 0,
-      "sandbox_prog2_n13_nodes": 136314,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 231511,
-      "sandbox_prog2_n14_hits": 0,
-      "zenodo_v1_1_ref_prog1_n13_nodes": null,
-      "zenodo_v1_1_ref_prog1_n14_nodes": null,
-      "zenodo_v1_1_ref_prog2_n13_nodes": null,
-      "zenodo_v1_1_ref_prog2_n14_nodes": null,
-      "search_provenance": "sandbox_reproduced_live_both_programs"
-    },
-    {
-      "N": 14,
-      "polyhedra_count": 50,
-      "g6_sorted_sha256": "6bb9325acd70357507a6d7f1d2558fe0ed9070478145a54ad11736a10a0951ba",
-      "sandbox_prog1_n13_nodes": 2176897,
-      "sandbox_prog1_n13_hits": 0,
-      "sandbox_prog1_n14_nodes": 3354211,
-      "sandbox_prog1_n14_hits": 0,
-      "sandbox_prog2_n13_nodes": 1519982,
-      "sandbox_prog2_n13_hits": 0,
-      "sandbox_prog2_n14_nodes": 2330792,
-      "sandbox_prog2_n14_hits": 0,
-      "zenodo_v1_1_ref_prog1_n13_nodes": 940627,
-      "zenodo_v1_1_ref_prog1_n14_nodes": 1450411,
-      "zenodo_v1_1_ref_prog2_n13_nodes": 738399,
-      "zenodo_v1_1_ref_prog2_n14_nodes": 1152409,
-      "search_provenance": "sandbox_reproduced_live_both_programs_and_zenodo_v1_1_ref"
-    },
-    {
-      "N": 16,
-      "polyhedra_count": 233,
-      "g6_sorted_sha256": "9c5a052e61fd011242922299279d656e2e6f6f132b4aaade94a0b89b2b2a89e3",
-      "sandbox_prog1_n13_nodes": null,
-      "sandbox_prog1_n13_hits": null,
-      "sandbox_prog1_n14_nodes": null,
-      "sandbox_prog1_n14_hits": null,
-      "sandbox_prog2_n13_nodes": null,
-      "sandbox_prog2_n13_hits": null,
-      "sandbox_prog2_n14_nodes": null,
-      "sandbox_prog2_n14_hits": null,
-      "zenodo_v1_1_ref_prog1_n13_nodes": 11574633,
-      "zenodo_v1_1_ref_prog1_n14_nodes": 17079098,
-      "zenodo_v1_1_ref_prog2_n13_nodes": 8513461,
-      "zenodo_v1_1_ref_prog2_n14_nodes": 10249937,
-      "search_provenance": "g6_sha256_sandbox_live_search_colab_zenodo_v1_1_ref"
-    },
-    {
-      "N": 18,
-      "polyhedra_count": 1249,
-      "g6_sorted_sha256": "2fd9857f8ff72f4c597e8fa0fa2d84f735787bb6fac530731996b02ccab2f2f5",
-      "sandbox_prog1_n13_nodes": null,
-      "sandbox_prog1_n13_hits": null,
-      "sandbox_prog1_n14_nodes": null,
-      "sandbox_prog1_n14_hits": null,
-      "sandbox_prog2_n13_nodes": null,
-      "sandbox_prog2_n13_hits": null,
-      "sandbox_prog2_n14_nodes": null,
-      "sandbox_prog2_n14_hits": null,
-      "zenodo_v1_1_ref_prog1_n13_nodes": 131115770,
-      "zenodo_v1_1_ref_prog1_n14_nodes": 201199718,
-      "zenodo_v1_1_ref_prog2_n13_nodes": 71732718,
-      "zenodo_v1_1_ref_prog2_n14_nodes": 132667678,
-      "search_provenance": "g6_sha256_sandbox_live_search_colab_zenodo_v1_1_ref"
-    },
-    {
-      "N": 20,
-      "polyhedra_count": 7595,
-      "g6_sorted_sha256": "14ab444c6ff1bbf15722451654aec893c4ccfa67ea9e93660f9939af6d300504",
-      "sandbox_prog1_n13_nodes": null,
-      "sandbox_prog1_n13_hits": null,
-      "sandbox_prog1_n14_nodes": null,
-      "sandbox_prog1_n14_hits": null,
-      "sandbox_prog2_n13_nodes": null,
-      "sandbox_prog2_n13_hits": null,
-      "sandbox_prog2_n14_nodes": null,
-      "sandbox_prog2_n14_hits": null,
-      "zenodo_v1_1_ref_prog1_n13_nodes": 1748383094,
-      "zenodo_v1_1_ref_prog1_n14_nodes": 2717824837,
-      "zenodo_v1_1_ref_prog2_n13_nodes": 1094062937,
-      "zenodo_v1_1_ref_prog2_n14_nodes": 1653700199,
-      "search_provenance": "g6_sha256_sandbox_live_search_colab_zenodo_v1_1_ref"
-    }
+    {"N": 4, "polyhedra_count": 1, "g6_sorted_sha256": "62073900de6d9451c02333f80b3c4de1105edb4559989fee6cfa91c1365d102b", "sandbox_prog1_n13_nodes": 106, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 158, "sandbox_prog1_n14_hits": 4, "sandbox_prog2_n13_nodes": 106, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 158, "sandbox_prog2_n14_hits": 4, "sandbox_prog1_ms": [2, 2], "sandbox_prog2_ms": [3, 2], "zenodo_v1_1_ref_prog1_n13_nodes": null, "zenodo_v1_1_ref_prog1_n14_nodes": null, "zenodo_v1_1_ref_prog2_n13_nodes": null, "zenodo_v1_1_ref_prog2_n14_nodes": null, "random_3_witnesses_g6": ["C~"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 6, "polyhedra_count": 1, "g6_sorted_sha256": "c44df790576b79e52454c12999c33e2ea0e2ba18b3e197ea4e4f7c5d6650510c", "sandbox_prog1_n13_nodes": 433, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 529, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 433, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 529, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [4, 2], "sandbox_prog2_ms": [2, 2], "zenodo_v1_1_ref_prog1_n13_nodes": null, "zenodo_v1_1_ref_prog1_n14_nodes": null, "zenodo_v1_1_ref_prog2_n13_nodes": null, "zenodo_v1_1_ref_prog2_n14_nodes": null, "random_3_witnesses_g6": ["EUxo"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 8, "polyhedra_count": 2, "g6_sorted_sha256": "b7c9d11ee4ec43909633d1352a1866140bfbf645cfe571249cf7cdcefecd53f9", "sandbox_prog1_n13_nodes": 1819, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 2877, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 1819, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 2877, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [3, 3], "sandbox_prog2_ms": [3, 2], "zenodo_v1_1_ref_prog1_n13_nodes": null, "zenodo_v1_1_ref_prog1_n14_nodes": null, "zenodo_v1_1_ref_prog2_n13_nodes": null, "zenodo_v1_1_ref_prog2_n14_nodes": null, "random_3_witnesses_g6": ["G?zTb_", "GCZJd_"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 10, "polyhedra_count": 5, "g6_sorted_sha256": "fef96fa142c2b4c715883e243e3b81889ebeb8aa1355c4b115ccdfac5ff5ffaa", "sandbox_prog1_n13_nodes": 11364, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 16208, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 11373, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 16230, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [4, 4], "sandbox_prog2_ms": [3, 3], "zenodo_v1_1_ref_prog1_n13_nodes": null, "zenodo_v1_1_ref_prog1_n14_nodes": null, "zenodo_v1_1_ref_prog2_n13_nodes": null, "zenodo_v1_1_ref_prog2_n14_nodes": null, "random_3_witnesses_g6": ["ICOedPKL?", "I?`cu`oJ?", "ICOef?kF?"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 12, "polyhedra_count": 14, "g6_sorted_sha256": "74933f487badb13978966b11d65dc7f2add548247a71c35bac15e096c7394695", "sandbox_prog1_n13_nodes": 75591, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 106656, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 79757, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 114657, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [13, 22], "sandbox_prog2_ms": [5, 5], "zenodo_v1_1_ref_prog1_n13_nodes": null, "zenodo_v1_1_ref_prog1_n14_nodes": null, "zenodo_v1_1_ref_prog2_n13_nodes": null, "zenodo_v1_1_ref_prog2_n14_nodes": null, "random_3_witnesses_g6": ["K?ABApok?[P_", "K?ABCfCY?wF?", "K?ABEb_J?sB_"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 14, "polyhedra_count": 50, "g6_sorted_sha256": "6bb9325acd70357507a6d7f1d2558fe0ed9070478145a54ad11736a10a0951ba", "sandbox_prog1_n13_nodes": 539236, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 825695, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 536616, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 825433, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [179, 271], "sandbox_prog2_ms": [14, 19], "zenodo_v1_1_ref_prog1_n13_nodes": 940627, "zenodo_v1_1_ref_prog1_n14_nodes": 1450411, "zenodo_v1_1_ref_prog2_n13_nodes": 738399, "zenodo_v1_1_ref_prog2_n14_nodes": 1152409, "random_3_witnesses_g6": ["M?AA@BOXCIDOEOE_?", "M??CBB@ScSE_J?F??", "M?AA@BCs@gDGE_Ao?"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 16, "polyhedra_count": 233, "g6_sorted_sha256": "9c5a052e61fd011242922299279d656e2e6f6f132b4aaade94a0b89b2b2a89e3", "sandbox_prog1_n13_nodes": 6657066, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 9725856, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 6339064, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 9348858, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [4208, 5016], "sandbox_prog2_ms": [131, 177], "zenodo_v1_1_ref_prog1_n13_nodes": 11574633, "zenodo_v1_1_ref_prog1_n14_nodes": 17079098, "zenodo_v1_1_ref_prog2_n13_nodes": 8513461, "zenodo_v1_1_ref_prog2_n14_nodes": 10249937, "random_3_witnesses_g6": ["O??CA?_eE_Gg@oL?@S@P?", "O???EA_EDAE_EGQ_Go?K_", "O???C@_UB_U?b?B_?[?M?"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 18, "polyhedra_count": 1249, "g6_sorted_sha256": "2fd9857f8ff72f4c597e8fa0fa2d84f735787bb6fac530731996b02ccab2f2f5", "sandbox_prog1_n13_nodes": 70886497, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 109982621, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 68652041, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 106612316, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [1106, 1667], "sandbox_prog2_ms": [1171, 1728], "zenodo_v1_1_ref_prog1_n13_nodes": 131115770, "zenodo_v1_1_ref_prog1_n14_nodes": 201199718, "zenodo_v1_1_ref_prog2_n13_nodes": 71732718, "zenodo_v1_1_ref_prog2_n14_nodes": 132667678, "random_3_witnesses_g6": ["Q???C@?GCaR?U?R?Cg@C_@g?Ao?", "Q???C@?K?WSAM?AQQOAE?@g@C_?", "Q???C@?K?WSAK_E_HGCB?@g@CG?"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"},
+    {"N": 20, "polyhedra_count": 7595, "g6_sorted_sha256": "14ab444c6ff1bbf15722451654aec893c4ccfa67ea9e93660f9939af6d300504", "sandbox_prog1_n13_nodes": 929161772, "sandbox_prog1_n13_hits": 0, "sandbox_prog1_n14_nodes": 1449596295, "sandbox_prog1_n14_hits": 0, "sandbox_prog2_n13_nodes": 925614116, "sandbox_prog2_n13_hits": 0, "sandbox_prog2_n14_nodes": 1444089301, "sandbox_prog2_n14_hits": 0, "sandbox_prog1_ms": [14291, 21925], "sandbox_prog2_ms": [15478, 25003], "zenodo_v1_1_ref_prog1_n13_nodes": 1748383094, "zenodo_v1_1_ref_prog1_n14_nodes": 2717824837, "zenodo_v1_1_ref_prog2_n13_nodes": 1094062937, "zenodo_v1_1_ref_prog2_n14_nodes": 1653700199, "random_3_witnesses_g6": ["S????A?OD?B?K@H_G`?M?Ao?HO?`_E@??", "S????A?O@_@_gA_gEG?q?Q_?Ao?I_AGG?", "S????A?O@_@_oGw?D@?S_?s?P_?i??KG?"], "search_provenance": "sandbox_reproduced_live_both_programs_full_n4_to_n20"}
   ],
   "sms_conditions_and_runs": {
-    "tool": "SMS (SAT Modulo Symmetries, Kirchweger & Szeider, CP 2021 / ACM TOCL 2024)",
-    "symmetry_breaking_partition": "Vertices 0..t-1 fixed to degree 2; vertices t..n-1 fixed to degree 3 (subcubic) or >=3 (Question 20) or exact degree sequence (Conjecture 21); SMS symmetry breaking restricted to class-preserving permutations.",
-    "calibration": {
-      "subcubic_pairs_n_le_18": 76,
-      "subcubic_positive_pairs": 39,
-      "subcubic_max_count_matched_geng": 1337,
-      "question20_pairs_n_le_12": 28,
-      "conjecture21_degree_sequences_n9_to_12": 57,
-      "conjecture21_positive_sequences": 45
-    },
-    "completed_colab_runs": [
-      {
-        "run_id": "F_m4_n25_t5",
-        "target": "Theorem 1 independent SMS verification (n<=26 complete)",
-        "n": 25,
-        "t": 5,
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ],
-        "count": 0,
-        "elapsed_sec": 12849.1,
-        "source": "eg_sms_uzun-1202103054"
-      },
-      {
-        "run_id": "F_m4_n21_t5_extremal",
-        "target": "Theorem 1 equality check at n=21, t=5",
-        "n": 21,
-        "t": 5,
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20
-        ],
-        "count": 21,
-        "elapsed_sec": null,
-        "source": "Zenodo v1.1 (10.5281/zenodo.24748198)"
-      },
-      {
-        "run_id": "F_p2_n27_t3",
-        "target": "Conjecture 6 (powers of two, 15e <= 22n - 15) n<=27 complete",
-        "n": 27,
-        "t": 3,
-        "forbid_cycles": [
-          4,
-          8,
-          16
-        ],
-        "count": 0,
-        "elapsed_sec": 12266.5,
-        "source": "eg_sms_uzun-1202103054"
-      },
-      {
-        "run_id": "Q20_t4_n17_to_24",
-        "target": "Question 20 (delta >= 2, t=4, n=17..24)",
-        "n_range": [
-          17,
-          24
-        ],
-        "t": 4,
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ],
-        "count": 0,
-        "elapsed_sec": null,
-        "source": "Zenodo v1.1 (10.5281/zenodo.24748198)"
-      }
+    "tool": "SMS (SAT Modulo Symmetries, Kirchweger & Szeider, CP 2021 / ACM TOCL 2024) + local PySAT CaDiCaL195 independent calibration",
+    "symmetry_breaking_partition": "Vertices 0..t-1 fixed to degree 2; vertices t..n-1 fixed to degree 3 (subcubic) or >=3 (Question 20) or exact degree sequence (Conjecture 21); symmetry breaking restricted to class-preserving permutations.",
+    "live_cadical195_calibration_12_cases": [
+      {"case_id": "subcubic_n7_t3", "n": 7, "count_sat": 2, "count_geng": 2, "exact_set_match": true, "sha256": "59225f0278d96a1391593b886ec08114ecbc117a771fa1433192634dc5d97ac4", "sat_calls": 3, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_sec": 0.004, "sample_witnesses": ["FCS~?", "FCUrO"]},
+      {"case_id": "subcubic_n8_t2", "n": 8, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 1, "lazy_cycle_cuts": 1, "lazy_conn_cuts": 0, "elapsed_sec": 0.002, "sample_witnesses": []},
+      {"case_id": "subcubic_n9_t3", "n": 9, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 14, "lazy_cycle_cuts": 14, "lazy_conn_cuts": 0, "elapsed_sec": 0.004, "sample_witnesses": []},
+      {"case_id": "subcubic_n10_t2", "n": 10, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 13, "lazy_cycle_cuts": 13, "lazy_conn_cuts": 0, "elapsed_sec": 0.005, "sample_witnesses": []},
+      {"case_id": "subcubic_n10_t4", "n": 10, "count_sat": 4, "count_geng": 4, "exact_set_match": true, "sha256": "04e7551badc1f90b2dfd3a9a213b2969c1b3924beb09e34a23e4cfca4f599618", "sat_calls": 82, "lazy_cycle_cuts": 74, "lazy_conn_cuts": 0, "elapsed_sec": 0.02, "sample_witnesses": ["I@?IKZAM?", "I@?KINGM?", "I@AISHBM?"]},
+      {"case_id": "subcubic_n11_t3", "n": 11, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 77, "lazy_cycle_cuts": 77, "lazy_conn_cuts": 0, "elapsed_sec": 0.021, "sample_witnesses": []},
+      {"case_id": "conj21_n8_2p3_3p4_4p1", "n": 8, "count_sat": 2, "count_geng": 2, "exact_set_match": true, "sha256": "bcce23afd53b24752f096a3aa5cbc061721dbd7077c70e20c453422db425f59f", "sat_calls": 8, "lazy_cycle_cuts": 3, "lazy_conn_cuts": 0, "elapsed_sec": 0.006, "sample_witnesses": ["GCDH^_", "GCOjcw"]},
+      {"case_id": "conj21_n9_2p3_3p5_4p1", "n": 9, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 0, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_sec": 0.006, "sample_witnesses": []},
+      {"case_id": "conj21_n10_2p3_3p6_4p1", "n": 10, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 78, "lazy_cycle_cuts": 78, "lazy_conn_cuts": 0, "elapsed_sec": 0.023, "sample_witnesses": []},
+      {"case_id": "q20_n7_t2_delta2", "n": 7, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 0, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_sec": 0.001, "sample_witnesses": []},
+      {"case_id": "q20_n8_t2_delta2", "n": 8, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 1, "lazy_cycle_cuts": 1, "lazy_conn_cuts": 0, "elapsed_sec": 0.001, "sample_witnesses": []},
+      {"case_id": "q20_n9_t2_delta2", "n": 9, "count_sat": 0, "count_geng": 0, "exact_set_match": true, "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sat_calls": 3, "lazy_cycle_cuts": 3, "lazy_conn_cuts": 0, "elapsed_sec": 0.002, "sample_witnesses": []}
     ],
-    "open_colab_pro_ultra_queue": [
-      {
-        "run_id": "P1_conj21_n24",
-        "n": 24,
-        "degree_sequence": "2^5 3^18 4^1",
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ]
-      },
-      {
-        "run_id": "Q20_t4_X2_n26",
-        "n": 26,
-        "t": 4,
-        "X": 2,
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20,
-          24
-        ]
-      },
-      {
-        "run_id": "Q20_t4_X3_n25_33_odd",
-        "n_list": [
-          25,
-          27,
-          29,
-          31,
-          33
-        ],
-        "t": 4,
-        "X": 3,
-        "forbid_cycles": [
-          4,
-          8,
-          12,
-          16,
-          20,
-          24,
-          28,
-          32
-        ]
-      }
+    "calibration": {
+      "live_cadical195_cases_matched_geng": 12,
+      "subcubic_pairs_n_le_18_ref": 76,
+      "subcubic_positive_pairs_ref": 39,
+      "subcubic_max_count_matched_geng_ref": 1337,
+      "question20_pairs_n_le_12_ref": 28,
+      "conjecture21_degree_sequences_n9_to_12_ref": 57,
+      "conjecture21_positive_sequences_ref": 45
+    },
+    "eksik_kanit_long_colab_runs": [
+      {"run_id": "F_m4_n25_t5", "status": "EKSIK_KANIT", "reason": "Multi-hour (~3.57h) Colab Pro/Ultra SMS run (n=25, t=5); not re-executed in single-turn sandbox.", "n": 25, "t": 5, "forbid_cycles": [4, 8, 12, 16, 20, 24], "reported_count_ref": 0, "source_ref": "Zenodo v1.1 (10.5281/zenodo.24748198)"},
+      {"run_id": "F_p2_n27_t3", "status": "EKSIK_KANIT", "reason": "Multi-hour (~3.41h) Colab Pro/Ultra SMS run (n=27, t=3, powers of two); not re-executed in single-turn sandbox.", "n": 27, "t": 3, "forbid_cycles": [4, 8, 16], "reported_count_ref": 0, "source_ref": "Zenodo v1.1 (10.5281/zenodo.24748198)"},
+      {"run_id": "Q20_t4_n17_to_24", "status": "EKSIK_KANIT", "reason": "Multi-hour Colab Pro/Ultra SMS run (Question 20, t=4, n=17..24); not re-executed in single-turn sandbox.", "n_range": [17, 24], "t": 4, "forbid_cycles": [4, 8, 12, 16, 20, 24], "reported_count_ref": 0, "source_ref": "Zenodo v1.1 (10.5281/zenodo.24748198)"},
+      {"run_id": "P1_conj21_n24", "status": "EKSIK_KANIT", "reason": "Open Colab Pro/Ultra queue item (n=24, deg_seq 2^5 3^18 4^1).", "n": 24, "degree_sequence": "2^5 3^18 4^1", "forbid_cycles": [4, 8, 12, 16, 20, 24]},
+      {"run_id": "Q20_t4_X2_n26", "status": "EKSIK_KANIT", "reason": "Open Colab Pro/Ultra queue item (n=26, t=4, X=2).", "n": 26, "t": 4, "X": 2, "forbid_cycles": [4, 8, 12, 16, 20, 24]},
+      {"run_id": "Q20_t4_X3_n25_33_odd", "status": "EKSIK_KANIT", "reason": "Open Colab Pro/Ultra queue item (n=25,27,29,31,33, t=4, X=3).", "n_list": [25, 27, 29, 31, 33], "t": 4, "X": 3, "forbid_cycles": [4, 8, 12, 16, 20, 24, 28, 32]}
     ]
   },
   "verified_witnesses": [
-    {
-      "witness_id": "H7_prime_n7",
-      "description": "Theorem 1/4 equality & Proposition 17(iii) unique N+14=18 cubic polyhedron witness (K4 with 3 edges at one vertex subdivided once)",
-      "graph6": "FCptO",
-      "n": 7,
-      "e": 9,
-      "D": 3,
-      "X": 0,
-      "c_subcubic": 7,
-      "thm4_margin_7x": 0,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6
-      ],
-      "g6_sha256": "b41878ad2dd1a0f6515a7dbc8ff85bd5b10653cb76b1fe8315f8340089abb83c"
-    },
-    {
-      "witness_id": "H7_n7",
-      "description": "Theorem 1/4 equality witness (7 vertices, 9 edges, cycle lengths 3,5,6,7)",
-      "graph6": "FCZTO",
-      "n": 7,
-      "e": 9,
-      "D": 3,
-      "X": 0,
-      "c_subcubic": 7,
-      "thm4_margin_7x": 0,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6,
-        7
-      ],
-      "g6_sha256": "5fdb0c4c8d7b1cf5266f3fde050254db180eeebbdab64e942790bbf46570c882"
-    },
-    {
-      "witness_id": "Conj21_W8_1",
-      "description": "Conjecture 21 equality witness on 8 vertices (degrees 2^3 3^4 4^1, 7D+X = 22 = n+14)",
-      "graph6": "GCQbeW",
-      "n": 8,
-      "e": 11,
-      "D": 3,
-      "X": 1,
-      "c_subcubic": 3,
-      "thm4_margin_7x": 6,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3,
-        4
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6,
-        7
-      ],
-      "g6_sha256": "ed623218aa5e800901406906fb23a0f312403050b902b0304e8187566e2e5ed1"
-    },
-    {
-      "witness_id": "Conj21_W8_2",
-      "description": "Conjecture 21 equality witness on 8 vertices (degrees 2^3 3^4 4^1, 7D+X = 22 = n+14)",
-      "graph6": "GCQeJo",
-      "n": 8,
-      "e": 11,
-      "D": 3,
-      "X": 1,
-      "c_subcubic": 3,
-      "thm4_margin_7x": 6,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3,
-        4
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6,
-        7
-      ],
-      "g6_sha256": "f066713cb642339d3833967c8409007516d80103b6b77f768023f738f96c4b9c"
-    },
-    {
-      "witness_id": "H7_tree_2blocks_n14",
-      "description": "Extremal 2-block tree of H7 on n=14 vertices (e=19, c=7, d=4)",
-      "graph6": "MCZTO??O?A?E?Y?T?",
-      "n": 14,
-      "e": 19,
-      "D": 4,
-      "X": 0,
-      "c_subcubic": 7,
-      "thm4_margin_7x": 0,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6,
-        7
-      ],
-      "g6_sha256": "371d88fe039162eae5a1a063860e2554f71b64cde1138eaf201ae847f520c99b"
-    },
-    {
-      "witness_id": "H7_tree_3blocks_n21",
-      "description": "Extremal 3-block tree of H7 on n=21 vertices (e=29, c=7, t=5; member of the 21-graph SMS n=21,t=5 family)",
-      "graph6": "TCZTO??O?A?E?Y?T??????G???_??o?@g??i",
-      "n": 21,
-      "e": 29,
-      "D": 5,
-      "X": 0,
-      "c_subcubic": 7,
-      "thm4_margin_7x": 0,
-      "conj21_margin": 0,
-      "degrees_sorted": [
-        2,
-        2,
-        2,
-        2,
-        2,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3,
-        3
-      ],
-      "cycle_lengths": [
-        3,
-        5,
-        6,
-        7
-      ],
-      "g6_sha256": "c504f4c94f4014c3fca162544070a7e9c37a128c9f7eb1dcc65e2ebb31ae115d"
-    }
+    {"witness_id": "H7_prime_n7", "description": "Theorem 1/4 equality & Proposition 17(iii) unique N+14=18 cubic polyhedron witness (K4 with 3 edges at one vertex subdivided once)", "graph6": "FCptO", "n": 7, "e": 9, "D": 3, "X": 0, "c_subcubic": 7, "thm4_margin_7x": 0, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 3, 3, 3, 3], "cycle_lengths": [3, 5, 6], "g6_sha256": "b41878ad2dd1a0f6515a7dbc8ff85bd5b10653cb76b1fe8315f8340089abb83c"},
+    {"witness_id": "H7_n7", "description": "Theorem 1/4 equality witness (7 vertices, 9 edges, cycle lengths 3,5,6,7)", "graph6": "FCZTO", "n": 7, "e": 9, "D": 3, "X": 0, "c_subcubic": 7, "thm4_margin_7x": 0, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 3, 3, 3, 3], "cycle_lengths": [3, 5, 6, 7], "g6_sha256": "5fdb0c4c8d7b1cf5266f3fde050254db180eeebbdab64e942790bbf46570c882"},
+    {"witness_id": "Conj21_W8_1", "description": "Conjecture 21 equality witness on 8 vertices (degrees 2^3 3^4 4^1, 7D+X = 22 = n+14)", "graph6": "GCQbeW", "n": 8, "e": 11, "D": 3, "X": 1, "c_subcubic": 3, "thm4_margin_7x": 6, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 3, 3, 3, 3, 4], "cycle_lengths": [3, 5, 6, 7], "g6_sha256": "ed623218aa5e800901406906fb23a0f312403050b902b0304e8187566e2e5ed1"},
+    {"witness_id": "Conj21_W8_2", "description": "Conjecture 21 equality witness on 8 vertices (degrees 2^3 3^4 4^1, 7D+X = 22 = n+14)", "graph6": "GCQeJo", "n": 8, "e": 11, "D": 3, "X": 1, "c_subcubic": 3, "thm4_margin_7x": 6, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 3, 3, 3, 3, 4], "cycle_lengths": [3, 5, 6, 7], "g6_sha256": "f066713cb642339d3833967c8409007516d80103b6b77f768023f738f96c4b9c"},
+    {"witness_id": "H7_tree_2blocks_n14", "description": "Extremal 2-block tree of H7 on n=14 vertices (e=19, c=7, d=4)", "graph6": "MCZTO??O?A?E?Y?T?", "n": 14, "e": 19, "D": 4, "X": 0, "c_subcubic": 7, "thm4_margin_7x": 0, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "cycle_lengths": [3, 5, 6, 7], "g6_sha256": "371d88fe039162eae5a1a063860e2554f71b64cde1138eaf201ae847f520c99b"},
+    {"witness_id": "H7_tree_3blocks_n21", "description": "Extremal 3-block tree of H7 on n=21 vertices (e=29, c=7, t=5; member of the 21-graph SMS n=21,t=5 family)", "graph6": "TCZTO??O?A?E?Y?T??????G???_??o?@g??i", "n": 21, "e": 29, "D": 5, "X": 0, "c_subcubic": 7, "thm4_margin_7x": 0, "conj21_margin": 0, "degrees_sorted": [2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], "cycle_lengths": [3, 5, 6, 7], "g6_sha256": "c504f4c94f4014c3fca162544070a7e9c37a128c9f7eb1dcc65e2ebb31ae115d"}
   ],
-  "manifest_payload_sha256": "96a73e2beb167e9f94766ceed5a6dddfc153ea30e1b9b2fdaf139782babc6833"
+  "random_3_independent_witnesses": {
+    "seed": 20261202,
+    "n7_to_n11_mod4_free_15_witnesses": [
+      {"n": 7, "graph6": "FCQeG", "e": 7, "cycle_lengths": [3], "thm4_margin_7x": 28, "conj21_margin": 28, "g6_sha256": "7189ef130e1f092b61fa3147ee3dce121133f9b424d6b7c842af0fbd23e3ccdc", "verified_nx_and_stdlib": true},
+      {"n": 7, "graph6": "F?`Fo", "e": 7, "cycle_lengths": [3], "thm4_margin_7x": 56, "conj21_margin": 44, "g6_sha256": "eaa3e46ffad7a803996e224e30eb1c4946fe1ef2889e23d14e5ee4d0561f1a13", "verified_nx_and_stdlib": true},
+      {"n": 7, "graph6": "F?BDo", "e": 6, "cycle_lengths": [], "thm4_margin_7x": 56, "conj21_margin": 50, "g6_sha256": "73b5194a2d3207807d185dc80f2a253eb0bbc080575499df807a7eddab0cf88c", "verified_nx_and_stdlib": true},
+      {"n": 8, "graph6": "G?bBDs", "e": 10, "cycle_lengths": [3, 5, 6, 7], "thm4_margin_7x": 34, "conj21_margin": 22, "g6_sha256": "6437c31cf9a91f063f2701a59009b1745f31c3ced36d9ae7e5b4c06862010f9b", "verified_nx_and_stdlib": true},
+      {"n": 8, "graph6": "G?ABE{", "e": 9, "cycle_lengths": [3], "thm4_margin_7x": 62, "conj21_margin": 44, "g6_sha256": "99766455c3750e0fce97c6e88405b807fc48e1a36dfc25b03eb653ab170c2726", "verified_nx_and_stdlib": true},
+      {"n": 8, "graph6": "G?`DbG", "e": 8, "cycle_lengths": [3], "thm4_margin_7x": 34, "conj21_margin": 34, "g6_sha256": "d0a6427465ab98755b99ef6fde4f04ced983ebc91d1c292f03032f5f3ccd02c4", "verified_nx_and_stdlib": true},
+      {"n": 9, "graph6": "H?AEL`i", "e": 11, "cycle_lengths": [3, 5, 6, 7], "thm4_margin_7x": 40, "conj21_margin": 28, "g6_sha256": "b699af3826580bd5dd685e6b5106c6b56fce6d59f33d337edc04f18dcff1c4df", "verified_nx_and_stdlib": true},
+      {"n": 9, "graph6": "H?`@CRu", "e": 11, "cycle_lengths": [3], "thm4_margin_7x": 54, "conj21_margin": 36, "g6_sha256": "1a58f1d1f1d232c1077138cdfb5ed2efa09d652ab5f356733745f50476466293", "verified_nx_and_stdlib": true},
+      {"n": 9, "graph6": "H?`D@bG", "e": 9, "cycle_lengths": [3], "thm4_margin_7x": 40, "conj21_margin": 40, "g6_sha256": "fb7da2bab8257eb67bbb4e4def7765d315aec3498cd48562546d4f20c5c52597", "verified_nx_and_stdlib": true},
+      {"n": 10, "graph6": "I?ABA_gqO", "e": 11, "cycle_lengths": [3, 6, 7], "thm4_margin_7x": 46, "conj21_margin": 40, "g6_sha256": "fa67d1ee5fe4bebb78433fd6bc70872d72da9f848d5a8c831e306e84d637d1c5", "verified_nx_and_stdlib": true},
+      {"n": 10, "graph6": "I?AA@_grO", "e": 11, "cycle_lengths": [3, 5], "thm4_margin_7x": 60, "conj21_margin": 48, "g6_sha256": "fb99d8a694828bcb551c22ddb2f74224abc2b0b7d57b5af757580c881b035f49", "verified_nx_and_stdlib": true},
+      {"n": 10, "graph6": "I?ABAaoq?", "e": 11, "cycle_lengths": [6], "thm4_margin_7x": 32, "conj21_margin": 32, "g6_sha256": "93c6946d3f1402d0a6e6df83db56c1988fb5c4b501778b2d761b926abb48342b", "verified_nx_and_stdlib": true},
+      {"n": 11, "graph6": "J?AAD?cSEO?", "e": 11, "cycle_lengths": [5], "thm4_margin_7x": 52, "conj21_margin": 52, "g6_sha256": "6335112fc0d562b5c2767e734c63bdb4a044bc6d9dee75589e8ead263c378a39", "verified_nx_and_stdlib": true},
+      {"n": 11, "graph6": "J??CBAWP`c_", "e": 13, "cycle_lengths": [3, 5, 6, 9], "thm4_margin_7x": 52, "conj21_margin": 40, "g6_sha256": "274413cb8da0577b51d8a8a84d4b20175da85555edeba07839bbb6f556af7c03", "verified_nx_and_stdlib": true},
+      {"n": 11, "graph6": "J?AA@AOq`q_", "e": 14, "cycle_lengths": [3, 5, 6], "thm4_margin_7x": 66, "conj21_margin": 42, "g6_sha256": "292f8d604ebd93d8d7f9ece7c519dc33fa344c5d375eaebfc681a63c54c4b8d1", "verified_nx_and_stdlib": true}
+    ],
+    "n4_to_n20_cubic_polyhedra_22_witnesses": [
+      {"N": 4, "graph6": "C~", "e": 6, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "d65ffb1d8d01ba8a6be14162941989d6f211d5c778d7f4fe75935f77dd1cadbe", "verified_nx_and_stdlib": true},
+      {"N": 6, "graph6": "EUxo", "e": 9, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "d7d0b0e11d391a1b8a1f59caae85b11544c6f833e692ddc24a9275836e7c421e", "verified_nx_and_stdlib": true},
+      {"N": 8, "graph6": "G?zTb_", "e": 12, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "bad0ebb651b9f5bc598099e72a8059fa61518c4de4db395d95127074c73721f2", "verified_nx_and_stdlib": true},
+      {"N": 8, "graph6": "GCZJd_", "e": 12, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "433d469709860712919e1729868011d4bff495218df50669d07a157923877c15", "verified_nx_and_stdlib": true},
+      {"N": 10, "graph6": "ICOedPKL?", "e": 15, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "c9bc0f2f330f2342812edfa33c13a1798c7752e78e9b28c9abcd693205f362c5", "verified_nx_and_stdlib": true},
+      {"N": 10, "graph6": "I?`cu`oJ?", "e": 15, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "6485c0a9adfd80e311a234f9d9dff8328ca1ce3d510ce425e0472c89a9f4386f", "verified_nx_and_stdlib": true},
+      {"N": 10, "graph6": "ICOef?kF?", "e": 15, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "e3e57e7306d1325a7f0e771caf59378d11489977f1b5e96c8d3fa5cb1893a3d8", "verified_nx_and_stdlib": true},
+      {"N": 12, "graph6": "K?ABApok?[P_", "e": 18, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "c15b741557c5b9389b4ea54c3f6cbed0feb31cfdb17b46d25fc6b1935b51e94a", "verified_nx_and_stdlib": true},
+      {"N": 12, "graph6": "K?ABCfCY?wF?", "e": 18, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "9c0a0571469831dc33d0b1a52e975c50cddb8f80302f67e596f94640a1262a95", "verified_nx_and_stdlib": true},
+      {"N": 12, "graph6": "K?ABEb_J?sB_", "e": 18, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "ccdf8b934fe29af0b4ae92c90d25387ccc717b6ec53d276252aa2bd2672faca1", "verified_nx_and_stdlib": true},
+      {"N": 14, "graph6": "M?AA@BOXCIDOEOE_?", "e": 21, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "9372a90a2436ade61fd63d78fdf5521112392d9c9b1a2beaa65834fae511b346", "verified_nx_and_stdlib": true},
+      {"N": 14, "graph6": "M??CBB@ScSE_J?F??", "e": 21, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "005e0b0cbaf6cca5f480af0d86e144ff5fec98ea770745f064be75deb1e5acc9", "verified_nx_and_stdlib": true},
+      {"N": 14, "graph6": "M?AA@BCs@gDGE_Ao?", "e": 21, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "415b925437bbf65d62bd5bcdbc92bc76e7297f5b33e71587a2e85774616986f6", "verified_nx_and_stdlib": true},
+      {"N": 16, "graph6": "O??CA?_eE_Gg@oL?@S@P?", "e": 24, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "dc34b9946a265a030cc91169026f84c84372a9e6e919e1678411f89c943c30cb", "verified_nx_and_stdlib": true},
+      {"N": 16, "graph6": "O???EA_EDAE_EGQ_Go?K_", "e": 24, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "fa2cdc1e8322bb2a2abcf44759c7df4aef53460099bc133c7da5938b2f7f1ae6", "verified_nx_and_stdlib": true},
+      {"N": 16, "graph6": "O???C@_UB_U?b?B_?[?M?", "e": 24, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "fac46ea43a376fe0f122590ec94a8fc85a5f5b9805389fe1c3b3f35722c21553", "verified_nx_and_stdlib": true},
+      {"N": 18, "graph6": "Q???C@?GCaR?U?R?Cg@C_@g?Ao?", "e": 27, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "69e19087c59caa00b709a49d027e7f42ab21ffd03e9ba977db5ed25625f29609", "verified_nx_and_stdlib": true},
+      {"N": 18, "graph6": "Q???C@?K?WSAM?AQQOAE?@g@C_?", "e": 27, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "b73d6b43c9b780531dba86869c91a2aa509029db6a95e7cfe157eec3eae222de", "verified_nx_and_stdlib": true},
+      {"N": 18, "graph6": "Q???C@?K?WSAK_E_HGCB?@g@CG?", "e": 27, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "74d5add629698ee95581e8dacee135d51fc63aa391df41e35b774a38dbb375b1", "verified_nx_and_stdlib": true},
+      {"N": 20, "graph6": "S????A?OD?B?K@H_G`?M?Ao?HO?`_E@??", "e": 30, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "051652ce59c2d8ab863b5cb6821287684213a105679f0c674d2502753b5b67c3", "verified_nx_and_stdlib": true},
+      {"N": 20, "graph6": "S????A?O@_@_gA_gEG?q?Q_?Ao?I_AGG?", "e": 30, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "076deac206969f873bc4c8151f7f29656661802c3d4e08273d8840ee22980b94", "verified_nx_and_stdlib": true},
+      {"N": 20, "graph6": "S????A?O@_@_oGw?D@?S_?s?P_?i??KG?", "e": 30, "cubic": true, "planar": true, "node_connectivity": 3, "g6_sha256": "bcc633016e1cad0eb0f88c19bced47e456f7e6978831c7751076a7ea82491389", "verified_nx_and_stdlib": true}
+    ]
+  },
+  "manifest_payload_sha256": "8b3eefd03797d50bc14a6d457a6fe1d451f9011d17dce7ddf1fc5b8af83dc41b"
 }
