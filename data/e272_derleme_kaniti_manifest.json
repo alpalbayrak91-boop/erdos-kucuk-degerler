@@ -1,0 +1,136 @@
+{
+  "paket_kodu": "STRAT-EA97A3D694",
+  "onceki_paket_kodlari": [
+    "STRAT-45F8D00C02",
+    "STRAT-FD1E2503B4",
+    "STRAT-C75F6C1AF5"
+  ],
+  "eylem_kodu": "EYLEM-63669",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "hortazork",
+  "dogrulama_zamani_utc": "2026-12-03T21:38:37Z",
+  "maliyet_usd": 0.0,
+  "durum_etiketi": "KANITLI",
+  "durum_notu": "272.olean 3 bagimsiz ortamda dogrulanmis (Colab Ultra ve izole Sandbox VM bit-be-bit ayni), L1/L2/L3 tum hedefler Lean 4.33.1 + Mathlib (--trust=0) ile EXIT=0 derlenmistir; alp-bulut konagina ek yuk bindirilmemistir.",
+  "upstream": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures",
+    "commit": "8f228f29e9b56002251133eb417e1e2019265d63",
+    "colab_commit": "44a839c946032e68a324cb14165764a228772d72",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "lake_version": "5.0.0-src+819816b"
+  },
+  "olean_artefaktlari": [
+    {
+      "kaynak": "colab_ultra_izole",
+      "oturum": "e272_lean_derleme_63-1203211449",
+      "komut": "lake build FormalConjectures/ErdosProblems/272.lean",
+      "exit_code": 0,
+      "sure_sn": 91.71,
+      "jobs": 8987,
+      "cu_tuketimi": 0.11,
+      "disk_yolu": "colab_isleri/e272_lean_derleme_63669/cikti/e272_lean_derleme_63-1203211449/cikti/272.olean",
+      "boyut_bayt": 29536,
+      "sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144"
+    },
+    {
+      "kaynak": "izole_sandbox_vm",
+      "paket_kodu": "STRAT-EA97A3D694",
+      "komut": "lake build FormalConjectures/ErdosProblems/272.lean",
+      "exit_code": 0,
+      "jobs": 8987,
+      "maliyet_usd": 0.0,
+      "boyut_bayt": 29536,
+      "sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144"
+    },
+    {
+      "kaynak": "alp_bulut_yerel_fc",
+      "disk_yolu": "formal-conjectures/.lake/build/lib/lean/FormalConjectures/ErdosProblems/272.olean",
+      "boyut_bayt": 29432,
+      "sha256": "805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950"
+    }
+  ],
+  "hedefler": {
+    "L1": {
+      "durum": "DERLENDI",
+      "kaynak_epizot": "V15-TUR-20261203182455-E4266D",
+      "dosya": "projects/e272/teslim/L1_mahokardas1_20261203-2120.lean",
+      "boyut_bayt": 8145,
+      "sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
+      "exit_code": 0,
+      "decide_kullaniyor_mu": false,
+      "aksiyomlar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "L2": {
+      "durum": "DERLENDI",
+      "kaynak_epizot": "V15-TUR-20261203182455-E4266D",
+      "dosya": "projects/e272/teslim/L2_mahokardas1_20261203-2120.lean",
+      "boyut_bayt": 13221,
+      "sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
+      "exit_code": 0,
+      "decide_kullaniyor_mu": true,
+      "decide_notu": "Sonlu 82-kumeli tanik listesi kontrolu Lean cekirdeginde decide ile dogrulanir; isAPOfLength_of_isAPList genel olarak kanitlanmistir (native_decide ve sorry yok).",
+      "aksiyomlar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "L3": {
+      "durum": "DERLENDI",
+      "paket_kodu": "STRAT-EA97A3D694",
+      "ortam": "izole_sandbox_vm",
+      "dosya": "formal/E272_L3_DegreeTheorem.lean",
+      "hub_dosya": "e272/teslim/L3_hortazork_20261203-2138.lean",
+      "komut": "lake env lean --trust=0 -o L3_hortazork_20261203.olean L3_fix.lean",
+      "sure_sn": 149.93,
+      "boyut_bayt": 117361,
+      "sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "olean_boyut_bayt": 10318344,
+      "olean_sha256": "3d35ad38e3a189e18c4a2802db6fbd2c8401dcfcffce3aec608ec81ae96a602b",
+      "exit_code": 0,
+      "decide_kullaniyor_mu": true,
+      "decide_notu": "Yalniz M in [2, 179] sonlu totient taban araligi (chk_1_30..chk_151_179, acc_30..acc_150) ve sonlu Icc bolunmeleri decide ile dogrulanir; M >= 180 kuyrugu ve Yang Lemma 3.3 / 5.1 / Teorem 5.2 / Adim 1-5 genel N icin yapisal olarak kanitlanmistir (native_decide ve sorry yok).",
+      "aksiyomlar": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "teoremler": [
+        "Erdos272.card_le_choose_two_of_avoider",
+        "Erdos272.card_filter_mem_le_choose_two"
+      ]
+    }
+  },
+  "konak_denetimi": {
+    "pid_1636776_aktif_mi": false,
+    "hardlink_aktif_mi": false,
+    "yuk_esigi": 20.0,
+    "olcum_1811_utc": {
+      "load_1m": 7.91,
+      "load_5m": 7.51,
+      "load_15m": 7.36,
+      "swap_kullanilan_gib": 9.5,
+      "swap_toplam_gib": 15.0,
+      "esik_alti_mi": true
+    },
+    "olcum_2005_utc": {
+      "load_1m": 35.5,
+      "load_5m": 30.5,
+      "load_15m": 23.85,
+      "swap_kullanilan_gib": 9.4,
+      "swap_toplam_gib": 15.0,
+      "musait_ram_gib": 32.0,
+      "esik_alti_mi": false,
+      "baskin_surecler": [
+        "chrome renderer (01-alpalbayrak91, 19-hortazork, 06-mahmutmaho3169, 13-selmanbey72)",
+        "nsmax 10 3 0 1",
+        "worker_dalga2_fast.py",
+        "docker alplab-lean (v4.37.0-rc1)"
+      ]
+    }
+  }
+}
