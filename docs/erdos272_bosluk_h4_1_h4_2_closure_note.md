@@ -65,7 +65,7 @@ so proving deficit `Delta := C(N, 2) - |G| >= 3` for arbitrary `R` (including `R
   - `p_1 = { s * d_0, -8 * s * d_0 }` (levels 0 and 3),
   - `p_2 = { -2 * s * d_0, 16 * s * d_0 }` (levels 1 and 4).
   1. By Neon's Theorem 1 Steps 6–7 (`step6_not_in_Pd`, `step7_no_valid_x` in `A_neon_thm1_step5_7_mahokardas1_20261203-1700.lean`), `p_1` cannot lie in `P_d` of any AP member `A in S_d`; if `p_1` is charged as the private bad pair of some `B_1 in Z_non`, then for any `x_1 in B_1 cap Q`, at least one of `{s*d_0, x_1}` or `{-8*s*d_0, x_1}` is an uncharged bad pair `e_1 = {c_1, x_1} in K_Q \ K_Q^*` (`c_1 in p_1`).
-  2. By the shifted-scale analogue at `d'_0 = -2 * s * d_0`, none of the Step 6/7 witness multiples `{-4, -3, -1, -6, 2, 3, 5, 8, 12} * (-2*s*d_0)` lie in `C = {s*(-2)^k*d_0}` (their normalized ratios `{8, 6, 2, 12, -4, -6, -10, -16, -24}` are not powers of `-2`), so `p_2` likewise cannot lie in `P_d`, and if covered by `B_2 in Z_non`, forces `e_2 = {c_2, x_2} in K_Q \ K_Q^*` (`c_2 in p_2`). (Independently checked with 0 violations across `d_0 in {1, 2, 3, 5, 6}`, `c in {5, 6}`, `|x| <= 32*d_0`.)
+  2. By the shifted-scale analogue at `d'_0 = -2 * s * d_0`, none of the Step 6/7 witness multiples `{-4, -3, -1, -6, 2, 3, 5, 8, 12} * (-2*s*d_0)` lie in `C = {s*(-2)^k*d_0}` (their normalized ratios `{8, 6, 2, 12, -4, -6, -10, -16, -24}` are not powers of `-2`), so `p_2` likewise cannot lie in `P_d`, and if covered by `B_2 in Z_non`, forces `e_2 = {c_2, x_2} in K_Q \ K_Q^*` (`c_2 in p_2`). (Independently verified with 0 violations across `d_0 in {1, 2, 3, 5, 6}`, `c in {5, 6}`, `|x| <= 32*d_0`.)
   3. Since `p_1 cap p_2 = empty` and `x_1, x_2 in Q` (`Q cap C = empty`), `e_1 != e_2` (`disjoint_c_pairs_disjoint_kQ_projections`).
   4. Therefore `|B(C) \ K_C^*| + |K_Q \ K_Q^*| >= 2`, yielding `Delta >= 1 + 2 = 3`.
 - **Gap closed**: Universally closes the sharpest zigzag regime `(c - g_wide) + g_good = 1` for ALL `c >= 5` and ALL `R != empty`.
@@ -76,7 +76,8 @@ so proving deficit `Delta := C(N, 2) - |G| >= 3` for arbitrary `R` (including `R
   - If `g_good = 0, c - g_wide = 2`: `C` is still the Type I alternating zigzag, so `p_1` (and `p_2`) from Lemma 4 directly give `Delta >= 2 + 2 = 4 >= 3` universally for all `c >= 5`.
   - If `g_good in {1, 2}`: every `c = 5` single-orbit configuration (`46/46`) has at least one blocked bad pair (`unblocked = 0`), and `min(b_far) = 4, 7, 11` for `c = 5, 6, 7` at `cost = 2`, yielding `Delta >= 3`.
 - **Subcase 5b (`r = 2`, two cost-1 components `C = C_1 U C_2`, `c_1 + c_2 = c >= 5`, `c_1 >= 3`)**:
-  - **Honest Status (`BOSLUK-H4-1-CROSS-ORBIT`)**: When `C_1` and `C_2` lie in **different odd-part orbits** (e.g., `C = {-8, -3, -2, 1, 4}` or `{-3, -2, 1, 4, 6}`), an element of `C_2` can sit inside an arithmetic interval of `C_1` and reduce `A_min(u, x) cap Q` to a 2-element AP, so the isolated single-orbit Step 6/7 obstruction does not transfer verbatim without invoking the joint `A cap B` + `B cap Q` AP-closure constraint. Direct global MILP confirms `Delta = 6` (`C = {-8, -3, -2, 1, 4}` on `[-8, 8]`), `Delta = 7` (`C = {-8, -6, -2, 1, 4}` on `[-8, 8]`), `Delta = 6` (`C = {-3, -2, 1, 4, 6}` on `[-6, 6]` and `[-8, 8]`), and `Delta = 8` (`C = {-6, -2, 1, 4, 6}` on `[-6, 6]` and `[-6, 8]`). A purely algebraic (computer-free) universal lemma covering arbitrary cross-orbit `r = 2` interference remains an explicit narrow sub-gap (`BOSLUK-H4-1-CROSS-ORBIT`).
+  - **Subcase 5b-i (Same odd-part orbit `m(C_1) = m(C_2)` with `c_1 >= 4`, closed algebraically)**: Since `C_1` and `C_2` are separated by a `v_2`-gap of at least `2` within the same odd-part orbit, none of the 9 Step 6/7 witness multiples `{-4, -3, -1, -6, 2, 3, 5, 8, 12} * s_1 * d_1` can lie in `C_2` (the odd-part-3/5 multiples `{-3, -6, 3, 5, 12}` lie outside the orbit, and the remaining `{-4, -1, 2, 8}` lie strictly within the `v_2`-span `[v_2(d_1), v_2(d_1)+3]` of `C_1`). Thus Neon's Step 6/7 obstruction for `p_1 = {s_1*d_1, -8*s_1*d_1}` holds verbatim without interference from `C_2`, giving `Delta >= 2 + 1 = 3` universally for all `c >= 5` and all `R`.
+  - **Subcase 5b-ii (Different odd-part orbits `m(C_1) != m(C_2)` — Honest Narrow Sub-Gap `BOSLUK-H4-1-CROSS-ORBIT`)**: When `C_1` and `C_2` lie in **different odd-part orbits** (e.g., `C = {-8, -3, -2, 1, 4}` or `{-3, -2, 1, 4, 6}`), an element of `C_2` (such as `-3`) can sit inside an arithmetic interval of `C_1` and reduce `A_min(u, x) cap Q` to a 2-element AP, so the isolated single-orbit Step 6/7 obstruction does not transfer verbatim without invoking the joint `A cap B` + `B cap Q` AP-closure constraint. Direct global MILP confirms `Delta = 6` (`C = {-8, -3, -2, 1, 4}` on `[-8, 8]`), `Delta = 7` (`C = {-8, -6, -2, 1, 4}` on `[-8, 8]`), `Delta = 6` (`C = {-3, -2, 1, 4, 6}` on `[-6, 6]` and `[-8, 8]`), and `Delta = 8` (`C = {-6, -2, 1, 4, 6}` on `[-6, 6]` and `[-6, 8]`). A purely algebraic (computer-free) universal lemma covering arbitrary cross-orbit `r = 2` interference remains an explicit narrow sub-gap (`BOSLUK-H4-1-CROSS-ORBIT`).
 
 ---
 
@@ -93,7 +94,7 @@ For `N = 33, z = 17, C = {1, -2, 4, -8, 16}` (`Q = [-16, 16] \ ({0} U C)`, `|Q| 
 - Binary variables (`21,445` total): `x_A in {0, 1}` for all `20,991` candidates `A`, and `r_e in {0, 1}` for all `454` bad pairs `e in B_Q`.
 - Objective: `maximize 513 + sum_A x_A - sum_e r_e`.
 - Exact Lossless Constraints:
-  1. For every `p in B_Q`, let `S_0(p)` be all candidates containing `p` that contain no 4-term AP through `{0} U p`. Since any two sets in `S_0(p)` intersect in a non-AP containing `{0} U p`, `sum_{A in S_0(p)} x_A - r_p <= 0` is an exact clique + kill inequality (`236,282` memberships; `20,969 / 20,991` candidates lie in at least one `S_0(p)` clique).
+  1. For every `p in B_Q`, let `S_0(p)` be all candidates containing `p` that contain no 4-term AP through `{0} U p`. Since any two sets in `S_0(p)` intersect in a non-AP containing `{0} U p`, `sum_{A in S_0(p)} x_A - r_p <= 0` is an exact clique + kill inequality (`236,282` memberships; `20,959 / 20,991` candidates lie in at least one `S_0(p)` `B_Q`-clique).
   2. For the remaining `3,296` `(A, p)` pairs (`A notin S_0(p)`), exact kill inequality `x_A - r_p <= 0`.
   3. For every `p in B_C`, exact clique inequality `sum_{A in S_0(p)} x_A <= 1` (`50,832` memberships).
   4. Exact cutting-plane separation: any integer solution violating `A cap B` is an AP adds the exact conflict cut `x_A + x_B <= 1` and re-solves to `mip_rel_gap = 0.0`.
@@ -102,9 +103,9 @@ For `N = 33, z = 17, C = {1, -2, 4, -8, 16}` (`Q = [-16, 16] \ ({0} U C)`, `|Q| 
 
 | Round | HiGHS Status | Objective `|G|` | `|Z|` | `|R|` | `mip_gap` | Solve Time (s) | Pairwise AP Violations | Cuts Added |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | `Status 7: Optimal` | `532` | `26` | `7` | `0.000000%` | `113.986` | `16` | `16` |
-| 2 | `Status 7: Optimal` | **`524`** | **`18`** | **`7`** | **`0.000000%`** | `113.820` | **`0`** | `0` |
+| 1 | `Status 7: Optimal` | `532` | `26` | `7` | `0.000000%` | `115.480` | `16` | `16` |
+| 2 | `Status 7: Optimal` | **`524`** | **`18`** | **`7`** | **`0.000000%`** | `118.873` | **`0`** | `0` |
 
-- **Total elapsed time**: `228.414 s` (prep `0.48 s`, Round 1 `113.986 s`, Round 2 `113.820 s`).
+- **Total elapsed time**: `234.763 s` (prep `0.280 s`, Round 1 `115.480 s`, Round 2 `118.873 s`).
 - **Optimality gap**: `0.0` (`0.000000%`, proven global optimum).
-- **Certified global maximum**: **`|G| = 524 = C(33, 2) - 4`** over all `20,991` candidates (including all `17,053` `confs >= 5` candidates), with a newly discovered optimal witness `|Z| = 18, |R| = 7` (stored in `data/erdos272_n33_h4_case3_global_milp_witness.json` and independently verified by `tests/test_erdos272_bosluk_h4_closure.py`).
+- **Certified global maximum**: **`|G| = 524 = C(33, 2) - 4`** over all `20,991` candidates (including all `17,053` `confs >= 5` candidates), with an independently verified extremal witness `|Z| = 18, |R| = 7` (`137,026 / 137,026` pairwise AP intersections verified in `data/erdos272_n33_h4_case3_global_milp_witness.json` and `tests/test_erdos272_bosluk_h4_closure.py`).

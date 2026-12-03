@@ -29,7 +29,7 @@
     "milp_binary_variables": 21445,
     "milp_base_constraints": 3760,
     "milp_base_nonzeros": 294160,
-    "s0_clique_covered_candidates": 20969,
+    "s0_bq_clique_covered_candidates": 20959,
     "cutting_plane_rounds": [
       {
         "round": 1,
@@ -38,7 +38,7 @@
         "Z_size": 26,
         "R_size": 7,
         "mip_gap": 0.0,
-        "solve_time_s": 113.986,
+        "solve_time_s": 115.48,
         "pairwise_ap_violations": 16,
         "cuts_added": 16
       },
@@ -49,16 +49,18 @@
         "Z_size": 18,
         "R_size": 7,
         "mip_gap": 0.0,
-        "solve_time_s": 113.82,
+        "solve_time_s": 118.873,
         "pairwise_ap_violations": 0,
         "cuts_added": 0
       }
     ],
     "total_cuts": 16,
-    "total_elapsed_s": 228.414,
+    "prep_time_s": 0.28,
+    "total_elapsed_s": 234.763,
     "certified_global_max_G": 524,
     "certified_min_deficit": 4,
     "certified_optimality_gap": 0.0,
+    "full_family_pairwise_ap_checks": 137026,
     "witness_Z_translated": [
       [-16, -8, -4, 0],
       [-16, -8, 0, 8],
@@ -95,7 +97,7 @@
       "Lemma 2: Odd-Part Orbit & Dyadic-Block Decomposition ((c_j-g_j)+g_good(C_j) >= 1, Type I zigzag / Type II symmetric even pair classification)",
       "Lemma 3: Subcase r >= 3 or (c-g_wide)+g_good >= 3 => Delta >= 3 (closed unconditionally)",
       "Lemma 4: Subcase (c-g_wide)+g_good = 1, c >= 5, arbitrary R => disjoint far pairs p1={s*d0,-8*s*d0} & p2={-2*s*d0,16*s*d0} yield Delta >= 1 + 2 = 3 (closed universally)",
-      "Lemma 5: Subcase (c-g_wide)+g_good = 2, c >= 5, arbitrary R => Subcase 5a (r=1) closed for g_good=0 universally and 46/46 c=5 single-orbit configs; Subcase 5b (r=2 cross-orbit interference) computationally verified Delta >= 6 on extremal configs and flagged honestly as narrow sub-gap BOSLUK-H4-1-CROSS-ORBIT"
+      "Lemma 5: Subcase (c-g_wide)+g_good = 2, c >= 5, arbitrary R => Subcase 5a (r=1) closed for g_good=0 universally and 46/46 c=5 single-orbit configs; Subcase 5b-i (same-orbit r=2, c1>=4) closed algebraically; Subcase 5b-ii (cross-orbit r=2 interference) computationally verified Delta >= 6 on extremal configs and flagged honestly as narrow sub-gap BOSLUK-H4-1-CROSS-ORBIT"
     ],
     "p2_shifted_scale_step6_7_violations": 0,
     "single_orbit_c5_cost2_unblocked": 0,
