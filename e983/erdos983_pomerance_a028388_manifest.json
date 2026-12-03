@@ -1,0 +1,139 @@
+{
+  "certificate_sha256": "dd9c4abd73cef8afc561afeb09c6ceb9158b9d93ab27133e4a85e67796efe3f8",
+  "payload": {
+    "all_parity_100_percent": true,
+    "artifacts": [
+      {
+        "bytes": 3091,
+        "path": "e983/POMERANCE_A028388.md",
+        "sha256": "d47f2b35b9787074d402fd48f1ec2ec337ca69caa48b9cd73a0878e33b328604"
+      },
+      {
+        "bytes": 10073,
+        "path": "formal/Erdos983PomeranceA028388Soundness.lean",
+        "sha256": "ad798cf6925bfac1c645fd28a1c5aff5c00fb05030d05d79f8c002212c3cc6e3"
+      },
+      {
+        "bytes": 16083,
+        "path": "tests/test_erdos983_pomerance_a028388_audit.py",
+        "sha256": "5eaa7dc8e18dd6fb06e2fca523a8adf6ba7cf031762ae2abeca88e218c7b13a5"
+      },
+      {
+        "bytes": 26865,
+        "path": "tools/erdos983_pomerance_a028388_audit.py",
+        "sha256": "1bce1f52532fced3d564a1cec1e23d5d2e9b914350c8c9077b887aa7ab3c7886"
+      }
+    ],
+    "lexical_guard_zero_chr36": {
+      "violations": {},
+      "zero_chr36_pass": true
+    },
+    "oeis_local_2026_01_match": true,
+    "oeis_matched_terms_count": 24,
+    "oeis_sequence": "A028388",
+    "package": "erdos-kucuk-degerler",
+    "primary_sources": {
+      "erdos_1970_pdf": "https://www.renyi.hu/~p_erdos/1970-20.pdf",
+      "erdos_983": "https://www.erdosproblems.com/983",
+      "erdos_problem_a_day_983": "https://erdosproblemaday.com/problem/983",
+      "formal_conjectures_983": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/983.lean",
+      "oeis_a028388": "https://oeis.org/A028388",
+      "pomerance_1979_pdf": "https://math.dartmouth.edu/~carlp/PDF/paper19.pdf"
+    },
+    "problem": "Erdos Problem #983",
+    "schema_version": "1.0.0",
+    "summary_table": [
+      {
+        "N": 3,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": true,
+        "f_exact": 5,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 9,
+        "isqrt_n": 4,
+        "n": 24,
+        "p_N": 5,
+        "pi_isqrt_n": 2,
+        "pi_n": 9,
+        "two_pi_n_minus_f": 13,
+        "witness_size": 10
+      },
+      {
+        "N": 5,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": true,
+        "f_exact": 9,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 30,
+        "isqrt_n": 10,
+        "n": 120,
+        "p_N": 11,
+        "pi_isqrt_n": 4,
+        "pi_n": 30,
+        "two_pi_n_minus_f": 51,
+        "witness_size": 31
+      },
+      {
+        "N": 7,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": true,
+        "f_exact": 13,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 61,
+        "isqrt_n": 16,
+        "n": 288,
+        "p_N": 17,
+        "pi_isqrt_n": 6,
+        "pi_n": 61,
+        "two_pi_n_minus_f": 109,
+        "witness_size": 62
+      },
+      {
+        "N": 10,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": false,
+        "f_exact": 19,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 146,
+        "isqrt_n": 28,
+        "n": 840,
+        "p_N": 29,
+        "pi_isqrt_n": 9,
+        "pi_n": 146,
+        "two_pi_n_minus_f": 273,
+        "witness_size": 147
+      },
+      {
+        "N": 12,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": false,
+        "f_exact": 23,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 219,
+        "isqrt_n": 36,
+        "n": 1368,
+        "p_N": 37,
+        "pi_isqrt_n": 11,
+        "pi_n": 219,
+        "two_pi_n_minus_f": 415,
+        "witness_size": 220
+      },
+      {
+        "N": 13,
+        "erdos_straus_gap_2pi_sqrt_minus_f": -1,
+        "exhaustive_verified": false,
+        "f_exact": 25,
+        "gf2_full_nullity": 1,
+        "gf2_full_rank": 263,
+        "isqrt_n": 40,
+        "n": 1680,
+        "p_N": 41,
+        "pi_isqrt_n": 12,
+        "pi_n": 263,
+        "two_pi_n_minus_f": 501,
+        "witness_size": 264
+      }
+    ],
+    "task_id": "FLEX-202611300254-7DF0B4"
+  }
+}
