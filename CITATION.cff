@@ -1,21 +1,31 @@
 cff-version: 1.2.0
-message: "If you use these values, witnesses, or scripts, please cite them as below."
-title: "Small values of Erdős problems (#585, #600, #642, #643, #934, #983) and A032766/A380408/A400028 Lean 4 audit: data and scripts"
+message: "If you use these values, witnesses, Lean 4 formalizations, or scripts, please cite this repository and the canonical ORCID-linked Zenodo records."
+title: "Small values of Erdős problems (#272, #585, #600, #642, #643, #934, #983) and A032766/A380408/A400028/A400041 Lean 4 audit: data, solvers, and proofs"
 type: software
 authors:
   - family-names: Albayrak
     given-names: Alp
     orcid: "https://orcid.org/0009-0008-9737-4477"
+    affiliation: "Independent researcher, Istanbul, Turkiye"
 version: "1.1.0"
-date-released: "2026-12-02"
+date-released: "2026-12-04"
 license: MIT
 repository-code: "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler"
-url: "https://doi.org/10.5281/zenodo.24457110"
-doi: "10.5281/zenodo.24457110"
+url: "https://doi.org/10.5281/zenodo.24729216"
+doi: "10.5281/zenodo.24729216"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24457110"
-    description: "Zenodo DOI for dataset and solver suite release."
+    value: "10.5281/zenodo.24729216"
+    description: "Canonical Zenodo v1.1.0 release for dataset, solvers, and Lean 4 proofs (supersedes 10.5281/zenodo.24457110)."
+  - type: doi
+    value: "10.5281/zenodo.24753308"
+    description: "Zenodo preprint v1.0 for Erdos Problem #600 exact value e(19,10) = 129 (CaDiCaL + DRAT)."
+  - type: doi
+    value: "10.5281/zenodo.24780738"
+    description: "Zenodo preprint v1.0 for Erdos Problem #272 exact value t(13) = 82 and degree theorem."
+  - type: doi
+    value: "10.5281/zenodo.24806973"
+    description: "Zenodo preprint v1.3 for graphs without cycles of length divisible by four (7|E| <= 10|V| - 7)."
   - type: doi
     value: "10.5281/zenodo.24736092"
     description: "Zenodo preprint v1.1 for Erdos Problem 585 (T(m) theorem and small values a(1..14))."
@@ -25,6 +35,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24734930"
     description: "Zenodo preprint v1.1 for Zarankiewicz 23x24 weight-234 exclusion."
+  - type: url
+    value: "https://oeis.org/A400028"
+    description: "Published OEIS sequence A400028."
+  - type: url
+    value: "https://oeis.org/A400041"
+    description: "Published OEIS sequence A400041."
 keywords:
   - Erdős problems
   - Ruzsa–Szemerédi problem
@@ -35,7 +51,32 @@ keywords:
   - Lean 4
   - integer sequences
   - oeis-a400028
+  - oeis-a400041
 references:
+  - type: article
+    title: "The value e(19,10) = 129 in Erdős Problem #600"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24753308"
+    year: 2026
+  - type: article
+    title: "The value t(13) = 82 in Erdős Problem #272 and families with no common element"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24780738"
+    year: 2026
+  - type: article
+    title: "Graphs without cycles of length divisible by four are far from cubic"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24806973"
+    year: 2026
   - type: article
     title: "Small Values and Explicit Constructions for Erdos Problem 585 (v1.1)"
     authors:
