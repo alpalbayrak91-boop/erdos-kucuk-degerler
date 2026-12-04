@@ -1,0 +1,85 @@
+{
+  "paket_kodu": "STRAT-36D08FE704",
+  "eylem_kodu": "EYLEM-62571",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "mahokardas1",
+  "currency": "USD",
+  "modal_cost_usd": 0.0,
+  "execution_backend": "isolated_sandbox_vm_ortools_cpsat_2vcpu_modal_token_absent",
+  "bosluk_status_matrix": {
+    "BOSLUK_1": "KANITLANDI (evrensel, STRAT-FBB6C30E83 / STRAT-553498AA25 / STRAT-350ABD237D)",
+    "BOSLUK_2": "KANITLANDI (evrensel, STRAT-69AE77F028 / STRAT-350ABD237D)",
+    "BOSLUK_3A_endpoint_x_small_my_AP": "KANITLANDI (evrensel, STRAT-350ABD237D)",
+    "BOSLUK_3A_interior_x_small_my_AP": "KANITLANDI (evrensel, YENI: STRAT-36D08FE704, 7/7 Pure-Init Lean 4 teoremi, decide yok)",
+    "BOSLUK_3A_curved_core_bad_pair": "KANITLANDI (evrensel, YENI: STRAT-36D08FE704, her egri/AP uye cekirdekte >=1 x-kotu cift uretir)",
+    "BOSLUK_3_general_N": "ACIK (kalan: 2*m_y+4 > N buyuk m_y, coklu egri cakisma, Q_0 notin F_y Alt-Rejim 3B)"
+  },
+  "interior_x_curved_plus_ap_small_my_cpsat_n6_14": {
+    "n_range": [6, 14],
+    "max_Z_minus_core_protected_Kx": 0,
+    "counterexamples": 0
+  },
+  "branch_3a_general_target_exact_cpsat_n13_15": {
+    "target_inequality": "|F_y| + |Z_x^*| <= 1 + m_y + |K_x U Q_{F_y}|",
+    "scope": "Q_0 = [N]\\{x} in F_y, F_x != empty, |F_y| >= 2, all x in [1..floor(N/2)], all y != x, all m_y, both AP and curved Z_x^*",
+    "total_cases": 274,
+    "total_optimal_cases": 274,
+    "max_violation_overall": 0,
+    "per_n": [
+      {
+        "N": 13,
+        "cases": 78,
+        "optimal_cases": 78,
+        "max_violation": 0,
+        "best": [1, 2, 0, "OPTIMAL"],
+        "wall_s": 8.766,
+        "interior_tight_witnesses": [
+          {
+            "N": 13, "x": 2, "y": 3, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13], [2,3], [2,4,11], [3,4,5,6,7,8,9,10,11,12,13]]
+          },
+          {
+            "N": 13, "x": 2, "y": 4, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13], [2,4], [2,5,7], [3,4,5,6,7,8,9,10,11,12,13]]
+          }
+        ]
+      },
+      {
+        "N": 14,
+        "cases": 91,
+        "optimal_cases": 91,
+        "max_violation": 0,
+        "best": [1, 2, 0, "OPTIMAL"],
+        "wall_s": 15.107,
+        "interior_tight_witnesses": [
+          {
+            "N": 14, "x": 2, "y": 3, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13,14], [2,3], [2,4,14], [3,4,5,6,7,8,9,10,11,12,13,14]]
+          },
+          {
+            "N": 14, "x": 2, "y": 4, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13,14], [2,4], [2,8,9], [3,4,5,6,7,8,9,10,11,12,13,14]]
+          }
+        ]
+      },
+      {
+        "N": 15,
+        "cases": 105,
+        "optimal_cases": 105,
+        "max_violation": 0,
+        "best": [1, 2, 0, "OPTIMAL"],
+        "wall_s": 25.206,
+        "interior_tight_witnesses": [
+          {
+            "N": 15, "x": 2, "y": 3, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13,14,15], [2,3], [2,5,8], [3,4,5,6,7,8,9,10,11,12,13,14,15]]
+          },
+          {
+            "N": 15, "x": 2, "y": 4, "violation": 0, "F_y_count": 2, "Z_x_star_count": 0, "m_y": 1, "K_union_Q": 0,
+            "sample_family": [[1,3,4,5,6,7,8,9,10,11,12,13,14,15], [2,3], [2,4], [3,4,5,6,7,8,9,10,11,12,13,14,15]]
+          }
+        ]
+      }
+    ]
+  }
+}
