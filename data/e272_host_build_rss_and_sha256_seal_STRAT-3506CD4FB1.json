@@ -1,0 +1,152 @@
+{
+  "paket_kodu": "STRAT-3506CD4FB1",
+  "iliskili_bulgu": "BLG-BE3FB6B0",
+  "iliskili_is": "IS-BLG-BE3FB6B0",
+  "onceki_dogrulama_paketi": "STRAT-64D6607FD5",
+  "hesap": "alchengtang7",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "host": "alp-bulut",
+  "maliyet_usd": 0.0,
+  "utc_start": "2026-12-04T04:04:08Z",
+  "utc_end": "2026-12-04T04:24:38Z",
+  "durum": "BASARILI",
+  "konak_durumu": {
+    "pid_1636776": "NOT_RUNNING",
+    "hardlink_procs": "NONE",
+    "durdurma_gerekli_mi": false,
+    "load_before": [6.71, 9.54, 15.87],
+    "load_after": [6.19, 8.55, 10.79],
+    "swap_total_bytes": 17179860992,
+    "swap_used_before_bytes": 11886841856,
+    "swap_used_after_bytes": 11691479040,
+    "ram_available_before_bytes": 32609382400,
+    "ram_available_after_bytes": 40150749184,
+    "swaps_before": {
+      "/swapfile_kib_used": 3219752,
+      "/dev/zram0_kib_used": 8388492
+    },
+    "swaps_after": {
+      "/swapfile_kib_used": 3058800,
+      "/dev/zram0_kib_used": 8358660
+    }
+  },
+  "kaynak_sinirlari": {
+    "systemd_unit": "e272-strat-3506cd4fb1-v2.service",
+    "slice": "alplab-agir.slice",
+    "MemoryMax_bytes": 6442450944,
+    "CPUQuota": "100%",
+    "IOSchedulingClass": "idle",
+    "nice": 19,
+    "taskset": "0",
+    "lean_flags": "--trust=0 -j 1"
+  },
+  "toolchain": {
+    "fc_commit": "c22ce12c128053a0548b1a80a200344bdedb17a0",
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "hedefler": {
+    "272": {
+      "exit": 0,
+      "elapsed_sec": 380.24,
+      "max_rss_kb": 3827356,
+      "max_rss_mib": 3737.65,
+      "not": "Upstream FormalConjectures/ErdosProblems/272.lean acik sanilarin bildirim dosyasidir (5 upstream sorry uyarisi beklenen davranistir)."
+    },
+    "L1": {
+      "exit": 0,
+      "elapsed_sec": 359.29,
+      "max_rss_kb": 6881764,
+      "max_rss_mib": 6720.47,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "decide_kullaniyor_mu": false
+    },
+    "L2": {
+      "exit": 0,
+      "elapsed_sec": 20.23,
+      "max_rss_kb": 7073684,
+      "max_rss_mib": 6907.89,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "decide_kullaniyor_mu": true,
+      "decide_kapsami": "Sonlu 82-kumeli tanik listesi kontrolu Lean cekirdeginde decide ile yapilir; genel lemma yapisaldir."
+    },
+    "L3_mahokardas1": {
+      "exit": 0,
+      "elapsed_sec": 192.91,
+      "max_rss_kb": 7764424,
+      "max_rss_mib": 7582.45,
+      "warnings": 0,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "decide_kullaniyor_mu": true,
+      "decide_kapsami": "Sonlu taban araligi M in [2, 120] decide ile kontrol edilir; M >= 121 kuyrugu genel N icin yapisal olarak kanitlanir."
+    },
+    "L3_hortazork": {
+      "exit": 0,
+      "elapsed_sec": 273.94,
+      "max_rss_kb": 7547168,
+      "max_rss_mib": 7370.28,
+      "warnings": 4,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "decide_kullaniyor_mu": true,
+      "decide_kapsami": "Sonlu taban araligi M in [2, 179] decide ile kontrol edilir; M >= 180 kuyrugu genel N icin yapisal olarak kanitlanir."
+    }
+  },
+  "bellek_tavani": {
+    "olcum_yontemi": "Python os.wait4 rusage.ru_maxrss (mmap Mathlib .olean sayfalari dahil) + systemd cgroup MemoryMax=6 GiB",
+    "peak_rss_kb_overall": 7764424,
+    "peak_rss_mib_overall": 7582.45,
+    "peak_target": "L3_mahokardas1",
+    "cgroup_oom_oldu_mu": false
+  },
+  "sha256_kayitlari": {
+    "272_olean_lake": {
+      "bytes": 29536,
+      "sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144",
+      "capraz_eslesme_STRAT_64D6607FD5": true
+    },
+    "272_olean_fresh": {
+      "bytes": 29432,
+      "sha256": "805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950",
+      "capraz_eslesme_STRAT_EA97A3D694_yerel": true
+    },
+    "272_lean": {
+      "bytes": 2579,
+      "sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418"
+    },
+    "L1_olean": {
+      "bytes": 347392,
+      "sha256": "621fda6e9997ace88b7942275e072c3806e0dbb809b9de2d682bdc0b29d05489",
+      "capraz_eslesme_STRAT_64D6607FD5": true
+    },
+    "L1_lean": {
+      "bytes": 8145,
+      "sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3"
+    },
+    "L2_olean": {
+      "bytes": 772360,
+      "sha256": "82cbe6155c8912c1873003d9f0712b3ed8426fb6c52c0228abc0fe7e77837d8e",
+      "capraz_eslesme_STRAT_64D6607FD5": true
+    },
+    "L2_lean": {
+      "bytes": 13221,
+      "sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db"
+    },
+    "L3_mahokardas1_olean": {
+      "bytes": 9872712,
+      "sha256": "fa6ab2345b93a33cdf703a7766706224948d397f993410e60ddd97ef3789ae51",
+      "capraz_eslesme_STRAT_64D6607FD5": true
+    },
+    "L3_mahokardas1_lean": {
+      "bytes": 129949,
+      "sha256": "6ffb15b4f63ff9d27d2a7e42e08746dd1c73cd82ea54700faf06bd2ca9c02de5"
+    },
+    "L3_hortazork_olean": {
+      "bytes": 10318440,
+      "sha256": "2ea47fc1cb743664792fbf23f42d75fbf392316bb250f39dd6ab80d78790023a",
+      "capraz_eslesme_STRAT_64D6607FD5": true
+    },
+    "L3_hortazork_lean": {
+      "bytes": 117361,
+      "sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5"
+    }
+  }
+}
