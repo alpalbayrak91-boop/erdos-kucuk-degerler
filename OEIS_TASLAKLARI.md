@@ -261,7 +261,7 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %I A000000
 %S A000000 46,65,81,97,116,134,148,162,183,205,226,249,274,295
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 12 triangles.
-%C A000000 Erdos Problem #600 along the diagonal r = n - 12 (complement neighborhood-union threshold s = 11). Equivalently, a(n) = M(n, n - 12) + 1 where M(n, n - 12) = 45, 64, 80, 96, 115, 133, 147, 161, 182, 204, 225, 248, 273, 294. For all n >= 19 (n not in {21, 22}), the minimum complement edge count with d_0 = 5 (base clique K_6, b = n - 6) satisfies the universal Mod-7 periodic closed form m_H(n, s=11) = 3*n - 3 + Q_7((n - 6) mod 7)/2 where Q_7(0..6) = [0, 8, 12, 10, 6, 6, 4] (with small exceptions m_H = [60, 56, 56, 57, 63, 70] at n in {15, 16, 17, 18, 21, 22}). At n = 23 (r = 11, b = 17) and n = 24 (r = 12, b = 18), H_23 = K_6 + B_17^(56) (m_H = 71, M = 182) and H_24 = K_6 + B_18^(57) (m_H = 72, M = 204) beat 3-partite Turan K_7 + 2K_8 (176) and 3K_8 (192) by 6 and 12 edges respectively via the 6-Vertex Clique-Partition Gap Lemma and Tripartite Clique Cross-Edge Cancellation Law.
+%C A000000 Erdos Problem #600 along the diagonal r = n - 12 (complement neighborhood-union threshold s = 11). Equivalently, a(n) = M(n, n - 12) + 1 where M(n, n - 12) = 45, 64, 80, 96, 115, 133, 147, 161, 182, 204, 225, 248, 273, 294. For all n >= 19 (n not in {21, 22}), the minimum complement edge count with d_0 = 5 (base clique K_6, b = n - 6) satisfies the universal Mod-7 periodic closed form m_H(n, s=11) = 3*n - 3 + Q_7((n - 6) mod 7)/2 where Q_7(0..6) = [0, 6, 12, 10, 6, 6, 4] (with small exceptions m_H = [60, 56, 56, 57, 63, 70] at n in {15, 16, 17, 18, 21, 22}). At n = 23 (r = 11, b = 17) and n = 24 (r = 12, b = 18), H_23 = K_6 + B_17^(56) (m_H = 71, M = 182) and H_24 = K_6 + B_18^(57) (m_H = 72, M = 204) beat 3-partite Turan K_7 + 2K_8 (176) and 3K_8 (192) by 6 and 12 edges respectively via the 6-Vertex Clique-Partition Gap Lemma and Tripartite Clique Cross-Edge Cancellation Law.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
@@ -428,3 +428,40 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 3,2
 %A A000000 Alp Albayrak, Dec 04 2026
 ```
+
+### Aday 37 (`Erdős #272`, `BOSLUK 1` İki-Yıldız Çarpık Kesişim Maksimumu `max_{1 <= a < b <= N} |C*_{a,b}|`): `N = 4..30`
+```text
+%I A000000
+%S A000000 0,1,1,2,2,2,2,3,3,4,4,5,6,6,6,8,8,8,8,8,8,10,10,10,10,10,10
+%N A000000 Maximum size over all 1 <= a < b <= N of a family C*_{a,b} of subsets of {1..N} of cardinality at least 4 that contain {a, b}, are not arithmetic progressions, have every element w in A \ ({a,b} U G_{a,b}) spanned by an arithmetic progression of step d | gcd(b - a, |w - a|) inside A, and have every pairwise intersection a nonempty arithmetic progression.
+%C A000000 By the Divisor-Pair Closure Theorem (formal/Erdos272TwoStarBosluk1GeneralDUniversalN.lean), for D = b - a the Type-I divisor-interval sets satisfy |C^{all}_{a,b}| <= 2*comp(D) + incomp(D), where comp(D) and incomp(D) count comparable and incomparable proper-divisor pairs of D. At D = 6 (first full realization at N = 19..24) the bound 2*2 + 1 = 5 plus two left/right outer extensions and one Type-II bridge reaches 8; at D = 12 (N = 25..30, comp(12) = 4, incomp(12) = 2) the bound 2*4 + 2 = 10 is tight.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/formal/Erdos272TwoStarBosluk1GeneralDUniversalN.lean">Lean 4.36.0 divisor-interval theorems and N=4..30 exact witnesses</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/272">Erdos Problem #272</a>.
+%K A000000 nonn,more,hard
+%O A000000 4,3
+%A A000000 Alp Albayrak, Dec 04 2026
+```
+
+---
+
+### Aday 38 — Gercek Koklu Bagimsizlik Polinomuna Sahip Etiketsiz Agaclar R(n) (IS-KESIF-01, 2026-12-04)
+
+- **Tanim**: n dugumlu etiketsiz agaclar (A000055) arasinda bagimsizlik polinomu I(T; x) yalnizca gercek koklere sahip olan agaclarin sayisi R(n).
+- **Terimler (n = 1..16)**: `1, 1, 1, 1, 2, 3, 4, 7, 14, 27, 45, 87, 173, 339, 691, 1397`
+- **Tumleyeni (gercek koklu olmayanlar, n = 1..16)**: `0, 0, 0, 1, 1, 3, 7, 16, 33, 79, 190, 464, 1128, 2820, 7050, 17923`
+- **OEIS Kontrolu**: Yerel OEIS kopyasi (392.167 dizi, Ocak 2026) ve canli web aramasinda 0 eslesme.
+- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` (AHU kanonik agac uretimi + tam sayi Sturm zinciri, 32.508 agacin tamami) ve `formal/TreeIndepNewtonVsRealRooted.lean`.
+
+### Aday 39 — Newton Esitsizliklerini (Ultra-Log-Konkavlik) Saglayan Etiketsiz Agaclar N(n) (IS-KESIF-01, 2026-12-04)
+
+- **Tanim**: n dugumlu etiketsiz agaclar (A000055) arasinda bagimsizlik polinomu I(T; x) = sum c_k x^k (derece d = alpha(T)) tum 1 <= k <= d - 1 icin k(d - k) c_k^2 >= (k + 1)(d - k + 1) c_{k-1} c_{k+1} Newton esitsizliklerini saglayan agaclarin sayisi N(n).
+- **Terimler (n = 1..16)**: `1, 1, 1, 1, 2, 3, 7, 13, 31, 64, 153, 382, 949, 2350, 5872, 14709`
+- **OEIS Kontrolu**: Yerel OEIS kopyasinda 0 eslesme.
+- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` ve `formal/TreeIndepNewtonVsRealRooted.lean`.
+
+### Aday 40 — Ultra-Log-Konkav Olup Gercek Koklu Olmayan Etiketsiz Agaclar U(n) = N(n) - R(n) (IS-KESIF-01, 2026-12-04)
+
+- **Tanim**: n dugumlu etiketsiz agaclar arasinda bagimsizlik polinomu I(T; x) Newton esitsizliklerini (ultra-log-konkavlik) sagladigi halde karmasik kok iceren agaclarin sayisi U(n) = N(n) - R(n). Ilk sifirdan farkli deger n_min = 7 (U(7) = 3: S_1_1_4, DS_3_2, S_2_2_2).
+- **Terimler (n = 1..16)**: `0, 0, 0, 0, 0, 0, 3, 6, 17, 37, 108, 295, 776, 2011, 5181, 13312`
+- **OEIS Kontrolu**: Yerel OEIS kopyasinda 0 eslesme.
+- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` (kaba kuvvet bagimsiz kume + Sturm + diskriminant) ve `formal/TreeIndepNewtonVsRealRooted.lean` (Lean 4.36.0).
