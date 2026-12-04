@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Analytical Upper Bound $D_{\max}(5) \le 33$ for Modular Sidon Embedding Thresholds ($D \ge 36$ Closed) and CP-SAT Witness Verification for $m_{\max}(D)$, $17 \le D \le 64$}
+\author{AlpLab Research Environment (\texttt{STRAT-193369AD01}, \texttt{EYLEM-73811})}
+\date{2026-12-04}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A \subset \{0,1,\dots,D\}$ be a Sidon set in $\mathbb{Z}$ with $0, D \in A$, and let $m^*(A)$ denote the smallest integer $m \ge 1$ such that $A$ remains a Sidon set modulo $m$ (elements and unordered pair sums are distinct in $\mathbb{Z}/m\mathbb{Z}$). Clearly $m^*(A) \le 2D+1$ for every Sidon set of diameter $D$. We prove a sharp, purely analytical upper bound showing that no $5$-element Sidon set of diameter $D \ge 34$ (in particular $D \ge 36$) can force $m^*(A) = 2D+1$. Every lemma is formalized end-to-end from the definitions of \texttt{IsSidonNat} and \texttt{IsSidonMod} in pure-\texttt{Init} Lean~4.36.0 (\texttt{formal/SidonModEmbeddingK5UpperBound33.lean}) without \texttt{decide} or \texttt{sorry}. In addition, using OR-Tools CP-SAT, we construct and independently verify explicit forcing Sidon witnesses establishing $m_{\max}(D) = 2D+1$ for all $17 \le D \le 64$ (extending the prior $D \le 32$ range).
+\end{abstract}
+
+\section{Definitions}
+
+\begin{definition}[Integer and Modular Sidon Sets]
+A finite set $A \subset \mathbb{N}$ is an integer Sidon set (\texttt{IsSidonNat}) if for all $a,b,c,d \in A$, $a+b = c+d$ implies $\{a,b\} = \{c,d\}$. For $m \ge 1$, $A$ is Sidon modulo $m$ (\texttt{IsSidonMod}) if the elements of $A$ are pairwise distinct modulo $m$ and $(a+b) \equiv (c+d) \pmod{m}$ implies $\{a,b\} = \{c,d\}$.
+\end{definition}
+
+\begin{definition}[Threshold and Extremal Diameter]
+For a Sidon set $A \subset [0,D]$ with $0,D \in A$, define
+\[
+m^*(A) = \min\{m \ge 1 : A \text{ is Sidon mod } m\}, \qquad m_{\max}(D) = \max_{\substack{A \subset [0,D]\text{ Sidon}\\0,D \in A}} m^*(A).
+\]
+For fixed cardinality $k = |A|$, define $D_{\max}(k) = \max\{D \ge 1 : \exists A \subset [0,D],\, |A|=k,\, 0,D \in A,\, A\text{ Sidon},\, m^*(A) = 2D+1\}$.
+\end{definition}
+
+\section{Analytical Upper Bound $D \le 33$ for $k = 5$}
+
+Let $A = \{0, a_1, a_2, a_3, D\}$ with $0 < a_1 < a_2 < a_3 < D$ be a $5$-element Sidon set in $\mathbb{Z}$ such that $A$ fails to be Sidon modulo $m$ for every $m \in \{D+1, \dots, 2D\}$.
+
+\begin{lemma}[Large-Modulus Forced Sum-Difference Extraction; Lean \texttt{L1}, \texttt{L1b}]
+Let $m \in \{D+1, \dots, 2D\}$. If $A \subset [0,D]$ is Sidon in $\mathbb{Z}$ and not Sidon modulo $m$, then there exist $x_1,y_1,x_2,y_2 \in A$ such that $s_1 = x_1 + y_1 < D$, $s_2 = x_2 + y_2 > D$, and $s_2 - s_1 = m$.
+\end{lemma}
+\begin{proof}
+Since $m > D$, all elements of $A$ satisfy $x \bmod m = x$, so no two distinct elements of $A$ collide modulo $m$. Hence there exist $a,b,c,d \in A$ with $\{a,b\} \neq \{c,d\}$ and $(a+b) \equiv (c+d) \pmod{m}$. Since $A$ is Sidon in $\mathbb{Z}$, $a+b \neq c+d$. Without loss of generality $s_1 = a+b < c+d = s_2 \le 2D$. Then $m \mid (s_2 - s_1)$ and $0 < s_2 - s_1 \le 2D < 2(D+1) \le 2m$, forcing $s_2 - s_1 = m$. Consequently $s_1 = s_2 - m \le 2D - (D+1) < D$ and $s_2 = s_1 + m \ge D+1 > D$.
+\end{proof}
+
+\begin{lemma}[Sumset Partition for $k = 5$; Lean \texttt{L2a}, \texttt{L2b}]
+Define the $6$-element middle sum list
+\[
+M = [2a_1,\, a_1+a_2,\, a_1+a_3,\, 2a_2,\, a_2+a_3,\, 2a_3],
+\]
+and set $S_{\mathrm{lo}} = [0, a_1, a_2, a_3] \cup \{s \in M : s < D\}$ and $S_{\mathrm{hi}} = [a_1+D, a_2+D, a_3+D, 2D] \cup \{s \in M : s > D\}$. Then every pair sum $x+y < D$ ($x,y \in A$) lies in $S_{\mathrm{lo}}$, and every pair sum $x+y > D$ lies in $S_{\mathrm{hi}}$. Moreover, letting $p' = |\{s \in M : s < D\}|$ and $r' = |\{s \in M : s > D\}|$, we have $p' + r' \le 6$.
+\end{lemma}
+\begin{proof}
+All $15$ unordered pair sums of $A$ consist of $0+D = D$, the four sums $0+x < D$ ($x \in \{0,a_1,a_2,a_3\}$), the four sums $x+D > D$ ($x \in \{a_1,a_2,a_3,D\}$), and the six sums in $M$. Since $s < D$ and $s > D$ are mutually exclusive, $p' + r' \le |M| = 6$.
+\end{proof}
+
+\begin{lemma}[Asymmetric Valid-Difference Counting Bound; Lean \texttt{L3a}--\texttt{L3f}, \texttt{L3}]
+For each $s_2 \in S_{\mathrm{hi}}$, let $N(s_2) = |\{s_1 \in S_{\mathrm{lo}} : s_2 - s_1 > D\}|$. Under $0 < a_1 < a_2 < a_3 < D$:
+\begin{enumerate}
+  \item $N(a_1 + D) \le 1$: every $s_1 \in S_{\mathrm{lo}} \setminus \{0\}$ satisfies $s_1 \ge a_1$, so $(a_1+D)-s_1 \le D$.
+  \item $N(a_2 + D) \le 3$: every $s_1 \in \{a_2, a_3\} \cup (M \setminus \{2a_1\})$ satisfies $s_1 \ge a_2$, leaving at most $\{0, a_1, 2a_1\}$.
+  \item $N(a_3 + D) \le 3 + p'$: $s_1 = a_3$ yields $(a_3+D)-a_3 = D \not> D$.
+  \item $N(2D) \le 4 + p' = |S_{\mathrm{lo}}|$.
+  \item For each $s_2 \in \{2a_1, a_1+a_2, a_1+a_3, 2a_2, a_2+a_3\} \cap S_{\mathrm{hi}}$, we have $s_2 < a_2 + D < a_3 + D$, so both $a_2$ and $a_3$ fail, giving $N(s_2) \le 2 + p'$.
+  \item For $s_2 = 2a_3$ (if $2a_3 > D$), $2a_3 < a_3 + D$, so $a_3$ fails, giving $N(2a_3) \le 3 + p'$.
+\end{enumerate}
+Summing over $s_2 \in S_{\mathrm{hi}}$ yields
+\[
+\sum_{s_2 \in S_{\mathrm{hi}}} N(s_2) \le 1 + 3 + (3+p') + (4+p') + r'(2+p') + 1 = 12 + 2(p'+r') + p'r' \le 12 + 12 + 9 = 33.
+\]
+\end{lemma}
+
+\begin{theorem}[Analytical Cutoff for $k=5$; Lean \texttt{T\_main\_k5\_dmax\_le\_33}]
+If $A = \{0, a_1, a_2, a_3, D\}$ with $0 < a_1 < a_2 < a_3 < D$ is a Sidon set in $\mathbb{Z}$ that fails to be Sidon modulo $m$ for all $m \in \{D+1, \dots, 2D\}$, then $D \le 33$.
+\end{theorem}
+\begin{proof}
+By Lemmas 1 and 2, each of the $D$ distinct integers $m \in \{D+1, \dots, 2D\}$ appears as $s_2 - s_1 > D$ for some $(s_1, s_2) \in S_{\mathrm{lo}} \times S_{\mathrm{hi}}$. By the pigeonhole principle (Lean \texttt{length\_le\_of\_nodup\_subset}) and Lemma 3, $D \le \sum_{s_2 \in S_{\mathrm{hi}}} N(s_2) \le 33$.
+\end{proof}
+
+\begin{corollary}[Closure of $D \ge 36$; Lean \texttt{T\_cor\_k5\_no\_forcing\_ge\_36}]
+For every $5$-element Sidon set $A \subset [0,D]$ with $0,D \in A$ and $D \ge 36$ (indeed $D \ge 34$), there exists $m \in \{D+1,\dots,2D\}$ such that $A$ is Sidon modulo $m$, hence $m^*(A) \le 2D < 2D+1$. Combined with the prior finite verification $D \le 35$ (yielding $D_{\max}(5) = 22$ with dual witnesses $\{0,1,14,19,22\}$ and $\{0,3,8,21,22\}$), this closes $D_{\max}(5) = 22$ completely.
+\end{corollary}
+
+\section{CP-SAT Witness Scan for $m_{\max}(D)$, $17 \le D \le 64$}
+
+Using OR-Tools CP-SAT (\texttt{tools/eylem73811\_mmax\_cpsat\_scanner\_and\_verifier.py} and Colab notebook \texttt{notebooks/colab\_eylem73811\_sidon\_mmax\_cpsat.ipynb}), we verified $m_{\max}(D) = 2D+1$ for all $48$ consecutive diameters $17 \le D \le 64$ in $14.54\,\text{s}$ total wall time, with every witness independently re-verified and saved in \texttt{data/eylem73811\_mmax\_d17\_64\_cpsat\_witnesses.json}. For $17 \le D \le 28$, the solver also certified minimum forcing cardinality $k_{\min}(D)$: $k_{\min} = 5$ for $D \in \{17,18,19,20,22\}$, and $k_{\min} = 6$ for $D \in \{21, 23, 24, 25, 26, 27, 28\}$.
+\end{document}
