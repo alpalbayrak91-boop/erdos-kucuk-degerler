@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{An Analytical Upper Bound $D \le 32$ for $5$-Element Forcing Sidon Sets\\(Closing $D \ge 36$ for Modular Sidon Embedding Thresholds)}
+\author{AlpLab Research Environment (\texttt{STRAT-193369AD01} / \texttt{EYLEM-73811})}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A \subset \{0, 1, \dots, D\}$ be a finite Sidon set of cardinality $k = |A|$ with $0, D \in A$, and let $m^*(A)$ denote the smallest modulus $m \ge 1$ such that $A$ remains a Sidon set modulo $m$. Since $0 \le a + b \le 2D$ for all $a, b \in A$, we always have $m^*(A) \le 2D + 1$. We call $A$ \emph{forcing} if $m^*(A) = 2D + 1$, and denote by $D_{\max}(k)$ the largest diameter $D$ admitting a $k$-element forcing Sidon set. Earlier work (\texttt{STRAT-D5AF7BDF65}) established $4D \le \bigl(\binom{k+1}{2} - 1\bigr)^2$, giving $D_{\max}(5) \le 49$. Here we introduce a \emph{Disjoint Wasted-Pair Decomposition} of $S_{\mathrm{lo}} \times S_{\mathrm{hi}}$ and prove purely analytically that $D_{\max}(5) \le 32$ (hence no $5$-element forcing Sidon set exists for any $D \ge 36$, or indeed $D \ge 33$). The same method yields $D_{\max}(3) \le 4$ (exact), $D_{\max}(4) \le 13$ (exact: $12$, witnessed by $\{0,1,9,12\}$), and $D_{\max}(6) \le 67$. Every step is independently formalized and compiled in pure-\texttt{Init} Lean~4.36.0 (\texttt{formal/SidonModEmbeddingK5D36AnalyticalBound.lean}) with zero \texttt{sorry} and zero \texttt{decide}. In parallel, an exact OR-Tools CP-SAT scan certifies $m_{\max}(D) = 2D + 1$ for all $D \in [17, 64]$ (48 diameters, 32 new terms beyond $D = 32$) and computes the exact minimum forcing cardinality $k_{\min}(D)$ for $D \in [1, 36]$, revealing non-monotonicity $k_{\min}(21) = 6 > 5 = k_{\min}(22)$.
+\end{abstract}
+
+\section{Definitions and Setup}
+
+\begin{definition}
+A finite set $A = \{0 = a_0 < a_1 < \dots < a_{k-2} < a_{k-1} = D\} \subset \mathbb{Z}$ is a \emph{Sidon set} (or $B_2$-set) of diameter $D$ and size $k$ if all $\binom{k+1}{2}$ unordered pairwise sums $a_i + a_j$ ($0 \le i \le j \le k-1$) are distinct. Let $S = A + A = \{a_i + a_j : 0 \le i \le j \le k-1\}$.
+\end{definition}
+
+\begin{definition}
+For $m \ge 1$, $A$ is \emph{Sidon modulo $m$} if $|\{a \bmod m : a \in A\}| = k$ and $|\{s \bmod m : s \in S\}| = |S|$. The \emph{modular Sidon embedding threshold} is $m^*(A) = \min\{m \ge 1 : A \text{ is Sidon modulo } m\}$, and $m_{\max}(D) = \max\{m^*(A) : A \subseteq [0,D],\; 0,D \in A,\; A \text{ Sidon}\}$.
+\end{definition}
+
+\begin{lemma}[Universal Upper Bound, Lean \texttt{T10}]
+For every Sidon set $A \subseteq [0, D]$, $m^*(A) \le 2D + 1$.
+\end{lemma}
+\begin{proof}
+Every $s \in S$ satisfies $0 \le s \le 2D$. For any $m \ge 2D + 1$, reduction modulo $m$ is the identity on $[0, 2D]$, so both $A$ and $S$ remain distinct modulo $m$.
+\end{proof}
+
+\section{Independent Lemmas for the Disjoint Wasted-Pair Bound}
+
+Assume $A = \{0 = a_0 < a_1 < \dots < a_{k-2} < a_{k-1} = D\}$ is a forcing Sidon set, i.e., $m^*(A) = 2D + 1$. Partition $S = A + A$ around $D$:
+\[
+S_{\mathrm{lo}} = \{s \in S : s < D\}, \qquad S_{\mathrm{hi}} = \{s \in S : s > D\}, \qquad p = |S_{\mathrm{lo}}|, \quad r = |S_{\mathrm{hi}}|.
+\]
+Note that $0 + D = D \in S$ lies in neither $S_{\mathrm{lo}}$ nor $S_{\mathrm{hi}}$.
+
+\begin{lemma}[Integer AM--GM, Lean \texttt{L1}]
+For all $p, r \in \mathbb{N}$, $4pr \le (p+r)^2$.
+\end{lemma}
+\begin{proof}
+$(p+r)^2 - 4pr = (p-r)^2 \ge 0$.
+\end{proof}
+
+\begin{lemma}[Large-Modulus Collapse, Lean \texttt{L2}]
+For every $m \in \{D+1, D+2, \dots, 2D\}$, there exist $s_1 \in S_{\mathrm{lo}}$ and $s_2 \in S_{\mathrm{hi}}$ such that $s_2 - s_1 = m$.
+\end{lemma}
+\begin{proof}
+Since $A$ fails modulo $m$ and $0 \in A$ (so $A \subseteq S$), there exist $0 \le s_1 < s_2 \le 2D$ in $S$ with $m \mid (s_2 - s_1)$. Writing $s_2 - s_1 = qm$ with $q \ge 1$, if $q \ge 2$ then $s_2 - s_1 \ge 2m \ge 2D + 2 > 2D$, impossible. Hence $q = 1$, $s_2 - s_1 = m \ge D + 1$, which forces $s_1 = s_2 - m \le 2D - (D+1) < D$ and $s_2 = s_1 + m \ge D + 1 > D$.
+\end{proof}
+
+Consequently, if $W$ denotes the number of \emph{wasted pairs} $(s_1, s_2) \in S_{\mathrm{lo}} \times S_{\mathrm{hi}}$ satisfying $s_2 - s_1 \le D$, then the $D$ distinct large moduli $\{D+1, \dots, 2D\}$ must be covered by the remaining $pr - W$ pairs, giving
+\begin{equation}\label{eq:cov}
+D \le pr - W.
+\end{equation}
+
+Decompose $S \setminus \{D\}$ into three sets:
+\begin{align*}
+B_{\mathrm{lo}} &= \{0, a_1, \dots, a_{k-2}\} \subseteq S_{\mathrm{lo}}, \\
+B_{\mathrm{hi}} &= \{a_1 + D, \dots, a_{k-2} + D, 2D\} \subseteq S_{\mathrm{hi}}, \\
+I &= \{w_{ij} = a_i + a_j : 1 \le i \le j \le k-2\}.
+\end{align*}
+
+\begin{lemma}[Base Wasted Pairs, Lean \texttt{L3}]\label{lem:L3}
+For every $1 \le i \le j \le k-2$, the pair $(a_j, a_i + D) \in B_{\mathrm{lo}} \times B_{\mathrm{hi}}$ satisfies $(a_i + D) - a_j \le D$. This yields $\binom{k-1}{2}$ wasted pairs (for $k=5$, exactly $6$ pairs).
+\end{lemma}
+
+\begin{lemma}[Interior-Low Wasted Pairs, Lean \texttt{L4}]\label{lem:L4}
+If $w_{ij} = a_i + a_j < D$ ($1 \le i \le j \le k-2$), then for every $l \in \{1, \dots, j\}$ we have $(a_l + D) - (a_i + a_j) = D - a_i - (a_j - a_l) < D$. Hence $w_{ij} \in S_{\mathrm{lo}}$ wastes at least $j$ pairs in $\{w_{ij}\} \times \{a_1+D, \dots, a_{k-2}+D\}$.
+\end{lemma}
+
+\begin{lemma}[Interior-High Wasted Pairs, Lean \texttt{L5}]\label{lem:L5}
+If $w_{ij} = a_i + a_j > D$ ($1 \le i \le j \le k-2$), then for every $l \in \{i, \dots, k-2\}$ we have $(a_i + a_j) - a_l = a_j - (a_l - a_i) < D$. Hence $w_{ij} \in S_{\mathrm{hi}}$ wastes at least $k - 1 - i$ pairs in $\{a_1, \dots, a_{k-2}\} \times \{w_{ij}\}$.
+\end{lemma}
+
+\begin{lemma}[Sidon Disjointness of Wasted-Pair Blocks, Lean \texttt{L6a, L6b, L6c}]\label{lem:L6}
+Because $A$ is Sidon:
+\begin{enumerate}
+\item $I \cap B_{\mathrm{lo}} = \emptyset$ (since $a_i > 0$ prevents $a_i + a_j = 0 + a_l$);
+\item $I \cap B_{\mathrm{hi}} = \emptyset$ (since $a_j < D$ prevents $a_i + a_j = a_l + D$);
+\item At most one pair $(i, j)$ ($1 \le i \le j \le k-2$) satisfies $w_{ij} = D$.
+\end{enumerate}
+Therefore, the wasted pairs from Lemmas~\ref{lem:L3}--\ref{lem:L5} lie in three pairwise disjoint Cartesian blocks: $B_{\mathrm{lo}} \times B_{\mathrm{hi}}$, $(I \cap S_{\mathrm{lo}}) \times B_{\mathrm{hi}}$, and $B_{\mathrm{lo}} \times (I \cap S_{\mathrm{hi}})$.
+\end{lemma}
+
+\section{Main Theorem for $k = 5$ ($D \le 32$, Closing $D \ge 36$)}
+
+\begin{theorem}[Lean \texttt{L7, T8a, T8b}]
+Every $5$-element forcing Sidon set satisfies $D \le 32$. In particular, no $5$-element forcing Sidon set exists for any $D \ge 36$ (or any $D \ge 33$).
+\end{theorem}
+\begin{proof}
+For $k = 5$, $|B_{\mathrm{lo}}| = |B_{\mathrm{hi}}| = 4$, the base wasted block has $\binom{4}{2} = 6$ pairs, and the $6$ interior sums $w_{ij}$ ($1 \le i \le j \le 3$) have minimum waste weights $\mu_{ij} = \min(j, 4 - i)$ given by
+\[
+\mu_{11} = 1, \quad \mu_{12} = 2, \quad \mu_{13} = 3, \quad \mu_{22} = 2, \quad \mu_{23} = 2, \quad \mu_{33} = 1, \qquad \sum_{1 \le i \le j \le 3} \mu_{ij} = 11.
+\]
+Let $e = |\{(i,j) : w_{ij} = D\}| \in \{0, 1\}$ by Lemma~\ref{lem:L6}.
+\begin{itemize}
+\item \textbf{Case $e = 0$:} All $6$ interior sums fall into $S_{\mathrm{lo}} \cup S_{\mathrm{hi}}$, so $p + r = 14$ and $4pr \le 196 \implies pr \le 49$. Meanwhile $W \ge 6 + 11 = 17$, so $D \le pr - W \le 49 - 17 = 32$.
+\item \textbf{Case $e = 1$:} One interior sum equals $D$, dropping at most $\max \mu_{ij} = 3$ from the interior waste, so $W \ge 6 + 11 - 3 = 14$, while $p + r = 13$ gives $4pr \le 169 \implies pr \le 42$. Hence $D \le pr - W \le 42 - 14 = 28 \le 32$.
+\end{itemize}
+In both cases $D \le 32 < 36$.
+\end{proof}
+
+\begin{corollary}[Sharpened Bounds for $k \in \{3, 4, 5, 6\}$, Lean \texttt{T9}]
+The same disjoint wasted-pair bound yields:
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$k$ & Naive $p+r$ bound & Base waste & Interior min-waste & Sharpened $D_{\max}(k)$ bound (Exact) \\
+\midrule
+$3$ & $6$ & $1$ & $1$ & $D \le 4$ (Exact: $4$) \\
+$4$ & $20$ & $3$ & $4$ & $D \le 13$ (Exact: $12$, $\{0,1,9,12\}$) \\
+$5$ & $49$ & $6$ & $11$ & $D \le 32$ (Exact: $22$, $\{0,1,14,19,22\}$) \\
+$6$ & $100$ & $10$ & $23$ & $D \le 67$ (CP-SAT $k_{\min}(35)=6$, $k_{\min}(36)=7$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+\begin{remark}[CP-SAT $D \in [17, 64]$ Scan and Non-Monotonicity of $k_{\min}(D)$]
+An exact OR-Tools CP-SAT scan (\texttt{data/sidon\_mmax\_d17\_to\_64\_cpsat\_verified\_STRAT-193369AD01.json}) certifies $m_{\max}(D) = 2D + 1$ for all $48$ diameters $D \in [17, 64]$ (32 new terms beyond $D = 32$) and computes the exact minimum forcing cardinality $k_{\min}(D)$ for $D \in [1, 36]$. Remarkably, $k_{\min}(D)$ is not monotone: $k_{\min}(21) = 6 > 5 = k_{\min}(22)$.
+\end{remark}
+
+\end{document}
