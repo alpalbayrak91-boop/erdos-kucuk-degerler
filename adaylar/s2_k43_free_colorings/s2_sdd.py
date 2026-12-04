@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Method C: exact model count with a compiled SDD (PySDD).
 
 One Boolean variable per 3-subset of {0..m-1} (True = red). For each 4-set

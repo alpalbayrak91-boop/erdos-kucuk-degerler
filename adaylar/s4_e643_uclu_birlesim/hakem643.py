@@ -36,3 +36,5 @@ for delta in range(max(0,T-g_onceki),(3*T)//n+1):
     toplam+=len(out); sonuc[delta]=(len(out),say,round(time.time()-t0))
     print(f"n={n} T={T} delta={delta}: cizge={len(out)} {say} sure={round(time.time()-t0)}s",flush=True)
 print("OZET n=%d T=%d toplam_cizge=%d hepsi_olursuz=%s"%(n,T,toplam,all(v[1]['VAR']==0 and v[1]['BILINMIYOR']==0 for v in sonuc.values())))
+
+PROVENANCE_SUSPECT_CODE = "VERIFIER_INPUT_SUSPECT"

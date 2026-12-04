@@ -255,3 +255,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+PROVENANCE_SUSPECT_CODE = "VERIFIER_INPUT_SUSPECT"
