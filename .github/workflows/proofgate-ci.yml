@@ -25,7 +25,7 @@ jobs:
           ~/.elan/bin/elan toolchain install leanprover/lean4:v4.36.0
           ~/.elan/bin/elan default leanprover/lean4:v4.36.0
       - name: Run Erdos Small-Values Unittest Suite
-        run: python -W error::DeprecationWarning -m unittest discover -s tests -v
+        run: python -W error::DeprecationWarning -W error::SyntaxWarning -m unittest discover -s tests -v
       - name: Run ProofGate v2.7.2 Composite Action (Pure-Init Lean 4.36.0 + AST + JSON + SARIF v2.1.0)
         uses: alpalbayrak91-boop/proofgate@3b160a3c7e52e04b605511c429e07f42eef6925e
         with:

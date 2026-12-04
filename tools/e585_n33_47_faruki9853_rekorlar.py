@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erdos Problem 585 (IS-E585-ARAMA-01, DALGA-E585-120317-faruki9853):
+r"""Erdos Problem 585 (IS-E585-ARAMA-01, DALGA-E585-120317-faruki9853):
 Verified non-duplicate record witnesses for n in {33, 41, 42, 43, 47} via:
 1. Absorber-Hub Lift (B-hub k=2,3 at pairwise distance >= 3 in R_0 \ {w}),
 2. GP(13,5) (b=26, girth 7) Z_13 13-triple orbit + hyper-chord extension,

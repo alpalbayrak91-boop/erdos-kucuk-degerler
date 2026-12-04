@@ -1,4 +1,4 @@
-"""KONU-10: Mostar-Braess & Mostar-Szeged Peripherality-Centrality Duality on Trees (n = 3..15).
+r"""KONU-10: Mostar-Braess & Mostar-Szeged Peripherality-Centrality Duality on Trees (n = 3..15).
 
 Proves and exhaustively verifies:
 1. Unicyclic Cycle-Mass Reduction Theorem (Mostar & Szeged):
