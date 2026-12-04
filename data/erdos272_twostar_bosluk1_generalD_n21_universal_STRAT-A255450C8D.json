@@ -1,0 +1,107 @@
+{
+  "paket_kodu": "STRAT-A255450C8D",
+  "kaynak_eylem": "EYLEM-66709",
+  "onceki_paketler": ["STRAT-02DEDCC8FD", "STRAT-E2C4DFE4F4"],
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "tarih_utc": "2026-12-04",
+  "maliyet_usd": 0.0,
+  "alp_bulut_cpu_saniye_arama": 0.0,
+  "arama_ortami": "Izole harici sandbox VM (g++ -O3 -std=c++20 Tomita MCQ kesin klik cozucu; alp-bulut CPU kullanilmadi)",
+  "bosluk1_general_D_exact_N4_to_N21": {
+    "N": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+    "max_C_star_ab": [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 8, 8, 8],
+    "oeis_2026_01_query": "0,1,1,2,2,2,2,3,3,4,4,5,6,6,6,8,8",
+    "oeis_2026_01_matches": 0,
+    "new_global_exact_terms": [19, 20, 21],
+    "per_N_summary": [
+      {"N": 4, "max": 0, "pair": null, "D": 0, "candidates": 0, "sym_pairs_checked": 4},
+      {"N": 5, "max": 1, "pair": [1, 3], "D": 2, "candidates": 1, "sym_pairs_checked": 6},
+      {"N": 6, "max": 1, "pair": [1, 3], "D": 2, "candidates": 1, "sym_pairs_checked": 9},
+      {"N": 7, "max": 2, "pair": [3, 5], "D": 2, "candidates": 7, "sym_pairs_checked": 12},
+      {"N": 8, "max": 2, "pair": [3, 5], "D": 2, "candidates": 8, "sym_pairs_checked": 16},
+      {"N": 9, "max": 2, "pair": [1, 5], "D": 4, "candidates": 6, "sym_pairs_checked": 20},
+      {"N": 10, "max": 2, "pair": [1, 5], "D": 4, "candidates": 6, "sym_pairs_checked": 25},
+      {"N": 11, "max": 3, "pair": [3, 7], "D": 4, "candidates": 27, "sym_pairs_checked": 30},
+      {"N": 12, "max": 3, "pair": [3, 7], "D": 4, "candidates": 28, "sym_pairs_checked": 36},
+      {"N": 13, "max": 4, "pair": [1, 7], "D": 6, "candidates": 34, "sym_pairs_checked": 42},
+      {"N": 14, "max": 4, "pair": [1, 7], "D": 6, "candidates": 34, "sym_pairs_checked": 49},
+      {"N": 15, "max": 5, "pair": [3, 9], "D": 6, "candidates": 112, "sym_pairs_checked": 56},
+      {"N": 16, "max": 6, "pair": [4, 10], "D": 6, "candidates": 234, "sym_pairs_checked": 64},
+      {"N": 17, "max": 6, "pair": [4, 10], "D": 6, "candidates": 238, "sym_pairs_checked": 72},
+      {"N": 18, "max": 6, "pair": [4, 10], "D": 6, "candidates": 290, "sym_pairs_checked": 81},
+      {"N": 19, "max": 8, "pair": [7, 13], "D": 6, "candidates": 798, "sym_pairs_checked": 90, "wall_sec": 0.661},
+      {"N": 20, "max": 8, "pair": [7, 13], "D": 6, "candidates": 817, "sym_pairs_checked": 100, "wall_sec": 1.486},
+      {"N": 21, "max": 8, "pair": [7, 13], "D": 6, "candidates": 992, "sym_pairs_checked": 110, "wall_sec": 3.093}
+    ],
+    "new_exact_witnesses": {
+      "N19": {
+        "pair": [7, 13],
+        "D": 6,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [4, 6, 7, 8, 9, 10, 11, 12, 13],
+          [3, 5, 7, 9, 11, 13, 15, 19],
+          [1, 5, 7, 9, 11, 13],
+          [4, 7, 10, 13, 19],
+          [1, 7, 10, 13]
+        ]
+      },
+      "N20": {
+        "pair": [7, 13],
+        "D": 6,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          [4, 7, 8, 9, 10, 11, 12, 13],
+          [3, 5, 7, 9, 11, 13, 19],
+          [1, 5, 7, 9, 11, 13],
+          [4, 7, 10, 13, 19],
+          [1, 7, 10, 13]
+        ]
+      },
+      "N21": {
+        "pair": [7, 13],
+        "D": 6,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [5, 7, 9, 11, 13, 19],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [4, 7, 10, 13, 19],
+          [4, 6, 7, 8, 9, 10, 11, 12, 13],
+          [1, 7, 9, 11, 13, 15],
+          [1, 7, 10, 13, 16]
+        ]
+      }
+    }
+  },
+  "bosluk3_universal_all_N_ge_9": {
+    "z": 5,
+    "missing_M": [3, 6, 9],
+    "forbidden_triple_pairs": [[3, 6], [3, 9], [6, 9], [4, 7], [1, 7]],
+    "Z_size_ge_4": [
+      [3, 4, 5, 6, 7],
+      [3, 4, 5, 6],
+      [4, 5, 6, 7],
+      [1, 3, 5, 7, 9],
+      [1, 3, 5, 7],
+      [3, 5, 7, 9],
+      [5, 6, 7, 9]
+    ],
+    "verified_N_values": [9, 10, 11, 12, 15, 20, 25],
+    "size_formula": "C(N,2) - 1",
+    "lean_universal_theorems": [
+      "second_loss_Z_inter_QN_eq_Q9_all_N_ge_9",
+      "second_loss_triple_inter_QN_is_nonempty_AP_all_N_ge_9",
+      "second_loss_triple_inter_triple_is_nonempty_AP",
+      "second_loss_triple_inter_Z_high_v_is_nonempty_AP_all_N"
+    ]
+  }
+}

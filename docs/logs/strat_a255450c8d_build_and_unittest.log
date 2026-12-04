@@ -1,0 +1,48 @@
+# STRAT-A255450C8D Build & Unittest Verification Log (2026-12-04 UTC)
+# Package: STRAT-A255450C8D | EYLEM-66709 | Account: gugilokan7 | Cost: 0.0000 USD
+
+=== SHA256 ===
+e9771031b9d8781c9294d53e7f06b3059c252a6899434c5a71c1c27f3ca500ef  formal/Erdos272TwoStarBosluk1GeneralDUniversalN.lean
+9366e714597c7351ca563e67bd12ceb15473393059e150f682871c6ee2c68356  formal/erdos272_bosluk1_lake/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  formal/erdos272_bosluk1_lake/lean-toolchain
+b0651f5f3f35c5b7e11b12378e838a6cdf90df07bd79b94a9b07dda20218de73  data/erdos272_twostar_bosluk1_generalD_n21_universal_STRAT-A255450C8D.json
+3bf42d804f9c9ddbb2c610e44d75f4eea9e8e532171d53206586aab79df7a60f  tests/test_erdos272_twostar_bosluk1_generalD_strat_a255450c8d.py
+5a6020856ee9e06333dfb60978e8afcff3f2512800b4673a57ee32a9e2130189  notebooks/colab_erdos272_bosluk1_generalD_strat_a255450c8d.ipynb
+
+=== HUB_SANDBOX_LEAN (job_id=strat_a255450c8d_lean_universal_v3) ===
+exit_code: 0 | stderr: empty | warnings: 0 | timed_out: false
+
+=== LAKE BUILD (Lean 4.36.0 / formal/erdos272_bosluk1_lake) ===
+Command: cd formal/erdos272_bosluk1_lake && lake build
+info: erdos272_bosluk1_lake: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Built Erdos272TwoStarBosluk1GeneralDUniversalN (7.2s)
+'Erdos272.Bosluk1GeneralDUniversal.not_isAP_of_step_and_left_hole' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.not_isAP_of_step_and_right_hole' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.two_left_outer_general_not_ap_inter' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.two_right_outer_general_not_ap_inter' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.typeI_shared_pair_forces_gcd_bridge' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.bosluk1_general_D_divisor_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.bosluk3_kstar_repaired_assembly' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_counterexample_size_all_N_ge_9' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_Z_core_verified_by_decide' does not depend on any axioms (finite 7-set decide check)
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_Z_bounds_and_contains_5_by_decide' does not depend on any axioms (finite 7-set decide check)
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_Z_inter_QN_eq_Q9_all_N_ge_9' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_triple_inter_QN_is_nonempty_AP_all_N_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_triple_inter_triple_is_nonempty_AP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.Bosluk1GeneralDUniversal.second_loss_triple_inter_Z_high_v_is_nonempty_AP_all_N' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
+LAKE_EXIT=0
+
+=== UNITTEST SUITE ===
+Command: python3 -W error::DeprecationWarning -m unittest tests/test_erdos272_twostar_bosluk1_generalD_strat_a255450c8d.py tests/test_erdos272_twostar_bosluk1_generalD_and_second_loss_ce.py -v
+Ran 9 tests in 0.021s — OK
+UNITTEST_EXIT=0
+
+=== LOCAL SANDBOX C++20 EXACT CLIQUE SEARCH (0.0s alp-bulut CPU) ===
+CHECKSUM N=19 pair (7,13): candidates=798 max_clique=8
+N=4..18: [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6] (re-verified)
+N=19 (90 sym pairs): max=8, pair=(7,13), D=6, cands=798, wall=0.661s
+N=20 (100 sym pairs): max=8, pair=(7,13), D=6, cands=817, wall=1.486s
+N=21 (110 sym pairs): max=8, pair=(7,13), D=6, cands=992, wall=3.093s
+OEIS 2026-01 (392,167 sequences) query 0,1,1,2,2,2,2,3,3,4,4,5,6,6,6,8,8 -> 0 matches

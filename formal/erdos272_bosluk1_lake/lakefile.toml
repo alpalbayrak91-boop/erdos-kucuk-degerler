@@ -1,0 +1,7 @@
+name = "erdos272_bosluk1_lake"
+version = "0.1.0"
+defaultTargets = ["Erdos272TwoStarBosluk1GeneralDUniversalN"]
+
+[[lean_lib]]
+name = "Erdos272TwoStarBosluk1GeneralDUniversalN"
+srcDir = ".."
