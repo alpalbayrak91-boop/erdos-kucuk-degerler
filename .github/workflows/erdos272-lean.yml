@@ -1,0 +1,84 @@
+name: Erdos 272 Lean proofs
+
+# Pinned google-deepmind/formal-conjectures commit: 0cad5b952cd6db11cf9d9b0e014a4d692553e882
+# (its FormalConjectures/ErdosProblems/272.lean is the file the proofs were checked against).
+# This file deliberately contains no dollar sign (repository rule), so paths are relative to the
+# workspace root and tools are called through symlinks.
+
+on:
+  pull_request:
+    paths:
+      - 'formal/erdos272/**'
+      - '.github/workflows/erdos272-lean.yml'
+  push:
+    paths:
+      - 'formal/erdos272/**'
+      - '.github/workflows/erdos272-lean.yml'
+  workflow_dispatch:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+
+      - name: Checkout formal-conjectures at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 0cad5b952cd6db11cf9d9b0e014a4d692553e882
+          path: formal-conjectures
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none --no-modify-path
+          sudo ln -sf ~/.elan/bin/elan /usr/local/bin/elan
+          sudo ln -sf ~/.elan/bin/lake /usr/local/bin/lake
+          sudo ln -sf ~/.elan/bin/lean /usr/local/bin/lean
+
+      - name: Install the toolchain from formal-conjectures/lean-toolchain
+        working-directory: formal-conjectures
+        run: |
+          cat lean-toolchain
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version
+          lake --version
+
+      - name: Cache .lake of formal-conjectures
+        uses: actions/cache@v4
+        with:
+          path: formal-conjectures/.lake
+          key: fc-lake-0cad5b952cd6db11cf9d9b0e014a4d692553e882
+
+      - name: Fetch the Mathlib build cache
+        working-directory: formal-conjectures
+        run: lake exe cache get
+
+      - name: Build the imported module
+        working-directory: formal-conjectures
+        run: lake build FormalConjectures.ErdosProblems.«272»
+
+      - name: Compile Erdos272NonStarredConstruction
+        working-directory: formal-conjectures
+        run: |
+          time lake env lean ../formal/erdos272/Erdos272NonStarredConstruction.lean 2>&1 | tee /tmp/l1.out
+          if grep -E 'sorryAx|error' /tmp/l1.out; then exit 1; fi
+
+      - name: Compile Erdos272LowerBoundThirteen
+        working-directory: formal-conjectures
+        run: |
+          time lake env lean ../formal/erdos272/Erdos272LowerBoundThirteen.lean 2>&1 | tee /tmp/l2.out
+          if grep -E 'sorryAx|error' /tmp/l2.out; then exit 1; fi
+
+      - name: Compile Erdos272DegreeTheorem
+        working-directory: formal-conjectures
+        run: |
+          time lake env lean ../formal/erdos272/Erdos272DegreeTheorem.lean 2>&1 | tee /tmp/l3.out
+          if grep -E 'sorryAx|error' /tmp/l3.out; then exit 1; fi
