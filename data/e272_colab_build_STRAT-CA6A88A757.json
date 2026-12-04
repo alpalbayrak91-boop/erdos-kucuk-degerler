@@ -1,0 +1,111 @@
+{
+  "paket_kodu": "STRAT-CA6A88A757",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "oturum": "e272_colab_ca6a88a75-1204143746",
+  "ortam": "Google Colab Standard CPU (2 vCPU, 12 GiB RAM, Linux 6.6.159+)",
+  "maliyet_usd": 0.0,
+  "colab_bakiye_cu_sonra": 1764.5,
+  "oturum_kapatildi": true,
+  "konak_agir_derleme_yuku": 0,
+  "cpu_count": 2,
+  "start_utc": "2026-12-04T11:38:01Z",
+  "end_utc": "2026-12-04T11:54:31Z",
+  "total_sec": 989.74,
+  "durum": "BOSLUK-E1",
+  "upstream": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures",
+    "fc_commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "versions": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release); Lake version 5.0.0-src+819816b"
+  },
+  "cache_get": {
+    "rc": 0,
+    "sec": 262.21,
+    "files": "8690/8690"
+  },
+  "hedefler": {
+    "272": {
+      "command": "lake build FormalConjectures/ErdosProblems/272.lean",
+      "rc": 0,
+      "sec": 680.7,
+      "jobs": 8987,
+      "module_build_sec": 7.4,
+      "source_size": 2579,
+      "source_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+      "olean_exists": true,
+      "olean_size": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144",
+      "capraz_eslesme_onceki_colab_ve_sandbox": true
+    },
+    "L1": {
+      "file": "L1_mahokardas1_20261203-2120.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L1_ca6a88a757.olean /content/is/L1_mahokardas1_20261203-2120.lean",
+      "rc": 1,
+      "sec": 1.68,
+      "source_size": 8145,
+      "source_sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
+      "olean_exists": false,
+      "olean_size": null,
+      "olean_sha256": null,
+      "axioms": [],
+      "has_sorryAx": false,
+      "bosluk_kodu": "BOSLUK-E1",
+      "stderr_tail": "input file '/content/is/L1_mahokardas1_20261203-2120.lean' must be contained in root directory (/content/fc/)"
+    },
+    "L2": {
+      "file": "L2_mahokardas1_20261203-2120.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L2_ca6a88a757.olean /content/is/L2_mahokardas1_20261203-2120.lean",
+      "rc": 1,
+      "sec": 1.18,
+      "source_size": 13221,
+      "source_sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
+      "olean_exists": false,
+      "olean_size": null,
+      "olean_sha256": null,
+      "axioms": [],
+      "has_sorryAx": false,
+      "bosluk_kodu": "BOSLUK-E1",
+      "stderr_tail": "input file '/content/is/L2_mahokardas1_20261203-2120.lean' must be contained in root directory (/content/fc/)"
+    },
+    "L3": {
+      "file": "E272_L3_DegreeTheorem.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L3_ca6a88a757.olean /content/is/E272_L3_DegreeTheorem.lean",
+      "rc": 1,
+      "sec": 1.21,
+      "source_size": 117361,
+      "source_sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "olean_exists": false,
+      "olean_size": null,
+      "olean_sha256": null,
+      "axioms": [],
+      "has_sorryAx": false,
+      "bosluk_kodu": "BOSLUK-E1",
+      "stderr_tail": "input file '/content/is/E272_L3_DegreeTheorem.lean' must be contained in root directory (/content/fc/)"
+    }
+  },
+  "bosluk_e1_hatalar": [
+    {
+      "target": "L1",
+      "code": "BOSLUK-E1",
+      "rc": 1,
+      "has_sorryAx": false,
+      "error": "input file '/content/is/L1_mahokardas1_20261203-2120.lean' must be contained in root directory (/content/fc/)"
+    },
+    {
+      "target": "L2",
+      "code": "BOSLUK-E1",
+      "rc": 1,
+      "has_sorryAx": false,
+      "error": "input file '/content/is/L2_mahokardas1_20261203-2120.lean' must be contained in root directory (/content/fc/)"
+    },
+    {
+      "target": "L3",
+      "code": "BOSLUK-E1",
+      "rc": 1,
+      "has_sorryAx": false,
+      "error": "input file '/content/is/E272_L3_DegreeTheorem.lean' must be contained in root directory (/content/fc/)"
+    }
+  ],
+  "duzeltme_notu": "notebooks/colab_erdos_272_lean_l1_l2_l3_build.ipynb ve colab_isleri/e272_colab_ca6a88a757/calistir.py icinde L1/L2/L3 kaynaklari lake env lean --trust=0 -o cagrisi oncesinde /content/fc/_e272_prereqs/ altina kopyalanacak sekilde guncellendi."
+}
