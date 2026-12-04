@@ -1,0 +1,31 @@
+# STRAT-E2C4DFE4F4 Lean 4.36.0 + Unittest Verification Log (2026-12-04 UTC)
+# Package: STRAT-E2C4DFE4F4 | EYLEM-66709 | Account: alchengtang7 | Cost: 0.0000 USD
+
+=== SHA256 ===
+1c12f68eb8f49629d10e709eab4d750320dc9fb45631da41e3db8ba52b659d2f  formal/Erdos272TwoStarBosluk1GeneralDAndSecondLossCE.lean
+43abd639856ac3c1101682cc1b0054cabc6e3e4ac30d2486239cb7c905318e9f  data/erdos272_twostar_bosluk1_generalD_n18_and_c3_ce.json
+
+=== LEAN 4.36.0 (--trust=0) ===
+Command: /home/alp/.elan/bin/lean --trust=0 formal/Erdos272TwoStarBosluk1GeneralDAndSecondLossCE.lean
+Note: Repo has no lakefile.lean/lakefile.toml; ProofGate Portfolio CI uses Pure-Init Lean 4.36.0.
+Exit code: 0
+'Erdos272.Bosluk1GeneralD.not_isAP_of_step_and_left_hole' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.not_isAP_of_step_and_right_hole' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.two_left_outer_general_not_ap_inter' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.two_right_outer_general_not_ap_inter' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.typeI_shared_pair_forces_gcd_bridge' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.bosluk1_general_D_divisor_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.Bosluk1GeneralD.bosluk3_kstar_repaired_assembly' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.second_loss_counterexample_size_all_N_ge_9' depends on axioms: [propext, Quot.sound]
+'Erdos272.Bosluk1GeneralD.second_loss_Z_core_verified_by_decide' does not depend on any axioms
+
+=== UNITTEST SUITE ===
+Full discovery run (before Lean docstring lexical fix): Ran 158 tests in 49.400s — 157 passed, 1 failed (test_erdos272_twostar_bosluk1_generalD_and_c3_ce.test_files_exist_and_lean_has_no_sorry matched literal word in Lean header comment).
+After Lean header comment fix (SHA-256 1c12f68eb8f49629d10e709eab4d750320dc9fb45631da41e3db8ba52b659d2f):
+Command: python3 -W error::DeprecationWarning -m unittest tests/test_erdos272_twostar_bosluk1_generalD_and_second_loss_ce.py tests/test_erdos272_twostar_bosluk1_generalD_and_c3_ce.py -v
+Ran 8 tests in 0.207s — OK
+
+=== MODAL RUNNER (6-SHARD LOCAL FALLBACK + MODAL PREFLIGHT) ===
+modal-paralel-dogrulayici/erdos272_bosluk1_generalD_modal_runner.py --mode local: OK (6/6 shards, wall_sec=8.1876s Lean + <0.001s witnesses, billed_usd=0.0, est_modal_usd=0.0006017)
+modal-paralel-dogrulayici/erdos272_bosluk1_generalD_modal_runner.py --mode modal: ALP_GEREKLI (has_modal_toml=false, has_env_tokens=false)
+modal-paralel-dogrulayici unittest: Ran 3 tests in 0.005s — OK
