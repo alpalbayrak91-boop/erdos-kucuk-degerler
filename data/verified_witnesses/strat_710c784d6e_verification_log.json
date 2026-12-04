@@ -1,0 +1,106 @@
+{
+  "schema_version": "9.0.0",
+  "package_code": "STRAT-710C784D6E",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "gugilokan7",
+  "currency": "USD",
+  "total_cost_usd": 0.0,
+  "execution_environment": "local_sandbox_2core_cpu (Colab notebooks prepared for idle Colab Pro/Ultra CU)",
+  "runs": [
+    {
+      "run_id": "SHANNON-C7-5-V9-PS382-LNS",
+      "problem": "shannon_c7_5_ge_368",
+      "method": "32-clique CP-SAT + 1D/2D cuts + Polak-Schrijver m=382,a=7 warm-start (400/400 OPTIMAL rounds)",
+      "elapsed_sec": 6.91,
+      "colab_profile_ref": "cpu_free",
+      "estimated_cu": 0.0,
+      "equivalent_tpu96_cu": 0.003378,
+      "cost_usd": 0.0,
+      "result": {
+        "size": 364,
+        "theta_lb": 3.25252225,
+        "target_368_reached": false
+      },
+      "independent_verifier_passed": true,
+      "witness_sha256": "f0a83a30db207bff10719a2e9f841ecf7c402895698b9f3f6b592db7617258b5"
+    },
+    {
+      "run_id": "SHANNON-C7-5-V9-PLATEAU-DIV",
+      "problem": "shannon_c7_5_ge_368",
+      "method": "Plateau-diversified 32-clique CP-SAT LNS (368/368 OPTIMAL rounds, 292 plateau moves)",
+      "elapsed_sec": 25.07,
+      "colab_profile_ref": "cpu_free",
+      "estimated_cu": 0.0,
+      "equivalent_tpu96_cu": 0.012256,
+      "cost_usd": 0.0,
+      "result": {
+        "size": 364,
+        "theta_lb": 3.25252225,
+        "target_368_reached": false
+      },
+      "independent_verifier_passed": true,
+      "witness_sha256": "f0a83a30db207bff10719a2e9f841ecf7c402895698b9f3f6b592db7617258b5"
+    },
+    {
+      "run_id": "SHANNON-C7-5-V9-QUOTIENT-G00123",
+      "problem": "shannon_c7_5_ge_368",
+      "method": "Order-7 quotient g=(0,0,1,2,3) 2401-coset 32-clique CP-SAT (15s cap)",
+      "elapsed_sec": 14.98,
+      "colab_profile_ref": "cpu_free",
+      "estimated_cu": 0.0,
+      "equivalent_tpu96_cu": 0.007324,
+      "cost_usd": 0.0,
+      "result": {
+        "cosets": 41,
+        "codewords": 287,
+        "upper_bound_cosets": 77,
+        "target_368_reached": false
+      },
+      "independent_verifier_passed": true,
+      "witness_sha256": "bc9fa5a7408f962db0f0bfef7db0312f4fa72cbc3b7be3c67425c33fdc7c9618"
+    },
+    {
+      "run_id": "RAMSEY-R3-10-N40-V9-RELAXED-TABU",
+      "problem": "ramsey_r3_10_n40",
+      "method": "C99 -O3 Relaxed-Triangle Single-Edge Tabu (1,835,520 exact O(I_8) evals)",
+      "elapsed_sec": 15.0527,
+      "colab_profile_ref": "cpu_free",
+      "estimated_cu": 0.0,
+      "equivalent_tpu96_cu": 0.007359,
+      "cost_usd": 0.0,
+      "result": {
+        "best_tf_Ik": 19,
+        "tf_edges": 179,
+        "tf_maxdeg": 10,
+        "best_deg9_Ik": 21,
+        "deg9_edges": 178,
+        "valid_r3_10_witness": false
+      },
+      "independent_verifier_passed": true,
+      "witness_sha256": "b80aa23b1d3601464d1beb42479ef710057eab0dc77a305d563bf817a54d1fb8"
+    },
+    {
+      "run_id": "RAMSEY-R3-10-N40-V9-SA-TABU-4SEEDS",
+      "problem": "ramsey_r3_10_n40",
+      "method": "C99 -O3 Relaxed-Triangle SA+Tabu 4-seed parallel pool (2,034,924 total evals)",
+      "elapsed_sec": 24.16,
+      "colab_profile_ref": "cpu_free",
+      "estimated_cu": 0.0,
+      "equivalent_tpu96_cu": 0.011812,
+      "cost_usd": 0.0,
+      "result": {
+        "best_tf_Ik": 19,
+        "best_deg9_Ik": 21,
+        "valid_r3_10_witness": false
+      },
+      "independent_verifier_passed": true,
+      "witness_sha256": "b80aa23b1d3601464d1beb42479ef710057eab0dc77a305d563bf817a54d1fb8"
+    }
+  ],
+  "artifact_sha256": {
+    "tools/shannon_c7_5_ramsey_r3_10_colab_v9.py": "cb429dc520deca78831de8d964a2b413efa0d0347d173a5cefe2e1acc90b0e7c",
+    "notebooks/colab_shannon_c7_5_368_cpsat_v9.ipynb": "b56fe93595e3715ea3fe91baca4c2a694dfaeaf872213220a73cf26fe495547d",
+    "notebooks/colab_ramsey_r3_10_40_tabu_v9.ipynb": "28727420bf6b316a891aa091070e906866f0d76dc7b7411621d6a60e60775b49",
+    "data/verified_witnesses/strat_710c784d6e_shannon_ramsey_v9_witnesses.json": "ffecd2c1e9ebc0ab127366e33af9b338cfc9cf695026ad89ccd812687e4c9e44"
+  }
+}
