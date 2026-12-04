@@ -1,0 +1,144 @@
+{
+  "package": "STRAT-DC1A9ECABD",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "gugilokan7@gmail.com",
+  "author": "Alp Albayrak (ORCID 0009-0008-9737-4477)",
+  "cost_usd": 0.0,
+  "extends_package": "STRAT-023F0A0F33",
+  "n8_independent_verification": {
+    "total_connected_graphs": 11117,
+    "delta_ge_2_graphs": 7442,
+    "biconnected_graphs": 7123,
+    "singular_systems": 0,
+    "scan_sec_local_vm_2core_lu": 1.420,
+    "g6_sha256": "37010dfb9ca35c86bcbfd488c3e4cadcb3e918dc8c6acebd81ea966e79c35a84",
+    "census_csv_sha256": "7b0391b77d05721c7d5993186bdba46c9d4aec5dcf3c34cd93c93b554774be10",
+    "bit_identical_to_strat_023f0a0f33": true
+  },
+  "n3_to_n9_exhaustive_census": [
+    {"n": 3, "connected": 2, "delta_ge_2": 1, "biconnected": 1, "singular": 0, "H1_gt_H0_all": 0, "H1_gt_H0_d2": 0, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 0, "H2_gt_H1_d2": 0, "H2_gt_H1_bi": 0, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 4, "connected": 6, "delta_ge_2": 3, "biconnected": 3, "singular": 0, "H1_gt_H0_all": 0, "H1_gt_H0_d2": 0, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 0, "H2_gt_H1_d2": 0, "H2_gt_H1_bi": 0, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 5, "connected": 21, "delta_ge_2": 11, "biconnected": 10, "singular": 0, "H1_gt_H0_all": 0, "H1_gt_H0_d2": 0, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 0, "H2_gt_H1_d2": 0, "H2_gt_H1_bi": 0, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 6, "connected": 112, "delta_ge_2": 61, "biconnected": 56, "singular": 0, "H1_gt_H0_all": 0, "H1_gt_H0_d2": 0, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 0, "H2_gt_H1_d2": 0, "H2_gt_H1_bi": 0, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 7, "connected": 853, "delta_ge_2": 507, "biconnected": 468, "singular": 0, "H1_gt_H0_all": 0, "H1_gt_H0_d2": 0, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 15, "H2_gt_H1_d2": 3, "H2_gt_H1_bi": 0, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 8, "connected": 11117, "delta_ge_2": 7442, "biconnected": 7123, "singular": 0, "H1_gt_H0_all": 1, "H1_gt_H0_d2": 1, "H1_gt_H0_bi": 0, "H2_gt_H1_all": 263, "H2_gt_H1_d2": 68, "H2_gt_H1_bi": 39, "H2_gt_H0_all": 0, "H2_gt_H0_d2": 0, "H2_gt_H0_bi": 0},
+    {"n": 9, "connected": 261080, "delta_ge_2": 197772, "biconnected": 194066, "singular": 0, "H1_gt_H0_all": 76, "H1_gt_H0_d2": 68, "H1_gt_H0_bi": 43, "H2_gt_H1_all": 4271, "H2_gt_H1_d2": 1416, "H2_gt_H1_bi": 1131, "H2_gt_H0_all": 5, "H2_gt_H0_d2": 5, "H2_gt_H0_bi": 0}
+  ],
+  "n9_scan_metadata": {
+    "n9_connected_g6_sha256": "fe73f2b8aad1a653b6f3bee799efff369cc486688df5aeade62ce0b3b5889eb5",
+    "scan_sec_local_vm_2core_lu": 72.020,
+    "min_n_for_H2_gt_H0": 9,
+    "min_n_for_biconnected_H1_gt_H0": 9
+  },
+  "n9_all_5_H2_gt_H0_exact_witnesses": [
+    {
+      "gid": 49943,
+      "g6": "H?`bCru",
+      "m": 14,
+      "min_deg": 2,
+      "biconnected": false,
+      "u": 4,
+      "v": 0,
+      "H0": "45/11",
+      "H1": "17/4",
+      "H2": "17/4",
+      "H2_minus_H0": "7/44",
+      "H1_minus_H0": "7/44",
+      "strict_double_reversal_H0_lt_H1_lt_H2": false
+    },
+    {
+      "gid": 49929,
+      "g6": "H?`bCrs",
+      "m": 13,
+      "min_deg": 2,
+      "biconnected": false,
+      "u": 4,
+      "v": 0,
+      "H0": "43/11",
+      "H1": "255/64",
+      "H2": "2253/560",
+      "H2_minus_H0": "703/6160",
+      "H1_minus_H0": "53/704",
+      "strict_double_reversal_H0_lt_H1_lt_H2": true
+    },
+    {
+      "gid": 23460,
+      "g6": "H?`DAjw",
+      "m": 12,
+      "min_deg": 2,
+      "biconnected": false,
+      "u": 5,
+      "v": 1,
+      "H0": "41/11",
+      "H1": "239/64",
+      "H2": "37817/10048",
+      "H2_minus_H0": "4019/110528",
+      "H1_minus_H0": "5/704",
+      "strict_double_reversal_H0_lt_H1_lt_H2": true
+    },
+    {
+      "gid": 23486,
+      "g6": "H?`DAjy",
+      "m": 13,
+      "min_deg": 2,
+      "biconnected": false,
+      "u": 5,
+      "v": 1,
+      "H0": "43/11",
+      "H1": "4",
+      "H2": "7433/1892",
+      "H2_minus_H0": "37/1892",
+      "H1_minus_H0": "1/11",
+      "strict_double_reversal_H0_lt_H1_lt_H2": false
+    },
+    {
+      "gid": 5555,
+      "g6": "H?ABcZw",
+      "m": 12,
+      "min_deg": 2,
+      "biconnected": false,
+      "u": 5,
+      "v": 0,
+      "H0": "41/11",
+      "H1": "239/64",
+      "H2": "239/64",
+      "H2_minus_H0": "5/704",
+      "H1_minus_H0": "5/704",
+      "strict_double_reversal_H0_lt_H1_lt_H2": false
+    }
+  ],
+  "n9_top_biconnected_and_extremal_witnesses": {
+    "H1_gt_H0_top_all": {"gid": 170763, "g6": "HCQSjRu", "m": 16, "biconnected": false, "u": 4, "v": 1, "H0": "49/11", "H1": "19/4", "H2": "17/4", "H1_minus_H0": "13/44"},
+    "H1_gt_H0_top_biconnected_1": {"gid": 170415, "g6": "HCQRUjt", "m": 17, "biconnected": true, "u": 4, "v": 1, "H0": "418/117", "H1": "15725/4232", "H2": "1056457/310400", "H1_minus_H0": "70849/495144"},
+    "H1_gt_H0_top_biconnected_2": {"gid": 147701, "g6": "HCOe`Zq", "m": 14, "biconnected": true, "u": 5, "v": 2, "H0": "67/16", "H1": "120761/28040", "H2": "2133227/551520", "H1_minus_H0": "6687/56080"},
+    "H2_gt_H1_top_all": {"gid": 10068, "g6": "H?B@fb}", "m": 15, "biconnected": false, "u": 8, "v": 4, "H0": "29", "H1": "25", "H2": "35485/1309", "H2_minus_H1": "2760/1309"},
+    "H2_gt_H1_top_biconnected": {"gid": 28336, "g6": "H?`Dbb{", "m": 14, "biconnected": true, "u": 8, "v": 5, "H0": "190/13", "H1": "1648/153", "H2": "2215613/200088", "H2_minus_H1": "1027085/3401496"}
+  },
+  "g_tri_fifo3_plateau_and_wrapping_drop": {
+    "plateau_domain": "L >= 5 (n = L + 3 >= 8)",
+    "plateau_formula": "H_3(L) = H_2(L) = (24*L + 73) / 28",
+    "L4_wrapping_drop": {
+      "L": 4,
+      "n": 7,
+      "H0": "10",
+      "H1": "6",
+      "H2": "169/28",
+      "H3": "179/32",
+      "ordering": "H_3(4) < H_1(4) < H_2(4) < H_0(4)"
+    },
+    "lean_verification": {
+      "file": "formal/G_tri_L_fifo3_plateau.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "exit_code": 0,
+      "theorems_verified": 8,
+      "sorry_count": 0,
+      "decide_count": 0,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  },
+  "oeis_candidates_local_2026_01_0_matches": [
+    {"terms": "0,0,0,0,3,68,1416", "definition": "Number of connected graphs on n >= 3 vertices with min degree >= 2 admitting a pair (u,v) with H_2(u,v) > H_1(u,v)"},
+    {"terms": "0,0,0,0,15,263,4271", "definition": "Number of connected graphs on n >= 3 vertices admitting a pair (u,v) with H_2(u,v) > H_1(u,v)"},
+    {"terms": "0,0,0,0,0,39,1131", "definition": "Number of 2-connected graphs on n >= 3 vertices admitting a pair (u,v) with H_2(u,v) > H_1(u,v)"}
+  ]
+}
