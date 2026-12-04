@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Erdos 585 a(14) sertifikali merdiven (28 Kas). CPU calisma zamani."""
 import os
 import pathlib

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 """Combine helper outputs into labeled counts (exact integer arithmetic).
 
 method B: parse `countg --a` histograms ("<k> graphs : groupsize=<a>") of the
