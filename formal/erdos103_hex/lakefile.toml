@@ -1,0 +1,6 @@
+name = "fc_erdos103_h_hex"
+version = "0.1.0"
+defaultTargets = ["Erdos103Hex"]
+
+[[lean_lib]]
+name = "Erdos103Hex"
