@@ -1,0 +1,124 @@
+{
+  "paket_kodu": "KOMUTAN-KURTAR-f24a0ba250",
+  "kaynak_paket": "STRAT-1C6DE64AC4",
+  "gorev": "EYLEM-62571",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "mulayimabi98",
+  "tarih_utc": "2026-12-03",
+  "maliyet_usd": 0.0,
+  "dogrulama_durumu": "Bagimsiz Python + hub_sandbox_lean (exit_code=0, uyarisiz, 9 teorem, sorryAx yok) ile dogrulandi ve diske yazildi.",
+  "bosluk1_general_D_theorem": {
+    "formula": "|C*_{a,b}| <= 2 * comp(D) + incomp(D) <= tau(D) * (tau(D) - 1) < 16 * D^(2/3) < 16 * N^(2/3)",
+    "max_tau_over_D_cbrt_D_le_20000": {
+      "value": 3.527289,
+      "attained_at_D": 2520,
+      "exact_formula": "8 * (3/35)^(1/3)"
+    },
+    "regime1_all_crooked_thresholds": {
+      "exact_K_N_threshold": 470,
+      "exact_K_N_469_rhs": 109769.866,
+      "exact_K_N_470_rhs": 110196.621,
+      "exact_K_N_470_target": 110216,
+      "analytic_N_threshold": 535,
+      "analytic_N_534_rhs": 142342.266,
+      "analytic_N_535_rhs": 142829.572,
+      "analytic_N_535_target": 142846
+    },
+    "exact_max_C_star_ab_N4_to_N18": {
+      "N": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+      "values": [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6],
+      "oeis_2026_01_matches": 0,
+      "new_exact_witnesses": {
+        "N15": {
+          "pair": [3, 9],
+          "D": 6,
+          "size": 5,
+          "sets": [
+            [1, 3, 5, 7, 9, 11, 15],
+            [3, 6, 9, 15],
+            [2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
+            [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+            [1, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+          ]
+        },
+        "N16": {
+          "pair": [4, 10],
+          "D": 6,
+          "size": 6,
+          "sets": [
+            [2, 4, 6, 8, 10, 12, 16],
+            [3, 4, 5, 6, 7, 8, 9, 10, 11, 13],
+            [1, 4, 7, 10, 16],
+            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14],
+            [1, 3, 4, 5, 6, 7, 8, 9, 10],
+            [2, 4, 5, 6, 7, 8, 9, 10]
+          ]
+        },
+        "N17": {
+          "pair": [5, 11],
+          "D": 6,
+          "size": 6,
+          "sets": [
+            [2, 5, 8, 11, 17],
+            [3, 5, 7, 9, 11, 13, 17],
+            [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14],
+            [5, 6, 7, 8, 9, 10, 11, 13, 15],
+            [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+            [2, 5, 6, 7, 8, 9, 10, 11, 12]
+          ]
+        },
+        "N18": {
+          "pair": [6, 12],
+          "D": 6,
+          "size": 6,
+          "sets": [
+            [2, 4, 6, 8, 10, 12, 14, 18],
+            [6, 7, 8, 9, 10, 11, 12, 13, 15],
+            [3, 6, 9, 12, 18],
+            [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+            [3, 5, 6, 7, 8, 9, 10, 11, 12],
+            [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+          ]
+        },
+        "N19_pair_7_13_exact": {
+          "pair": [7, 13],
+          "D": 6,
+          "candidate_count": 798,
+          "exact_max_clique": 8,
+          "theorem_upper_bound": 11
+        }
+      }
+    }
+  },
+  "bosluk3_second_loss_refutation": {
+    "refuted_conjecture": "TRIYAJ_20261203.md Q1/Item 3: c >= 3 => omega(S_{z,Q}) <= C(N,2) - 2",
+    "universal_counterexample_all_N_ge_9": {
+      "z": 5,
+      "missing_M": [3, 6, 9],
+      "relative_M": [-2, 1, 4],
+      "c": 3,
+      "forbidden_triple_pairs": [[3, 6], [3, 9], [6, 9], [4, 7], [1, 7]],
+      "Z_size_ge_4": [
+        [3, 4, 5, 6, 7],
+        [3, 4, 5, 6],
+        [4, 5, 6, 7],
+        [1, 3, 5, 7, 9],
+        [1, 3, 5, 7],
+        [3, 5, 7, 9],
+        [5, 6, 7, 9]
+      ],
+      "size_formula": "C(N,2) - 1",
+      "verified_N_values": [9, 10, 11, 12, 15, 20],
+      "exact_clique_N9": 35
+    },
+    "bonus_c4_loss2_witness": {
+      "N": 17,
+      "z": 9,
+      "missing_M": [1, 7, 10, 13],
+      "relative_M": [-8, -2, 1, 4],
+      "size": 134,
+      "C_17_2": 136,
+      "loss": 2
+    }
+  }
+}
