@@ -90,6 +90,9 @@ theorem exists_avoider_family_17_9_card_134 :
       G.card = 134
 ```
 
+
+`Erdos272L5L6SharpnessAllNGe17.lean`: unified L5+L6 sharpness bridge proving `M_4(N) = N.choose 2 - 2` is exact for all `N >= 17` (`card_eq_134_sharp_at_17_9`, `exists_four_avoider_family_card_choose_two_sub_two_all_ge_17`, and `four_avoider_sharp_extremal_all_ge_17`), replayed through `v4.33.1` `leanchecker` (exit 0, 21.401s) and `--trust=0` import probe (exit 0, 15.843s).
+
 All names are in the namespace `Erdos272`. `IsStarred A` means that some element lies in every member
 of `A`; it is defined in the files themselves.
 
@@ -138,6 +141,7 @@ the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_
 147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7  Erdos272L4SharpDegreeTheorem.lean
 f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71  Erdos272L5FourAvoidersTheorem.lean
 b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witness17Card134.lean
+d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382  Erdos272L5L6SharpnessAllNGe17.lean
 ```
 
 ## Isolated single-thread `.olean` sha256 records (`leanprover/lean4:v4.33.1`, `-j 1 -DwarningAsError=true`)
@@ -149,6 +153,7 @@ a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272Degree
 42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719  Erdos272L4SharpDegreeTheorem.olean
 6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c  Erdos272L5FourAvoidersTheorem.olean
 975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7  Erdos272L6Witness17Card134.olean
+6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c  Erdos272L5L6SharpnessAllNGe17.olean
 ```
 
 ## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)

@@ -1,0 +1,84 @@
+{
+  "paket_kodu": "PAKET-E63669-L5-FOUR-AVOIDERS-20261206",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "taylanyaylan78",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures_272_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+  "cost_usd": "0.0000 USD",
+  "admission_gate": {
+    "admitted": true,
+    "reason": "ADMITTED_SINGLE_WORKER_ZERO_SWAP_SPILL",
+    "recommended_threads": 1,
+    "recommended_cpu_quota_pct": 100,
+    "estimated_swap_spill_mib": 0.0
+  },
+  "prefetch": {
+    "candidate_files": 11534,
+    "files_warmed": 11534,
+    "mib_warmed": 2193.54,
+    "max_workers": 16,
+    "elapsed_sec": 2.7581
+  },
+  "layer": {
+    "layer_id": "L5L6_SHARP",
+    "module": "Erdos272L5L6SharpnessAllNGe17",
+    "source_path": "formal/Erdos272L5L6SharpnessAllNGe17.lean",
+    "synced_path": "formal/erdos272/Erdos272L5L6SharpnessAllNGe17.lean",
+    "olean_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L5L6SharpnessAllNGe17.olean",
+    "exit_code": 0,
+    "warning_as_error": true,
+    "has_sorry_ax": false,
+    "elapsed_sec": 13.711,
+    "source_sha256": "d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382",
+    "source_bytes": 4751,
+    "source_nlink": 1,
+    "olean": {
+      "sha256": "6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c",
+      "bytes": 165064,
+      "nlink": 1
+    },
+    "theorems": [
+      "Erdos272.card_eq_134_sharp_at_17_9",
+      "Erdos272.exists_four_avoider_family_card_choose_two_sub_two_all_ge_17",
+      "Erdos272.four_avoider_sharp_extremal_all_ge_17"
+    ],
+    "axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "trust0_import_probe": {
+    "exit_code": 0,
+    "trust_zero": true,
+    "warning_as_error": true,
+    "elapsed_sec": 15.843,
+    "stdout_lines": [
+      "'Erdos272.card_eq_134_sharp_at_17_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_four_avoider_family_card_choose_two_sub_two_all_ge_17' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.four_avoider_sharp_extremal_all_ge_17' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr_lines": []
+  },
+  "leanchecker_independent_replay": {
+    "module": "Erdos272L5L6SharpnessAllNGe17",
+    "leanchecker_returncode": 0,
+    "elapsed_sec": 21.401,
+    "stdout": "",
+    "stderr": "",
+    "olean_st_nlink": 1,
+    "olean_sha256": "6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c"
+  },
+  "sync_result": {
+    "layer_id": "L5L6_SHARP",
+    "file_name": "Erdos272L5L6SharpnessAllNGe17.lean",
+    "source_sha256": "d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382",
+    "target_sha256": "d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382",
+    "target_bytes": 4751,
+    "target_nlink": 1,
+    "olean_sha256": "6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c",
+    "olean_bytes": 165064,
+    "byte_identical": true
+  },
+  "m4_exact_sequence_n5_to_25": {
+    "n_range": [5, 25],
+    "values": [0, 9, 17, 24, 33, 42, 52, 63, 75, 88, 102, 117, 134, 151, 169, 188, 208, 229, 251, 274, 298],
+    "oeis_local_matches": 0
+  }
+}
