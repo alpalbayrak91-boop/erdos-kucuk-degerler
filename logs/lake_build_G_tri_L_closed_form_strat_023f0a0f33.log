@@ -1,0 +1,15 @@
+✔ [0/4] Ran job computation
+✔ [1/4] Ran erdos_kucuk_degerler:extraDep
+ℹ [2/4] Built G_tri_L_closed_form (19s)
+trace: .> LEAN_PATH=/home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/.lake/build/lib/lean /home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/formal/G_tri_L_closed_form.lean -o /home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/.lake/build/lib/lean/G_tri_L_closed_form.olean -i /home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/.lake/build/lib/lean/G_tri_L_closed_form.ilean -c /home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/.lake/build/ir/G_tri_L_closed_form.c --setup /home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/.lake/build/ir/G_tri_L_closed_form.setup.json --json
+info: formal/G_tri_L_closed_form.lean:553:0: 'G_tri_L_closed_form.srw_g_tri_unique' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:554:0: 'G_tri_L_closed_form.fifo1_g_tri_unique' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:555:0: 'G_tri_L_closed_form.fifo2_g_tri_unique' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:556:0: 'G_tri_L_closed_form.g_tri_fifo2_strictly_slower_than_fifo1' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:557:0: 'G_tri_L_closed_form.g_tri_strict_hierarchy' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:558:0: 'G_tri_L_closed_form.g_tri_5_n8_exact_values' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:559:0: 'G_tri_L_closed_form.g_tri_exists_all_L_ge_4' depends on axioms: [propext, Quot.sound]
+info: formal/G_tri_L_closed_form.lean:560:0: 'G_tri_L_closed_form.g_leaf_negative_control_gap' depends on axioms: [propext, Quot.sound]
+✔ [3/4] Ran G_tri_L_closed_form:irArts
+✔ [4/4] Ran erdos_kucuk_degerler/G_tri_L_closed_form:default
+Build completed successfully (4 jobs).

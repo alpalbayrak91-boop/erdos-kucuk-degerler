@@ -1,0 +1,159 @@
+{
+  "package": "STRAT-023F0A0F33",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "author": "Alp Albayrak (ORCID 0009-0008-9737-4477)",
+  "n": 8,
+  "total_connected_graphs": 11117,
+  "delta_ge_2_graphs": 7442,
+  "biconnected_graphs": 7123,
+  "singular_systems": 0,
+  "counts": {
+    "H1_gt_H0": 1,
+    "H2_gt_H1_all": 263,
+    "H2_gt_H1_delta_ge_2": 68,
+    "H2_gt_H1_biconnected": 39,
+    "H2_gt_H0": 0
+  },
+  "g_tri_5_row": {
+    "gid": "4691",
+    "g6": "GCQ`eo",
+    "m": "10",
+    "min_deg": "2",
+    "biconnected": "0",
+    "is_g_tri_5": "1",
+    "singular": "0",
+    "max_h1_minus_h0": "-0.500000000000",
+    "u10": "1",
+    "v10": "7",
+    "max_h2_minus_h1": "0.142857142857",
+    "u21": "7",
+    "v21": "1",
+    "max_h2_minus_h0": "-0.500000000000",
+    "u20": "1",
+    "v20": "7"
+  },
+  "g_tri_closed_form_formulas": {
+    "domain": "L >= 4 (n = L + 3 vertices)",
+    "H0": "(4*L + 14) / 3",
+    "H1": "(3*L + 12) / 4",
+    "H2": "(24*L + 73) / 28",
+    "H2_minus_H1": "(3*L - 11) / 28",
+    "H0_minus_H2": "(40*L + 173) / 84",
+    "g_leaf_negative_control_H2_minus_H1": "-1"
+  },
+  "unique_n8_h1_gt_h0": {
+    "gid": 5233,
+    "g6": "GCQRVg",
+    "m": 12,
+    "u": 4,
+    "v": 1,
+    "H0": "41/11",
+    "H1": "239/64",
+    "H2": "215/64",
+    "H1_minus_H0": "5/704"
+  },
+  "top5_h2_gt_h1": [
+    {
+      "gid": 1151,
+      "g6": "G?`fFw",
+      "m": 12,
+      "u": 7,
+      "v": 3,
+      "H1": "58/3",
+      "H2": "1785823/87177",
+      "H2_minus_H1": "33467/29059"
+    },
+    {
+      "gid": 2639,
+      "g6": "G?qfBw",
+      "m": 12,
+      "u": 7,
+      "v": 3,
+      "H1": "93/5",
+      "H2": "487/25",
+      "H2_minus_H1": "22/25"
+    },
+    {
+      "gid": 2643,
+      "g6": "G?qfFw",
+      "m": 13,
+      "u": 7,
+      "v": 3,
+      "H1": "21",
+      "H2": "324879853/14850384",
+      "H2_minus_H1": "13021789/14850384"
+    },
+    {
+      "gid": 2580,
+      "g6": "G?qbF{",
+      "m": 13,
+      "u": 7,
+      "v": 3,
+      "H1": "151/7",
+      "H2": "157/7",
+      "H2_minus_H1": "6/7"
+    },
+    {
+      "gid": 1142,
+      "g6": "G?`fEw",
+      "m": 11,
+      "u": 7,
+      "v": 3,
+      "H1": "17",
+      "H2": "37435/2101",
+      "H2_minus_H1": "1718/2101"
+    }
+  ],
+  "cross_machine_reproducibility": {
+    "sandbox_vm_and_alp_bulut_bit_identical": true,
+    "max_double_vs_fraction_abs_err": 4.998917946252845e-13
+  },
+  "lean_build": {
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "command": "lake -v build G_tri_L_closed_form",
+    "exit_code": 0,
+    "theorems_verified": 8,
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorry_count": 0,
+    "decide_count": 0,
+    "olean_sha256": "d71fe3310621e5b1bd3875f7ab2297a7bacc6dfda27a949c6f9211de9bd8b15c",
+    "olean_bytes": 3243024
+  },
+  "files_sha256": {
+    "data/n8_connected_11117.g6": {
+      "bytes": 77819,
+      "sha256": "37010dfb9ca35c86bcbfd488c3e4cadcb3e918dc8c6acebd81ea966e79c35a84"
+    },
+    "data/n8_connected_11117_g_tri_fifo2_census.csv": {
+      "bytes": 910084,
+      "sha256": "7b0391b77d05721c7d5993186bdba46c9d4aec5dcf3c34cd93c93b554774be10"
+    },
+    "formal/G_tri_L_closed_form.lean": {
+      "bytes": 22812,
+      "sha256": "16e5f0ecf64c384ab31bc3a74c060fb61774e6f865342c3711cb8b2d4458943b"
+    },
+    "lakefile.toml": {
+      "bytes": 150,
+      "sha256": "4f1bdd7fe63bd8db1b7fd1fbccd86baf6233c9bf89d5c5eb1c3a75632b18e508"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "logs/lake_build_G_tri_L_closed_form_strat_023f0a0f33.log": {
+      "bytes": 2014,
+      "sha256": "5937e3ba722b230c17072f321f3c81edde775e94876487e5f9eb0dd3e747ea34"
+    },
+    "tools/strat_023f0a0f33_n8_g_tri_census_and_manifest.py": {
+      "bytes": 14230,
+      "sha256": "64346fabdab41767d9b1515b67579828c6fb594ca85bcf24e897b361c67ecd6f"
+    },
+    "notebooks/colab_n8_connected_g_tri_fifo2_census_strat_023f0a0f33.ipynb": {
+      "bytes": 23039,
+      "sha256": "2f243a6ec5aa2d10a216ead96454fb6e21f82a39f132f9c197f067c8aaecd194"
+    }
+  }
+}

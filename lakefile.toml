@@ -1,0 +1,7 @@
+name = "erdos_kucuk_degerler"
+version = "0.1.0"
+defaultTargets = ["G_tri_L_closed_form"]
+
+[[lean_lib]]
+name = "G_tri_L_closed_form"
+srcDir = "formal"
