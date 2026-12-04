@@ -3,7 +3,7 @@
 - **Paket:** `STRAT-A255450C8D` | **Kaynak Eylem:** `EYLEM-66709` (onceki `STRAT-02DEDCC8FD` [PR #49](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/pull/49) ve `STRAT-E2C4DFE4F4` [PR #50](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/pull/50) uzerine tekrarsiz yeni terimler, yeni evrensel teoremler ve gercek `lake build`)
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `gugilokan7` | **Tarih (UTC):** `2026-12-04`
 - **Maliyet:** `0.0000 USD` | **alp-bulut Arama CPU:** `0.0s` (tum C++20 kesin klik taramasi izole harici sandbox VM uzerinde kostu)
-- **GitHub Dali:** `alpalbayrak91-boop/erdos-kucuk-degerler` dal `feat/STRAT-A255450C8D` (yeni mukerrer PR acilmadi; PR disiplini geregi mevcut PR #49/#50 ile cakisma onlendi)
+- **GitHub Dali ve Commit SHA:** `alpalbayrak91-boop/erdos-kucuk-degerler` dal `feat/STRAT-A255450C8D` ([dal baglantisi](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/feat/STRAT-A255450C8D), 8-dosyali yayin commit SHA: `698a7d196787`; yeni mukerrer PR acilmadi)
 
 ## 1. Fiziksel Disk Dosyalari ve SHA-256 Ozeti
 
