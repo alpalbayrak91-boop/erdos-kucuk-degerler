@@ -1,0 +1,200 @@
+{
+  "metadata": {
+    "paket_kodu": "STRAT-A4E0CF10B2",
+    "konu": "KONU-4-ONCU-ARGE-VITRIN",
+    "hesap": "hortazork",
+    "timestamp_utc": "2026-12-04T11:14:08Z",
+    "currency": "USD",
+    "modal_free_tier_pool_usd_per_month": 30.0,
+    "reported_cost_usd": 0.0,
+    "alp_bulut_cpu_seconds_used": 0.0,
+    "modal_live_execution_status": "BLOCKED_MISSING_TOKEN_ON_ALP_BULUT",
+    "modal_auth_audit": {
+      "modal_cli_version": "1.7.0",
+      "modal_toml_present": false,
+      "modal_env_vars_set": false,
+      "alp_gerekli": "Modal API tokeni olusturup alp-bulut uzerinde ~/.modal.toml veya MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimlamak (2FA/hesap girisi).",
+      "execution_environment": "Isolated Gemini sandbox (g++ -O3 -fopenmp 192-bit bitset exact branch-and-bound + OR-Tools CP-SAT dual verification; 0.0s alp-bulut CPU, 0.00 USD)."
+    },
+    "extends": "erdos-kucuk-degerler/data/ssf_p_41_109_and_patroll_90015443_audit_STRAT-A4E0CF10B2.json (fills all 8 null S(p) gaps at p=79..109 and extends both exact S(p) and exact S_SF(p) to p=113, 127, 131, 137)."
+  },
+  "part1_patroll_known_references_audit": {
+    "reexam_90_015_443": {
+      "control_number": "90/015,443",
+      "requested_date": "2025-08-12",
+      "target_patent": "US8972576",
+      "target_title": "ESTABLISHING A HOME RELATIONSHIP BETWEEN A WIRELESS DEVICE AND A SERVER IN A WIRELESS NETWORK",
+      "inventor": "Eric C. Anderson",
+      "owner_of_record": "IOT Innovations, LLC",
+      "requester": "Rodney C. LeRoy, Law Office of Rodney LeRoy",
+      "examiner_group": "3992",
+      "source_urls": [
+        "https://www.uspto.gov/web/offices/com/sol/og/2025/week44/TOC.htm",
+        "https://patents.google.com/patent/US8972576B2/en"
+      ],
+      "ifw_caveat": "Public USPTO Official Gazette and Google Patents US8972576B2 records show 0 overlap with all candidate references; however, patroll/patentler/US8972576.md is absent on disk and live USPTO Patent Center IFW PDFs for 90/015,443 are not indexed in public web search, so a final USPTO Patent Center IFW check is recommended before any new submission."
+    },
+    "US9008055B2": {
+      "contest_url": "https://patroll.unifiedpatents.com/contests/SG8fctcBjgtHqLDzR",
+      "patent_url": "https://patents.google.com/patent/US9008055B2/en",
+      "target_claim": 1,
+      "earliest_priority": "2004-04-28",
+      "parent_application": "US10/833,381 (CIP parent -> US 8,972,576 B2, subject of ex parte reexam 90/015,443)",
+      "known_references_counts": {
+        "patent_citations": 60,
+        "family_cites_families": 2,
+        "npl_citations": 3
+      },
+      "patroll_tool_audit": "patroll_atif_ve_aile_denetle(hedef_patent='US9008055', canli_aile_tara=true) returned TEMIZ (dogrudan_anildi=false, anilan_aile_uyeleri=[]) for all 8 patent candidates.",
+      "candidates": [
+        {
+          "id": "EP1410202A2 / EP1410202B1",
+          "title": "Client-server model for synchronization of files (Novell, Inc.)",
+          "publication_date": "2004-04-21",
+          "url": "https://patents.google.com/patent/EP1410202B1/en",
+          "us9008055_known_ref_verdict": "TEMIZ",
+          "reexam_90_015_443_public_check": "TEMIZ_PUBLIC_PENDING_IFW_PDF"
+        },
+        {
+          "id": "US6671757B1",
+          "title": "Data transfer and synchronization system (FusionOne, Inc.)",
+          "publication_date": "2003-12-30",
+          "url": "https://patents.google.com/patent/US6671757B1/en",
+          "us9008055_known_ref_verdict": "TEMIZ",
+          "reexam_90_015_443_public_check": "TEMIZ_PUBLIC_PENDING_IFW_PDF"
+        },
+        {
+          "id": "HP iPAQ Pocket PC h4000 Series User's Guide",
+          "title": "HP iPAQ Pocket PC h4000 Series User's Guide (First Edition)",
+          "publication_date": "2003-09-09",
+          "url": "https://h10032.www1.hp.com/ctg/Manual/c00046424.pdf",
+          "us9008055_known_ref_verdict": "TEMIZ",
+          "reexam_90_015_443_public_check": "TEMIZ_PUBLIC_PENDING_IFW_PDF"
+        },
+        {
+          "id": "SyncML Sync Protocol Version 1.1",
+          "title": "SyncML Sync Protocol, Version 1.1 (Open Mobile Alliance)",
+          "publication_date": "2002-02-15",
+          "url": "https://www.openmobilealliance.org/tech/affiliates/syncml/syncml_sync_protocol_v11_20020215.pdf",
+          "us9008055_known_ref_verdict": "TEMIZ",
+          "reexam_90_015_443_public_check": "TEMIZ_PUBLIC_PENDING_IFW_PDF"
+        },
+        {
+          "id": "US6006274A + US6272545B1 + US20020176579A1 (v1 submitted 102(b) trio) + US7590101B2 + US6928476B2",
+          "title": "Submitted v1 trio and supporting candidates audited via patroll_atif_ve_aile_denetle",
+          "publication_date": "1999-12-21 to 2004-03-31",
+          "url": "https://patents.google.com/patent/US6006274A/en",
+          "us9008055_known_ref_verdict": "TEMIZ",
+          "reexam_90_015_443_public_check": "TEMIZ_PUBLIC_PENDING_IFW_PDF"
+        }
+      ]
+    },
+    "US8571286B2": {
+      "contest_url": "https://patroll.unifiedpatents.com/contests/NH9CBayeD8kqGwyxi",
+      "patent_url": "https://patents.google.com/patent/US8571286B2/en",
+      "target_claim": 1,
+      "earliest_priority": "2007-05-04",
+      "parent_application": "US12/114,627 (-> US 8,165,363 B2, Aperio Technologies, Inc.)",
+      "relation_to_reexam_90_015_443": "UNRELATED (90/015,443 is IoT Innovations US 8,972,576; US 8,571,286 is Plymouth Technologies / ex-Aperio digital pathology, parent US 8,165,363 B2)",
+      "known_references_counts": {
+        "patent_citations": 70,
+        "family_cites_families": 19,
+        "npl_citations": 6
+      },
+      "candidates": [
+        {
+          "id": "Aperio MAN-0027 Rev. B",
+          "title": "IHC Nuclear Image Analysis User's Guide (Aperio Technologies, Inc.)",
+          "publication_date": "2007-01-02",
+          "url": "https://tmalab.jhmi.edu/aperiou/userguides/IHC_Nuclear.pdf",
+          "us8571286_known_ref_verdict": "TEMIZ_BY_DOC_ID_BUT_OWN_WORK_102A_RISK",
+          "reexam_90_015_443_public_check": "UNRELATED_TEMIZ",
+          "legal_risk_note": "Published < 1 year before 2007-05-04 priority by original assignee Aperio Technologies, Inc. (not a pre-AIA 102(b) statutory bar; subject to 102(a) own-work challenge and manual pathologist decision). Prefer independent 102(b) references such as Giroud et al. 1998 (PMC4611101) + BioImagene US 2005/0136549 A1."
+        },
+        {
+          "id": "Aperio MAN-0026 Rev. B",
+          "title": "IHC Membrane Image Analysis User's Guide (Aperio Technologies, Inc.)",
+          "publication_date": "2007-01-02",
+          "url": "https://tmalab.jhmi.edu/aperiou/userguides/IHC_Membrane.pdf",
+          "us8571286_known_ref_verdict": "TEMIZ_BY_DOC_ID_BUT_OWN_WORK_102A_RISK",
+          "reexam_90_015_443_public_check": "UNRELATED_TEMIZ",
+          "legal_risk_note": "Same pre-AIA 102(a) own-work risk as MAN-0027 Rev. B."
+        }
+      ]
+    }
+  },
+  "part2_sidon_sum_free_ssf_p": {
+    "definition": "S_SF(p) is the maximum size of a subset A of Z/pZ such that all unordered sums a+b mod p (a<=b in A) are pairwise distinct (Sidon) and (A+A) intersect A = empty (sum-free / Schur-free). S(p) is the maximum size of a Sidon subset of Z/pZ.",
+    "boundary_clarification": {
+      "wave2_previous_range": "odd primes 3 <= p <= 37 (11 primes)",
+      "strat_first_pass_range": "S_SF(p) for 3 <= p <= 109 (28 primes), S(p) only for 3 <= p <= 73 (8 nulls at 79..109)",
+      "this_turn_exact_covered_range": "BOTH exact S(p) and exact S_SF(p) for all 32 odd primes 3 <= p <= 137 (21 primes with p >= 41; 4 brand-new S_SF(p) terms at p=113,127,131,137 and 12 newly completed exact S(p) & Delta(p) terms at p=79..137)",
+      "dual_verified_range": "3 <= p <= 73 (20 odd primes) independently verified by BOTH OR-Tools CP-SAT and C++17 OpenMP exact branch-and-bound",
+      "pigeonhole_upper_bound_SF": "k*(k+3)/2 <= p",
+      "pigeonhole_upper_bound_S": "k*(k+1)/2 <= p",
+      "key_findings": [
+        "Across all 32 odd primes 3 <= p <= 137, Delta(p) = S(p) - S_SF(p) is ALWAYS in {0, 1} (never >= 2).",
+        "Equality S_SF(p) = S(p) (Delta=0) holds at 13 primes: 5, 11, 19, 43, 47, 61, 79, 83, 97, 101, 103, 127, 131.",
+        "Strict gap Delta(p) = 1 holds at 19 primes: 3, 7, 13, 17, 23, 29, 31, 37, 41, 53, 59, 67, 71, 73 (Singer q=8), 89, 107, 109, 113, 137.",
+        "At p=127, S_SF(p) reaches 10 for the first time (matching S(127)=10); at p=137, S(137)=11 while S_SF(137)=10 (Delta=1)."
+      ]
+    },
+    "oeis_candidate": {
+      "terms_S_SF_odd_primes_3_to_137": [1, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 10, 10, 10],
+      "terms_S_odd_primes_3_to_137": [2, 2, 3, 3, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 7, 7, 7, 8, 8, 9, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11],
+      "terms_Delta_odd_primes_3_to_137": [1, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1],
+      "local_oeis_2026_01_matches": 0,
+      "note": "Checked against local OEIS 2026-01 (392,167 sequences) via hub_oeis_ara: 0 matches for 1,2,2,3,3,3,4,4,4,5,5,5,6,6,6,6,7,7,7,8."
+    },
+    "table": [
+      {"p": 3, "S_p": 2, "S_SF_p": 1, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 2, "pigeonhole_ub_SF": 1, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1], "sf_witness": [1], "s_exact_nodes": 0, "s_exact_ms": 0.1, "sf_exact_nodes": 0, "sf_exact_ms": 0.1},
+      {"p": 5, "S_p": 2, "S_SF_p": 2, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 2, "pigeonhole_ub_SF": 2, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1], "sf_witness": [1, 4], "s_exact_nodes": 0, "s_exact_ms": 0.01, "sf_exact_nodes": 1, "sf_exact_ms": 0.01},
+      {"p": 7, "S_p": 3, "S_SF_p": 2, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 3, "pigeonhole_ub_SF": 2, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3], "sf_witness": [1, 3], "s_exact_nodes": 2, "s_exact_ms": 0.04, "sf_exact_nodes": 3, "sf_exact_ms": 0.02},
+      {"p": 11, "S_p": 3, "S_SF_p": 3, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 4, "pigeonhole_ub_SF": 3, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4], "sf_witness": [1, 3, 8], "s_exact_nodes": 6, "s_exact_ms": 0.02, "sf_exact_nodes": 9, "sf_exact_ms": 0.05},
+      {"p": 13, "S_p": 4, "S_SF_p": 3, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 4, "pigeonhole_ub_SF": 3, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6], "sf_witness": [1, 3, 9], "s_exact_nodes": 9, "s_exact_ms": 0.01, "sf_exact_nodes": 11, "sf_exact_ms": 0.01},
+      {"p": 17, "S_p": 4, "S_SF_p": 3, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 5, "pigeonhole_ub_SF": 4, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3, 7], "sf_witness": [1, 3, 7], "s_exact_nodes": 13, "s_exact_ms": 0.02, "sf_exact_nodes": 15, "sf_exact_ms": 0.02},
+      {"p": 19, "S_p": 4, "S_SF_p": 4, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 5, "pigeonhole_ub_SF": 4, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6], "sf_witness": [1, 3, 7, 12], "s_exact_nodes": 16, "s_exact_ms": 0.01, "sf_exact_nodes": 17, "sf_exact_ms": 0.01},
+      {"p": 23, "S_p": 5, "S_SF_p": 4, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 6, "pigeonhole_ub_SF": 5, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3, 8, 14], "sf_witness": [1, 4, 6, 13], "s_exact_nodes": 25, "s_exact_ms": 0.02, "sf_exact_nodes": 31, "sf_exact_ms": 0.02},
+      {"p": 29, "S_p": 5, "S_SF_p": 4, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 7, "pigeonhole_ub_SF": 6, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13], "sf_witness": [1, 3, 7, 12], "s_exact_nodes": 93, "s_exact_ms": 0.04, "sf_exact_nodes": 128, "sf_exact_ms": 0.04},
+      {"p": 31, "S_p": 6, "S_SF_p": 5, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 7, "pigeonhole_ub_SF": 6, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3, 8, 12, 18], "sf_witness": [1, 4, 6, 13, 21], "s_exact_nodes": 87, "s_exact_ms": 0.04, "sf_exact_nodes": 136, "sf_exact_ms": 0.04},
+      {"p": 37, "S_p": 6, "S_SF_p": 5, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 8, "pigeonhole_ub_SF": 7, "is_new_ge_41": false, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 23], "sf_witness": [1, 4, 6, 13, 23], "s_exact_nodes": 248, "s_exact_ms": 0.08, "sf_exact_nodes": 343, "sf_exact_ms": 0.1},
+      {"p": 41, "S_p": 6, "S_SF_p": 5, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 8, "pigeonhole_ub_SF": 7, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 31], "sf_witness": [1, 3, 7, 12, 20], "s_exact_nodes": 504, "s_exact_ms": 0.12, "sf_exact_nodes": 786, "sf_exact_ms": 0.16},
+      {"p": 43, "S_p": 6, "S_SF_p": 6, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 8, "pigeonhole_ub_SF": 7, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21], "sf_witness": [1, 3, 8, 25, 31, 35], "s_exact_nodes": 760, "s_exact_ms": 0.15, "sf_exact_nodes": 762, "sf_exact_ms": 0.21},
+      {"p": 47, "S_p": 6, "S_SF_p": 6, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 9, "pigeonhole_ub_SF": 8, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21], "sf_witness": [1, 3, 7, 17, 22, 30], "s_exact_nodes": 1661, "s_exact_ms": 0.29, "sf_exact_nodes": 1600, "sf_exact_ms": 0.35},
+      {"p": 53, "S_p": 7, "S_SF_p": 6, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 9, "pigeonhole_ub_SF": 8, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21, 31], "sf_witness": [1, 3, 7, 12, 22, 40], "s_exact_nodes": 2907, "s_exact_ms": 0.63, "sf_exact_nodes": 4244, "sf_exact_ms": 0.92},
+      {"p": 59, "S_p": 7, "S_SF_p": 6, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 10, "pigeonhole_ub_SF": 9, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21, 31], "sf_witness": [1, 3, 7, 12, 20, 34], "s_exact_nodes": 7159, "s_exact_ms": 1.44, "sf_exact_nodes": 10610, "sf_exact_ms": 2.22},
+      {"p": 61, "S_p": 7, "S_SF_p": 7, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 10, "pigeonhole_ub_SF": 9, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21, 32], "sf_witness": [1, 4, 9, 27, 34, 49, 51], "s_exact_nodes": 9700, "s_exact_ms": 2.11, "sf_exact_nodes": 9128, "sf_exact_ms": 2.61},
+      {"p": 67, "S_p": 8, "S_SF_p": 7, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 11, "pigeonhole_ub_SF": 10, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3, 7, 12, 20, 30, 46], "sf_witness": [1, 3, 7, 12, 20, 30, 46], "s_exact_nodes": 15238, "s_exact_ms": 3.98, "sf_exact_nodes": 22780, "sf_exact_ms": 6.07},
+      {"p": 71, "S_p": 8, "S_SF_p": 7, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 11, "pigeonhole_ub_SF": 10, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 4, 6, 13, 21, 43, 61], "sf_witness": [1, 4, 6, 13, 21, 32, 50], "s_exact_nodes": 28268, "s_exact_ms": 6.75, "sf_exact_nodes": 42839, "sf_exact_ms": 10.48},
+      {"p": 73, "S_p": 9, "S_SF_p": 8, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 11, "pigeonhole_ub_SF": 10, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": true, "s_witness": [0, 1, 3, 7, 15, 31, 36, 54, 63], "sf_witness": [1, 3, 7, 15, 31, 36, 54, 63], "s_exact_nodes": 25396, "s_exact_ms": 7.75, "sf_exact_nodes": 37940, "sf_exact_ms": 11.59},
+      {"p": 79, "S_p": 8, "S_SF_p": 8, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 12, "pigeonhole_ub_SF": 11, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 31, 45], "sf_witness": [1, 3, 9, 22, 46, 50, 57, 62], "s_exact_nodes": 92447, "s_exact_ms": 18.89, "sf_exact_nodes": 88741, "sf_exact_ms": 25.36},
+      {"p": 83, "S_p": 8, "S_SF_p": 8, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 12, "pigeonhole_ub_SF": 11, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 31, 47], "sf_witness": [1, 4, 6, 14, 26, 50, 57, 68], "s_exact_nodes": 159269, "s_exact_ms": 31.09, "sf_exact_nodes": 149692, "sf_exact_ms": 43.61},
+      {"p": 89, "S_p": 9, "S_SF_p": 8, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 12, "pigeonhole_ub_SF": 11, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 14, 21, 32, 54, 66], "sf_witness": [1, 3, 7, 12, 20, 35, 49, 65], "s_exact_nodes": 223550, "s_exact_ms": 58.03, "sf_exact_nodes": 316722, "sf_exact_ms": 91.25},
+      {"p": 97, "S_p": 9, "S_SF_p": 9, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 13, "pigeonhole_ub_SF": 12, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 40, 54, 72], "sf_witness": [1, 4, 9, 20, 35, 45, 47, 77, 84], "s_exact_nodes": 605206, "s_exact_ms": 151.98, "sf_exact_nodes": 593142, "sf_exact_ms": 207.79},
+      {"p": 101, "S_p": 9, "S_SF_p": 9, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 13, "pigeonhole_ub_SF": 12, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 31, 45, 67], "sf_witness": [1, 3, 8, 19, 47, 59, 68, 72, 82], "s_exact_nodes": 1007063, "s_exact_ms": 243.98, "sf_exact_nodes": 952707, "sf_exact_ms": 325.51},
+      {"p": 103, "S_p": 9, "S_SF_p": 9, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 13, "pigeonhole_ub_SF": 12, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 31, 45, 81], "sf_witness": [1, 4, 6, 14, 23, 30, 57, 68, 89], "s_exact_nodes": 1300686, "s_exact_ms": 306.36, "sf_exact_nodes": 1208816, "sf_exact_ms": 407.76},
+      {"p": 107, "S_p": 10, "S_SF_p": 9, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 14, "pigeonhole_ub_SF": 13, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 9, 22, 24, 36, 61, 67, 78], "sf_witness": [1, 3, 7, 17, 25, 30, 61, 73, 82], "s_exact_nodes": 1369053, "s_exact_ms": 418.48, "sf_exact_nodes": 1973242, "sf_exact_ms": 645.36},
+      {"p": 109, "S_p": 10, "S_SF_p": 9, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 14, "pigeonhole_ub_SF": 13, "is_new_ge_41": true, "is_new_extension_ge_113": false, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 14, 41, 48, 60, 84, 93], "sf_witness": [1, 4, 6, 13, 41, 49, 60, 83, 93], "s_exact_nodes": 1740475, "s_exact_ms": 522.96, "sf_exact_nodes": 2519286, "sf_exact_ms": 808.11},
+      {"p": 113, "S_p": 10, "S_SF_p": 9, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 14, "pigeonhole_ub_SF": 13, "is_new_ge_41": true, "is_new_extension_ge_113": true, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 28, 46, 54, 83, 103], "sf_witness": [1, 4, 6, 13, 21, 37, 51, 62, 91], "s_exact_nodes": 2821808, "s_exact_ms": 813.01, "sf_exact_nodes": 4057139, "sf_exact_ms": 1265.94},
+      {"p": 127, "S_p": 10, "S_SF_p": 10, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 15, "pigeonhole_ub_SF": 14, "is_new_ge_41": true, "is_new_extension_ge_113": true, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 3, 7, 12, 20, 30, 44, 72, 94], "sf_witness": [1, 4, 10, 21, 37, 45, 50, 52, 75, 109], "s_exact_nodes": 13763507, "s_exact_ms": 3852.74, "sf_exact_nodes": 13150888, "sf_exact_ms": 4893.66},
+      {"p": 131, "S_p": 10, "S_SF_p": 10, "gap_S_minus_S_SF": 0, "pigeonhole_ub_S": 15, "pigeonhole_ub_SF": 14, "is_new_ge_41": true, "is_new_extension_ge_113": true, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 13, 21, 31, 47, 70, 99], "sf_witness": [1, 4, 6, 18, 43, 52, 78, 88, 108, 116], "s_exact_nodes": 21290376, "s_exact_ms": 5587.06, "sf_exact_nodes": 19816800, "sf_exact_ms": 7433.01},
+      {"p": 137, "S_p": 11, "S_SF_p": 10, "gap_S_minus_S_SF": 1, "pigeonhole_ub_S": 16, "pigeonhole_ub_SF": 15, "is_new_ge_41": true, "is_new_extension_ge_113": true, "dual_verified_cpsat_and_cpp": false, "s_witness": [0, 1, 4, 6, 14, 25, 32, 47, 74, 86, 103], "sf_witness": [1, 4, 6, 13, 23, 51, 65, 81, 106, 114], "s_exact_nodes": 26533425, "s_exact_ms": 8849.44, "sf_exact_nodes": 37167621, "sf_exact_ms": 13523.77}
+    ]
+  },
+  "source_urls": [
+    "https://www.uspto.gov/web/offices/com/sol/og/2025/week44/TOC.htm",
+    "https://patroll.unifiedpatents.com/contests/SG8fctcBjgtHqLDzR",
+    "https://patroll.unifiedpatents.com/contests/NH9CBayeD8kqGwyxi",
+    "https://patents.google.com/patent/US9008055B2/en",
+    "https://patents.google.com/patent/US8972576B2/en",
+    "https://patents.google.com/patent/US8571286B2/en",
+    "https://patents.google.com/patent/US8165363B2/en",
+    "https://patents.google.com/patent/EP1410202B1/en",
+    "https://patents.google.com/patent/US6671757B1/en",
+    "https://h10032.www1.hp.com/ctg/Manual/c00046424.pdf",
+    "https://www.openmobilealliance.org/tech/affiliates/syncml/syncml_sync_protocol_v11_20020215.pdf",
+    "https://tmalab.jhmi.edu/aperiou/userguides/IHC_Nuclear.pdf",
+    "https://tmalab.jhmi.edu/aperiou/userguides/IHC_Membrane.pdf",
+    "https://oeis.org/A288583"
+  ]
+}
