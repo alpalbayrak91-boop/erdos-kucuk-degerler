@@ -1,0 +1,163 @@
+{
+  "paket_kodu": "EYLEM-2163-12011550",
+  "hesap": "hortazork",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "problem": "Erdos Problem #609 (n=4, K_17, f(4)=7 vs f(4)>=9)",
+  "sources": [
+    "https://www.erdosproblems.com/609",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/609.lean",
+    "https://arxiv.org/abs/1602.07607",
+    "https://arxiv.org/abs/2412.07708",
+    "https://arxiv.org/abs/2506.14910"
+  ],
+  "cost_usd": "0.00",
+  "universal_degree_ceiling_theorem": {
+    "statement": "Every {C_3, C_5, C_7}-free graph G on 17 vertices with alpha(G) <= 8 satisfies Delta(G) <= 6.",
+    "sharp": true,
+    "sharpness_witness_orbit": "A41 = (1, 1, 1, 1, 1, 1, 1, 5, 5) achieves max degree 6 at layers 6 and 7.",
+    "forced_star_partitions_at_v": [
+      [6, 6, 4, 0],
+      [6, 6, 3, 1],
+      [6, 6, 2, 2],
+      [6, 5, 5, 0],
+      [6, 5, 4, 1],
+      [6, 5, 3, 2],
+      [6, 4, 4, 2],
+      [6, 4, 3, 3],
+      [5, 5, 5, 1],
+      [5, 5, 4, 2],
+      [5, 5, 3, 3],
+      [5, 4, 4, 3],
+      [4, 4, 4, 4]
+    ],
+    "forced_star_partition_count": 13
+  },
+  "lovasz_theta_conormal_obstruction_note": {
+    "theta_bar_C9": 2.064177772475912,
+    "theta_pow_3": 8.795079414830456,
+    "theta_pow_4": 18.15460726470933,
+    "consequence": "theta(bar(C_9))^3 < 9 gives an analytical proof of omega(C_9^{*3}) = 8, whereas theta(bar(C_9))^4 = 18.1546 > 17 shows that Lovasz theta alone does not settle omega(C_9^{*4}) <= 16."
+  },
+  "c9_orbits_ge_39": {
+    "A41": [1, 1, 1, 1, 1, 1, 1, 5, 5],
+    "B41": [1, 1, 1, 1, 1, 1, 2, 5, 4],
+    "C41": [1, 1, 1, 1, 1, 1, 3, 5, 3],
+    "D40": [1, 1, 1, 1, 1, 2, 4, 4, 2],
+    "E39": [1, 1, 1, 1, 1, 2, 3, 4, 3]
+  },
+  "compact_encoding": {
+    "name": "inS_auxiliary_indep4_seqcounter_cadical195",
+    "variables_range": [2763, 2823],
+    "clauses_range": [18561, 18649],
+    "overlap_constraint": "unconstrained (ov >= 0)",
+    "complement_constraint": "arbitrary {C_3, C_5}-free (strictly stronger than {C_3, C_5, C_7}-free)"
+  },
+  "new_unconditional_e39_e40_drat_certificates": [
+    {
+      "pair": "(A41,D40)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 13.506,
+      "conflicts": 326849,
+      "drat_steps": 736689,
+      "drat_sha256": "036ab70655ad7b61138d091c3fc2a4dcd3258b9596100d1e656fba3dda010cf2",
+      "vars": 2819,
+      "clauses": 18641
+    },
+    {
+      "pair": "(B41,D40)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 21.444,
+      "conflicts": 460910,
+      "drat_steps": 1006072,
+      "drat_sha256": "bffc61bdc3de96c38d88845203f5c59d6184d8db2d39c78dff3fe216eeeda09a",
+      "vars": 2783,
+      "clauses": 18569
+    },
+    {
+      "pair": "(C41,D40)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 21.67,
+      "conflicts": 469653,
+      "drat_steps": 1051269,
+      "drat_sha256": "2d6eec7dd5a2abeaeb2eef9ef944d3cac6f5856554d0c788a8bc93288f0fc1fa",
+      "vars": 2819,
+      "clauses": 18605
+    },
+    {
+      "pair": "(D40,D40)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 41.94,
+      "conflicts": 783722,
+      "drat_steps": 1690381,
+      "drat_sha256": "d7a84ad1c0082e625a3d271c83b97f4853fbb39d1c3e5dfb84f58ca53161243d",
+      "vars": 2819,
+      "clauses": 18614
+    },
+    {
+      "pair": "(A41,E39)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 13.716,
+      "conflicts": 315428,
+      "drat_steps": 734744,
+      "drat_sha256": "c257c3a6715173e26af114baa51e8872e476f4755c444e61ea0d39ceb8f39e8d",
+      "vars": 2823,
+      "clauses": 18649
+    },
+    {
+      "pair": "(B41,E39)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 21.056,
+      "conflicts": 476686,
+      "drat_steps": 1027572,
+      "drat_sha256": "bb7ecf4b159457d7e9593c603a86cabcc6a7c0558944fcd1255e97c6a9371cef",
+      "vars": 2787,
+      "clauses": 18577
+    },
+    {
+      "pair": "(C41,E39)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 21.6,
+      "conflicts": 457937,
+      "drat_steps": 1039596,
+      "drat_sha256": "743ec425a5abc55bcae13766ffc26a453ba64bc72228679fec251ec66d3f9cd1",
+      "vars": 2823,
+      "clauses": 18613
+    },
+    {
+      "pair": "(D40,E39)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 37.945,
+      "conflicts": 763849,
+      "drat_steps": 1573077,
+      "drat_sha256": "fea5fc0616bcf74198d5debafe5ae87ed4675b937d3223cada6ae332e60b1253",
+      "vars": 2823,
+      "clauses": 18622
+    },
+    {
+      "pair": "(E39,E39)",
+      "forbid_c7": false,
+      "sat": false,
+      "elapsed_sec": 36.805,
+      "conflicts": 817205,
+      "drat_steps": 1764636,
+      "drat_sha256": "6c1eb57ab7520a0a06520af58c1ffe8242738716fa244bb1ef5765bcf97551c3",
+      "vars": 2823,
+      "clauses": 18631
+    }
+  ],
+  "total_new_9_pair_drat_steps": 10624036,
+  "combined_15_pair_e_ge_39_drat_steps": 17647924,
+  "status_summary": {
+    "f4_ge_7": "VERIFIED (Z_17 cyclotomic + non-circulant CaDiCaL witness)",
+    "all_15_c9_pairs_e_ge_39": "UNCONDITIONALLY UNSAT + DRAT (6/6 at e=41 + 9/9 at e in {40, 39})",
+    "general_f4_eq_7": "OPEN (<=38-edge C_9 pairs and general non-C_9/omega(C_9^4)<=16 remain open)"
+  }
+}
