@@ -1,0 +1,176 @@
+{
+  "paket_kodu": "STRAT-EDFB54D3D3",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "taylanyaylan78",
+  "tarih_utc": "2026-12-04",
+  "maliyet_usd": 0.0,
+  "hesaplama_ortami": "Izole sandbox VM (2 vCPU, g++ 12.2.0 -O3 -fopenmp, alp-bulut CPU kullanilmadi)",
+  "lean_dogrulama": {
+    "dosya": "formal/Erdos272TwoStarBosluk3aCollapseAndRefutation.lean",
+    "job_id": "e272_bosluk3a_collapse_refutation_v2_20261204",
+    "exit_code": 0,
+    "uyari_sayisi": 0,
+    "evrensel_teoremler_decide_yok": [
+      "ap_step_ge_two_span",
+      "bosluk3a_small_my_forces_d_eq_1",
+      "bosluk3a_interior_x_right_missing",
+      "bosluk3a_interior_x_left_missing",
+      "bosluk3a_interior_x_forces_min_missing",
+      "bosluk3a_d1_prefix_suffix_surplus",
+      "bosluk3a_nonstar_obstruction_card"
+    ],
+    "sonlu_decide_taniklari": [
+      "bosluk3a_standalone_refuted_N10_by_decide",
+      "bosluk3a_standalone_refuted_N14_by_decide",
+      "bosluk3a_N10_38sets_pairwise_ap_by_decide"
+    ]
+  },
+  "bosluk1_exact_max_C_star_N4_to_N25": {
+    "N": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+    "values": [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 8, 8, 8, 8, 8, 8, 10],
+    "oeis_2026_01_matches": 0,
+    "new_exact_N19_to_N25": {
+      "19": {
+        "pair": [7, 13],
+        "D": 6,
+        "cands": 798,
+        "sym_pairs": 90,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [4, 6, 7, 8, 9, 10, 11, 12, 13],
+          [3, 5, 7, 9, 11, 13, 15, 19],
+          [1, 5, 7, 9, 11, 13],
+          [4, 7, 10, 13, 19],
+          [1, 7, 10, 13]
+        ]
+      },
+      "20": {
+        "pair": [7, 13],
+        "D": 6,
+        "cands": 817,
+        "sym_pairs": 100,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          [4, 7, 8, 9, 10, 11, 12, 13],
+          [3, 5, 7, 9, 11, 13, 19],
+          [1, 5, 7, 9, 11, 13],
+          [4, 7, 10, 13, 19],
+          [1, 7, 10, 13]
+        ]
+      },
+      "21": {
+        "pair": [7, 13],
+        "D": 6,
+        "cands": 992,
+        "sym_pairs": 110,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+          [5, 7, 9, 11, 13, 19],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+          [4, 7, 10, 13, 19],
+          [4, 6, 7, 8, 9, 10, 11, 12, 13],
+          [1, 7, 9, 11, 13, 15],
+          [1, 7, 10, 13, 16]
+        ]
+      },
+      "22": {
+        "pair": [7, 13],
+        "D": 6,
+        "cands": 1346,
+        "sym_pairs": 121,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 16],
+          [7, 9, 11, 13, 15, 19],
+          [4, 7, 10, 13, 19],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 17],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+          [4, 7, 8, 9, 10, 11, 12, 13],
+          [1, 7, 9, 11, 13, 15, 17],
+          [1, 7, 10, 13, 16]
+        ]
+      },
+      "23": {
+        "pair": [5, 17],
+        "D": 12,
+        "cands": 699,
+        "sym_pairs": 132,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20],
+          [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19],
+          [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21],
+          [5, 7, 9, 11, 13, 15, 17, 23],
+          [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+          [2, 5, 8, 11, 14, 17, 23]
+        ]
+      },
+      "24": {
+        "pair": [5, 17],
+        "D": 12,
+        "cands": 710,
+        "sym_pairs": 144,
+        "size": 8,
+        "sets": [
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20],
+          [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19],
+          [2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+          [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+          [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21],
+          [5, 7, 9, 11, 13, 15, 17, 19, 23],
+          [1, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+          [2, 5, 8, 11, 14, 17, 23]
+        ]
+      },
+      "25": {
+        "pair": [7, 19],
+        "D": 12,
+        "cands": 1498,
+        "sym_pairs": 156,
+        "size": 10,
+        "sets": [
+          [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+          [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22],
+          [5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+          [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21],
+          [3, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+          [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23],
+          [5, 7, 9, 11, 13, 15, 17, 19, 21, 25],
+          [1, 7, 9, 11, 13, 15, 17, 19, 21],
+          [7, 10, 13, 16, 19, 25],
+          [1, 7, 10, 13, 16, 19]
+        ]
+      }
+    }
+  },
+  "bosluk3a_standalone_refutation": {
+    "refuted_claim": "|F_y| <= 1 + m_y + |Q_{F_y}| (ve dolayisiyla |F_y| <= 1 + m_y + |Q_{F_y} \\ K*_x|) yalniz [N]\\{x} in F_y ve F_y ikili AP-kesisimi ile (F_x != bos kullanilmadan)",
+    "counterexamples": [
+      {"N": 10, "x": 1, "y": 6, "Fy_size": 38, "m_y": 8, "Q_Fy_size": 28, "rhs_1_my_Q": 37, "excess": 1},
+      {"N": 14, "x": 1, "y": 8, "Fy_size": 80, "m_y": 12, "Q_Fy_size": 66, "rhs_1_my_Q": 79, "excess": 1}
+    ],
+    "nonstar_Fx_nonempty_drop": [
+      {"N": 10, "x": 1, "y": 6, "best_A0_in_Fx": [1, 2, 5, 8], "max_Fy_size": 32, "max_diff": -5},
+      {"N": 14, "x": 1, "y": 8, "best_A0_in_Fx": [1, 2, 6, 10, 14], "max_Fy_size": 68, "max_diff": -11}
+    ]
+  },
+  "global_twostar_exact_bbmc_N7_to_N13": [
+    {"N": 7, "C_N_2_plus_1": 22, "target_ge": 23, "sym_pairs": 12, "max_core": 93, "nodes": 501, "counterexamples": 0, "seconds": 0.001},
+    {"N": 8, "C_N_2_plus_1": 29, "target_ge": 30, "sym_pairs": 16, "max_core": 189, "nodes": 2310, "counterexamples": 0, "seconds": 0.003},
+    {"N": 9, "C_N_2_plus_1": 37, "target_ge": 38, "sym_pairs": 20, "max_core": 381, "nodes": 11117, "counterexamples": 0, "seconds": 0.018},
+    {"N": 10, "C_N_2_plus_1": 46, "target_ge": 47, "sym_pairs": 25, "max_core": 765, "nodes": 61821, "counterexamples": 0, "seconds": 0.158},
+    {"N": 11, "C_N_2_plus_1": 56, "target_ge": 57, "sym_pairs": 30, "max_core": 1533, "nodes": 270202, "counterexamples": 0, "seconds": 1.294},
+    {"N": 12, "C_N_2_plus_1": 67, "target_ge": 68, "sym_pairs": 36, "max_core": 3069, "nodes": 1124679, "counterexamples": 0, "seconds": 11.210},
+    {"N": 13, "C_N_2_plus_1": 79, "target_ge": 80, "sym_pairs": 42, "max_core": 6141, "nodes": 6168364, "counterexamples": 0, "seconds": 132.723}
+  ]
+}
