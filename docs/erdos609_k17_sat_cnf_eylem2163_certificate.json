@@ -1,0 +1,61 @@
+{
+  "paket_kodu": "EYLEM-2163-12011550",
+  "eylem_no": 2163,
+  "hesap": "mulayimabi98",
+  "problem": "Erdos Problem #609 (n=4, K_17, 4-edge-coloring odd girth)",
+  "primary_sources": [
+    "https://www.erdosproblems.com/609",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/609.lean",
+    "https://arxiv.org/abs/1602.07607",
+    "https://arxiv.org/abs/2412.07708",
+    "https://arxiv.org/abs/2506.14910"
+  ],
+  "verdict": {
+    "f_4_lower_bound": 7,
+    "f_4_lower_bound_status": "PROVED_SAT_WITNESS",
+    "f_4_upper_bound_full_k17": "OPEN_PARTIALLY_CLOSED",
+    "unconditional_2x41_c9_blowup_closure": "PROVED_UNSAT_DRAT_6_OF_6",
+    "omega_c9_pow3": 8,
+    "omega_c9_pow3_status": "PROVED_INFEASIBLE_N9_CPSAT"
+  },
+  "controls": {
+    "K5_k2_noC3C5": {"sat": false, "elapsed_sec": 0.0006, "drat_steps": 51, "drat_sha256": "a3419e2549b1ee2a82be4de22937c66c1e9bd9b7c52ab48d2d9d6b03a74ebdec"},
+    "K9_k3_noC3C5": {"sat": false, "elapsed_sec": 0.6721, "drat_steps": 74185, "drat_sha256": "094484eac1f0a328b8623343bb36f651c105b88916be5ed19da8272eabca5b88"},
+    "K17_k4_noC3C5_SAT_witness": {"sat": true, "elapsed_sec": 1.0388, "edge_counts": [31, 28, 31, 46], "odd_girths": [7, 7, 7, 7], "witness_sha256": "9f75e21fd8cb96636e2c052b2428b3bec19c8867b180ba168394a0ff64f231dc"}
+  },
+  "k17_noncirculant_noC3C5_witness": {
+    "vertices": 17,
+    "colors": 4,
+    "edge_counts": [31, 28, 31, 46],
+    "odd_girths": [7, 7, 7, 7],
+    "sha256": "9f75e21fd8cb96636e2c052b2428b3bec19c8867b180ba168394a0ff64f231dc",
+    "color_edges": [
+      [[0,1],[0,2],[0,3],[0,4],[1,10],[1,12],[2,9],[2,11],[2,16],[3,6],[3,12],[3,16],[4,6],[4,16],[5,6],[5,11],[5,16],[7,8],[7,12],[7,14],[8,9],[8,11],[8,13],[9,14],[9,15],[10,13],[11,14],[11,15],[12,13],[13,14],[15,16]],
+      [[0,5],[0,6],[0,7],[1,2],[1,5],[1,6],[1,9],[1,11],[2,10],[3,7],[3,11],[3,15],[4,5],[4,9],[4,11],[6,10],[7,13],[8,14],[8,15],[8,16],[9,10],[9,13],[9,16],[10,11],[11,13],[12,14],[12,15],[12,16]],
+      [[0,8],[0,9],[0,10],[0,11],[1,3],[1,4],[2,3],[2,4],[2,5],[2,6],[2,12],[3,8],[3,10],[3,13],[3,14],[4,10],[5,9],[5,10],[6,9],[6,11],[7,9],[7,11],[7,15],[7,16],[8,12],[9,12],[11,12],[13,15],[13,16],[14,15],[14,16]],
+      [[0,12],[0,13],[0,14],[0,15],[0,16],[1,7],[1,8],[1,13],[1,14],[1,15],[1,16],[2,7],[2,8],[2,13],[2,14],[2,15],[3,4],[3,5],[3,9],[4,7],[4,8],[4,12],[4,13],[4,14],[4,15],[5,7],[5,8],[5,12],[5,13],[5,14],[5,15],[6,7],[6,8],[6,12],[6,13],[6,14],[6,15],[6,16],[7,10],[8,10],[9,11],[10,12],[10,14],[10,15],[10,16],[11,16]]
+    ]
+  },
+  "unconditional_2x41_c9_unsat_drat": [
+    {"pair": "(A,A)", "vars": 9522, "clauses": 33501, "sat": false, "elapsed_sec": 6.229, "conflicts": 192816, "drat_steps": 522523, "drat_sha256": "eedd9c08b153d442971bd63641b9da37234979068cee33ecc05f714921d30918"},
+    {"pair": "(A,B)", "vars": 9550, "clauses": 33541, "sat": false, "elapsed_sec": 11.815, "conflicts": 366584, "drat_steps": 895631, "drat_sha256": "40f5589e6ed54eede82042b8f6f4b8a0e55e020600f48a5bce69846281e93dd8"},
+    {"pair": "(A,C)", "vars": 9554, "clauses": 33549, "sat": false, "elapsed_sec": 12.206, "conflicts": 390459, "drat_steps": 970788, "drat_sha256": "a406c96ece3caad2f26b4b4b31c1aebb7a27050b4e55d5f017ef5cded1f457cc"},
+    {"pair": "(B,B)", "vars": 9982, "clauses": 34477, "sat": false, "elapsed_sec": 24.419, "conflicts": 669453, "drat_steps": 1500138, "drat_sha256": "181ac01bf42bbf8af35516ae538fe26179a36537870d58f2fe388bfcc92aaa92"},
+    {"pair": "(B,C)", "vars": 9986, "clauses": 34485, "sat": false, "elapsed_sec": 23.37, "conflicts": 658485, "drat_steps": 1488778, "drat_sha256": "630d1f1641598c7f5124908f2c8c76b90fa20f4793361070b3d7dee16421d1fb"},
+    {"pair": "(C,C)", "vars": 9986, "clauses": 34485, "sat": false, "elapsed_sec": 26.684, "conflicts": 720358, "drat_steps": 1646030, "drat_sha256": "19b49d01937abe3e2ce3b427771ef95a91acf65fadf9a896e90484f7f6944edf"}
+  ],
+  "total_2x41_drat_steps": 7023888,
+  "corollaries_closed": [
+    "Regime II (2x41 C_9-blowup + 2x32 C_11-blowup): 18/18 canonical 4-tuples UNSAT (closes all 6 remaining open tuples from IS-AMAHOKA-EEF838)",
+    "Regime III (3x41 C_9-blowup + 1x32 C_11-blowup): 100% UNSAT",
+    "2x41 C_9-blowup + 2x27 non-C_9-homomorphic odd-K_4: 100% UNSAT without ov(G_0,G_1)=0 restriction",
+    "2x41 C_9-blowup + 1x32 C_11-blowup + 1x27 odd-K_4: 100% UNSAT",
+    "3x41 C_9-blowup + 1x27 odd-K_4: 100% UNSAT",
+    "4x41 C_9-blowup: 100% UNSAT",
+    "Any K_17 4-coloring with >=2 colors inside 41-edge C_9-blowups and remaining 2 colors arbitrary {C_3, C_5}-free graphs: 100% UNSAT"
+  ],
+  "remaining_open_for_full_f4_eq_7": [
+    "At most one 41-edge C_9-blowup with remaining C_9-blowups having <=40 edges (e.g. 4xC_9 with <=1 color at 41 edges, or 3xC_9+1xC_11 with <=1 color at 41 edges)",
+    "Full unconstrained K_17 {C_3,C_5,C_7}-free 4-coloring SAT (timed out >600s flat CNF; local search reached minimum penalty 42 on general K_17 and 1 uncovered pair on C_9^4)"
+  ]
+}
