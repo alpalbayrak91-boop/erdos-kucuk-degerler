@@ -1,0 +1,92 @@
+{
+  "paket_kodu": "STRAT-FA51B647C4",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "maliyet_usd": 0.0,
+  "started_utc": "2026-12-04T16:50:07Z",
+  "finished_utc": "2026-12-04T17:18:13Z",
+  "host_initial": {
+    "mem_total_gi": 62,
+    "mem_used_gi": 22,
+    "mem_available_gi": 40,
+    "swap_total_gi": 15,
+    "swap_used_gi": 9.1,
+    "swapon_devices": [
+      {"name": "/swapfile", "type": "file", "size": "8G", "used": "2G", "prio": 10},
+      {"name": "/dev/zram0", "type": "partition", "size": "8G", "used": "7.1G", "prio": 100}
+    ],
+    "load_avg": [32.23, 29.99, 29.65],
+    "pid_1636776_status": "NOT_FOUND"
+  },
+  "swap_reset": {
+    "command": "sudo /sbin/swapoff -a && sudo /sbin/swapon -a",
+    "rc": 0,
+    "elapsed_s": 1481,
+    "swap_used_after_bytes": 0,
+    "swap_total_after_gi": 8.0,
+    "load_avg_after": [27.84, 24.12, 24.58],
+    "load_below_8_achieved": false
+  },
+  "targets": [
+    {
+      "name": "00_literal_272_dot",
+      "cmd": "nice -n 19 ionice -c 3 lake build FormalConjectures.ErdosProblems.272",
+      "rc": 1,
+      "elapsed_s": 4.31,
+      "max_rss_kb": 823524,
+      "max_rss_mb": 804.2,
+      "olean_built": false,
+      "error": "no such file or directory (error code: 4294967294)"
+    },
+    {
+      "name": "01_272_lean_rebuild",
+      "cmd": "nice -n 19 ionice -c 3 lake build FormalConjectures/ErdosProblems/272.lean",
+      "rc": 0,
+      "elapsed_s": 512.7,
+      "max_rss_kb": 3152264,
+      "max_rss_mb": 3078.4,
+      "olean_built": true,
+      "olean_size_bytes": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144"
+    },
+    {
+      "name": "02_L1",
+      "cmd": "nice -n 19 ionice -c 3 lake env lean --trust=0 -j 2 -o L1.olean _e272_strat_fa51/L1.lean",
+      "rc": 0,
+      "elapsed_s": 375.1,
+      "max_rss_kb": 6870728,
+      "max_rss_mb": 6709.7,
+      "olean_built": true,
+      "olean_size_bytes": 347712,
+      "olean_sha256": "c5965939d8a9ff5f313cb67887b1ef35832fe84861b97baf460b48e34e94d4ab",
+      "source_sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "03_L2",
+      "cmd": "nice -n 19 ionice -c 3 lake env lean --trust=0 -j 2 -o L2.olean _e272_strat_fa51/L2.lean",
+      "rc": 0,
+      "elapsed_s": 26.48,
+      "max_rss_kb": 7078548,
+      "max_rss_mb": 6912.6,
+      "olean_built": true,
+      "olean_size_bytes": 773064,
+      "olean_sha256": "85cbdc8836466302b39a22fb44805b6e5feec4a18271369a38caf944ab818c44",
+      "source_sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    {
+      "name": "04_L3",
+      "cmd": "nice -n 19 ionice -c 3 lake env lean --trust=0 -j 2 -o L3.olean _e272_strat_fa51/L3.lean",
+      "rc": 0,
+      "elapsed_s": 367.47,
+      "max_rss_kb": 7530884,
+      "max_rss_mb": 7354.4,
+      "olean_built": true,
+      "olean_size_bytes": 10319760,
+      "olean_sha256": "aa0f54de1ec0f6974cf8e11b5a5030249e96327ca5e95e6fda14a74caa97baed",
+      "source_sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    }
+  ]
+}
