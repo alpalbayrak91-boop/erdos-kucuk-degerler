@@ -352,3 +352,31 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 3,4
 %A A000000 Alp Albayrak, Dec 03 2026
 ```
+
+### Aday 28 (`Erdős #600`, `r = 17`): `e(n, 17)` (`n = 3..28`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,163,181,191,208,221,241,253,271,285,301
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 17 triangles.
+%C A000000 Erdos Problem #600 for r = 17. Equivalently, a(n) = M(n, 17) + 1 where M(n, 17) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 162, 180, 190, 207, 220, 240, 252, 270, 284, 300. For n = 3..18, M(n, 17) = C(n, 2) (K_n). For n = 19..28, extremal complements realize the universal s=1..10 diagonal laws: 9K_2 + K_1 (n=19, M=162), 10K_2 (n=20, M=180), K_2 + 4K_3 + C_7 (n=21, M=190), 6K_3 + K_4 (n=22, M=207), K_3 + 2*Petersen_10 (n=23, M=220), 6K_4 (n=24, M=240), K_4 + (7K_3 + C_7(1) + C_7(2) + C_7(3)) (n=25, M=252), 4K_5 + K_6 (n=26, M=270), K_5 + K_6 + B_16^(42) (n=27, M=284), and 2K_6 + (K_4 box K_4) (n=28, M=300).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 04 2026
+```
+
+### Aday 29 (`Erdős #600`, Köşegen `s = 12`): `e(n, n - 13)` (`n = 16..29`)
+```text
+%I A000000
+%S A000000 49,71,91,105,127,148,162,177,199,217,238,263,295,316
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 13 triangles.
+%C A000000 Erdos Problem #600 along the even diagonal r = n - 13 (complement neighborhood-union threshold s = 12). Equivalently, a(n) = M(n, n - 13) + 1 where M(n, n - 13) = 48, 70, 90, 104, 126, 147, 161, 176, 198, 216, 237, 262, 294, 315. For all n >= 21 (n != 24), the minimum complement edge count with d_0 = 6 (base clique K_7, b = n - 7) satisfies the universal Mod-7 periodic closed form m_H(n, s=12) = 3*n + Q_7(n mod 7)/2 where Q_7(0..6) = [0, 8, 16, 26, 18, 20, 16], while at the three Rook/Prism crossover points n = 18 (H_18 = K_6 box K_3, m_H = 63, M = 90), n = 20 (H_20 = K_6 + (K_7 box K_2), m_H = 64, M = 126), and n = 24 (H_24 = K_6 + (K_6 box K_3), m_H = 78, M = 198 > 191 for K_7 + K_8 + K_9), d_0 = 5 strictly beats d_0 = 6 with zero slack against the closed-neighborhood partition bound.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 16,1
+%A A000000 Alp Albayrak, Dec 04 2026
+```
