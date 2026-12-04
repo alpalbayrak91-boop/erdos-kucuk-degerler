@@ -1,0 +1,93 @@
+{
+  "sema_versiyonu": "alplab.dis_yayin_kapisi_adaylari.v1",
+  "paket_kodu": "STRAT-D490AF5DB5",
+  "olusturulma_zamani_utc": "2026-12-04T21:15:00Z",
+  "aday_sayisi": 5,
+  "adaylar": [
+    {
+      "yayin_id": "OEIS-E600-R13-N21-VE-E19-10",
+      "kanal": "OEIS",
+      "eser_basligi": "Erdos #600: e(n,13) n=3..21 (e(21,13)=171) ve e(19,10)=129 CaDiCaL+DRAT UNSAT K<=42",
+      "kaynak_paket_kodu": "STRAT-D490AF5DB5",
+      "ureten_aile": "aile2_pro",
+      "durum": "ADAY",
+      "dis_baglanti": "https://doi.org/10.5281/zenodo.24753308",
+      "iliskili_kayit_idler": [
+        "IDDIA-083"
+      ],
+      "eksik_kapilar": [
+        "K41.drat (s VERIFIED, 1.745s -> e<=130), G_19_128 tanigi (e>=129) ve canli OEIS eslesme-yok kontrolu (YENI-008) tamamlandi; K42.drat (195 MiB) tam drat-trim/cake_lpr kosusu, 2. bagimsiz CNF uretici ve Carbon+Neon cift hakem onayi bekliyor."
+      ]
+    },
+    {
+      "yayin_id": "OEIS-A400042-ERDOS983-DRAFT",
+      "kanal": "OEIS",
+      "eser_basligi": "OEIS A400042 (Erdos #983 Erdos-Straus 2*pi(n) - f(n) dizisi, allocated taslak takibi)",
+      "kaynak_paket_kodu": "STRAT-D490AF5DB5",
+      "ureten_aile": "aile3_pro",
+      "durum": "ADAY",
+      "dis_baglanti": "https://oeis.org/search?q=id:A400042&fmt=json",
+      "iliskili_kayit_idler": [
+        "YENI-007"
+      ],
+      "eksik_kapilar": [
+        "OEIS editor incelemesinde (keyword: allocated, data bos); yayina girdiginde CITATION.cff ve OEIS_TASLAKLARI.md guncellenecek."
+      ]
+    },
+    {
+      "yayin_id": "OEIS-A400308-E714-N25-28-EXT",
+      "kanal": "OEIS",
+      "eser_basligi": "OEIS A400308 (Seiichi Manyama, ex(n; K_{3,3})) n=25..28 alt sinir / uzanti aday paketi",
+      "kaynak_paket_kodu": "STRAT-D490AF5DB5",
+      "ureten_aile": "aile3_pro",
+      "durum": "ADAY",
+      "dis_baglanti": "https://oeis.org/A400308",
+      "iliskili_kayit_idler": [
+        "IDDIA-017"
+      ],
+      "eksik_kapilar": [
+        "Mevcut OEIS A400308 kaydi n<=20 icerir (yazar: Seiichi Manyama); n=25..28 (124,130,136,143) taniklarinin kesinlik/alt-sinir ayrimi Carbon+Neon kor hakem onayindan gecirilmelidir."
+      ]
+    },
+    {
+      "yayin_id": "ZENODO-24806973-C4MOD4-V13-SYNC",
+      "kanal": "ZENODO",
+      "eser_basligi": "Zenodo v1.3 (10.5281/zenodo.24806973) ve v1.1.0 (10.5281/zenodo.24729216) kanonik DOI senkronizasyonu (24748198, 24790814, 24457110 emekliligi)",
+      "kaynak_paket_kodu": "STRAT-D490AF5DB5",
+      "ureten_aile": "aile3_pro",
+      "durum": "ADAY",
+      "dis_baglanti": "https://doi.org/10.5281/zenodo.24806973",
+      "iliskili_kayit_idler": [
+        "IDDIA-082",
+        "RED-001",
+        "RED-002"
+      ],
+      "eksik_kapilar": [
+        "Alt depolardaki eski 24748198 / 24790814 / 24457110 DOI referanslarinin kanonik 24806973 (v1.3) ve 24729216 (v1.1.0) ile esitlenmesi."
+      ]
+    },
+    {
+      "yayin_id": "ERDOS-FORUM-WAF-DOI-KANIT-PAKETI",
+      "kanal": "ERDOS_FORUM",
+      "eser_basligi": "Dis literatur yayinci-WAF (IEEE/SIAM/RoyalSoc/Elsevier/ProjectEuclid) DOI'leri icin Crossref + arXiv acik erisim kaynak paketi",
+      "kaynak_paket_kodu": "STRAT-D490AF5DB5",
+      "ureten_aile": "aile3_pro",
+      "durum": "ADAY",
+      "dis_baglanti": "https://api.crossref.org/works/10.1109/TIT.1979.1055985",
+      "iliskili_kayit_idler": [
+        "IDDIA-039",
+        "IDDIA-062",
+        "IDDIA-063",
+        "IDDIA-065",
+        "IDDIA-069",
+        "RED-005",
+        "RED-006",
+        "RED-007",
+        "RED-008"
+      ],
+      "eksik_kapilar": [
+        "Dis forum/makale gonderimlerinde bot-WAF engelli yayinci URL'leri yerine kanonik DOI + Crossref JSON + arXiv acik kopyalarinin kullanilmasi."
+      ]
+    }
+  ]
+}
