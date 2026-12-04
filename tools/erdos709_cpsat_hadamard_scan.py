@@ -1,40 +1,41 @@
 #!/usr/bin/env python3
-"""EYLEM-3920-12010950: Erdos Problem #709 CP-SAT Scan of 3-Block Difference Systems
-under the Hadamard Determinant Bound (n = 12..16, plus n = 17 threshold confirmation).
+"""
+Erdos Problem #709: CP-SAT Scan of Finite 3-Block Difference Systems under Hadamard Bound (n = 12..16, threshold n* = 17).
 
-References:
-- https://www.erdosproblems.com/709
-- https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/709.lean
-
-Cost: 0.0000 USD. Zero forbidden byte-36 characters.
+Cost: 0.0000 USD.
 """
 
 from __future__ import annotations
 
 import json
 import math
+import platform
+import sys
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict, List, Optional, Tuple
 
 try:
+    import ortools
     from ortools.sat.python import cp_model
-except ImportError:  # pragma: no cover
-    cp_model = None  # type: ignore[assignment]
+    HAS_ORTOOLS = True
+except ImportError:
+    ortools = None
+    cp_model = None
+    HAS_ORTOOLS = False
 
 
-def hadamard_bound_3ap(m: int) -> int:
-    """Return Hadamard determinant coordinate bound H(m) = floor(6^((m-2)/2))."""
+def hadamard_bound(m: int) -> int:
+    """Hadamard coordinate bound floor(6^((m - 2) / 2)) for 3-block 3-AP systems of size m."""
     if m < 2:
-        return 1
-    return int(math.floor(6.0 ** ((m - 2) / 2.0)))
+        raise ValueError("m must be >= 2")
+    return int(math.floor(6 ** ((m - 2) / 2.0)))
 
 
-def candidate_splits(m: int) -> list[tuple[int, int, int]]:
-    """Return symmetry-reduced (a <= c) candidate 3-block partitions (a, b, c) with a+b+c=m
-    satisfying necessary pairwise capacity bounds a*b > m, b*c > m, a*c > m."""
-    out: list[tuple[int, int, int]] = []
+def candidate_splits(m: int) -> List[Tuple[int, int, int]]:
+    """Return all symmetry-reduced (a <= c) partitions (a, b, c) of m with min(ab, bc, ac) > m."""
+    out: List[Tuple[int, int, int]] = []
     for a in range(1, m - 1):
         for b in range(1, m - a):
             c = m - a - b
@@ -43,222 +44,227 @@ def candidate_splits(m: int) -> list[tuple[int, int, int]]:
     return out
 
 
-def distinct_3ap_slopes(x_vals: list[int], y_vals: list[int], z_vals: list[int]) -> list[int]:
-    """Return sorted distinct 3-AP slopes y - x for (x, y, z) in X x Y x Z with x + z == 2*y."""
-    z_set = set(z_vals)
-    return sorted({y - x for x in x_vals for y in y_vals if (2 * y - x) in z_set})
+def total_positive_splits(m: int) -> int:
+    """Total ordered positive integer 3-compositions a + b + c = m: C(m - 1, 2)."""
+    return (m - 1) * (m - 2) // 2
 
 
-@dataclass(frozen=True)
-class SplitScanRecord:
-    n: int
-    m: int
-    split: tuple[int, int, int]
-    target: int
-    mode: str
-    hadamard_K: int | None
-    status: str
-    wall_time_s: float
-    branches: int
-    conflicts: int
-    witness_X: list[int] | None = None
-    witness_Y: list[int] | None = None
-    witness_Z: list[int] | None = None
-    verified_slopes: int | None = None
+def distinct_3ap_slopes(X: List[int], Y: List[int], Z: List[int]) -> List[int]:
+    """Return sorted distinct 3-AP slopes y - x where x in X, y in Y, 2*y - x in Z."""
+    zset = set(Z)
+    slopes = {y - x for x in X for y in Y if (2 * y - x) in zset}
+    return sorted(slopes)
 
 
-def solve_3block_cpsat(
-    a: int,
-    b: int,
-    c: int,
-    target: int,
-    K: int | None,
-    mode: str,
-    time_limit: float = 30.0,
-    num_workers: int = 2,
-) -> SplitScanRecord:
-    """Solve 3-block 3-AP difference system for partition (a, b, c) and >= target distinct slopes."""
-    if cp_model is None:
-        raise RuntimeError("ortools is required to run CP-SAT")
-    t0 = time.perf_counter()
-    m = a + b + c
-    n = m + 1
-    model = cp_model.CpModel()
-
-    is_lbl: dict[tuple[int, int, int], Any] = {}
-    act: dict[tuple[int, int], Any] = {}
-    for i in range(a):
-        for r in range(c):
-            act[i, r] = model.NewBoolVar(f"act_{i}_{r}")
-            lits = [model.NewBoolVar(f"lbl_{i}_{r}_{j}") for j in range(b)]
-            for j, var in enumerate(lits):
-                is_lbl[i, r, j] = var
-            model.Add(sum(lits) == act[i, r])
-
-    for i1 in range(a):
-        for r1 in range(c):
-            for i2 in range(i1, a):
-                for r2 in range(r1, c):
-                    if i1 == i2 and r1 == r2:
-                        continue
-                    for j1 in range(b):
-                        for j2 in range(j1 + 1):
-                            model.AddBoolOr([is_lbl[i1, r1, j1].Not(), is_lbl[i2, r2, j2].Not()])
-
-    for i in range(a):
-        for j in range(b):
-            model.Add(sum(is_lbl[i, r, j] for r in range(c)) <= 1)
-    for r in range(c):
-        for j in range(b):
-            model.Add(sum(is_lbl[i, r, j] for i in range(a)) <= 1)
-
-    cells = [(i, r) for i in range(a) for r in range(c)]
-    comp_pairs = [(u1, u2) for u1 in cells for u2 in cells if u1[0] < u2[0] and u1[1] < u2[1]]
-    eq = {
-        (u1, u2): model.NewBoolVar(f"eq_{u1[0]}_{u1[1]}_{u2[0]}_{u2[1]}")
-        for u1, u2 in comp_pairs
-    }
-
-    for (i1, r1), (i2, r2) in comp_pairs:
-        for j in range(b):
-            model.AddBoolOr([
-                is_lbl[i1, r2, j].Not(),
-                is_lbl[i2, r1, j].Not(),
-                eq[(i1, r1), (i2, r2)],
-            ])
-
-    for u1 in cells:
-        for u2 in cells:
-            if not (u1[0] < u2[0] and u1[1] < u2[1]):
-                continue
-            for u3 in cells:
-                if not (u2[0] < u3[0] and u2[1] < u3[1]):
-                    continue
-                model.AddBoolOr([eq[u1, u2].Not(), eq[u2, u3].Not(), eq[u1, u3]])
-
-    for u3 in cells:
-        preds = [u for u in cells if u[0] < u3[0] and u[1] < u3[1]]
-        for idx1 in range(len(preds)):
-            u1 = preds[idx1]
-            for idx2 in range(idx1 + 1, len(preds)):
-                u2 = preds[idx2]
-                if u1[0] < u2[0] and u1[1] < u2[1]:
-                    model.AddBoolOr([eq[u1, u3].Not(), eq[u2, u3].Not(), eq[u1, u2]])
-                elif u2[0] < u1[0] and u2[1] < u1[1]:
-                    model.AddBoolOr([eq[u1, u3].Not(), eq[u2, u3].Not(), eq[u2, u1]])
-                else:
-                    model.AddBoolOr([eq[u1, u3].Not(), eq[u2, u3].Not()])
-
-    for u1 in cells:
-        succs = [u for u in cells if u1[0] < u[0] and u1[1] < u[1]]
-        for idx1 in range(len(succs)):
-            u2 = succs[idx1]
-            for idx2 in range(idx1 + 1, len(succs)):
-                u3 = succs[idx2]
-                if u2[0] < u3[0] and u2[1] < u3[1]:
-                    model.AddBoolOr([eq[u1, u2].Not(), eq[u1, u3].Not(), eq[u2, u3]])
-                elif u3[0] < u2[0] and u3[1] < u2[1]:
-                    model.AddBoolOr([eq[u1, u2].Not(), eq[u1, u3].Not(), eq[u3, u2]])
-                else:
-                    model.AddBoolOr([eq[u1, u2].Not(), eq[u1, u3].Not()])
-
-    is_new: dict[tuple[int, int], Any] = {}
-    for u in cells:
-        nw = model.NewBoolVar(f"new_{u[0]}_{u[1]}")
-        is_new[u] = nw
-        model.AddImplication(nw, act[u])
-
-    for u1, u2 in comp_pairs:
-        model.AddBoolOr([act[u1].Not(), eq[u1, u2].Not(), is_new[u2].Not()])
-
-    x_vars: list[Any] = []
-    y_vars: list[Any] = []
-    z_vars: list[Any] = []
-    if K is not None:
-        x_vars = [model.NewIntVar(0, K, f"x_{i}") for i in range(a)]
-        y_vars = [model.NewIntVar(0, K, f"y_{j}") for j in range(b)]
-        z_vars = [model.NewIntVar(0, K, f"z_{r}") for r in range(c)]
-        model.Add(x_vars[0] == 0)
-        for i in range(a - 1):
-            model.Add(x_vars[i] < x_vars[i + 1])
-        for j in range(b - 1):
-            model.Add(y_vars[j] < y_vars[j + 1])
-        for r in range(c - 1):
-            model.Add(z_vars[r] < z_vars[r + 1])
-        for i in range(a):
-            for r in range(c):
-                for j in range(b):
-                    model.Add(x_vars[i] + z_vars[r] == 2 * y_vars[j]).OnlyEnforceIf(is_lbl[i, r, j])
-        for u1, u2 in comp_pairs:
-            model.Add(
-                z_vars[u1[1]] - x_vars[u1[0]] != z_vars[u2[1]] - x_vars[u2[0]]
-            ).OnlyEnforceIf([act[u1], is_new[u2]])
-
-    model.Add(sum(is_new.values()) >= target)
-
-    solver = cp_model.CpSolver()
-    solver.parameters.max_time_in_seconds = time_limit
-    solver.parameters.num_search_workers = num_workers
-    solver.parameters.random_seed = 42
-    status = solver.Solve(model)
-    dt = round(time.perf_counter() - t0, 4)
-    status_name = solver.StatusName(status)
-
-    wx = wy = wz = None
-    v_slopes = None
-    if status in (cp_model.OPTIMAL, cp_model.FEASIBLE) and K is not None:
-        wx = [solver.Value(v) for v in x_vars]
-        wy = [solver.Value(v) for v in y_vars]
-        wz = [solver.Value(v) for v in z_vars]
-        v_slopes = len(distinct_3ap_slopes(wx, wy, wz))
-
-    return SplitScanRecord(
-        n=n,
-        m=m,
-        split=(a, b, c),
-        target=target,
-        mode=mode,
-        hadamard_K=K,
-        status=status_name,
-        wall_time_s=dt,
-        branches=solver.NumBranches(),
-        conflicts=solver.NumConflicts(),
-        witness_X=wx,
-        witness_Y=wy,
-        witness_Z=wz,
-        verified_slopes=v_slopes,
-    )
-
-
-def verify_n17_m337_hall_certificate() -> dict[str, Any]:
-    """Verify the explicit n=17, M=337 Hall-breaking counterexample (f(17) >= 4)."""
-    set_a = [257 + 5 * j for j in range(17)]
+def verify_n17_m337_erdos709_witness() -> Dict[str, Any]:
+    """Verify concrete Erdos #709 counterexample at n=17, k=3 (M=337, window 3*M=1011, 16 multiples)."""
+    set_a = [257 + 5 * k for k in range(17)]
+    assert set_a[-1] == 337 and len(set_a) == 17
     start_val = 717579670743292075107236244933646157
     max_m = 337
     win_len = 3 * max_m
-    offsets: set[int] = set()
-    for a_val in set_a:
-        q = start_val // a_val
-        assert a_val * q <= start_val
-        assert a_val * (q + 4) > start_val + win_len
-        for mult in (1, 2, 3):
-            x = a_val * (q + mult)
-            assert start_val + 1 <= x <= start_val + win_len
-            offsets.add(x - start_val)
+    offsets = set()
+    for a in set_a:
+        q = start_val // a
+        assert a * q <= start_val
+        assert a * (q + 4) > start_val + win_len
+        for mult_idx in (1, 2, 3):
+            val = a * (q + mult_idx)
+            assert start_val + 1 <= val <= start_val + win_len
+            offsets.add(val - start_val)
     sorted_offsets = sorted(offsets)
-    assert len(sorted_offsets) == 16 < 17
     return {
-        "n": 17,
+        "n": len(set_a),
+        "k": 3,
         "M": max_m,
         "window_len": win_len,
         "A": set_a,
         "start_val": str(start_val),
         "target_multiples_count": len(sorted_offsets),
         "offsets": sorted_offsets,
-        "hall_violated": True,
-        "implies_f17_ge_4": True,
+        "hall_violated": len(sorted_offsets) < len(set_a),
     }
 
 
+@dataclass
+class SplitScanResult:
+    n: int
+    m: int
+    split: List[int]
+    target: int
+    hadamard_H: int
+    mode: str
+    status: str
+    wall_time_s: float
+    branches: int
+    conflicts: int
+    booleans: int
+    witness: Optional[Dict[str, Any]] = None
+
+
+def solve_split_cpsat(
+    a: int,
+    b: int,
+    c: int,
+    target: int,
+    H: int,
+    *,
+    include_coords: bool = True,
+    enforce_coord_alldiff: bool = False,
+    minimize_span: bool = False,
+    time_limit: float = 30.0,
+    num_workers: int = 2,
+) -> Tuple[SplitScanResult, str]:
+    """Solve one 3-block split (a, b, c) with OR-Tools CP-SAT and return (result, solver_log)."""
+    if not HAS_ORTOOLS:
+        raise RuntimeError("ortools is not installed in this Python environment")
+
+    m = a + b + c
+    n = m + 1
+    t0 = time.perf_counter()
+    model = cp_model.CpModel()
+
+    e: Dict[Tuple[int, int, int], Any] = {}
+    act: Dict[Tuple[int, int], Any] = {}
+    sel: Dict[Tuple[int, int], Any] = {}
+    for i in range(a):
+        for r in range(c):
+            rv = [model.NewBoolVar(f"e_{i}_{j}_{r}") for j in range(b)]
+            for j, v in enumerate(rv):
+                e[(i, j, r)] = v
+            model.AddAtMostOne(rv)
+            av = model.NewBoolVar(f"act_{i}_{r}")
+            model.Add(av == sum(rv))
+            act[(i, r)] = av
+            sv = model.NewBoolVar(f"sel_{i}_{r}")
+            model.AddImplication(sv, av)
+            sel[(i, r)] = sv
+
+    for i in range(a):
+        for j in range(b):
+            model.AddAtMostOne([e[(i, j, r)] for r in range(c)])
+    for r in range(c):
+        for j in range(b):
+            model.AddAtMostOne([e[(i, j, r)] for i in range(a)])
+
+    lo = {(i, r): model.NewIntVar(0, b, f"lo_{i}_{r}") for i in range(a) for r in range(c)}
+    hi = {(i, r): model.NewIntVar(-1, b - 1, f"hi_{i}_{r}") for i in range(a) for r in range(c)}
+    for i in range(a):
+        for r in range(c):
+            for j in range(b):
+                model.Add(lo[(i, r)] <= j).OnlyEnforceIf(e[(i, j, r)])
+                model.Add(hi[(i, r)] >= j).OnlyEnforceIf(e[(i, j, r)])
+                if i + 1 < a:
+                    model.Add(lo[(i + 1, r)] >= j + 1).OnlyEnforceIf(e[(i, j, r)])
+                if r + 1 < c:
+                    model.Add(lo[(i, r + 1)] >= j + 1).OnlyEnforceIf(e[(i, j, r)])
+                if i > 0:
+                    model.Add(hi[(i - 1, r)] <= j - 1).OnlyEnforceIf(e[(i, j, r)])
+                if r > 0:
+                    model.Add(hi[(i, r - 1)] <= j - 1).OnlyEnforceIf(e[(i, j, r)])
+            if i + 1 < a:
+                model.Add(lo[(i + 1, r)] >= lo[(i, r)])
+                model.Add(hi[(i, r)] <= hi[(i + 1, r)])
+            if r + 1 < c:
+                model.Add(lo[(i, r + 1)] >= lo[(i, r)])
+                model.Add(hi[(i, r)] <= hi[(i, r + 1)])
+
+    n_cells = a * c
+    cls = {(i, r): model.NewIntVar(0, n_cells - 1, f"cls_{i}_{r}") for i in range(a) for r in range(c)}
+    for i1 in range(a):
+        for i2 in range(i1 + 1, a):
+            for r1 in range(c):
+                for r2 in range(r1 + 1, c):
+                    for j in range(b):
+                        model.Add(cls[(i1, r1)] == cls[(i2, r2)]).OnlyEnforceIf(
+                            [e[(i1, j, r2)], e[(i2, j, r1)]]
+                        )
+
+    cls_eff = []
+    for i in range(a):
+        for r in range(c):
+            cv = model.NewIntVar(0, 2 * n_cells - 1, f"ceff_{i}_{r}")
+            model.Add(cv == cls[(i, r)]).OnlyEnforceIf(sel[(i, r)])
+            model.Add(cv == n_cells + i * c + r).OnlyEnforceIf(sel[(i, r)].Not())
+            cls_eff.append(cv)
+    model.AddAllDifferent(cls_eff)
+
+    x_vars = y_vars = z_vars = None
+    if include_coords:
+        x_vars = [model.NewIntVar(0, 0 if i == 0 else H, f"x_{i}") for i in range(a)]
+        z_vars = [model.NewIntVar(0, 0 if r == 0 else H, f"z_{r}") for r in range(c)]
+        y_vars = [model.NewIntVar(0, H, f"y_{j}") for j in range(b)]
+        for i in range(1, a):
+            model.Add(x_vars[i] >= x_vars[i - 1] + 1)
+        for r in range(1, c):
+            model.Add(z_vars[r] >= z_vars[r - 1] + 1)
+        for j in range(1, b):
+            model.Add(y_vars[j] >= y_vars[j - 1] + 1)
+        for i in range(a):
+            for r in range(c):
+                for j in range(b):
+                    model.Add(x_vars[i] + z_vars[r] == 2 * y_vars[j]).OnlyEnforceIf(e[(i, j, r)])
+        if enforce_coord_alldiff:
+            d_eff = []
+            for i in range(a):
+                for r in range(c):
+                    dummy = 2 * H + 1 + i * c + r
+                    dv = model.NewIntVar(-H, dummy, f"deff_{i}_{r}")
+                    model.Add(dv == z_vars[r] - x_vars[i]).OnlyEnforceIf(sel[(i, r)])
+                    model.Add(dv == dummy).OnlyEnforceIf(sel[(i, r)].Not())
+                    d_eff.append(dv)
+            model.AddAllDifferent(d_eff)
+        if minimize_span:
+            model.Minimize(x_vars[a - 1] + z_vars[c - 1])
+
+    model.Add(sum(sel.values()) >= target)
+
+    solver = cp_model.CpSolver()
+    solver.parameters.max_time_in_seconds = time_limit
+    solver.parameters.num_search_workers = num_workers
+    solver.parameters.random_seed = 42
+    status = solver.Solve(model)
+    dt = time.perf_counter() - t0
+    status_name = solver.StatusName(status)
+
+    witness: Optional[Dict[str, Any]] = None
+    if include_coords and status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+        X = [int(solver.Value(v)) for v in x_vars]
+        Y = [int(solver.Value(v)) for v in y_vars]
+        Z = [int(solver.Value(v)) for v in z_vars]
+        slopes = distinct_3ap_slopes(X, Y, Z)
+        witness = {
+            "X": X,
+            "Y": Y,
+            "Z": Z,
+            "distinct_slopes_count": len(slopes),
+            "slopes": slopes,
+        }
+
+    mode_str = "hadamard_coords+alldiff" if (include_coords and enforce_coord_alldiff) else (
+        "hadamard_coords" if include_coords else "unbounded_combinatorial"
+    )
+    res = SplitScanResult(
+        n=n,
+        m=m,
+        split=[a, b, c],
+        target=target,
+        hadamard_H=H,
+        mode=mode_str,
+        status=status_name,
+        wall_time_s=round(dt, 4),
+        branches=int(solver.NumBranches()),
+        conflicts=int(solver.NumConflicts()),
+        booleans=int(solver.NumBooleans()),
+        witness=witness,
+    )
+    log_line = (
+        f"n={n} m={m} split=({a},{b},{c}) target={target} H={H} mode={mode_str} "
+        f"status={status_name} time_s={res.wall_time_s:.4f} branches={res.branches} "
+        f"conflicts={res.conflicts} booleans={res.booleans}"
+    )
+    return res, log_line
+
+
 if __name__ == "__main__":
-    print("Use unittest tests/test_erdos709_cpsat_hadamard_scan.py")
+    print("Run via tests or import solve_split_cpsat; ortools available:", HAS_ORTOOLS)

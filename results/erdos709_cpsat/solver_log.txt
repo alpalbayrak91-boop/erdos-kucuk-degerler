@@ -1,0 +1,38 @@
+# Erdos #709 CP-SAT Hadamard Scan Log
+# Python: 3.11.2 | Platform: Linux-6.12.105+-x86_64-with-glibc2.36 | OR-Tools: 9.14.6206
+# Seed: 42 | Workers: 2
+
+=== n=12 (m=11) | H(m)=3174 | total_splits=45 | candidate_splits=2 ===
+  n=12 m=11 split=(3,4,4) target=12 H=3174 mode=hadamard_coords status=INFEASIBLE time_s=0.0114 branches=0 conflicts=0 booleans=0
+  n=12 m=11 split=(4,3,4) target=12 H=3174 mode=hadamard_coords status=INFEASIBLE time_s=0.0595 branches=3054 conflicts=17 booleans=523
+=== n=13 (m=12) | H(m)=7776 | total_splits=55 | candidate_splits=1 ===
+  n=13 m=12 split=(4,4,4) target=13 H=7776 mode=hadamard_coords status=INFEASIBLE time_s=0.0579 branches=3021 conflicts=25 booleans=509
+=== n=14 (m=13) | H(m)=19047 | total_splits=66 | candidate_splits=4 ===
+  n=14 m=13 split=(3,5,5) target=14 H=19047 mode=hadamard_coords status=INFEASIBLE time_s=0.0155 branches=0 conflicts=0 booleans=0
+  n=14 m=13 split=(4,4,5) target=14 H=19047 mode=hadamard_coords status=INFEASIBLE time_s=0.1183 branches=6514 conflicts=418 booleans=920
+  n=14 m=13 split=(4,5,4) target=14 H=19047 mode=hadamard_coords status=INFEASIBLE time_s=0.0593 branches=3192 conflicts=61 booleans=517
+  n=14 m=13 split=(5,3,5) target=14 H=19047 mode=hadamard_coords status=INFEASIBLE time_s=0.1903 branches=8751 conflicts=730 booleans=1363
+=== n=15 (m=14) | H(m)=46656 | total_splits=78 | candidate_splits=7 ===
+  n=15 m=14 split=(3,5,6) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.0790 branches=4231 conflicts=53 booleans=728
+  n=15 m=14 split=(3,6,5) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.0162 branches=0 conflicts=0 booleans=0
+  n=15 m=14 split=(4,4,6) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.2319 branches=9946 conflicts=1799 booleans=1316
+  n=15 m=14 split=(4,5,5) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.1420 branches=6726 conflicts=651 booleans=960
+  n=15 m=14 split=(4,6,4) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.0339 branches=0 conflicts=0 booleans=0
+  n=15 m=14 split=(5,3,6) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.3800 branches=14342 conflicts=2420 booleans=1954
+  n=15 m=14 split=(5,4,5) target=15 H=46656 mode=hadamard_coords status=INFEASIBLE time_s=0.3746 branches=21602 conflicts=3535 booleans=1432
+=== n=16 (m=15) | H(m)=114283 | total_splits=91 | candidate_splits=8 ===
+  n=16 m=15 split=(3,6,6) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.0808 branches=4804 conflicts=112 booleans=702
+  n=16 m=15 split=(4,4,7) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.6767 branches=29191 conflicts=7661 booleans=1778
+  n=16 m=15 split=(4,5,6) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.4891 branches=25175 conflicts=5361 booleans=1378
+  n=16 m=15 split=(4,6,5) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.1812 branches=8086 conflicts=1394 booleans=988
+  n=16 m=15 split=(4,7,4) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.0227 branches=0 conflicts=0 booleans=0
+  n=16 m=15 split=(5,4,6) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=2.0547 branches=82452 conflicts=22508 booleans=2024
+  n=16 m=15 split=(5,5,5) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=0.8995 branches=38098 conflicts=11409 booleans=1497
+  n=16 m=15 split=(6,3,6) target=16 H=114283 mode=hadamard_coords status=INFEASIBLE time_s=1.4359 branches=47945 conflicts=13336 booleans=2792
+=== n=17 (m=16) | H(16)=279936 | threshold witness check split=(6,4,6) target=17 ===
+  n=17 m=16 split=(6,4,6) target=17 H=279936 mode=hadamard_coords+alldiff status=FEASIBLE time_s=15.0435 branches=298223 conflicts=94137 booleans=8805
+  WITNESS: X=[0, 2, 6, 8, 14, 16] Y=[4, 7, 8, 11] Z=[0, 2, 6, 8, 14, 16] distinct_slopes=17
+=== Erdos #709 concrete integer witness: n=17 M=337 window=1011 targets=16 hall_violated=True ===
+=== Unbounded (H=inf) combinatorial CP-SAT cross-check on n=16 hardest splits ===
+  n=16 m=15 split=(5,4,6) target=16 H=0 mode=unbounded_combinatorial status=INFEASIBLE time_s=2.0260 branches=88649 conflicts=26627 booleans=2036
+  n=16 m=15 split=(5,5,5) target=16 H=0 mode=unbounded_combinatorial status=INFEASIBLE time_s=0.9266 branches=44679 conflicts=13116 booleans=1509
