@@ -1,0 +1,77 @@
+{
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Alp Albayrak",
+    "email": "alpalbayrak91@gmail.com",
+    "phone": "",
+    "description": "Independent open-source researcher computing exact small values, OEIS candidates, and Lean 4 formal proofs for Erdos problems.",
+    "webpageUrl": {
+      "url": "https://github.com/alpalbayrak91-boop",
+      "wellKnown": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "erdos-kucuk-degerler",
+      "name": "erdos-kucuk-degerler",
+      "description": "Exact small-value computations, witness datasets, and Lean 4 formalizations for Erdos problems aligned with formal-conjectures (MIT, Zenodo DOI 10.5281/zenodo.24457110).",
+      "webpageUrl": {
+        "url": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler",
+        "wellKnown": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler",
+        "wellKnown": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT"
+      ],
+      "tags": [
+        "combinatorics",
+        "erdos-problems",
+        "exact-computation",
+        "formal-conjectures",
+        "lean4",
+        "open-data"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "direct-bank-usd",
+        "type": "bank",
+        "address": "Contact alpalbayrak91@gmail.com for USD SWIFT/wire details",
+        "description": "Direct USD grant or fellowship bank transfer in owner name."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "floss-fund-erdos-kucuk-degerler-15k",
+        "status": "active",
+        "name": "Erdos Exact Computation & Lean 4 Open Dataset (FLOSS/fund Tier)",
+        "description": "Annual open-source maintenance, exact witness computation, OEIS verification, and Lean 4 formalization CI.",
+        "amount": 15000,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": [
+          "direct-bank-usd"
+        ]
+      },
+      {
+        "guid": "community-any-usd",
+        "status": "active",
+        "name": "Open Goodwill Support",
+        "description": "Any one-time USD contribution toward open datasets and CI verification.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "one-time",
+        "channels": [
+          "direct-bank-usd"
+        ]
+      }
+    ]
+  }
+}
