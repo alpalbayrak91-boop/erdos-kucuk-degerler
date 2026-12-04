@@ -380,3 +380,12 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 16,1
 %A A000000 Alp Albayrak, Dec 04 2026
 ```
+
+## Aday 12: Etiketsiz Agaclarda Yayin Baskinlik Sayisi (Broadcast Domination Number) ve Radyal Agaclar Sayimi (n = 1..17, 81,161 Agac)
+- **OEIS_ADAY**: `1,1,2,3,5,10,20,41,90,201,467,1102,2664,6528,16262,40925 | Number of radial unlabeled trees on n vertices (gamma_b(T) = rad(T), Herke-Mynhardt 2009) for n = 2..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,1,3,6,16,34,84,199,495,1213,3058,7704 | Number of non-radial unlabeled trees on n vertices (gamma_b(T) < rad(T)) for n = 6..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,3,7,19,53,133,348,913,2384,6207,16278,42612 | Number of unlabeled trees on n vertices with strict broadcast domination advantage (gamma_b(T) < gamma(T)) for n = 6..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,1,1,3,5,11,23,54,120,295,704,1769,4435,11400,29410,77004,202578 | Sum of broadcast domination numbers gamma_b(T) over all unlabeled trees T on n vertices for n = 1..17 (with standard convention gamma_b(K_1) = 1) | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **Yerel ve Canli OEIS Kontrolu**: `hub_oeis_ara` (392,167 dizi, Ocak 2026) ve canli `oeis.org` API (2026-12-04) taramasinda 4/4 dizi icin `eslesme = 0` (`"radial trees"` ve `"dominating broadcast"` 0 kayit; `"broadcast domination"` yalniz izgara (t,r) dizileri A236919/A236920).
+- **Bagimsiz 3-Yontemli Dogrulama**: Yontem A (koklu agac arz/talep DP, n=1..17, 81,161 agac) = Yontem B (SciPy HiGHS MILP, n=1..12, 987/987 agac, 0 uyusmazlik) = Yontem C (kaba kuvvet dal-sinir, n=1..10, 201/201 agac) + Herke-Mynhardt (2009) split-set karakterizasyonu (n=2..10, 200/200 agac, 0 uyusmazlik).
+- **Lean 4.36.0 Kaniti**: `erdos-kucuk-degerler/formal/BroadcastDominationTreesExtremal.lean` (7 evrensel teorem: `broadcast_le_radius`, `broadcast_le_domination`, `edge_addition_monotone`, `path_broadcast_lower_bound`, `path_broadcast_upper_bound`, `path_non_radial_iff`, `subdivided_star_arbitrarily_large_advantage`; saf Lean 4.36.0, 0 sorryAx, 0 uyari, exit=0).
