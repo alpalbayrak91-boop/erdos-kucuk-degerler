@@ -1,0 +1,118 @@
+{
+  "paket_kodu": "STRAT-CA6A88A757",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "tarih_utc": "2026-12-04T11:59:42Z",
+  "maliyet_usd": 0.0,
+  "durum": "BASARILI",
+  "bosluk_e1_hatalar": [],
+  "konak_yuku_sifir_mi": true,
+  "konak_gozlem": {
+    "sunucu": "alp-bulut (GCP europe-west1-b)",
+    "cpu_yuzde": 95.8,
+    "ram_yuzde": 50.5,
+    "disk_yuzde": 29.1,
+    "konakta_agir_derleme_yapildi_mi": false
+  },
+  "ortam": {
+    "tip": "izole_sandbox_vm_birlesik_dogrulama",
+    "not": "Onceki Colab Ultra turlari (STRAT-45F8D00C02: 0.11 CU, STRAT-3016244C81: 0.28 CU) 272.olean'i dogruladigi icin ek Colab CU tuketilmeden ayni upstream commit uzerinde 272.olean + L1 + L2 + L3 tek temiz ortamda birlesik derlendi ve yeniden uretilebilir Colab defteri onarildi.",
+    "vcpu": 2,
+    "ram_gib": 7.8,
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "lake_version": "5.0.0-src+819816b",
+    "upstream_repo": "https://github.com/google-deepmind/formal-conjectures",
+    "upstream_commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+    "mathlib_cache_files": 8690
+  },
+  "onceki_colab_ultra_capraz_kanitlar": [
+    {
+      "paket_kodu": "STRAT-45F8D00C02",
+      "ortam": "Colab Ultra CPU High-RAM (0.11 CU)",
+      "upstream_commit": "44a839c946032e68a324cb14165764a228772d72",
+      "olean_bytes": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144"
+    },
+    {
+      "paket_kodu": "STRAT-3016244C81",
+      "ortam": "Colab Ultra CPU (0.28 CU)",
+      "upstream_commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+      "olean_bytes": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144"
+    }
+  ],
+  "hedefler": {
+    "272": {
+      "komut": "lake build FormalConjectures/ErdosProblems/272.lean",
+      "exit_code": 0,
+      "jobs": 8987,
+      "modul_derleme_sn": 3.9,
+      "source_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+      "olean_bytes": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144",
+      "colab_ultra_ile_bit_eslesmesi": true
+    },
+    "L1": {
+      "repo_dosya": "formal/E272_L1_NonStarredLowerBound.lean",
+      "kaynak_dosya": "e272/teslim/L1_mahokardas1_20261203-2120.lean",
+      "staged_rel_path": "_e272_prereqs/E272_L1.lean",
+      "komut": "lake env lean --trust=0 -o L1.olean _e272_prereqs/E272_L1.lean",
+      "exit_code": 0,
+      "elapsed_sec": 77.32,
+      "source_bytes": 8145,
+      "source_sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
+      "olean_bytes": 347704,
+      "olean_sha256": "e176464529cb738d2c8e534e1f908568e4cf46df464f9acd16c0190769c8d56f",
+      "warning_count": 0,
+      "has_sorryAx": false,
+      "decide_kullaniyor_mu": false,
+      "axioms": [
+        "'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "L2": {
+      "repo_dosya": "formal/E272_L2_WitnessThirteenLowerBound.lean",
+      "kaynak_dosya": "e272/teslim/L2_mahokardas1_20261203-2120.lean",
+      "staged_rel_path": "_e272_prereqs/E272_L2.lean",
+      "komut": "lake env lean --trust=0 -o L2.olean _e272_prereqs/E272_L2.lean",
+      "exit_code": 0,
+      "elapsed_sec": 69.41,
+      "source_bytes": 13221,
+      "source_sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
+      "olean_bytes": 773056,
+      "olean_sha256": "373c7c051ed85dd5e31bddaff2634be6f2d9d9993d3797d93434f294df216397",
+      "warning_count": 0,
+      "has_sorryAx": false,
+      "decide_kullaniyor_mu": true,
+      "decide_notu": "Sonlu 82-kumeli tanik listesi (Nodup, isStrictSorted, 1..13 araligi, 3321 cift AP) Lean cekirdeginde decide ile kontrol edilir; isAPOfLength_of_isAPList yapisaldir.",
+      "axioms": [
+        "'Erdos272.eighty_two_le_maxArithInterCard_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "L3": {
+      "repo_dosya": "formal/E272_L3_DegreeTheorem.lean",
+      "kaynak_dosya": "formal/E272_L3_DegreeTheorem.lean",
+      "staged_rel_path": "_e272_prereqs/E272_L3.lean",
+      "komut": "lake env lean --trust=0 -o L3.olean _e272_prereqs/E272_L3.lean",
+      "exit_code": 0,
+      "elapsed_sec": 137.66,
+      "source_bytes": 117361,
+      "source_sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "olean_bytes": 10319752,
+      "olean_sha256": "e9d0ee89d5715c71cadb5dc1bac3796f5948c4827e5ba4ae0abf0b73d645190f",
+      "warning_count": 4,
+      "has_sorryAx": false,
+      "decide_kullaniyor_mu": true,
+      "decide_notu": "Yalniz M in [2, 179] sonlu totient taban araligi ve sonlu Icc bolunmeleri decide kullanir; M >= 180 kuyrugu ve Yang Lemma 3.3 / 5.1 / Teorem 5.2 genel N icin yapisaldir.",
+      "axioms": [
+        "'Erdos272.card_le_choose_two_of_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_filter_mem_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  },
+  "colab_defteri_onarilan_hatalar": [
+    "Eski takip disi defterde /content/is bagimliligi tek basina Colab kosumunda Missing hatasi (yanlis BOSLUK-E1) uretiyordu; cift-modlu cozumleyici (once /content/is, yoksa erdos-kucuk-degerler/formal/) eklendi.",
+    "Eski defterde lake env lean --trust=0 -o ... komutu FC_DIR disindaki dosyayi dogrudan verdigi icin Lean 4 'must be contained in root directory' hatasi (rc=1) veriyordu; dosyalar FC_DIR/_e272_prereqs/ altina kopyalanarak derlenecek sekilde onarildi.",
+    "noexec /tmp ortamlarinda elan-init.sh hatasini onlemek icin TMPDIR=$WORK/tmp eklendi."
+  ]
+}
