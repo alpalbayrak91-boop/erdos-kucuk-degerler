@@ -1,0 +1,105 @@
+{
+  "paket_kodu": "STRAT-CA6A88A757",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "durum": "BASARILI",
+  "maliyet_usd": 0.0,
+  "konak_agir_derleme_yapildi_mi": false,
+  "colab_oturum": {
+    "basarili_oturum": "e272_colab_ca6a88a75-1204145623",
+    "ilk_deneme_bosluk_e1_oturum": "e272_colab_ca6a88a75-1204143746",
+    "donanim": "Google Colab Standard CPU (2 vCPU, 12 GiB RAM, Linux 6.6.159+)",
+    "cu_tuketimi_run1": 0.28,
+    "cu_tuketimi_run2": 0.43,
+    "cu_tuketimi_toplam": 0.71,
+    "bakiye_sonra_cu": 1764.07,
+    "oturum_kapatildi": true
+  },
+  "upstream": {
+    "repo": "https://github.com/google-deepmind/formal-conjectures",
+    "commit": "9eff2f0c9a99a20a3509096edee655025c1c44f1",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lake_version": "5.0.0-src+819816b",
+    "cache_get_rc": 0,
+    "cache_get_sec": 241.23,
+    "cache_files": "8690/8690"
+  },
+  "start_utc": "2026-12-04T11:56:32Z",
+  "end_utc": "2026-12-04T12:24:37Z",
+  "total_sec": 1685.54,
+  "bosluk_e1_hatalar": [],
+  "ilk_deneme_bosluk_e1_kaydi": {
+    "oturum": "e272_colab_ca6a88a75-1204143746",
+    "sebep": "L1/L2/L3 kaynak dosyalari /content/is/ dizininden dogrudan verilince Lean -o kok dizin denetimi (input file must be contained in root directory (/content/fc/)) nedeniyle rc=1 dondu; 2. kosuda /content/fc/ icine kopyalanarak cozuldu."
+  },
+  "hedefler": {
+    "272": {
+      "command": "lake build FormalConjectures/ErdosProblems/272.lean",
+      "rc": 0,
+      "sec": 646.91,
+      "jobs": 8987,
+      "source_size": 2579,
+      "source_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+      "olean_exists": true,
+      "olean_size": 29536,
+      "olean_sha256": "94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144",
+      "capraz_eslesme_STRAT_3506CD4FB1": true,
+      "not": "Upstream FormalConjectures/ErdosProblems/272.lean acik sani sablonudur (5 upstream sorry uyarisi beklenir)."
+    },
+    "L1": {
+      "file": "L1_mahokardas1_20261203-2120.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L1_ca6a88a757.olean L1_mahokardas1_20261203-2120.lean",
+      "rc": 0,
+      "sec": 207.33,
+      "source_size": 8145,
+      "source_sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
+      "olean_exists": true,
+      "olean_size": 347392,
+      "olean_sha256": "621fda6e9997ace88b7942275e072c3806e0dbb809b9de2d682bdc0b29d05489",
+      "capraz_eslesme_STRAT_3506CD4FB1": true,
+      "decide_kullaniyor_mu": false,
+      "axioms": [
+        "'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorryAx": false
+    },
+    "L2": {
+      "file": "L2_mahokardas1_20261203-2120.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L2_ca6a88a757.olean L2_mahokardas1_20261203-2120.lean",
+      "rc": 0,
+      "sec": 171.22,
+      "source_size": 13221,
+      "source_sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
+      "olean_exists": true,
+      "olean_size": 772360,
+      "olean_sha256": "82cbe6155c8912c1873003d9f0712b3ed8426fb6c52c0228abc0fe7e77837d8e",
+      "capraz_eslesme_STRAT_3506CD4FB1": true,
+      "decide_kullaniyor_mu": true,
+      "decide_kapsami": "Sonlu 82-kumeli tanik listesi kontrolu Lean cekirdeginde decide ile yapilir; genel isAPOfLength_of_isAPList lemmasi yapisaldir.",
+      "axioms": [
+        "'Erdos272.eighty_two_le_maxArithInterCard_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorryAx": false
+    },
+    "L3": {
+      "file": "E272_L3_DegreeTheorem.lean",
+      "command": "lake env lean --trust=0 -o /tmp/L3_ca6a88a757.olean E272_L3_DegreeTheorem.lean",
+      "rc": 0,
+      "sec": 393.17,
+      "source_size": 117361,
+      "source_sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "olean_exists": true,
+      "olean_size": 10318376,
+      "olean_sha256": "ea7d40bcfaa2e9f4617c04a9ceec9b4e16010a82a23b2f2161467be18b76b33c",
+      "kaynak_capraz_eslesme_STRAT_3506CD4FB1": true,
+      "decide_kullaniyor_mu": true,
+      "decide_kapsami": "Sonlu taban araligi M in [2, 179] ve sonlu Icc bolunmeleri decide ile kontrol edilir; M >= 180 kuyrugu ve Yang lemmalari genel N icin yapisaldir.",
+      "axioms": [
+        "'Erdos272.card_le_choose_two_of_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_filter_mem_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorryAx": false,
+      "not": "Kaynak SHA-256 birebir aynidir; .olean boyut farki (10318376 B vs 10318344/10318440 B) giris dosya adinin (E272_L3_DegreeTheorem.lean) .olean ustverisine gomulmesinden kaynaklanir."
+    }
+  }
+}

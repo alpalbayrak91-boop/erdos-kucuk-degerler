@@ -1,0 +1,34 @@
+[2026-12-04T11:56:32Z] ENV_OK cpus=2
+[2026-12-04T11:56:32Z] INSTALLING_ELAN
+[2026-12-04T11:56:32Z] ELAN_DONE rc=0 sec=0.71
+[2026-12-04T11:56:32Z] CLONING_FC
+[2026-12-04T11:56:34Z] CLONE_DONE rc=0 sec=1.37
+[2026-12-04T11:56:57Z] FC_META commit=9eff2f0c9a99a20a3509096edee655025c1c44f1 toolchain=leanprover/lean4:v4.33.1
+[2026-12-04T11:56:57Z] CACHE_GET_START
+[2026-12-04T12:00:59Z] CACHE_GET_DONE rc=0 sec=241.23
+[2026-12-04T12:00:59Z] BUILD_272_START
+=== BUILD 272.lean ===
+✔ [8971/8979] Built FormalConjecturesUtil.Attributes.AMS (7.3s)
+✔ [8972/8979] Built FormalConjecturesForMathlib (8.2s)
+✔ [8986/8987] Built FormalConjecturesUtil (7.3s)
+✔ [8987/8987] Built FormalConjectures.ErdosProblems.«272» (6.5s)
+Build completed successfully (8987 jobs).
+[2026-12-04T12:11:45Z] BUILD_272_DONE rc=0 sec=646.91 olean=True sha=94bceea9d558bc63637be30e555e2f909bf3586d3389ebdd0e2b13b5f3930144
+[2026-12-04T12:11:45Z] BUILD_L1_START
+=== BUILD L1 (L1_mahokardas1_20261203-2120.lean) ===
+'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-04T12:15:13Z] BUILD_L1_DONE rc=0 sec=207.33 olean=True sha=621fda6e9997ace88b7942275e072c3806e0dbb809b9de2d682bdc0b29d05489 sorryAx=False
+[2026-12-04T12:15:13Z] BUILD_L2_START
+=== BUILD L2 (L2_mahokardas1_20261203-2120.lean) ===
+'Erdos272.eighty_two_le_maxArithInterCard_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-04T12:18:04Z] BUILD_L2_DONE rc=0 sec=171.22 olean=True sha=82cbe6155c8912c1873003d9f0712b3ed8426fb6c52c0228abc0fe7e77837d8e sorryAx=False
+[2026-12-04T12:18:04Z] BUILD_L3_START
+=== BUILD L3 (E272_L3_DegreeTheorem.lean) ===
+E272_L3_DegreeTheorem.lean:1515:48: warning: this tactic is never executed
+E272_L3_DegreeTheorem.lean:1502:27: warning: Unused tactic linter: `exact hd21` does nothing
+E272_L3_DegreeTheorem.lean:1504:27: warning: Unused tactic linter: `exact hd31` does nothing
+E272_L3_DegreeTheorem.lean:1515:48: warning: Unused tactic linter: `omega` does nothing
+'Erdos272.card_le_choose_two_of_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos272.card_filter_mem_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+[2026-12-04T12:24:37Z] BUILD_L3_DONE rc=0 sec=393.17 olean=True sha=ea7d40bcfaa2e9f4617c04a9ceec9b4e16010a82a23b2f2161467be18b76b33c sorryAx=False
+[2026-12-04T12:24:37Z] ALL_DONE durum=BASARILI total_sec=1685.54
