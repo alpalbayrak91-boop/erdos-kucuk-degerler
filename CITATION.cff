@@ -1,21 +1,22 @@
 cff-version: 1.2.0
 message: "If you use these values, witnesses, or scripts, please cite them as below."
-title: "Small values of Erdős problems (#585, #600, #642, #643, #934, #983) and A032766/A380408/A400028 Lean 4 audit: data and scripts"
+title: "Small values of Erdős problems (#272, #585, #600, #642, #643, #934, #983) and A032766/A380408/A400028 Lean 4 audit: data and scripts"
 type: software
 authors:
   - family-names: Albayrak
     given-names: Alp
+    affiliation: "Independent researcher, Istanbul, Türkiye"
     orcid: "https://orcid.org/0009-0008-9737-4477"
-version: "1.1.0"
-date-released: "2026-12-02"
+version: "1.3.0"
+date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler"
-url: "https://doi.org/10.5281/zenodo.24457110"
-doi: "10.5281/zenodo.24457110"
+url: "https://doi.org/10.5281/zenodo.24729216"
+doi: "10.5281/zenodo.24729216"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24457110"
-    description: "Zenodo DOI for dataset and solver suite release."
+    value: "10.5281/zenodo.24729216"
+    description: "Zenodo DOI v1.1.0 (ORCID-linked, concept 10.5281/zenodo.24457109) for dataset and solver suite release."
   - type: doi
     value: "10.5281/zenodo.24736092"
     description: "Zenodo preprint v1.1 for Erdos Problem 585 (T(m) theorem and small values a(1..14))."
@@ -25,12 +26,22 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24734930"
     description: "Zenodo preprint v1.1 for Zarankiewicz 23x24 weight-234 exclusion."
+  - type: doi
+    value: "10.5281/zenodo.24790814"
+    description: "Zenodo preprint v1.1 for 0 (mod 4) cycle-free graphs far from cubic (7|E(G)| <= 10|V(G)| - 7, concept 10.5281/zenodo.24741650)."
+  - type: doi
+    value: "10.5281/zenodo.24753308"
+    description: "Zenodo preprint v1.0 for Erdos Problem #600 e(19,10) = 129 with CaDiCaL/drat-trim DRAT certificate."
+  - type: doi
+    value: "10.5281/zenodo.24780738"
+    description: "Zenodo preprint v1.0 for Erdos Problem #272 t(13) = 82 and t_ns(N) = C(N,2)+1 star-free AP-intersecting families."
 keywords:
   - Erdős problems
   - Ruzsa–Szemerédi problem
   - locally linear graphs
   - extremal graph theory
   - cycles with chords
+  - CaDiCaL DRAT certificate
   - Z3 SMT solver
   - Lean 4
   - integer sequences
@@ -59,4 +70,28 @@ references:
         given-names: Alp
         orcid: "https://orcid.org/0009-0008-9737-4477"
     doi: "10.5281/zenodo.24734930"
+    year: 2026
+  - type: article
+    title: "Graphs without cycles of length divisible by four are far from cubic (v1.1)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24790814"
+    year: 2026
+  - type: article
+    title: "The value e(19,10) = 129 in Erdos Problem #600 (v1.0)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24753308"
+    year: 2026
+  - type: article
+    title: "The value t(13) = 82 in Erdos Problem 272 and families with no common element"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24780738"
     year: 2026
