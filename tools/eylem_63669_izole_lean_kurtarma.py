@@ -473,6 +473,44 @@ def build_isolated_lean_path(
     return ":".join(entries)
 
 
+def build_isolated_leanchecker_env(
+    isolated_build_lib: Path,
+    fc_root: Path,
+    toolchain_root: Path,
+    upstream_pkgs: Sequence[str],
+    toolchain_tag: str = "leanprover/lean4:v4.33.1",
+    home_dir: str = "~",
+) -> dict[str, str]:
+    r"""Construct a toolchain-pinned environment for `leanchecker` that prevents elan default leakage.
+
+    Without explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN`, and `LEAN_PATH`, invoking a non-default
+    `leanchecker` binary (e.g. v4.33.1) can inherit the host default toolchain (e.g. v4.36.0)
+    and fail with an incompatible `.olean` header error on `Std.Http.Transport`.
+    """
+    toolchain_lib = toolchain_root / "lib" / "lean"
+    lean_path = build_isolated_lean_path(
+        isolated_build_lib=isolated_build_lib,
+        fc_root=fc_root,
+        toolchain_lib=toolchain_lib,
+        upstream_pkgs=upstream_pkgs,
+    )
+    expected_ver = toolchain_tag.split(":")[-1]
+    sysroot_str = str(toolchain_root)
+    for forbidden in ("v4.36.0", "v4.35.0", "v4.37.0"):
+        if forbidden != expected_ver and (forbidden in lean_path or forbidden in sysroot_str):
+            raise ValueError(
+                f"Toolchain isolation breach: foreign version {forbidden} detected in "
+                f"leanchecker environment pinned to {toolchain_tag}"
+            )
+    return {
+        "PATH": f"{toolchain_root / 'bin'}:/usr/bin:/bin",
+        "HOME": home_dir,
+        "LEAN_SYSROOT": sysroot_str,
+        "LEAN_PATH": lean_path,
+        "ELAN_TOOLCHAIN": toolchain_tag,
+    }
+
+
 def classify_lean_failure(
     exit_code: int,
     log_text: str,

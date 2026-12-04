@@ -35,3 +35,15 @@
 |---|---:|---:|---|
 | `formal/erdos272/Erdos272L4SharpDegreeTheorem.lean` | `139399` | `1` | `147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7` |
 | `formal/erdos272/Erdos272L6Witness17Card134.lean` | `14631` | `1` | `b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1` |
+
+## 5. Bagimsiz `v4.33.1 leanchecker` Cekirdek Tekrar Dogrulamasi (5/5 Katman)
+
+`build_isolated_leanchecker_env` (`tools/eylem_63669_izole_lean_kurtarma.py`) ile `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1` ve `LEAN_PATH` acikca sabitlenerek varsayilan `v4.36.0` `Std/Http/Transport.olean` sizintisi (`NK-K4-LEANCHECKER-FRESH-TRANSITIVE-AND-DBUS-ENV-20261204`) kapatildi ve 5 katmanin tamami bagimsiz `leanchecker` ile dogrulandi (`5/5 EXIT=0`, bos `stderr`, `st_nlink=1`):
+
+| Katman | Modul | `.olean` Boyut (B) | `nlink` | `leanchecker` Cikis | Sure (s) | `.olean` SHA-256 |
+|---|---|---:|---:|---:|---:|---|
+| `L1` | `Erdos272NonStarredConstruction` | `347328` | `1` | `0` | `23.876` | `aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc` |
+| `L2` | `Erdos272LowerBoundThirteen` | `771936` | `1` | `0` | `27.557` | `c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003` |
+| `L3` | `Erdos272DegreeTheorem` | `9872296` | `1` | `0` | `53.043` | `a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5` |
+| `L4` | `Erdos272L4SharpDegreeTheorem` | `10403240` | `1` | `0` | `45.659` | `42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719` |
+| `L6` | `Erdos272L6Witness17Card134` | `959008` | `1` | `0` | `77.209` | `975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7` |

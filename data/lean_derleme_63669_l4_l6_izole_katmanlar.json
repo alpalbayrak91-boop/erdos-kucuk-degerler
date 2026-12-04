@@ -229,5 +229,77 @@
       "nlink": 1,
       "sha256": "b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1"
     }
+  },
+  "leanchecker_independent_replay": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "leanchecker_bin": "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+    "lean_path_entries": 12,
+    "v436_leak_detected": false,
+    "timestamp_utc": "2026-12-04T20:32:36Z",
+    "all_passed": true,
+    "layers_passed": 5,
+    "layers_total": 5,
+    "modules": [
+      {
+        "layer": "L1",
+        "module": "Erdos272NonStarredConstruction",
+        "olean_size_bytes": 347328,
+        "olean_st_nlink": 1,
+        "olean_sha256": "aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 23.876,
+        "max_rss_mib_cumulative_children": 6210.98,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L2",
+        "module": "Erdos272LowerBoundThirteen",
+        "olean_size_bytes": 771936,
+        "olean_st_nlink": 1,
+        "olean_sha256": "c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 27.557,
+        "max_rss_mib_cumulative_children": 6328.36,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L6",
+        "module": "Erdos272L6Witness17Card134",
+        "olean_size_bytes": 959008,
+        "olean_st_nlink": 1,
+        "olean_sha256": "975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 77.209,
+        "max_rss_mib_cumulative_children": 6554.4,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L3",
+        "module": "Erdos272DegreeTheorem",
+        "olean_size_bytes": 9872296,
+        "olean_st_nlink": 1,
+        "olean_sha256": "a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 53.043,
+        "max_rss_mib_cumulative_children": 6559.41,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L4",
+        "module": "Erdos272L4SharpDegreeTheorem",
+        "olean_size_bytes": 10403240,
+        "olean_st_nlink": 1,
+        "olean_sha256": "42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 45.659,
+        "max_rss_mib_cumulative_children": 6560.05,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
   }
 }

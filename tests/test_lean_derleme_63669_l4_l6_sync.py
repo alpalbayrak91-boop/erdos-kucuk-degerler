@@ -85,5 +85,39 @@ class TestLeanDerleme63669L4L6Sync(unittest.TestCase):
         self.assertEqual(probe["stderr_lines"], [])
 
 
+    def test_leanchecker_five_layer_replay_and_env_isolation(self) -> None:
+        from tools.eylem_63669_izole_lean_kurtarma import build_isolated_leanchecker_env
+
+        replay = self.data["leanchecker_independent_replay"]
+        self.assertTrue(replay["all_passed"])
+        self.assertFalse(replay["v436_leak_detected"])
+        self.assertEqual(replay["layers_passed"], 5)
+        self.assertEqual(replay["layers_total"], 5)
+        by_layer = {m["layer"]: m for m in replay["modules"]}
+        for lid in ("L1", "L2", "L3", "L4", "L6"):
+            self.assertIn(lid, by_layer)
+            rec = by_layer[lid]
+            self.assertEqual(rec["leanchecker_returncode"], 0)
+            self.assertEqual(rec["stderr"], "")
+            self.assertEqual(rec["olean_st_nlink"], 1)
+            self.assertRegex(rec["olean_sha256"], SHA256_RE)
+            self.assertIn(rec["olean_sha256"], self.readme_text)
+
+        env = build_isolated_leanchecker_env(
+            isolated_build_lib=Path("/tmp/iso/build/lib/lean"),
+            fc_root=Path("/tmp/fc"),
+            toolchain_root=Path("/tmp/toolchains/leanprover--lean4---v4.33.1"),
+            upstream_pkgs=("mathlib",),
+        )
+        self.assertEqual(env["ELAN_TOOLCHAIN"], "leanprover/lean4:v4.33.1")
+        self.assertNotIn("v4.36.0", env["LEAN_PATH"])
+        with self.assertRaises(ValueError):
+            build_isolated_leanchecker_env(
+                isolated_build_lib=Path("/tmp/iso/build/lib/lean"),
+                fc_root=Path("/tmp/fc"),
+                toolchain_root=Path("/tmp/toolchains/leanprover--lean4---v4.36.0"),
+                upstream_pkgs=("mathlib",),
+            )
+
 if __name__ == "__main__":
     unittest.main()

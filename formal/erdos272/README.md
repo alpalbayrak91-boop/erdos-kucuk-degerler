@@ -119,6 +119,24 @@ the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_
 b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witness17Card134.lean
 ```
 
+## Isolated single-thread `.olean` sha256 records (`leanprover/lean4:v4.33.1`, `-j 1 -DwarningAsError=true`)
+
+```
+aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc  Erdos272NonStarredConstruction.olean
+c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003  Erdos272LowerBoundThirteen.olean
+a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272DegreeTheorem.olean
+42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719  Erdos272L4SharpDegreeTheorem.olean
+975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7  Erdos272L6Witness17Card134.olean
+```
+
+## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)
+
+All five compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
+with explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`, and `LEAN_PATH` via
+`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 5/5
+modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s,
+`L4` 45.659s, `L6` 77.209s).
+
 ## AI use
 
 The Lean proofs were written by AI systems (Gemini models) under the author's direction and checked
