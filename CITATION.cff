@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-message: "If you use these values, witnesses, Lean 4 formalizations, or scripts, please cite this repository and the canonical ORCID-linked Zenodo records."
-title: "Small values of Erdős problems (#272, #585, #600, #642, #643, #934, #983) and A032766/A380408/A400028/A400041 Lean 4 audit: data, solvers, and proofs"
+message: "If you use these values, witnesses, formal proofs, or scripts, please cite this repository and the canonical ORCID-linked Zenodo records below."
+title: "Small values of Erdős problems (#272, #585, #600, #642, #643, #934, #983) and A032766/A380408/A400028/A400041 Lean 4 audit: data and scripts"
 type: software
 authors:
   - family-names: Albayrak
     given-names: Alp
+    affiliation: "Independent researcher, Istanbul, Türkiye"
     orcid: "https://orcid.org/0009-0008-9737-4477"
-    affiliation: "Independent researcher, Istanbul, Turkiye"
 version: "1.1.0"
 date-released: "2026-12-04"
 license: MIT
@@ -16,37 +16,41 @@ doi: "10.5281/zenodo.24729216"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24729216"
-    description: "Canonical Zenodo v1.1.0 release for dataset, solvers, and Lean 4 proofs (supersedes 10.5281/zenodo.24457110)."
-  - type: doi
-    value: "10.5281/zenodo.24753308"
-    description: "Zenodo preprint v1.0 for Erdos Problem #600 exact value e(19,10) = 129 (CaDiCaL + DRAT)."
-  - type: doi
-    value: "10.5281/zenodo.24780738"
-    description: "Zenodo preprint v1.0 for Erdos Problem #272 exact value t(13) = 82 and degree theorem."
-  - type: doi
-    value: "10.5281/zenodo.24806973"
-    description: "Zenodo preprint v1.3 for graphs without cycles of length divisible by four (7|E| <= 10|V| - 7)."
+    description: "Canonical ORCID-linked Zenodo v1.1.0 release for dataset, exact solvers, and Lean 4 audit (concept DOI 10.5281/zenodo.24457109)."
   - type: doi
     value: "10.5281/zenodo.24736092"
-    description: "Zenodo preprint v1.1 for Erdos Problem 585 (T(m) theorem and small values a(1..14))."
+    description: "Zenodo preprint v1.1 for Erdos Problem #585 (all-m T(m) theorem and small values a(1..14))."
   - type: doi
     value: "10.5281/zenodo.24735880"
-    description: "Zenodo preprint v1.2 for Erdos-Gyarfas f(6) <= 8514 upper bound."
+    description: "Zenodo preprint v1.2 for Erdos-Gyarfas power-of-two cycle-free upper bound f(6) <= 8514."
   - type: doi
     value: "10.5281/zenodo.24734930"
-    description: "Zenodo preprint v1.1 for Zarankiewicz 23x24 weight-234 exclusion."
+    description: "Zenodo preprint v1.1 for Zarankiewicz 23x24 weight-234 exclusion z(23,24;3,3) <= 233."
+  - type: doi
+    value: "10.5281/zenodo.24753308"
+    description: "Zenodo preprint v1.0 for Erdos Problem #600 exact value e(19,10) = 129 with CaDiCaL/drat-trim DRAT certificate."
+  - type: doi
+    value: "10.5281/zenodo.24780738"
+    description: "Zenodo preprint v1.0 for Erdos Problem #272 exact value t(13) = 82, C(N,2)+1 non-starred construction, and degree theorem."
+  - type: doi
+    value: "10.5281/zenodo.24806973"
+    description: "Zenodo preprint v1.3 for 0 (mod 4) cycle-free graphs far from cubic (7|E(G)| <= 10|V(G)| - 7)."
   - type: url
     value: "https://oeis.org/A400028"
     description: "Published OEIS sequence A400028."
   - type: url
     value: "https://oeis.org/A400041"
     description: "Published OEIS sequence A400041."
+  - type: url
+    value: "https://zenodo.org/communities/alp-albayrak"
+    description: "Canonical ORCID-linked Zenodo research collection."
 keywords:
   - Erdős problems
   - Ruzsa–Szemerédi problem
   - locally linear graphs
   - extremal graph theory
   - cycles with chords
+  - CaDiCaL DRAT certificate
   - Z3 SMT solver
   - Lean 4
   - integer sequences
@@ -54,31 +58,7 @@ keywords:
   - oeis-a400041
 references:
   - type: article
-    title: "The value e(19,10) = 129 in Erdős Problem #600"
-    authors:
-      - family-names: Albayrak
-        given-names: Alp
-        orcid: "https://orcid.org/0009-0008-9737-4477"
-    doi: "10.5281/zenodo.24753308"
-    year: 2026
-  - type: article
-    title: "The value t(13) = 82 in Erdős Problem #272 and families with no common element"
-    authors:
-      - family-names: Albayrak
-        given-names: Alp
-        orcid: "https://orcid.org/0009-0008-9737-4477"
-    doi: "10.5281/zenodo.24780738"
-    year: 2026
-  - type: article
-    title: "Graphs without cycles of length divisible by four are far from cubic"
-    authors:
-      - family-names: Albayrak
-        given-names: Alp
-        orcid: "https://orcid.org/0009-0008-9737-4477"
-    doi: "10.5281/zenodo.24806973"
-    year: 2026
-  - type: article
-    title: "Small Values and Explicit Constructions for Erdos Problem 585 (v1.1)"
+    title: "Small values and explicit constructions for Erdős Problem #585: graphs without two edge-disjoint cycles on the same vertex set (v1.1)"
     authors:
       - family-names: Albayrak
         given-names: Alp
@@ -86,7 +66,7 @@ references:
     doi: "10.5281/zenodo.24736092"
     year: 2026
   - type: article
-    title: "An Improved Upper Bound f(6) <= 8514 for the Erdos-Gyarfas Function (v1.2)"
+    title: "Vertex-replacement constructions avoiding power-of-two cycles: f(6) <= 8,514, uniqueness of the gadget H15, and obstructions (v1.2)"
     authors:
       - family-names: Albayrak
         given-names: Alp
@@ -94,10 +74,34 @@ references:
     doi: "10.5281/zenodo.24735880"
     year: 2026
   - type: article
-    title: "An Independent Exclusion of Weight 234 on 23 x 24 for Zarankiewicz z(23,24;3,3) (v1.1)"
+    title: "An independent exclusion of weight 234 on 23 x 24: the Zarankiewicz bound z(23,24;3,3) <= 233 (v1.1)"
     authors:
       - family-names: Albayrak
         given-names: Alp
         orcid: "https://orcid.org/0009-0008-9737-4477"
     doi: "10.5281/zenodo.24734930"
+    year: 2026
+  - type: article
+    title: "The value e(19,10) = 129 in Erdős Problem #600 (v1.0)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24753308"
+    year: 2026
+  - type: article
+    title: "The value t(13) = 82 in Erdős Problem #272 and families with no common element (v1.0)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24780738"
+    year: 2026
+  - type: article
+    title: "Graphs without cycles of length divisible by four are far from cubic (v1.3)"
+    authors:
+      - family-names: Albayrak
+        given-names: Alp
+        orcid: "https://orcid.org/0009-0008-9737-4477"
+    doi: "10.5281/zenodo.24806973"
     year: 2026
