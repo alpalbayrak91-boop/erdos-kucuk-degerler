@@ -1,0 +1,6 @@
+name = "bootstrap_percolation_lake"
+version = "0.1.0"
+defaultTargets = ["BootstrapPercolationLake"]
+
+[[lean_lib]]
+name = "BootstrapPercolationLake"

@@ -1,0 +1,10 @@
+ℹ [2/4] Built BootstrapPercolationLake (6.8s)
+info: BootstrapPercolationLake.lean:1436:0: 'BootstrapPercolationLake.dp_eq_bruteforce_all_trees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1437:0: 'BootstrapPercolationLake.dp_eq_bruteforce_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1438:0: 'BootstrapPercolationLake.dp_eq_bruteforce_ge13' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1439:0: 'BootstrapPercolationLake.bruteforce_le_internalCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1440:0: 'BootstrapPercolationLake.evalRoot_mono' depends on axioms: [propext, Quot.sound]
+info: BootstrapPercolationLake.lean:1441:0: 'BootstrapPercolationLake.bruteforce_le_half_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1442:0: 'BootstrapPercolationLake.extremal_sharpness_all_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BootstrapPercolationLake.lean:1443:0: 'BootstrapPercolationLake.extremal_sharpness_ge13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4 jobs).
