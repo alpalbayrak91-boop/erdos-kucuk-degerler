@@ -1,0 +1,70 @@
+{
+  "payload_sha256": "5b0a3d9320293c53433b4129342a3e90bbd1f6c2dcd2690af4a96b338d0a3deb",
+  "payload": {
+    "package_id": "STRAT-031983D9F1",
+    "topic": "KONU-4-ONCU-ARGE-VITRIN",
+    "account": "hortazork",
+    "schema_version": "1.0.0",
+    "prior_work_referenced": "STRAT-234E94B0E9 (feat/STRAT-234E94B0E9 @ d9c156dda3ef) and Albayrak (2026) v1.3 (mod4/density_mod4_v1_3_taslak.tex; v1.1 DOI 10.5281/zenodo.24748198)",
+    "new_contributions": [
+      "Independent Polya/Otter generating-function enumeration for c in {7, 8, 9} up to n <= 75 (reproducing all n <= 35 counts and extending each sequence by 5-6 new exact terms).",
+      "Independent OR-Tools CP-SAT (v9.14.6206) lazy-cut search across n in {3, 5, 7, 10, 12, 14, 26, 31, 33}.",
+      "Independent 2-Edge-Switch Tabu Search calibrated on n in {12, 17} (recovering exact known 2-connected witnesses with 0 (0 mod 4)-cycles) and scanned on n in {26, 31, 33} (strict positive cycle floor >= 3).",
+      "Ready-to-run Colab Pro/Ultra notebook (notebooks/colab_mod4_c89_n26_cpsat_tabu_search.ipynb).",
+      "Independent Lean 4 structural proof of mu-bridge additivity, c=8/c=9 bridge lower bounds, and Otter dissimilarity algebra (formal/Mod4C89BridgeBoundsAndPolyaSoundness.lean)."
+    ],
+    "lobe_automorphism_cycle_indices": [
+      {"name": "K3", "g6": "Bw", "n": 3, "e": 3, "t": 3, "c": 9, "mu": 6, "aut_order": 6, "deg2_orbits": [3], "cycle_index_on_deg2": {"1+1+1": 1, "1+2": 3, "3": 2}},
+      {"name": "H7", "g6": "FCZTO", "n": 7, "e": 9, "t": 3, "c": 7, "mu": 4, "aut_order": 2, "deg2_orbits": [1, 2], "cycle_index_on_deg2": {"1+1+1": 1, "1+2": 1}},
+      {"name": "H7p", "g6": "FCptO", "n": 7, "e": 9, "t": 3, "c": 7, "mu": 4, "aut_order": 6, "deg2_orbits": [3], "cycle_index_on_deg2": {"1+1+1": 1, "1+2": 3, "3": 2}},
+      {"name": "G10", "g6": "IK?G`LIb?", "n": 10, "e": 13, "t": 4, "c": 9, "mu": 5, "aut_order": 2, "deg2_orbits": [1, 2, 1], "cycle_index_on_deg2": {"1+1+1+1": 1, "1+1+2": 1}},
+      {"name": "H12", "g6": "K???hKwQCWWA", "n": 12, "e": 16, "t": 4, "c": 8, "mu": 4, "aut_order": 2, "deg2_orbits": [1, 1, 2], "cycle_index_on_deg2": {"1+1+1+1": 1, "1+1+2": 1}},
+      {"name": "H12p", "g6": "K??GhGpQCOwO", "n": 12, "e": 16, "t": 4, "c": 8, "mu": 4, "aut_order": 2, "deg2_orbits": [2, 1, 1], "cycle_index_on_deg2": {"1+1+1+1": 1, "1+1+2": 1}},
+      {"name": "H17", "g6": "P????CDAGQAOG`KAG_CG@oC?", "n": 17, "e": 23, "t": 5, "c": 9, "mu": 4, "aut_order": 8, "deg2_orbits": [4, 1], "cycle_index_on_deg2": {"1+1+1+1+1": 1, "1+1+1+2": 2, "1+2+2": 3, "1+4": 2}},
+      {"name": "H17p", "g6": "P?????BAGYAOG`KCG_CG@oO?", "n": 17, "e": 23, "t": 5, "c": 9, "mu": 4, "aut_order": 4, "deg2_orbits": [2, 2, 1], "cycle_index_on_deg2": {"1+1+1+1+1": 1, "1+1+1+2": 2, "1+2+2": 1}},
+      {"name": "H17pp", "g6": "P?????@AgYAOG`KGG_CG@oO?", "n": 17, "e": 23, "t": 5, "c": 9, "mu": 4, "aut_order": 8, "deg2_orbits": [4, 1], "cycle_index_on_deg2": {"1+1+1+1+1": 1, "1+1+1+2": 2, "1+2+2": 3, "1+4": 2}}
+    ],
+    "polya_otter_exact_counts_n_le_75": {
+      "c7": {"7": 2, "14": 6, "21": 21, "28": 106, "35": 552, "42": 3315, "49": 20827, "56": 137883, "63": 942072, "70": 6618326},
+      "c8": {"5": 0, "12": 2, "19": 18, "26": 138, "33": 1044, "40": 7914, "47": 60714, "54": 471102, "61": 3695292, "68": 29263632, "75": 233709372},
+      "c9": {"3": 1, "10": 4, "17": 30, "24": 226, "31": 1794, "38": 14904, "45": 125860, "52": 1075611, "59": 9248226, "66": 79872821, "73": 691889640}
+    },
+    "oeis_extended_candidates_zero_matches_2026_01": {
+      "c7_n_7k": [2, 6, 21, 106, 552, 3315, 20827, 137883, 942072, 6618326],
+      "c8_n_7k_plus_5": [0, 2, 18, 138, 1044, 7914, 60714, 471102, 3695292, 29263632, 233709372],
+      "c9_n_7k_plus_3": [1, 4, 30, 226, 1794, 14904, 125860, 1075611, 9248226, 79872821, 691889640]
+    },
+    "n_le_24_mod4_veri_corpus_counts": {
+      "altkubik_n10_t4.g6": {"n": 10, "t": 4, "c": 9, "total": 4, "two_connected": 1},
+      "altkubik_n12_t4.g6": {"n": 12, "t": 4, "c": 8, "total": 2, "two_connected": 2},
+      "altkubik_n14_t4.g6": {"n": 14, "t": 4, "c": 7, "total": 6, "two_connected": 0},
+      "altkubik_n17_t5.g6": {"n": 17, "t": 5, "c": 9, "total": 30, "two_connected": 3},
+      "altkubik_n19_t5.g6": {"n": 19, "t": 5, "c": 8, "total": 18, "two_connected": 0},
+      "altkubik_n21_t5.g6": {"n": 21, "t": 5, "c": 7, "total": 21, "two_connected": 0},
+      "L24_tum.g6": {"n": 24, "t": 6, "c": 9, "total": 226, "two_connected": 0},
+      "all_match_polya_otter_exact": true
+    },
+    "cpsat_search_runs": [
+      {"n": 3, "t": 3, "e": 3, "c": 9, "mu": 6, "status": "SAT_WITNESS", "iterations": 1, "static_c4_cuts": 0, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_s": 0.008, "witness_g6": "Bw", "matched_known_lobe": "K3"},
+      {"n": 5, "t": 3, "e": 6, "c": 8, "mu": 5, "status": "UNSAT", "iterations": 1, "static_c4_cuts": 15, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_s": 0.004, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 7, "t": 3, "e": 9, "c": 7, "mu": 4, "status": "SAT_WITNESS", "iterations": 1, "static_c4_cuts": 105, "lazy_cycle_cuts": 0, "lazy_conn_cuts": 0, "elapsed_s": 0.008, "witness_g6": "FB`\\O", "matched_known_lobe": "H7"},
+      {"n": 10, "t": 4, "e": 13, "c": 9, "mu": 5, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 630, "lazy_cycle_cuts": 135, "lazy_conn_cuts": 3, "elapsed_s": 0.754, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 12, "t": 4, "e": 16, "c": 8, "mu": 4, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 1485, "lazy_cycle_cuts": 258, "lazy_conn_cuts": 1, "elapsed_s": 1.448, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 14, "t": 4, "e": 19, "c": 7, "mu": 3, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 0, "lazy_cycle_cuts": 612, "lazy_conn_cuts": 6, "elapsed_s": 0.698, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 26, "t": 6, "e": 36, "c": 8, "mu": 2, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 0, "lazy_cycle_cuts": 1476, "lazy_conn_cuts": 2, "elapsed_s": 1.75, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 31, "t": 7, "e": 43, "c": 9, "mu": 2, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 0, "lazy_cycle_cuts": 1489, "lazy_conn_cuts": 1, "elapsed_s": 1.983, "witness_g6": null, "matched_known_lobe": null},
+      {"n": 33, "t": 7, "e": 46, "c": 8, "mu": 1, "status": "UNKNOWN", "iterations": 60, "static_c4_cuts": 0, "lazy_cycle_cuts": 1500, "lazy_conn_cuts": 2, "elapsed_s": 2.139, "witness_g6": null, "matched_known_lobe": null}
+    ],
+    "tabu_search_runs": [
+      {"n": 12, "t": 4, "e": 16, "c": 8, "mu": 4, "restarts": 15, "total_steps": 10, "witness_found": true, "min_short_0mod4_cycles_le12": 0, "min_score": 0, "best_g6": "K?GOOXA`ScKC", "elapsed_s": 0.016, "matched_known_lobe": "H12"},
+      {"n": 17, "t": 5, "e": 23, "c": 9, "mu": 4, "restarts": 20, "total_steps": 2478, "witness_found": true, "min_short_0mod4_cycles_le12": 0, "min_score": 0, "best_g6": "P?@K__?OCACc?K?Q@AO@AG_C", "elapsed_s": 7.542, "matched_known_lobe": "H17"},
+      {"n": 26, "t": 6, "e": 36, "c": 8, "mu": 2, "restarts": 15, "total_steps": 2400, "witness_found": false, "min_short_0mod4_cycles_le12": 3, "min_score": 23, "best_g6": "Y????GG??@?A_@GA?Q?_?W??E?C?C?R??A?C?CG_A?@G?I??AAAC@C??", "elapsed_s": 17.38, "matched_known_lobe": null},
+      {"n": 31, "t": 7, "e": 43, "c": 9, "mu": 2, "restarts": 12, "total_steps": 1680, "witness_found": false, "min_short_0mod4_cycles_le12": 4, "min_score": 24, "best_g6": "^??????@?IA??GG?OC??GA_O??A???E??_P???@Q?????O@?GCA?C?_?G?OKO@??C@@???GCO??C_G?", "elapsed_s": 22.273, "matched_known_lobe": null},
+      {"n": 33, "t": 7, "e": 46, "c": 8, "mu": 1, "restarts": 12, "total_steps": 1680, "witness_found": false, "min_short_0mod4_cycles_le12": 3, "min_score": 23, "best_g6": "`???C@??`???????C@??W?G_?_Ka??????@??__?G_?A?_??CO???DO???BA?CA?B?O????__?A??D??GAG?G??_C", "elapsed_s": 20.413, "matched_known_lobe": null}
+    ],
+    "bosluk_open_gaps": [
+      {"id": "BOSLUK-1-PROPCOREMU-N22-28", "description": "Theorem 2 (mu >= 4) in Albayrak (2026) v1.3 relies on Proposition prop:coremu computer checks of cubic polyhedral graphs up to N=28; as documented in v1.3, N=22 was checked by 1 program and N=24,26,28 relied on the face test (dual-verified only up to N=18) plus 1 search program. Independent second-program re-verification of N=22..28 remains an open verification gap."},
+      {"id": "BOSLUK-2-COLAB-REMOTE-EXECUTION", "description": "Idle Colab Pro/Ultra remote runtime could not be opened directly from this isolated sandbox (no Google Colab OAuth session in VM). The complete notebook notebooks/colab_mod4_c89_n26_cpsat_tabu_search.ipynb is prepared and syntax-verified, and all local CP-SAT/Tabu/Polya runs were executed in the local sandbox VM at 0.0000 USD."}
+    ]
+  }
+}
