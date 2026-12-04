@@ -380,3 +380,51 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 16,1
 %A A000000 Alp Albayrak, Dec 04 2026
 ```
+
+## Aday 12: Etiketsiz Agaclarda Yayin Baskinlik Sayisi (Broadcast Domination Number) ve Radyal Agaclar Sayimi (n = 1..17, 81,161 Agac)
+- **OEIS_ADAY**: `1,1,2,3,5,10,20,41,90,201,467,1102,2664,6528,16262,40925 | Number of radial unlabeled trees on n vertices (gamma_b(T) = rad(T), Herke-Mynhardt 2009) for n = 2..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,1,3,6,16,34,84,199,495,1213,3058,7704 | Number of non-radial unlabeled trees on n vertices (gamma_b(T) < rad(T)) for n = 6..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,3,7,19,53,133,348,913,2384,6207,16278,42612 | Number of unlabeled trees on n vertices with strict broadcast domination advantage (gamma_b(T) < gamma(T)) for n = 6..17 | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **OEIS_ADAY**: `1,1,1,3,5,11,23,54,120,295,704,1769,4435,11400,29410,77004,202578 | Sum of broadcast domination numbers gamma_b(T) over all unlabeled trees T on n vertices for n = 1..17 (with standard convention gamma_b(K_1) = 1) | erdos-kucuk-degerler/tools/broadcast_domination_trees_census_n17.py`
+- **Yerel ve Canli OEIS Kontrolu**: `hub_oeis_ara` (392,167 dizi, Ocak 2026) ve canli `oeis.org` API (2026-12-04) taramasinda 4/4 dizi icin `eslesme = 0` (`"radial trees"` ve `"dominating broadcast"` 0 kayit; `"broadcast domination"` yalniz izgara (t,r) dizileri A236919/A236920).
+- **Bagimsiz 3-Yontemli Dogrulama**: Yontem A (koklu agac arz/talep DP, n=1..17, 81,161 agac) = Yontem B (SciPy HiGHS MILP, n=1..12, 987/987 agac, 0 uyusmazlik) = Yontem C (kaba kuvvet dal-sinir, n=1..10, 201/201 agac) + Herke-Mynhardt (2009) split-set karakterizasyonu (n=2..10, 200/200 agac, 0 uyusmazlik).
+- **Lean 4.36.0 Kaniti**: `erdos-kucuk-degerler/formal/BroadcastDominationTreesExtremal.lean` (7 evrensel teorem: `broadcast_le_radius`, `broadcast_le_domination`, `edge_addition_monotone`, `path_broadcast_lower_bound`, `path_broadcast_upper_bound`, `path_non_radial_iff`, `subdivided_star_arbitrarily_large_advantage`; saf Lean 4.36.0, 0 sorryAx, 0 uyari, exit=0).
+
+### Aday 34 (`KONU-10`, Mostar-Braess-Bağışık Ağaç Sayısı `MB_Immune(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 1,2,3,4,6,9,8,10,7,10,10,13,9
+%N A000000 Number of unlabeled trees T on n vertices such that no non-edge chord e strictly increases the Mostar index, i.e., Mo(T + e) <= Mo(T) for all e not in E(T).
+%C A000000 Complement of MB_T(n) in A000055: a(n) = A000055(n) - MB_T(n) for n = 3..15. Unlike A000055(n) which grows exponentially, the number of Mostar-Braess-immune trees oscillates in a narrow band (between 7 and 13 for all 8 <= n <= 15) and is non-monotone (a(8)=9 > a(9)=8, a(10)=10 > a(11)=7, a(14)=13 > a(15)=9) because parity-balanced double-stars and small-diameter caterpillars exist predominantly at even n.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,2
+%A A000000 Alp Albayrak, Dec 04 2026
+```
+
+### Aday 35 (`KONU-10`, Mostar-Artan ve Szeged-Azalan Iraksak Kiriş Sayısı `MS_Div(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 0,0,0,3,8,24,61,189,532,1543,4237,12699,37481
+%N A000000 Total number of non-edge chords e in all unlabeled trees T on n vertices such that adding e simultaneously increases the Mostar index, Mo(T + e) > Mo(T), and decreases the Szeged index, Sz(T + e) < Sz(T).
+%C A000000 By the Triangle-Chord Szeged Universal Drop Theorem (Delta_Sz = -s_0*s_2 < 0) and the 4-Cycle Szeged Balance Identity (Delta_Sz = s_0*s_1 + 2*s_0*s_2 - s_0*s_3 + s_1*s_2 + 2*s_1*s_3 + s_2*s_3), 100% of odd-cycle Mostar-Braess chords satisfy Sz(T + e) < Sz(T), whereas no even-cycle Mostar-Braess chord satisfies Sz(T + e) < Sz(T) for any n <= 13 (so a(n) = MB_L3(n) + MB_Odd5(n) for 3 <= n <= 13, and a(n) = MB_L3(n) + MB_Odd5(n) + MS_Div_Even(n) with MS_Div_Even(14) = 129 and MS_Div_Even(15) = 1365).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Ivan Gutman, <a href="https://www.researchgate.net/publication/257141227_A_formula_for_the_Wiener_number_of_trees_and_its_extension_to_graphs_containing_cycles">A formula for the Wiener number of trees and its extension to graphs containing cycles</a>, Graph Theory Notes N. Y. 27 (1994), 9-15.
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,4
+%A A000000 Alp Albayrak, Dec 04 2026
+```
+
+### Aday 36 (`KONU-10`, Szeged-Azaltan Kiriş Sayısı `SZ_Down(n)`): `n = 3..15`
+```text
+%I A000000
+%S A000000 1,5,13,39,95,245,612,1631,4134,10992,29395,78809,215999
+%N A000000 Total number of non-edge chords e in all unlabeled trees T on n vertices such that adding e strictly decreases the Szeged index, Sz(T + e) < Sz(T).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/k10_mostar_braess_trees.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%Y A000000 Cf. A000055.
+%K A000000 nonn,more
+%O A000000 3,2
+%A A000000 Alp Albayrak, Dec 04 2026
+```
