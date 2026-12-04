@@ -1,15 +1,17 @@
-# Erdős Problem 272: Lean proofs of five partial results
+# Erdős Problem 272: Lean proofs of six partial results
 
-This directory contains five Lean 4 files. Each starts with
+This directory contains six Lean 4 files. Each starts with
 `import FormalConjectures.ErdosProblems.«272»` and is checked against the definitions
 (`IsArithInterSet`, `maxArithInterCard`) of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-**This does not prove Erdős Problem 272.** It machine-checks five results of the note
+**This does not prove Erdős Problem 272.** It machine-checks six results of the note
 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and its follow-up
 extensions: the lower bound t(13) >= 82, the construction of Sections 2 and 3, the degree
-theorem of Section 6 (both the non-strict bound C(N,2) and the sharp bound C(N,2) - 1 when
-Q != [N] \ {z}), and the N = 17, z = 9 avoider family witness of cardinality 134.
+theorem of Section 6 (the non-strict bound C(N,2), the sharp bound C(N,2) - 1 when
+Q != [N] \ {z}, and the four-avoiders bound C(N,2) - 2 when |([N] \ {z}) \ Q| >= 4
+together with single-step deficit-preserving extension), and the N = 17, z = 9 avoider
+family witness of cardinality 134.
 The upper bounds, the value t(13) = 82, and t_ns(N) <= C(N,2) + 1 are not formalized here.
 
 ## Files and statements
@@ -57,6 +59,23 @@ theorem card_le_choose_two_sub_one_of_avoider_ne_erase (N z : ℕ) (Q : Finset �
     G.card ≤ N.choose 2 - 1
 ```
 
+`Erdos272L5FourAvoidersTheorem.lean`: four-avoiders upper bound and deficit-preserving step
+extension — if `|([N] \ {z}) \ Q| >= 4`, then `G.card <= C(N,2) - 2`, and any avoider witness
+at `N_0` extends inductively to all `N >= N_0` preserving `c` and `C(N,2) - G.card` (`decide`
+is used only on the finite totient base range `M in [2, 120]`, two 3-element integer set
+cardinalities, and the concrete `Q_17 subseteq [1, 17]` check; `M >= 121` and the universal
+`c >= 4` and `N -> N + 1` theorems are structural).
+
+```lean
+theorem card_le_choose_two_sub_two_of_sdiff_avoider_card_ge_four
+    (N z : ℕ) (Q : Finset ℕ) (G : Finset (Finset ℕ))
+    (hG : IsArithInterSet N G) (hz : ∀ S ∈ G, z ∈ S)
+    (hQ : Q ⊆ Finset.Icc 1 N) (hzQ : z ∉ Q)
+    (hC4 : 4 ≤ ((Finset.Icc 1 N \ {z}) \ Q).card)
+    (hmeet : ∀ S ∈ G, ∃ l > 0, (SetLike.coe (S ∩ Q)).IsAPOfLength l) :
+    G.card ≤ N.choose 2 - 2
+```
+
 `Erdos272L6Witness17Card134.lean`: explicit witness for N = 17, z = 9,
 Q = {2, 3, 4, 5, 6, 8, 11, 12, 14, 15, 16, 17} with 134 members (showing tightness of C(17,2) - 2 = 134
 for this avoider). Uniqueness, bounds, membership of 9, Q-intersections, and pairwise intersections
@@ -95,18 +114,19 @@ lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272N
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272LowerBoundThirteen.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272DegreeTheorem.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L4SharpDegreeTheorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5FourAvoidersTheorem.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L6Witness17Card134.lean
 ```
 
 Each command must exit with code 0 and print only lines of the form
 `'<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`. The workflow
-`.github/workflows/erdos272-lean.yml` runs the first three layers; L4 and L6 were verified
+`.github/workflows/erdos272-lean.yml` runs the first three layers; L4, L5, and L6 were verified
 locally in the isolated single-thread runner (`tools/eylem_63669_izole_lean_kurtarma.py`,
 `MemoryMax=9G`, `-j 1`, `-DwarningAsError=true`, `st_nlink=1`) and via `--trust=0` `.olean` import.
 
 ## Axioms
 
-Each file ends with `#print axioms` for its theorems. For all six theorems across the five files,
+Each file ends with `#print axioms` for its theorems. For all twelve theorems across the six files,
 the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`, no added axioms.
 
 ## sha256 of the files
@@ -116,6 +136,7 @@ the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_
 355d90d9c0410f85e5b5615acd98affcfd8f8f215641b82545646b3dfb0c9f53  Erdos272LowerBoundThirteen.lean
 6f713ee14f9043f2a937bbea74eb164be22c5c2fa99b7ef952e4cfcd9b182bcf  Erdos272DegreeTheorem.lean
 147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7  Erdos272L4SharpDegreeTheorem.lean
+f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71  Erdos272L5FourAvoidersTheorem.lean
 b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witness17Card134.lean
 ```
 
@@ -126,16 +147,16 @@ aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc  Erdos272NonSta
 c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003  Erdos272LowerBoundThirteen.olean
 a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272DegreeTheorem.olean
 42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719  Erdos272L4SharpDegreeTheorem.olean
+6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c  Erdos272L5FourAvoidersTheorem.olean
 975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7  Erdos272L6Witness17Card134.olean
 ```
 
 ## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)
 
-All five compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
+All six compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
 with explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`, and `LEAN_PATH` via
-`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 5/5
-modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s,
-`L4` 45.659s, `L6` 77.209s).
+`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 6/6
+modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s, `L4` 45.659s, `L5` 49.146s, `L6` 77.209s).
 
 ## AI use
 

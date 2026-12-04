@@ -1,0 +1,278 @@
+{
+  "paket_kodu": "PAKET-E63669-L5-FOUR-AVOIDERS-20261206",
+  "ust_paket": "PAKET-E63669-L4L6-ISO-BUILD-20261205",
+  "eylem_id": "EYLEM-63669",
+  "hesap": "alpeinstein2018",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "l0_prerequisite_olean_sha256": "805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950",
+  "admission_decision": {
+    "admitted": true,
+    "reason": "ADMITTED_SINGLE_WORKER_ZERO_SWAP_SPILL",
+    "max_safe_workers": 4,
+    "recommended_threads": 1,
+    "recommended_memory_max_gib": 9,
+    "recommended_cpu_quota_pct": 100,
+    "recommended_io_class": "best-effort",
+    "recommended_io_priority": 6,
+    "estimated_swap_spill_mib": 0.0
+  },
+  "qd16_prefetch": {
+    "candidate_files": 11532,
+    "files_warmed": 11532,
+    "bytes_warmed": 2285132296,
+    "mib_warmed": 2179.27,
+    "max_workers": 16,
+    "elapsed_sec": 5.0106
+  },
+  "staged_sources": {
+    "L5": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L5FourAvoidersTheorem.lean",
+      "bytes": 198568,
+      "nlink": 1,
+      "sha256": "f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71"
+    }
+  },
+  "layers": [
+    {
+      "layer_id": "L5",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L5FourAvoidersTheorem.lean",
+      "source_bytes": 198568,
+      "source_nlink": 1,
+      "source_sha256": "f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L5FourAvoidersTheorem.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L5FourAvoidersTheorem.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L5FourAvoidersTheorem.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 393.681,
+      "ru_utime_sec": 327.453,
+      "ru_stime_sec": 13.335,
+      "ru_maxrss_kib": 7959164,
+      "ru_maxrss_mib": 7772.62,
+      "swap_before_mib": 7967.28,
+      "swap_after_mib": 8192.0,
+      "swap_delta_mib": 224.72,
+      "load_1m_before": 17.79,
+      "load_1m_after": 15.56,
+      "axiom_lines": [
+        "'Erdos272.card_le_choose_two_sub_two_of_avoider_card_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_le_choose_two_sub_two_of_sdiff_avoider_card_ge_four' depends on axioms: [propext,",
+        "'Erdos272.card_filter_mem_le_choose_two_sub_two_of_avoider_mem' depends on axioms: [propext,",
+        "'Erdos272.card_le_134_of_avoider_17_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.exists_step_extension_avoider_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.exists_avoider_family_preserving_deficit_ge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "decide yalnizca Yang Lemma 3.3 sonlu Euler totient taban araliginda (M in [2, 120], checkPhiSteps_120), iki adet 3 elemanli tamsayi kumesi kardinalitesinde ve N=17 z=9 Q17 somut kume icerimi kontrolunde kullanilir; M >= 121 teleskopik kuyrugu, evrensel c >= 4 ust siniri (card_le_choose_two_sub_two_of_sdiff_avoider_card_ge_four) ve N -> N + 1 acik-koruma tumevarim teoremleri (exists_step_extension_avoider_family, exists_avoider_family_preserving_deficit_ge) tum N icin evrensel ve yapisaldir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L5.log",
+      "log_sha256": "e91f6d4d09967248896d6fc3a755481cb3c97a496649046fa7ee2382bf027b62",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L5FourAvoidersTheorem.olean",
+        "bytes": 14798848,
+        "nlink": 1,
+        "inode": 13784878,
+        "sha256": "6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c"
+      },
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      },
+      "utc_completed": "2026-12-04T22:48:57Z"
+    }
+  ],
+  "sync_result": {
+    "layer_id": "L5",
+    "file_name": "Erdos272L5FourAvoidersTheorem.lean",
+    "source_sha256": "f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71",
+    "target_sha256": "f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71",
+    "target_bytes": 198568,
+    "target_nlink": 1,
+    "olean_sha256": "6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c",
+    "olean_bytes": 14798848,
+    "byte_identical": true
+  },
+  "trust0_import_probe": {
+    "probe_id": "L5_import_trust0",
+    "exit_code": 0,
+    "trust_zero": true,
+    "warning_as_error": true,
+    "elapsed_sec": 18.879,
+    "utc_completed": "2026-12-04T22:50:44Z",
+    "stdout_lines": [
+      "'Erdos272.card_le_choose_two_sub_two_of_avoider_card_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.card_le_choose_two_sub_two_of_sdiff_avoider_card_ge_four' depends on axioms: [propext,",
+      "Classical.choice,",
+      "Quot.sound]",
+      "'Erdos272.card_filter_mem_le_choose_two_sub_two_of_avoider_mem' depends on axioms: [propext,",
+      "Classical.choice,",
+      "Quot.sound]",
+      "'Erdos272.card_le_134_of_avoider_17_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_step_extension_avoider_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_avoider_family_preserving_deficit_ge' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr_lines": []
+  },
+  "leanchecker_independent_replay": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "leanchecker_bin": "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+    "lean_path_entries": 12,
+    "v436_leak_detected": false,
+    "timestamp_utc": "2026-12-04T22:54:48Z",
+    "all_passed": true,
+    "layers_passed": 6,
+    "layers_total": 6,
+    "modules": [
+      {
+        "layer": "L1",
+        "module": "Erdos272NonStarredConstruction",
+        "olean_size_bytes": 347328,
+        "olean_st_nlink": 1,
+        "olean_sha256": "aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 23.876,
+        "max_rss_mib_cumulative_children": 6210.98,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L2",
+        "module": "Erdos272LowerBoundThirteen",
+        "olean_size_bytes": 771936,
+        "olean_st_nlink": 1,
+        "olean_sha256": "c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 27.557,
+        "max_rss_mib_cumulative_children": 6328.36,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L3",
+        "module": "Erdos272DegreeTheorem",
+        "olean_size_bytes": 9872296,
+        "olean_st_nlink": 1,
+        "olean_sha256": "a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 53.043,
+        "max_rss_mib_cumulative_children": 6559.41,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L4",
+        "module": "Erdos272L4SharpDegreeTheorem",
+        "olean_size_bytes": 10403240,
+        "olean_st_nlink": 1,
+        "olean_sha256": "42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 45.659,
+        "max_rss_mib_cumulative_children": 6560.05,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L5",
+        "module": "Erdos272L5FourAvoidersTheorem",
+        "olean_size_bytes": 14798848,
+        "olean_st_nlink": 1,
+        "olean_sha256": "6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 49.146,
+        "max_rss_mib_cumulative_children": 6528.2,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L6",
+        "module": "Erdos272L6Witness17Card134",
+        "olean_size_bytes": 959008,
+        "olean_st_nlink": 1,
+        "olean_sha256": "975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 77.209,
+        "max_rss_mib_cumulative_children": 6554.4,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "exact_m4_sequence_n5_to_20": {
+    "n_range": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "m4_values": [
+      0,
+      9,
+      17,
+      24,
+      33,
+      42,
+      52,
+      63,
+      75,
+      88,
+      102,
+      117,
+      134,
+      151,
+      169,
+      188
+    ],
+    "deficit_from_choose2": [
+      10,
+      6,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2
+    ],
+    "sharp_threshold_n": 17,
+    "oeis_2026_01_matches": 0,
+    "oeis_live_json_matches": 0,
+    "n5_to_16_pruning": {
+      "total_z_q_pairs": 949653,
+      "certified_survivors": 20,
+      "pruning_ratio": 47482.65
+    }
+  }
+}

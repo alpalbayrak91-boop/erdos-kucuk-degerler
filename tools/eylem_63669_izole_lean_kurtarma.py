@@ -401,6 +401,207 @@ def verify_erdos272_l4_sharp_small_n(max_n: int = 5) -> dict:
     }
 
 
+def _good_pairs_count_shifted(cz_sorted: Sequence[int]) -> int:
+    cnt = 0
+    m = len(cz_sorted)
+    for i in range(m):
+        u = cz_sorted[i]
+        for j in range(i + 1, m):
+            v = cz_sorted[j]
+            if u + v == 0 or 2 * u == v or 2 * v == u:
+                cnt += 1
+    return cnt
+
+
+def _is_connected_neg2_zigzag(cz_set: set[int]) -> bool:
+    c = len(cz_set)
+    if c == 0 or 0 in cz_set:
+        return False
+    start = min(cz_set, key=lambda x: (abs(x), x))
+    if start == 0:
+        return False
+    chain: set[int] = set()
+    cur = start
+    for _ in range(c):
+        chain.add(cur)
+        cur = -2 * cur
+    return chain == cz_set
+
+
+def erdos272_l5_loss_lb_filter(
+    n: int,
+    min_c: int = 4,
+    max_loss_lb: int = 2,
+) -> dict:
+    r"""Sound structural loss-lower-bound pruning operator for Erdos #272 L5 (`c >= 4`).
+
+    Over-approximates `D_wide` via `D_cand(CZ, I)` (`4 * d + 1 <= n` caps `d <= (n - 1) // 4`),
+    counts `0`-centered 3-AP good pairs inside `CZ`, and adds `+1` certified loss whenever
+    `GoodPairs(CZ) == 0` (either `K_C.card < C(c, 2)` or `CZ` is a `-2` zigzag chain forcing
+    `Z_cr.card + 1 <= K_only_cr.card`).
+    """
+    if n < 5:
+        raise ValueError("n must be >= 5")
+    if min_c < 4:
+        raise ValueError("min_c must be >= 4")
+
+    total_pairs_in_scope = 0
+    for _z in range(1, n + 1):
+        for c_sz in range(min_c, n):
+            total_pairs_in_scope += math.comb(n - 1, c_sz)
+
+    raw_survivors: list[dict] = []
+    certified_survivors: list[dict] = []
+
+    for z in range(1, n + 1):
+        i_list = [x - z for x in range(1, n + 1) if x != z]
+        max_d = min(z - 1, n - z) // 2
+        upper_c = min(n - 1, max_d + max_loss_lb)
+        for c_sz in range(min_c, upper_c + 1):
+            for cz_tup in combinations(i_list, c_sz):
+                cz_set = set(cz_tup)
+                dcand = [
+                    d
+                    for d in range(1, max_d + 1)
+                    if len({-2 * d, -d, d, 2 * d}.intersection(cz_set)) >= 2
+                ]
+                gp = _good_pairs_count_shifted(cz_tup)
+                base_loss_lb = (c_sz - len(dcand)) + gp
+                if base_loss_lb <= max_loss_lb:
+                    zigzag_bonus = 1 if gp == 0 else 0
+                    cert_loss_lb = base_loss_lb + zigzag_bonus
+                    rec = {
+                        "z": z,
+                        "cz": list(cz_tup),
+                        "d_cand": dcand,
+                        "good_pairs": gp,
+                        "is_neg2_zigzag": _is_connected_neg2_zigzag(cz_set),
+                        "base_loss_lb": base_loss_lb,
+                        "certified_loss_lb": cert_loss_lb,
+                    }
+                    raw_survivors.append(rec)
+                    if cert_loss_lb <= max_loss_lb:
+                        certified_survivors.append(rec)
+
+    return {
+        "n": n,
+        "min_c": min_c,
+        "max_loss_lb": max_loss_lb,
+        "max_wide_step_d": (n - 1) // 4,
+        "total_z_q_pairs": total_pairs_in_scope,
+        "base_survivor_count": len(raw_survivors),
+        "certified_survivor_count": len(certified_survivors),
+        "pruning_ratio": round(total_pairs_in_scope / max(1, len(certified_survivors)), 2),
+        "certified_survivors": certified_survivors,
+    }
+
+
+def _exact_max_avoider_clique_l5(n: int, z: int, q_set: set[int]) -> int:
+    ground = set(range(1, n + 1))
+    others = sorted(ground - {z})
+    candidates: list[frozenset[int]] = []
+    for r in range(1, len(ground)):
+        for sub_others in combinations(others, r):
+            s = frozenset((z, *sub_others))
+            if _is_nonempty_ap(sorted(q_set.intersection(s))):
+                candidates.append(s)
+    m = len(candidates)
+    if m == 0:
+        return 0
+    adj = [0] * m
+    for i in range(m):
+        ci = candidates[i]
+        for j in range(i + 1, m):
+            if _is_nonempty_ap(sorted(ci.intersection(candidates[j]))):
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+
+    order = sorted(range(m), key=lambda v: adj[v].bit_count(), reverse=True)
+    pos = {v: idx for idx, v in enumerate(order)}
+    nadj = [0] * m
+    for idx, v in enumerate(order):
+        mask = adj[v]
+        nm = 0
+        while mask:
+            lsb = mask & -mask
+            u = lsb.bit_length() - 1
+            mask ^= lsb
+            nm |= 1 << pos[u]
+        nadj[idx] = nm
+
+    max_clique = 0
+
+    def _bnb(cand: int, cur_size: int) -> None:
+        nonlocal max_clique
+        if cur_size > max_clique:
+            max_clique = cur_size
+        if cur_size + cand.bit_count() <= max_clique:
+            return
+        rem = cand
+        colors = 0
+        verts: list[int] = []
+        vcols: list[int] = []
+        while rem:
+            colors += 1
+            avail = rem
+            while avail:
+                lsb = avail & -avail
+                v = lsb.bit_length() - 1
+                rem ^= lsb
+                avail ^= lsb
+                avail &= ~nadj[v]
+                verts.append(v)
+                vcols.append(colors)
+        if cur_size + colors <= max_clique:
+            return
+        for idx in range(len(verts) - 1, -1, -1):
+            if cur_size + vcols[idx] <= max_clique:
+                return
+            v = verts[idx]
+            cand ^= 1 << v
+            _bnb(cand & nadj[v], cur_size + 1)
+
+    _bnb((1 << m) - 1, 0)
+    return max_clique
+
+
+def verify_erdos272_l5_four_avoiders_small_n(max_n: int = 7) -> dict:
+    r"""Exhaustively verify L5 bound `|G| <= C(N,2) - 2` for `|([N] \ {z}) \ Q| >= 4` on `5 <= N <= max_n`."""
+    if max_n < 5:
+        raise ValueError("max_n must be >= 5")
+
+    checked_pairs = 0
+    per_n_max: dict[str, int] = {}
+    per_n_bound: dict[str, int] = {}
+
+    for n in range(5, max_n + 1):
+        bound = math.comb(n, 2) - 2
+        best_for_n = 0
+        for z in range(1, (n + 2) // 2 + 1):
+            mirror_weight = 2 if (2 * z != n + 1) else 1
+            others = [x for x in range(1, n + 1) if x != z]
+            for q_size in range(0, n - 4):
+                for q_tup in combinations(others, q_size):
+                    checked_pairs += mirror_weight
+                    val = _exact_max_avoider_clique_l5(n, z, set(q_tup))
+                    if val > bound:
+                        raise AssertionError(
+                            f"L5 bound violated at N={n}, z={z}, Q={q_tup}: {val} > {bound}"
+                        )
+                    if val > best_for_n:
+                        best_for_n = val
+        per_n_max[str(n)] = best_for_n
+        per_n_bound[str(n)] = bound
+
+    return {
+        "max_n": max_n,
+        "checked_z_q_pairs": checked_pairs,
+        "per_n_max_card": per_n_max,
+        "per_n_bound": per_n_bound,
+        "all_within_choose_two_minus_two": True,
+    }
+
+
 def scan_hardlink_chain(root_dir: Path, max_files: int = 50000) -> dict:
     r"""Bounded hardlink census (`st_nlink > 1`) across a directory tree."""
     total_files = 0

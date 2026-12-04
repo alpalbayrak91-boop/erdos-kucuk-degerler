@@ -213,4 +213,164 @@ theorem l6_witness_17_partition_identity :
 #print axioms l4_good_pair_strict_deficit
 #print axioms l6_witness_17_partition_identity
 
+/-- Sequential 6-layer peak memory footprint across all six Erdos 272 layers L1..L6. -/
+def sequentialSixLayerPeak (r1 r2 r3 r4 r5 r6 : Nat) : Nat :=
+  max r1 (sequentialFiveLayerPeak r2 r3 r4 r5 r6)
+
+/-- Sequential execution of all six layers (L1, L2, L3, L4, L5, L6) stays within `sliceCapMib`
+whenever each individual layer peak fits within `sliceCapMib` (`9216 MiB` for `MemoryMax=9G`). -/
+theorem sequential_six_layer_peak_bounded
+    (r1 r2 r3 r4 r5 r6 sliceCapMib : Nat)
+    (h1 : r1 <= sliceCapMib) (h2 : r2 <= sliceCapMib) (h3 : r3 <= sliceCapMib)
+    (h4 : r4 <= sliceCapMib) (h5 : r5 <= sliceCapMib) (h6 : r6 <= sliceCapMib) :
+    sequentialSixLayerPeak r1 r2 r3 r4 r5 r6 <= sliceCapMib := by
+  unfold sequentialSixLayerPeak
+  exact max_le_of_le_of_le h1 (sequential_five_layer_peak_bounded r2 r3 r4 r5 r6 sliceCapMib h2 h3 h4 h5 h6)
+
+/-- Sequential execution of all six layers never exceeds their concurrent sum. -/
+theorem sequential_six_layer_peak_le_sum (r1 r2 r3 r4 r5 r6 : Nat) :
+    sequentialSixLayerPeak r1 r2 r3 r4 r5 r6 <= r1 + (r2 + (r3 + (r4 + (r5 + r6)))) := by
+  unfold sequentialSixLayerPeak
+  have h5 : sequentialFiveLayerPeak r2 r3 r4 r5 r6 <= r2 + (r3 + (r4 + (r5 + r6))) :=
+    sequential_five_layer_peak_le_sum r2 r3 r4 r5 r6
+  exact Nat.le_trans (max_le_add r1 (sequentialFiveLayerPeak r2 r3 r4 r5 r6)) (Nat.add_le_add_left h5 r1)
+
+/-- L5 wide-step span bound: if `{-2*d, 2*d}` fits inside `[1 - z, n - z]`
+(meaning `2 * d + 1 <= z` and `z + 2 * d <= n`), then `4 * d + 1 <= n`. -/
+theorem l5_wide_step_four_mul_bound
+    (n z d : Nat)
+    (hLeft : 2 * d + 1 <= z)
+    (hRight : z + 2 * d <= n) :
+    4 * d + 1 <= n := by
+  have hSum : (2 * d + 1) + 2 * d <= z + 2 * d := Nat.add_le_add_right hLeft (2 * d)
+  have hFour : (2 * d + 1) + 2 * d = 4 * d + 1 := by
+    rw [Nat.add_right_comm (2 * d) 1 (2 * d), ← Nat.add_mul 2 2 d]
+  rw [hFour] at hSum
+  exact Nat.le_trans hSum hRight
+
+/-- Below `n = 17` (`n <= 16`), every wide step `d` satisfies `d <= 3`; `d = 4` first unlocks at `n = 17, z = 9`. -/
+theorem l5_sub17_max_three_wide_steps
+    (n z d : Nat)
+    (hN : n <= 16)
+    (hLeft : 2 * d + 1 <= z)
+    (hRight : z + 2 * d <= n) :
+    d <= 3 := by
+  have h4 : 4 * d + 1 <= 16 := Nat.le_trans (l5_wide_step_four_mul_bound n z d hLeft hRight) hN
+  match d with
+  | 0 => exact Nat.zero_le 3
+  | 1 => exact Nat.succ_le_succ (Nat.zero_le 2)
+  | 2 => exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le 1))
+  | 3 => exact Nat.le_refl 3
+  | d' + 4 =>
+    have hge17 : 17 <= 4 * (d' + 4) + 1 := by
+      rw [Nat.mul_add 4 d' 4]
+      change 17 <= 4 * d' + 16 + 1
+      rw [Nat.add_assoc (4 * d') 16 1]
+      exact Nat.le_add_left 17 (4 * d')
+    exact False.elim (Nat.not_lt_of_ge h4 hge17)
+
+/-- L5 universal 2-deficit assembly across Case 1 (`dWideCard + 2 <= czCard`),
+Case 2 (`dWideCard <= czCard` and `kcCard + 2 <= choose2Cz`), and
+Case 3 (`dWideCard + 1 <= czCard` and `zCrCard + 1 <= kOnlyCrCard`). -/
+theorem l5_three_case_deficit_two_sound
+    (dWideCard kcCard zCrCard czCard choose2Cz kOnlyCrCard : Nat)
+    (hKc : kcCard <= choose2Cz)
+    (hZcr : zCrCard <= kOnlyCrCard)
+    (hCases :
+      (dWideCard + 2 <= czCard) ∨
+      (dWideCard <= czCard ∧ kcCard + 2 <= choose2Cz) ∨
+      (dWideCard + 1 <= czCard ∧ zCrCard + 1 <= kOnlyCrCard)) :
+    (dWideCard + kcCard + zCrCard) + 2 <= czCard + choose2Cz + kOnlyCrCard := by
+  rcases hCases with h1 | ⟨h2a, h2b⟩ | ⟨h3a, h3b⟩
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 2 = (dWideCard + 2) + kcCard + zCrCard := by
+      rw [Nat.add_assoc (dWideCard + kcCard) zCrCard 2, Nat.add_comm zCrCard 2,
+        ← Nat.add_assoc (dWideCard + kcCard) 2 zCrCard,
+        Nat.add_assoc dWideCard kcCard 2, Nat.add_comm kcCard 2,
+        ← Nat.add_assoc dWideCard 2 kcCard]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add h1 hKc) hZcr
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 2 = dWideCard + (kcCard + 2) + zCrCard := by
+      rw [Nat.add_assoc (dWideCard + kcCard) zCrCard 2, Nat.add_comm zCrCard 2,
+        ← Nat.add_assoc (dWideCard + kcCard) 2 zCrCard, Nat.add_assoc dWideCard kcCard 2]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add h2a h2b) hZcr
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 2 = (dWideCard + 1) + kcCard + (zCrCard + 1) := by
+      change (dWideCard + kcCard + zCrCard) + (1 + 1) = (dWideCard + 1) + kcCard + (zCrCard + 1)
+      rw [← Nat.add_assoc (dWideCard + kcCard + zCrCard) 1 1,
+        Nat.add_assoc (dWideCard + kcCard) zCrCard 1, Nat.add_comm zCrCard 1,
+        ← Nat.add_assoc (dWideCard + kcCard) 1 zCrCard,
+        Nat.add_assoc dWideCard kcCard 1, Nat.add_comm kcCard 1,
+        ← Nat.add_assoc dWideCard 1 kcCard,
+        Nat.add_assoc ((dWideCard + 1) + kcCard) zCrCard 1, Nat.add_comm 1 zCrCard]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add h3a hKc) h3b
+
+/-- L5 `n <= 16` strict 3-deficit bound (`|G| <= C(N,2) - 3` regime): when each surviving
+branch contributes at least `3` units of combined deficit across `dWideCard`, `kcCard`, and `zCrCard`. -/
+theorem l5_sub16_deficit_three_sound
+    (dWideCard kcCard zCrCard czCard choose2Cz kOnlyCrCard : Nat)
+    (hKc : kcCard <= choose2Cz)
+    (hZcr : zCrCard <= kOnlyCrCard)
+    (hBranches :
+      (dWideCard + 3 <= czCard) ∨
+      (dWideCard + 2 <= czCard ∧ kcCard + 1 <= choose2Cz) ∨
+      (dWideCard + 2 <= czCard ∧ zCrCard + 1 <= kOnlyCrCard) ∨
+      (dWideCard + 1 <= czCard ∧ kcCard + 2 <= choose2Cz)) :
+    (dWideCard + kcCard + zCrCard) + 3 <= czCard + choose2Cz + kOnlyCrCard := by
+  rcases hBranches with hb1 | ⟨hb2a, hb2b⟩ | ⟨hb3a, hb3b⟩ | ⟨hb4a, hb4b⟩
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 3 = (dWideCard + 3) + kcCard + zCrCard := by
+      rw [Nat.add_assoc (dWideCard + kcCard) zCrCard 3, Nat.add_comm zCrCard 3,
+        ← Nat.add_assoc (dWideCard + kcCard) 3 zCrCard,
+        Nat.add_assoc dWideCard kcCard 3, Nat.add_comm kcCard 3,
+        ← Nat.add_assoc dWideCard 3 kcCard]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add hb1 hKc) hZcr
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 3 = (dWideCard + 2) + (kcCard + 1) + zCrCard := by
+      change (dWideCard + kcCard + zCrCard) + (2 + 1) = (dWideCard + 2) + (kcCard + 1) + zCrCard
+      rw [Nat.add_assoc (dWideCard + kcCard) zCrCard (2 + 1), Nat.add_comm zCrCard (2 + 1),
+        ← Nat.add_assoc (dWideCard + kcCard) (2 + 1) zCrCard,
+        ← Nat.add_assoc (dWideCard + kcCard) 2 1,
+        Nat.add_assoc dWideCard kcCard 2, Nat.add_comm kcCard 2,
+        ← Nat.add_assoc dWideCard 2 kcCard,
+        Nat.add_assoc (dWideCard + 2) kcCard 1]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add hb2a hb2b) hZcr
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 3 = (dWideCard + 2) + kcCard + (zCrCard + 1) := by
+      change (dWideCard + kcCard + zCrCard) + (2 + 1) = (dWideCard + 2) + kcCard + (zCrCard + 1)
+      rw [← Nat.add_assoc (dWideCard + kcCard + zCrCard) 2 1,
+        Nat.add_assoc (dWideCard + kcCard) zCrCard 2, Nat.add_comm zCrCard 2,
+        ← Nat.add_assoc (dWideCard + kcCard) 2 zCrCard,
+        Nat.add_assoc dWideCard kcCard 2, Nat.add_comm kcCard 2,
+        ← Nat.add_assoc dWideCard 2 kcCard,
+        Nat.add_assoc ((dWideCard + 2) + kcCard) zCrCard 1]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add hb3a hKc) hb3b
+  · have hRearr : (dWideCard + kcCard + zCrCard) + 3 = (dWideCard + 1) + (kcCard + 2) + zCrCard := by
+      change (dWideCard + kcCard + zCrCard) + (1 + 2) = (dWideCard + 1) + (kcCard + 2) + zCrCard
+      rw [Nat.add_assoc (dWideCard + kcCard) zCrCard (1 + 2), Nat.add_comm zCrCard (1 + 2),
+        ← Nat.add_assoc (dWideCard + kcCard) (1 + 2) zCrCard,
+        ← Nat.add_assoc (dWideCard + kcCard) 1 2,
+        Nat.add_assoc dWideCard kcCard 1, Nat.add_comm kcCard 1,
+        ← Nat.add_assoc dWideCard 1 kcCard,
+        Nat.add_assoc (dWideCard + 1) kcCard 2]
+    rw [hRearr]
+    exact Nat.add_le_add (Nat.add_le_add hb4a hb4b) hZcr
+
+/-- Inductive cardinality identity for the `N -> N + 1` avoider step extension:
+`(N.choose 2 - 2) + N = (N + 1).choose 2 - 2` whenever `choose2Succ = choose2N + n` and `gCard + 2 = choose2N`. -/
+theorem l5_step_extension_deficit_invariant
+    (n choose2N choose2Succ gCard : Nat)
+    (hChoose : choose2Succ = choose2N + n)
+    (hDef : gCard + 2 = choose2N) :
+    (gCard + n) + 2 = choose2Succ := by
+  rw [Nat.add_right_comm gCard n 2, hDef, hChoose]
+
+#print axioms sequential_six_layer_peak_bounded
+#print axioms sequential_six_layer_peak_le_sum
+#print axioms l5_wide_step_four_mul_bound
+#print axioms l5_sub17_max_three_wide_steps
+#print axioms l5_three_case_deficit_two_sound
+#print axioms l5_sub16_deficit_three_sound
+#print axioms l5_step_extension_deficit_invariant
+
 end AlpLab.Erdos272IsolatedRecovery
