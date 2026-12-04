@@ -1,0 +1,80 @@
+{
+  "paket_kodu": "STRAT-553498AA25",
+  "eylem_id": 62571,
+  "tekrar": 2,
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "alchengtang7",
+  "maliyet_usd": 0.0,
+  "modal_durum": {
+    "status": "ALP_GEREKLI",
+    "reason": "MODAL_TOKEN_ID / MODAL_TOKEN_SECRET ve ~/.modal.toml bulunamadi; canli Modal konteyner dispatch baslatilmadi (0.00 USD).",
+    "execution_backend": "isolated_sandbox_vm_cpp_and_cpsat_zero_alp_bulut_cpu"
+  },
+  "lean_dogrulama": {
+    "dosya": "formal/Erdos272TwoStarBosluk123Sublemmas.lean",
+    "job_id": "strat_553498aa25_bosluk123_sublemmas_v4",
+    "exit_code": 0,
+    "teorem_sayisi": 8,
+    "sorry_sayisi": 0,
+    "decide_sayisi": 0,
+    "native_decide_sayisi": 0
+  },
+  "bosluk1_exact_cstar_n4_to_n25": {
+    "durum": "KAPANDI",
+    "sequence_n4_to_n25": [0, 1, 1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 8, 8, 8, 8, 8, 8, 10],
+    "oeis_local_2026_01_matches": 0,
+    "yeni_sinir_n20_to_n25": [
+      {"N": 20, "max_cstar": 8, "pair": [7, 13], "checked": 31, "pruned": 69, "cands": 817, "time_s": 0.0088},
+      {"N": 21, "max_cstar": 8, "pair": [7, 13], "checked": 39, "pruned": 71, "cands": 992, "time_s": 0.0173},
+      {"N": 22, "max_cstar": 8, "pair": [7, 13], "checked": 41, "pruned": 80, "cands": 1346, "time_s": 0.0267},
+      {"N": 23, "max_cstar": 8, "pair": [5, 17], "checked": 50, "pruned": 82, "cands": 699, "time_s": 0.0513},
+      {"N": 24, "max_cstar": 8, "pair": [5, 17], "checked": 52, "pruned": 92, "cands": 710, "time_s": 0.0724},
+      {"N": 25, "max_cstar": 10, "pair": [7, 19], "checked": 62, "pruned": 94, "cands": 1498, "time_s": 0.1479}
+    ],
+    "witness_n19_pair_7_13": [
+      [3, 5, 7, 9, 11, 13, 15, 19],
+      [4, 7, 10, 13, 19],
+      [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16],
+      [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17],
+      [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      [1, 5, 7, 9, 11, 13, 15, 17],
+      [1, 7, 10, 13, 16]
+    ],
+    "witness_n25_pair_7_19": [
+      [5, 7, 9, 11, 13, 15, 17, 19, 21, 25],
+      [4, 7, 10, 13, 16, 19, 25],
+      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23],
+      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22],
+      [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21],
+      [5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      [4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      [3, 7, 9, 11, 13, 15, 17, 19, 21],
+      [1, 5, 7, 9, 11, 13, 15, 17, 19, 21],
+      [1, 7, 10, 13, 16, 19, 22]
+    ]
+  },
+  "bosluk2_strict_band_first_nonempty_n13_n14": {
+    "durum": "KAPANDI",
+    "entries": [
+      {"N": 13, "x": 7, "eps_x": 3, "m": 2, "cases": 36, "exact_max_G": 77, "bound_G": 77, "exact_max_F": 78, "bound_F": 78, "tight_M": [1, 10], "violations": 0, "time_s": 0.0116},
+      {"N": 14, "x": 7, "eps_x": 3, "m": 2, "cases": 78, "exact_max_G": 90, "bound_G": 90, "exact_max_F": 91, "bound_F": 91, "tight_M": [1, 10], "violations": 0, "time_s": 0.0365}
+    ]
+  },
+  "bosluk3_branch3a_exact_n5_to_n14": {
+    "durum": "ACIK_GENEL_N",
+    "acik_gerekce": "Alt-Rejim 3A (Q_0=[N]\\{x} in F_y, F_x != empty, |F_y| >= 2, m_y >= 3) N=5..14 araliginda 476/476 ciftte OPTIMAL ile max|F|=C(N,2) < C(N,2)+1 dogrulanmis, ancak genel N icin |F_y| <= 1 + m_y + |Q_{F_y} \\ K*_x| esitsizligi (ve Alt-Rejim 3B genel N) henuz kanitlanmamistir.",
+    "entries": [
+      {"N": 5, "C_N_2_plus_1": 11, "pairs_checked": 10, "exact_max_F_3A": 10, "best_pair": [1, 2], "violations": 0, "time_s": 0.0255},
+      {"N": 6, "C_N_2_plus_1": 16, "pairs_checked": 15, "exact_max_F_3A": 15, "best_pair": [1, 3], "violations": 0, "time_s": 0.0689},
+      {"N": 7, "C_N_2_plus_1": 22, "pairs_checked": 21, "exact_max_F_3A": 21, "best_pair": [1, 3], "violations": 0, "time_s": 0.1492},
+      {"N": 8, "C_N_2_plus_1": 29, "pairs_checked": 28, "exact_max_F_3A": 28, "best_pair": [1, 3], "violations": 0, "time_s": 0.3095},
+      {"N": 9, "C_N_2_plus_1": 37, "pairs_checked": 36, "exact_max_F_3A": 36, "best_pair": [1, 3], "violations": 0, "time_s": 0.6639},
+      {"N": 10, "C_N_2_plus_1": 46, "pairs_checked": 45, "exact_max_F_3A": 45, "best_pair": [1, 3], "violations": 0, "time_s": 1.241},
+      {"N": 11, "C_N_2_plus_1": 56, "pairs_checked": 55, "exact_max_F_3A": 55, "best_pair": [1, 3], "violations": 0, "time_s": 2.5102},
+      {"N": 12, "C_N_2_plus_1": 67, "pairs_checked": 66, "exact_max_F_3A": 66, "best_pair": [1, 3], "violations": 0, "time_s": 4.4863},
+      {"N": 13, "C_N_2_plus_1": 79, "pairs_checked": 78, "exact_max_F_3A": 78, "best_pair": [1, 3], "violations": 0, "time_s": 8.1792},
+      {"N": 14, "C_N_2_plus_1": 92, "pairs_checked": 91, "exact_max_F_3A": 91, "best_pair": [1, 3], "violations": 0, "time_s": 13.5082}
+    ]
+  }
+}
