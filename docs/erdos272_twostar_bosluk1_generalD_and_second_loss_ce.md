@@ -3,7 +3,7 @@
 - **Paket:** `STRAT-E2C4DFE4F4` | **Kaynak Eylem:** `EYLEM-66709` (`KOMUTAN-KURTAR-f24a0ba250` / `STRAT-1C6DE64AC4` / `EYLEM-62571`)
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `alchengtang7`
 - **Tarih (UTC):** `2026-12-04` | **Maliyet:** `0.0000 USD` (sıfır ücretli API / sıfır para sembolü)
-- **GitHub Dalı / PR:** `alpalbayrak91-boop/erdos-kucuk-degerler` dal `feat/STRAT-E2C4DFE4F4` (PR bağlantısı aşağıda güncellenecektir)
+- **GitHub Dalı / PR:** `alpalbayrak91-boop/erdos-kucuk-degerler` dal `feat/STRAT-E2C4DFE4F4` ([PR #50](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/pull/50))
 
 ## 1. Depoda Fiziksel Olarak Diske Yazılan ve Doğrulanan Dosyalar
 
