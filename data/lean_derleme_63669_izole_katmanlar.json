@@ -1,0 +1,521 @@
+{
+  "paket_kodu": "STRAT-37F4894941",
+  "eylem_id": "EYLEM-63669",
+  "hesap": "alpeinstein2018",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "fc_scratch_commit": "c22ce12c128053a0548b1a80a200344bdedb17a0",
+  "ekd_origin_main_commit": "2fe4ca13cb4d6fedb448918223877afcf8bb7992",
+  "isolated_workspace": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941",
+  "host_forensics": {
+    "pid_1636776_running": false,
+    "pid_1636776_historical_cmd": "hardlink --maximize (2026-12-03T14:25:59Z sirasinda paralel lake iscileriyle birlikte 15 GiB swap doygunlugunu tetikleyen surec; canli denetimde sonlanmis)",
+    "active_hardlink_procs": [],
+    "initial_snapshot_1801_utc": {
+      "load_avg": [
+        13.9,
+        14.38,
+        15.65
+      ],
+      "mem_total_gib": 62.8,
+      "mem_available_gib": 30.51,
+      "swap_total_gib": 16.0,
+      "swap_used_gib": 10.78,
+      "zram0_used_kib": 8339932,
+      "zram0_size_kib": 8388604,
+      "swapfile_used_kib": 2965976,
+      "swapfile_size_kib": 8388604,
+      "top_vmswap_pids": [
+        {
+          "pid": 2432324,
+          "comm": "language_server",
+          "vmswap_mib": 721.6,
+          "vmrss_mib": 4552.3
+        },
+        {
+          "pid": 281508,
+          "comm": "python",
+          "vmswap_mib": 420.7,
+          "vmrss_mib": 507.3
+        },
+        {
+          "pid": 1094622,
+          "comm": "chrome",
+          "vmswap_mib": 313.7,
+          "vmrss_mib": 425.6
+        },
+        {
+          "pid": 1371776,
+          "comm": "chrome-devtools",
+          "vmswap_mib": 239.7,
+          "vmrss_mib": 54.4
+        },
+        {
+          "pid": 355231,
+          "comm": "chrome",
+          "vmswap_mib": 235.7,
+          "vmrss_mib": 359.7
+        }
+      ]
+    },
+    "build_before": {
+      "utc": "2026-12-04T15:31:19Z",
+      "load_1m": 33.9,
+      "load_5m": 32.46,
+      "load_15m": 30.51,
+      "mem_total_mib": 64312.23,
+      "mem_available_mib": 28582.59,
+      "swap_total_mib": 16383.99,
+      "swap_used_mib": 11439.38,
+      "swap_free_mib": 4944.61,
+      "swaps": [
+        {
+          "device": "/swapfile",
+          "type": "file",
+          "size_kib": 8388604,
+          "used_kib": 3328920,
+          "priority": 10
+        },
+        {
+          "device": "/dev/zram0",
+          "type": "partition",
+          "size_kib": 8388604,
+          "used_kib": 8385008,
+          "priority": 100
+        }
+      ],
+      "pid_1636776_running": false,
+      "active_hardlink_procs": []
+    },
+    "build_after": {
+      "utc": "2026-12-04T16:01:39Z",
+      "load_1m": 22.77,
+      "load_5m": 30.66,
+      "load_15m": 32.04,
+      "mem_total_mib": 64312.23,
+      "mem_available_mib": 44281.25,
+      "swap_total_mib": 16383.99,
+      "swap_used_mib": 9289.51,
+      "swap_free_mib": 7094.48,
+      "swaps": [
+        {
+          "device": "/swapfile",
+          "type": "file",
+          "size_kib": 8388604,
+          "used_kib": 2089172,
+          "priority": 10
+        },
+        {
+          "device": "/dev/zram0",
+          "type": "partition",
+          "size_kib": 8388604,
+          "used_kib": 7423284,
+          "priority": 100
+        }
+      ],
+      "pid_1636776_running": false,
+      "active_hardlink_procs": []
+    },
+    "elan_toolchains_hardlinked_files": 35747,
+    "elan_toolchains_max_nlink": 6,
+    "workspace_gecici_hardlinked_files": 3308,
+    "workspace_gecici_max_nlink": 11,
+    "fc_lake_total_files": 146084,
+    "fc_lake_hardlinked_files": 0,
+    "fc_worktree_lake_total_files": 4516,
+    "fc_worktree_lake_hardlinked_files": 0,
+    "mathlib_cache_total_files": 26740,
+    "mathlib_cache_hardlinked_files": 0,
+    "qd16_olean_prefetch": {
+      "files_warmed": 9040,
+      "mib_warmed": 1820.15,
+      "elapsed_sec": 8.8557
+    }
+  },
+  "admission_decision": {
+    "admitted": false,
+    "reason": "BLOCKED_HOST_LOAD_HIGH:33.90>24.00",
+    "max_safe_workers": 3,
+    "recommended_threads": 1,
+    "recommended_memory_max_gib": 9,
+    "recommended_cpu_quota_pct": 100,
+    "recommended_io_class": "best-effort",
+    "recommended_io_priority": 6
+  },
+  "layers": [
+    {
+      "layer_id": "L0_272_strict_wae",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean",
+      "source_bytes": 2579,
+      "source_nlink": 1,
+      "source_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/FormalConjectures/ErdosProblems/272_strict.olean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 1,
+      "elapsed_sec": 65.602,
+      "ru_utime_sec": 7.603,
+      "ru_stime_sec": 6.248,
+      "ru_maxrss_kib": 3767712,
+      "ru_maxrss_mib": 3679.41,
+      "swap_before_mib": 11439.38,
+      "swap_after_mib": 11460.14,
+      "swap_delta_mib": 20.76,
+      "load_1m_before": 33.9,
+      "load_1m_after": 36.16,
+      "axiom_lines": [],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:45:4: error: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:53:8: error: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:61:8: error: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:71:8: error: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:82:8: error: declaration uses `sorry`"
+      ],
+      "decide_scope": "Upstream problem statement stub (contains 5 sorry placeholders; fails under -DwarningAsError=true).",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L0_272_strict_wae.log",
+      "log_sha256": "f5570401f3b8347847483bbcca2a25d9e641637580cbf1510c39c36aa7b48787",
+      "olean": null,
+      "utc_completed": "2026-12-04T15:32:25Z",
+      "failure_classification": {
+        "category": "UPSTREAM_SORRY_STUB_WAE",
+        "root_cause": "Upstream problem statement file contains sorry declarations promoted to error by -DwarningAsError=true.",
+        "next_parameter_recommendation": "Compile upstream problem stub with -DwarningAsError=false; keep -DwarningAsError=true on proof layers L1/L2/L3."
+      }
+    },
+    {
+      "layer_id": "L0_272",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean",
+      "source_bytes": 2579,
+      "source_nlink": 1,
+      "source_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=false",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/FormalConjectures/ErdosProblems/272.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/FormalConjectures/ErdosProblems/272.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": false,
+      "exit_code": 0,
+      "elapsed_sec": 36.169,
+      "ru_utime_sec": 8.042,
+      "ru_stime_sec": 5.716,
+      "ru_maxrss_kib": 3775012,
+      "ru_maxrss_mib": 3686.54,
+      "swap_before_mib": 11460.14,
+      "swap_after_mib": 11455.71,
+      "swap_delta_mib": -4.43,
+      "load_1m_before": 36.16,
+      "load_1m_after": 36.13,
+      "axiom_lines": [],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:45:4: warning: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:53:8: warning: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:61:8: warning: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:71:8: warning: declaration uses `sorry`",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/FormalConjectures/ErdosProblems/272.lean:82:8: warning: declaration uses `sorry`"
+      ],
+      "decide_scope": "Upstream problem statement stub (defines IsArithInterSet and maxArithInterCard).",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L0_272.log",
+      "log_sha256": "bc64770d3891213088ba8e5327668802643855207070d92a326328ffc05f5aa8",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/FormalConjectures/ErdosProblems/272.olean",
+        "bytes": 29432,
+        "nlink": 1,
+        "inode": 13780260,
+        "sha256": "805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950"
+      },
+      "utc_completed": "2026-12-04T15:33:02Z",
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      }
+    },
+    {
+      "layer_id": "L1",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272NonStarredConstruction.lean",
+      "source_bytes": 8082,
+      "source_nlink": 1,
+      "source_sha256": "4a311d477ad490c9e38c86a01f5883ad63eb6b9fe0d785c7f6b3722ccc9b2b25",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272NonStarredConstruction.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272NonStarredConstruction.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272NonStarredConstruction.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 464.007,
+      "ru_utime_sec": 12.876,
+      "ru_stime_sec": 10.91,
+      "ru_maxrss_kib": 6816600,
+      "ru_maxrss_mib": 6656.84,
+      "swap_before_mib": 11455.71,
+      "swap_after_mib": 11513.81,
+      "swap_delta_mib": 58.1,
+      "load_1m_before": 36.13,
+      "load_1m_after": 24.69,
+      "axiom_lines": [
+        "'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "decide kullanilmaz; tum N >= 3 icin evrensel yapisal insa.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L1.log",
+      "log_sha256": "e7df70e606a2b2fedc884c64cca516627efbd898d9f40c7baff70ace4599d25e",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272NonStarredConstruction.olean",
+        "bytes": 347328,
+        "nlink": 1,
+        "inode": 13783497,
+        "sha256": "aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc"
+      },
+      "utc_completed": "2026-12-04T15:40:46Z",
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      }
+    },
+    {
+      "layer_id": "L2",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272LowerBoundThirteen.lean",
+      "source_bytes": 12802,
+      "source_nlink": 1,
+      "source_sha256": "355d90d9c0410f85e5b5615acd98affcfd8f8f215641b82545646b3dfb0c9f53",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272LowerBoundThirteen.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272LowerBoundThirteen.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272LowerBoundThirteen.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 54.931,
+      "ru_utime_sec": 20.839,
+      "ru_stime_sec": 6.779,
+      "ru_maxrss_kib": 7063556,
+      "ru_maxrss_mib": 6898.0,
+      "swap_before_mib": 11513.81,
+      "swap_after_mib": 11540.54,
+      "swap_delta_mib": 26.73,
+      "load_1m_before": 24.69,
+      "load_1m_after": 29.29,
+      "axiom_lines": [
+        "'Erdos272.eighty_two_le_maxArithInterCard_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "N = 13 uzerinde 82 alt kumeli acik tanik ailesinin ikili kesisim kontrolu decide ile yapilir; maxArithInterCard 13 koprusu yapisaldir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L2.log",
+      "log_sha256": "144f0a5b4bf04a7797a28e453de25d31362ea09559c56e262b9797b5b39b55b8",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272LowerBoundThirteen.olean",
+        "bytes": 771936,
+        "nlink": 1,
+        "inode": 13783508,
+        "sha256": "c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003"
+      },
+      "utc_completed": "2026-12-04T15:41:41Z",
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      }
+    },
+    {
+      "layer_id": "L3_legacy_strict_wae",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/E272_L3_DegreeTheorem_legacy.lean",
+      "source_bytes": 117361,
+      "source_nlink": 1,
+      "source_sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/E272_L3_DegreeTheorem_legacy.olean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/E272_L3_DegreeTheorem_legacy.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 1,
+      "elapsed_sec": 600.989,
+      "ru_utime_sec": 364.185,
+      "ru_stime_sec": 10.677,
+      "ru_maxrss_kib": 7404796,
+      "ru_maxrss_mib": 7231.25,
+      "swap_before_mib": 11540.54,
+      "swap_after_mib": 11174.5,
+      "swap_delta_mib": -366.04,
+      "load_1m_before": 29.29,
+      "load_1m_after": 29.31,
+      "axiom_lines": [
+        "'Erdos272.card_le_choose_two_of_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_filter_mem_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/E272_L3_DegreeTheorem_legacy.lean:1515:48: error: this tactic is never executed"
+      ],
+      "decide_scope": "Sonlu taban araligi M in [2, 179] decide ile kontrol edilir; satir 1502/1504/1515 olu taktik uyarilari nedeniyle -DwarningAsError=true altinda RC=1 verir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L3_legacy_strict_wae.log",
+      "log_sha256": "04eb8e97f96963b5d1e93b180c6c8eb5ebe8597d02b268e45c577e74ad3c1d50",
+      "olean": null,
+      "utc_completed": "2026-12-04T15:51:42Z",
+      "failure_classification": {
+        "category": "LINTER_DEAD_TACTIC_WAE",
+        "root_cause": "Dead or unreachable tactic branches triggered linter warnings promoted to errors by -DwarningAsError=true.",
+        "next_parameter_recommendation": "Prune dead rcases/first tactic branches or switch to canonical Erdos272DegreeTheorem.lean."
+      }
+    },
+    {
+      "layer_id": "L3_canonical",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272DegreeTheorem.lean",
+      "source_bytes": 129513,
+      "source_nlink": 1,
+      "source_sha256": "6f713ee14f9043f2a937bbea74eb164be22c5c2fa99b7ef952e4cfcd9b182bcf",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272DegreeTheorem.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272DegreeTheorem.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272DegreeTheorem.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 520.773,
+      "ru_utime_sec": 247.066,
+      "ru_stime_sec": 10.568,
+      "ru_maxrss_kib": 7727428,
+      "ru_maxrss_mib": 7546.32,
+      "swap_before_mib": 11174.5,
+      "swap_after_mib": 9291.26,
+      "swap_delta_mib": -1883.24,
+      "load_1m_before": 29.31,
+      "load_1m_after": 25.76,
+      "axiom_lines": [
+        "'Erdos272.card_le_choose_two_of_avoider' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_filter_mem_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "Yang Lemma 3.3 sonlu totient taban araligi M in [2, 120] ve kucuk sabit fark kumeleri decide ile kontrol edilir; M >= 121 teleskopik kuyrugu ve tum N icin derece ust siniri yapisaldir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L3_canonical.log",
+      "log_sha256": "4640695e336ee24978574d7ab3412a295a49fb0178559e47c63015e96e3794ed",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272DegreeTheorem.olean",
+        "bytes": 9872296,
+        "nlink": 1,
+        "inode": 13783308,
+        "sha256": "a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5"
+      },
+      "utc_completed": "2026-12-04T16:00:24Z",
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      }
+    },
+    {
+      "layer_id": "L1_trust0_probe",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272NonStarredConstruction.lean",
+      "source_bytes": 8082,
+      "source_nlink": 1,
+      "source_sha256": "4a311d477ad490c9e38c86a01f5883ad63eb6b9fe0d785c7f6b3722ccc9b2b25",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "--trust=0",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272NonStarredConstruction_trust0.olean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272NonStarredConstruction.lean"
+      ],
+      "trust_zero": true,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 74.275,
+      "ru_utime_sec": 10.366,
+      "ru_stime_sec": 4.604,
+      "ru_maxrss_kib": 6950408,
+      "ru_maxrss_mib": 6787.51,
+      "swap_before_mib": 9291.01,
+      "swap_after_mib": 9289.76,
+      "swap_delta_mib": -1.25,
+      "load_1m_before": 25.76,
+      "load_1m_after": 22.77,
+      "axiom_lines": [
+        "'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "--trust=0 RSS karsilastirma deneyi (8690 Mathlib modulunun yeniden acilmasi nedeniyle ~6.7 GiB RSS sicramasini olcer).",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L1_trust0_probe.log",
+      "log_sha256": "e7df70e606a2b2fedc884c64cca516627efbd898d9f40c7baff70ace4599d25e",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272NonStarredConstruction_trust0.olean",
+        "bytes": 347328,
+        "nlink": 1,
+        "inode": 13783312,
+        "sha256": "aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc"
+      },
+      "utc_completed": "2026-12-04T16:01:38Z",
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      }
+    }
+  ]
+}
