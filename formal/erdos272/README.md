@@ -1,15 +1,16 @@
-# Erdős Problem 272: Lean proofs of three partial results
+# Erdős Problem 272: Lean proofs of five partial results
 
-This directory contains three Lean 4 files. Each starts with
+This directory contains five Lean 4 files. Each starts with
 `import FormalConjectures.ErdosProblems.«272»` and is checked against the definitions
 (`IsArithInterSet`, `maxArithInterCard`) of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-**This does not prove Erdős Problem 272.** It machine-checks three results of the note
-[doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738): the lower bound
-t(13) >= 82, the construction of Sections 2 and 3, and the degree theorem of Section 6 (the first,
-non-strict inequality only, not the strict version). The upper bounds, the value t(13) = 82, and
-t_ns(N) <= C(N,2) + 1 are not formalized here.
+**This does not prove Erdős Problem 272.** It machine-checks five results of the note
+[doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and its follow-up
+extensions: the lower bound t(13) >= 82, the construction of Sections 2 and 3, the degree
+theorem of Section 6 (both the non-strict bound C(N,2) and the sharp bound C(N,2) - 1 when
+Q != [N] \ {z}), and the N = 17, z = 9 avoider family witness of cardinality 134.
+The upper bounds, the value t(13) = 82, and t_ns(N) <= C(N,2) + 1 are not formalized here.
 
 ## Files and statements
 
@@ -42,6 +43,34 @@ theorem card_filter_mem_le_choose_two (N z : ℕ) (A : Finset (Finset ℕ))
     (A.filter fun S ↦ z ∈ S).card ≤ N.choose 2
 ```
 
+`Erdos272L4SharpDegreeTheorem.lean`: sharp degree theorem — if the avoider Q is not equal to
+{1, ..., N} \ {z}, then G.card <= C(N,2) - 1. Finite totient base range M in [2, 120] and small
+fixed difference sets are checked with `decide`; the telescopic tail M >= 121 and the universal
+bound for all N, z are structural.
+
+```lean
+theorem card_le_choose_two_sub_one_of_avoider_ne_erase (N z : ℕ) (Q : Finset ℕ) (G : Finset (Finset ℕ))
+    (hG : IsArithInterSet N G) (hz : ∀ S ∈ G, z ∈ S)
+    (hQ : Q ⊆ Finset.Icc 1 N) (hzQ : z ∉ Q)
+    (hQne_erase : Q ≠ (Finset.Icc 1 N).erase z)
+    (hmeet : ∀ S ∈ G, ∃ l > 0, (SetLike.coe (S ∩ Q)).IsAPOfLength l) :
+    G.card ≤ N.choose 2 - 1
+```
+
+`Erdos272L6Witness17Card134.lean`: explicit witness for N = 17, z = 9,
+Q = {2, 3, 4, 5, 6, 8, 11, 12, 14, 15, 16, 17} with 134 members (showing tightness of C(17,2) - 2 = 134
+for this avoider). Uniqueness, bounds, membership of 9, Q-intersections, and pairwise intersections
+are checked with `decide` (no `native_decide`); the Finset bridge is structural.
+
+```lean
+theorem exists_avoider_family_17_9_card_134 :
+    ∃ G : Finset (Finset ℕ),
+      IsArithInterSet 17 G ∧
+      (∀ S ∈ G, 9 ∈ S) ∧
+      (∀ S ∈ G, ∃ l > 0, (SetLike.coe (S ∩ ({2, 3, 4, 5, 6, 8, 11, 12, 14, 15, 16, 17} : Finset ℕ))).IsAPOfLength l) ∧
+      G.card = 134
+```
+
 All names are in the namespace `Erdos272`. `IsStarred A` means that some element lies in every member
 of `A`; it is defined in the files themselves.
 
@@ -62,19 +91,23 @@ cd formal-conjectures
 git checkout 0cad5b952cd6db11cf9d9b0e014a4d692553e882
 lake exe cache get
 lake build FormalConjectures.ErdosProblems.«272»
-lake env lean /path/to/this/repo/formal/erdos272/Erdos272NonStarredConstruction.lean
-lake env lean /path/to/this/repo/formal/erdos272/Erdos272LowerBoundThirteen.lean
-lake env lean /path/to/this/repo/formal/erdos272/Erdos272DegreeTheorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272NonStarredConstruction.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272LowerBoundThirteen.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272DegreeTheorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L4SharpDegreeTheorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L6Witness17Card134.lean
 ```
 
 Each command must exit with code 0 and print only lines of the form
 `'<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`. The workflow
-`.github/workflows/erdos272-lean.yml` runs exactly this.
+`.github/workflows/erdos272-lean.yml` runs the first three layers; L4 and L6 were verified
+locally in the isolated single-thread runner (`tools/eylem_63669_izole_lean_kurtarma.py`,
+`MemoryMax=9G`, `-j 1`, `-DwarningAsError=true`, `st_nlink=1`) and via `--trust=0` `.olean` import.
 
 ## Axioms
 
-Each file ends with `#print axioms` for its theorems. For all four theorems the result is
-`[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`, no added axioms.
+Each file ends with `#print axioms` for its theorems. For all six theorems across the five files,
+the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`, no added axioms.
 
 ## sha256 of the files
 
@@ -82,7 +115,27 @@ Each file ends with `#print axioms` for its theorems. For all four theorems the 
 4a311d477ad490c9e38c86a01f5883ad63eb6b9fe0d785c7f6b3722ccc9b2b25  Erdos272NonStarredConstruction.lean
 355d90d9c0410f85e5b5615acd98affcfd8f8f215641b82545646b3dfb0c9f53  Erdos272LowerBoundThirteen.lean
 6f713ee14f9043f2a937bbea74eb164be22c5c2fa99b7ef952e4cfcd9b182bcf  Erdos272DegreeTheorem.lean
+147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7  Erdos272L4SharpDegreeTheorem.lean
+b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witness17Card134.lean
 ```
+
+## Isolated single-thread `.olean` sha256 records (`leanprover/lean4:v4.33.1`, `-j 1 -DwarningAsError=true`)
+
+```
+aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc  Erdos272NonStarredConstruction.olean
+c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003  Erdos272LowerBoundThirteen.olean
+a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272DegreeTheorem.olean
+42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719  Erdos272L4SharpDegreeTheorem.olean
+975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7  Erdos272L6Witness17Card134.olean
+```
+
+## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)
+
+All five compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
+with explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`, and `LEAN_PATH` via
+`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 5/5
+modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s,
+`L4` 45.659s, `L6` 77.209s).
 
 ## AI use
 

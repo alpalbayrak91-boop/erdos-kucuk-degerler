@@ -1,0 +1,305 @@
+{
+  "paket_kodu": "PAKET-E63669-L4L6-ISO-BUILD-20261205",
+  "ust_paket": "STRAT-37F4894941",
+  "eylem_id": "EYLEM-63669",
+  "hesap": "mulayimabi98",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "l0_prerequisite_olean_sha256": "805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950",
+  "admission_decision": {
+    "admitted": true,
+    "reason": "ADMITTED_SINGLE_WORKER_ZERO_SWAP_SPILL",
+    "max_safe_workers": 4,
+    "recommended_threads": 1,
+    "recommended_memory_max_gib": 9,
+    "recommended_cpu_quota_pct": 100,
+    "recommended_io_class": "best-effort",
+    "recommended_io_priority": 6,
+    "estimated_swap_spill_mib": 0.0
+  },
+  "qd16_prefetch": {
+    "candidate_files": 11530,
+    "files_warmed": 11530,
+    "bytes_warmed": 2273770048,
+    "mib_warmed": 2168.44,
+    "max_workers": 16,
+    "elapsed_sec": 7.2713
+  },
+  "staged_sources": {
+    "L6": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L6Witness17Card134.lean",
+      "bytes": 14631,
+      "nlink": 1,
+      "inode": 13779470,
+      "sha256": "b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1"
+    },
+    "L4": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L4SharpDegreeTheorem.lean",
+      "bytes": 139399,
+      "nlink": 1,
+      "inode": 13779471,
+      "sha256": "147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7"
+    }
+  },
+  "host_before": {
+    "utc": "2026-12-04T19:35:31Z",
+    "load_1m": 18.18,
+    "load_5m": 15.23,
+    "load_15m": 13.38,
+    "mem_total_mib": 64312.23,
+    "mem_available_mib": 37952.6,
+    "swap_total_mib": 8192.0,
+    "swap_used_mib": 3047.41,
+    "swap_free_mib": 5144.58,
+    "swaps": [
+      {
+        "device": "/swapfile",
+        "type": "file",
+        "size_kib": 8388604,
+        "used_kib": 3120552,
+        "priority": 10
+      }
+    ],
+    "active_hardlink_pids": []
+  },
+  "host_after": {
+    "utc": "2026-12-04T19:42:18Z",
+    "load_1m": 28.71,
+    "load_5m": 20.24,
+    "load_15m": 16.0,
+    "mem_total_mib": 64312.23,
+    "mem_available_mib": 36881.99,
+    "swap_total_mib": 8192.0,
+    "swap_used_mib": 4209.3,
+    "swap_free_mib": 3982.7,
+    "swaps": [
+      {
+        "device": "/swapfile",
+        "type": "file",
+        "size_kib": 8388604,
+        "used_kib": 4310320,
+        "priority": 10
+      }
+    ],
+    "active_hardlink_pids": []
+  },
+  "layers": [
+    {
+      "layer_id": "L6",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L6Witness17Card134.lean",
+      "source_bytes": 14631,
+      "source_nlink": 1,
+      "source_sha256": "b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L6Witness17Card134.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L6Witness17Card134.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L6Witness17Card134.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 46.962,
+      "ru_utime_sec": 31.948,
+      "ru_stime_sec": 6.304,
+      "ru_maxrss_kib": 7317752,
+      "ru_maxrss_mib": 7146.24,
+      "swap_before_mib": 3047.41,
+      "swap_after_mib": 3055.59,
+      "swap_delta_mib": 8.18,
+      "load_1m_before": 19.17,
+      "load_1m_after": 18.83,
+      "axiom_lines": [
+        "'Erdos272.exists_avoider_family_17_9_card_134' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "Somut N = 17, z = 9, Q = {2,3,4,5,6,8,11,12,14,15,16,17} (C = {1,-2,4,-8}) icin 134 uyeli tanik listesinin benzersizligi, [1,17] sinirlari, 9 icerimi, Q ile AP kesisimi ve C(134,2) = 8911 ikili kesisiminin AP ozelligi decide ile (native_decide olmadan) dogrulanir; Finset koprusu yapisaldir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L6.log",
+      "log_sha256": "b8c9aefe8b3b72e44da5841ff2f8880911ae487789d4e0f97ae2a78e890700b1",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L6Witness17Card134.olean",
+        "bytes": 959008,
+        "nlink": 1,
+        "inode": 13779560,
+        "sha256": "975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7"
+      },
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      },
+      "utc_completed": "2026-12-04T19:36:26Z"
+    },
+    {
+      "layer_id": "L4",
+      "source_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L4SharpDegreeTheorem.lean",
+      "source_bytes": 139399,
+      "source_nlink": 1,
+      "source_sha256": "147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7",
+      "command": [
+        "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-R",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws",
+        "-o",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L4SharpDegreeTheorem.olean",
+        "-i",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L4SharpDegreeTheorem.ilean",
+        "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/ws/Erdos272L4SharpDegreeTheorem.lean"
+      ],
+      "trust_zero": false,
+      "warning_as_error": true,
+      "exit_code": 0,
+      "elapsed_sec": 349.2,
+      "ru_utime_sec": 244.75,
+      "ru_stime_sec": 10.654,
+      "ru_maxrss_kib": 7623084,
+      "ru_maxrss_mib": 7444.42,
+      "swap_before_mib": 3055.59,
+      "swap_after_mib": 4211.8,
+      "swap_delta_mib": 1156.21,
+      "load_1m_before": 18.83,
+      "load_1m_after": 28.71,
+      "axiom_lines": [
+        "'Erdos272.card_le_choose_two_sub_one_of_avoider_ne_erase' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "has_sorry_ax": false,
+      "diagnostic_lines_sample": [],
+      "decide_scope": "Yang Lemma 3.3 sonlu totient taban araligi M in [2, 120] (checkPhiSteps_120) ve kucuk sabit fark kumeleri decide ile kontrol edilir; M >= 121 teleskopik kuyrugu ve Q != [N] \\ {z} altinda tum N, z icin G.card <= N.choose 2 - 1 keskin derece teoremi evrensel ve yapisaldir.",
+      "log_path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/logs/L4.log",
+      "log_sha256": "410ec8f76fa1e2bdcc856fce3ee8bf4628a03294275b886aedc571d5399249c0",
+      "olean": {
+        "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L4SharpDegreeTheorem.olean",
+        "bytes": 10403240,
+        "nlink": 1,
+        "inode": 13783743,
+        "sha256": "42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719"
+      },
+      "failure_classification": {
+        "category": "CLEAN_PASS",
+        "root_cause": "none",
+        "next_parameter_recommendation": "Keep single-thread -j 1 and isolated LEAN_PATH overlay."
+      },
+      "utc_completed": "2026-12-04T19:42:18Z"
+    }
+  ],
+  "teslim_hesap": "mulayimabi98",
+  "derleme_hesap": "alpeinstein2018",
+  "trust0_import_probe": {
+    "probe_id": "L4_L6_import_trust0",
+    "exit_code": 0,
+    "elapsed_sec": 11.269,
+    "trust_zero": true,
+    "warning_as_error": true,
+    "utc_completed": "2026-12-04T20:09:09Z",
+    "stdout_lines": [
+      "Erdos272.card_le_choose_two_sub_one_of_avoider_ne_erase : ∀ (N z : ℕ) (Q : Finset ℕ) (G : Finset (Finset ℕ)),",
+      "  Erdos272.IsArithInterSet N G →",
+      "    (∀ S ∈ G, z ∈ S) →",
+      "      Q ⊆ Finset.Icc 1 N →",
+      "        z ∉ Q → Q ≠ (Finset.Icc 1 N).erase z → (∀ S ∈ G, ∃ l > 0, (↑(S ∩ Q)).IsAPOfLength l) → G.card ≤ N.choose 2 - 1",
+      "'Erdos272.card_le_choose_two_sub_one_of_avoider_ne_erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "Erdos272.exists_avoider_family_17_9_card_134 : ∃ G,",
+      "  Erdos272.IsArithInterSet 17 G ∧",
+      "    (∀ S ∈ G, 9 ∈ S) ∧",
+      "      (∀ S ∈ G, ∃ l > 0, (↑(S ∩ {2, 3, 4, 5, 6, 8, 11, 12, 14, 15, 16, 17})).IsAPOfLength l) ∧ G.card = 134",
+      "'Erdos272.exists_avoider_family_17_9_card_134' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr_lines": []
+  },
+  "synced_files": {
+    "formal/erdos272/Erdos272L4SharpDegreeTheorem.lean": {
+      "bytes": 139399,
+      "nlink": 1,
+      "sha256": "147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7"
+    },
+    "formal/erdos272/Erdos272L6Witness17Card134.lean": {
+      "bytes": 14631,
+      "nlink": 1,
+      "sha256": "b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1"
+    }
+  },
+  "leanchecker_independent_replay": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "leanchecker_bin": "~/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+    "lean_path_entries": 12,
+    "v436_leak_detected": false,
+    "timestamp_utc": "2026-12-04T20:32:36Z",
+    "all_passed": true,
+    "layers_passed": 5,
+    "layers_total": 5,
+    "modules": [
+      {
+        "layer": "L1",
+        "module": "Erdos272NonStarredConstruction",
+        "olean_size_bytes": 347328,
+        "olean_st_nlink": 1,
+        "olean_sha256": "aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 23.876,
+        "max_rss_mib_cumulative_children": 6210.98,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L2",
+        "module": "Erdos272LowerBoundThirteen",
+        "olean_size_bytes": 771936,
+        "olean_st_nlink": 1,
+        "olean_sha256": "c95ad57809da13bb99b0f90fb8c9faf74ceab3b6ec3d5dbe126afc039d0b2003",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 27.557,
+        "max_rss_mib_cumulative_children": 6328.36,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L6",
+        "module": "Erdos272L6Witness17Card134",
+        "olean_size_bytes": 959008,
+        "olean_st_nlink": 1,
+        "olean_sha256": "975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 77.209,
+        "max_rss_mib_cumulative_children": 6554.4,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L3",
+        "module": "Erdos272DegreeTheorem",
+        "olean_size_bytes": 9872296,
+        "olean_st_nlink": 1,
+        "olean_sha256": "a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 53.043,
+        "max_rss_mib_cumulative_children": 6559.41,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "layer": "L4",
+        "module": "Erdos272L4SharpDegreeTheorem",
+        "olean_size_bytes": 10403240,
+        "olean_st_nlink": 1,
+        "olean_sha256": "42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719",
+        "leanchecker_returncode": 0,
+        "wall_seconds": 45.659,
+        "max_rss_mib_cumulative_children": 6560.05,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  }
+}
