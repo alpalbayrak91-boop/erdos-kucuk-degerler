@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-r"""Isolated Single-Thread Lean 4 Build Admission, QD-Prefetch, and Hardlink-Safe Recovery Operator.
+r"""Isolated Single-Thread Lean 4 Build Admission, QD-Prefetch, and Layer-Sync Recovery Operator.
 
-Developed for EYLEM-63669 (STRAT-37F4894941) to recover Mathlib-backed Lean 4
-builds (FormalConjectures/ErdosProblems/272.lean and layers L1, L2, L3) without
-swap saturation, hardlink inode aliasing, or QD=1 network-disk mmap page-fault stalls.
+Developed for EYLEM-63669 (STRAT-37F4894941 and PAKET-E63669-L4L6-ISO-BUILD-20261205)
+to recover Mathlib-backed Lean 4 builds (FormalConjectures/ErdosProblems/272.lean and
+layers L1, L2, L3, L4, L6) without swap saturation, hardlink inode aliasing, or QD=1
+network-disk mmap page-fault stalls, and to synchronize verified layers into
+formal/erdos272/ with strict SHA-256 and st_nlink=1 invariants.
 
 All monetary references use USD exclusively (zero currency symbols).
 """
 from __future__ import annotations
 
 import argparse
+import ast
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 import hashlib
+from itertools import combinations
 import json
 import math
 import os
 from pathlib import Path
+import re
 import shutil
 import time
 from typing import Sequence
+
+SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}\Z")
 
 
 @dataclass(frozen=True)
@@ -197,6 +204,203 @@ def stage_unlinked_file(src: Path, dst: Path) -> dict:
     }
 
 
+def sync_verified_layer_to_dir(src_lean: Path, target_dir: Path, seal_record: dict) -> dict:
+    r"""Synchronize a strictly verified Lean layer into `target_dir` (`formal/erdos272/`).
+
+    Enforces `exit_code == 0`, `warning_as_error is True`, `has_sorry_ax is False`,
+    valid `.olean` SHA-256 with `nlink == 1`, and exact source SHA-256 match before
+    staging an unlinked copy (`st_nlink == 1`) into `target_dir / src_lean.name`.
+    """
+    if not src_lean.is_file():
+        raise FileNotFoundError(f"layer source missing: {src_lean}")
+    if seal_record.get("exit_code") != 0:
+        raise ValueError(f"cannot sync failed layer (exit_code={seal_record.get('exit_code')})")
+    if seal_record.get("warning_as_error") is not True:
+        raise ValueError("cannot sync layer compiled without -DwarningAsError=true")
+    if seal_record.get("has_sorry_ax") is not False:
+        raise ValueError("cannot sync sorryAx-tainted layer")
+
+    olean = seal_record.get("olean")
+    if not isinstance(olean, dict):
+        raise ValueError("seal_record missing olean metadata")
+    olean_sha = str(olean.get("sha256", ""))
+    if not SHA256_HEX_RE.match(olean_sha):
+        raise ValueError(f"invalid olean sha256: {olean_sha!r}")
+    if olean.get("nlink") != 1:
+        raise ValueError(f"expected olean nlink == 1, got {olean.get('nlink')}")
+
+    live_src_sha = sha256_file(src_lean)
+    if seal_record.get("source_sha256") != live_src_sha:
+        raise ValueError(
+            f"source_sha256 mismatch: seal={seal_record.get('source_sha256')} live={live_src_sha}"
+        )
+
+    dst_path = target_dir / src_lean.name
+    staged = stage_unlinked_file(src_lean, dst_path)
+    if staged["sha256"] != live_src_sha:
+        raise RuntimeError("destination sha256 diverged after copy")
+
+    return {
+        "layer_id": seal_record.get("layer_id"),
+        "file_name": src_lean.name,
+        "source_sha256": live_src_sha,
+        "target_sha256": staged["sha256"],
+        "target_bytes": staged["bytes"],
+        "target_nlink": staged["nlink"],
+        "olean_sha256": olean_sha,
+        "olean_bytes": int(olean.get("bytes", 0)),
+        "byte_identical": True,
+    }
+
+
+def _is_nonempty_ap(sorted_vals: Sequence[int]) -> bool:
+    n = len(sorted_vals)
+    if n == 0:
+        return False
+    if n <= 2:
+        return all(sorted_vals[i] < sorted_vals[i + 1] for i in range(n - 1))
+    step = sorted_vals[1] - sorted_vals[0]
+    if step <= 0:
+        return False
+    return all(sorted_vals[i] - sorted_vals[i - 1] == step for i in range(2, n))
+
+
+def verify_erdos272_l6_witness_source(lean_text: str) -> dict:
+    r"""Independently parse and verify the 134-subset N=17 witness from L6 Lean source."""
+    q_match = re.search(r"def\s+q17List\s*:\s*List\s*\S+\s*:=\s*(\[[0-9,\s]+\])", lean_text)
+    w_match = re.search(
+        r"def\s+w134Lists\s*:\s*List\s*\(List\s*\S+\)\s*:=\s*(\[\s*\[.*?\]\s*\])",
+        lean_text,
+        flags=re.DOTALL,
+    )
+    if q_match is None or w_match is None:
+        raise ValueError("could not locate q17List / w134Lists definitions in L6 source")
+
+    q_list: list[int] = ast.literal_eval(q_match.group(1))
+    w_lists: list[list[int]] = ast.literal_eval(w_match.group(1))
+    q_set = set(q_list)
+
+    if q_list != [2, 3, 4, 5, 6, 8, 11, 12, 14, 15, 16, 17]:
+        raise ValueError(f"unexpected q17List: {q_list}")
+    if len(w_lists) != 134:
+        raise ValueError(f"expected 134 subsets, got {len(w_lists)}")
+
+    seen: set[tuple[int, ...]] = set()
+    size_hist: dict[int, int] = {}
+    for row in w_lists:
+        tup = tuple(row)
+        if list(tup) != sorted(set(tup)):
+            raise ValueError(f"subset not strictly sorted: {row}")
+        if not all(1 <= x <= 17 for x in tup):
+            raise ValueError(f"subset out of [1, 17] bounds: {row}")
+        if 9 not in tup:
+            raise ValueError(f"z=9 missing from subset: {row}")
+        inter_q = sorted(q_set.intersection(tup))
+        if not _is_nonempty_ap(inter_q):
+            raise ValueError(f"S cap Q is not a nonempty AP for S={row}: {inter_q}")
+        seen.add(tup)
+        size_hist[len(tup)] = size_hist.get(len(tup), 0) + 1
+
+    if len(seen) != 134:
+        raise ValueError(f"duplicate subsets in w134Lists: unique={len(seen)}")
+
+    sets = [set(row) for row in w_lists]
+    pair_checks = 0
+    for i, j in combinations(range(len(sets)), 2):
+        inter = sorted(sets[i].intersection(sets[j]))
+        if not _is_nonempty_ap(inter):
+            raise ValueError(f"pair ({i}, {j}) intersection is not a nonempty AP: {inter}")
+        pair_checks += 1
+
+    avoider_c = sorted((set(range(1, 18)) - {9} - q_set))
+    rel_c = sorted(x - 9 for x in avoider_c)
+    return {
+        "n": 17,
+        "z": 9,
+        "card_g": len(w_lists),
+        "choose_17_2_minus_2": math.comb(17, 2) - 2,
+        "avoider_elements": avoider_c,
+        "relative_avoider_c": rel_c,
+        "pairwise_ap_checks": pair_checks,
+        "size_histogram": {str(k): size_hist[k] for k in sorted(size_hist)},
+        "valid": len(w_lists) == math.comb(17, 2) - 2 and pair_checks == math.comb(134, 2),
+    }
+
+
+def verify_erdos272_l4_sharp_small_n(max_n: int = 5) -> dict:
+    r"""Exhaustively verify L4 sharp degree bound `|G| <= C(N,2) - 1` for `Q != [N] \ {z}` on `3 <= N <= max_n`."""
+    if max_n < 3:
+        raise ValueError("max_n must be >= 3")
+
+    checked_pairs = 0
+    tight_witnesses = 0
+    per_n_max: dict[str, int] = {}
+
+    for n in range(3, max_n + 1):
+        ground = set(range(1, n + 1))
+        bound = math.comb(n, 2) - 1
+        best_for_n = 0
+
+        for z in range(1, n + 1):
+            others = sorted(ground - {z})
+            for q_size in range(0, len(others)):
+                for q_tup in combinations(others, q_size):
+                    q_set = set(q_tup)
+                    checked_pairs += 1
+                    candidates: list[frozenset[int]] = []
+                    for r in range(1, len(ground)):
+                        for sub_others in combinations(others, r):
+                            s = frozenset((z, *sub_others))
+                            inter_q = sorted(q_set.intersection(s))
+                            if _is_nonempty_ap(inter_q):
+                                candidates.append(s)
+
+                    m = len(candidates)
+                    adj = [0] * m
+                    for i in range(m):
+                        for j in range(i + 1, m):
+                            inter_ij = sorted(candidates[i].intersection(candidates[j]))
+                            if _is_nonempty_ap(inter_ij):
+                                adj[i] |= 1 << j
+                                adj[j] |= 1 << i
+
+                    max_clique = 0
+
+                    def _clique_bnb(cand_mask: int, cur_size: int) -> None:
+                        nonlocal max_clique
+                        if cur_size > max_clique:
+                            max_clique = cur_size
+                        if cur_size + cand_mask.bit_count() <= max_clique:
+                            return
+                        while cand_mask:
+                            lsb = cand_mask & -cand_mask
+                            v = lsb.bit_length() - 1
+                            cand_mask ^= lsb
+                            _clique_bnb(cand_mask & adj[v], cur_size + 1)
+                            if cur_size + cand_mask.bit_count() <= max_clique:
+                                return
+
+                    _clique_bnb((1 << m) - 1, 0)
+                    if max_clique > bound:
+                        raise AssertionError(
+                            f"L4 bound violated at N={n}, z={z}, Q={q_tup}: {max_clique} > {bound}"
+                        )
+                    if max_clique == bound:
+                        tight_witnesses += 1
+                    if max_clique > best_for_n:
+                        best_for_n = max_clique
+
+        per_n_max[str(n)] = best_for_n
+
+    return {
+        "max_n": max_n,
+        "checked_z_q_pairs": checked_pairs,
+        "tight_witness_pairs": tight_witnesses,
+        "per_n_max_card": per_n_max,
+        "all_within_choose_two_minus_one": True,
+    }
+
+
 def scan_hardlink_chain(root_dir: Path, max_files: int = 50000) -> dict:
     r"""Bounded hardlink census (`st_nlink > 1`) across a directory tree."""
     total_files = 0
@@ -304,14 +508,14 @@ def classify_lean_failure(
         return {
             "category": "UPSTREAM_SORRY_STUB_WAE",
             "root_cause": "Upstream problem statement file contains sorry declarations promoted to error by -DwarningAsError=true.",
-            "next_parameter_recommendation": "Compile upstream problem stub with -DwarningAsError=false; keep -DwarningAsError=true on proof layers L1/L2/L3.",
+            "next_parameter_recommendation": "Compile upstream problem stub with -DwarningAsError=false; keep -DwarningAsError=true on proof layers L1/L2/L3/L4/L6.",
         }
 
     if "Unused tactic" in log_text or "never executed" in log_text or "unreachableTactic" in log_text:
         return {
             "category": "LINTER_DEAD_TACTIC_WAE",
             "root_cause": "Dead or unreachable tactic branches triggered linter warnings promoted to errors by -DwarningAsError=true.",
-            "next_parameter_recommendation": "Prune dead rcases/first tactic branches or switch to canonical Erdos272DegreeTheorem.lean.",
+            "next_parameter_recommendation": "Prune dead rcases/first tactic branches or switch to canonical Erdos272 layer source.",
         }
 
     if "must be contained in root directory" in log_text:

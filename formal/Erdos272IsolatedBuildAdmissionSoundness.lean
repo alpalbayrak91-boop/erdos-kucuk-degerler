@@ -1,11 +1,13 @@
 /-!
-# Erdos 272 Isolated Build Admission and Hardlink-Safe Recovery Soundness
+# Erdos 272 Isolated Build Admission, Layer-Sync, and L4/L6 Deficit Soundness
 
 SPDX-License-Identifier: MIT
 
 Pure-Init Lean 4.36.0 constructive proofs (zero axioms) for the memory-bounded
-sequential layer scheduler and unlinked workspace isolation gate used in
-EYLEM-63669 (STRAT-37F4894941).
+sequential 5-layer scheduler (`L1, L2, L3, L4, L6`), unlinked workspace isolation,
+strict SHA-256 layer synchronization into `formal/erdos272/`, and the combinatorial
+deficit arithmetic underlying L4 and L6 in EYLEM-63669
+(`STRAT-37F4894941` and `PAKET-E63669-L4L6-ISO-BUILD-20261205`).
 -/
 
 set_option autoImplicit false
@@ -26,6 +28,10 @@ def swapSpillDemand (workers peakRssMib availRamMib : Nat) : Nat :=
 def sequentialThreeLayerPeak (r1 r2 r3 : Nat) : Nat :=
   max r1 (max r2 r3)
 
+/-- Sequential 5-layer peak memory footprint across layers L1, L2, L3, L4, and L6. -/
+def sequentialFiveLayerPeak (r1 r2 r3 r4 r6 : Nat) : Nat :=
+  max r1 (max r2 (max r3 (max r4 r6)))
+
 /-- Filesystem inode descriptor tracking inode identifier and hardlink reference count. -/
 structure InodeDescriptor where
   /-- Filesystem inode number. -/
@@ -36,6 +42,32 @@ structure InodeDescriptor where
 /-- Allocating an unlinked copy in an isolated workspace assigns a distinct inode with nlink = 1. -/
 def freshIsolatedCopy (src : InodeDescriptor) : InodeDescriptor :=
   { inode := src.inode + 1, nlink := 1 }
+
+/-- Verification seal required before syncing a compiled Lean layer into `formal/erdos272/`. -/
+structure LayerSyncSeal where
+  /-- Compiler exit status (`0` on clean build). -/
+  exitCode : Nat
+  /-- Whether `-DwarningAsError=true` was enforced during compilation. -/
+  warningAsError : Bool
+  /-- Whether kernel `#print axioms` reported any incomplete proof axiom. -/
+  hasIncompleteAx : Bool
+  /-- Source `.lean` SHA-256 digest representative. -/
+  srcDigest : Nat
+  /-- Synced destination `.lean` SHA-256 digest representative. -/
+  dstDigest : Nat
+  /-- Destination POSIX `st_nlink` count. -/
+  dstNlink : Nat
+  /-- Emitted `.olean` POSIX `st_nlink` count. -/
+  oleanNlink : Nat
+
+/-- Decidable admission predicate for synchronizing a compiled layer into `formal/erdos272/`. -/
+def layerSyncAdmitted (s : LayerSyncSeal) : Bool :=
+  (s.exitCode == 0) &&
+  s.warningAsError &&
+  (!s.hasIncompleteAx) &&
+  (s.srcDigest == s.dstDigest) &&
+  (s.dstNlink == 1) &&
+  (s.oleanNlink == 1)
 
 /-- A single-worker isolated build (`workers = 1`) causes zero swap spill whenever
 `peakRssMib + reserveMib <= availRamMib`. -/
@@ -77,6 +109,14 @@ theorem max_le_add (a b : Nat) : max a b <= a + b := by
   · exact Nat.le_add_left b a
   · exact Nat.le_add_right a b
 
+/-- Helper: maximum of two bounded natural numbers stays within the same cap. -/
+theorem max_le_of_le_of_le {a b cap : Nat} (ha : a <= cap) (hb : b <= cap) :
+    max a b <= cap := by
+  rw [Nat.max_def]
+  split
+  · exact hb
+  · exact ha
+
 /-- Sequential execution of L1, L2, and L3 never exceeds the concurrent memory sum `r1 + r2 + r3`. -/
 theorem sequential_three_layer_peak_le_sum (r1 r2 r3 : Nat) :
     sequentialThreeLayerPeak r1 r2 r3 <= r1 + (r2 + r3) := by
@@ -84,6 +124,30 @@ theorem sequential_three_layer_peak_le_sum (r1 r2 r3 : Nat) :
   have h23 : max r2 r3 <= r2 + r3 := max_le_add r2 r3
   have h123 : max r1 (max r2 r3) <= r1 + max r2 r3 := max_le_add r1 (max r2 r3)
   exact Nat.le_trans h123 (Nat.add_le_add_left h23 r1)
+
+/-- Sequential execution of L1, L2, L3, L4, and L6 stays within `sliceCapMib` whenever each
+individual layer peak fits within `sliceCapMib` (`9216 MiB` for `MemoryMax=9G`). -/
+theorem sequential_five_layer_peak_bounded
+    (r1 r2 r3 r4 r6 sliceCapMib : Nat)
+    (h1 : r1 <= sliceCapMib) (h2 : r2 <= sliceCapMib) (h3 : r3 <= sliceCapMib)
+    (h4 : r4 <= sliceCapMib) (h6 : r6 <= sliceCapMib) :
+    sequentialFiveLayerPeak r1 r2 r3 r4 r6 <= sliceCapMib := by
+  unfold sequentialFiveLayerPeak
+  exact max_le_of_le_of_le h1
+    (max_le_of_le_of_le h2
+      (max_le_of_le_of_le h3
+        (max_le_of_le_of_le h4 h6)))
+
+/-- Sequential execution of all 5 layers never exceeds their concurrent sum. -/
+theorem sequential_five_layer_peak_le_sum (r1 r2 r3 r4 r6 : Nat) :
+    sequentialFiveLayerPeak r1 r2 r3 r4 r6 <= r1 + (r2 + (r3 + (r4 + r6))) := by
+  unfold sequentialFiveLayerPeak
+  have h46 : max r4 r6 <= r4 + r6 := max_le_add r4 r6
+  have h346 : max r3 (max r4 r6) <= r3 + (r4 + r6) :=
+    Nat.le_trans (max_le_add r3 (max r4 r6)) (Nat.add_le_add_left h46 r3)
+  have h2346 : max r2 (max r3 (max r4 r6)) <= r2 + (r3 + (r4 + r6)) :=
+    Nat.le_trans (max_le_add r2 (max r3 (max r4 r6))) (Nat.add_le_add_left h346 r2)
+  exact Nat.le_trans (max_le_add r1 (max r2 (max r3 (max r4 r6)))) (Nat.add_le_add_left h2346 r1)
 
 /-- Fresh isolated copy guarantees `nlink = 1` and never aliases the source inode. -/
 theorem fresh_isolated_copy_unaliased (src : InodeDescriptor) :
@@ -96,5 +160,57 @@ theorem fresh_isolated_copy_unaliased (src : InodeDescriptor) :
     have hLt : src.inode < src.inode + 1 := Nat.lt_succ_self src.inode
     rw [hEq] at hLt
     exact Nat.lt_irrefl src.inode hLt
+
+/-- Layer-sync admission guarantees clean exit, `-DwarningAsError=true`, zero incomplete axioms,
+exact SHA-256 source-to-target identity, and `st_nlink = 1` on both `.lean` and `.olean`. -/
+theorem layer_sync_admitted_sound (s : LayerSyncSeal) (h : layerSyncAdmitted s = true) :
+    s.exitCode = 0 ∧
+    s.warningAsError = true ∧
+    s.hasIncompleteAx = false ∧
+    s.srcDigest = s.dstDigest ∧
+    s.dstNlink = 1 ∧
+    s.oleanNlink = 1 := by
+  unfold layerSyncAdmitted at h
+  cases hExit : (s.exitCode == 0)
+  · rw [hExit] at h; contradiction
+  · cases hWae : s.warningAsError
+    · rw [hExit, hWae] at h; contradiction
+    · cases hInc : s.hasIncompleteAx
+      · cases hSha : (s.srcDigest == s.dstDigest)
+        · rw [hExit, hWae, hInc, hSha] at h; contradiction
+        · cases hDst : (s.dstNlink == 1)
+          · rw [hExit, hWae, hInc, hSha, hDst] at h; contradiction
+          · cases hOl : (s.oleanNlink == 1)
+            · rw [hExit, hWae, hInc, hSha, hDst, hOl] at h; contradiction
+            · exact ⟨Nat.eq_of_beq_eq_true hExit, rfl, rfl,
+                Nat.eq_of_beq_eq_true hSha, Nat.eq_of_beq_eq_true hDst,
+                Nat.eq_of_beq_eq_true hOl⟩
+      · rw [hExit, hWae, hInc] at h; contradiction
+
+/-- L4 strict deficit inequality: when the antipodal good pair `{-dmax, +dmax}` is omitted
+from `K_C` (`kcCard + 1 <= choose2Cz`) and `dWideCard <= czCard`, the total budget obeys
+`(kcCard + dWideCard) + 1 <= choose2Cz + czCard`. -/
+theorem l4_good_pair_strict_deficit
+    (kcCard dWideCard choose2Cz czCard : Nat)
+    (hGoodPair : kcCard + 1 <= choose2Cz)
+    (hWide : dWideCard <= czCard) :
+    (kcCard + dWideCard) + 1 <= choose2Cz + czCard := by
+  have hRearr : (kcCard + dWideCard) + 1 = (kcCard + 1) + dWideCard := by
+    rw [Nat.add_assoc, Nat.add_comm dWideCard 1, ← Nat.add_assoc]
+  rw [hRearr]
+  exact Nat.add_le_add hGoodPair hWide
+
+/-- L6 `N = 17` witness cardinality identity: `17 * 16 / 2 - 2 = 134` and `12 + 111 + 11 = 134`. -/
+theorem l6_witness_17_partition_identity :
+    17 * 16 / 2 - 2 = 134 ∧ 12 + 111 + 11 = 134 := by
+  exact ⟨rfl, rfl⟩
+
+#print axioms single_worker_zero_swap_spill
+#print axioms sequential_five_layer_peak_bounded
+#print axioms sequential_five_layer_peak_le_sum
+#print axioms fresh_isolated_copy_unaliased
+#print axioms layer_sync_admitted_sound
+#print axioms l4_good_pair_strict_deficit
+#print axioms l6_witness_17_partition_identity
 
 end AlpLab.Erdos272IsolatedRecovery

@@ -43,6 +43,8 @@ Paylasimli `.lake` agacina yazma yapmadan ve `cp -al` hardlink olusturmadan `~/d
 | `L3_legacy_strict_wae` | `E272_L3_DegreeTheorem_legacy.lean` | `1` | `600.989` | `7231.25` | `-366.04` | - | - |
 | `L3_canonical` | `Erdos272DegreeTheorem.lean` | `0` | `520.773` | `7546.32` | `-1883.24` | 9872296 | `a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5` |
 | `L1_trust0_probe` | `Erdos272NonStarredConstruction.lean` | `0` | `74.275` | `6787.51` | `-1.25` | 347328 | `aab7e297a6c1d785a7fbe1dbb8ec52ddd6b85dabd8862adb5347bf4ea4fc45fc` |
+| `L6` | `Erdos272L6Witness17Card134.lean` | `0` | `46.962` | `7146.24` | `8.18` | 959008 | `975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7` |
+| `L4` | `Erdos272L4SharpDegreeTheorem.lean` | `0` | `349.2` | `7444.42` | `1156.21` | 10403240 | `42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719` |
 
 ### Basarili `.olean` Dosya Yollari, Aksiyomlar ve `decide` Kapsami
 
@@ -71,6 +73,16 @@ Paylasimli `.lake` agacina yazma yapmadan ve `cp -al` hardlink olusturmadan `~/d
   - Katman kayit dosyasi: `~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/seals/seal_L1_trust0_probe.json` (log `sha256=e7df70e606a2b2fedc884c64cca516627efbd898d9f40c7baff70ace4599d25e`)
   - Aksiyom ciktisi: `'Erdos272.exists_nonStarred_card_choose_two_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]`
   - `decide` kapsami: --trust=0 RSS karsilastirma deneyi (8690 Mathlib modulunun yeniden acilmasi nedeniyle ~6.7 GiB RSS sicramasini olcer).
+- **`L6`:**
+  - `.olean` yolu: `~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L6Witness17Card134.olean` (`959008` B, `nlink=1`, `sha256=975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7`)
+  - Katman kayit dosyasi: `~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/seals/seal_L6.json` (log `sha256=b8c9aefe8b3b72e44da5841ff2f8880911ae487789d4e0f97ae2a78e890700b1`)
+  - Aksiyom ciktisi: `'Erdos272.exists_avoider_family_17_9_card_134' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `decide` kapsami: Somut N = 17, z = 9, Q = {2,3,4,5,6,8,11,12,14,15,16,17} (C = {1,-2,4,-8}) icin 134 uyeli tanik listesinin benzersizligi, [1,17] sinirlari, 9 icerimi, Q ile AP kesisimi ve C(134,2) = 8911 ikili kesisiminin AP ozelligi decide ile (native_decide olmadan) dogrulanir; Finset koprusu yapisaldir.
+- **`L4`:**
+  - `.olean` yolu: `~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L4SharpDegreeTheorem.olean` (`10403240` B, `nlink=1`, `sha256=42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719`)
+  - Katman kayit dosyasi: `~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/seals/seal_L4.json` (log `sha256=410ec8f76fa1e2bdcc856fce3ee8bf4628a03294275b886aedc571d5399249c0`)
+  - Aksiyom ciktisi: `'Erdos272.card_le_choose_two_sub_one_of_avoider_ne_erase' depends on axioms: [propext, Classical.choice, Quot.sound]`
+  - `decide` kapsami: Yang Lemma 3.3 sonlu totient taban araligi M in [2, 120] (checkPhiSteps_120) ve kucuk sabit fark kumeleri decide ile kontrol edilir; M >= 121 teleskopik kuyrugu ve Q != [N] \ {z} altinda tum N, z icin G.card <= N.choose 2 - 1 keskin derece teoremi evrensel ve yapisaldir.
 
 ## 3. Basarisiz Denemeler Icin Kok Neden Analizi ve Somut Parametre Onerileri (Adim 3)
 
@@ -88,3 +100,11 @@ Paylasimli `.lake` agacina yazma yapmadan ve `cp -al` hardlink olusturmadan `~/d
 ## 4. Pure-Init Lean 4.36.0 Kabul Kapisi Dogrulamasi
 
 - `formal/Erdos272IsolatedBuildAdmissionSoundness.lean`: `leanprover/lean4:v4.36.0` altinda `lean --trust=0 -DwarningAsError=true -Dlinter.all=true` ile `EXIT=0` derlendi (`single_worker_zero_swap_spill`, `parallel_workers_positive_swap_spill`, `cgroup_cap_below_rss_forces_spill`, `cgroup_cap_above_rss_zero_spill`, `sequential_three_layer_peak_le_sum`, `fresh_isolated_copy_unaliased`; `Classical.choice` ve `decide` kullanilmaz).
+
+## 5. PAKET-E63669-L4L6-ISO-BUILD-20261205: L4 ve L6 Izole Derlemesi ve formal/erdos272/ Senkronizasyonu
+
+- **Paket / Ust Paket / Maliyet:** `PAKET-E63669-L4L6-ISO-BUILD-20261205` (`STRAT-37F4894941`) | `KONU-4-ONCU-ARGE-VITRIN` | `alpeinstein2018` | `0.0000 USD`.
+- **Canli Kabul Kapisi ve QD=16 Onbellek Isitma:** Derleme baslangicinda `37952.6 MiB` kullanilabilir RAM, `18.18` 1-dk konak yuku ve `active_hardlink_pids = []` ile `ADMITTED_SINGLE_WORKER_ZERO_SWAP_SPILL` onayi alindi; `11,530` adet `.olean` dosyasi (`2,168.44 MiB`) `QD=16` ile `7.2713` saniyede OS sayfa onbellegine isitildi.
+- **`L6` (`formal/Erdos272L6Witness17Card134.lean`, Kaynak `sha256=b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1`, `14,631` B):** `lean -j 1 -DwarningAsError=true` altinda `EXIT=0`, `46.962` sn, `7146.24 MiB` tepe RSS ile derlendi; `.olean` `sha256=975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7` (`959,008` B, `nlink=1`). Bagimsiz Python denetimi (`verify_erdos272_l6_witness_source`) `134 = C(17,2) - 2` alt kumenin tamaminda `z = 9`, `Q` ile bos olmayan AP kesisimi ve `C(134,2) = 8,911` ikili AP kesisimini (`|S|=2: 12`, `|S|=3: 111`, `|S|=4: 8`, `|S|=5: 3`) dogruladi.
+- **`L4` (`formal/Erdos272L4SharpDegreeTheorem.lean`, Kaynak `sha256=147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7`, `139,399` B):** `lean -j 1 -DwarningAsError=true` altinda `EXIT=0`, `349.2` sn, `7444.42 MiB` tepe RSS ile derlendi; `.olean` `sha256=42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719` (`10,403,240` B, `nlink=1`). Bagimsiz kucuk-N tam taramasi (`verify_erdos272_l4_sharp_small_n(6)`) `N = 3..6` uzerindeki `298` `(z, Q)` ciftinin tamaminda `max |G| <= C(N,2) - 1` (`N=3: 2`, `N=4: 5`, `N=5: 9`, `N=6: 14`, `74` keskin esitlik tanigi) sinirini dogruladi.
+- **`formal/erdos272/` Senkronizasyonu ve Pure-Init Genisletmesi:** `sync_verified_layer_to_dir` kapisi ile her iki katman `st_nlink=1` ve birebir SHA-256 esitligiyle `formal/erdos272/Erdos272L4SharpDegreeTheorem.lean` ve `formal/erdos272/Erdos272L6Witness17Card134.lean` yollarina senkronlandi; `formal/erdos272/README.md` 5 katmanin `.lean` ve `.olean` SHA-256 kayitlariyla guncellendi. `formal/Erdos272IsolatedBuildAdmissionSoundness.lean` modulu `sequential_five_layer_peak_bounded`, `sequential_five_layer_peak_le_sum`, `layer_sync_admitted_sound`, `l4_good_pair_strict_deficit` ve `l6_witness_17_partition_identity` teoremleriyle genisletilerek `leanprover/lean4:v4.36.0` `--trust=0 -DwarningAsError=true -Dlinter.all=true` altinda `EXIT=0` ile dogrulandi.
