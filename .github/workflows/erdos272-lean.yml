@@ -1,0 +1,82 @@
+name: Erdos 272 Lean proofs
+
+on:
+  pull_request:
+    paths:
+      - 'formal/erdos272/**'
+      - '.github/workflows/erdos272-lean.yml'
+  push:
+    paths:
+      - 'formal/erdos272/**'
+      - '.github/workflows/erdos272-lean.yml'
+  workflow_dispatch:
+
+env:
+  # google-deepmind/formal-conjectures commit whose
+  # FormalConjectures/ErdosProblems/272.lean is the file the proofs were checked against
+  FC_COMMIT: 0cad5b952cd6db11cf9d9b0e014a4d692553e882
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Checkout formal-conjectures at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_COMMIT }}
+          path: formal-conjectures
+
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install the toolchain from formal-conjectures/lean-toolchain
+        working-directory: formal-conjectures
+        run: |
+          cat lean-toolchain
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+          lake --version
+
+      - name: Cache .lake of formal-conjectures
+        uses: actions/cache@v4
+        with:
+          path: formal-conjectures/.lake
+          key: fc-lake-${{ env.FC_COMMIT }}
+
+      - name: Fetch the Mathlib build cache
+        working-directory: formal-conjectures
+        run: lake exe cache get
+
+      - name: Build the imported module
+        working-directory: formal-conjectures
+        run: lake build FormalConjectures.ErdosProblems.«272»
+
+      - name: Compile the three files
+        working-directory: formal-conjectures
+        run: |
+          set -u
+          status=0
+          for f in Erdos272NonStarredConstruction Erdos272LowerBoundThirteen Erdos272DegreeTheorem; do
+            echo "=== $f"
+            start=$(date +%s)
+            set +e
+            lake env lean "$GITHUB_WORKSPACE/repo/formal/erdos272/$f.lean" > "$RUNNER_TEMP/$f.out" 2>&1
+            code=$?
+            set -e
+            cat "$RUNNER_TEMP/$f.out"
+            echo "exit code: $code, seconds: $(( $(date +%s) - start ))"
+            if [ "$code" -ne 0 ]; then echo "::error::$f exited with $code"; status=1; fi
+            if grep -qE 'sorryAx|error' "$RUNNER_TEMP/$f.out"; then echo "::error::$f output contains sorryAx or error"; status=1; fi
+          done
+          exit $status
