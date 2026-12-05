@@ -1,0 +1,29 @@
+{
+  "package": "STRAT-A8CD650E70",
+  "eylem_id": "EYLEM-75063",
+  "started_utc": "2026-12-05T11:21:54Z",
+  "status": "ALP_GEREKLI",
+  "mode_requested": "modal",
+  "backend": "modal_blocked_missing_token",
+  "modal_spent_usd": 0.0,
+  "estimated_modal_usd": 0.00025578,
+  "budget": {
+    "admitted": true,
+    "daily_alarm_triggered": false,
+    "spent_nano_usd": 0,
+    "estimated_nano_usd": 255780,
+    "projected_monthly_nano_usd": 255780,
+    "safe_cap_nano_usd": 28500000000,
+    "pool_nano_usd": 30000000000,
+    "daily_alarm_nano_usd": 500000000,
+    "reason": "ADMITTED_MODAL_FREE_TIER_0_00_USD"
+  },
+  "preflight": {
+    "ready": false,
+    "has_modal_toml": false,
+    "has_env_tokens": false,
+    "modal_sdk_installed": true,
+    "status": "ALP_GEREKLI",
+    "alp_gerekli_note": "Modal 30.00 USD/ay ucretsiz havuz kosumu icin ~/.modal.toml veya MODAL_TOKEN_ID ve MODAL_TOKEN_SECRET tanimlanmasi gerekir."
+  }
+}
