@@ -602,6 +602,347 @@ def verify_erdos272_l5_four_avoiders_small_n(max_n: int = 7) -> dict:
     }
 
 
+def _is_ap_bitmask(mask: int) -> bool:
+    cnt = mask.bit_count()
+    if cnt == 0:
+        return False
+    if cnt <= 2:
+        return True
+    lsb1 = mask & -mask
+    first = lsb1.bit_length() - 1
+    rem = mask ^ lsb1
+    lsb2 = rem & -rem
+    second = lsb2.bit_length() - 1
+    d = second - first
+    prev = second
+    rem ^= lsb2
+    while rem:
+        lsb = rem & -rem
+        cur = lsb.bit_length() - 1
+        if cur - prev != d:
+            return False
+        prev = cur
+        rem ^= lsb
+    return True
+
+
+def peel_and_solve_avoider_clique_exact(
+    n: int,
+    z: int,
+    cz: Sequence[int],
+) -> dict:
+    r"""Lossless neighborhood-private bad-pair peeling + color-bound MCQ solver for Erdos #272.
+
+    Decomposes any avoider family into universal `X` (`|Q|`) + universal non-`C` pairs
+    (`C(N - 1, 2) - C(c, 2)`) + net `Z`-clique gain `|Z| - |K_Q(Z)|`. Iteratively peels
+    any candidate `A in Z_cand` owning at least one bad `Q`-pair absent from all AP-compatible
+    surviving neighbors `B` of `A`, preserving `max (|Z| - |K_Q(Z)|)` identically.
+    """
+    cz_set = set(cz)
+    qz = sorted(x - z for x in range(1, n + 1) if x != z and (x - z) not in cz_set)
+    c_sz = len(cz_set)
+    base_score = len(qz) + (math.comb(n - 1, 2) - math.comb(c_sz, 2))
+    if not qz:
+        return {
+            "n": n,
+            "z": z,
+            "raw_z_candidates": 0,
+            "peeled_z_candidates": 0,
+            "base_score": 0,
+            "best_net_gain": 0,
+            "max_family_card": 0,
+            "deficit_from_choose_two": math.comb(n, 2),
+        }
+
+    qz_set = set(qz)
+    aps: list[list[int]] = []
+    for i in range(len(qz)):
+        aps.append([qz[i]])
+        for j in range(i + 1, len(qz)):
+            d = qz[j] - qz[i]
+            cur = [qz[i], qz[j]]
+            aps.append(list(cur))
+            nxt = qz[j] + d
+            while nxt in qz_set:
+                cur.append(nxt)
+                aps.append(list(cur))
+                nxt += d
+
+    cz_list = sorted(cz_set)
+    z_masks_set: set[int] = set()
+    for ap in aps:
+        base_m = 1 << z
+        for u in ap:
+            base_m |= 1 << (z + u)
+        min_sc = max(0, 3 - len(ap))
+        for cm in range(1 << c_sz):
+            if cm.bit_count() < min_sc:
+                continue
+            m_val = base_m
+            for b in range(c_sz):
+                if (cm >> b) & 1:
+                    m_val |= 1 << (z + cz_list[b])
+            z_masks_set.add(m_val)
+
+    z_masks = sorted(z_masks_set)
+    raw_m = len(z_masks)
+    if raw_m == 0:
+        return {
+            "n": n,
+            "z": z,
+            "raw_z_candidates": 0,
+            "peeled_z_candidates": 0,
+            "base_score": base_score,
+            "best_net_gain": 0,
+            "max_family_card": base_score,
+            "deficit_from_choose_two": math.comb(n, 2) - base_score,
+        }
+
+    pair_id: dict[tuple[int, int], int] = {}
+    bad_masks: list[int] = [0] * raw_m
+    for idx, m_val in enumerate(z_masks):
+        els = [x - z for x in range(1, n + 1) if x != z and ((m_val >> x) & 1)]
+        bm = 0
+        for a in range(len(els)):
+            u = els[a]
+            for b in range(a + 1, len(els)):
+                v = els[b]
+                if u in cz_set and v in cz_set:
+                    continue
+                if u + v == 0 or 2 * u == v or 2 * v == u:
+                    continue
+                pr = (u, v)
+                pid = pair_id.get(pr)
+                if pid is None:
+                    pid = len(pair_id)
+                    pair_id[pr] = pid
+                bm |= 1 << pid
+        bad_masks[idx] = bm
+
+    adj: list[int] = [0] * raw_m
+    for i in range(raw_m):
+        mi = z_masks[i]
+        for j in range(i + 1, raw_m):
+            inter = mi & z_masks[j]
+            if inter.bit_count() <= 2 or _is_ap_bitmask(inter):
+                adj[i] |= 1 << j
+                adj[j] |= 1 << i
+
+    alive_mask = (1 << raw_m) - 1
+    changed = True
+    while changed:
+        changed = False
+        rem = alive_mask
+        while rem:
+            lsb = rem & -rem
+            i = lsb.bit_length() - 1
+            rem ^= lsb
+            nbrs = adj[i] & alive_mask
+            union_bp = 0
+            nrem = nbrs
+            while nrem:
+                nlsb = nrem & -nrem
+                j = nlsb.bit_length() - 1
+                nrem ^= nlsb
+                union_bp |= bad_masks[j]
+            if bad_masks[i] & ~union_bp:
+                alive_mask ^= 1 << i
+                changed = True
+
+    kept = [i for i in range(raw_m) if (alive_mask >> i) & 1]
+    m = len(kept)
+    if m == 0:
+        return {
+            "n": n,
+            "z": z,
+            "raw_z_candidates": raw_m,
+            "peeled_z_candidates": 0,
+            "base_score": base_score,
+            "best_net_gain": 0,
+            "max_family_card": base_score,
+            "deficit_from_choose_two": math.comb(n, 2) - base_score,
+        }
+
+    k_adj = [0] * m
+    k_bp = [bad_masks[i] for i in kept]
+    for a in range(m):
+        ma = z_masks[kept[a]]
+        for b in range(a + 1, m):
+            inter = ma & z_masks[kept[b]]
+            if inter.bit_count() <= 2 or _is_ap_bitmask(inter):
+                k_adj[a] |= 1 << b
+                k_adj[b] |= 1 << a
+
+    best_gain = 0
+
+    def _dfs(cand: int, z_cnt: int, kq_mask: int) -> None:
+        nonlocal best_gain
+        kq_cnt = kq_mask.bit_count()
+        gain = z_cnt - kq_cnt
+        if gain > best_gain:
+            best_gain = gain
+        if z_cnt + cand.bit_count() - kq_cnt <= best_gain:
+            return
+
+        rem_c = cand
+        verts: list[int] = []
+        vcols: list[int] = []
+        colors = 0
+        while rem_c:
+            colors += 1
+            avail = rem_c
+            while avail:
+                lsb = avail & -avail
+                v = lsb.bit_length() - 1
+                rem_c ^= lsb
+                avail &= ~(lsb | k_adj[v])
+                verts.append(v)
+                vcols.append(colors)
+        if z_cnt + colors - kq_cnt <= best_gain:
+            return
+
+        for idx in range(len(verts) - 1, -1, -1):
+            if z_cnt + vcols[idx] - kq_cnt <= best_gain:
+                return
+            v = verts[idx]
+            cand &= ~(1 << v)
+            _dfs(cand & k_adj[v], z_cnt + 1, kq_mask | k_bp[v])
+
+    _dfs((1 << m) - 1, 0, 0)
+    max_card = base_score + best_gain
+    return {
+        "n": n,
+        "z": z,
+        "raw_z_candidates": raw_m,
+        "peeled_z_candidates": m,
+        "base_score": base_score,
+        "best_net_gain": best_gain,
+        "max_family_card": max_card,
+        "deficit_from_choose_two": math.comb(n, 2) - max_card,
+    }
+
+
+def audit_erdos272_l5_strict_base_loss_sub17(max_n: int = 12) -> dict:
+    r"""Audit all `base_loss_lb = (c - |D_cand|) + gp <= 2` pairs on `5 <= N <= max_n`.
+
+    In `erdos272_l5_loss_lb_filter`, `zigzag_bonus = 1 if gp == 0 else 0` is applied even
+    when `CZ` is not a connected `-2` zigzag (`c - |D_cand| == 2`), where Lean's
+    `zigzag_chain_of_all_bad` (`|D_wide| + 1 = |CZ|`) does not apply. This audit solves
+    every `base_loss_lb <= 2` survivor exactly via `peel_and_solve_avoider_clique_exact`
+    with zero heuristic bonus, certifying `|G| <= C(N, 2) - 3` across `5 <= N <= max_n`.
+    """
+    if max_n < 5 or max_n > 16:
+        raise ValueError("max_n must be in [5, 16]")
+
+    checked_full = 0
+    non_zigzag_gp0_full = 0
+    total_raw_z = 0
+    total_peeled_z = 0
+    min_deficit = 999
+    deficit_three_full = 0
+    per_n_max_survivor_card: dict[str, int] = {}
+
+    for n in range(5, max_n + 1):
+        best_surv = 0
+        for z in range(1, (n + 2) // 2 + 1):
+            weight = 2 if (2 * z != n + 1) else 1
+            max_d = min(z - 1, n - z) // 2
+            i_list = [x - z for x in range(1, n + 1) if x != z]
+            for c_sz in range(4, min(n - 1, max_d + 2) + 1):
+                for cz_tup in combinations(i_list, c_sz):
+                    cz_set = set(cz_tup)
+                    dcand = sum(
+                        1
+                        for d in range(1, max_d + 1)
+                        if len({-2 * d, -d, d, 2 * d}.intersection(cz_set)) >= 2
+                    )
+                    gp = _good_pairs_count_shifted(cz_tup)
+                    base_loss_lb = (c_sz - dcand) + gp
+                    if base_loss_lb <= 2:
+                        checked_full += weight
+                        if gp == 0 and not _is_connected_neg2_zigzag(cz_set):
+                            non_zigzag_gp0_full += weight
+                        res = peel_and_solve_avoider_clique_exact(n, z, cz_tup)
+                        total_raw_z += res["raw_z_candidates"] * weight
+                        total_peeled_z += res["peeled_z_candidates"] * weight
+                        dfc = res["deficit_from_choose_two"]
+                        if dfc < min_deficit:
+                            min_deficit = dfc
+                        if dfc == 3:
+                            deficit_three_full += weight
+                        if res["max_family_card"] > best_surv:
+                            best_surv = res["max_family_card"]
+        per_n_max_survivor_card[str(n)] = best_surv
+
+    return {
+        "max_n": max_n,
+        "checked_base_loss_le_two_full_pairs": checked_full,
+        "non_zigzag_gp0_pairs_previously_unverified": non_zigzag_gp0_full,
+        "total_raw_z_candidates": total_raw_z,
+        "total_peeled_z_candidates": total_peeled_z,
+        "peeling_compression_ratio": round(total_raw_z / max(1, total_peeled_z), 2),
+        "min_deficit_from_choose_two": min_deficit,
+        "deficit_three_witness_pairs": deficit_three_full,
+        "per_n_max_survivor_card": per_n_max_survivor_card,
+        "all_strictly_below_choose_two_minus_two": min_deficit >= 3,
+    }
+
+
+def verify_erdos272_l7_witnesses_source(lean_text: str) -> dict:
+    r"""Independently parse and verify both `w33Lists` (`N=9, c=4`) and `w75Lists` (`N=13, c=5`) in L7."""
+    specs = (
+        ("q9List", "w33Lists", 9, 5, [3, 6, 8, 9], 33, 4),
+        ("q13List", "w75Lists", 13, 7, [1, 2, 5, 8, 11, 12, 13], 75, 5),
+    )
+    results: dict[str, dict] = {}
+    for q_name, w_name, n, z, exp_q, exp_card, exp_c in specs:
+        qm = re.search(rf"def\s+{q_name}\s*:\s*List\s*\S+\s*:=\s*(\[[0-9,\s]+\])", lean_text)
+        wm = re.search(
+            rf"def\s+{w_name}\s*:\s*List\s*\(List\s*\S+\)\s*:=\s*(\[\s*\[.*?\]\s*\])",
+            lean_text,
+            flags=re.DOTALL,
+        )
+        if qm is None or wm is None:
+            raise ValueError(f"missing {q_name} or {w_name} in L7 source")
+        q_list: list[int] = ast.literal_eval(qm.group(1))
+        w_lists: list[list[int]] = ast.literal_eval(wm.group(1))
+        if q_list != exp_q or len(w_lists) != exp_card:
+            raise ValueError(f"unexpected {q_name}/{w_name} shape")
+        q_set = set(q_list)
+        seen: set[tuple[int, ...]] = set()
+        for row in w_lists:
+            tup = tuple(row)
+            if list(tup) != sorted(set(tup)):
+                raise ValueError(f"subset not strictly sorted: {row}")
+            if not all(1 <= x <= n for x in tup) or z not in tup:
+                raise ValueError(f"subset bounds or z membership failed: {row}")
+            if not _is_nonempty_ap(sorted(q_set.intersection(tup))):
+                raise ValueError(f"Q-intersection AP failed: {row}")
+            seen.add(tup)
+        if len(seen) != exp_card:
+            raise ValueError(f"duplicate rows in {w_name}")
+        sets = [set(r) for r in w_lists]
+        pchecks = 0
+        for i, j in combinations(range(len(sets)), 2):
+            if not _is_nonempty_ap(sorted(sets[i].intersection(sets[j]))):
+                raise ValueError(f"pairwise AP failed at ({i}, {j}) in {w_name}")
+            pchecks += 1
+        comp = sorted(set(range(1, n + 1)) - {z} - q_set)
+        if len(comp) != exp_c:
+            raise ValueError(f"unexpected complement size {len(comp)} != {exp_c}")
+        results[f"n{n}_z{z}"] = {
+            "n": n,
+            "z": z,
+            "c": len(comp),
+            "card_g": len(w_lists),
+            "deficit": math.comb(n, 2) - len(w_lists),
+            "pairwise_ap_checks": pchecks,
+            "relative_avoider_c": [x - z for x in comp],
+            "valid": True,
+        }
+    return results
+
+
 def scan_hardlink_chain(root_dir: Path, max_files: int = 50000) -> dict:
     r"""Bounded hardlink census (`st_nlink > 1`) across a directory tree."""
     total_files = 0
