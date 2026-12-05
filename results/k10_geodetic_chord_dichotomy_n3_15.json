@@ -1,0 +1,124 @@
+{
+  "hi_mismatches": 0,
+  "nodrop_mismatches": 0,
+  "rows": [
+    {
+      "n": 3,
+      "trees": 1,
+      "F_geo": 0,
+      "B_geo": 1,
+      "D2": 0,
+      "NoDrop": 1,
+      "D1only": 0
+    },
+    {
+      "n": 4,
+      "trees": 2,
+      "F_geo": 1,
+      "B_geo": 1,
+      "D2": 0,
+      "NoDrop": 2,
+      "D1only": 0
+    },
+    {
+      "n": 5,
+      "trees": 3,
+      "F_geo": 1,
+      "B_geo": 2,
+      "D2": 0,
+      "NoDrop": 2,
+      "D1only": 1
+    },
+    {
+      "n": 6,
+      "trees": 6,
+      "F_geo": 2,
+      "B_geo": 4,
+      "D2": 0,
+      "NoDrop": 2,
+      "D1only": 4
+    },
+    {
+      "n": 7,
+      "trees": 11,
+      "F_geo": 2,
+      "B_geo": 9,
+      "D2": 0,
+      "NoDrop": 3,
+      "D1only": 8
+    },
+    {
+      "n": 8,
+      "trees": 23,
+      "F_geo": 4,
+      "B_geo": 19,
+      "D2": 1,
+      "NoDrop": 2,
+      "D1only": 20
+    },
+    {
+      "n": 9,
+      "trees": 47,
+      "F_geo": 5,
+      "B_geo": 42,
+      "D2": 3,
+      "NoDrop": 3,
+      "D1only": 41
+    },
+    {
+      "n": 10,
+      "trees": 106,
+      "F_geo": 10,
+      "B_geo": 96,
+      "D2": 16,
+      "NoDrop": 3,
+      "D1only": 87
+    },
+    {
+      "n": 11,
+      "trees": 235,
+      "F_geo": 14,
+      "B_geo": 221,
+      "D2": 55,
+      "NoDrop": 3,
+      "D1only": 177
+    },
+    {
+      "n": 12,
+      "trees": 551,
+      "F_geo": 26,
+      "B_geo": 525,
+      "D2": 189,
+      "NoDrop": 2,
+      "D1only": 360
+    },
+    {
+      "n": 13,
+      "trees": 1301,
+      "F_geo": 42,
+      "B_geo": 1259,
+      "D2": 580,
+      "NoDrop": 5,
+      "D1only": 716
+    },
+    {
+      "n": 14,
+      "trees": 3159,
+      "F_geo": null,
+      "B_geo": null,
+      "D2": 1735,
+      "NoDrop": 2,
+      "D1only": 1422
+    },
+    {
+      "n": 15,
+      "trees": 7741,
+      "F_geo": null,
+      "B_geo": null,
+      "D2": 4952,
+      "NoDrop": 3,
+      "D1only": 2786
+    }
+  ],
+  "sha256": "eb056bdd49d8174559cb020d921a7da411be8c8d9a7ae374abe4938716fb96ee"
+}
