@@ -444,24 +444,24 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 
 ---
 
-### Aday 38 — Gercek Koklu Bagimsizlik Polinomuna Sahip Etiketsiz Agaclar R(n) (IS-KESIF-01, 2026-12-04)
+### Aday 38 — Gercek Koklu Bagimsizlik Polinomuna Sahip Etiketsiz Agaclar R(n) (IS-KESIF-01 / IS-KESIF-01-TREE-ULC-OEIS-CIFT-HAKEM, n = 1..18)
 
 - **Tanim**: n dugumlu etiketsiz agaclar (A000055) arasinda bagimsizlik polinomu I(T; x) yalnizca gercek koklere sahip olan agaclarin sayisi R(n).
-- **Terimler (n = 1..16)**: `1, 1, 1, 1, 2, 3, 4, 7, 14, 27, 45, 87, 173, 339, 691, 1397`
-- **Tumleyeni (gercek koklu olmayanlar, n = 1..16)**: `0, 0, 0, 1, 1, 3, 7, 16, 33, 79, 190, 464, 1128, 2820, 7050, 17923`
-- **OEIS Kontrolu**: Yerel OEIS kopyasi (392.167 dizi, Ocak 2026) ve canli web aramasinda 0 eslesme.
-- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` (AHU kanonik agac uretimi + tam sayi Sturm zinciri, 32.508 agacin tamami) ve `formal/TreeIndepNewtonVsRealRooted.lean`.
+- **Terimler (n = 1..18)**: `1, 1, 1, 1, 2, 3, 4, 7, 14, 27, 45, 87, 173, 339, 691, 1397, 2828, 5845`
+- **Tumleyeni (gercek koklu olmayanlar, n = 1..18)**: `0, 0, 0, 1, 1, 3, 7, 16, 33, 79, 190, 464, 1128, 2820, 7050, 17923, 45801, 118022`
+- **OEIS Kontrolu**: Yerel OEIS kopyasi (392.167 dizi, Ocak 2026) ve canli oeis.org aramasinda 0 eslesme. OEIS gonderimi Carbon ve Neon bagimsiz hakem onayindan sonra acilacaktir.
+- **Cift-Yontem Dogrulama**: (1) `tools/tree_indep_newton_vs_real_rooted_verifier.py` (Otter agirlik-merkezi + tamsayi Sturm zinciri, n=1..16) ve (2) `tools/tree_indep_ulc_n18_independent_referee.py` (Beyer-Hedetniemi seviye dizisi + Jordan cap merkezi/iki-merkezi + Hermite kuadratik formu Newton-Girard / Bareiss basat minorleri + n=1..7 Prufer taramasi, n=1..18, 205.004 agac) + `formal/TreeIndepNewtonVsRealRooted.lean` (Pure-Init Lean 4.36.0).
 
-### Aday 39 — Newton Esitsizliklerini (Ultra-Log-Konkavlik) Saglayan Etiketsiz Agaclar N(n) (IS-KESIF-01, 2026-12-04)
+### Aday 39 — Newton Esitsizliklerini (Ultra-Log-Konkavlik) Saglayan Etiketsiz Agaclar N(n) (IS-KESIF-01 / IS-KESIF-01-TREE-ULC-OEIS-CIFT-HAKEM, n = 1..18)
 
 - **Tanim**: n dugumlu etiketsiz agaclar (A000055) arasinda bagimsizlik polinomu I(T; x) = sum c_k x^k (derece d = alpha(T)) tum 1 <= k <= d - 1 icin k(d - k) c_k^2 >= (k + 1)(d - k + 1) c_{k-1} c_{k+1} Newton esitsizliklerini saglayan agaclarin sayisi N(n).
-- **Terimler (n = 1..16)**: `1, 1, 1, 1, 2, 3, 7, 13, 31, 64, 153, 382, 949, 2350, 5872, 14709`
-- **OEIS Kontrolu**: Yerel OEIS kopyasinda 0 eslesme.
-- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` ve `formal/TreeIndepNewtonVsRealRooted.lean`.
+- **Terimler (n = 1..18)**: `1, 1, 1, 1, 2, 3, 7, 13, 31, 64, 153, 382, 949, 2350, 5872, 14709, 38061, 98499`
+- **OEIS Kontrolu**: Yerel OEIS kopyasi ve canli oeis.org aramasinda 0 eslesme (Carbon + Neon bagimsiz onayi bekleniyor).
+- **Cift-Yontem Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py`, `tools/tree_indep_ulc_n18_independent_referee.py` ve `formal/TreeIndepNewtonVsRealRooted.lean`.
 
-### Aday 40 — Ultra-Log-Konkav Olup Gercek Koklu Olmayan Etiketsiz Agaclar U(n) = N(n) - R(n) (IS-KESIF-01, 2026-12-04)
+### Aday 40 — Ultra-Log-Konkav Olup Gercek Koklu Olmayan Etiketsiz Agaclar U(n) = N(n) - R(n) (IS-KESIF-01 / IS-KESIF-01-TREE-ULC-OEIS-CIFT-HAKEM, n = 1..18)
 
-- **Tanim**: n dugumlu etiketsiz agaclar arasinda bagimsizlik polinomu I(T; x) Newton esitsizliklerini (ultra-log-konkavlik) sagladigi halde karmasik kok iceren agaclarin sayisi U(n) = N(n) - R(n). Ilk sifirdan farkli deger n_min = 7 (U(7) = 3: S_1_1_4, DS_3_2, S_2_2_2).
-- **Terimler (n = 1..16)**: `0, 0, 0, 0, 0, 0, 3, 6, 17, 37, 108, 295, 776, 2011, 5181, 13312`
-- **OEIS Kontrolu**: Yerel OEIS kopyasinda 0 eslesme.
-- **Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py` (kaba kuvvet bagimsiz kume + Sturm + diskriminant) ve `formal/TreeIndepNewtonVsRealRooted.lean` (Lean 4.36.0).
+- **Tanim**: n dugumlu etiketsiz agaclar arasinda bagimsizlik polinomu I(T; x) Newton esitsizliklerini (ultra-log-konkavlik) sagladigi halde karmasik kok iceren agaclarin sayisi U(n) = N(n) - R(n). Ilk sifirdan farkli deger n_min = 7 (U(7) = 3: S_1_1_4, DS_3_2, S_2_2_2; S_2_2_2 turev kubigi pozitif diskriminantli +19656 iken kuartik diskriminanti -643 < 0 olup dogrusal sirali degismeli halkalarda parcalanamamasi Lean 4 ile kanitlanmistir).
+- **Terimler (n = 1..18)**: `0, 0, 0, 0, 0, 0, 3, 6, 17, 37, 108, 295, 776, 2011, 5181, 13312, 35233, 92654`
+- **OEIS Kontrolu**: Yerel OEIS kopyasi ve canli oeis.org aramasinda 0 eslesme (Carbon + Neon bagimsiz onayi bekleniyor).
+- **Cift-Yontem Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py`, `tools/tree_indep_ulc_n18_independent_referee.py` ve `formal/TreeIndepNewtonVsRealRooted.lean` (Lean 4.36.0).
