@@ -1,0 +1,22 @@
+%I A000000
+%S A000000 1,2,13,134,1882,33453,719927,18201170,528814642,17360851711,
+%T A000000 635481217644,25656827832808,1132401875694731,54232074219086103,
+%U A000000 2800427694532533037,155078596872501836725,9166458947287685365446
+%N A000000 Number of cut-connected (straddle-complete) bases in the transversal matroid of all nonempty subintervals [a, d] of {1..n}.
+%C A000000 Let T_n be the transversal matroid of rank n on the ground set I_n of all n*(n+1)/2 nonempty subintervals [a, d] (1 <= a <= d <= n), where a size-n subset B subseteq I_n is a basis if and only if its intervals admit a system of distinct representatives covering {1..n} (equivalently, by Hall's marriage theorem and contiguous tightness reduction, |{J in B : J subseteq [u, v]}| <= v - u + 1 for every 1 <= u <= v <= n).
+%C A000000 A basis B of T_n is cut-connected (straddle-complete) if for every cut k in {1, ..., n-1} there exists at least one interval [a, d] in B with a <= k < d.
+%C A000000 By the Unstraddled-Cut Direct-Sum Split Theorem, an unstraddled cut k in a basis B forces B to split uniquely into a basis of T_k on {1..k} and a basis of T_{n-k} shifted to {k+1..n}. Therefore the sequence B(n) of total bases of T_n (1, 1, 3, 18, 171, 2262, 38575, 806760, ... for n >= 0) is the INVERT transform of a(n): 1 + Sum_{n>=1} B(n)*x^n = 1 / (1 - Sum_{n>=1} a(n)*x^n).
+%C A000000 Under monotone right-endpoint arrival counts, the Catalan C_{r+1} Hall-slack profiles after sweeping {1..r} collapse losslessly to a 2^r-state Prefix-Minimum Slack-Envelope Automaton, enabling exact computation through n = 22.
+%H A000000 Alp Albayrak, <a href="/A000000/b000000.txt">Table of n, a(n) for n = 1..22</a>
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/slack_envelope_ps_bfile.c">Bit-parallel C11/OpenMP 2^r slack-envelope solver and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 James Oxley, Matroid Theory, 2nd ed., Oxford University Press, 2011.
+%F A000000 a(n) = B(n) - Sum_{k=1..n-1} a(k)*B(n-k), where B(0) = 1 and B(n) is the total number of bases of the interval transversal matroid T_n.
+%e A000000 For n = 1, the unique basis {[1,1]} vacuously straddles all 0 cuts, so a(1) = 1.
+%e A000000 For n = 2, the 3 bases of {[1,1], [1,2], [2,2]} are {[1,1],[2,2]}, {[1,1],[1,2]}, and {[1,2],[2,2]}. The last two contain [1,2] straddling cut k = 1, so a(2) = 2.
+%e A000000 For n = 3, of the B(3) = 18 bases of T_3, 5 have an unstraddled cut (1*B(2) + 2*B(1) + ... via B(3) - a(1)*B(2) - a(2)*B(1) = 18 - 3 - 2 = 13), leaving a(3) = 13 cut-connected bases.
+%o A000000 (Python) # See tools/carbon_OEIS_41517_CB191B_ps_verify.py in GitHub link for 2^r slack-envelope DP.
+%o A000000 (C) /* See tools/slack_envelope_ps_bfile.c in GitHub link for bit-parallel C11/OpenMP solver up to n = 22. */
+%Y A000000 Cf. A000108, A045623.
+%K A000000 nonn,hard
+%O A000000 1,2
+%A A000000 _Alp Albayrak_, Dec 05 2026
