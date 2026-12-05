@@ -1,0 +1,922 @@
+{
+  "paket_kodu": "STRAT-44CFA9A8F5",
+  "eylem_id": "EYLEM-81526",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "butce_kalemi": "MATEMATIK_REKOR",
+  "repo": "github/alplab-vendi-ast-synth",
+  "single_run": true,
+  "timeouts": 0,
+  "command": "/usr/bin/python3 -m pytest tests/ --continue-on-collection-errors -v --tb=short --durations=25",
+  "pytest_returncode": 1,
+  "pytest_summary_line": "======== 5 failed, 637 passed, 4 skipped, 3 errors in 248.78s (0:04:08) ========",
+  "start_utc": "2026-12-05T03:42:06Z",
+  "end_utc": "2026-12-05T03:46:22Z",
+  "duration_sec": 255.61,
+  "hardware": {
+    "vcpu": 8,
+    "ram_gib": 50.99,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "pytest": "pytest 8.4.2"
+  },
+  "total_test_files": 81,
+  "file_status_counts": {
+    "PASS": 74,
+    "FAIL": 4,
+    "ERROR": 3,
+    "EMPTY": 0
+  },
+  "case_totals": {
+    "passed": 637,
+    "failed": 5,
+    "errors": 3,
+    "skipped": 4
+  },
+  "scope_split": {
+    "strat8a_and_lpt74": {
+      "files": [
+        {
+          "file": "tests/test_flow_shotspec_strat_8a19771ccf_vitrin.py",
+          "status": "PASS",
+          "passed": 2,
+          "failed": 0,
+          "error": 0,
+          "skipped": 1,
+          "xfailed": 0,
+          "xpassed": 0,
+          "collection_error": false
+        },
+        {
+          "file": "tests/test_lpt_ast_chunked_verifier_v74.py",
+          "status": "FAIL",
+          "passed": 6,
+          "failed": 1,
+          "error": 0,
+          "skipped": 0,
+          "xfailed": 0,
+          "xpassed": 0,
+          "collection_error": false
+        },
+        {
+          "file": "tests/test_strat_8a19771ccf.py",
+          "status": "PASS",
+          "passed": 6,
+          "failed": 0,
+          "error": 0,
+          "skipped": 3,
+          "xfailed": 0,
+          "xpassed": 0,
+          "collection_error": false
+        }
+      ],
+      "pass_files": 2,
+      "fail_files": 1,
+      "error_files": 0,
+      "passed_cases": 14,
+      "failed_cases": 1,
+      "error_cases": 0,
+      "skipped_cases": 4
+    },
+    "outside_strat8a_and_lpt74": {
+      "files_count": 78,
+      "pass_files": 72,
+      "fail_files": 3,
+      "error_files": 3,
+      "passed_cases": 623,
+      "failed_cases": 4,
+      "error_cases": 3,
+      "skipped_cases": 0
+    }
+  },
+  "problem_files": [
+    {
+      "file": "tests/test_k4_box4_conesplit_benders_and_patch_v710.py",
+      "status": "FAIL",
+      "passed": 4,
+      "failed": 2,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    {
+      "file": "tests/test_lpt_ast_chunked_verifier_v74.py",
+      "status": "FAIL",
+      "passed": 6,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    {
+      "file": "tests/test_modal_vendi_serverless_sat_ast_offloader.py",
+      "status": "FAIL",
+      "passed": 9,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    {
+      "file": "tests/test_proofgate_g69_cli_router.py",
+      "status": "ERROR",
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    },
+    {
+      "file": "tests/test_proofgate_g70_cli_router.py",
+      "status": "ERROR",
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    },
+    {
+      "file": "tests/test_v630_g70_eg_residue_lev_dissent_sarif_router.py",
+      "status": "FAIL",
+      "passed": 3,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    {
+      "file": "tests/test_vendi_triad_3simplex_v3v4_hypergraph_pruner.py",
+      "status": "ERROR",
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    }
+  ],
+  "log_file": "strat44cfa9a8f5_full_pytest.log",
+  "log_bytes": 99609,
+  "log_lines": 744,
+  "log_sha256": "5a1c379a92b3f5f6c4a5983711c9cb52ab916f93ba4220bab7ccce64d3ce6328",
+  "per_file": {
+    "test_alplab_vendi_ast_synth_g69_cli_fastapi.py": {
+      "passed": 17,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_aws_oss_nov30_v32_bridge.py": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_bayes_whittle_router.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_bdtc_iai_qvs_extraction_gym.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_bragg_chebyshev_tmm_vendi_gate.py": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_cift01_vendi_egraph_oqp35_e21_suite.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_cift01_vendi_egraph_pruner.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_conj_alpess_sf01_sunflower_vcg_merkle_64f3b8.py": {
+      "passed": 3,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_eqsat_shifted_centroid_kdpp_operator.py": {
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_evomem_vas_eqsat_v32.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_extraction_gym_rust_pr_kit_v2.py": {
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_extraction_gym_rust_qvs_pr_kit.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_extraction_gym_v680_csr_qvs_verifier.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_eylem12641_link4_unfold_pct25_traversal_guard.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_fc_scoped_cone_erdos21_v19_vendi_gate_v2.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_fc_upstream_ast_parity_vendi_gate.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_fc_upstream_ast_parity_vendi_gate_v2.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_fc_vendi_ast_pr_radar.py": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_flex_d3c51a_route_v2_and_link4_router_e2e.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_flex_d3c51a_sibling_workers_double_encoding_guard.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_flow_shotspec_strat_8a19771ccf_vitrin.py": {
+      "passed": 2,
+      "failed": 0,
+      "error": 0,
+      "skipped": 1,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_hapbo_lexgate_ast_operator.py": {
+      "passed": 12,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_hardened_canonical_vendi_ast.py": {
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_headless_agy_smoke_guard.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_is_gundem_03_kural5_dec1_calibration.py": {
+      "passed": 16,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_box4_conesplit_benders_and_patch_v710.py": {
+      "passed": 4,
+      "failed": 2,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_erdos97_vendi_radial_support_synth.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_exec_receipt_judge_iai_vendi.py": {
+      "passed": 11,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_exgym_v70_csr_condvendi_ebh_vitrin.py": {
+      "passed": 15,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_g77_v2_openalex_ast_vitrin.py": {
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_lean_iai_axiom_vendi_deflator.py": {
+      "passed": 9,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_rover9_monotone_conesplit_iai_v700.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_rover9_positive_head_conesplit_v710.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_vendi_dissent_kappa_calibrator.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_k4_vendi_levi_excess_hypergraph_pruner.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_kimi_92a83cae01_trimodule_manifest.py": {
+      "passed": 1,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_konu12_ihara_hashimoto_bipartite_sybil_vdt.py": {
+      "passed": 12,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_konu12_zerotrust_conenull_cert_v1.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_konu4_mobius_fts_g83v20.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_konu4_vendi_csp3_receipt_ast_synthesizer.py": {
+      "passed": 4,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_konu4_vendi_webcrypto_merkle_ed25519_dag.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_lake_lean4export_olean_ci_chain_v51.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_live_slice_schur_qvs_k4_cone_v36.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_lpt_ast_chunked_verifier_v74.py": {
+      "passed": 6,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_masar_vendi_ast_merger_v70.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_mobius_4d_coldchain_alpess_splicer.py": {
+      "passed": 14,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_modal_drat_cube_certifier.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_modal_magma_sat_vendi_scanner.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_modal_parallel_sat_counterexample_runner.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_modal_vendi_serverless_sat_ast_offloader.py": {
+      "passed": 9,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_monge_wqs_circular_arc_parametric_flow_v31.py": {
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_odessy_narcissus_conjunctive_ast_vitrin.py": {
+      "passed": 18,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_ohsf_ebh_prsa_kiba_v2_audit_v69.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_openalex_5pair_ast_transfer_vitrin.py": {
+      "passed": 15,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_proofgate_g69_cli_router.py": {
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    },
+    "test_proofgate_g70_cli_router.py": {
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    },
+    "test_proofgate_live_tvg_v622_conformal_router.py": {
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_rcam6_lean436_countermodel_metrics.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_regime_charted_mobius_v13.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_renyi_vendi_alpha_ast_splicer.py": {
+      "passed": 9,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_rfc9162_echelon_sackin_multiproof_v2.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_rover_k4_shared_bus_and_or_cut_v35.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_schur_conditional_kdpp_ast_operator.py": {
+      "passed": 22,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_shiftscreen_ohsf_bn_ebh_vendi_v20.py": {
+      "passed": 11,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_shiftscreen_ohsf_delayed_ebh_odessy_v68.py": {
+      "passed": 10,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_shiftscreen_rnht_censored_epbh_vendi_v30.py": {
+      "passed": 14,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_statclaim_trueloovas_eqsat_v34.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_strat_8a19771ccf.py": {
+      "passed": 6,
+      "failed": 0,
+      "error": 0,
+      "skipped": 3,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_strat_cffb6ab18b_evidence_gate.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_trystar_iai_vendi_synth_v33.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_v630_g70_eg_residue_lev_dissent_sarif_router.py": {
+      "passed": 3,
+      "failed": 1,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_v631_g70_scoped_charlex_eg_vendi_sarif.py": {
+      "passed": 9,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_v670_pr48_qvs_beam_orphan_gc.py": {
+      "passed": 11,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_v690_shiftscreen_splitpool_strictsel_odessy_hardened.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_v740_centered_residual_vs2_ast_operator.py": {
+      "passed": 13,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_vendi_ast_forge_evo50.py": {
+      "passed": 9,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_vendi_egraph_entropy_pruner.py": {
+      "passed": 5,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_vendi_mobius_egraph_splice.py": {
+      "passed": 18,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_vendi_modal_pysat_drat_counterexample_sharder.py": {
+      "passed": 7,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    },
+    "test_vendi_triad_3simplex_v3v4_hypergraph_pruner.py": {
+      "passed": 0,
+      "failed": 0,
+      "error": 1,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": true
+    },
+    "test_webcrypto_ed25519_merkle_v71.py": {
+      "passed": 8,
+      "failed": 0,
+      "error": 0,
+      "skipped": 0,
+      "xfailed": 0,
+      "xpassed": 0,
+      "collection_error": false
+    }
+  },
+  "maliyet_usd": 0.0,
+  "source_repo_commit": "7afff7b",
+  "colab_oturum": {
+    "session": "strat44cfa9a8f5_81tests",
+    "shape": "Google Colab Pro/Ultra High-RAM CPU (--high-mem, 8 vCPU, 50.99 GiB RAM)",
+    "cu_before": 1759.69,
+    "cu_after": 1759.68,
+    "cu_used": 0.01,
+    "session_terminated": true,
+    "host_heavy_run": false
+  },
+  "artifacts": {
+    "log_path": "docs/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.log",
+    "json_path": "data/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.json",
+    "md_path": "docs/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.md"
+  }
+}
