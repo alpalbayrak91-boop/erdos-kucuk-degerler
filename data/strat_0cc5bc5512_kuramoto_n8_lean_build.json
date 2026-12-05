@@ -1,0 +1,29 @@
+{
+  "paket_kodu": "STRAT-0CC5BC5512",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "tarih_utc": "2026-12-05T02:23:00Z",
+  "maliyet_usd": 0.0,
+  "hedef_dosya": "formal/KuramotoCirculantN8Anomaly.lean",
+  "depo_kopyasi": "github/erdos-kucuk-degerler/formal/KuramotoCirculantN8Anomaly.lean",
+  "bayt_boyutu": 5152,
+  "satir_sayisi": 115,
+  "beklenen_sha256": "de7d2bc222bfa2441668273ffa8aaac64336699df3be7c17a6b190724ad2d25e",
+  "hesaplanan_sha256": "de7d2bc222bfa2441668273ffa8aaac64336699df3be7c17a6b190724ad2d25e",
+  "sha256_eslesme": true,
+  "derleyici_araci": "hub_sandbox_lean",
+  "job_id": "strat_0cc5bc5512_kuramoto_n8_r3",
+  "exit_code": 0,
+  "stderr": "",
+  "hata_listesi": [],
+  "uyari_listesi": [],
+  "truncated": false,
+  "timed_out": false,
+  "stdout": "'KuramotoN8.n8_single_jump_fails' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KuramotoN8.n8_two_jumps_succeeds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'KuramotoN8.n8_two_jumps_margin_ge_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "aksiyomlar": {
+    "KuramotoN8.n8_single_jump_fails": ["propext", "Classical.choice", "Quot.sound"],
+    "KuramotoN8.n8_two_jumps_succeeds": ["propext", "Classical.choice", "Quot.sound"],
+    "KuramotoN8.n8_two_jumps_margin_ge_2": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "ispat_yontemi_notu": "Dosyadaki 6 teoremin tamami (n8_d2_q1_not_unstable, n8_d3_q2_zero_jacobian, n8_d4_q2_not_unstable, n8_single_jump_fails, n8_two_jumps_succeeds, n8_two_jumps_margin_ge_2) sonlu Z[sqrt 2] tam sayi aritmetigi uzerinde yalniz decide taktigi ile dogrulanmistir. Baslik yorumu satir 7'de anilan nonPos_of_cert lemmasi bu dosyada degil, ayri formal/KuramotoCirculantN8SoundnessBridge.lean dosyasinda yer almaktadir."
+}
