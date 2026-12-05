@@ -1,0 +1,66 @@
+{
+  "package_id": "EYLEM-50092-12012150",
+  "source_action_id": 50092,
+  "task_id": "IS-ERDOS-OEIS-02",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "hortazork",
+  "date_utc": "2026-12-05",
+  "cost_usd": "0.0000 USD",
+  "github_reconciliation": {
+    "google-deepmind/formal-conjectures": {
+      "issue_810": "Erdos Problem 585 (open, PR #6774) -- NOT Erdos #810",
+      "pr_1158": "fix erdos_306.variant.integer_three_primes (merged) -- NOT Erdos #1158",
+      "pr_1201": "Add padic Littlewood conjecture (merged) -- NOT Erdos #1201",
+      "erdos_810_file": "FormalConjectures/ErdosProblems/810.lean (merged via PR #4090, sha 51b1ff68b3e22a75f62ca30efb821d3f0e5eaa0d)",
+      "erdos_1158_file": "FormalConjectures/ErdosProblems/1158.lean (main, sha 1920aaeb8863602e3249d4451191a4663c3b4e8b)",
+      "erdos_1201_file": "FormalConjectures/ErdosProblems/1201.lean (merged via PR #4095, sha 9d752705a84be4aee47b466861bb68b2de35b29b)"
+    },
+    "alpalbayrak91-boop/erdos-kucuk-degerler": {
+      "open_issues_810_1158_1201": "none (repo has 3 open draft PRs: #3, #12, #32)",
+      "main_ci_status": "success (ProofGate Portfolio CI run 47491018802)",
+      "existing_lean_commit": "527ce2912e7802ac02d36600583b2b3fc8e13354"
+    }
+  },
+  "auditor_findings_remediated": [
+    {
+      "problem": 810,
+      "gap": "t01..t03 did not verify simple-graph endpoints (u < v < n), edge uniqueness, or color bounds (c < n); t05 only checked n=5.",
+      "fix": "Added t16_erdos810_witnesses_simple_and_color_bounded (rfl) and universal structural-induction theorems t17_erdos810_odd_conflict_clique_exceeds_n and t18_erdos810_even_conflict_clique_exceeds_n (all n >= 5, 0 axioms)."
+    },
+    {
+      "problem": 1158,
+      "gap": "t08 proved only lower bound ex_3(6, K_3(2)) >= 16 without matching upper bound ex_3(6, K_3(2)) <= 16.",
+      "fix": "Added t19_erdos1158_ex3_n6_upper_bound_no_3_hitting_set proving via structural Bool vectors that none of C(20,3)=1140 3-triple subsets covers all 15 octahedra (0 axioms)."
+    },
+    {
+      "problem": 1201,
+      "gap": "t10 checked length=47 and per-tuple validity but omitted domain coverage [2..48]; isSmallPrime was a hardcoded table.",
+      "fix": "Added t20_erdos1201_prime_table_sound (executable trial division) and t21_erdos1201_k1_below_49_domain_complete (exact equality with [2..48], 0 axioms)."
+    }
+  ],
+  "lean_verification": {
+    "file": "formal/ErdosGroup02Remaining810_1158_1201ZeroChoice.lean",
+    "toolchain": "Lean 4.36.0 (hub_sandbox_lean, job_id=eylem_50092_g02_v4)",
+    "exit_code": 0,
+    "stderr": "",
+    "theorems_total": 22,
+    "theorems_zero_axioms": 22,
+    "universal_theorems": [
+      "lt_of_diff",
+      "t17_erdos810_odd_conflict_clique_exceeds_n",
+      "t18_erdos810_even_conflict_clique_exceeds_n"
+    ],
+    "finite_rfl_theorems": 19,
+    "axioms_artifact": "artifacts/erdos_oeis_02/print_axioms_erdos_810_1158_1201.txt"
+  },
+  "python_verification": {
+    "job_id": "eylem_50092_py_verify",
+    "exit_code": 0,
+    "e810_witnesses_simple_and_rainbow": true,
+    "e810_n_5_to_100_clique_gt_n": true,
+    "e1158_triples_checked_c20_3": 1140,
+    "e1158_exact_ex3_6_K32": 16,
+    "e1201_primes_verified": 15,
+    "e1201_domain_2_to_48_len": 47
+  }
+}
