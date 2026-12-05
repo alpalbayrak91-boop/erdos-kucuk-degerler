@@ -1,0 +1,139 @@
+{
+  "paket_kodu": "STRAT-042AB1635D",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hedef_konu": "KONU-3-LEAN4-META-DENETIM",
+  "hesap": "gugilokan7@gmail.com",
+  "timestamp_utc": "2026-12-05T17:38:00+00:00",
+  "maliyet_usd": 0.0,
+  "upstream_source": {
+    "note": "leanprover/lean4checker was merged into leanprover/lean4 PR #11887 (v4.28.0+) as built-in `leanchecker` and archived on 2026-03-25.",
+    "release_url": "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst",
+    "tarball_sha256_verified": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "extracted_leanchecker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "installed_toolchain_leanchecker_path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+    "installed_toolchain_leanchecker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "binary_exact_match": true
+  },
+  "path_installation": {
+    "installed_path": "/usr/local/bin/lean4checker",
+    "wrapper_sha256": "66a703ff970a949de5b43ae03554a3c162fa23e4fda0575cb44ba917a56df566",
+    "version_command": "lean4checker --version",
+    "version_stdout": "lean4checker (built-in Lean 4 leanchecker; Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); sha256=2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798)"
+  },
+  "replayed_modules": [
+    {
+      "module": "Lean4MetaAudit",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 10.591,
+      "stdout": "replaying Lean4MetaAudit",
+      "stderr": ""
+    },
+    {
+      "module": "Lean4MetaAuditCleanSample",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 7.608,
+      "stdout": "replaying Lean4MetaAuditCleanSample",
+      "stderr": ""
+    },
+    {
+      "module": "Lean4MetaAuditTests",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 8.114,
+      "stdout": "replaying Lean4MetaAuditTests",
+      "stderr": ""
+    },
+    {
+      "module": "Lean4MetaAuditPureInitSample",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "replaying Lean4MetaAuditPureInitSample",
+      "stderr": ""
+    },
+    {
+      "module": "MetricDimensionSingleChordDichotomy",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 6.573,
+      "stdout": "replaying MetricDimensionSingleChordDichotomy",
+      "stderr": ""
+    },
+    {
+      "module": "Konu10MetricDimBraessUniversal",
+      "mode": "imports (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 13.927,
+      "stdout": "replaying Konu10MetricDimBraessUniversal",
+      "stderr": ""
+    },
+    {
+      "module": "Lean4MetaAuditPreludeSample",
+      "mode": "fresh (lean4checker --fresh -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_s": 1.0,
+      "stdout": "replaying Lean4MetaAuditPreludeSample with --fresh",
+      "stderr": ""
+    },
+    {
+      "module": "MetricDimensionSingleChordDichotomy",
+      "mode": "fresh (lean4checker --fresh -v, nice -n 19, 90s cap under load ~40)",
+      "status": "FAIL",
+      "returncode": 124,
+      "elapsed_s": 90.397,
+      "stdout": "",
+      "stderr": "TIMEOUT after 90s (single-threaded full Init replay under host load average ~40)"
+    },
+    {
+      "module": "NonExistentK3Module",
+      "mode": "fresh negative control (lean4checker --fresh)",
+      "status": "FAIL",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "uncaught exception: Could not find any oleans for: NonExistentK3Module"
+    }
+  ],
+  "meta_audit_gate_runs": [
+    {
+      "command": "LEAN_PATH=/tmp/k3_olean_replay_20261205 python3 tools/lean4_meta_audit_gate.py --target formal/Lean4MetaAuditCleanSample.lean --lean-bin /home/alp/.elan/bin/lean --lean-path /tmp/k3_olean_replay_20261205 --lean4checker-module Lean4MetaAuditPreludeSample",
+      "lean_exit_code": 0,
+      "gate_exit_code": 0,
+      "passed": true,
+      "lean4checker_available": true,
+      "lean4checker_returncode": 0,
+      "manifest_sha256": "09b3dae6e2b00a2ae0b9d2596320005e36492f2b6f80ff3ac105b8b7c2b663f0",
+      "status": "PASS"
+    },
+    {
+      "command": "LEAN_PATH=/tmp/k3_olean_replay_20261205 python3 tools/lean4_meta_audit_gate.py --target formal/Lean4MetaAuditCleanSample.lean --lean-bin /home/alp/.elan/bin/lean --lean-path /tmp/k3_olean_replay_20261205 --lean4checker-module NonExistentK3Module",
+      "lean_exit_code": 0,
+      "gate_exit_code": 2,
+      "passed": false,
+      "lean4checker_available": true,
+      "lean4checker_returncode": 1,
+      "lean4checker_stderr": "uncaught exception: Could not find any oleans for: NonExistentK3Module",
+      "manifest_sha256": "4c51e414d93c680600e2a3ea2d4e0899c5be1ba3a02b2bed3fd5587c4717a017",
+      "status": "FAIL (expected negative control)"
+    }
+  ],
+  "unit_tests": {
+    "command": "python3 -m unittest -v tests/test_lean4checker_k3_replay_verifier.py tests/test_lean4_meta_audit_gate.py",
+    "ran": 18,
+    "status": "OK",
+    "elapsed_s": 6.856
+  },
+  "deliverables_sha256": {
+    "formal/Lean4MetaAuditPreludeSample.lean": "a2f7ad2b1d701bc0d5a1ae54b379a461f05f64782fad0f31754d54019d513757",
+    "formal/Lean4MetaAuditPureInitSample.lean": "ab1f736ca851a2aa30cf4c688d3c78e6196e21b3f5ac4d34044755cadc7ca88d",
+    "tools/lean4checker_k3_replay_verifier.py": "fe1823e2c2d7be88a31b3d3606f3bedd0ec9b1ff72d92b41e449ceaa316695c2",
+    "tests/test_lean4checker_k3_replay_verifier.py": "2eb748daf09cb6c5c7ec678dbb7c5cafc73d924a4f82ae026ee59b77a411b90d"
+  }
+}
