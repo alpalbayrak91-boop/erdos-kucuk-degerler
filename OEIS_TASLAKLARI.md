@@ -493,3 +493,62 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %O A000000 19,1
 %A A000000 Alp Albayrak, Dec 05 2026
 ```
+
+---
+
+## KONU-4 — Aralik Enine Matroidi Zarf Otomatlari IKILI_ONAYLI Adaylari ve n = 1..22 b-file Paketi (5 Aralik 2026)
+
+Carbon (`hakem_id=177, 178`, `fsporkulubu9`) ve Neon (`hakem_id=114` `veira8897`, `hakem_id=113` `alchengtang7`) COI=0 ikili kor hakem onayiyla `IKILI_ONAYLI` ve `YAYINA_ACIK` durumuna gecen iki dizi, `OP-K4-SLACK-ENVELOPE-AUTOMATON-V1` C11/OpenMP bit-paralel cozucusu (`tools/slack_envelope_ps_bfile.c`) ve cift 64-bit asal CRT (`MOD1 = 2^64 - 59`, `MOD2 = 2^64 - 83`) capraz dogrulamasi ile `n = 1..22` araligina uzatilmis ve standart OEIS b-file taslaklari uretilmistir (`adaylar/oeis_41517_cb191b_interval_matroid/`).
+
+### `OEIS-41517-CB191B-1` (`IKILI_ONAYLI`, `YAYINA_ACIK`): Kesim-Baglantili Tabanlar `P(n)` (`n = 1..22`, b-file: `b_OEIS_41517_CB191B_1.txt`)
+```text
+%I A000000
+%S A000000 1,2,13,134,1882,33453,719927,18201170,528814642,17360851711,
+%T A000000 635481217644,25656827832808,1132401875694731,54232074219086103,
+%U A000000 2800427694532533037,155078596872501836725,9166458947287685365446
+%N A000000 Number of cut-connected (straddle-complete) bases in the transversal matroid of all nonempty subintervals [a, d] of {1..n}.
+%C A000000 Let T_n be the transversal matroid of rank n on the ground set I_n of all n*(n+1)/2 nonempty subintervals [a, d] (1 <= a <= d <= n), where a size-n subset B subseteq I_n is a basis if and only if its intervals admit a system of distinct representatives covering {1..n} (equivalently, by Hall's marriage theorem and contiguous tightness reduction, |{J in B : J subseteq [u, v]}| <= v - u + 1 for every 1 <= u <= v <= n).
+%C A000000 A basis B of T_n is cut-connected (straddle-complete) if for every cut k in {1, ..., n-1} there exists at least one interval [a, d] in B with a <= k < d.
+%C A000000 By the Unstraddled-Cut Direct-Sum Split Theorem, an unstraddled cut k in a basis B forces B to split uniquely into a basis of T_k on {1..k} and a basis of T_{n-k} shifted to {k+1..n}. Therefore the sequence B(n) of total bases of T_n (1, 1, 3, 18, 171, 2262, 38575, 806760, ... for n >= 0) is the INVERT transform of a(n): 1 + Sum_{n>=1} B(n)*x^n = 1 / (1 - Sum_{n>=1} a(n)*x^n).
+%C A000000 Under monotone right-endpoint arrival counts, the Catalan C_{r+1} Hall-slack profiles after sweeping {1..r} collapse losslessly to a 2^r-state Prefix-Minimum Slack-Envelope Automaton, enabling exact computation through n = 22.
+%H A000000 Alp Albayrak, <a href="/A000000/b000000.txt">Table of n, a(n) for n = 1..22</a>
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/slack_envelope_ps_bfile.c">Bit-parallel C11/OpenMP 2^r slack-envelope solver and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 James Oxley, Matroid Theory, 2nd ed., Oxford University Press, 2011.
+%F A000000 a(n) = B(n) - Sum_{k=1..n-1} a(k)*B(n-k), where B(0) = 1 and B(n) is the total number of bases of the interval transversal matroid T_n.
+%e A000000 For n = 1, the unique basis {[1,1]} vacuously straddles all 0 cuts, so a(1) = 1.
+%e A000000 For n = 2, the 3 bases of {[1,1], [1,2], [2,2]} are {[1,1],[2,2]}, {[1,1],[1,2]}, and {[1,2],[2,2]}. The last two contain [1,2] straddling cut k = 1, so a(2) = 2.
+%e A000000 For n = 3, of the B(3) = 18 bases of T_3, 5 have an unstraddled cut (1*B(2) + 2*B(1) + ... via B(3) - a(1)*B(2) - a(2)*B(1) = 18 - 3 - 2 = 13), leaving a(3) = 13 cut-connected bases.
+%o A000000 (Python) # See tools/carbon_OEIS_41517_CB191B_ps_verify.py in GitHub link for 2^r slack-envelope DP.
+%o A000000 (C) /* See tools/slack_envelope_ps_bfile.c in GitHub link for bit-parallel C11/OpenMP solver up to n = 22. */
+%Y A000000 Cf. A000108, A045623.
+%K A000000 nonn,hard
+%O A000000 1,2
+%A A000000 _Alp Albayrak_, Dec 05 2026
+```
+
+### `OEIS-41517-CB191B-2` (`IKILI_ONAYLI`, `YAYINA_ACIK`): Dulmage-Mendelsohn Indirgenemez Tabanlar `S(n)` (`n = 1..22`, b-file: `b_OEIS_41517_CB191B_2.txt`)
+```text
+%I A000000
+%S A000000 1,0,1,9,117,1989,41748,1041384,30055673,984086775,36009042537,
+%T A000000 1455245368738,64339687416513,3087773482108041,159807346479052647,
+%U A000000 8869999981119615369,525479502957814148727,33089853648647050818558
+%N A000000 Number of Dulmage-Mendelsohn irreducible (proper-tight-free) bases in the transversal matroid of all nonempty subintervals [a, d] of {1..n}.
+%C A000000 Let T_n be the transversal matroid of rank n on all n*(n+1)/2 nonempty subintervals [a, d] (1 <= a <= d <= n) of {1..n}. A basis B of T_n is Dulmage-Mendelsohn irreducible (equivalently, its bipartite interval-point incidence graph is elementary / matching-covered with a single strong component in the alternating digraph of any system of distinct representatives) if and only if no nonempty proper subset W subset {1..n} is Hall-tight, i.e., |{J in B : J subseteq W}| < |W| for every nonempty proper subset W of {1..n}.
+%C A000000 By the Contiguous-Component Tightness Reduction Theorem, a basis B of T_n has no nonempty proper tight subset W if and only if it has no nonempty proper tight contiguous subinterval [u, v] (1 <= u <= v <= n, (u, v) != (1, n)). In particular, for n >= 2 no singleton interval [x, x] can belong to B.
+%C A000000 Under right-endpoint sweeping r = 1..n-1, keeping full-prefix slack s_1 = sigma_r(1) separate from the proper-suffix prefix-minimum envelope E_r(u) = min_{2<=x<=u} sigma_r(x) yields an exact Split-Origin Slack-Envelope Automaton whose reachable state count after step r >= 3 is (r + 2)*2^(r - 3) = A045623(r) (specifically 1, 2, 5, 12, 28, 64, 144, 320, ... for r >= 1).
+%C A000000 By Endpoint-Dilation Duality Phi([a, d]) = [a, d + 1], for every k >= 2 the number of spanning circuits (circuits of span [1, k] and size k + 1) of T_k equals a(k + 1), so the total number of circuits of T_n is C(n) = Sum_{k=2..n} (n - k + 1)*a(k + 1).
+%H A000000 Alp Albayrak, <a href="/A000000/b000000.txt">Table of n, a(n) for n = 1..22</a>
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/slack_envelope_ps_bfile.c">Bit-parallel C11/OpenMP A045623 split-origin solver and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 A. L. Dulmage and N. S. Mendelsohn, <a href="https://doi.org/10.4153/CJM-1958-052-0">Coverings of bipartite graphs</a>, Canadian J. Math. 10 (1958), 517-534.
+%H A000000 James Oxley, Matroid Theory, 2nd ed., Oxford University Press, 2011.
+%e A000000 a(1) = 1: for n = 1, {[1,1]} has no nonempty proper subset W of {1}.
+%e A000000 a(2) = 0: for n = 2, the ground set has only one non-singleton interval [1,2], so every 2-element basis contains [1,1] or [2,2], creating a proper tight singleton.
+%e A000000 a(3) = 1: for n = 3, the 3 non-singleton intervals {[1,2], [2,3], [1,3]} form the unique proper-tight-free basis of T_3.
+%e A000000 a(4) = 9: for n = 4, there are 6 non-singleton intervals {[1,2], [2,3], [3,4], [1,3], [2,4], [1,4]}; of the C(6, 4) = 15 size-4 subsets, 6 fail proper-tight-freeness (3 contain {[1,2],[2,3],[1,3]} making [1,3] tight, and 3 contain {[2,3],[3,4],[2,4]} making [2,4] tight), leaving 15 - 6 = 9 irreducible bases.
+%o A000000 (Python) # See tools/carbon_OEIS_41517_CB191B_ps_verify.py in GitHub link for A045623 split-origin DP.
+%o A000000 (C) /* See tools/slack_envelope_ps_bfile.c in GitHub link for bit-parallel C11/OpenMP solver up to n = 22. */
+%Y A000000 Cf. A000108, A045623.
+%K A000000 nonn,hard
+%O A000000 1,4
+%A A000000 _Alp Albayrak_, Dec 05 2026
+```
