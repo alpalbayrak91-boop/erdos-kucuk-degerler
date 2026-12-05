@@ -1,0 +1,795 @@
+{
+  "package": "STRAT-A8CD650E70",
+  "eylem_id": "EYLEM-75063",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "started_utc": "2026-12-05T11:21:57Z",
+  "status": "OK",
+  "execution_backend": "local_sandbox_fallback",
+  "modal_free_tier": {
+    "pool_usd_per_month": 30.0,
+    "safe_cap_usd_per_month": 28.5,
+    "daily_alarm_usd": 0.5,
+    "actual_modal_spent_usd": 0.0,
+    "estimated_cloud_usd": 0.00025578,
+    "estimated_cloud_nano_usd": 255780,
+    "budget_verdict": {
+      "admitted": true,
+      "daily_alarm_triggered": false,
+      "spent_nano_usd": 0,
+      "estimated_nano_usd": 255780,
+      "projected_monthly_nano_usd": 255780,
+      "safe_cap_nano_usd": 28500000000,
+      "pool_nano_usd": 30000000000,
+      "daily_alarm_nano_usd": 500000000,
+      "reason": "ADMITTED_MODAL_FREE_TIER_0_00_USD"
+    },
+    "preflight": {
+      "ready": false,
+      "has_modal_toml": false,
+      "has_env_tokens": false,
+      "modal_sdk_installed": true,
+      "status": "ALP_GEREKLI",
+      "alp_gerekli_note": "Modal 30.00 USD/ay ucretsiz havuz kosumu icin ~/.modal.toml veya MODAL_TOKEN_ID ve MODAL_TOKEN_SECRET tanimlanmasi gerekir."
+    }
+  },
+  "m_ta_4_4_2": {
+    "exact_value": 10,
+    "upper_bound_proved": true,
+    "lower_bound_verified": true,
+    "canonical_witness_descendants_checked": 432,
+    "canonical_witness_size_10": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        0,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        1,
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    "extremal_uniqueness": {
+      "pinned_pair": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "candidate_count_d3": 68,
+      "labeled_size10_count": 48,
+      "all_bruteforce_verified": true,
+      "all_isomorphic_to_ag23_plus_singleton": true,
+      "monomial_orbit_count": 1,
+      "sample_witnesses": [
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            1,
+            0
+          ],
+          [
+            3,
+            3,
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            2,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            2,
+            0,
+            1
+          ],
+          [
+            3,
+            3,
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            2,
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            1,
+            2,
+            0
+          ],
+          [
+            3,
+            2,
+            0,
+            1
+          ]
+        ]
+      ]
+    },
+    "by_d_min": {
+      "1": {
+        "cpsat_size": 4,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_branches": 0,
+        "cpsat_elapsed_sec": 0.02697,
+        "milp_size": 4,
+        "milp_dual_upper_bound": 4.0,
+        "milp_status": "OPTIMAL",
+        "milp_elapsed_sec": 0.00703,
+        "engines_agree": true,
+        "bruteforce_verified": true,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "tight_lrat_unsat_certificate": {
+          "d_min": 1,
+          "optimal_size": 4,
+          "refuted_min_size": 5,
+          "num_vars": 3,
+          "num_clauses": 2,
+          "cnf_file": "data/mta442_unsat_certificates/mta442_d1_ge5.cnf",
+          "lrat_file": "data/mta442_unsat_certificates/mta442_d1_ge5.lrat",
+          "verified": true,
+          "derived_empty_clause": true,
+          "lrat_steps": 1,
+          "total_hint_clauses": 2,
+          "lrat_sha256": "2e9bf73f333fd3624376d1eb676ce8d6240ba39924936c22bc1a522bfb01b8cc",
+          "raw_drat_lines": 2,
+          "cnf_sha256": "8c4d22297abc522af428c78c1839acd90feba18ace9fed21661cd303a3c16110"
+        }
+      },
+      "2": {
+        "cpsat_size": 6,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_branches": 22,
+        "cpsat_elapsed_sec": 0.01995,
+        "milp_size": 6,
+        "milp_dual_upper_bound": 6.0,
+        "milp_status": "OPTIMAL",
+        "milp_elapsed_sec": 0.08644,
+        "engines_agree": true,
+        "bruteforce_verified": true,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            3,
+            2
+          ],
+          [
+            0,
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            0,
+            2,
+            2
+          ],
+          [
+            3,
+            0,
+            3,
+            3
+          ]
+        ],
+        "tight_lrat_unsat_certificate": {
+          "d_min": 2,
+          "optimal_size": 6,
+          "refuted_min_size": 7,
+          "num_vars": 168,
+          "num_clauses": 607,
+          "cnf_file": "data/mta442_unsat_certificates/mta442_d2_ge7.cnf",
+          "lrat_file": "data/mta442_unsat_certificates/mta442_d2_ge7.lrat",
+          "verified": true,
+          "derived_empty_clause": true,
+          "lrat_steps": 271,
+          "total_hint_clauses": 5279,
+          "lrat_sha256": "5d813c61d32ae976d253453067940b7fb0d1320e3e50d46d792c43735b25873e",
+          "raw_drat_lines": 419,
+          "cnf_sha256": "e54eb590872fb9c92033e134f3db5d9245f921e5effc500e54bc73718f4124b7"
+        }
+      },
+      "3": {
+        "cpsat_size": 10,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_branches": 111,
+        "cpsat_elapsed_sec": 0.05908,
+        "milp_size": 10,
+        "milp_dual_upper_bound": 10.0,
+        "milp_status": "OPTIMAL",
+        "milp_elapsed_sec": 0.46744,
+        "engines_agree": true,
+        "bruteforce_verified": true,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            3,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            1
+          ],
+          [
+            3,
+            1,
+            0,
+            2
+          ],
+          [
+            3,
+            3,
+            1,
+            0
+          ]
+        ],
+        "tight_lrat_unsat_certificate": {
+          "d_min": 3,
+          "optimal_size": 10,
+          "refuted_min_size": 11,
+          "num_vars": 680,
+          "num_clauses": 2561,
+          "cnf_file": "data/mta442_unsat_certificates/mta442_d3_ge11.cnf",
+          "lrat_file": "data/mta442_unsat_certificates/mta442_d3_ge11.lrat",
+          "verified": true,
+          "derived_empty_clause": true,
+          "lrat_steps": 1353,
+          "total_hint_clauses": 62029,
+          "lrat_sha256": "9c14738d620ee3c6cfd1b463e769c891d738a6521fa59629744fa2debaf082a6",
+          "raw_drat_lines": 2780,
+          "cnf_sha256": "4f180df18a9b365aca3b5742312ceae33b581405c303ff77f477daa2b2590b35"
+        }
+      },
+      "4": {
+        "cpsat_size": 4,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_branches": 0,
+        "cpsat_elapsed_sec": 0.02268,
+        "milp_size": 4,
+        "milp_dual_upper_bound": 4.0,
+        "milp_status": "OPTIMAL",
+        "milp_elapsed_sec": 0.05608,
+        "engines_agree": true,
+        "bruteforce_verified": true,
+        "witness": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            3,
+            3,
+            3,
+            3
+          ]
+        ],
+        "tight_lrat_unsat_certificate": {
+          "d_min": 4,
+          "optimal_size": 4,
+          "refuted_min_size": 5,
+          "num_vars": 64,
+          "num_clauses": 190,
+          "cnf_file": "data/mta442_unsat_certificates/mta442_d4_ge5.cnf",
+          "lrat_file": "data/mta442_unsat_certificates/mta442_d4_ge5.lrat",
+          "verified": true,
+          "derived_empty_clause": true,
+          "lrat_steps": 47,
+          "total_hint_clauses": 332,
+          "lrat_sha256": "4a7185bba1244ccc94fd5eb03e744ecb71034254f93ef09c881cbcd9f4b86454",
+          "raw_drat_lines": 51,
+          "cnf_sha256": "277773d5ca72119622ef689a8f0daf126602f4818d3074dfe19e1c9705a706ef"
+        }
+      }
+    },
+    "d3_cube_and_conquer_ge11_unsat": {
+      "cube_depth": 3,
+      "num_cubes": 8,
+      "branch_vars_1indexed": [
+        1,
+        2,
+        3
+      ],
+      "partition_complete": true,
+      "all_cubes_cpsat_infeasible": true,
+      "all_cubes_milp_infeasible": true,
+      "all_cubes_lrat_verified": true,
+      "total_pruned_lrat_steps": 2433,
+      "max_cube_cpsat_sec": 0.07005,
+      "max_cube_milp_sec": 0.06195,
+      "bundle_file": "data/mta442_unsat_certificates/mta442_d3_depth3_cubes_ge11.json"
+    }
+  },
+  "universal_closed_form_and_extensions": {
+    "m_ta_4_q_2_closed_form": "q + 6 * floor(q / 3) = OEIS A281899(q) for all q >= 1",
+    "lean4_module": "formal/Mta442ExactBoundAndUniversalClosedForm.lean",
+    "m_ta_n_3_2_n1_to_6": [
+      3,
+      3,
+      3,
+      9,
+      9,
+      9
+    ],
+    "m_ta_n_4_2_n1_to_4": [
+      4,
+      4,
+      4,
+      10
+    ],
+    "m_ta_5_4_2_reed_solomon_lower_bound": {
+      "size": 16,
+      "bruteforce_verified": true,
+      "descendants_checked": 1920,
+      "witness": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          0,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          1,
+          3,
+          2
+        ],
+        [
+          3,
+          1,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          3,
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          0,
+          3,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          2,
+          1,
+          3
+        ]
+      ]
+    }
+  },
+  "total_wall_sec": 8.08027
+}
