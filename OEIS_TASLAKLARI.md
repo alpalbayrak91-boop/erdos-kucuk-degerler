@@ -465,3 +465,31 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 - **Terimler (n = 1..18)**: `0, 0, 0, 0, 0, 0, 3, 6, 17, 37, 108, 295, 776, 2011, 5181, 13312, 35233, 92654`
 - **OEIS Kontrolu**: Yerel OEIS kopyasi ve canli oeis.org aramasinda 0 eslesme (Carbon + Neon bagimsiz onayi bekleniyor).
 - **Cift-Yontem Dogrulama**: `tools/tree_indep_newton_vs_real_rooted_verifier.py`, `tools/tree_indep_ulc_n18_independent_referee.py` ve `formal/TreeIndepNewtonVsRealRooted.lean` (Lean 4.36.0).
+
+### Aday 30 (`Erdős #600`, `r = 18`): `e(n, 18)` (`n = 3..29`)
+```text
+%I A000000
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,106,121,137,154,172,181,199,211,229,242,261,276,292,310,328
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 18 triangles.
+%C A000000 Erdos Problem #600 for r = 18. Equivalently, a(n) = M(n, 18) + 1 where M(n, 18) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 105, 120, 136, 153, 171, 180, 198, 210, 228, 241, 260, 275, 291, 309, 327. For n = 3..19, M(n, 18) = C(n, 2) (K_n). For n = 20..29, extremal complements realize the universal s=1..10 diagonal laws: 10K_2 (n=20, M=180, plateau e(20,18)=e(20,17)=181), 9K_2 + K_3 (n=21, M=198), K_2 + 5K_3 + C_5 (n=22, M=210), 5K_3 + B_8^(10) (n=23, M=228), K_3 + Heawood_14 + B_7^(11) (n=24, M=241), 5K_4 + K_5 (n=25, M=260), K_4 + B_22^(44) (n=26, M=275), 3K_5 + 2K_6 (n=27, M=291), K_5 + 2K_6 + B_11^(29) (n=28, M=309), and 2K_6 + C_17^(49) (n=29, M=327).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 3,1
+%A A000000 Alp Albayrak, Dec 05 2026
+```
+
+### Aday 31 (`Erdős #600`, Köşegen `s = 13`): `e(n, n - 14)` (`n = 19..30`)
+```text
+%I A000000
+%S A000000 95,115,134,156,177,193,209,229,255,281,305,332
+%N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 14 triangles.
+%C A000000 Erdos Problem #600 along the odd diagonal r = n - 14 (complement neighborhood-union threshold s = 13). Equivalently, a(n) = M(n, n - 14) + 1 where M(n, n - 14) = 94, 114, 133, 155, 176, 192, 208, 228, 254, 280, 304, 331. For all n >= 22, the minimum complement edge count with d_0 = 6 (base clique K_7, b = n - 7; with d_0 = 7 crossover at b mod 8 in {1, 2}) satisfies the universal Mod-8 periodic closed form m_H(n, s=13) = (7*n - 7 + Q_8((n - 7) mod 8))/2 where Q_8(0..7) = [0, 7, 16, 19, 12, 7, 8, 5]. At n = 26 (r = 12), n = 27 (r = 13), and n = 28 (r = 14), H_26 = K_7 + B_19^(76) (m_H = 97, M = 228), H_27 = K_7 + B_20^(76) (m_H = 97, M = 254), and H_28 = K_7 + B_21^(77) (m_H = 98, M = 280) beat 3-partite Turan bounds (225, 243, 261) by 3, 11, and 19 edges respectively.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
+%Y A000000 Cf. A400028.
+%K A000000 nonn,more,hard
+%O A000000 19,1
+%A A000000 Alp Albayrak, Dec 05 2026
+```
