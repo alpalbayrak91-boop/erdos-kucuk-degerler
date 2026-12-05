@@ -1,0 +1,26 @@
+# Lean 4.36.0 #print axioms output (hub_sandbox_lean, job_id=eylem_50092_g02_v4)
+# Source: formal/ErdosGroup02Remaining810_1158_1201ZeroChoice.lean
+# Package: EYLEM-50092-12012150 | Topic: KONU-4-ONCU-ARGE-VITRIN | Date: 2026-12-05
+# Exit code: 0 | Stderr: empty | Theorems: 22/22 zero axioms
+'AlpLab.ErdosGroup02Remaining.lt_of_diff' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t01_erdos810_n4_m5_rainbow_valid' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t02_erdos810_n5_m7_rainbow_valid' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t03_erdos810_n6_m11_rainbow_valid' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t04_erdos810_strict_exceeds_exC4' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t05_erdos810_k23_conflict_clique_exceeds_n5' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t06_erdos1158_exC4_n4_five_edges_always_c4' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t07_erdos1158_reiman_prefix_valid' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t08_erdos1158_ex3_n6_lower_bound_16' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t09_erdos1158_ex3_n6_each_single_triple_hits_6_of_15' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t10_erdos1201_no_k1_failure_below_49' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t11_erdos1201_all_15_k1_failures_certified' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t12_erdos1201_all_12_k2_failures_certified' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t13_erdos1201_k1_15_list_projection' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t14_erdos1201_k2_12_list_projection' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t15_erdos1201_first_k1_49_strict_lt_first_k2_350' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t16_erdos810_witnesses_simple_and_color_bounded' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t17_erdos810_odd_conflict_clique_exceeds_n' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t18_erdos810_even_conflict_clique_exceeds_n' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t19_erdos1158_ex3_n6_upper_bound_no_3_hitting_set' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t20_erdos1201_prime_table_sound' does not depend on any axioms
+'AlpLab.ErdosGroup02Remaining.t21_erdos1201_k1_below_49_domain_complete' does not depend on any axioms

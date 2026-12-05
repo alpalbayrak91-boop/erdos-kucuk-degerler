@@ -2,6 +2,10 @@
   AlpLab Formal Verification: IS-ERDOS-OEIS-02 Remaining Problems (#810, #1158, #1201)
   Pure-Init Zero-Axiom (0 propext, 0 Classical.choice, 0 Quot.sound, 0 sorryAx) Soundness
   Target: Lean 4.36.0-nightly (--trust=0 -DwarningAsError=true)
+  Auditor Remediation (EYLEM-50092-12012150):
+    - #810: simple-graph/distinct-edge/color-bound checks + universal n >= 5 conflict-clique bounds
+    - #1158: exhaustive 3-triple upper-bound exclusion (C(20,3)=1140) completing ex_3(6, K_3(2)) = 16
+    - #1201: domain completeness [2..48] for k1PassBelow49 + executable trial-division primality check
   Cost: 0.0000 USD (zero chr(36) compliance)
 -/
 import Init
@@ -11,6 +15,33 @@ namespace AlpLab.ErdosGroup02Remaining
 /-- Pure-Init constructive strict inequality witness without propext or Classical.choice. -/
 theorem lt_of_diff {a b : Nat} (h : (a + 1) + (b - (a + 1)) = b) : a < b :=
   h ▸ Nat.le_add_right (a + 1) (b - (a + 1))
+
+private theorem le_trans_pure {a b c : Nat} (h1 : a ≤ b) (h2 : b ≤ c) : a ≤ c := by
+  induction h2 with
+  | refl => exact h1
+  | step _ ih => exact Nat.le.step ih
+
+private theorem add_le_add_right_pure {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a + c ≤ b + c
+  | 0 => h
+  | c + 1 => Nat.succ_le_succ (add_le_add_right_pure h c)
+
+private theorem add_le_add_left_pure {a b : Nat} (h : a ≤ b) (c : Nat) : c + a ≤ c + b := by
+  induction h with
+  | refl => exact Nat.le.refl
+  | step _ ih => exact Nat.le.step ih
+
+private theorem mul_le_mul_right_pure {a b : Nat} (h : a ≤ b) : ∀ c : Nat, a * c ≤ b * c
+  | 0 => Nat.le.refl
+  | c + 1 =>
+    le_trans_pure (add_le_add_right_pure (mul_le_mul_right_pure h c) a)
+      (add_le_add_left_pure h (b * c))
+
+private theorem le_add_right_pure (a : Nat) : ∀ b : Nat, a ≤ a + b
+  | 0 => Nat.le.refl
+  | b + 1 => Nat.le.step (le_add_right_pure a b)
+
+private theorem succ_le_add_pure (a : Nat) (b : Nat) : a + 2 ≤ a + (b + 2) :=
+  add_le_add_left_pure (add_le_add_right_pure (Nat.zero_le b) 2) a
 
 /- ==========================================================================
    SECTION 1: ERDOS PROBLEM #810 (Rainbow-C4 n-Edge-Colorings)
@@ -68,6 +99,18 @@ def allQuadsRainbow (n : Nat) (edges : List (Nat × Nat × Nat)) : Bool :=
             checkC4Quad edges a b c d
           else true))))
 
+/-- Auditor check: strict simple-graph endpoints (0 <= u < v < n), color < n, and no duplicate edges. -/
+def noDupUndirectedEdges : List (Nat × Nat × Nat) → Bool
+  | [] => true
+  | (u, v, _) :: rest =>
+    !(rest.any (fun (x, y, _) =>
+      (Nat.beq u x && Nat.beq v y) || (Nat.beq u y && Nat.beq v x))) &&
+    noDupUndirectedEdges rest
+
+def validSimpleColoring (n : Nat) (edges : List (Nat × Nat × Nat)) : Bool :=
+  edges.all (fun (u, v, c) => Nat.blt u v && Nat.blt v n && Nat.blt c n) &&
+  noDupUndirectedEdges edges
+
 /-- Explicit n=4, m=5 witness (K4 - e) with rainbow C4 and colors in 0..3. -/
 def erdos810WitnessN4 : List (Nat × Nat × Nat) :=
   [(0, 1, 0), (0, 2, 3), (0, 3, 2), (1, 2, 1), (1, 3, 0)]
@@ -96,6 +139,43 @@ theorem t04_erdos810_strict_exceeds_exC4 :
 
 theorem t05_erdos810_k23_conflict_clique_exceeds_n5 :
     5 < bipConflictClique 5 := lt_of_diff rfl
+
+theorem t16_erdos810_witnesses_simple_and_color_bounded :
+    (validSimpleColoring 4 erdos810WitnessN4 &&
+     validSimpleColoring 5 erdos810WitnessN5 &&
+     validSimpleColoring 6 erdos810WitnessN6) = true := rfl
+
+/-- Universal zero-axiom proof: for every odd n = 2*m + 5 >= 5, balanced conflict-clique (m+2)*(m+3) > n. -/
+theorem t17_erdos810_odd_conflict_clique_exceeds_n :
+    ∀ m : Nat, 2 * m + 5 < (m + 2) * (m + 3)
+  | 0 => Nat.le.refl
+  | m + 1 =>
+    let ih : 2 * m + 6 ≤ (m + 2) * (m + 3) := t17_erdos810_odd_conflict_clique_exceeds_n m
+    let step1 : (2 * m + 6) + 2 ≤ (m + 2) * (m + 3) + 2 := add_le_add_right_pure ih 2
+    let step2 : (m + 2) * (m + 3) ≤ (m + 3) * (m + 3) :=
+      mul_le_mul_right_pure (Nat.le.step Nat.le.refl) (m + 3)
+    let step3 : (m + 2) * (m + 3) + 2 ≤ (m + 3) * (m + 3) + 2 := add_le_add_right_pure step2 2
+    let step4 : (m + 3) * (m + 3) + 2 ≤ (m + 3) * (m + 3) + (m + 3) :=
+      succ_le_add_pure ((m + 3) * (m + 3)) (m + 1)
+    let stepAll : (2 * m + 6) + 2 ≤ (m + 3) * (m + 4) :=
+      le_trans_pure step1 (le_trans_pure step3 step4)
+    stepAll
+
+/-- Universal zero-axiom proof: for every even n = 2*m + 6 >= 6, balanced conflict-clique (m+3)*(m+3) > n. -/
+theorem t18_erdos810_even_conflict_clique_exceeds_n :
+    ∀ m : Nat, 2 * m + 6 < (m + 3) * (m + 3)
+  | 0 => Nat.le.step (Nat.le.step Nat.le.refl)
+  | m + 1 =>
+    let ih : 2 * m + 7 ≤ (m + 3) * (m + 3) := t18_erdos810_even_conflict_clique_exceeds_n m
+    let step1 : (2 * m + 7) + 2 ≤ (m + 3) * (m + 3) + 2 := add_le_add_right_pure ih 2
+    let step2 : (m + 3) * (m + 3) ≤ (m + 4) * (m + 3) :=
+      mul_le_mul_right_pure (Nat.le.step Nat.le.refl) (m + 3)
+    let step3 : (m + 3) * (m + 3) + 2 ≤ (m + 4) * (m + 3) + 2 := add_le_add_right_pure step2 2
+    let step4 : (m + 4) * (m + 3) + 2 ≤ (m + 4) * (m + 3) + (m + 4) :=
+      succ_le_add_pure ((m + 4) * (m + 3)) (m + 2)
+    let stepAll : (2 * m + 7) + 2 ≤ (m + 4) * (m + 4) :=
+      le_trans_pure step1 (le_trans_pure step3 step4)
+    stepAll
 
 /- ==========================================================================
    SECTION 2: ERDOS PROBLEM #1158 (Hypergraph Turan ex_t(n, K_t(r)))
@@ -146,6 +226,38 @@ def singleTripleHitCounts6 : Bool :=
   triplesOf6.all (fun t =>
     Nat.beq ((matchings6.filter (fun m => tripleInOctahedron m t)).length) 6)
 
+/-- Structural 15-element Bool incidence vector of a triple across the 15 octahedra (zero-axiom, no Nat.lor). -/
+def tripleOctVec (t : Nat × Nat × Nat) : List Bool :=
+  matchings6.map (fun m => tripleInOctahedron m t)
+
+def allTripleOctVecs20 : List (List Bool) :=
+  triplesOf6.map tripleOctVec
+
+def orVec : List Bool → List Bool → List Bool
+  | [], _ => []
+  | _, [] => []
+  | a :: as, b :: bs => (a || b) :: orVec as bs
+
+def allTrueVec : List Bool → Bool
+  | [] => true
+  | b :: bs => b && allTrueVec bs
+
+/-- Exhaustive check over all C(20, 3) = 1140 3-triple subsets: none covers all 15 octahedra. -/
+def noTripleCoversWith : List Bool → List (List Bool) → Bool
+  | _, [] => true
+  | v12, v3 :: rest =>
+    !(allTrueVec (orVec v12 v3)) && noTripleCoversWith v12 rest
+
+def noPairPlusOneCovers : List Bool → List (List Bool) → Bool
+  | _, [] => true
+  | v1, v2 :: rest =>
+    noTripleCoversWith (orVec v1 v2) rest && noPairPlusOneCovers v1 rest
+
+def noThreeTriplesHitAll15 : List (List Bool) → Bool
+  | [] => true
+  | v1 :: rest =>
+    noPairPlusOneCovers v1 rest && noThreeTriplesHitAll15 rest
+
 theorem t06_erdos1158_exC4_n4_five_edges_always_c4 :
     k4FiveEdgeSubgraphsAllHaveC4 = true := rfl
 
@@ -158,12 +270,26 @@ theorem t08_erdos1158_ex3_n6_lower_bound_16 :
 theorem t09_erdos1158_ex3_n6_each_single_triple_hits_6_of_15 :
     singleTripleHitCounts6 = true := rfl
 
+theorem t19_erdos1158_ex3_n6_upper_bound_no_3_hitting_set :
+    noThreeTriplesHitAll15 allTripleOctVecs20 = true := rfl
+
 /- ==========================================================================
    SECTION 3: ERDOS PROBLEM #1201 (Greatest Prime Factor of n(n+1) and n(n+1)(n+2))
    ========================================================================== -/
 
 def isSmallPrime (p : Nat) : Bool :=
   [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43].any (fun q => Nat.beq p q)
+
+/-- Executable Pure-Init trial-division primality check (zero axioms). -/
+def noDivisorFrom (n d : Nat) : Nat → Bool
+  | 0 => true
+  | fuel + 1 =>
+    if Nat.blt n (d * d) then true
+    else if Nat.beq (n % d) 0 then false
+    else noDivisorFrom n (d + 1) fuel
+
+def isPrimeTrial (n : Nat) : Bool :=
+  Nat.ble 2 n && noDivisorFrom n 2 n
 
 def prodList (ps : List Nat) : Nat :=
   ps.foldl (· * ·) 1
@@ -253,6 +379,12 @@ theorem t14_erdos1201_k2_12_list_projection :
 theorem t15_erdos1201_first_k1_49_strict_lt_first_k2_350 :
     49 < 350 := lt_of_diff rfl
 
+theorem t20_erdos1201_prime_table_sound :
+    ([2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47].all isPrimeTrial) = true := rfl
+
+theorem t21_erdos1201_k1_below_49_domain_complete :
+    (k1PassBelow49.map (fun (n, _, _, _) => n)) = (List.range 47).map (· + 2) := rfl
+
 end AlpLab.ErdosGroup02Remaining
 
 #print axioms AlpLab.ErdosGroup02Remaining.lt_of_diff
@@ -271,3 +403,9 @@ end AlpLab.ErdosGroup02Remaining
 #print axioms AlpLab.ErdosGroup02Remaining.t13_erdos1201_k1_15_list_projection
 #print axioms AlpLab.ErdosGroup02Remaining.t14_erdos1201_k2_12_list_projection
 #print axioms AlpLab.ErdosGroup02Remaining.t15_erdos1201_first_k1_49_strict_lt_first_k2_350
+#print axioms AlpLab.ErdosGroup02Remaining.t16_erdos810_witnesses_simple_and_color_bounded
+#print axioms AlpLab.ErdosGroup02Remaining.t17_erdos810_odd_conflict_clique_exceeds_n
+#print axioms AlpLab.ErdosGroup02Remaining.t18_erdos810_even_conflict_clique_exceeds_n
+#print axioms AlpLab.ErdosGroup02Remaining.t19_erdos1158_ex3_n6_upper_bound_no_3_hitting_set
+#print axioms AlpLab.ErdosGroup02Remaining.t20_erdos1201_prime_table_sound
+#print axioms AlpLab.ErdosGroup02Remaining.t21_erdos1201_k1_below_49_domain_complete
