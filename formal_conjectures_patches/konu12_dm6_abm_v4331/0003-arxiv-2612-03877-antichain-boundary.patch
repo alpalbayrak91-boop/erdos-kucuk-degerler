@@ -1,0 +1,206 @@
+From 3d83ab254509938353b94b7434cda6275c0411db Mon Sep 17 00:00:00 2001
+From: alpalbayrak91-boop
+ <228809519+alpalbayrak91-boop@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 17:20:13 +0300
+Subject: [PATCH] feat(Arxiv/2612.03877): formalize Boros-Erdos-Turan antichain
+ boundary cover equivalence
+
+---
+ .../Arxiv/2612.03877/AntichainBoundary.lean   | 185 ++++++++++++++++++
+ 1 file changed, 185 insertions(+)
+ create mode 100644 FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean
+
+diff --git a/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean b/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean
+new file mode 100644
+index 00000000..1bdc4059
+--- /dev/null
++++ b/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean
+@@ -0,0 +1,185 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import FormalConjecturesUtil
++
++/-!
++# Monotone Boolean functions with antichain boundary
++
++*Reference:* [arxiv/2612.03877](https://arxiv.org/abs/2612.03877)
++**Monotone Boolean Functions with Antichain Boundary**
++by *Endre Boros, Péter L. Erdős, György Turán*
++
++This module connects the minimal-true / maximal-false boundary of monotone Boolean functions
++on the Boolean hypercube `Fin n → Bool` (and `Finset (Fin n)`) to `Finset.IsAntichain` and
++`CovBy` (`⋖`), proves the cover-edge antichain boundary equivalence, the 2-bit slice
++orthogonality equivalence, and Proposition 7.2 (every dummy-variable extension of a monotone
++Boolean function has antichain boundary), and states the open minimal-boundary ABM extension
++complexity / extremal question.
++-/
++
++@[expose] public section
++
++namespace Arxiv.«2612.03877»
++
++/-- The Boolean hypercube `{0, 1}^n` modeled as `Fin n → Bool` with coordinatewise order. -/
++abbrev Hypercube (n : ℕ) : Type := Fin n → Bool
++
++/-- An `n`-variable Boolean function `f : Hypercube n → Bool` is *antichain boundary monotone*
++(ABM) if it is monotone and its boundary `MonotoneBool.boundary f` is an antichain. -/
++def IsABM {n : ℕ} (f : Hypercube n → Bool) : Prop :=
++  MonotoneBool.IsMonotone f ∧ IsAntichain (· ≤ ·) (MonotoneBool.boundary f)
++
++/-- Cover-edge characterization on `Finset (Fin n)`: for any monotone Boolean valuation
++`f : Finset (Fin n) → Bool`, `(MonotoneBool.boundaryFinset f).IsAntichain (· ≤ ·)` holds if and
++only if no maximal false subset `X` is covered (`X ⋖ Y`) by a minimal true subset `Y`. -/
++@[category API, AMS 5 6]
++theorem finset_boundary_isAntichain_iff_forall_not_covBy {n : ℕ}
++    {f : Finset (Fin n) → Bool} (hf : MonotoneBool.IsMonotone f) :
++    (MonotoneBool.boundaryFinset f).IsAntichain (· ≤ ·) ↔
++      ∀ X ∈ MonotoneBool.maxFalseFinset f, ∀ Y ∈ MonotoneBool.minTrueFinset f, ¬ (X ⋖ Y) :=
++  MonotoneBool.finset_isAntichain_boundaryFinset_iff_forall_not_covBy hf
++
++/-- Cover-edge characterization on `Hypercube n`: a monotone Boolean function `f` is ABM if and
++only if no `x ∈ MonotoneBool.maxFalse f` is covered (`x ⋖ y`) by any `y ∈ MonotoneBool.minTrue f`. -/
++@[category API, AMS 5 6]
++theorem isABM_iff_forall_not_covBy {n : ℕ} {f : Hypercube n → Bool}
++    (hf : MonotoneBool.IsMonotone f) :
++    IsABM f ↔ ∀ x ∈ MonotoneBool.maxFalse f, ∀ y ∈ MonotoneBool.minTrue f, ¬ (x ⋖ y) := by
++  have : WellFoundedLT (Hypercube n) := Finite.to_wellFoundedLT
++  unfold IsABM
++  exact ⟨fun h => (MonotoneBool.isAntichain_boundary_iff_forall_not_covBy hf).mp h.2,
++    fun h => ⟨hf, (MonotoneBool.isAntichain_boundary_iff_forall_not_covBy hf).mpr h⟩⟩
++
++/-- Two-bit slice cross-orthogonality equivalence used in exact `n = 7` ABM enumeration:
++when `dp0 → ¬ g00` and `dm1 → g01`, `(dp0 ∧ g01 ∧ g10) ∧ (dm1 ∧ ¬ g00)` is equivalent to
++`g10 ∧ dp0 ∧ dm1`. -/
++@[category API, AMS 5 6]
++theorem abm_slice_cross01_disjoint_iff (g00 g01 g10 dp0 dm1 : Prop)
++    (h_dp0 : dp0 → ¬ g00) (h_dm1 : dm1 → g01) :
++    ((dp0 ∧ g01 ∧ g10) ∧ (dm1 ∧ ¬ g00)) ↔ (g10 ∧ dp0 ∧ dm1) :=
++  ⟨fun h => ⟨h.1.2.2, h.1.1, h.2.1⟩,
++   fun ⟨hg10, hdp0, hdm1⟩ => ⟨⟨hdp0, h_dm1 hdm1, hg10⟩, ⟨hdm1, h_dp0 hdp0⟩⟩⟩
++
++/-- Dummy-variable extension `g(x_1, …, x_n, x_{n+1}) = f(x_1, …, x_n)` from Proposition 7.2 of
++Boros, Erdős, and Turán. -/
++def dummyExtension {n : ℕ} (f : Hypercube n → Bool) : Hypercube (n + 1) → Bool :=
++  fun x => f (x ∘ Fin.castSucc)
++
++/-- **Proposition 7.2 (Boros, Erdős, and Turán).** For every monotone Boolean function `f` in
++`n` variables, its `(n + 1)`-variable dummy extension `dummyExtension f` is an ABM function. -/
++@[category API, AMS 5 6]
++theorem isABM_dummyExtension {n : ℕ} {f : Hypercube n → Bool}
++    (hf : MonotoneBool.IsMonotone f) : IsABM (dummyExtension f) := by
++  have hmono : MonotoneBool.IsMonotone (dummyExtension f) := by
++    intro x y hxy hfx
++    exact hf (fun i => hxy (Fin.castSucc i)) hfx
++  rw [isABM_iff_forall_not_covBy hmono]
++  intro x hx y hy hcov
++  have hx_max := MonotoneBool.mem_maxFalse_iff.mp hx
++  have hy_min := MonotoneBool.mem_minTrue_iff.mp hy
++  have hx_last : x (Fin.last n) = true := by
++    by_contra hxf
++    have hxf' : x (Fin.last n) = false := Bool.eq_false_iff.mpr hxf
++    let x' : Hypercube (n + 1) := Function.update x (Fin.last n) true
++    have hx_le : x ≤ x' := by
++      intro i
++      by_cases hi : i = Fin.last n
++      · subst hi; simp [x', hxf']
++      · simp [x', hi]
++    have hfx' : dummyExtension f x' = false := by
++      have hproj : x' ∘ Fin.castSucc = x ∘ Fin.castSucc := by
++        ext i; simp [x', Fin.castSucc_ne_last]
++      simpa [dummyExtension, hproj] using hx_max.prop
++    have hxeq : x = x' := hx_max.eq_of_le hfx' hx_le
++    have htrue : x' (Fin.last n) = true := by simp [x']
++    rw [← hxeq, hxf'] at htrue
++    exact Bool.noConfusion htrue
++  have hy_last : y (Fin.last n) = false := by
++    by_contra hyt
++    have hyt' : y (Fin.last n) = true := Bool.eq_true_of_not_eq_false hyt
++    let y' : Hypercube (n + 1) := Function.update y (Fin.last n) false
++    have hy_le : y' ≤ y := by
++      intro i
++      by_cases hi : i = Fin.last n
++      · subst hi; simp [y', hyt']
++      · simp [y', hi]
++    have hfy' : dummyExtension f y' = true := by
++      have hproj : y' ∘ Fin.castSucc = y ∘ Fin.castSucc := by
++        ext i; simp [y', Fin.castSucc_ne_last]
++      simpa [dummyExtension, hproj] using hy_min.prop
++    have hyeq : y' = y := hy_min.eq_of_le hfy' hy_le
++    have hfalse : y' (Fin.last n) = false := by simp [y']
++    rw [hyeq, hyt'] at hfalse
++    exact Bool.noConfusion hfalse
++  have hle_last : x (Fin.last n) ≤ y (Fin.last n) := hcov.le (Fin.last n)
++  rw [hx_last, hy_last] at hle_last
++  exact Bool.noConfusion (le_antisymm hle_last (Bool.false_le true))
++
++/-- Number of monotone Boolean functions on `Hypercube n` (Dedekind numbers `M(n)`). -/
++noncomputable def monotoneBoolCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  (Finset.univ.filter fun f : Hypercube n → Bool => MonotoneBool.IsMonotone f).card
++
++/-- Number of antichain-boundary monotone Boolean functions on `Hypercube n` (`ABM(n)`
++including the two constant functions). -/
++noncomputable def abmBoolCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  (Finset.univ.filter fun f : Hypercube n → Bool => IsABM f).card
++
++/-- **Theorem 5.1 (Boros, Erdős, and Turán).** Asymptotically `log₂ ABM(n) ~ log₂ M(n)` as
++`n → ∞`, i.e., `Real.log (abmBoolCount n) / Real.log (monotoneBoolCount n) → 1`. -/
++@[category research solved, AMS 5 6]
++theorem log_abmBoolCount_asymp_log_monotoneBoolCount :
++    Filter.Tendsto
++      (fun n : ℕ => Real.log (abmBoolCount n : ℝ) / Real.log (monotoneBoolCount n : ℝ))
++      Filter.atTop (nhds 1) := by
++  sorry
++
++/-- Unknown exact count of unlabeled (`S_n`-inequivalent) ABM Boolean functions on `7` variables
++(values for `n = 1, …, 6` are `2, 3, 5, 13, 61, 2540`). -/
++def unlabeledAbmCount_seven.answer : ℕ := sorry
++
++/-- Two Boolean functions on `Hypercube n` are `S_n`-equivalent if one is obtained from the
++other by permuting input coordinates. -/
++def HypercubeIso {n : ℕ} (f g : Hypercube n → Bool) : Prop :=
++  ∃ σ : Fin n ≃ Fin n, ∀ x : Hypercube n, f (x ∘ σ) = g x
++
++/-- Equivalence relation of coordinate permutation on ABM functions of `n` variables. -/
++def abmPermSetoid (n : ℕ) : Setoid {f : Hypercube n → Bool // IsABM f} where
++  r f g := HypercubeIso f.1 g.1
++  iseqv := {
++    refl f := ⟨Equiv.refl _, fun _ => rfl⟩
++    symm := by
++      rintro f g ⟨σ, hσ⟩
++      refine ⟨σ.symm, fun x => ?_⟩
++      simpa [Function.comp_def] using (hσ (x ∘ σ.symm)).symm
++    trans := by
++      rintro f g h ⟨σ, hσ⟩ ⟨τ, hτ⟩
++      refine ⟨σ.trans τ, fun x => ?_⟩
++      rw [← hτ x, ← hσ (x ∘ τ)]
++      rfl
++  }
++
++/-- Open value question: determine the exact number of `S₇`-inequivalent ABM Boolean functions
++in `7` variables (extending `2, 3, 5, 13, 61, 2540` for `n = 1, …, 6`). -/
++@[category research open, question value, AMS 5 6]
++theorem unlabeledAbmCount_seven :
++    Nat.card (Quotient (abmPermSetoid 7)) = unlabeledAbmCount_seven.answer := by
++  sorry
++
++end Arxiv.«2612.03877»
+-- 
+2.39.5
+
