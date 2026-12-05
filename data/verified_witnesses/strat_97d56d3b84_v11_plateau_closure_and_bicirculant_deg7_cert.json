@@ -1,0 +1,71 @@
+{
+  "schema_version": "11.0.0",
+  "package_code": "STRAT-97D56D3B84",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "mahokardas1",
+  "currency": "USD",
+  "spent_usd": 0.0,
+  "shannon_c7_5_v11_2swap_closure_cert": {
+    "status": "EXHAUSTIVE_2SWAP_PLATEAU_CLOSURE_CERTIFIED_AT_367",
+    "base_witness_size": 367,
+    "base_witness_theta_lb": 3.25786597,
+    "base_witness_sha256": "67707473fe4625209a67f4d6ffe0431af3e4b0f7d7e9659fd27fa1db64895013",
+    "target_368_reached": false,
+    "s0_tightness_histogram": {
+      "1": 377,
+      "2": 260,
+      "3": 1515,
+      "4": 3035,
+      "5": 3680,
+      "6": 3907,
+      "7": 2840,
+      "8": 925,
+      "9": 205,
+      "10": 61,
+      "11": 2
+    },
+    "s0_genuine_2for2_moves": 0,
+    "plateau_1for1_states_exhaustive": 243,
+    "hits_1for2_across_all_243_states": 0,
+    "total_2tight_pairs_checked_across_243_states": 57915,
+    "hits_2for3_across_all_243_states": 0,
+    "states_with_genuine_2for2_moves": 242,
+    "total_genuine_2for2_moves_across_243_states": 810,
+    "distinct_new_states_via_2for2_tunnel": 0,
+    "s0_3tight_triples_checked": 1475,
+    "hits_3for4_on_s0_3tight_triples": 0,
+    "conclusion": "The 243-state Polak-Schrijver 367-codeword plateau in C_7^{boxtimes 5} is exhaustively closed under all 1-for-1, 1-for-2, 2-for-2, and 2-for-3 swaps (and S_0 has 0 3-for-4 improvements on 1,475 active 3-tight triples). Breaking 367 -> >=368 on Colab Pro/Ultra requires >=3-word simultaneous CP-SAT LNS balls (B in [40, 80]) or non-Polak-Schrijver algebraic seeds."
+  },
+  "ramsey_r3_10_n40_bicirculant_z20x2_deg7_boundary_cert": {
+    "status": "EXHAUSTIVE_NONEXISTENCE_CERTIFIED_Z20X2_FULL_DEG_7_TO_9",
+    "n": 40,
+    "k": 10,
+    "tf_circulants_on_z20": 106,
+    "deg7_boundary_canonical_graphs_checked": 198923,
+    "deg7_single_block_alpha_ge_10_shortcut": 143380,
+    "deg7_full_40v_exact_i10_certified": 55543,
+    "deg7_r3_10_witnesses_found": 0,
+    "deg7_elapsed_sec": 16.916,
+    "combined_with_v10_deg_8_9_graphs": 292968,
+    "total_z20x2_deg_7_to_9_canonical_graphs_certified": 491891,
+    "total_r3_10_witnesses_found": 0
+  },
+  "ramsey_r3_10_n40_v11_barrier_audit": {
+    "status": "NEAR_WITNESS_BASIN_BARRIER_VERIFIED",
+    "valid_r3_10_witness": false,
+    "v10_best_tf_general_sha256": "b80aa23b1d3601464d1beb42479ef710057eab0dc77a305d563bf817a54d1fb8",
+    "v10_best_tf_general_exact_I10": 19,
+    "v10_best_deg9_valid_sha256": "c52386a57de54cdbd74c463d98d73c4785ccdef53d82dd52d11470bb5e6503c5",
+    "v10_best_deg9_valid_exact_I10": 21,
+    "cpp17_xeon_8481c_evals": 4084900,
+    "one_vertex_rewire_improved": false,
+    "one_common_neighbor_deg9_swap_tested": 18,
+    "one_common_neighbor_deg9_swap_improved": false
+  },
+  "colab_pro_ultra_notebook": {
+    "path": "notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_v11.ipynb",
+    "bot_or_cdp_used": false,
+    "live_colab_execution_in_this_turn": false,
+    "reason_not_executed_live": "No live Colab Pro/Ultra runtime API or browser session is attached in this MCP turn; notebook is ready for 1-click Colab UI/API launch from GitHub or Google Drive."
+  }
+}
