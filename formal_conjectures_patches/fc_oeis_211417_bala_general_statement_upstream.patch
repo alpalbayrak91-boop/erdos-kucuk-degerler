@@ -1,0 +1,29 @@
+diff --git a/FormalConjectures/OEIS/211417.lean b/FormalConjectures/OEIS/211417.lean
+--- a/FormalConjectures/OEIS/211417.lean
++++ b/FormalConjectures/OEIS/211417.lean
+@@ -181,4 +181,25 @@ theorem supercongruence (p k : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (hk : 0 < k)
+     (p : ℤ) ^ (3 * k) ∣ ((a (p ^ k) : ℤ) - (a (p ^ (k - 1)) : ℤ)) := by
+   sorry
+ 
++/--
++General Peter Bala supercongruence (Jan 24, 2020): for every prime `p >= 5`,
++every positive integer `k`, and every multiplier `n : Nat`,
++`a(n * p^k) == a(n * p^(k - 1)) (mod p^(3 * k))`.
++-/
++@[category research open, AMS 11]
++theorem supercongruence_mul (n p k : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (hk : 0 < k) :
++    (p : ℤ) ^ (3 * k) ∣ ((a (n * p ^ k) : ℤ) - (a (n * p ^ (k - 1)) : ℤ)) := by
++  sorry
++
++/--
++p-adic valuation boost of Peter Bala's supercongruence: writing `n = m * p^e`,
++`p^(3 * (k + e))` divides `a(m * p^e * p^k) - a(m * p^e * p^(k - 1))` for every
++prime `p >= 5` and `k >= 1`.
++-/
++@[category research open, AMS 11]
++theorem supercongruence_mul_padic (m e p k : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (hk : 0 < k) :
++    (p : ℤ) ^ (3 * (k + e)) ∣
++      ((a (m * p ^ e * p ^ k) : ℤ) - (a (m * p ^ e * p ^ (k - 1)) : ℤ)) := by
++  sorry
++
+ end OeisA211417
