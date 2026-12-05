@@ -1,6 +1,6 @@
 # Erdős Problem 272: Lean proofs of partial results
 
-This directory contains nine Lean 4 files. Each starts with
+This directory contains eleven Lean 4 files. Each starts with
 `import FormalConjectures.ErdosProblems.«272»` and is checked against the definitions
 (`IsArithInterSet`, `maxArithInterCard`) of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
@@ -98,6 +98,14 @@ theorem exists_avoider_family_17_9_card_134 :
 
 `Erdos272L7Sub17AndFiveAvoidersSharpness.lean`: explicit `N = 9, z = 5, Q = {3, 6, 8, 9}` (`c = 4`, `33 = C(9,2) - 3`) and `N = 13, z = 7, Q = {1, 2, 5, 8, 11, 12, 13}` (`c = 5`, `75 = C(13,2) - 3`) witnesses (`decide` used strictly on finite list checks; Finset bridges and `N >= 9` / `N >= 13` inductive families are structural), proving `exists_four_avoider_family_card_choose_two_sub_three_all_ge_9`, `exists_five_avoider_family_card_choose_two_sub_three_all_ge_13`, and `five_avoider_bounds_all_ge_13` (`leanchecker` exit 0, 43.493s; `--trust=0` import probe exit 0, 21.247s).
 
+`Erdos272L5ThresholdNLe16Theorem.lean`: sharp sub-17 upper bound — for all `N <= 16` (and explicitly `5 <= N <= 16`) with `|([N] \ {z}) \ Q| >= 4`, `G.card <= N.choose 2 - 3` (`decide` used only on `2 <= M <= 15` coprime pair counts and small fixed Finset cardinalities; all `N <= 16, z, Q, G` cases are structural; `leanchecker` exit 0, 127.610s; `--trust=0` import probe exit 0).
+
+`Erdos272L8Sub17FourAvoidersExactPlateau.lean`: Layer L8 unified bridge combining `Erdos272L5ThresholdNLe16Theorem`, `Erdos272L7Sub17AndFiveAvoidersSharpness`, and `Erdos272L5L6SharpnessAllNGe17` to establish `four_avoider_upper_bound_five_to_sixteen`, exact sub-17 plateau `four_avoider_sharp_extremal_nine_to_sixteen` (`M_4(N) = C(N,2) - 3` for `9 <= N <= 16`), and the full `N >= 9` phase transition `four_avoider_phase_transition_all_ge_nine` (`leanchecker` exit 0, 29.087s; `--trust=0` import probe exit 0).
+
+`Erdos272L5ThresholdNLe16Theorem.lean`: sharp sub-17 four-avoiders upper bound (`N <= 16`, `5 <= N <= 16`, `|([N] \ {z}) \ Q| >= 4` -> `G.card <= N.choose 2 - 3`), proving `card_le_choose_two_sub_three_of_avoider_card_ge_four_le_sixteen`, `card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_le_sixteen`, `card_filter_mem_le_choose_two_sub_three_of_avoider_mem_le_sixteen`, and `card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_five_to_sixteen` (`decide` used only on finite coprime-pair counts for `2 <= M <= 15`, `M = 2` base counts, and two 3-element integer set cardinalities; `leanchecker` exit 0, 76.909s).
+
+`Erdos272L8Sub17SharpnessAll9LeNLe16.lean`: Layer L8 structural bridge (zero `decide` calls) unifying `Erdos272L5ThresholdNLe16Theorem`, `Erdos272L7Sub17AndFiveAvoidersSharpness`, and `Erdos272L5L6SharpnessAllNGe17` to establish exact sharpness `M_4(N) = N.choose 2 - 3` for all `9 <= N <= 16` (`four_avoider_sharp_extremal_all_9_to_16`), the complete `N >= 9` phase transition (`four_avoider_complete_phase_transition_all_ge_9`), exact five-avoiders sharpness `M_5(N) = N.choose 2 - 3` for all `13 <= N <= 16` (`five_avoider_sharp_extremal_all_13_to_16`), and the `c >= 5` degree corollary (`five_avoider_degree_le_choose_two_sub_three_le_sixteen`) (`leanchecker` exit 0, 24.931s; `--trust=0` import probe exit 0, 12.371s).
+
 All names are in the namespace `Erdos272`. `IsStarred A` means that some element lies in every member
 of `A`; it is defined in the files themselves.
 
@@ -127,6 +135,10 @@ lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5L6SharpnessAllNGe17.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L4L5SharpnessAllNGe3AndGe9.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L7Sub17AndFiveAvoidersSharpness.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5ThresholdNLe16Theorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L8Sub17FourAvoidersExactPlateau.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5ThresholdNLe16Theorem.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L8Sub17SharpnessAll9LeNLe16.lean
 ```
 
 Each command must exit with code 0 and print only lines of the form
@@ -137,7 +149,7 @@ locally in the isolated single-thread runner (`tools/eylem_63669_izole_lean_kurt
 
 ## Axioms
 
-Each file ends with `#print axioms` for its theorems. Across all nine files,
+Each file ends with `#print axioms` for its theorems. Across all eleven files.
 the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`, no added axioms.
 
 ## sha256 of the files
@@ -152,6 +164,10 @@ b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witn
 d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382  Erdos272L5L6SharpnessAllNGe17.lean
 b396845905937c3532b42089e94d058699ff2e488d826910b2cd63786557f126  Erdos272L4L5SharpnessAllNGe3AndGe9.lean
 2c0d00093e938c73b351b2f244739bc9b3d06a80b4b3159f5eebd0965c11b9c1  Erdos272L7Sub17AndFiveAvoidersSharpness.lean
+81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd  Erdos272L5ThresholdNLe16Theorem.lean
+31fd796d22ef4ed8de04c9eef99d28067068ffad7f02db3eed0c57683e370e37  Erdos272L8Sub17FourAvoidersExactPlateau.lean
+81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd  Erdos272L5ThresholdNLe16Theorem.lean
+eeb7cbe20867dfaf192753a6958d099412f3a04ef0291483192cdeff94aa72cf  Erdos272L8Sub17SharpnessAll9LeNLe16.lean
 ```
 
 ## Isolated single-thread `.olean` sha256 records (`leanprover/lean4:v4.33.1`, `-j 1 -DwarningAsError=true`)
@@ -166,6 +182,10 @@ a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272Degree
 6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c  Erdos272L5L6SharpnessAllNGe17.olean
 33ff6a9357dcd35a8afbed02c273c769d20771ac90f25e3e27a186dc1fb92a79  Erdos272L4L5SharpnessAllNGe3AndGe9.olean
 875dafb314e9102df6c18cd21e90d97f372f87c8bb952f9dc79a437d0571a74a  Erdos272L7Sub17AndFiveAvoidersSharpness.olean
+6c3509c8db2d99fe88b4a62d3f9d392bfb054a0162375c75451f48d0d49a70a6  Erdos272L5ThresholdNLe16Theorem.olean
+9f2a8ece74b0b84e2a33b30d6cd636af6c3ccc35a340b8d2901f73849e4ff965  Erdos272L8Sub17FourAvoidersExactPlateau.olean
+6c3509c8db2d99fe88b4a62d3f9d392bfb054a0162375c75451f48d0d49a70a6  Erdos272L5ThresholdNLe16Theorem.olean
+9ca9669786ef7106b524d534b67ca1cc2800da6678f934a7d96440d49b433df6  Erdos272L8Sub17SharpnessAll9LeNLe16.olean
 ```
 
 ## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)
@@ -173,7 +193,7 @@ a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272Degree
 All nine compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
 with explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`, and `LEAN_PATH` via
 `build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 9/9
-modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s, `L4` 45.659s, `L5` 49.146s, `L6` 77.209s, `L5L6_SHARP` 21.401s, `L4L5_SHARP_N3_N9` 36.678s, `L7` 43.493s).
+modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s, `L4` 45.659s, `L5` 49.146s, `L6` 77.209s, `L5L6_SHARP` 21.401s, `L4L5_SHARP_N3_N9` 36.678s, `L7` 43.493s, `L5_THRESHOLD_NLE16` 76.909s, `L8_SUB17_SHARPNESS` 24.931s; 11/11 modules exit 0).
 
 ## AI use
 

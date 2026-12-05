@@ -1,0 +1,106 @@
+{
+  "paket_kodu": "PAKET-E272-L8-SUB17-UPPER-LEAN-20261208",
+  "konu_id": "KONU-3-LEAN4-META-DENETIM",
+  "hesap": "mahokardas1",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "upstream_formal_conjectures_commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+  "upstream_272_lean_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+  "layer_l5_threshold_nle16": {
+    "layer_id": "L5_THRESHOLD_NLE16",
+    "module_name": "Erdos272L5ThresholdNLe16Theorem",
+    "source_relpath": "formal/Erdos272L5ThresholdNLe16Theorem.lean",
+    "synced_relpath": "formal/erdos272/Erdos272L5ThresholdNLe16Theorem.lean",
+    "source_sha256": "81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd",
+    "source_bytes": 176996,
+    "source_nlink": 1,
+    "warning_as_error": true,
+    "has_sorry_ax": false,
+    "decide_scope": "finite coprime-pair counts on 2 <= M <= 15, M = 2 base counts, and two 3-element integer set cardinalities; universal N <= 16 bound is structural",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Erdos272.card_le_choose_two_sub_three_of_avoider_card_ge_four_le_sixteen",
+      "Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_le_sixteen",
+      "Erdos272.card_filter_mem_le_choose_two_sub_three_of_avoider_mem_le_sixteen",
+      "Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_five_to_sixteen"
+    ],
+    "olean": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L5ThresholdNLe16Theorem.olean",
+      "sha256": "6c3509c8db2d99fe88b4a62d3f9d392bfb054a0162375c75451f48d0d49a70a6",
+      "bytes": 17149304,
+      "nlink": 1
+    },
+    "leanchecker_independent_replay": {
+      "module": "Erdos272L5ThresholdNLe16Theorem",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "leanchecker_returncode": 0,
+      "elapsed_sec": 76.909,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "6c3509c8db2d99fe88b4a62d3f9d392bfb054a0162375c75451f48d0d49a70a6",
+      "olean_st_nlink": 1
+    }
+  },
+  "layer_l8_sub17_sharpness": {
+    "layer_id": "L8_SUB17_SHARPNESS",
+    "module_name": "Erdos272L8Sub17SharpnessAll9LeNLe16",
+    "source_relpath": "formal/Erdos272L8Sub17SharpnessAll9LeNLe16.lean",
+    "synced_relpath": "formal/erdos272/Erdos272L8Sub17SharpnessAll9LeNLe16.lean",
+    "source_sha256": "eeb7cbe20867dfaf192753a6958d099412f3a04ef0291483192cdeff94aa72cf",
+    "source_bytes": 6946,
+    "source_nlink": 1,
+    "exit_code": 0,
+    "elapsed_sec": 15.052,
+    "warning_as_error": true,
+    "has_sorry_ax": false,
+    "decide_scope": "zero decide calls in this module; all four unified sharpness and phase-transition theorems are structural",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Erdos272.four_avoider_sharp_extremal_all_9_to_16",
+      "Erdos272.four_avoider_complete_phase_transition_all_ge_9",
+      "Erdos272.five_avoider_sharp_extremal_all_13_to_16",
+      "Erdos272.five_avoider_degree_le_choose_two_sub_three_le_sixteen"
+    ],
+    "olean": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L8Sub17SharpnessAll9LeNLe16.olean",
+      "sha256": "9ca9669786ef7106b524d534b67ca1cc2800da6678f934a7d96440d49b433df6",
+      "bytes": 127632,
+      "nlink": 1
+    },
+    "leanchecker_independent_replay": {
+      "module": "Erdos272L8Sub17SharpnessAll9LeNLe16",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "leanchecker_returncode": 0,
+      "elapsed_sec": 24.931,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "9ca9669786ef7106b524d534b67ca1cc2800da6678f934a7d96440d49b433df6",
+      "olean_st_nlink": 1
+    }
+  },
+  "trust0_import_probe": {
+    "exit_code": 0,
+    "trust_zero": true,
+    "warning_as_error": true,
+    "elapsed_sec": 12.371,
+    "theorems_verified": 8,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "stderr_lines": []
+  },
+  "sub17_plateau_exact_values": {
+    "m4_n9_to_16": [33, 42, 52, 63, 75, 88, 102, 117],
+    "m5_n13_to_16": [75, 88, 102, 117]
+  }
+}
