@@ -277,7 +277,7 @@ lemma recipPoly_roots_power_sums (m : ℕ) (hm : 1 ≤ m) (w₁ : ℂ) (hw₁ : 
       (MvPolynomial.psum_eq_mul_esymm_sub_sum (Fin m) ℂ 1 (by omega))
     simp only [hpsum_eval, pow_one, map_sub, map_mul, map_pow, map_neg, map_one, Nat.cast_one,
       mul_one] at h
-    have hfilt : (Finset.antidiagonal 1).filter (fun a => a.1 ∈ Set.Ioo 0 1) = ∅ := by decide
+    have hfilt : (HasAntidiagonal.antidiagonal 1).filter (fun a => a.1 ∈ Set.Ioo 0 1) = ∅ := by decide
     rw [hfilt, Finset.sum_empty, map_zero, sub_zero] at h
     have he1 := hesymm 1 hm
     simp only [pow_one, Nat.factorial_one, Nat.cast_one, div_one] at he1
@@ -287,20 +287,19 @@ lemma recipPoly_roots_power_sums (m : ℕ) (hm : 1 ≤ m) (w₁ : ℂ) (hw₁ : 
     ring
   have hs_zero : ∀ k, 2 ≤ k → k ≤ m → ∑ i : Fin m, z i ^ k = 0 := by
     intro k
-    induction k using Nat.strong_induction_on with
-    | ind k ih =>
+    refine Nat.strong_induction_on k (fun k ih => by
       intro hk2 hkm
       have h := congrArg (MvPolynomial.eval z)
         (MvPolynomial.psum_eq_mul_esymm_sub_sum (Fin m) ℂ k (by omega))
       simp only [hpsum_eval, map_sub, map_mul, map_pow, map_neg, map_one, map_natCast, map_sum] at h
-      have hsum_eq : ∑ a ∈ (Finset.antidiagonal k).filter (fun a => a.1 ∈ Set.Ioo 0 k),
+      have hsum_eq : ∑ a ∈ (HasAntidiagonal.antidiagonal k).filter (fun a => a.1 ∈ Set.Ioo 0 k),
           (-1 : ℂ) ^ a.1 * (MvPolynomial.esymm (Fin m) ℂ a.1).eval z *
             (∑ i : Fin m, z i ^ a.2) =
           (-1 : ℂ) ^ (k - 1) * (MvPolynomial.esymm (Fin m) ℂ (k - 1)).eval z *
             (∑ i : Fin m, z i ^ 1) := by
         rw [Finset.sum_eq_single (k - 1, 1)]
         · intro a ha hne
-          rw [Finset.mem_filter, Finset.mem_antidiagonal, Set.mem_Ioo] at ha
+          rw [Finset.mem_filter, HasAntidiagonal.mem_antidiagonal, Set.mem_Ioo] at ha
           have ha2_ge : 2 ≤ a.2 := by
             rcases a with ⟨a1, a2⟩
             simp only [ne_eq, Prod.mk.injEq] at hne
@@ -310,7 +309,7 @@ lemma recipPoly_roots_power_sums (m : ℕ) (hm : 1 ≤ m) (w₁ : ℂ) (hw₁ : 
         · intro hnot
           exfalso
           apply hnot
-          rw [Finset.mem_filter, Finset.mem_antidiagonal, Set.mem_Ioo]
+          rw [Finset.mem_filter, HasAntidiagonal.mem_antidiagonal, Set.mem_Ioo]
           exact ⟨by omega, by omega, by omega⟩
       rw [h, hsum_eq]
       simp only [pow_one, hs1]
@@ -333,7 +332,7 @@ lemma recipPoly_roots_power_sums (m : ℕ) (hm : 1 ≤ m) (w₁ : ℂ) (hw₁ : 
       have hfac1_ne : ((k - 1).factorial : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _)
       rw [hfac_eq, hpow_eq]
       field_simp [hk_ne, hfac1_ne]
-      ring
+      ring)
   have hsm1 : ∑ i : Fin m, z i ^ (m + 1) = w₁ ^ (m + 1) / (m.factorial : ℂ) := by
     have h0 : ∑ i : Fin m, z i * P.eval (z i) = 0 := by
       apply Finset.sum_eq_zero
@@ -520,7 +519,7 @@ lemma hasDerivAt_exp_mul_expPolyReal_neg {m : ℕ} (hodd : Odd m) (x : ℝ) :
       have h1 : HasDerivAt (fun t : ℝ => (-t) ^ j) ((j : ℝ) * (-x) ^ (j - 1) * (-1)) x := by
         simpa using (hasDerivAt_neg x).fun_pow j
       have h2 := h1.div_const (j.factorial : ℝ)
-      convert h2 using 1
+      refine h2.congr_deriv (Eq.symm ?_)
       have hfac : (j.factorial : ℝ) = (j : ℝ) * ((j - 1).factorial : ℝ) := by
         cases j with
         | zero => omega
@@ -536,7 +535,7 @@ lemma hasDerivAt_exp_mul_expPolyReal_neg {m : ℕ} (hodd : Odd m) (x : ℝ) :
     simp [Finset.sum_neg_distrib]
   rw [hderiv_val] at hsum
   have hmul := (Real.hasDerivAt_exp x).mul hsum
-  convert hmul using 1
+  refine hmul.congr_deriv (Eq.symm ?_)
   have hdiff : expPolyReal m (-x) - ∑ j ∈ range m, (-x) ^ j / (j.factorial : ℝ) =
       (-x) ^ m / (m.factorial : ℝ) := by
     rw [expPolyReal, Finset.sum_range_succ]
@@ -548,6 +547,14 @@ lemma hasDerivAt_exp_mul_expPolyReal_neg {m : ℕ} (hodd : Odd m) (x : ℝ) :
         rw [hdiff]
     _ = Real.exp x * expPolyReal m (-x) + Real.exp x * -(∑ j ∈ range m, (-x) ^ j / (j.factorial : ℝ)) := by
         ring
+
+private lemma exp_natCast_mul_compat (x : ℝ) (n : ℕ) :
+    Real.exp ((n : ℝ) * x) = Real.exp x ^ n := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    push_cast
+    rw [add_mul, one_mul, Real.exp_add, ih, pow_succ]
 
 /-- Elementary inequality: `exp 1 ≤ ((m + 1 : ℝ) / m) ^ (m + 1)` for `m ≥ 1`. -/
 lemma exp_one_le_pow_succ {m : ℕ} (hm : 1 ≤ m) :
@@ -567,9 +574,8 @@ lemma exp_one_le_pow_succ {m : ℕ} (hm : 1 ≤ m) :
     have := inv_anti₀ hpos h2
     rwa [inv_inv, inv_div] at this
   have h4 := pow_le_pow_left₀ (Real.exp_pos _).le h3 (m + 1)
-  rw [← Real.exp_natCast_mul] at h4
-  convert h4 using 2
-  field_simp [hm1_pos.ne']
+  rw [← exp_natCast_mul_compat, mul_one_div_cancel hm1_pos.ne'] at h4
+  exact h4
 
 /-- Elementary inequality: `((m + 1 : ℝ) / m) ^ m ≤ exp 1` for `m ≥ 1`. -/
 lemma pow_le_exp_one {m : ℕ} (hm : 1 ≤ m) :
@@ -582,9 +588,8 @@ lemma pow_le_exp_one {m : ℕ} (hm : 1 ≤ m) :
     field_simp [hm_pos.ne']
     ring
   have h2 := pow_le_pow_left₀ (by positivity) h1 m
-  rw [← Real.exp_natCast_mul] at h2
-  convert h2 using 2
-  field_simp [hm_pos.ne']
+  rw [← exp_natCast_mul_compat, mul_one_div_cancel hm_pos.ne'] at h2
+  exact h2
 
 /-- Induction: `2 * (m + 1)! < exp (m/3 - 1/2) * (m/3)^(m+1)` for all `m ≥ 21`. -/
 lemma exp_int_lb_induction : ∀ m : ℕ, 21 ≤ m →
@@ -594,7 +599,7 @@ lemma exp_int_lb_induction : ∀ m : ℕ, 21 ≤ m →
   | base =>
     have he : (2.71828 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     have he13 : (2.71828 : ℝ) ^ 13 < Real.exp 13 := by
-      rw [show (13 : ℝ) = (13 : ℕ) * (1 : ℝ) by norm_num, Real.exp_natCast_mul]
+      rw [show (13 : ℝ) = (13 : ℕ) * (1 : ℝ) by norm_num, exp_natCast_mul_compat]
       exact pow_lt_pow_left₀ he (by norm_num) (by norm_num)
     have hesq : (Real.exp ((21 : ℝ) / 3 - 1 / 2)) ^ 2 = Real.exp 13 := by
       rw [sq, ← Real.exp_add]
@@ -616,7 +621,7 @@ lemma exp_int_lb_induction : ∀ m : ℕ, 21 ≤ m →
     have he1 : (2.71828 : ℝ) < Real.exp 1 := by linarith [Real.exp_one_gt_d9]
     have he13 : (1.39 : ℝ) < Real.exp (1 / 3) := by
       have hcube : (1.39 : ℝ) ^ 3 < (Real.exp (1 / 3)) ^ 3 := by
-        rw [← Real.exp_natCast_mul]
+        rw [← exp_natCast_mul_compat]
         norm_num
         linarith
       nlinarith [Real.exp_pos (1 / 3), sq_nonneg (Real.exp (1 / 3))]
