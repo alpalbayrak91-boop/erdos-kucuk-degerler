@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "title": "Exhaustive Asymmetric Depth Census for n <= 10 (12,293,433 Graphs), Exact Threshold n_min(3) = 11, and Clamped Repair of Jajcayova-Pastorek Theorem 5.1",
+    "upload_type": "publication",
+    "publication_type": "workingpaper",
+    "publication_date": "2026-12-05",
+    "description": "Independent computational census and Lean 4 formal verification note complementing Jajcayova and Pastorek (arXiv:2612.05515v1, 2026-12-03). Reports: (1) complete enumeration of asymmetric depth d(G), pairwise transposition upper bound tau(G), and witness types (Type-A, Type-B, Type-AB) across all 12,293,433 unlabeled simple graphs of order 2 <= n <= 10, verified by two independent clean-room implementations (C11 min-code and C++17 max-code with nauty-geng); (2) proof that max_{|V|=10} d(G) = 2 and exact minimum-order threshold n_min(0..3) = [1, 6, 8, 11] via five explicit 11-vertex witnesses with d(G) = tau(G) = 3; (3) explicit small-order counterexamples refuting un-clamped Theorem 5.1 of arXiv:2612.05515v1 whenever cn - beta > n(n-1)/4 (1-planar graphs at n = 6, 7 and K_5-minor-free graphs at n = 6), identification of the exact non-monotonicity window 3 <= n <= 10 in Corollary 4, and a subtraction-free clamped repair M* = min(cn - beta, n(n-1)/4) formally proved in Pure-Init Lean 4.36.0 (--trust=0, 0 sorryAx).",
+    "creators": [
+      {
+        "name": "AlpLab Research Collective",
+        "affiliation": "AlpLab"
+      }
+    ],
+    "keywords": [
+      "asymmetric depth",
+      "partial automorphisms",
+      "graph theory",
+      "strongly regular graphs",
+      "planar graphs",
+      "1-planar graphs",
+      "Lean 4",
+      "OEIS",
+      "nauty"
+    ],
+    "related_identifiers": [
+      {
+        "identifier": "arXiv:2612.05515v1",
+        "relation": "isSupplementTo",
+        "scheme": "arxiv"
+      },
+      {
+        "identifier": "arXiv:2609.02585v1",
+        "relation": "cites",
+        "scheme": "arxiv"
+      },
+      {
+        "identifier": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/commit/554da8dfc930",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "license": "cc-by-4.0",
+    "language": "eng",
+    "notes": "DRAFT PACKAGE ONLY (not yet deposited on Zenodo). AI-assisted verification and drafting disclosure: computational verification and Lean 4 formalization were audited by independent automated referee pipelines (COI=0, Neon/gugilokan7). External deposit requires human maintainer approval and Carbon + Neon dual sign-off for companion OEIS submissions."
+  }
+}
