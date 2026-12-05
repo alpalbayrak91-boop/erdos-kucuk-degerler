@@ -1,0 +1,89 @@
+# Erdős #585 (S3): elle tetiklenen, matrisli yeniden üretim / doğrulama koşusu.
+# Kapsam: deponun kendi denetleyicisini (e585.c) Python referansıyla çapraz sınar ve yöntem (a)'nın
+# yayımlanmış küçük satırlarını (out/yontem_a.log) yeniden üretip karşılaştırır. Her iş kısa ve süre tavanlı.
+# Bilerek YAPILMAYANLAR: saatlerce süren yeni arama, sınır itme. GitHub Actions şartları barındırılan koşucuları
+# yazılım projesinin üretimi/testi/yayımıyla sınırlar ("Additional Product Terms", Actions bölümü); uzun aramalar
+# Oracle/Kaggle/VM'de koşar. Ayrıntı: VM yük raporu (1 Ara 2026).
+name: E585 matris doğrulama
+
+on:
+  workflow_dispatch:
+    inputs:
+      sinif:
+        description: "Hangi satırlar: kucuk (n<=9, ~dakikalar) | orta (n=10 dahil)"
+        required: true
+        default: kucuk
+        type: choice
+        options: [kucuk, orta]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e585-matris-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matris: ${{ steps.m.outputs.matris }}
+    steps:
+      - id: m
+        run: |
+          if [ "${{ inputs.sinif }}" = "orta" ]; then
+            echo 'matris=["7 16","7 17","8 19","8 20","9 23","9 24","10 27","10 28"]' >> "$GITHUB_OUTPUT"
+          else
+            echo 'matris=["5 9","5 10","6 12","6 13","7 16","7 17","8 19","8 20","9 23","9 24"]' >> "$GITHUB_OUTPUT"
+          fi
+
+  capraz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: adaylar/s3_e585_ayni_koseli_iki_cevrim
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nauty
+      - run: gcc -O3 -o e585 e585.c
+      - name: Denetleyici ve Python referansı, tüm çizgeler n <= 7
+        run: |
+          for n in 1 2 3 4 5 6 7; do
+            nauty-geng -q "$n" > all$n.g6
+            d=$(diff <(./e585 check < all$n.g6 2>/dev/null | cut -d' ' -f1,2) <(python3 e585_ref.py < all$n.g6) | wc -l)
+            echo "n=$n graphs=$(wc -l < all$n.g6) diff_lines=$d"
+            test "$d" -eq 0
+          done
+
+  yontem_a:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        nm: ${{ fromJSON(needs.hazirla.outputs.matris) }}
+    defaults:
+      run:
+        working-directory: adaylar/s3_e585_ayni_koseli_iki_cevrim
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nauty
+      - run: gcc -O3 -o e585 e585.c
+      - name: Yöntem (a) satırını yeniden üret ve yayımlanan kayıtla karşılaştır
+        run: |
+          set -- ${{ matrix.nm }}
+          ./yontem_a.sh w "$1" "$2"
+          yeni=$(awk '{print $1, $2, $4, $5}' w/yontem_a.log)
+          eski=$(awk -v n="$1" -v m="$2" '$1==n && $2==m {print $1, $2, $4, $5}' out/yontem_a.log | head -1)
+          echo "yeni: $yeni"; echo "kayit: $eski"
+          test -n "$eski" && test "$yeni" = "$eski"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yontem-a-${{ strategy.job-index }}
+          path: adaylar/s3_e585_ayni_koseli_iki_cevrim/w/yontem_a.log
+          retention-days: 7
