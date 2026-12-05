@@ -1,0 +1,83 @@
+{
+  "paket_kodu": "STRAT-042AB1635D",
+  "konu": "KONU-3-LEAN4-META-DENETIM",
+  "hesap": "gugilokan7",
+  "timestamp_utc": "2026-12-05T17:32:04Z",
+  "maliyet_usd": 0.0,
+  "lean4checker_kurulum": {
+    "path": "/usr/local/bin/lean4checker",
+    "wrapper_sha256": "66a703ff970a949de5b43ae03554a3c162fa23e4fda0575cb44ba917a56df566",
+    "toolchain_checker_path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+    "toolchain_checker_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+    "version_output": "lean4checker (built-in Lean 4 leanchecker; Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); sha256=2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798)",
+    "upstream_status": "leanprover/lean4checker GitHub repo archived=true (pushed_at=2026-03-25T00:16:56Z, releases=[]); merged into leanprover/lean4 PR #11887 as built-in leanchecker."
+  },
+  "replayed_modules": [
+    {
+      "module": "Lean4MetaAuditCleanSample",
+      "mode": "gate --lean4checker-module (lean4checker --fresh)",
+      "status": "PASS",
+      "gate_exit_code": 0,
+      "lean4checker_returncode": 0,
+      "manifest_sha256": "e7645ee939407d418286b7158f088aeeee0296a8da33d40356fcbae4c75d6931",
+      "error_text": ""
+    },
+    {
+      "module": "Lean4MetaAudit",
+      "mode": "direct (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 5.969,
+      "stdout": "replaying Lean4MetaAudit",
+      "error_text": ""
+    },
+    {
+      "module": "Lean4MetaAuditCleanSample",
+      "mode": "direct (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 2.527,
+      "stdout": "replaying Lean4MetaAuditCleanSample",
+      "error_text": ""
+    },
+    {
+      "module": "Lean4MetaAuditTests",
+      "mode": "direct (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "elapsed_sec": 2.813,
+      "stdout": "replaying Lean4MetaAuditTests",
+      "error_text": ""
+    },
+    {
+      "module": "Konu3Lean4CheckerReplayWitness",
+      "mode": "direct (lean4checker -v, pure-Init n>=4 witness)",
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "replaying Konu3Lean4CheckerReplayWitness",
+      "error_text": ""
+    },
+    {
+      "module": "G_tri_L_closed_form",
+      "mode": "direct (lean4checker -v)",
+      "status": "PASS",
+      "returncode": 0,
+      "stdout": "replaying G_tri_L_closed_form",
+      "error_text": ""
+    },
+    {
+      "module": "CorruptNegativeControl",
+      "mode": "direct (lean4checker -v, negative control)",
+      "status": "FAIL",
+      "expected_status": "FAIL",
+      "returncode": 1,
+      "elapsed_sec": 1.252,
+      "stdout": "replaying CorruptNegativeControl",
+      "error_text": "leanchecker found a problem in CorruptNegativeControl\nuncaught exception: failed to read file '/tmp/k3_corrupt_olean_3p2hvbqk/CorruptNegativeControl.olean', invalid header"
+    }
+  ],
+  "tests": {
+    "erdos_kucuk_degerler_new_suite": "python3 -m unittest -v tests/test_konu3_lean4checker_replay_audit.py -> Ran 4 tests in 9.269s, OK",
+    "proofgate_meta_audit_suite": "python3 -m unittest -v tests/test_lean4_meta_audit_gate.py -> Ran 13 tests in 4.737s, OK"
+  }
+}
