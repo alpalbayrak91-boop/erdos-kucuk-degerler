@@ -1,0 +1,40 @@
+{
+  "package": "FLEX-202612051155-9F9815",
+  "parent_finding": "BLG-228AD527",
+  "parent_episode": "V15-TUR-20261205115514-F264BF",
+  "coi0_prior_audit": "V15-TUR-20261205132807-423CC6",
+  "author": "Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477",
+  "definition": "Number of unlabeled trees T on n >= 3 vertices that are strictly anti-monotone under single-chord addition (A(T+e) < A(T) for every non-edge e), where A(G) is the mean order of nonempty connected induced subgraphs of G.",
+  "n_range": [3, 18],
+  "strictly_anti_monotone_seq": [0, 1, 1, 1, 2, 3, 3, 6, 8, 14, 21, 36, 63, 109, 197, 377],
+  "monotone_seq": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+  "has_neutral_seq": [0, 0, 0, 1, 0, 0, 2, 0, 1, 6, 8, 15, 10, 19, 23, 58],
+  "total_trees_n3_17": 81135,
+  "total_chords_n3_17": 8947524,
+  "total_trees_n3_18": 205002,
+  "total_chords_n3_18": 25793436,
+  "verification": {
+    "jordan_centroid_cpp_int128": "n=3..18 exact, Method-B unicyclic DP cross-checked on 100% of n=3..10 and all anti/monotone/neutral trees for n=11..17",
+    "networkx_wrom_independent_generator": "n=3..17 exact 100% match across all 7 columns (81,135 trees, 8,947,524 chords)",
+    "oeis_local_2026_01": "0/392167 matches",
+    "oeis_live_web": "0 matches"
+  },
+  "rows": [
+    {"n": 3, "trees": 1, "monotone_trees": 1, "has_paradox_trees": 0, "strictly_anti_monotone": 0, "has_neutral_trees": 0, "total_dec_chords": 0, "total_inc_chords": 1, "total_eq_chords": 0},
+    {"n": 4, "trees": 2, "monotone_trees": 1, "has_paradox_trees": 1, "strictly_anti_monotone": 1, "has_neutral_trees": 0, "total_dec_chords": 3, "total_inc_chords": 3, "total_eq_chords": 0},
+    {"n": 5, "trees": 3, "monotone_trees": 1, "has_paradox_trees": 2, "strictly_anti_monotone": 1, "has_neutral_trees": 0, "total_dec_chords": 7, "total_inc_chords": 11, "total_eq_chords": 0},
+    {"n": 6, "trees": 6, "monotone_trees": 1, "has_paradox_trees": 5, "strictly_anti_monotone": 1, "has_neutral_trees": 1, "total_dec_chords": 21, "total_inc_chords": 35, "total_eq_chords": 4},
+    {"n": 7, "trees": 11, "monotone_trees": 1, "has_paradox_trees": 10, "strictly_anti_monotone": 2, "has_neutral_trees": 0, "total_dec_chords": 63, "total_inc_chords": 102, "total_eq_chords": 0},
+    {"n": 8, "trees": 23, "monotone_trees": 1, "has_paradox_trees": 22, "strictly_anti_monotone": 3, "has_neutral_trees": 0, "total_dec_chords": 189, "total_inc_chords": 294, "total_eq_chords": 0},
+    {"n": 9, "trees": 47, "monotone_trees": 1, "has_paradox_trees": 46, "strictly_anti_monotone": 3, "has_neutral_trees": 2, "total_dec_chords": 501, "total_inc_chords": 810, "total_eq_chords": 5},
+    {"n": 10, "trees": 106, "monotone_trees": 1, "has_paradox_trees": 105, "strictly_anti_monotone": 6, "has_neutral_trees": 0, "total_dec_chords": 1432, "total_inc_chords": 2384, "total_eq_chords": 0},
+    {"n": 11, "trees": 235, "monotone_trees": 1, "has_paradox_trees": 234, "strictly_anti_monotone": 8, "has_neutral_trees": 1, "total_dec_chords": 3875, "total_inc_chords": 6699, "total_eq_chords": 1},
+    {"n": 12, "trees": 551, "monotone_trees": 1, "has_paradox_trees": 550, "strictly_anti_monotone": 14, "has_neutral_trees": 6, "total_dec_chords": 11059, "total_inc_chords": 19237, "total_eq_chords": 9},
+    {"n": 13, "trees": 1301, "monotone_trees": 1, "has_paradox_trees": 1300, "strictly_anti_monotone": 21, "has_neutral_trees": 8, "total_dec_chords": 31068, "total_inc_chords": 54781, "total_eq_chords": 17},
+    {"n": 14, "trees": 3159, "monotone_trees": 1, "has_paradox_trees": 3158, "strictly_anti_monotone": 36, "has_neutral_trees": 15, "total_dec_chords": 90763, "total_inc_chords": 155614, "total_eq_chords": 25},
+    {"n": 15, "trees": 7741, "monotone_trees": 1, "has_paradox_trees": 7740, "strictly_anti_monotone": 63, "has_neutral_trees": 10, "total_dec_chords": 266769, "total_inc_chords": 437644, "total_eq_chords": 18},
+    {"n": 16, "trees": 19320, "monotone_trees": 1, "has_paradox_trees": 19319, "strictly_anti_monotone": 109, "has_neutral_trees": 19, "total_dec_chords": 796157, "total_inc_chords": 1232413, "total_eq_chords": 30},
+    {"n": 17, "trees": 48629, "monotone_trees": 1, "has_paradox_trees": 48628, "strictly_anti_monotone": 197, "has_neutral_trees": 23, "total_dec_chords": 2379295, "total_inc_chords": 3456158, "total_eq_chords": 27},
+    {"n": 18, "trees": 123867, "monotone_trees": 1, "has_paradox_trees": 123866, "strictly_anti_monotone": 377, "has_neutral_trees": 58, "total_dec_chords": 7150878, "total_inc_chords": 9694950, "total_eq_chords": 84}
+  ]
+}
