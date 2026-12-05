@@ -1,0 +1,109 @@
+{
+  "package": "STRAT-0A9C958BF1",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "gugilokan7@gmail.com",
+  "author": "Alp Albayrak (ORCID 0009-0008-9737-4477)",
+  "cost_usd": 0.0,
+  "extends_packages": [
+    "STRAT-023F0A0F33",
+    "STRAT-DC1A9ECABD",
+    "STRAT-2D9F9A31E7",
+    "STRAT-2643DB8ADE"
+  ],
+  "three_part_queue_budget": {
+    "part_1_graph_gen_and_value_table": {
+      "timeout_cap_min": 20,
+      "measured_sec": 3.52,
+      "status": "COMPLETED",
+      "scope": "n=3..8 connected graphs (nauty-geng -c, n=8: 11117 graphs) exhaustive FIFO_0..3 census + G_tri(L) & G_{K_r}(L) exact tables"
+    },
+    "part_2_symbolic_closed_form_verification": {
+      "timeout_cap_min": 20,
+      "measured_sec": 54.0,
+      "status": "COMPLETED",
+      "scope": "SymPy + exact Fraction derivation of universal H_0(r,L), H_1(r,L), H_2(r,L) for all G_{K_r}(L), proving r=4 isolated anti-paradox and r>=5 re-emergence at L>=r+16 (sharp at r=5, L=21)"
+    },
+    "part_3_lean4_formal_proof": {
+      "timeout_cap_min": 20,
+      "status": "VERIFIED_PURE_INIT",
+      "file": "formal/G_Kr_L_fifo2_r4_isolated_antiparadox.lean"
+    }
+  },
+  "n8_parity_check": {
+    "total_connected_graphs": 11117,
+    "delta_ge_2_graphs": 7442,
+    "biconnected_graphs": 7123,
+    "nonconvergent_systems": 0,
+    "g6_sha256": "37010dfb9ca35c86bcbfd488c3e4cadcb3e918dc8c6acebd81ea966e79c35a84",
+    "H1_gt_H0_all": 1,
+    "H1_gt_H0_d2": 1,
+    "H1_gt_H0_bi": 0,
+    "H2_gt_H1_all": 263,
+    "H2_gt_H1_d2": 68,
+    "H2_gt_H1_bi": 39,
+    "H2_gt_H0_all": 0,
+    "parity_with_prior_packages": true
+  },
+  "n3_to_n8_exhaustive_fifo3_census": [
+    {"n": 3, "connected": 2, "delta_ge_2": 1, "biconnected": 1, "H3_gt_H2_all": 0, "H3_gt_H2_d2": 0, "H3_gt_H2_bi": 0, "H3_gt_H1_all": 0, "H3_gt_H1_d2": 0, "H3_gt_H1_bi": 0, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 0, "strict_H1_lt_H2_lt_H3_d2": 0, "strict_H1_lt_H2_lt_H3_bi": 0},
+    {"n": 4, "connected": 6, "delta_ge_2": 3, "biconnected": 3, "H3_gt_H2_all": 2, "H3_gt_H2_d2": 0, "H3_gt_H2_bi": 0, "H3_gt_H1_all": 1, "H3_gt_H1_d2": 0, "H3_gt_H1_bi": 0, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 0, "strict_H1_lt_H2_lt_H3_d2": 0, "strict_H1_lt_H2_lt_H3_bi": 0},
+    {"n": 5, "connected": 21, "delta_ge_2": 11, "biconnected": 10, "H3_gt_H2_all": 4, "H3_gt_H2_d2": 1, "H3_gt_H2_bi": 0, "H3_gt_H1_all": 2, "H3_gt_H1_d2": 0, "H3_gt_H1_bi": 0, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 0, "strict_H1_lt_H2_lt_H3_d2": 0, "strict_H1_lt_H2_lt_H3_bi": 0},
+    {"n": 6, "connected": 112, "delta_ge_2": 61, "biconnected": 56, "H3_gt_H2_all": 24, "H3_gt_H2_d2": 8, "H3_gt_H2_bi": 3, "H3_gt_H1_all": 11, "H3_gt_H1_d2": 0, "H3_gt_H1_bi": 0, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 0, "strict_H1_lt_H2_lt_H3_d2": 0, "strict_H1_lt_H2_lt_H3_bi": 0},
+    {"n": 7, "connected": 853, "delta_ge_2": 507, "biconnected": 468, "H3_gt_H2_all": 166, "H3_gt_H2_d2": 46, "H3_gt_H2_bi": 22, "H3_gt_H1_all": 68, "H3_gt_H1_d2": 0, "H3_gt_H1_bi": 0, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 2, "strict_H1_lt_H2_lt_H3_d2": 0, "strict_H1_lt_H2_lt_H3_bi": 0},
+    {"n": 8, "connected": 11117, "delta_ge_2": 7442, "biconnected": 7123, "H3_gt_H2_all": 1295, "H3_gt_H2_d2": 325, "H3_gt_H2_bi": 178, "H3_gt_H1_all": 504, "H3_gt_H1_d2": 24, "H3_gt_H1_bi": 13, "H3_gt_H0_all": 0, "strict_H1_lt_H2_lt_H3_all": 29, "strict_H1_lt_H2_lt_H3_d2": 3, "strict_H1_lt_H2_lt_H3_bi": 1, "H3_gt_H2_outside_H2gtH1_subset": 1185, "H3_gt_H1_outside_H2gtH1_subset": 434}
+  ],
+  "exact_fraction_n8_fifo3_witnesses": {
+    "n8_top_H3_gt_H2_all_and_outside": {
+      "n": 8, "gid": 533, "g6": "G?`@F_", "m": 7, "min_deg": 1, "biconnected": false,
+      "u": 7, "v": 3,
+      "H0": "13", "H1": "10", "H2": "10", "H3": "49/4",
+      "H3_minus_H2": "9/4", "H3_minus_H1": "9/4"
+    },
+    "n8_top_H3_gt_H2_biconnected": {
+      "n": 8, "gid": 1514, "g6": "G?`elo", "m": 11, "min_deg": 2, "biconnected": true,
+      "u": 6, "v": 3,
+      "H0": "597/59", "H1": "224/29", "H2": "1700973/234544", "H3": "78535/10624",
+      "H3_minus_H2": "21798493/155737216"
+    },
+    "n8_unique_biconnected_strict_H1_lt_H2_lt_H3": {
+      "n": 8, "gid": 2625, "g6": "G?qadk", "m": 11, "min_deg": 2, "biconnected": true,
+      "u": 7, "v": 5,
+      "H0": "766/103", "H1": "1929/410", "H2": "24677/5175", "H3": "6122/1265",
+      "H2_minus_H1": "26999/424350", "H3_minus_H2": "4043/56925", "H3_minus_H1": "13967/103730"
+    },
+    "n8_top_strict_H1_lt_H2_lt_H3_all": {
+      "n": 8, "gid": 765, "g6": "G?bBDs", "m": 10, "min_deg": 1, "biconnected": false,
+      "u": 7, "v": 3,
+      "H0": "19", "H1": "77/5", "H2": "4729/295", "H3": "411/25",
+      "H2_minus_H1": "186/295", "H3_minus_H2": "604/1475", "H3_minus_H1": "26/25"
+    }
+  },
+  "g_kr_universal_closed_forms": {
+    "H0_all_r_ge_2": "(4*L + r^2 - r + 8) / r",
+    "H1_all_r_ge_3": "(4*L*r^3 - 6*L*r^2 - 6*L*r + r^5 - 2*r^4 + 7*r^3 - 9*r^2 - 14*r - 3) / ((r + 1)*(r^3 - r^2 - r - 3))",
+    "H2_all_r_ge_4": "(16*L*r^5 - 112*L*r^4 + 216*L*r^3 - 40*L*r^2 - 80*L*r + 3*r^7 - 23*r^6 + 78*r^5 - 180*r^4 + 195*r^3 + 89*r^2 + 4*r - 100) / ((r + 1)*(3*r - 2)*(r^4 - 5*r^3 + 4*r^2 - 2*r + 26))",
+    "r4_isolated_antiparadox": "r=4 is the unique clique order r>=3 with negative L-slope (-24/1025); for all r>=5, slope > 0 and H2(r,L) > H1(r,L) for all L >= r + 16 (sharp at r=5, L=21)",
+    "plateau_break_at_r5": "H3(r,L) == H2(r,L) for r in {2,3,4} (L >= 5), whereas H3(r,L) != H2(r,L) for all r >= 5",
+    "r5_sharp_crossing": {
+      "L20": {"n": 25, "H1": "2213/138", "H2": "72385/4524", "H2_minus_H1": "-1249/34684"},
+      "L21": {"n": 26, "H1": "2293/138", "H2": "75185/4524", "H2_minus_H1": "111/34684"}
+    },
+    "threshold_table_L_star": [
+      {"r": 3, "slope": "3/28", "L_star": 4, "n_star": 7},
+      {"r": 4, "slope": "-24/1025", "L_star": null, "n_star": null},
+      {"r": 5, "slope": "340/8671", "L_star": 21, "n_star": 26},
+      {"r": 6, "slope": "1534/24871", "L_star": 14, "n_star": 20},
+      {"r": 7, "slope": "113659/1608008", "L_star": 12, "n_star": 19},
+      {"r": 8, "slope": "958736/12993321", "L_star": 12, "n_star": 20},
+      {"r": 9, "slope": "99549/1344875", "L_star": 12, "n_star": 21},
+      {"r": 10, "slope": "4480220/61537399", "L_star": 13, "n_star": 23},
+      {"r": 11, "slope": "11131483/157091012", "L_star": 13, "n_star": 24}
+    ]
+  },
+  "oeis_candidates_local_2026_01_0_matches": [
+    {"terms": "0,2,4,24,166,1295", "definition": "Number of connected graphs on n >= 3 vertices admitting a pair (u,v) with H_3(u,v) > H_2(u,v)"},
+    {"terms": "0,1,2,11,68,504", "definition": "Number of connected graphs on n >= 3 vertices admitting a pair (u,v) with H_3(u,v) > H_1(u,v)"},
+    {"terms": "0,0,0,3,22,178", "definition": "Number of 2-connected graphs on n >= 3 vertices admitting a pair (u,v) with H_3(u,v) > H_2(u,v)"},
+    {"terms": "0,0,1,8,46,325", "definition": "Number of connected graphs on n >= 3 vertices with min degree >= 2 admitting a pair (u,v) with H_3(u,v) > H_2(u,v)"}
+  ]
+}
