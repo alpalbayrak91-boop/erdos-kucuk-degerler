@@ -1,0 +1,9 @@
+{
+  "package": "STRAT-06D6FD8C88",
+  "timestamp_utc": "2026-12-05T05:52:37.649080+00:00",
+  "total_graphs_checked": 11117,
+  "g_tri_L_checked_range": "L=4..20",
+  "g_leaf_L_checked_range": "L=4..16",
+  "mismatch_count": 0,
+  "mismatches": []
+}
