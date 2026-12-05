@@ -1,0 +1,218 @@
+{
+  "paket_kodu": "COLAB-ZAR-K33-SINIR-20261208",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "cost_usd": 0.0,
+  "hardware_env": "Intel Xeon 6985P-C 2-core Linux sandbox VM (gcc -O3 -march=native -pthread + OR-Tools CP-SAT)",
+  "live_colab_browser_run": false,
+  "zero_violation_witnesses_found": 0,
+  "frontier_slices_summary": {
+    "14x20_w132": {
+      "previous_min_k33": 1,
+      "achieved_min_k33": 1,
+      "k33_zero_found": false,
+      "methods_tested": [
+        "C99 Column-Bitmask Tabu (250k x 16 restarts, 37.41s, min_k33=1)",
+        "C99 Multi-Threaded SA (30M x 6 restarts, 14.69s, min_k33=1)",
+        "C99 GLS-Tabu (300k x 24 restarts, 66.61s, min_k33=1)",
+        "OR-Tools CP-SAT k=4/k=5 Row & Col Window LNS (UNKNOWN at 3s/5s)"
+      ],
+      "best_near_witness": {
+        "m": 14,
+        "n": 20,
+        "ones": 132,
+        "min_k33_row_triples": 1,
+        "min_k33_col_triples": 1,
+        "row_degree_min_max": [
+          8,
+          11
+        ],
+        "col_degree_min_max": [
+          5,
+          8
+        ],
+        "sha256": "00e923f22bb79363b22986f78f547894bdb87903503965f9fa5e834e8e1df3a5",
+        "rows": [
+          "00001011011001111000",
+          "00110110000011110010",
+          "01010001000110111100",
+          "10010000010001011111",
+          "01011100011011000100",
+          "10100001001111010101",
+          "01101010000101001110",
+          "01111011110000010001",
+          "10011010101100100111",
+          "01000101110101100011",
+          "10101100110010101100",
+          "00110101011100001010",
+          "01100000011000110110",
+          "11000110101010011010"
+        ]
+      }
+    },
+    "16x19_w143": {
+      "previous_min_k33": 3,
+      "achieved_min_k33": 1,
+      "near_witness_improvement": 2,
+      "literature_upper_bound": "z(16,19;3,3) <= 143 (hexagon:2611.01224v1 Ref [5], Wei 2026)",
+      "k33_zero_found": false,
+      "methods_tested": [
+        "C99 Column-Bitmask Tabu (250k x 16 restarts, 47.61s, min_k33=1)",
+        "C99 Multi-Threaded SA (30M x 6 restarts, 15.96s, min_k33=3)",
+        "C99 GLS-Tabu (300k x 24 restarts, 86.30s, min_k33=1)",
+        "OR-Tools CP-SAT k=4 Col Window LNS (6/6 windows exact INFEASIBLE); k=4/k=5 Row Window LNS (UNKNOWN)"
+      ],
+      "best_near_witness": {
+        "m": 16,
+        "n": 19,
+        "ones": 143,
+        "min_k33_row_triples": 1,
+        "min_k33_col_triples": 1,
+        "row_degree_min_max": [
+          7,
+          12
+        ],
+        "col_degree_min_max": [
+          7,
+          9
+        ],
+        "sha256": "70345ea289b98a60c37819af40383163d0acf001b19ad8acc876a220fe519a25",
+        "rows": [
+          "0010010010000111111",
+          "0111100110100000101",
+          "0100101101000100011",
+          "1001101110000011010",
+          "0001011101010010101",
+          "1011111000001100001",
+          "1110110011010010000",
+          "0000010011101000011",
+          "1010000100111010011",
+          "0011001011110100010",
+          "1000100001010001111",
+          "0111010101001001010",
+          "1100011110111101100",
+          "1101000001100111001",
+          "0101100000011110110",
+          "0010101001101011100"
+        ]
+      }
+    },
+    "24x25_w245": {
+      "previous_min_k33": 2,
+      "achieved_min_k33": 2,
+      "k33_zero_found": false,
+      "methods_tested": [
+        "C99 Column-Bitmask Tabu (180k x 12 restarts, 76.34s, min_k33=2)",
+        "C99 Multi-Threaded SA (20M x 6 restarts, 13.65s, min_k33=6)",
+        "C99 GLS-Tabu (200k x 16 restarts, 113.55s, min_k33=2)",
+        "OR-Tools CP-SAT k=5/k=6 Row & Col Window LNS (UNKNOWN at 5s)"
+      ],
+      "best_near_witness": {
+        "m": 24,
+        "n": 25,
+        "ones": 245,
+        "min_k33_row_triples": 2,
+        "min_k33_col_triples": 2,
+        "row_degree_min_max": [
+          10,
+          11
+        ],
+        "col_degree_min_max": [
+          5,
+          10
+        ],
+        "sha256": "8f9f656dd7fff55b6cea00778f0daccde9b913aab904c4a729f9cd526687650f",
+        "rows": [
+          "0000110001101101011000010",
+          "0000110010011110100100101",
+          "0000001110100111101001001",
+          "0000001101011011010110000",
+          "1100000011010101000101010",
+          "1100000011101010001010100",
+          "0011000001110110010001100",
+          "0011000010111001100010010",
+          "0110110101100001000011000",
+          "1001111010010010000011000",
+          "1010011110100100000000111",
+          "0101101101011000000000110",
+          "1101010100010101110000000",
+          "1110101000101010110000000",
+          "0111011001000110001100000",
+          "1011100110001001001100000",
+          "0110000100001100011011011",
+          "1001001000001100100111100",
+          "1010010000000011101001110",
+          "0101100000000011010110111",
+          "0001010111000000110101010",
+          "0010101011000000111010100",
+          "0100011000110000011101100",
+          "1000100100110000101110010"
+        ]
+      }
+    },
+    "25x25_w253": {
+      "previous_min_k33": 2,
+      "achieved_min_k33": 2,
+      "k33_zero_found": false,
+      "methods_tested": [
+        "C99 Column-Bitmask Tabu (180k x 12 restarts, 80.34s, min_k33=2)",
+        "C99 Multi-Threaded SA (20M x 6 restarts, 13.74s, min_k33=25)",
+        "C99 GLS-Tabu (200k x 16 restarts, 118.97s, min_k33=2)",
+        "OR-Tools CP-SAT k=6/k=7 Row & Col Window LNS (UNKNOWN at 5s)"
+      ],
+      "best_near_witness": {
+        "m": 25,
+        "n": 25,
+        "ones": 253,
+        "min_k33_row_triples": 2,
+        "min_k33_col_triples": 2,
+        "row_degree_min_max": [
+          9,
+          11
+        ],
+        "col_degree_min_max": [
+          8,
+          11
+        ],
+        "sha256": "f2db427320778569fd4c99a7fb96408ca2fdf2fff340962551fb5042a8a88d8c",
+        "rows": [
+          "0110110101010001000010100",
+          "1000000010010101101001110",
+          "0000101110001000011011101",
+          "0000010001011010010101110",
+          "0011101001000111000001100",
+          "0000111000000101000110011",
+          "1100110000100110011000101",
+          "0101100100010011000101001",
+          "0001010100101001101000100",
+          "1011010000000000100111101",
+          "0011010010011101011100000",
+          "1000000101001111110010001",
+          "0100011011100001110001001",
+          "0011000011100010001010011",
+          "0101000111000100010100100",
+          "0010001100110100100100101",
+          "1100001010101011000110100",
+          "0100100001101100101111000",
+          "1110001001011000001000001",
+          "1001100010111000000000011",
+          "0110010110001110000001010",
+          "1010000100100001011101010",
+          "0101001000010010111010010",
+          "1000111111000010101100000",
+          "1001011100110100000011000"
+        ]
+      }
+    },
+    "23x24_w231": {
+      "previous_min_k33": 3,
+      "achieved_min_k33": 3,
+      "k33_zero_found": false,
+      "methods_tested": [
+        "C99 Column-Bitmask Tabu (180k x 12 restarts, 69.13s, min_k33=3)",
+        "C99 Multi-Threaded SA (20M x 6 restarts, 14.60s, min_k33=14)",
+        "OR-Tools CP-SAT k=7 Row & Col Window LNS (UNKNOWN at 5s)"
+      ]
+    }
+  }
+}
