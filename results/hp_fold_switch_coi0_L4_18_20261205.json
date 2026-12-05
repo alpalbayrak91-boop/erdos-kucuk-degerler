@@ -1,0 +1,37 @@
+{
+  "paket_kodu": "FLEX-202612051805-6321E4",
+  "konu": "KONU-10-DISIPLINLERARASI-BILIM",
+  "verifier_account": "taylanyaylan78",
+  "coi_status": "COI=0 (independent of hortazork@gmail.com, V15-TUR-20261205180523-F5B709)",
+  "verdict": "ONAYLANDI_VE_UZATILDI (L=4..15 100% match + L=16..18 extension + L=16 Theorem-4 saturation discovery)",
+  "source_sha256": {
+    "tools/hp_fold_switch_coi0_verifier_20261205.cpp": "53ca9987c125bdd24410bc61df46647c13d0afa7ed187b580f21053290f9b277",
+    "tests/test_hp_fold_switch_coi0_20261205.py": "633d6fa0a504030f4444107b284dfce386e853f9aed9283e004ca1d38b7d3dc6"
+  },
+  "sequences_L4_to_L18": {
+    "U": [4, 0, 7, 10, 7, 6, 6, 62, 87, 173, 386, 857, 1539, 3404, 6349],
+    "D_str": [1, 0, 3, 2, 5, 4, 4, 14, 25, 52, 130, 218, 456, 787, 1475],
+    "iso": [0, 0, 1, 0, 3, 2, 3, 0, 0, 7, 26, 38, 106, 231, 337],
+    "FS_edge": [0, 0, 0, 0, 0, 0, 0, 6, 8, 14, 60, 158, 352, 496, 1714],
+    "FS_seq": [0, 0, 0, 0, 0, 0, 0, 12, 15, 24, 99, 259, 556, 768, 2490],
+    "Neut": [4, 0, 4, 10, 2, 2, 2, 68, 76, 158, 296, 902, 1364, 3644, 6456],
+    "Int_FS": [0, 0, 0, 0, 0, 0, 0, 6, 8, 12, 52, 140, 328, 416, 1554],
+    "End_FS": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 8, 18, 24, 80, 160],
+    "End_dE2": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 16],
+    "End_dk1": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 4]
+  },
+  "L16_theorem4_saturation_witnesses": [
+    {"pos": 15, "s_old": "HHPPHHPHPPHPHPHP", "s_new": "HHPPHHPHPPHPHPHH", "e_old": 6, "e_new": 8, "e_old_new": 5, "e_new_old": 7, "dk_old": 1, "dk_new": 3},
+    {"pos": 15, "s_old": "HHPPHHPHHPHPHPHP", "s_new": "HHPPHHPHHPHPHPHH", "e_old": 6, "e_new": 8, "e_old_new": 5, "e_new_old": 7, "dk_old": 1, "dk_new": 3},
+    {"pos": 0,  "s_old": "PHPHPHPPHPHHPPHH", "s_new": "HHPHPHPPHPHHPPHH", "e_old": 6, "e_new": 8, "e_old_new": 5, "e_new_old": 7, "dk_old": 1, "dk_new": 3},
+    {"pos": 0,  "s_old": "PHPHPHPHHPHHPPHH", "s_new": "HHPHPHPHHPHHPPHH", "e_old": 6, "e_new": 8, "e_old_new": 5, "e_new_old": 7, "dk_old": 1, "dk_new": 3}
+  ],
+  "oeis_local_check": {
+    "snapshot": "OEIS 2026-01 (392167 sequences)",
+    "FS_edge_matches": 0,
+    "iso_matches": 0,
+    "U_matches": 0,
+    "D_str_matches": 0
+  },
+  "minor_erratum_in_hortazork_prose": "Sum of SAWs_D4 for L=4..13 is 64,365 (not 64,458 stated in prose); all individual L=4..15 counts (SAWs, U, D_str, iso, FS_edge) are 100% exact."
+}
