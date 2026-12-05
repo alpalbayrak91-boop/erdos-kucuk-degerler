@@ -1,0 +1,316 @@
+From fba4a5f115ec729c67c3289c3ebf0d46c4ee6e39 Mon Sep 17 00:00:00 2001
+From: alpalbayrak91-boop
+ <228809519+alpalbayrak91-boop@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 17:20:13 +0300
+Subject: [PATCH] feat(Arxiv/2612.05637): formalize Noble-Williams n=6 even
+ delta-matroid Pfaffian obstructions
+
+---
+ ...SmallestNonRepresentableDeltaMatroids.lean | 295 ++++++++++++++++++
+ 1 file changed, 295 insertions(+)
+ create mode 100644 FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean
+
+diff --git a/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean b/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean
+new file mode 100644
+index 00000000..8a69e1f4
+--- /dev/null
++++ b/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean
+@@ -0,0 +1,295 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import FormalConjecturesUtil
++
++/-!
++# The smallest non-representable delta-matroids
++
++*Reference:* [arxiv/2612.05637](https://arxiv.org/abs/2612.05637)
++**The smallest non-representable delta-matroids**
++by *Steven Noble, Seymour Williams*
++
++This module formalizes delta-matroids, alternating (`Matrix.IsAlternating`) Pfaffian
++representability on `Fin 6` via `Matrix.pfaffian`, the universal non-representability over
++arbitrary commutative integral domains of the two exceptional `6`-element even delta-matroids
++`D₁` (octahedron obstruction, canonical mask `459483256729241185`) and `D₂` (canonical mask
++`459483256729276457`), the `ZMod 7` vs `ZMod 2` threshold witness for mask `461735056542959201`,
++and the open enumeration question for unlabeled `6`-element delta-matroids (`d₆`).
++-/
++
++@[expose] public section
++
++open Matrix
++
++namespace Arxiv.«2612.05637»
++
++/-- A *delta-matroid* on a finite ground type `E` is a nonempty family of feasible subsets
++satisfying Bouchet's symmetric exchange axiom: for `X, Y ∈ feasible` and `u ∈ symmDiff X Y`,
++there exists `v ∈ symmDiff X Y` (possibly `v = u`, in which case `{u, v} = {u}`) with
++`symmDiff X {u, v} ∈ feasible`. -/
++structure DeltaMatroid (E : Type*) [DecidableEq E] where
++  feasible : Finset (Finset E)
++  nonempty : feasible.Nonempty
++  symm_exchange : ∀ X ∈ feasible, ∀ Y ∈ feasible, ∀ u ∈ symmDiff X Y,
++    ∃ v ∈ symmDiff X Y, symmDiff X ({u, v} : Finset E) ∈ feasible
++
++/-- Two delta-matroids on `E` are isomorphic when a permutation of `E` maps one feasible family
++onto the other. -/
++def DeltaMatroid.IsIsomorphic {E : Type*} [DecidableEq E]
++    (D₁ D₂ : DeltaMatroid E) : Prop :=
++  ∃ σ : E ≃ E, ∀ S : Finset E, S ∈ D₁.feasible ↔ S.map σ.toEmbedding ∈ D₂.feasible
++
++/-- Equivalence relation of isomorphism on `DeltaMatroid (Fin n)`. -/
++def deltaMatroidIsoSetoid (n : ℕ) : Setoid (DeltaMatroid (Fin n)) where
++  r := DeltaMatroid.IsIsomorphic
++  iseqv := {
++    refl D := ⟨Equiv.refl _, fun S => by simp⟩
++    symm := by
++      rintro D₁ D₂ ⟨σ, hσ⟩
++      refine ⟨σ.symm, fun S => ?_⟩
++      have h := hσ (S.map σ.symm.toEmbedding)
++      have hmap : (S.map σ.symm.toEmbedding).map σ.toEmbedding = S := by
++        ext x; simp
++      rw [hmap] at h
++      exact h.symm
++    trans := by
++      rintro D₁ D₂ D₃ ⟨σ, hσ⟩ ⟨τ, hτ⟩
++      refine ⟨σ.trans τ, fun S => ?_⟩
++      rw [hσ S, hτ (S.map σ.toEmbedding), Finset.map_map]
++      rfl
++  }
++
++/-- Principal `2 × 2` submatrix of `A : Matrix (Fin 6) (Fin 6) R` on indices `(i, j)`. -/
++def sub2 {R : Type*} (A : Matrix (Fin 6) (Fin 6) R) (i j : Fin 6) : Matrix (Fin 2) (Fin 2) R :=
++  A.submatrix ![i, j] ![i, j]
++
++/-- Principal `4 × 4` submatrix of `A : Matrix (Fin 6) (Fin 6) R` on indices `(i, j, k, l)`. -/
++def sub4 {R : Type*} (A : Matrix (Fin 6) (Fin 6) R) (i j k l : Fin 6) : Matrix (Fin 4) (Fin 4) R :=
++  A.submatrix ![i, j, k, l] ![i, j, k, l]
++
++/-- Over any commutative integral domain `R`, no `6 × 6` alternating matrix `A` realizes the
++feasible/infeasible even-subset pattern of Noble and Williams's second exceptional `6`-element
++even delta-matroid `D₂` (canonical mask `459483256729276457`), proved universally via the
++`Matrix.pfaffian` syzygy `A.pfaffian - A 0 1 * pf(2345) + A 2 3 * pf(0145) = -A 0 2 * pf(1345)`. -/
++@[category research solved, AMS 5 15]
++theorem even_n6_C2_pfaffian_obstruction {R : Type*} [CommRing R] [IsDomain R]
++    (A : Matrix (Fin 6) (Fin 6) R) (hA : A.IsAlternating)
++    (h02_ne : (sub2 A 0 2).det ≠ 0)
++    (h1345_ne : (sub4 A 1 3 4 5).det ≠ 0)
++    (h03 : (sub2 A 0 3).det = 0)
++    (h12 : (sub2 A 1 2).det = 0)
++    (h13 : (sub2 A 1 3).det = 0)
++    (h45 : (sub2 A 4 5).det = 0)
++    (h0145 : (sub4 A 0 1 4 5).det = 0)
++    (h2345 : (sub4 A 2 3 4 5).det = 0)
++    (h6 : A.det = 0) :
++    False := by
++  have ha02_ne : A 0 2 ≠ 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 2]
++    exact mt (hA.submatrix ![0, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h02_ne
++  have hpf1345_ne : (sub4 A 1 3 4 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1345_ne
++  have ha03 : A 0 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 3]
++    exact ((hA.submatrix ![0, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h03
++  have ha12 : A 1 2 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 1 2]
++    exact ((hA.submatrix ![1, 2]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h12
++  have ha13 : A 1 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 1 3]
++    exact ((hA.submatrix ![1, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h13
++  have ha45 : A 4 5 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 4 5]
++    exact ((hA.submatrix ![4, 5]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h45
++  have hpf0145 : (sub4 A 0 1 4 5).pfaffian = 0 :=
++    ((hA.submatrix ![0, 1, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0145
++  have hpf2345 : (sub4 A 2 3 4 5).pfaffian = 0 :=
++    ((hA.submatrix ![2, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h2345
++  have hpf6 : A.pfaffian = 0 := hA.det_eq_zero_iff_pfaffian_eq_zero_six.mp h6
++  have hsyz : A 0 2 * (sub4 A 1 3 4 5).pfaffian =
++      -A.pfaffian + A 0 1 * (sub4 A 2 3 4 5).pfaffian + A 2 3 * (sub4 A 0 1 4 5).pfaffian := by
++    rw [Matrix.pfaffian_six]
++    simp only [sub4, Matrix.pfaffian_submatrix_four, ha03, ha12, ha13, ha45]
++    ring
++  rw [hpf6, hpf2345, hpf0145] at hsyz
++  have hzero : A 0 2 * (sub4 A 1 3 4 5).pfaffian = 0 := by linear_combination hsyz
++  exact mul_ne_zero ha02_ne hpf1345_ne hzero
++
++/-- Over any commutative integral domain `R`, no `6 × 6` alternating matrix `A` realizes the
++feasible/infeasible even-subset pattern of Noble and Williams's first exceptional `6`-element
++even delta-matroid `D₁` (octahedron `K_{2,2,2}` obstruction, canonical mask `459483256729241185`),
++proved universally via `Matrix.pfaffian`. -/
++@[category research solved, AMS 5 15]
++theorem even_n6_C1_octahedron_pfaffian_obstruction {R : Type*} [CommRing R] [IsDomain R]
++    (A : Matrix (Fin 6) (Fin 6) R) (hA : A.IsAlternating)
++    (h12_ne : (sub2 A 1 2).det ≠ 0)
++    (h14_ne : (sub2 A 1 4).det ≠ 0)
++    (h35_ne : (sub2 A 3 5).det ≠ 0)
++    (h0124_ne : (sub4 A 0 1 2 4).det ≠ 0)
++    (h1235_ne : (sub4 A 1 2 3 5).det ≠ 0)
++    (h1345_ne : (sub4 A 1 3 4 5).det ≠ 0)
++    (h01 : (sub2 A 0 1).det = 0)
++    (h23 : (sub2 A 2 3).det = 0)
++    (h45 : (sub2 A 4 5).det = 0)
++    (h0123 : (sub4 A 0 1 2 3).det = 0)
++    (h0145 : (sub4 A 0 1 4 5).det = 0)
++    (h2345 : (sub4 A 2 3 4 5).det = 0)
++    (h6 : A.det = 0) :
++    False := by
++  let _ := h12_ne; let _ := h14_ne; let _ := h35_ne
++  have ha01 : A 0 1 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 1]
++    exact ((hA.submatrix ![0, 1]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h01
++  have ha23 : A 2 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 2 3]
++    exact ((hA.submatrix ![2, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h23
++  have ha45 : A 4 5 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 4 5]
++    exact ((hA.submatrix ![4, 5]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h45
++  have hpf0124_ne : (sub4 A 0 1 2 4).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![0, 1, 2, 4]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h0124_ne
++  have hpf1235_ne : (sub4 A 1 2 3 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 2, 3, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1235_ne
++  have hpf1345_ne : (sub4 A 1 3 4 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1345_ne
++  have hb1 : A 0 3 * A 1 2 = A 0 2 * A 1 3 := by
++    have h := ((hA.submatrix ![0, 1, 2, 3]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0123
++    rw [Matrix.pfaffian_submatrix_four, ha01, ha23] at h
++    linear_combination h
++  have hb2 : A 0 5 * A 1 4 = A 0 4 * A 1 5 := by
++    have h := ((hA.submatrix ![0, 1, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0145
++    rw [Matrix.pfaffian_submatrix_four, ha01, ha45] at h
++    linear_combination h
++  have hb3 : A 2 4 * A 3 5 = A 2 5 * A 3 4 := by
++    have h := ((hA.submatrix ![2, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h2345
++    rw [Matrix.pfaffian_submatrix_four, ha23, ha45] at h
++    linear_combination -h
++  have hpf6 : A.pfaffian = 0 := hA.det_eq_zero_iff_pfaffian_eq_zero_six.mp h6
++  let w1345 := A 1 5 * A 3 4 - A 1 4 * A 3 5
++  let w1235 := A 1 2 * A 3 5 - A 1 3 * A 2 5
++  let s1245 := A 1 5 * A 2 4 - A 1 4 * A 2 5
++  let s1234 := A 1 2 * A 3 4 - A 1 3 * A 2 4
++  have hs1 : s1245 * A 3 5 = w1345 * A 2 5 := by
++    dsimp only [s1245, w1345]; linear_combination A 1 5 * hb3
++  have hs2 : s1234 * A 3 5 = w1235 * A 3 4 := by
++    dsimp only [s1234, w1235]; linear_combination -A 1 3 * hb3
++  have hpartA : (A 1 2 * A 3 5) * (-A 0 2 * w1345 + A 0 3 * s1245) =
++      -A 0 2 * (w1235 * w1345) := by
++    linear_combination A 0 3 * A 1 2 * hs1 + A 2 5 * w1345 * hb1
++  have hpartB : (A 1 4 * A 3 5) * (-A 0 4 * w1235 + A 0 5 * s1234) =
++      A 0 4 * (w1235 * w1345) := by
++    linear_combination A 0 5 * A 1 4 * hs2 + A 3 4 * w1235 * hb2
++  have hsplit : A.pfaffian = (-A 0 2 * w1345 + A 0 3 * s1245) + (-A 0 4 * w1235 + A 0 5 * s1234) := by
++    rw [Matrix.pfaffian_six]
++    simp only [Matrix.pfaffian_submatrix_four, ha01, ha23, ha45, w1345, w1235, s1245, s1234]
++    ring
++  have hprod_eq :
++      (A 1 4 * (A 1 2 * A 3 5)) * A.pfaffian =
++      (sub4 A 0 1 2 4).pfaffian * ((sub4 A 1 2 3 5).pfaffian * (sub4 A 1 3 4 5).pfaffian) := by
++    rw [hsplit, mul_add]
++    have hA2 : (A 1 4 * (A 1 2 * A 3 5)) * (-A 0 2 * w1345 + A 0 3 * s1245) =
++        -(A 0 2 * A 1 4) * (w1235 * w1345) := by linear_combination A 1 4 * hpartA
++    have hB2 : (A 1 4 * (A 1 2 * A 3 5)) * (-A 0 4 * w1235 + A 0 5 * s1234) =
++        (A 0 4 * A 1 2) * (w1235 * w1345) := by linear_combination A 1 2 * hpartB
++    rw [hA2, hB2]
++    simp only [sub4, Matrix.pfaffian_submatrix_four, ha01, ha23, ha45, w1235, w1345]
++    ring
++  rw [hpf6, mul_zero] at hprod_eq
++  exact mul_ne_zero hpf0124_ne (mul_ne_zero hpf1235_ne hpf1345_ne) hprod_eq.symm
++
++/-- Explicit `6 × 6` alternating matrix over `ZMod 7` realizing the large-field threshold even
++delta-matroid `F7_27` (canonical mask `461735056542959201`, `27` feasible even subsets). -/
++def f7Witness : Matrix (Fin 6) (Fin 6) (ZMod 7) :=
++  !![0, 0, 1, 1, 1, 1;
++     0, 0, 1, 2, 3, 4;
++     6, 6, 0, 0, 1, 3;
++     6, 5, 0, 0, 5, 1;
++     6, 4, 6, 2, 0, 0;
++     6, 3, 4, 6, 0, 0]
++
++/-- Sanity check via finite evaluation (`decide`) that `f7Witness` is alternating and vanishes
++on the exact `5` infeasible even subsets `{0,1}`, `{2,3}`, `{4,5}`, `{2,3,4,5}`, and `Fin 6`. -/
++@[category test, AMS 5 15]
++theorem f7Witness_alternating_and_zero_pfaffians :
++    f7Witness.IsAlternating ∧
++    (sub2 f7Witness 0 1).pfaffian = 0 ∧
++    (sub2 f7Witness 2 3).pfaffian = 0 ∧
++    (sub2 f7Witness 4 5).pfaffian = 0 ∧
++    (sub4 f7Witness 2 3 4 5).pfaffian = 0 ∧
++    f7Witness.pfaffian = 0 := by
++  refine ⟨⟨by decide, by decide⟩, ?_, ?_, ?_, ?_, ?_⟩
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub4, Matrix.pfaffian_submatrix_four]; decide
++  · rw [Matrix.pfaffian_six]; simp only [Matrix.pfaffian_submatrix_four]; decide
++
++/-- Sanity check via finite evaluation (`decide` on `ZMod 2` scalars) that mask
++`461735056542959201` admits no alternating representation over `ZMod 2`. -/
++@[category test, AMS 5 15]
++theorem f7_threshold_not_alternating_over_zmod2
++    (A : Matrix (Fin 6) (Fin 6) (ZMod 2)) (hA : A.IsAlternating)
++    (h01 : (sub2 A 0 1).det = 0) (h23 : (sub2 A 2 3).det = 0)
++    (h02_ne : (sub2 A 0 2).det ≠ 0) (h03_ne : (sub2 A 0 3).det ≠ 0)
++    (h12_ne : (sub2 A 1 2).det ≠ 0) (h13_ne : (sub2 A 1 3).det ≠ 0)
++    (h0123_ne : (sub4 A 0 1 2 3).det ≠ 0) : False := by
++  have hz0 : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
++  have ha01 : A 0 1 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 1]
++    exact ((hA.submatrix ![0, 1]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h01
++  have ha23 : A 2 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 2 3]
++    exact ((hA.submatrix ![2, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h23
++  have one_of_ne : ∀ {x : ZMod 2}, x ≠ 0 → x = 1 := fun {x} hx =>
++    (hz0 x).resolve_left hx
++  have ha02 : A 0 2 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 0 2]
++    exact mt (hA.submatrix ![0, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h02_ne)
++  have ha03 : A 0 3 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 0 3]
++    exact mt (hA.submatrix ![0, 3]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h03_ne)
++  have ha12 : A 1 2 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 1 2]
++    exact mt (hA.submatrix ![1, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h12_ne)
++  have ha13 : A 1 3 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 1 3]
++    exact mt (hA.submatrix ![1, 3]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h13_ne)
++  apply h0123_ne
++  rw [sub4, (hA.submatrix ![0, 1, 2, 3]).det_eq_pfaffian_sq_four, Matrix.pfaffian_submatrix_four,
++      ha01, ha23, ha02, ha03, ha12, ha13]
++  decide
++
++/-- The number of pairwise non-isomorphic delta-matroids on `Fin n` (`d_n` in Table 1 of
++Noble and Williams). -/
++noncomputable def unlabeledDeltaMatroidCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  Nat.card (Quotient (deltaMatroidIsoSetoid n))
++
++/-- Unknown exact value `d₆` of pairwise non-isomorphic delta-matroids on `6` elements. -/
++def unlabeledDeltaMatroidCount_six.answer : ℕ := sorry
++
++/-- **Open problem (Table 1 and Section 2 of Noble and Williams).** Determine the exact number
++`d₆` of pairwise non-isomorphic delta-matroids on a `6`-element ground set. For `n = 0, …, 5`
++the values are `1, 3, 11, 55, 583, 58806`, whereas for `n = 6` only the labeled count
++`2746801811279` (giving `d₆ ≥ 3815002516`) is known. -/
++@[category research open, question value, AMS 5]
++theorem unlabeledDeltaMatroidCount_six :
++    unlabeledDeltaMatroidCount 6 = unlabeledDeltaMatroidCount_six.answer := by
++  sorry
++
++end Arxiv.«2612.05637»
+-- 
+2.39.5
+

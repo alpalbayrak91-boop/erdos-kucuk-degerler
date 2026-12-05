@@ -1,0 +1,1089 @@
+diff --git a/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean b/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean
+new file mode 100644
+index 00000000..1bdc4059
+--- /dev/null
++++ b/FormalConjectures/Arxiv/2612.03877/AntichainBoundary.lean
+@@ -0,0 +1,185 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import FormalConjecturesUtil
++
++/-!
++# Monotone Boolean functions with antichain boundary
++
++*Reference:* [arxiv/2612.03877](https://arxiv.org/abs/2612.03877)
++**Monotone Boolean Functions with Antichain Boundary**
++by *Endre Boros, Péter L. Erdős, György Turán*
++
++This module connects the minimal-true / maximal-false boundary of monotone Boolean functions
++on the Boolean hypercube `Fin n → Bool` (and `Finset (Fin n)`) to `Finset.IsAntichain` and
++`CovBy` (`⋖`), proves the cover-edge antichain boundary equivalence, the 2-bit slice
++orthogonality equivalence, and Proposition 7.2 (every dummy-variable extension of a monotone
++Boolean function has antichain boundary), and states the open minimal-boundary ABM extension
++complexity / extremal question.
++-/
++
++@[expose] public section
++
++namespace Arxiv.«2612.03877»
++
++/-- The Boolean hypercube `{0, 1}^n` modeled as `Fin n → Bool` with coordinatewise order. -/
++abbrev Hypercube (n : ℕ) : Type := Fin n → Bool
++
++/-- An `n`-variable Boolean function `f : Hypercube n → Bool` is *antichain boundary monotone*
++(ABM) if it is monotone and its boundary `MonotoneBool.boundary f` is an antichain. -/
++def IsABM {n : ℕ} (f : Hypercube n → Bool) : Prop :=
++  MonotoneBool.IsMonotone f ∧ IsAntichain (· ≤ ·) (MonotoneBool.boundary f)
++
++/-- Cover-edge characterization on `Finset (Fin n)`: for any monotone Boolean valuation
++`f : Finset (Fin n) → Bool`, `(MonotoneBool.boundaryFinset f).IsAntichain (· ≤ ·)` holds if and
++only if no maximal false subset `X` is covered (`X ⋖ Y`) by a minimal true subset `Y`. -/
++@[category API, AMS 5 6]
++theorem finset_boundary_isAntichain_iff_forall_not_covBy {n : ℕ}
++    {f : Finset (Fin n) → Bool} (hf : MonotoneBool.IsMonotone f) :
++    (MonotoneBool.boundaryFinset f).IsAntichain (· ≤ ·) ↔
++      ∀ X ∈ MonotoneBool.maxFalseFinset f, ∀ Y ∈ MonotoneBool.minTrueFinset f, ¬ (X ⋖ Y) :=
++  MonotoneBool.finset_isAntichain_boundaryFinset_iff_forall_not_covBy hf
++
++/-- Cover-edge characterization on `Hypercube n`: a monotone Boolean function `f` is ABM if and
++only if no `x ∈ MonotoneBool.maxFalse f` is covered (`x ⋖ y`) by any `y ∈ MonotoneBool.minTrue f`. -/
++@[category API, AMS 5 6]
++theorem isABM_iff_forall_not_covBy {n : ℕ} {f : Hypercube n → Bool}
++    (hf : MonotoneBool.IsMonotone f) :
++    IsABM f ↔ ∀ x ∈ MonotoneBool.maxFalse f, ∀ y ∈ MonotoneBool.minTrue f, ¬ (x ⋖ y) := by
++  have : WellFoundedLT (Hypercube n) := Finite.to_wellFoundedLT
++  unfold IsABM
++  exact ⟨fun h => (MonotoneBool.isAntichain_boundary_iff_forall_not_covBy hf).mp h.2,
++    fun h => ⟨hf, (MonotoneBool.isAntichain_boundary_iff_forall_not_covBy hf).mpr h⟩⟩
++
++/-- Two-bit slice cross-orthogonality equivalence used in exact `n = 7` ABM enumeration:
++when `dp0 → ¬ g00` and `dm1 → g01`, `(dp0 ∧ g01 ∧ g10) ∧ (dm1 ∧ ¬ g00)` is equivalent to
++`g10 ∧ dp0 ∧ dm1`. -/
++@[category API, AMS 5 6]
++theorem abm_slice_cross01_disjoint_iff (g00 g01 g10 dp0 dm1 : Prop)
++    (h_dp0 : dp0 → ¬ g00) (h_dm1 : dm1 → g01) :
++    ((dp0 ∧ g01 ∧ g10) ∧ (dm1 ∧ ¬ g00)) ↔ (g10 ∧ dp0 ∧ dm1) :=
++  ⟨fun h => ⟨h.1.2.2, h.1.1, h.2.1⟩,
++   fun ⟨hg10, hdp0, hdm1⟩ => ⟨⟨hdp0, h_dm1 hdm1, hg10⟩, ⟨hdm1, h_dp0 hdp0⟩⟩⟩
++
++/-- Dummy-variable extension `g(x_1, …, x_n, x_{n+1}) = f(x_1, …, x_n)` from Proposition 7.2 of
++Boros, Erdős, and Turán. -/
++def dummyExtension {n : ℕ} (f : Hypercube n → Bool) : Hypercube (n + 1) → Bool :=
++  fun x => f (x ∘ Fin.castSucc)
++
++/-- **Proposition 7.2 (Boros, Erdős, and Turán).** For every monotone Boolean function `f` in
++`n` variables, its `(n + 1)`-variable dummy extension `dummyExtension f` is an ABM function. -/
++@[category API, AMS 5 6]
++theorem isABM_dummyExtension {n : ℕ} {f : Hypercube n → Bool}
++    (hf : MonotoneBool.IsMonotone f) : IsABM (dummyExtension f) := by
++  have hmono : MonotoneBool.IsMonotone (dummyExtension f) := by
++    intro x y hxy hfx
++    exact hf (fun i => hxy (Fin.castSucc i)) hfx
++  rw [isABM_iff_forall_not_covBy hmono]
++  intro x hx y hy hcov
++  have hx_max := MonotoneBool.mem_maxFalse_iff.mp hx
++  have hy_min := MonotoneBool.mem_minTrue_iff.mp hy
++  have hx_last : x (Fin.last n) = true := by
++    by_contra hxf
++    have hxf' : x (Fin.last n) = false := Bool.eq_false_iff.mpr hxf
++    let x' : Hypercube (n + 1) := Function.update x (Fin.last n) true
++    have hx_le : x ≤ x' := by
++      intro i
++      by_cases hi : i = Fin.last n
++      · subst hi; simp [x', hxf']
++      · simp [x', hi]
++    have hfx' : dummyExtension f x' = false := by
++      have hproj : x' ∘ Fin.castSucc = x ∘ Fin.castSucc := by
++        ext i; simp [x', Fin.castSucc_ne_last]
++      simpa [dummyExtension, hproj] using hx_max.prop
++    have hxeq : x = x' := hx_max.eq_of_le hfx' hx_le
++    have htrue : x' (Fin.last n) = true := by simp [x']
++    rw [← hxeq, hxf'] at htrue
++    exact Bool.noConfusion htrue
++  have hy_last : y (Fin.last n) = false := by
++    by_contra hyt
++    have hyt' : y (Fin.last n) = true := Bool.eq_true_of_not_eq_false hyt
++    let y' : Hypercube (n + 1) := Function.update y (Fin.last n) false
++    have hy_le : y' ≤ y := by
++      intro i
++      by_cases hi : i = Fin.last n
++      · subst hi; simp [y', hyt']
++      · simp [y', hi]
++    have hfy' : dummyExtension f y' = true := by
++      have hproj : y' ∘ Fin.castSucc = y ∘ Fin.castSucc := by
++        ext i; simp [y', Fin.castSucc_ne_last]
++      simpa [dummyExtension, hproj] using hy_min.prop
++    have hyeq : y' = y := hy_min.eq_of_le hfy' hy_le
++    have hfalse : y' (Fin.last n) = false := by simp [y']
++    rw [hyeq, hyt'] at hfalse
++    exact Bool.noConfusion hfalse
++  have hle_last : x (Fin.last n) ≤ y (Fin.last n) := hcov.le (Fin.last n)
++  rw [hx_last, hy_last] at hle_last
++  exact Bool.noConfusion (le_antisymm hle_last (Bool.false_le true))
++
++/-- Number of monotone Boolean functions on `Hypercube n` (Dedekind numbers `M(n)`). -/
++noncomputable def monotoneBoolCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  (Finset.univ.filter fun f : Hypercube n → Bool => MonotoneBool.IsMonotone f).card
++
++/-- Number of antichain-boundary monotone Boolean functions on `Hypercube n` (`ABM(n)`
++including the two constant functions). -/
++noncomputable def abmBoolCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  (Finset.univ.filter fun f : Hypercube n → Bool => IsABM f).card
++
++/-- **Theorem 5.1 (Boros, Erdős, and Turán).** Asymptotically `log₂ ABM(n) ~ log₂ M(n)` as
++`n → ∞`, i.e., `Real.log (abmBoolCount n) / Real.log (monotoneBoolCount n) → 1`. -/
++@[category research solved, AMS 5 6]
++theorem log_abmBoolCount_asymp_log_monotoneBoolCount :
++    Filter.Tendsto
++      (fun n : ℕ => Real.log (abmBoolCount n : ℝ) / Real.log (monotoneBoolCount n : ℝ))
++      Filter.atTop (nhds 1) := by
++  sorry
++
++/-- Unknown exact count of unlabeled (`S_n`-inequivalent) ABM Boolean functions on `7` variables
++(values for `n = 1, …, 6` are `2, 3, 5, 13, 61, 2540`). -/
++def unlabeledAbmCount_seven.answer : ℕ := sorry
++
++/-- Two Boolean functions on `Hypercube n` are `S_n`-equivalent if one is obtained from the
++other by permuting input coordinates. -/
++def HypercubeIso {n : ℕ} (f g : Hypercube n → Bool) : Prop :=
++  ∃ σ : Fin n ≃ Fin n, ∀ x : Hypercube n, f (x ∘ σ) = g x
++
++/-- Equivalence relation of coordinate permutation on ABM functions of `n` variables. -/
++def abmPermSetoid (n : ℕ) : Setoid {f : Hypercube n → Bool // IsABM f} where
++  r f g := HypercubeIso f.1 g.1
++  iseqv := {
++    refl f := ⟨Equiv.refl _, fun _ => rfl⟩
++    symm := by
++      rintro f g ⟨σ, hσ⟩
++      refine ⟨σ.symm, fun x => ?_⟩
++      simpa [Function.comp_def] using (hσ (x ∘ σ.symm)).symm
++    trans := by
++      rintro f g h ⟨σ, hσ⟩ ⟨τ, hτ⟩
++      refine ⟨σ.trans τ, fun x => ?_⟩
++      rw [← hτ x, ← hσ (x ∘ τ)]
++      rfl
++  }
++
++/-- Open value question: determine the exact number of `S₇`-inequivalent ABM Boolean functions
++in `7` variables (extending `2, 3, 5, 13, 61, 2540` for `n = 1, …, 6`). -/
++@[category research open, question value, AMS 5 6]
++theorem unlabeledAbmCount_seven :
++    Nat.card (Quotient (abmPermSetoid 7)) = unlabeledAbmCount_seven.answer := by
++  sorry
++
++end Arxiv.«2612.03877»
+diff --git a/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean b/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean
+new file mode 100644
+index 00000000..8a69e1f4
+--- /dev/null
++++ b/FormalConjectures/Arxiv/2612.05637/SmallestNonRepresentableDeltaMatroids.lean
+@@ -0,0 +1,295 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import FormalConjecturesUtil
++
++/-!
++# The smallest non-representable delta-matroids
++
++*Reference:* [arxiv/2612.05637](https://arxiv.org/abs/2612.05637)
++**The smallest non-representable delta-matroids**
++by *Steven Noble, Seymour Williams*
++
++This module formalizes delta-matroids, alternating (`Matrix.IsAlternating`) Pfaffian
++representability on `Fin 6` via `Matrix.pfaffian`, the universal non-representability over
++arbitrary commutative integral domains of the two exceptional `6`-element even delta-matroids
++`D₁` (octahedron obstruction, canonical mask `459483256729241185`) and `D₂` (canonical mask
++`459483256729276457`), the `ZMod 7` vs `ZMod 2` threshold witness for mask `461735056542959201`,
++and the open enumeration question for unlabeled `6`-element delta-matroids (`d₆`).
++-/
++
++@[expose] public section
++
++open Matrix
++
++namespace Arxiv.«2612.05637»
++
++/-- A *delta-matroid* on a finite ground type `E` is a nonempty family of feasible subsets
++satisfying Bouchet's symmetric exchange axiom: for `X, Y ∈ feasible` and `u ∈ symmDiff X Y`,
++there exists `v ∈ symmDiff X Y` (possibly `v = u`, in which case `{u, v} = {u}`) with
++`symmDiff X {u, v} ∈ feasible`. -/
++structure DeltaMatroid (E : Type*) [DecidableEq E] where
++  feasible : Finset (Finset E)
++  nonempty : feasible.Nonempty
++  symm_exchange : ∀ X ∈ feasible, ∀ Y ∈ feasible, ∀ u ∈ symmDiff X Y,
++    ∃ v ∈ symmDiff X Y, symmDiff X ({u, v} : Finset E) ∈ feasible
++
++/-- Two delta-matroids on `E` are isomorphic when a permutation of `E` maps one feasible family
++onto the other. -/
++def DeltaMatroid.IsIsomorphic {E : Type*} [DecidableEq E]
++    (D₁ D₂ : DeltaMatroid E) : Prop :=
++  ∃ σ : E ≃ E, ∀ S : Finset E, S ∈ D₁.feasible ↔ S.map σ.toEmbedding ∈ D₂.feasible
++
++/-- Equivalence relation of isomorphism on `DeltaMatroid (Fin n)`. -/
++def deltaMatroidIsoSetoid (n : ℕ) : Setoid (DeltaMatroid (Fin n)) where
++  r := DeltaMatroid.IsIsomorphic
++  iseqv := {
++    refl D := ⟨Equiv.refl _, fun S => by simp⟩
++    symm := by
++      rintro D₁ D₂ ⟨σ, hσ⟩
++      refine ⟨σ.symm, fun S => ?_⟩
++      have h := hσ (S.map σ.symm.toEmbedding)
++      have hmap : (S.map σ.symm.toEmbedding).map σ.toEmbedding = S := by
++        ext x; simp
++      rw [hmap] at h
++      exact h.symm
++    trans := by
++      rintro D₁ D₂ D₃ ⟨σ, hσ⟩ ⟨τ, hτ⟩
++      refine ⟨σ.trans τ, fun S => ?_⟩
++      rw [hσ S, hτ (S.map σ.toEmbedding), Finset.map_map]
++      rfl
++  }
++
++/-- Principal `2 × 2` submatrix of `A : Matrix (Fin 6) (Fin 6) R` on indices `(i, j)`. -/
++def sub2 {R : Type*} (A : Matrix (Fin 6) (Fin 6) R) (i j : Fin 6) : Matrix (Fin 2) (Fin 2) R :=
++  A.submatrix ![i, j] ![i, j]
++
++/-- Principal `4 × 4` submatrix of `A : Matrix (Fin 6) (Fin 6) R` on indices `(i, j, k, l)`. -/
++def sub4 {R : Type*} (A : Matrix (Fin 6) (Fin 6) R) (i j k l : Fin 6) : Matrix (Fin 4) (Fin 4) R :=
++  A.submatrix ![i, j, k, l] ![i, j, k, l]
++
++/-- Over any commutative integral domain `R`, no `6 × 6` alternating matrix `A` realizes the
++feasible/infeasible even-subset pattern of Noble and Williams's second exceptional `6`-element
++even delta-matroid `D₂` (canonical mask `459483256729276457`), proved universally via the
++`Matrix.pfaffian` syzygy `A.pfaffian - A 0 1 * pf(2345) + A 2 3 * pf(0145) = -A 0 2 * pf(1345)`. -/
++@[category research solved, AMS 5 15]
++theorem even_n6_C2_pfaffian_obstruction {R : Type*} [CommRing R] [IsDomain R]
++    (A : Matrix (Fin 6) (Fin 6) R) (hA : A.IsAlternating)
++    (h02_ne : (sub2 A 0 2).det ≠ 0)
++    (h1345_ne : (sub4 A 1 3 4 5).det ≠ 0)
++    (h03 : (sub2 A 0 3).det = 0)
++    (h12 : (sub2 A 1 2).det = 0)
++    (h13 : (sub2 A 1 3).det = 0)
++    (h45 : (sub2 A 4 5).det = 0)
++    (h0145 : (sub4 A 0 1 4 5).det = 0)
++    (h2345 : (sub4 A 2 3 4 5).det = 0)
++    (h6 : A.det = 0) :
++    False := by
++  have ha02_ne : A 0 2 ≠ 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 2]
++    exact mt (hA.submatrix ![0, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h02_ne
++  have hpf1345_ne : (sub4 A 1 3 4 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1345_ne
++  have ha03 : A 0 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 3]
++    exact ((hA.submatrix ![0, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h03
++  have ha12 : A 1 2 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 1 2]
++    exact ((hA.submatrix ![1, 2]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h12
++  have ha13 : A 1 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 1 3]
++    exact ((hA.submatrix ![1, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h13
++  have ha45 : A 4 5 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 4 5]
++    exact ((hA.submatrix ![4, 5]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h45
++  have hpf0145 : (sub4 A 0 1 4 5).pfaffian = 0 :=
++    ((hA.submatrix ![0, 1, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0145
++  have hpf2345 : (sub4 A 2 3 4 5).pfaffian = 0 :=
++    ((hA.submatrix ![2, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h2345
++  have hpf6 : A.pfaffian = 0 := hA.det_eq_zero_iff_pfaffian_eq_zero_six.mp h6
++  have hsyz : A 0 2 * (sub4 A 1 3 4 5).pfaffian =
++      -A.pfaffian + A 0 1 * (sub4 A 2 3 4 5).pfaffian + A 2 3 * (sub4 A 0 1 4 5).pfaffian := by
++    rw [Matrix.pfaffian_six]
++    simp only [sub4, Matrix.pfaffian_submatrix_four, ha03, ha12, ha13, ha45]
++    ring
++  rw [hpf6, hpf2345, hpf0145] at hsyz
++  have hzero : A 0 2 * (sub4 A 1 3 4 5).pfaffian = 0 := by linear_combination hsyz
++  exact mul_ne_zero ha02_ne hpf1345_ne hzero
++
++/-- Over any commutative integral domain `R`, no `6 × 6` alternating matrix `A` realizes the
++feasible/infeasible even-subset pattern of Noble and Williams's first exceptional `6`-element
++even delta-matroid `D₁` (octahedron `K_{2,2,2}` obstruction, canonical mask `459483256729241185`),
++proved universally via `Matrix.pfaffian`. -/
++@[category research solved, AMS 5 15]
++theorem even_n6_C1_octahedron_pfaffian_obstruction {R : Type*} [CommRing R] [IsDomain R]
++    (A : Matrix (Fin 6) (Fin 6) R) (hA : A.IsAlternating)
++    (h12_ne : (sub2 A 1 2).det ≠ 0)
++    (h14_ne : (sub2 A 1 4).det ≠ 0)
++    (h35_ne : (sub2 A 3 5).det ≠ 0)
++    (h0124_ne : (sub4 A 0 1 2 4).det ≠ 0)
++    (h1235_ne : (sub4 A 1 2 3 5).det ≠ 0)
++    (h1345_ne : (sub4 A 1 3 4 5).det ≠ 0)
++    (h01 : (sub2 A 0 1).det = 0)
++    (h23 : (sub2 A 2 3).det = 0)
++    (h45 : (sub2 A 4 5).det = 0)
++    (h0123 : (sub4 A 0 1 2 3).det = 0)
++    (h0145 : (sub4 A 0 1 4 5).det = 0)
++    (h2345 : (sub4 A 2 3 4 5).det = 0)
++    (h6 : A.det = 0) :
++    False := by
++  let _ := h12_ne; let _ := h14_ne; let _ := h35_ne
++  have ha01 : A 0 1 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 1]
++    exact ((hA.submatrix ![0, 1]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h01
++  have ha23 : A 2 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 2 3]
++    exact ((hA.submatrix ![2, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h23
++  have ha45 : A 4 5 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 4 5]
++    exact ((hA.submatrix ![4, 5]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h45
++  have hpf0124_ne : (sub4 A 0 1 2 4).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![0, 1, 2, 4]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h0124_ne
++  have hpf1235_ne : (sub4 A 1 2 3 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 2, 3, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1235_ne
++  have hpf1345_ne : (sub4 A 1 3 4 5).pfaffian ≠ 0 :=
++    mt (hA.submatrix ![1, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four.mpr h1345_ne
++  have hb1 : A 0 3 * A 1 2 = A 0 2 * A 1 3 := by
++    have h := ((hA.submatrix ![0, 1, 2, 3]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0123
++    rw [Matrix.pfaffian_submatrix_four, ha01, ha23] at h
++    linear_combination h
++  have hb2 : A 0 5 * A 1 4 = A 0 4 * A 1 5 := by
++    have h := ((hA.submatrix ![0, 1, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h0145
++    rw [Matrix.pfaffian_submatrix_four, ha01, ha45] at h
++    linear_combination h
++  have hb3 : A 2 4 * A 3 5 = A 2 5 * A 3 4 := by
++    have h := ((hA.submatrix ![2, 3, 4, 5]).det_eq_zero_iff_pfaffian_eq_zero_four).mp h2345
++    rw [Matrix.pfaffian_submatrix_four, ha23, ha45] at h
++    linear_combination -h
++  have hpf6 : A.pfaffian = 0 := hA.det_eq_zero_iff_pfaffian_eq_zero_six.mp h6
++  let w1345 := A 1 5 * A 3 4 - A 1 4 * A 3 5
++  let w1235 := A 1 2 * A 3 5 - A 1 3 * A 2 5
++  let s1245 := A 1 5 * A 2 4 - A 1 4 * A 2 5
++  let s1234 := A 1 2 * A 3 4 - A 1 3 * A 2 4
++  have hs1 : s1245 * A 3 5 = w1345 * A 2 5 := by
++    dsimp only [s1245, w1345]; linear_combination A 1 5 * hb3
++  have hs2 : s1234 * A 3 5 = w1235 * A 3 4 := by
++    dsimp only [s1234, w1235]; linear_combination -A 1 3 * hb3
++  have hpartA : (A 1 2 * A 3 5) * (-A 0 2 * w1345 + A 0 3 * s1245) =
++      -A 0 2 * (w1235 * w1345) := by
++    linear_combination A 0 3 * A 1 2 * hs1 + A 2 5 * w1345 * hb1
++  have hpartB : (A 1 4 * A 3 5) * (-A 0 4 * w1235 + A 0 5 * s1234) =
++      A 0 4 * (w1235 * w1345) := by
++    linear_combination A 0 5 * A 1 4 * hs2 + A 3 4 * w1235 * hb2
++  have hsplit : A.pfaffian = (-A 0 2 * w1345 + A 0 3 * s1245) + (-A 0 4 * w1235 + A 0 5 * s1234) := by
++    rw [Matrix.pfaffian_six]
++    simp only [Matrix.pfaffian_submatrix_four, ha01, ha23, ha45, w1345, w1235, s1245, s1234]
++    ring
++  have hprod_eq :
++      (A 1 4 * (A 1 2 * A 3 5)) * A.pfaffian =
++      (sub4 A 0 1 2 4).pfaffian * ((sub4 A 1 2 3 5).pfaffian * (sub4 A 1 3 4 5).pfaffian) := by
++    rw [hsplit, mul_add]
++    have hA2 : (A 1 4 * (A 1 2 * A 3 5)) * (-A 0 2 * w1345 + A 0 3 * s1245) =
++        -(A 0 2 * A 1 4) * (w1235 * w1345) := by linear_combination A 1 4 * hpartA
++    have hB2 : (A 1 4 * (A 1 2 * A 3 5)) * (-A 0 4 * w1235 + A 0 5 * s1234) =
++        (A 0 4 * A 1 2) * (w1235 * w1345) := by linear_combination A 1 2 * hpartB
++    rw [hA2, hB2]
++    simp only [sub4, Matrix.pfaffian_submatrix_four, ha01, ha23, ha45, w1235, w1345]
++    ring
++  rw [hpf6, mul_zero] at hprod_eq
++  exact mul_ne_zero hpf0124_ne (mul_ne_zero hpf1235_ne hpf1345_ne) hprod_eq.symm
++
++/-- Explicit `6 × 6` alternating matrix over `ZMod 7` realizing the large-field threshold even
++delta-matroid `F7_27` (canonical mask `461735056542959201`, `27` feasible even subsets). -/
++def f7Witness : Matrix (Fin 6) (Fin 6) (ZMod 7) :=
++  !![0, 0, 1, 1, 1, 1;
++     0, 0, 1, 2, 3, 4;
++     6, 6, 0, 0, 1, 3;
++     6, 5, 0, 0, 5, 1;
++     6, 4, 6, 2, 0, 0;
++     6, 3, 4, 6, 0, 0]
++
++/-- Sanity check via finite evaluation (`decide`) that `f7Witness` is alternating and vanishes
++on the exact `5` infeasible even subsets `{0,1}`, `{2,3}`, `{4,5}`, `{2,3,4,5}`, and `Fin 6`. -/
++@[category test, AMS 5 15]
++theorem f7Witness_alternating_and_zero_pfaffians :
++    f7Witness.IsAlternating ∧
++    (sub2 f7Witness 0 1).pfaffian = 0 ∧
++    (sub2 f7Witness 2 3).pfaffian = 0 ∧
++    (sub2 f7Witness 4 5).pfaffian = 0 ∧
++    (sub4 f7Witness 2 3 4 5).pfaffian = 0 ∧
++    f7Witness.pfaffian = 0 := by
++  refine ⟨⟨by decide, by decide⟩, ?_, ?_, ?_, ?_, ?_⟩
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub2, Matrix.pfaffian_submatrix_two]; decide
++  · rw [sub4, Matrix.pfaffian_submatrix_four]; decide
++  · rw [Matrix.pfaffian_six]; simp only [Matrix.pfaffian_submatrix_four]; decide
++
++/-- Sanity check via finite evaluation (`decide` on `ZMod 2` scalars) that mask
++`461735056542959201` admits no alternating representation over `ZMod 2`. -/
++@[category test, AMS 5 15]
++theorem f7_threshold_not_alternating_over_zmod2
++    (A : Matrix (Fin 6) (Fin 6) (ZMod 2)) (hA : A.IsAlternating)
++    (h01 : (sub2 A 0 1).det = 0) (h23 : (sub2 A 2 3).det = 0)
++    (h02_ne : (sub2 A 0 2).det ≠ 0) (h03_ne : (sub2 A 0 3).det ≠ 0)
++    (h12_ne : (sub2 A 1 2).det ≠ 0) (h13_ne : (sub2 A 1 3).det ≠ 0)
++    (h0123_ne : (sub4 A 0 1 2 3).det ≠ 0) : False := by
++  have hz0 : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
++  have ha01 : A 0 1 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 0 1]
++    exact ((hA.submatrix ![0, 1]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h01
++  have ha23 : A 2 3 = 0 := by
++    rw [← Matrix.pfaffian_submatrix_two A 2 3]
++    exact ((hA.submatrix ![2, 3]).det_eq_zero_iff_pfaffian_eq_zero_two).mp h23
++  have one_of_ne : ∀ {x : ZMod 2}, x ≠ 0 → x = 1 := fun {x} hx =>
++    (hz0 x).resolve_left hx
++  have ha02 : A 0 2 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 0 2]
++    exact mt (hA.submatrix ![0, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h02_ne)
++  have ha03 : A 0 3 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 0 3]
++    exact mt (hA.submatrix ![0, 3]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h03_ne)
++  have ha12 : A 1 2 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 1 2]
++    exact mt (hA.submatrix ![1, 2]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h12_ne)
++  have ha13 : A 1 3 = 1 := one_of_ne (by
++    rw [← Matrix.pfaffian_submatrix_two A 1 3]
++    exact mt (hA.submatrix ![1, 3]).det_eq_zero_iff_pfaffian_eq_zero_two.mpr h13_ne)
++  apply h0123_ne
++  rw [sub4, (hA.submatrix ![0, 1, 2, 3]).det_eq_pfaffian_sq_four, Matrix.pfaffian_submatrix_four,
++      ha01, ha23, ha02, ha03, ha12, ha13]
++  decide
++
++/-- The number of pairwise non-isomorphic delta-matroids on `Fin n` (`d_n` in Table 1 of
++Noble and Williams). -/
++noncomputable def unlabeledDeltaMatroidCount (n : ℕ) : ℕ :=
++  open scoped Classical in
++  Nat.card (Quotient (deltaMatroidIsoSetoid n))
++
++/-- Unknown exact value `d₆` of pairwise non-isomorphic delta-matroids on `6` elements. -/
++def unlabeledDeltaMatroidCount_six.answer : ℕ := sorry
++
++/-- **Open problem (Table 1 and Section 2 of Noble and Williams).** Determine the exact number
++`d₆` of pairwise non-isomorphic delta-matroids on a `6`-element ground set. For `n = 0, …, 5`
++the values are `1, 3, 11, 55, 583, 58806`, whereas for `n = 6` only the labeled count
++`2746801811279` (giving `d₆ ≥ 3815002516`) is known. -/
++@[category research open, question value, AMS 5]
++theorem unlabeledDeltaMatroidCount_six :
++    unlabeledDeltaMatroidCount 6 = unlabeledDeltaMatroidCount_six.answer := by
++  sorry
++
++end Arxiv.«2612.05637»
+diff --git a/FormalConjecturesForMathlib.lean b/FormalConjecturesForMathlib.lean
+index 9b401aa0..1671a3c1 100644
+--- a/FormalConjecturesForMathlib.lean
++++ b/FormalConjecturesForMathlib.lean
+@@ -194,6 +194,7 @@ public import FormalConjecturesForMathlib.InformationTheory.FiniteEntropy
+ public import FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util
+ public import FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic
+ public import FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup
++public import FormalConjecturesForMathlib.LinearAlgebra.Matrix.Pfaffian
+ public import FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant
+ public import FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup
+ public import FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate
+@@ -242,6 +243,7 @@ public import FormalConjecturesForMathlib.NumberTheory.SmoothScale
+ public import FormalConjecturesForMathlib.NumberTheory.Untouchable
+ public import FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes
+ public import FormalConjecturesForMathlib.NumberTheory.WieferichPrime
++public import FormalConjecturesForMathlib.Order.AntichainBoundary
+ public import FormalConjecturesForMathlib.Order.Bounds.Basic
+ public import FormalConjecturesForMathlib.Order.Filter.Cofinite
+ public import FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset
+diff --git a/FormalConjecturesForMathlib/LinearAlgebra/Matrix/Pfaffian.lean b/FormalConjecturesForMathlib/LinearAlgebra/Matrix/Pfaffian.lean
+new file mode 100644
+index 00000000..2f3fae7a
+--- /dev/null
++++ b/FormalConjecturesForMathlib/LinearAlgebra/Matrix/Pfaffian.lean
+@@ -0,0 +1,362 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
++public import Mathlib.Tactic.FinCases
++public import Mathlib.Tactic.Ring
++
++/-!
++# Pfaffians of Alternating Matrices
++
++This file defines alternating matrices `Matrix.IsAlternating` (skew-symmetric matrices with zero
++diagonal, valid in arbitrary characteristic including characteristic `2`) and the recursive
++row-expansion Pfaffian `Matrix.pfaffian` on `Matrix (Fin n) (Fin n) R` over any commutative ring
++`R`, together with explicit formulas and Cayley's identity `A.det = A.pfaffian ^ 2` up to `6 × 6`.
++-/
++
++@[expose] public section
++
++namespace Matrix
++
++/-- An `n × n` matrix `A` is *alternating* if its diagonal entries vanish and `A j i = -A i j`
++for all `i, j`. Over rings of characteristic `2`, this strengthens skew-symmetry by enforcing a
++zero diagonal, matching the standard convention in delta-matroid representability. -/
++def IsAlternating {n : Type*} {R : Type*} [Neg R] [Zero R] (A : Matrix n n R) : Prop :=
++  (∀ i, A i i = 0) ∧ ∀ i j, A j i = -A i j
++
++theorem IsAlternating.diag_zero {n : Type*} {R : Type*} [Neg R] [Zero R]
++    {A : Matrix n n R} (hA : A.IsAlternating) (i : n) : A i i = 0 :=
++  hA.1 i
++
++theorem IsAlternating.apply_symm {n : Type*} {R : Type*} [Neg R] [Zero R]
++    {A : Matrix n n R} (hA : A.IsAlternating) (i j : n) : A j i = -A i j :=
++  hA.2 i j
++
++theorem IsAlternating.submatrix {m n : Type*} {R : Type*} [Neg R] [Zero R]
++    {A : Matrix n n R} (hA : A.IsAlternating) (f : m → n) :
++    (A.submatrix f f).IsAlternating :=
++  ⟨fun i => hA.1 (f i), fun i j => hA.2 (f i) (f j)⟩
++
++/-- Recursive Laplace-Pfaffian expansion along row `0` for `Matrix (Fin n) (Fin n) R`.
++Returns `1` for `n = 0`, `0` for odd `n`, and the signed minor expansion for even `n`. -/
++def pfaffian {R : Type*} [CommRing R] : ∀ {n : ℕ}, Matrix (Fin n) (Fin n) R → R
++  | 0, _ => 1
++  | 1, _ => 0
++  | n + 2, A =>
++    ∑ k : Fin (n + 1),
++      (-1 : R) ^ (k : ℕ) * A 0 k.succ *
++        pfaffian (A.submatrix (Fin.succ ∘ k.succAbove) (Fin.succ ∘ k.succAbove))
++
++@[simp]
++theorem pfaffian_zero {R : Type*} [CommRing R] (A : Matrix (Fin 0) (Fin 0) R) :
++    A.pfaffian = 1 := rfl
++
++@[simp]
++theorem pfaffian_one {R : Type*} [CommRing R] (A : Matrix (Fin 1) (Fin 1) R) :
++    A.pfaffian = 0 := rfl
++
++theorem pfaffian_odd {R : Type*} [CommRing R] :
++    ∀ (m : ℕ) (A : Matrix (Fin (2 * m + 1)) (Fin (2 * m + 1)) R), A.pfaffian = 0
++  | 0, _ => rfl
++  | m + 1, A => by
++    change ∑ k : Fin (2 * m + 2), (-1 : R) ^ (k : ℕ) * A 0 k.succ *
++      pfaffian (A.submatrix (Fin.succ ∘ k.succAbove) (Fin.succ ∘ k.succAbove)) = 0
++    refine Finset.sum_eq_zero fun k _ => ?_
++    rw [pfaffian_odd m, mul_zero]
++
++theorem pfaffian_two {R : Type*} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) :
++    A.pfaffian = A 0 1 := by
++  simp [pfaffian]
++
++theorem pfaffian_submatrix_two {m : Type*} {R : Type*} [CommRing R]
++    (A : Matrix m m R) (a b : m) :
++    (A.submatrix ![a, b] ![a, b]).pfaffian = A a b := by
++  rw [pfaffian_two]
++  rfl
++
++theorem pfaffian_four {R : Type*} [CommRing R] (A : Matrix (Fin 4) (Fin 4) R) :
++    A.pfaffian = A 0 1 * A 2 3 - A 0 2 * A 1 3 + A 0 3 * A 1 2 := by
++  rw [pfaffian, Fin.sum_univ_three]
++  have f0 : (Fin.succ ∘ (0 : Fin 3).succAbove) = ![2, 3] := by ext i; fin_cases i <;> rfl
++  have f1 : (Fin.succ ∘ (1 : Fin 3).succAbove) = ![1, 3] := by ext i; fin_cases i <;> rfl
++  have f2 : (Fin.succ ∘ (2 : Fin 3).succAbove) = ![1, 2] := by ext i; fin_cases i <;> rfl
++  have hs2 : (2 : Fin 3).succ = 3 := rfl
++  rw [f0, f1, f2, hs2, pfaffian_submatrix_two, pfaffian_submatrix_two, pfaffian_submatrix_two]
++  norm_num
++  ring
++
++theorem pfaffian_submatrix_four {m : Type*} {R : Type*} [CommRing R]
++    (A : Matrix m m R) (a b c d : m) :
++    (A.submatrix ![a, b, c, d] ![a, b, c, d]).pfaffian =
++      A a b * A c d - A a c * A b d + A a d * A b c := by
++  rw [pfaffian_four]
++  rfl
++
++theorem pfaffian_six {R : Type*} [CommRing R] (A : Matrix (Fin 6) (Fin 6) R) :
++    A.pfaffian =
++      A 0 1 * (A.submatrix ![2, 3, 4, 5] ![2, 3, 4, 5]).pfaffian -
++      A 0 2 * (A.submatrix ![1, 3, 4, 5] ![1, 3, 4, 5]).pfaffian +
++      A 0 3 * (A.submatrix ![1, 2, 4, 5] ![1, 2, 4, 5]).pfaffian -
++      A 0 4 * (A.submatrix ![1, 2, 3, 5] ![1, 2, 3, 5]).pfaffian +
++      A 0 5 * (A.submatrix ![1, 2, 3, 4] ![1, 2, 3, 4]).pfaffian := by
++  rw [pfaffian, Fin.sum_univ_five]
++  have f0 : (Fin.succ ∘ (0 : Fin 5).succAbove) = ![2, 3, 4, 5] := by ext i; fin_cases i <;> rfl
++  have f1 : (Fin.succ ∘ (1 : Fin 5).succAbove) = ![1, 3, 4, 5] := by ext i; fin_cases i <;> rfl
++  have f2 : (Fin.succ ∘ (2 : Fin 5).succAbove) = ![1, 2, 4, 5] := by ext i; fin_cases i <;> rfl
++  have f3 : (Fin.succ ∘ (3 : Fin 5).succAbove) = ![1, 2, 3, 5] := by ext i; fin_cases i <;> rfl
++  have f4 : (Fin.succ ∘ (4 : Fin 5).succAbove) = ![1, 2, 3, 4] := by ext i; fin_cases i <;> rfl
++  have hs2 : (2 : Fin 5).succ = 3 := rfl
++  have hs3 : (3 : Fin 5).succ = 4 := rfl
++  have hs4 : (4 : Fin 5).succ = 5 := rfl
++  rw [f0, f1, f2, f3, f4, hs2, hs3, hs4]
++  norm_num
++  ring
++
++theorem IsAlternating.det_eq_pfaffian_sq_zero {R : Type*} [CommRing R]
++    (A : Matrix (Fin 0) (Fin 0) R) :
++    A.det = A.pfaffian ^ 2 := by
++  simp
++
++theorem IsAlternating.det_eq_pfaffian_sq_two {R : Type*} [CommRing R]
++    {A : Matrix (Fin 2) (Fin 2) R} (hA : A.IsAlternating) :
++    A.det = A.pfaffian ^ 2 := by
++  rw [Matrix.det_fin_two, pfaffian_two, hA.1 0, hA.1 1, hA.2 0 1]
++  ring
++
++private theorem det_fin_four_explicit {R : Type*} [CommRing R] (M : Matrix (Fin 4) (Fin 4) R) :
++    M.det =
++      M 0 0 * (M 1 1 * M 2 2 * M 3 3 - M 1 1 * M 2 3 * M 3 2
++             - M 1 2 * M 2 1 * M 3 3 + M 1 2 * M 2 3 * M 3 1
++             + M 1 3 * M 2 1 * M 3 2 - M 1 3 * M 2 2 * M 3 1)
++    - M 0 1 * (M 1 0 * M 2 2 * M 3 3 - M 1 0 * M 2 3 * M 3 2
++             - M 1 2 * M 2 0 * M 3 3 + M 1 2 * M 2 3 * M 3 0
++             + M 1 3 * M 2 0 * M 3 2 - M 1 3 * M 2 2 * M 3 0)
++    + M 0 2 * (M 1 0 * M 2 1 * M 3 3 - M 1 0 * M 2 3 * M 3 1
++             - M 1 1 * M 2 0 * M 3 3 + M 1 1 * M 2 3 * M 3 0
++             + M 1 3 * M 2 0 * M 3 1 - M 1 3 * M 2 1 * M 3 0)
++    - M 0 3 * (M 1 0 * M 2 1 * M 3 2 - M 1 0 * M 2 2 * M 3 1
++             - M 1 1 * M 2 0 * M 3 2 + M 1 1 * M 2 2 * M 3 0
++             + M 1 2 * M 2 0 * M 3 1 - M 1 2 * M 2 1 * M 3 0) := by
++  rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
++  simp only [Matrix.det_fin_three, Matrix.submatrix_apply, Fin.succ_zero_eq_one,
++    Fin.succ_one_eq_two, Fin.succAbove, Fin.lt_def, Fin.val_zero, Fin.val_one, Fin.val_two,
++    Fin.isValue, Fin.reduceSucc, Fin.reduceCastSucc]
++  norm_num
++  ring
++
++theorem IsAlternating.det_eq_pfaffian_sq_four {R : Type*} [CommRing R]
++    {A : Matrix (Fin 4) (Fin 4) R} (hA : A.IsAlternating) :
++    A.det = A.pfaffian ^ 2 := by
++  rw [det_fin_four_explicit, pfaffian_four,
++      hA.1 0, hA.1 1, hA.1 2, hA.1 3,
++      hA.2 0 1, hA.2 0 2, hA.2 0 3, hA.2 1 2, hA.2 1 3, hA.2 2 3]
++  ring
++
++private def pf4Aux {m : Type*} {R : Type*} [CommRing R] (A : Matrix m m R) (a b c d : m) : R :=
++  A a b * A c d - A a c * A b d + A a d * A b c
++
++private theorem det_cross4_aux {R : Type*} [CommRing R]
++    {A : Matrix (Fin 6) (Fin 6) R} (hA : A.IsAlternating) (r c0 a b c : Fin 6) :
++    (A.submatrix ![r, a, b, c] ![c0, a, b, c]).det =
++      pf4Aux A r a b c * pf4Aux A c0 a b c := by
++  rw [det_fin_four_explicit]
++  simp only [pf4Aux, Matrix.submatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
++    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.head_cons, Matrix.tail_cons]
++  rw [hA.1 a, hA.1 b, hA.1 c,
++      hA.2 a b, hA.2 a c, hA.2 b c, hA.2 c0 a, hA.2 c0 b, hA.2 c0 c]
++  ring
++
++private theorem det_sub5_col0_factor {R : Type*} [CommRing R]
++    {A : Matrix (Fin 6) (Fin 6) R} (hA : A.IsAlternating) (r0 a b c d : Fin 6) :
++    (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).det =
++      -(pf4Aux A a b c d) *
++        (A 0 r0 * pf4Aux A a b c d
++        - A 0 a * pf4Aux A r0 b c d
++        + A 0 b * pf4Aux A r0 a c d
++        - A 0 c * pf4Aux A r0 a b d
++        + A 0 d * pf4Aux A r0 a b c) := by
++  rw [Matrix.det_succ_column_zero, Fin.sum_univ_five]
++  have h0 : ((A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++      (0 : Fin 5).succAbove Fin.succ).det = (pf4Aux A a b c d) ^ 2 := by
++    have heq : (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++        (0 : Fin 5).succAbove Fin.succ = A.submatrix ![a, b, c, d] ![a, b, c, d] := by
++      rw [Matrix.submatrix_submatrix]; rfl
++    rw [heq, (hA.submatrix ![a, b, c, d]).det_eq_pfaffian_sq_four, pfaffian_submatrix_four]; rfl
++  have h1 : ((A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++      (1 : Fin 5).succAbove Fin.succ).det = pf4Aux A r0 b c d * pf4Aux A a b c d := by
++    have heq : (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++        (1 : Fin 5).succAbove Fin.succ = A.submatrix ![r0, b, c, d] ![a, b, c, d] := by
++      rw [Matrix.submatrix_submatrix]; congr 1; ext i; fin_cases i <;> rfl
++    rw [heq, det_cross4_aux hA r0 a b c d]
++  have h2 : ((A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++      (2 : Fin 5).succAbove Fin.succ).det = pf4Aux A r0 a c d * pf4Aux A a b c d := by
++    have heq : (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++        (2 : Fin 5).succAbove Fin.succ =
++        (A.submatrix ![r0, a, c, d] ![b, a, c, d]).submatrix id
++          (Equiv.swap (0 : Fin 4) 1 : Equiv.Perm (Fin 4)) := by
++      rw [Matrix.submatrix_submatrix, Matrix.submatrix_submatrix]
++      congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute', Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 4) ≠ 1)]
++    simp only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_one_mul,
++      det_cross4_aux hA r0 b a c d]
++    have hpf : pf4Aux A b a c d = -pf4Aux A a b c d := by unfold pf4Aux; rw [hA.2 a b]; ring
++    rw [hpf]; ring
++  have h3 : ((A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++      (3 : Fin 5).succAbove Fin.succ).det = pf4Aux A r0 a b d * pf4Aux A a b c d := by
++    have heq : (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++        (3 : Fin 5).succAbove Fin.succ =
++        (A.submatrix ![r0, a, b, d] ![c, a, b, d]).submatrix id
++          ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (1 : Fin 4) 2 : Equiv.Perm (Fin 4)) : Fin 4 → Fin 4) := by
++      rw [Matrix.submatrix_submatrix, Matrix.submatrix_submatrix]
++      congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute', map_mul,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 4) ≠ 1),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (1 : Fin 4) ≠ 2)]
++    simp only [mul_neg, neg_neg, mul_one, Units.val_one, Int.cast_one, one_mul,
++      det_cross4_aux hA r0 c a b d]
++    have hpf : pf4Aux A c a b d = pf4Aux A a b c d := by unfold pf4Aux; rw [hA.2 a c, hA.2 b c]; ring
++    rw [hpf]
++  have h4 : ((A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++      (4 : Fin 5).succAbove Fin.succ).det = pf4Aux A r0 a b c * pf4Aux A a b c d := by
++    have heq : (A.submatrix ![r0, a, b, c, d] ![0, a, b, c, d]).submatrix
++        (4 : Fin 5).succAbove Fin.succ =
++        (A.submatrix ![r0, a, b, c] ![d, a, b, c]).submatrix id
++          ((Equiv.swap (0 : Fin 4) 1 * Equiv.swap (1 : Fin 4) 2 * Equiv.swap (2 : Fin 4) 3 : Equiv.Perm (Fin 4)) : Fin 4 → Fin 4) := by
++      rw [Matrix.submatrix_submatrix, Matrix.submatrix_submatrix]
++      congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute', map_mul, map_mul,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 4) ≠ 1),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (1 : Fin 4) ≠ 2),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (2 : Fin 4) ≠ 3)]
++    simp only [mul_neg, neg_mul, neg_neg, mul_one, Units.val_neg, Units.val_one,
++      Int.cast_neg, Int.cast_one, det_cross4_aux hA r0 d a b c]
++    have hpf : pf4Aux A d a b c = -pf4Aux A a b c d := by
++      unfold pf4Aux; rw [hA.2 a d, hA.2 b d, hA.2 c d]; ring
++    rw [hpf]; ring
++  have hd4 : (![r0, a, b, c, d] : Fin 5 → Fin 6) 4 = d := rfl
++  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, Fin.isValue, Matrix.submatrix_apply, hd4,
++    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
++    Matrix.head_cons, Matrix.tail_cons,
++    h0, h1, h2, h3, h4, hA.2 0 r0, hA.2 0 a, hA.2 0 b, hA.2 0 c, hA.2 0 d]
++  norm_num
++  ring
++
++theorem IsAlternating.det_eq_pfaffian_sq_six {R : Type*} [CommRing R]
++    {A : Matrix (Fin 6) (Fin 6) R} (hA : A.IsAlternating) :
++    A.det = A.pfaffian ^ 2 := by
++  rw [Matrix.det_succ_row_zero, Fin.sum_univ_six]
++  have hpf6 : A.pfaffian =
++      A 0 1 * pf4Aux A 2 3 4 5 - A 0 2 * pf4Aux A 1 3 4 5 +
++      A 0 3 * pf4Aux A 1 2 4 5 - A 0 4 * pf4Aux A 1 2 3 5 +
++      A 0 5 * pf4Aux A 1 2 3 4 := by
++    rw [pfaffian_six]; simp only [pfaffian_submatrix_four, pf4Aux]
++  have hc1 : (A.submatrix Fin.succ (1 : Fin 6).succAbove).det =
++      -(pf4Aux A 2 3 4 5) * A.pfaffian := by
++    have heq : A.submatrix Fin.succ (1 : Fin 6).succAbove =
++        A.submatrix ![1, 2, 3, 4, 5] ![0, 2, 3, 4, 5] := by
++      congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, det_sub5_col0_factor hA 1 2 3 4 5, hpf6]
++  have hc2 : (A.submatrix Fin.succ (2 : Fin 6).succAbove).det =
++      -(pf4Aux A 1 3 4 5) * A.pfaffian := by
++    have heq : A.submatrix Fin.succ (2 : Fin 6).succAbove =
++        (A.submatrix ![2, 1, 3, 4, 5] ![0, 1, 3, 4, 5]).submatrix
++          (Equiv.swap (0 : Fin 5) 1 : Equiv.Perm (Fin 5)) id := by
++      rw [Matrix.submatrix_submatrix]; congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 5) ≠ 1)]
++    simp only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_one_mul,
++      det_sub5_col0_factor hA 2 1 3 4 5, hpf6]
++    have hp1 : pf4Aux A 2 1 4 5 = -pf4Aux A 1 2 4 5 := by unfold pf4Aux; rw [hA.2 1 2]; ring
++    have hp2 : pf4Aux A 2 1 3 5 = -pf4Aux A 1 2 3 5 := by unfold pf4Aux; rw [hA.2 1 2]; ring
++    have hp3 : pf4Aux A 2 1 3 4 = -pf4Aux A 1 2 3 4 := by unfold pf4Aux; rw [hA.2 1 2]; ring
++    rw [hp1, hp2, hp3]; ring
++  have hc3 : (A.submatrix Fin.succ (3 : Fin 6).succAbove).det =
++      -(pf4Aux A 1 2 4 5) * A.pfaffian := by
++    have heq : A.submatrix Fin.succ (3 : Fin 6).succAbove =
++        (A.submatrix ![3, 1, 2, 4, 5] ![0, 1, 2, 4, 5]).submatrix
++          ((Equiv.swap (0 : Fin 5) 1 * Equiv.swap (1 : Fin 5) 2 : Equiv.Perm (Fin 5)) : Fin 5 → Fin 5) id := by
++      rw [Matrix.submatrix_submatrix]; congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute, map_mul,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 5) ≠ 1),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (1 : Fin 5) ≠ 2)]
++    simp only [mul_neg, neg_neg, mul_one, Units.val_one, Int.cast_one, one_mul,
++      det_sub5_col0_factor hA 3 1 2 4 5, hpf6]
++    have hp1 : pf4Aux A 3 2 4 5 = -pf4Aux A 2 3 4 5 := by unfold pf4Aux; rw [hA.2 2 3]; ring
++    have hp2 : pf4Aux A 3 1 2 5 = pf4Aux A 1 2 3 5 := by unfold pf4Aux; rw [hA.2 1 3, hA.2 2 3]; ring
++    have hp3 : pf4Aux A 3 1 2 4 = pf4Aux A 1 2 3 4 := by unfold pf4Aux; rw [hA.2 1 3, hA.2 2 3]; ring
++    have hp4 : pf4Aux A 3 1 4 5 = -pf4Aux A 1 3 4 5 := by unfold pf4Aux; rw [hA.2 1 3]; ring
++    rw [hp1, hp2, hp3, hp4]; ring
++  have hc4 : (A.submatrix Fin.succ (4 : Fin 6).succAbove).det =
++      -(pf4Aux A 1 2 3 5) * A.pfaffian := by
++    have heq : A.submatrix Fin.succ (4 : Fin 6).succAbove =
++        (A.submatrix ![4, 1, 2, 3, 5] ![0, 1, 2, 3, 5]).submatrix
++          ((Equiv.swap (0 : Fin 5) 1 * Equiv.swap (1 : Fin 5) 2 * Equiv.swap (2 : Fin 5) 3 : Equiv.Perm (Fin 5)) : Fin 5 → Fin 5) id := by
++      rw [Matrix.submatrix_submatrix]; congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute, map_mul, map_mul,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 5) ≠ 1),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (1 : Fin 5) ≠ 2),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (2 : Fin 5) ≠ 3)]
++    simp only [mul_neg, neg_mul, neg_neg, mul_one, Units.val_neg, Units.val_one,
++      Int.cast_neg, Int.cast_one, det_sub5_col0_factor hA 4 1 2 3 5, hpf6]
++    have hp1 : pf4Aux A 4 2 3 5 = pf4Aux A 2 3 4 5 := by unfold pf4Aux; rw [hA.2 2 4, hA.2 3 4]; ring
++    have hp2 : pf4Aux A 4 1 3 5 = pf4Aux A 1 3 4 5 := by unfold pf4Aux; rw [hA.2 1 4, hA.2 3 4]; ring
++    have hp3 : pf4Aux A 4 1 2 3 = -pf4Aux A 1 2 3 4 := by
++      unfold pf4Aux; rw [hA.2 1 4, hA.2 2 4, hA.2 3 4]; ring
++    have hp4 : pf4Aux A 4 1 2 5 = pf4Aux A 1 2 4 5 := by unfold pf4Aux; rw [hA.2 1 4, hA.2 2 4]; ring
++    rw [hp1, hp2, hp3, hp4]; ring
++  have hc5 : (A.submatrix Fin.succ (5 : Fin 6).succAbove).det =
++      -(pf4Aux A 1 2 3 4) * A.pfaffian := by
++    have heq : A.submatrix Fin.succ (5 : Fin 6).succAbove =
++        (A.submatrix ![5, 1, 2, 3, 4] ![0, 1, 2, 3, 4]).submatrix
++          ((Equiv.swap (0 : Fin 5) 1 * Equiv.swap (1 : Fin 5) 2 * Equiv.swap (2 : Fin 5) 3 * Equiv.swap (3 : Fin 5) 4 : Equiv.Perm (Fin 5)) : Fin 5 → Fin 5) id := by
++      rw [Matrix.submatrix_submatrix]; congr 1 <;> (ext i; fin_cases i <;> rfl)
++    rw [heq, Matrix.det_permute, map_mul, map_mul, map_mul,
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (0 : Fin 5) ≠ 1),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (1 : Fin 5) ≠ 2),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (2 : Fin 5) ≠ 3),
++      Equiv.Perm.sign_swap (Fin.ne_of_val_ne (by norm_num) : (3 : Fin 5) ≠ 4)]
++    simp only [mul_neg, neg_mul, neg_neg, mul_one, Units.val_one, Int.cast_one, one_mul,
++      det_sub5_col0_factor hA 5 1 2 3 4, hpf6]
++    have hp1 : pf4Aux A 5 2 3 4 = -pf4Aux A 2 3 4 5 := by
++      unfold pf4Aux; rw [hA.2 2 5, hA.2 3 5, hA.2 4 5]; ring
++    have hp2 : pf4Aux A 5 1 3 4 = -pf4Aux A 1 3 4 5 := by
++      unfold pf4Aux; rw [hA.2 1 5, hA.2 3 5, hA.2 4 5]; ring
++    have hp3 : pf4Aux A 5 1 2 4 = -pf4Aux A 1 2 4 5 := by
++      unfold pf4Aux; rw [hA.2 1 5, hA.2 2 5, hA.2 4 5]; ring
++    have hp4 : pf4Aux A 5 1 2 3 = -pf4Aux A 1 2 3 5 := by
++      unfold pf4Aux; rw [hA.2 1 5, hA.2 2 5, hA.2 3 5]; ring
++    rw [hp1, hp2, hp3, hp4]; ring
++  rw [hA.1 0, hc1, hc2, hc3, hc4, hc5, hpf6]
++  norm_num
++  ring
++
++theorem IsAlternating.det_eq_zero_iff_pfaffian_eq_zero_two {R : Type*} [CommRing R] [IsDomain R]
++    {A : Matrix (Fin 2) (Fin 2) R} (hA : A.IsAlternating) :
++    A.det = 0 ↔ A.pfaffian = 0 := by
++  rw [hA.det_eq_pfaffian_sq_two, sq_eq_zero_iff]
++
++theorem IsAlternating.det_eq_zero_iff_pfaffian_eq_zero_four {R : Type*} [CommRing R] [IsDomain R]
++    {A : Matrix (Fin 4) (Fin 4) R} (hA : A.IsAlternating) :
++    A.det = 0 ↔ A.pfaffian = 0 := by
++  rw [hA.det_eq_pfaffian_sq_four, sq_eq_zero_iff]
++
++theorem IsAlternating.det_eq_zero_iff_pfaffian_eq_zero_six {R : Type*} [CommRing R] [IsDomain R]
++    {A : Matrix (Fin 6) (Fin 6) R} (hA : A.IsAlternating) :
++    A.det = 0 ↔ A.pfaffian = 0 := by
++  rw [hA.det_eq_pfaffian_sq_six, sq_eq_zero_iff]
++
++end Matrix
+diff --git a/FormalConjecturesForMathlib/Order/AntichainBoundary.lean b/FormalConjecturesForMathlib/Order/AntichainBoundary.lean
+new file mode 100644
+index 00000000..490e7c45
+--- /dev/null
++++ b/FormalConjecturesForMathlib/Order/AntichainBoundary.lean
+@@ -0,0 +1,203 @@
++/-
++Copyright 2026 The Formal Conjectures Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    https://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++-/
++module
++
++public import Mathlib.Data.Fintype.Order
++public import Mathlib.Order.Antichain
++public import Mathlib.Order.Cover
++public import Mathlib.Order.Minimal
++
++/-!
++# Antichain Boundaries of Monotone Boolean Valuations
++
++This file provides `Finset.IsAntichain` (lifting `_root_.IsAntichain` from `Set α` to `Finset α`)
++and formalizes the minimal-true / maximal-false boundary `MonotoneBool.boundary` of a Boolean
++valuation `f : α → Bool` on a partial order `α`, proving the cover-edge reduction theorem:
++in any strongly atomic partial order (and hence unconditionally in every finite partial order),
++the boundary of a monotone Boolean function is an antichain if and only if no maximal false
++element is covered (`⋖`) by a minimal true element.
++-/
++
++@[expose] public section
++
++/-- A `Finset` is an antichain with respect to `r` if its underlying `Set` is an antichain. -/
++def Finset.IsAntichain {α : Type*} (r : α → α → Prop) (s : Finset α) : Prop :=
++  _root_.IsAntichain r (s : Set α)
++
++@[simp]
++theorem Finset.coe_isAntichain {α : Type*} {r : α → α → Prop} {s : Finset α} :
++    _root_.IsAntichain r (s : Set α) ↔ s.IsAntichain r := Iff.rfl
++
++namespace MonotoneBool
++
++section PartialOrder
++
++variable {α : Type*} [PartialOrder α]
++
++/-- A Boolean valuation `f : α → Bool` is monotone if `x ≤ y` and `f x = true` imply `f y = true`. -/
++def IsMonotone (f : α → Bool) : Prop :=
++  ∀ ⦃x y : α⦄, x ≤ y → f x = true → f y = true
++
++theorem isMonotone_iff_monotone {f : α → Bool} : IsMonotone f ↔ Monotone f := by
++  constructor
++  · intro hf x y hxy
++    cases hfx : f x
++    · exact Bool.false_le (f y)
++    · rw [hf hxy hfx]
++  · intro hf x y hxy hfx
++    have hle : true ≤ f y := hfx ▸ hf hxy
++    cases hfy : f y
++    · rw [hfy] at hle
++      exact False.elim (Bool.noConfusion (le_antisymm hle (Bool.false_le true)))
++    · rfl
++
++/-- Minimal true points of `f : α → Bool`. -/
++def minTrue (f : α → Bool) : Set α :=
++  {y | Minimal (fun z => f z = true) y}
++
++/-- Maximal false points of `f : α → Bool`. -/
++def maxFalse (f : α → Bool) : Set α :=
++  {x | Maximal (fun z => f z = false) x}
++
++/-- The boundary `B(f) = minTrue f ∪ maxFalse f` of `f : α → Bool`. -/
++def boundary (f : α → Bool) : Set α :=
++  minTrue f ∪ maxFalse f
++
++@[simp]
++theorem mem_minTrue_iff {f : α → Bool} {y : α} :
++    y ∈ minTrue f ↔ Minimal (fun z => f z = true) y := Iff.rfl
++
++@[simp]
++theorem mem_maxFalse_iff {f : α → Bool} {x : α} :
++    x ∈ maxFalse f ↔ Maximal (fun z => f z = false) x := Iff.rfl
++
++theorem isAntichain_minTrue (f : α → Bool) : IsAntichain (· ≤ ·) (minTrue f) := by
++  intro u hu v hv huv hle
++  exact huv (Minimal.eq_of_le (mem_minTrue_iff.mp hv) (mem_minTrue_iff.mp hu).prop hle)
++
++theorem isAntichain_maxFalse (f : α → Bool) : IsAntichain (· ≤ ·) (maxFalse f) := by
++  intro u hu v hv huv hle
++  exact huv (Maximal.eq_of_le (mem_maxFalse_iff.mp hu) (mem_maxFalse_iff.mp hv).prop hle)
++
++theorem not_le_of_mem_minTrue_of_mem_maxFalse {f : α → Bool} (hf : IsMonotone f)
++    {y x : α} (hy : y ∈ minTrue f) (hx : x ∈ maxFalse f) : ¬ y ≤ x := by
++  intro hyx
++  have hfx : f x = true := hf hyx (mem_minTrue_iff.mp hy).prop
++  rw [(mem_maxFalse_iff.mp hx).prop] at hfx
++  exact Bool.noConfusion hfx
++
++/-- Cover-edge reduction in any strongly atomic partial order: the boundary `boundary f` of a
++monotone Boolean valuation `f` is an antichain if and only if no `x ∈ maxFalse f` is covered by
++any `y ∈ minTrue f`. -/
++theorem isAntichain_boundary_iff_forall_not_covBy [IsStronglyAtomic α]
++    {f : α → Bool} (hf : IsMonotone f) :
++    IsAntichain (· ≤ ·) (boundary f) ↔
++      ∀ x ∈ maxFalse f, ∀ y ∈ minTrue f, ¬ (x ⋖ y) := by
++  constructor
++  · intro hanti x hx y hy hcov
++    exact hanti (Or.inr hx) (Or.inl hy) hcov.ne hcov.le
++  · intro hnocov u hu v hv huv hle
++    have hlt : u < v := lt_of_le_of_ne hle huv
++    rcases hu with hu_min | hu_max
++    · rcases hv with hv_min | hv_max
++      · exact isAntichain_minTrue f hu_min hv_min huv hle
++      · exact not_le_of_mem_minTrue_of_mem_maxFalse hf hu_min hv_max hle
++    · rcases hv with hv_min | hv_max
++      · rcases exists_covBy_le_of_lt hlt with ⟨z, hcov_uz, hzy⟩
++        have hfz_ne_false : f z ≠ false := by
++          intro hfz
++          exact hcov_uz.ne (Maximal.eq_of_le (mem_maxFalse_iff.mp hu_max) hfz hcov_uz.le)
++        have hfz_true : f z = true := Bool.eq_true_of_not_eq_false hfz_ne_false
++        have hzv : z = v := Minimal.eq_of_le (mem_minTrue_iff.mp hv_min) hfz_true hzy
++        rw [hzv] at hcov_uz
++        exact hnocov u hu_max v hv_min hcov_uz
++      · exact isAntichain_maxFalse f hu_max hv_max huv hle
++
++end PartialOrder
++
++section FinitePoset
++
++variable {α : Type*} [PartialOrder α] [Fintype α] [DecidableEq α] [DecidableLT α]
++
++/-- Minimal true points of `f` as a `Finset`. -/
++def minTrueFinset (f : α → Bool) : Finset α :=
++  Finset.univ.filter fun y => f y = true ∧ ∀ z : α, z < y → f z = false
++
++/-- Maximal false points of `f` as a `Finset`. -/
++def maxFalseFinset (f : α → Bool) : Finset α :=
++  Finset.univ.filter fun x => f x = false ∧ ∀ z : α, x < z → f z = true
++
++/-- Boundary `B(f)` as a `Finset`. -/
++def boundaryFinset (f : α → Bool) : Finset α :=
++  minTrueFinset f ∪ maxFalseFinset f
++
++@[simp]
++theorem mem_minTrueFinset_iff {f : α → Bool} {y : α} :
++    y ∈ minTrueFinset f ↔ y ∈ minTrue f := by
++  simp only [minTrueFinset, Finset.mem_filter, Finset.mem_univ, true_and, mem_minTrue_iff,
++    minimal_iff]
++  constructor
++  · rintro ⟨hy, hlt⟩
++    refine ⟨hy, fun z hz hzy => ?_⟩
++    by_contra hne
++    have hz_false : f z = false := hlt z (lt_of_le_of_ne hzy (Ne.symm hne))
++    rw [hz] at hz_false
++    exact Bool.noConfusion hz_false
++  · rintro ⟨hy, hmin⟩
++    refine ⟨hy, fun z hzy => ?_⟩
++    by_contra hz_not_false
++    have hz_true : f z = true := Bool.eq_true_of_not_eq_false hz_not_false
++    exact hzy.ne (hmin hz_true hzy.le).symm
++
++@[simp]
++theorem mem_maxFalseFinset_iff {f : α → Bool} {x : α} :
++    x ∈ maxFalseFinset f ↔ x ∈ maxFalse f := by
++  simp only [maxFalseFinset, Finset.mem_filter, Finset.mem_univ, true_and, mem_maxFalse_iff,
++    maximal_iff]
++  constructor
++  · rintro ⟨hx, hlt⟩
++    refine ⟨hx, fun z hz hxz => ?_⟩
++    by_contra hne
++    have hz_true : f z = true := hlt z (lt_of_le_of_ne hxz hne)
++    rw [hz] at hz_true
++    exact Bool.noConfusion hz_true
++  · rintro ⟨hx, hmax⟩
++    refine ⟨hx, fun z hxz => ?_⟩
++    by_contra hz_not_true
++    have hz_false : f z = false := Bool.eq_false_iff.mpr hz_not_true
++    exact hxz.ne (hmax hz_false hxz.le)
++
++@[simp]
++theorem coe_boundaryFinset (f : α → Bool) :
++    (boundaryFinset f : Set α) = boundary f := by
++  ext u
++  simp [boundaryFinset, boundary]
++
++/-- Unconditional `Finset.IsAntichain` cover-edge equivalence on any finite partial order: the
++boundary `boundaryFinset f` of a monotone Boolean function is an antichain if and only if no
++`x ∈ maxFalseFinset f` is covered by any `y ∈ minTrueFinset f`. -/
++theorem finset_isAntichain_boundaryFinset_iff_forall_not_covBy
++    {f : α → Bool} (hf : IsMonotone f) :
++    (boundaryFinset f).IsAntichain (· ≤ ·) ↔
++      ∀ x ∈ maxFalseFinset f, ∀ y ∈ minTrueFinset f, ¬ (x ⋖ y) := by
++  have : WellFoundedLT α := Finite.to_wellFoundedLT
++  rw [← Finset.coe_isAntichain, coe_boundaryFinset,
++      isAntichain_boundary_iff_forall_not_covBy hf]
++  simp only [mem_maxFalseFinset_iff, mem_minTrueFinset_iff]
++
++end FinitePoset
++
++end MonotoneBool
