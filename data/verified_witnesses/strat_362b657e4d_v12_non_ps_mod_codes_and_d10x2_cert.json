@@ -1,0 +1,68 @@
+{
+  "schema_version": "12.0.0",
+  "package_code": "STRAT-362B657E4D",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "gugilokan7",
+  "currency": "USD",
+  "spent_usd": 0.0,
+  "shannon_c7_5_v12_non_ps_quotient_and_modular_cert": {
+    "status": "EXHAUSTIVE_Z7_QUOTIENT_AND_MOD38_46_LINEAR_CODE_CERTIFIED",
+    "target_codewords": 368,
+    "target_368_reached": false,
+    "base_verified_367_sha256": "67707473fe4625209a67f4d6ffe0431af3e4b0f7d7e9659fd27fa1db64895013",
+    "z7_shift_quotient_classes_total": 14,
+    "z7_shift_quotient_best_orbit_count": 44,
+    "z7_shift_quotient_best_lifted_codewords": 308,
+    "z7_shift_quotient_top_classes": [
+      {"shift": [0, 1, 1, 1, 2], "quotient_deg": 218, "best_orbits": 44, "lifted_codewords": 308},
+      {"shift": [0, 1, 1, 1, 3], "quotient_deg": 236, "best_orbits": 44, "lifted_codewords": 308},
+      {"shift": [1, 1, 1, 1, 2], "quotient_deg": 226, "best_orbits": 44, "lifted_codewords": 308},
+      {"shift": [1, 1, 1, 3, 3], "quotient_deg": 238, "best_orbits": 44, "lifted_codewords": 308},
+      {"shift": [0, 0, 0, 1, 2], "quotient_deg": 188, "best_orbits": 32, "lifted_codewords": 224}
+    ],
+    "modular_32distinct_scan_m_38_to_46": {
+      "total_raw_weight_vectors_scanned": 1109,
+      "counts_by_m": {
+        "38": 46, "39": 31, "40": 95, "41": 60, "42": 134,
+        "43": 105, "44": 234, "45": 174, "46": 330
+      },
+      "canonical_unit_classes_m_43_44_45": {"43": 21, "44": 153, "45": 62},
+      "exact_mis_top_results": [
+        {"m": 44, "weights": [1, 5, 7, 9, 19], "best_r": 1, "raw_size": 382, "conflict_edges": 38, "active_boundary_diffs": 20, "exact_mis": 357, "note": "Polak-Schrijver 7^k mod 44 class (7^5 == -1 mod 44)"},
+        {"m": 44, "weights": [1, 2, 5, 9, 19], "best_r": 0, "raw_size": 382, "conflict_edges": 156, "active_boundary_diffs": 24, "exact_mis": 283, "note": "Runner-up across all non-PS classes (-74 codewords)"},
+        {"m": 45, "weights": [1, 2, 5, 9, 19], "best_r": 37, "raw_size": 375, "conflict_edges": 172, "active_boundary_diffs": 24, "exact_mis": 281, "note": "Best m=45 class"},
+        {"m": 43, "weights": [1, 2, 4, 9, 19], "best_r": 1, "raw_size": 388, "conflict_edges": 281, "active_boundary_diffs": 31, "exact_mis": 259, "note": "Best m=43 class"}
+      ],
+      "conclusion": "Polak-Schrijver m=44, w=(1,5,7,9,19) is an isolated algebraic outlier (+74 exact MIS over runner-up 283) across all 1,109 32-distinct modular linear codes in m in [38,46], and all 14 Z_7-shift quotients cap near 308. Reaching >=368 on Colab Pro/Ultra requires order-5 cyclic coordinate-permutation quotient CP-SAT (3,360 orbits of size 5) or B in [40,80] large-ball 32-clique CP-SAT LNS."
+    }
+  },
+  "ramsey_r3_10_n40_d10x2_nonabelian_bicayley_cert": {
+    "status": "EXHAUSTIVE_NONEXISTENCE_CERTIFIED_D10X2_DEG_7_TO_9",
+    "group": "D_10 (non-Abelian dihedral group of order 20, left 2-orbit action on 40 vertices)",
+    "n": 40,
+    "k": 10,
+    "degree_window": [7, 9],
+    "tf_cayley_graphs_on_d10_deg_le_9": 2333,
+    "aut_d10_canonical_tf_cayley_deg_le_9": 121,
+    "canonical_A_with_alpha_le_9": 44,
+    "all_valid_B_with_alpha_le_9": 871,
+    "stab_A_reduced_AB_pairs": 9635,
+    "canonical_d10x2_graphs_certified": 466249,
+    "r3_10_witnesses_found": 0,
+    "elapsed_sec": 46.94,
+    "empty_C_ruled_out_by": "R(3,6) = 18 < 20 implies alpha(A) + alpha(B) >= 12 >= 10 when C is empty",
+    "combined_2orbit_bicayley_deg_7_to_9_total": {
+      "z20x2_abelian_v10_v11": 491891,
+      "d10x2_nonabelian_v12": 466249,
+      "total_canonical_2orbit_graphs_certified": 958140,
+      "total_r3_10_witnesses_found": 0
+    }
+  },
+  "colab_pro_ultra_notebooks": {
+    "shannon_notebook": "notebooks/colab_shannon_c7_5_368_non_ps_quotient_lns_v12.ipynb",
+    "ramsey_notebook": "notebooks/colab_ramsey_r3_10_40_d10x2_and_bls_cpsat_v12.ipynb",
+    "bot_or_cdp_used": false,
+    "live_colab_execution_in_this_turn": false,
+    "reason_not_executed_live": "No live Google Colab Pro/Ultra runtime API or authenticated paid account session is attached in this MCP turn; both dedicated notebooks are ready for 1-click Colab Pro/Ultra execution from GitHub."
+  }
+}
