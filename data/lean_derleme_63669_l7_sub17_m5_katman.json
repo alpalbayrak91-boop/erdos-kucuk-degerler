@@ -1,0 +1,152 @@
+{
+  "paket_kodu": "PAKET-E63669-L5-FOUR-AVOIDERS-20261206",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "mahmutmaho3169",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "upstream_formal_conjectures_commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+  "upstream_272_lean_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+  "isolated_runner": {
+    "memory_max": "9G",
+    "cpu_quota_pct": 100,
+    "lean_threads": 1,
+    "warning_as_error": true,
+    "prefetch_max_workers": 16,
+    "prefetch_files_warmed": 11535,
+    "prefetch_mib_warmed": 2194.33,
+    "prefetch_elapsed_sec": 2.463
+  },
+  "layer_l7": {
+    "layer_id": "L7",
+    "module_name": "Erdos272L7Sub17AndFiveAvoidersSharpness",
+    "source_relpath": "formal/Erdos272L7Sub17AndFiveAvoidersSharpness.lean",
+    "synced_relpath": "formal/erdos272/Erdos272L7Sub17AndFiveAvoidersSharpness.lean",
+    "source_sha256": "2c0d00093e938c73b351b2f244739bc9b3d06a80b4b3159f5eebd0965c11b9c1",
+    "source_bytes": 22770,
+    "source_nlink": 1,
+    "exit_code": 0,
+    "elapsed_sec": 37.078,
+    "warning_as_error": true,
+    "has_sorry_ax": false,
+    "decide_scope": "strictly finite list checks on w33Lists (N=9, z=5) and w75Lists (N=13, z=7) plus concrete Q subset/complement checks; Finset bridges and all N>=9 / N>=13 theorems structural",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "theorems": [
+      "Erdos272.exists_avoider_family_9_5_card_33",
+      "Erdos272.exists_four_avoider_family_card_choose_two_sub_three_all_ge_9",
+      "Erdos272.exists_avoider_family_13_7_card_75",
+      "Erdos272.exists_five_avoider_family_card_choose_two_sub_three_all_ge_13",
+      "Erdos272.five_avoider_bounds_all_ge_13"
+    ],
+    "olean": {
+      "path": "~/dunyalab/proofgate/isolated_63669_STRAT-37F4894941/build/lib/lean/Erdos272L7Sub17AndFiveAvoidersSharpness.olean",
+      "sha256": "875dafb314e9102df6c18cd21e90d97f372f87c8bb952f9dc79a437d0571a74a",
+      "bytes": 1041504,
+      "nlink": 1
+    }
+  },
+  "trust0_import_probe": {
+    "exit_code": 0,
+    "trust_zero": true,
+    "warning_as_error": true,
+    "elapsed_sec": 21.247,
+    "stdout_lines": [
+      "'Erdos272.exists_avoider_family_9_5_card_33' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_four_avoider_family_card_choose_two_sub_three_all_ge_9' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_avoider_family_13_7_card_75' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.exists_five_avoider_family_card_choose_two_sub_three_all_ge_13' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.five_avoider_bounds_all_ge_13' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr_lines": []
+  },
+  "leanchecker_independent_replay": {
+    "module": "Erdos272L7Sub17AndFiveAvoidersSharpness",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "leanchecker_returncode": 0,
+    "elapsed_sec": 43.493,
+    "stdout": "",
+    "stderr": "",
+    "olean_sha256": "875dafb314e9102df6c18cd21e90d97f372f87c8bb952f9dc79a437d0571a74a",
+    "olean_st_nlink": 1
+  },
+  "sync_result": {
+    "layer_id": "L7",
+    "file_name": "Erdos272L7Sub17AndFiveAvoidersSharpness.lean",
+    "source_sha256": "2c0d00093e938c73b351b2f244739bc9b3d06a80b4b3159f5eebd0965c11b9c1",
+    "target_sha256": "2c0d00093e938c73b351b2f244739bc9b3d06a80b4b3159f5eebd0965c11b9c1",
+    "target_bytes": 22770,
+    "target_nlink": 1,
+    "olean_sha256": "875dafb314e9102df6c18cd21e90d97f372f87c8bb952f9dc79a437d0571a74a",
+    "olean_bytes": 1041504,
+    "byte_identical": true
+  },
+  "sub17_base_loss_soundness_audit": {
+    "range_n": "5..16",
+    "base_loss_le_two_full_pairs": 750,
+    "non_zigzag_gp0_pairs_previously_unverified": 700,
+    "raw_z_candidates": 769212,
+    "peeled_z_candidates": 11354,
+    "peeling_compression_ratio": 67.75,
+    "min_deficit_from_choose_two": 3,
+    "extremal_c4_sub17_witness_pairs_full": 118
+  },
+  "m5_exact_sequence_n6_to_22": {
+    "n_start": 6,
+    "n_end": 22,
+    "values": [
+      0,
+      13,
+      22,
+      32,
+      41,
+      51,
+      62,
+      75,
+      88,
+      102,
+      117,
+      133,
+      150,
+      168,
+      187,
+      207,
+      228
+    ],
+    "deficits_from_choose_two": [
+      15,
+      8,
+      6,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "oeis_2026_01_matches": 0,
+    "oeis_live_json_matches": 0,
+    "neg2_zigzag_counterexamples_c5": {
+      "n25_z9_cz_neg8_neg2_1_4_16": {
+        "choose_25_2": 300,
+        "max_card": 295,
+        "deficit": 5
+      },
+      "n33_z17_cz_neg8_neg2_1_4_16": {
+        "choose_33_2": 528,
+        "max_card": 520,
+        "deficit": 8
+      }
+    }
+  }
+}

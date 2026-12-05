@@ -1,17 +1,18 @@
-# Erdős Problem 272: Lean proofs of six partial results
+# Erdős Problem 272: Lean proofs of partial results
 
-This directory contains six Lean 4 files. Each starts with
+This directory contains eight Lean 4 files. Each starts with
 `import FormalConjectures.ErdosProblems.«272»` and is checked against the definitions
 (`IsArithInterSet`, `maxArithInterCard`) of
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-**This does not prove Erdős Problem 272.** It machine-checks six results of the note
+**This does not prove Erdős Problem 272.** It machine-checks partial results of the note
 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and its follow-up
 extensions: the lower bound t(13) >= 82, the construction of Sections 2 and 3, the degree
 theorem of Section 6 (the non-strict bound C(N,2), the sharp bound C(N,2) - 1 when
 Q != [N] \ {z}, and the four-avoiders bound C(N,2) - 2 when |([N] \ {z}) \ Q| >= 4
-together with single-step deficit-preserving extension), and the N = 17, z = 9 avoider
-family witness of cardinality 134.
+together with single-step deficit-preserving extension), the N = 17, z = 9 avoider
+family witness of cardinality 134, unified sharpness for all N >= 17, and the sub-17
+four-avoiders plateau (N >= 9, C(N,2) - 3) together with the five-avoiders N >= 13 regime.
 The upper bounds, the value t(13) = 82, and t_ns(N) <= C(N,2) + 1 are not formalized here.
 
 ## Files and statements
@@ -90,11 +91,9 @@ theorem exists_avoider_family_17_9_card_134 :
       G.card = 134
 ```
 
-
 `Erdos272L5L6SharpnessAllNGe17.lean`: unified L5+L6 sharpness bridge proving `M_4(N) = N.choose 2 - 2` is exact for all `N >= 17` (`card_eq_134_sharp_at_17_9`, `exists_four_avoider_family_card_choose_two_sub_two_all_ge_17`, and `four_avoider_sharp_extremal_all_ge_17`), replayed through `v4.33.1` `leanchecker` (exit 0, 21.401s) and `--trust=0` import probe (exit 0, 15.843s).
 
-
-`Erdos272L4L5SharpnessAllNGe3AndGe9.lean`: constructive L4 sharpness lower bound `M_1(N) >= N.choose 2 - 1` for all `N >= 3` (lifting `N = 3, z = 2, Q = {1}, |G| = 2`), explicit `N = 9, z = 5, Q = {3, 6, 8, 9}` witness (`|G| = 33 = C(9,2) - 3`), and universal `M_4(N)` band `N.choose 2 - 3 <= M_4(N) <= N.choose 2 - 2` for all `N >= 9`, replayed through `v4.33.1` `leanchecker` (exit 0, 36.678s) and `--trust=0` import probe (exit 0, 14.203s).
+`Erdos272L7Sub17AndFiveAvoidersSharpness.lean`: explicit `N = 9, z = 5, Q = {3, 6, 8, 9}` (`c = 4`, `33 = C(9,2) - 3`) and `N = 13, z = 7, Q = {1, 2, 5, 8, 11, 12, 13}` (`c = 5`, `75 = C(13,2) - 3`) witnesses (`decide` used strictly on finite list checks; Finset bridges and `N >= 9` / `N >= 13` inductive families are structural), proving `exists_four_avoider_family_card_choose_two_sub_three_all_ge_9`, `exists_five_avoider_family_card_choose_two_sub_three_all_ge_13`, and `five_avoider_bounds_all_ge_13` (`leanchecker` exit 0, 43.493s; `--trust=0` import probe exit 0, 21.247s).
 
 All names are in the namespace `Erdos272`. `IsStarred A` means that some element lies in every member
 of `A`; it is defined in the files themselves.
@@ -122,17 +121,19 @@ lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272D
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L4SharpDegreeTheorem.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5FourAvoidersTheorem.lean
 lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L6Witness17Card134.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L5L6SharpnessAllNGe17.lean
+lake env lean -DwarningAsError=true /path/to/this/repo/formal/erdos272/Erdos272L7Sub17AndFiveAvoidersSharpness.lean
 ```
 
 Each command must exit with code 0 and print only lines of the form
 `'<name>' depends on axioms: [propext, Classical.choice, Quot.sound]`. The workflow
-`.github/workflows/erdos272-lean.yml` runs the first three layers; L4, L5, and L6 were verified
+`.github/workflows/erdos272-lean.yml` runs the first three layers; L4, L5, L6, L5L6_SHARP, and L7 were verified
 locally in the isolated single-thread runner (`tools/eylem_63669_izole_lean_kurtarma.py`,
 `MemoryMax=9G`, `-j 1`, `-DwarningAsError=true`, `st_nlink=1`) and via `--trust=0` `.olean` import.
 
 ## Axioms
 
-Each file ends with `#print axioms` for its theorems. For all twelve theorems across the six files,
+Each file ends with `#print axioms` for its theorems. Across all eight files,
 the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_decide`, no added axioms.
 
 ## sha256 of the files
@@ -145,7 +146,7 @@ the result is `[propext, Classical.choice, Quot.sound]`. No `sorry`, no `native_
 f29ded118030d5274a6ebb70b566af99c1428a92b99fbaf8feda68077005fb71  Erdos272L5FourAvoidersTheorem.lean
 b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1  Erdos272L6Witness17Card134.lean
 d68a83f753c7678f65fb8e9d0a7f2a1a70969c3d4260ce977a7c2254930bb382  Erdos272L5L6SharpnessAllNGe17.lean
-b396845905937c3532b42089e94d058699ff2e488d826910b2cd63786557f126  Erdos272L4L5SharpnessAllNGe3AndGe9.lean
+2c0d00093e938c73b351b2f244739bc9b3d06a80b4b3159f5eebd0965c11b9c1  Erdos272L7Sub17AndFiveAvoidersSharpness.lean
 ```
 
 ## Isolated single-thread `.olean` sha256 records (`leanprover/lean4:v4.33.1`, `-j 1 -DwarningAsError=true`)
@@ -158,15 +159,15 @@ a6706a9c2a5cd3968e0242b99346326bda36cf30ff706be9e42b762899fe09a5  Erdos272Degree
 6e103c7b49b8b6061b6f3a93fe7df27edb889b73e8d5de96a2a5e5df8102139c  Erdos272L5FourAvoidersTheorem.olean
 975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7  Erdos272L6Witness17Card134.olean
 6b55c8a507e6853b1481627f7fc0354ebaa33b5f71b08cffa037d6546dbc5a8c  Erdos272L5L6SharpnessAllNGe17.olean
-33ff6a9357dcd35a8afbed02c273c769d20771ac90f25e3e27a186dc1fb92a79  Erdos272L4L5SharpnessAllNGe3AndGe9.olean
+875dafb314e9102df6c18cd21e90d97f372f87c8bb952f9dc79a437d0571a74a  Erdos272L7Sub17AndFiveAvoidersSharpness.olean
 ```
 
 ## Independent `leanchecker` kernel verification (`leanprover/lean4:v4.33.1`)
 
-All six compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
+All eight compiled `.olean` layers above were replayed through the standalone `v4.33.1` `leanchecker`
 with explicit `LEAN_SYSROOT`, `ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1`, and `LEAN_PATH` via
-`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 6/6
-modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s, `L4` 45.659s, `L5` 49.146s, `L6` 77.209s).
+`build_isolated_leanchecker_env` (preventing default-toolchain `v4.36.0` header leakage): all 8/8
+modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3` 53.043s, `L4` 45.659s, `L5` 49.146s, `L6` 77.209s, `L5L6_SHARP` 21.401s, `L7` 43.493s).
 
 ## AI use
 

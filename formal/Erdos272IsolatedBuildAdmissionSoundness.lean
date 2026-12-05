@@ -373,4 +373,53 @@ theorem l5_step_extension_deficit_invariant
 #print axioms l5_sub16_deficit_three_sound
 #print axioms l5_step_extension_deficit_invariant
 
+/-- Sequential 8-layer peak memory footprint across `L1..L6`, `L5L6_SHARP`, and `L7`. -/
+def sequentialEightLayerPeak (r1 r2 r3 r4 r5 r6 rSharp r7 : Nat) : Nat :=
+  max r1 (max r2 (sequentialSixLayerPeak r3 r4 r5 r6 rSharp r7))
+
+/-- Sequential execution of all 8 verified layers stays within `sliceCapMib` whenever each
+individual layer peak fits within `sliceCapMib` (`9216 MiB` for `MemoryMax=9G`). -/
+theorem sequential_eight_layer_peak_bounded
+    (r1 r2 r3 r4 r5 r6 rSharp r7 sliceCapMib : Nat)
+    (h1 : r1 <= sliceCapMib) (h2 : r2 <= sliceCapMib) (h3 : r3 <= sliceCapMib)
+    (h4 : r4 <= sliceCapMib) (h5 : r5 <= sliceCapMib) (h6 : r6 <= sliceCapMib)
+    (hSharp : rSharp <= sliceCapMib) (h7 : r7 <= sliceCapMib) :
+    sequentialEightLayerPeak r1 r2 r3 r4 r5 r6 rSharp r7 <= sliceCapMib := by
+  unfold sequentialEightLayerPeak
+  exact max_le_of_le_of_le h1
+    (max_le_of_le_of_le h2
+      (sequential_six_layer_peak_bounded r3 r4 r5 r6 rSharp r7 sliceCapMib h3 h4 h5 h6 hSharp h7))
+
+/-- Lossless neighborhood-private bad-pair peeling soundness: removing a candidate `A`
+from an AP-compatible clique of size `zRest + 1` whenever `A` contributes `p >= 1`
+private bad `Q`-pairs (`kqWithA = kqWithoutA + p`) never decreases net gain `|Z| - |K_Q(Z)|`. -/
+theorem private_bad_pair_peel_preserves_net_gain
+    (zRest kqWithoutA p : Nat)
+    (hp : 1 <= p) :
+    (zRest + 1) - (kqWithoutA + p) <= zRest - kqWithoutA := by
+  have hge : kqWithoutA + 1 <= kqWithoutA + p := Nat.add_le_add_left hp kqWithoutA
+  have hsub : (zRest + 1) - (kqWithoutA + p) <= (zRest + 1) - (kqWithoutA + 1) :=
+    Nat.sub_le_sub_left hge (zRest + 1)
+  rw [Nat.succ_sub_succ_eq_sub zRest kqWithoutA] at hsub
+  exact hsub
+
+/-- Inductive 3-deficit step-extension identity (`C(N, 2) - 3` plateau for sub-17 `c = 4`
+and `N >= 13` `c = 5` families): `(gCard + n) + 3 = choose2Succ` when `gCard + 3 = choose2N`. -/
+theorem c5_deficit_three_step_extension_invariant
+    (n choose2N choose2Succ gCard : Nat)
+    (hChoose : choose2Succ = choose2N + n)
+    (hDef : gCard + 3 = choose2N) :
+    (gCard + n) + 3 = choose2Succ := by
+  rw [Nat.add_right_comm gCard n 3, hDef, hChoose]
+
+/-- L7 base-witness cardinality identities: `9 * 8 / 2 - 3 = 33` and `13 * 12 / 2 - 3 = 75`. -/
+theorem l7_witness_9_and_13_identities :
+    9 * 8 / 2 - 3 = 33 ∧ 13 * 12 / 2 - 3 = 75 := by
+  exact ⟨rfl, rfl⟩
+
+#print axioms sequential_eight_layer_peak_bounded
+#print axioms private_bad_pair_peel_preserves_net_gain
+#print axioms c5_deficit_three_step_extension_invariant
+#print axioms l7_witness_9_and_13_identities
+
 end AlpLab.Erdos272IsolatedRecovery
