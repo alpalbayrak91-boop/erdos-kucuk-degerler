@@ -1,0 +1,15 @@
+job_id: strat_b9b4361e77_gtri_mathlib_v2
+tool: hub_sandbox_lean (Lean 4 + Mathlib)
+source: formal/G_tri_L_closed_form_mathlib.lean
+exit_code: 0
+stderr: (empty)
+stdout:
+'G_tri_L_closed_form_mathlib.srw_g_tri_unique_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.fifo1_g_tri_unique_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.fifo2_g_tri_unique_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.fifoK_g_tri_unique_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.g_tri_paradox_gap_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.g_tri_strict_hierarchy_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.g_tri_5_n8_exact_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.g_tri_exists_all_L_ge_4_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G_tri_L_closed_form_mathlib.g_leaf_negative_control_gap_q' depends on axioms: [propext, Classical.choice, Quot.sound]
