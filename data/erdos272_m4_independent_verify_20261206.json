@@ -1,0 +1,108 @@
+{
+  "paket_kodu": "PAKET-E272-M4-VERIFY-20261206",
+  "cost_usd": "0.0000 USD",
+  "solvers": [
+    "OR-Tools CP-SAT",
+    "PySAT RC2 (CaDiCaL195)",
+    "First-principles construction"
+  ],
+  "coi": 0,
+  "offset": 5,
+  "m4_5_to_20": [
+    0,
+    9,
+    17,
+    24,
+    33,
+    42,
+    52,
+    63,
+    75,
+    88,
+    102,
+    117,
+    134,
+    151,
+    169,
+    188
+  ],
+  "exact_match_claimed": true,
+  "terms_json_sha256": "ecc6a88a533fed87769d197bfc4878c21a2cce0ddf6b094a6336c9b8ea768ade",
+  "terms_csv_sha256": "3e146ac82129d2d03c37ae3e555e81c9aa004df3dcf35cc56386607e9c784f5f",
+  "script_sha256": "bd906ea6fad48f7522aebc72b9476e9b80b4e533a8caab3bceb12d3b6383d79f",
+  "small_n_exhaustive_5_to_8": {
+    "5": {
+      "m4": 0,
+      "symmetry_reduced_pairs_cpsat": 3,
+      "rc2_cadical195_cross_checked": 3
+    },
+    "6": {
+      "m4": 9,
+      "symmetry_reduced_pairs_cpsat": 24,
+      "rc2_cadical195_cross_checked": 24
+    },
+    "7": {
+      "m4": 17,
+      "symmetry_reduced_pairs_cpsat": 88,
+      "rc2_cadical195_cross_checked": 88
+    },
+    "8": {
+      "m4": 24,
+      "symmetry_reduced_pairs_cpsat": 320,
+      "rc2_cadical195_cross_checked": 1
+    }
+  },
+  "structural_n_le_16_bound": {
+    "n_range": "5..16",
+    "total_z_q_pairs": 949653,
+    "base_loss_le_2_survivors": 600,
+    "uncertified_failures": 0,
+    "all_bounded_by_choose2_minus_3": true
+  },
+  "oeis_2026_01_local": {
+    "snapshot": "OEIS 2026-01 (392167 sequences)",
+    "full_5_to_20_matches": 0,
+    "positive_6_to_20_matches": 0
+  },
+  "oeis_live_json_api": {
+    "full_5_to_20": {
+      "query": "0,9,17,24,33,42,52,63,75,88,102,117,134,151,169,188",
+      "count": 0,
+      "first_a_number": null
+    },
+    "positive_6_to_20": {
+      "query": "9,17,24,33,42,52,63,75,88,102,117,134,151,169,188",
+      "count": 0,
+      "first_a_number": null
+    },
+    "prefix_5_to_13": {
+      "query": "0,9,17,24,33,42,52,63,75",
+      "count": 0,
+      "first_a_number": null
+    },
+    "control_fibonacci_A000045": {
+      "query": "1,1,2,3,5,8,13,21",
+      "count": 10,
+      "first_a_number": "A000045"
+    }
+  },
+  "lean_4331_threshold_n_le_16": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "flags": [
+      "-j",
+      "1",
+      "-DwarningAsError=true"
+    ],
+    "source_path": "formal/Erdos272L5ThresholdNLe16Theorem.lean",
+    "source_sha256": "e51d7f7d6cb06374f37680c8a84b7ffd8b50484ce14ef005a9549260ac3b02a6",
+    "lean_exit": 1,
+    "lean_elapsed_s": 541.9,
+    "olean_bytes": null,
+    "olean_nlink": null,
+    "olean_sha256": null,
+    "leanchecker_exit": null,
+    "leanchecker_elapsed_s": null,
+    "sorryAx_detected": true,
+    "verified": false
+  }
+}
