@@ -1,0 +1,330 @@
+{
+  "paket_kodu": "HAKEM-ZAR-K33-12040150",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "veira8897",
+  "audited_commit": "7b2dbfcecb7079409b219daee51eab7e18311a18",
+  "merged_commit_on_main": "c041597",
+  "cost_usd": 0.0,
+  "coi0_independent_verification_of_7_witnesses": {
+    "13x19": {
+      "m": 13,
+      "n": 19,
+      "ones": 120,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        9,
+        12
+      ],
+      "col_degree_min_max": [
+        6,
+        8
+      ],
+      "sha256": "eec9625af76885f44699764dd64c52eee3575b5cccc2240c0f8621493880928f"
+    },
+    "14x19": {
+      "m": 14,
+      "n": 19,
+      "ones": 127,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        8,
+        10
+      ],
+      "col_degree_min_max": [
+        4,
+        8
+      ],
+      "sha256": "592a0819420c52e8fac6f6b1cdd82a0e647deed41b5889d9e7c2c09870d5dc7f"
+    },
+    "16x18": {
+      "m": 16,
+      "n": 18,
+      "ones": 137,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        7,
+        9
+      ],
+      "col_degree_min_max": [
+        6,
+        9
+      ],
+      "sha256": "2d65e4252e8712d689cbf0cb3bcaad628bf17bbafaaee2d14e608cb8ccdf6afe"
+    },
+    "14x20": {
+      "m": 14,
+      "n": 20,
+      "ones": 131,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        8,
+        10
+      ],
+      "col_degree_min_max": [
+        5,
+        8
+      ],
+      "sha256": "c4df93d68fbba27f50d2db95e43a5d541830cd026e4818b8b4cdb12dc6737fe0"
+    },
+    "16x19": {
+      "m": 16,
+      "n": 19,
+      "ones": 141,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        7,
+        10
+      ],
+      "col_degree_min_max": [
+        4,
+        9
+      ],
+      "sha256": "fda355d856bab8aed96a88f99234625543f197e59c71e3f0f60ac14e6f2bc7f2"
+    },
+    "24x25": {
+      "m": 24,
+      "n": 25,
+      "ones": 244,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        10,
+        11
+      ],
+      "col_degree_min_max": [
+        4,
+        10
+      ],
+      "sha256": "21f19cbbe30bed8a0cf7e919218f42d9f332d55df7e77c845f96696fa76b7a4b"
+    },
+    "25x25": {
+      "m": 25,
+      "n": 25,
+      "ones": 251,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        9,
+        11
+      ],
+      "col_degree_min_max": [
+        8,
+        11
+      ],
+      "sha256": "5e79a03e0749f89a935371006cd26ea38ff21dd033c7fcebaf1264c31ac228e0"
+    }
+  },
+  "sota_literature_audit": {
+    "arXiv:2608.26603": "Abhishek Saurabh (Aug 27, 2026): z(13,19)>=118, z(14,19)>=126, z(16,18)>=136, z(14,20)>=126, z(16,19)>=136 (verified live).",
+    "arXiv:2605.01120": "Bhan, Nobili, Langer (May/Aug 2026): 114, 121, 130, 125, 132 (verified live).",
+    "hexagon:2611.01224v1_ref5": "Jiuzeng Wei (2026, cited in Davies hexagon:2611.01224v1): z(16,17;3,3)=132, z(16,18;3,3)=137 (exact, so our 16x18=137 witness matches exact optimum and 16x18 w=138 is impossible), and z(16,19;3,3)<=143 (so our new 16x19=142 witness narrows 142<=z(16,19;3,3)<=143)."
+  },
+  "new_frontier_witnesses": {
+    "16x19_w142": {
+      "m": 16,
+      "n": 19,
+      "ones": 142,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        8,
+        10
+      ],
+      "col_degree_min_max": [
+        6,
+        8
+      ],
+      "sha256": "274b7bbf1b55412b7a60f71dee48b71e9df906e0f6979e66b475c264c6bec5a5",
+      "method": "C99 bitboard Tabu (seed=20261205, 200000 steps x 16 restarts, dt=1.39s)",
+      "rows": [
+        "1100011001101100001",
+        "0000110111100101100",
+        "0101111010001011000",
+        "1000101111000010011",
+        "0010000011111011001",
+        "0010110100011110101",
+        "1110100010101000110",
+        "0000101100111001010",
+        "1011111000110000000",
+        "0111001101100010100",
+        "0101010110110000011",
+        "0111100001000101011",
+        "1011010100001001010",
+        "0001001011011100110",
+        "1100010001010011110",
+        "1110001110010101000"
+      ],
+      "baseline_ref": "ATIL-MATEMATI-12040150 (141), arXiv:2608.26603 (136), arXiv:2605.01120 (132); Jiuzeng Wei (2026) UB <= 143",
+      "improvement_over_7b2dbfcecb70": 1,
+      "improvement_over_arxiv_2608_26603": 6
+    },
+    "25x25_w252": {
+      "m": 25,
+      "n": 25,
+      "ones": 252,
+      "k33_row_set_triples": 0,
+      "k33_col_set_triples": 0,
+      "k33_bitmask_triples": 0,
+      "row_degree_min_max": [
+        9,
+        11
+      ],
+      "col_degree_min_max": [
+        9,
+        11
+      ],
+      "sha256": "97bb2a7c99f6a32e08b25fb09fa068a2d43ec836ef81b33e836dbf6bed58c914",
+      "method": "C99 bitboard Tabu (seed=20261205, 150000 steps x 12 restarts, dt=1.12s)",
+      "rows": [
+        "0001110000001011000001110",
+        "1010100110010001101000010",
+        "0010101010001000011010101",
+        "1001100000000110100110001",
+        "0001111100100101000000100",
+        "0100001100010011000110111",
+        "1100100101000000011001101",
+        "1000000010111101000101101",
+        "0100100001111001101010000",
+        "0111000011100000100100011",
+        "0101000110001111011100000",
+        "1010010101001001110010001",
+        "0100011010000001110001001",
+        "0001010011010100001010011",
+        "0011101101011000000101000",
+        "0010110001100110010000010",
+        "0001000110110010110011100",
+        "0110010000000100101111100",
+        "1111010000110010001000001",
+        "1101001000011100110000110",
+        "1100010110101000000010010",
+        "1001001000100001011111010",
+        "1110001011000110000011000",
+        "1000011011000010101100100",
+        "0000001100101110101001011"
+      ],
+      "baseline_ref": "ATIL-MATEMATI-12040150 (251), 3-plane CP-SAT extension (249)",
+      "improvement_over_7b2dbfcecb70": 1,
+      "improvement_over_3plane_cpsat": 3
+    }
+  },
+  "frontier_execution_log": [
+    {
+      "slice": "14x20",
+      "m": 14,
+      "n": 20,
+      "target_w": 132,
+      "steps": 200000,
+      "restarts": 16,
+      "seed": 20261205,
+      "ones": 132,
+      "min_k33": 1,
+      "k33_zero_found": false,
+      "runtime_sec": 60.97,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "16x19",
+      "m": 16,
+      "n": 19,
+      "target_w": 142,
+      "steps": 200000,
+      "restarts": 16,
+      "seed": 20261205,
+      "ones": 142,
+      "min_k33": 0,
+      "k33_zero_found": true,
+      "runtime_sec": 1.39,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "24x25",
+      "m": 24,
+      "n": 25,
+      "target_w": 245,
+      "steps": 150000,
+      "restarts": 12,
+      "seed": 20261205,
+      "ones": 245,
+      "min_k33": 2,
+      "k33_zero_found": false,
+      "runtime_sec": 119.41,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "25x25",
+      "m": 25,
+      "n": 25,
+      "target_w": 252,
+      "steps": 150000,
+      "restarts": 12,
+      "seed": 20261205,
+      "ones": 252,
+      "min_k33": 0,
+      "k33_zero_found": true,
+      "runtime_sec": 1.12,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "23x24",
+      "m": 23,
+      "n": 24,
+      "target_w": 231,
+      "steps": 150000,
+      "restarts": 12,
+      "seed": 20261205,
+      "ones": 231,
+      "min_k33": 3,
+      "k33_zero_found": false,
+      "runtime_sec": 105.69,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "16x19",
+      "m": 16,
+      "n": 19,
+      "target_w": 143,
+      "steps": 100000,
+      "restarts": 6,
+      "seed": 20261205,
+      "ones": 143,
+      "min_k33": 3,
+      "k33_zero_found": false,
+      "runtime_sec": 13.82,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    },
+    {
+      "slice": "25x25",
+      "m": 25,
+      "n": 25,
+      "target_w": 253,
+      "steps": 60000,
+      "restarts": 4,
+      "seed": 20261205,
+      "ones": 253,
+      "min_k33": 2,
+      "k33_zero_found": false,
+      "runtime_sec": 16.81,
+      "compute_env": "local_sandbox_amd_epyc_9b45_2core_gcc_O3_march_native"
+    }
+  ],
+  "publication_gate_status": {
+    "veira8897_coi0_referee": "PASS (7/7 original + 2/2 new witnesses)",
+    "carbon_independent_approval": "PENDING",
+    "neon_independent_approval": "PENDING",
+    "zenodo_arxiv_release_allowed": false,
+    "official_colab_notebook_run": "NOT_EXECUTED_IN_COLAB_UI (all 5 notebook slices executed with exact notebook parameters on local AMD EPYC 9B45 2-core VM)"
+  }
+}
