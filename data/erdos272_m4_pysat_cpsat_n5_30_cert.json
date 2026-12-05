@@ -1,0 +1,56 @@
+{
+  "paket_kodu": "PAKET-E272-M4-VERIFY-20261206",
+  "hesap": "mulayimabi98",
+  "cost_usd": "0.0000 USD",
+  "engines": [
+    "pysat_rc2_maxsat",
+    "ortools_cpsat",
+    "raw_IsArithInterSet_verifier"
+  ],
+  "sequence_5_to_20": [0, 9, 17, 24, 33, 42, 52, 63, 75, 88, 102, 117, 134, 151, 169, 188],
+  "sha256_5_to_20": "3e146ac82129d2d03c37ae3e555e81c9aa004df3dcf35cc56386607e9c784f5f",
+  "sequence_5_to_30": [0, 9, 17, 24, 33, 42, 52, 63, 75, 88, 102, 117, 134, 151, 169, 188, 208, 229, 251, 274, 298, 323, 349, 376, 404, 433],
+  "sha256_5_to_30": "53bca4eda67946afce981dfc356dfe085eb33f6ecd3d562774e68a61eb69dee2",
+  "total_rc2_calls": 6122,
+  "total_cpsat_calls": 6122,
+  "mismatches": 0,
+  "oeis_live_api": {
+    "positive_control_A000045": {"query": "1,1,2,3,5,8,13,21,34", "count": 10, "top": "A000045"},
+    "m4_5_to_20": {"query": "0,9,17,24,33,42,52,63,75,88,102,117,134,151,169,188", "count": 0, "top": null},
+    "m4_5_to_30": {"query": "0,9,17,24,33,42,52,63,75,88,102,117,134,151,169,188,208,229,251,274,298,323,349,376,404,433", "count": 0, "top": null},
+    "m4_6_to_12": {"query": "9,17,24,33,42,52,63", "count": 0, "top": null}
+  },
+  "oeis_local_2026_01": {
+    "corpus": "OEIS 2026-01 (392,167 sequences)",
+    "m4_5_to_20_matches": 0,
+    "m4_6_to_12_matches": 0
+  },
+  "per_n": [
+    {"n": 5, "m4": 0, "choose_n_2": 10, "deficit": 10, "checked_configs": 3, "method": "exhaustive_all_c_ge_4", "witness_z": null, "witness_cz": null, "raw_verified": true},
+    {"n": 6, "m4": 9, "choose_n_2": 15, "deficit": 6, "checked_configs": 18, "method": "exhaustive_all_c_ge_4", "witness_z": 3, "witness_cz": [-2, -1, 2, 3], "raw_verified": true},
+    {"n": 7, "m4": 17, "choose_n_2": 21, "deficit": 4, "checked_configs": 88, "method": "exhaustive_all_c_ge_4", "witness_z": 3, "witness_cz": [-2, 1, 3, 4], "raw_verified": true},
+    {"n": 8, "m4": 24, "choose_n_2": 28, "deficit": 4, "checked_configs": 256, "method": "exhaustive_all_c_ge_4", "witness_z": 3, "witness_cz": [-2, 1, 3, 4], "raw_verified": true},
+    {"n": 9, "m4": 33, "choose_n_2": 36, "deficit": 3, "checked_configs": 26, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 10, "m4": 42, "choose_n_2": 45, "deficit": 3, "checked_configs": 58, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 11, "m4": 52, "choose_n_2": 55, "deficit": 3, "checked_configs": 147, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 12, "m4": 63, "choose_n_2": 66, "deficit": 3, "checked_configs": 229, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 13, "m4": 75, "choose_n_2": 78, "deficit": 3, "checked_configs": 537, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 14, "m4": 88, "choose_n_2": 91, "deficit": 3, "checked_configs": 723, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 15, "m4": 102, "choose_n_2": 105, "deficit": 3, "checked_configs": 1289, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 16, "m4": 117, "choose_n_2": 120, "deficit": 3, "checked_configs": 1604, "method": "lossless_base_loss_le_3", "witness_z": 5, "witness_cz": [-4, -3, -1, 2], "raw_verified": true},
+    {"n": 17, "m4": 134, "choose_n_2": 136, "deficit": 2, "checked_configs": 188, "method": "lossless_base_loss_le_2", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 18, "m4": 151, "choose_n_2": 153, "deficit": 2, "checked_configs": 202, "method": "lossless_base_loss_le_2", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 19, "m4": 169, "choose_n_2": 171, "deficit": 2, "checked_configs": 312, "method": "lossless_base_loss_le_2", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 20, "m4": 188, "choose_n_2": 190, "deficit": 2, "checked_configs": 332, "method": "lossless_base_loss_le_2", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 21, "m4": 208, "choose_n_2": 210, "deficit": 2, "checked_configs": 7, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 22, "m4": 229, "choose_n_2": 231, "deficit": 2, "checked_configs": 7, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 23, "m4": 251, "choose_n_2": 253, "deficit": 2, "checked_configs": 9, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 24, "m4": 274, "choose_n_2": 276, "deficit": 2, "checked_configs": 9, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 25, "m4": 298, "choose_n_2": 300, "deficit": 2, "checked_configs": 11, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 26, "m4": 323, "choose_n_2": 325, "deficit": 2, "checked_configs": 11, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 27, "m4": 349, "choose_n_2": 351, "deficit": 2, "checked_configs": 13, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 28, "m4": 376, "choose_n_2": 378, "deficit": 2, "checked_configs": 13, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 29, "m4": 404, "choose_n_2": 406, "deficit": 2, "checked_configs": 15, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true},
+    {"n": 30, "m4": 433, "choose_n_2": 435, "deficit": 2, "checked_configs": 15, "method": "lossless_base_loss_le_1_plus_witness_z17", "witness_z": 9, "witness_cz": [-8, -2, 1, 4], "raw_verified": true}
+  ]
+}
