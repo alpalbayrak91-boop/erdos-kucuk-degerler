@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Unittest suite for OP-K4-SLACK-ENVELOPE-AUTOMATON-V1 C11/OpenMP solver and n=1..22 OEIS b-files."""
+"""Unittest suite for OP-K4-SLACK-ENVELOPE-AUTOMATON-V1 C11/OpenMP solver and OEIS b-files."""
 from __future__ import annotations
 
 import hashlib
@@ -66,13 +66,17 @@ class TestSlackEnvelopePsBfileN22(unittest.TestCase):
         rows_s = parse_oeis_bfile(bdir / "b_OEIS_41517_CB191B_2.txt")
         rows_b = parse_oeis_bfile(bdir / "b_OEIS_20240_715895_2.txt")
 
-        self.assertEqual([i for i, _ in rows_p], list(range(1, 23)))
-        self.assertEqual([i for i, _ in rows_s], list(range(1, 23)))
-        self.assertEqual([i for i, _ in rows_b], list(range(0, 23)))
+        self.assertGreaterEqual(len(rows_p), 22)
+        self.assertGreaterEqual(len(rows_s), 22)
+        self.assertGreaterEqual(len(rows_b), 23)
 
-        self.assertEqual([v for _, v in rows_p], p_cert)
-        self.assertEqual([v for _, v in rows_s], s_cert)
-        self.assertEqual([v for _, v in rows_b], [1] + b_cert)
+        self.assertEqual([i for i, _ in rows_p[:22]], list(range(1, 23)))
+        self.assertEqual([i for i, _ in rows_s[:22]], list(range(1, 23)))
+        self.assertEqual([i for i, _ in rows_b[:23]], list(range(0, 23)))
+
+        self.assertEqual([v for _, v in rows_p[:22]], p_cert)
+        self.assertEqual([v for _, v in rows_s[:22]], s_cert)
+        self.assertEqual([v for _, v in rows_b[:23]], [1] + b_cert)
 
         self.assertEqual(p_cert[:14], py_ref.CLAIMED_P_1_14)
         self.assertEqual(s_cert[:12], py_ref.CLAIMED_S_1_12)
@@ -170,7 +174,7 @@ class TestSlackEnvelopePsBfileN22(unittest.TestCase):
             self.assertIn("SPDX-License-Identifier: MIT", txt)
 
         lean_txt = (ROOT / "formal/SlackEnvelopeSplitOriginA045623Soundness.lean").read_text(encoding="utf-8")
-        no_block = re.sub(r"/-.*?-/", "", lean_txt, flags=re.DOTALL)
+        no_block = re.sub(r"/-.*?-/","", lean_txt, flags=re.DOTALL)
         code_lines = [ln.split("--")[0] for ln in no_block.splitlines()]
         joined = "\n".join(code_lines)
         self.assertNotIn("sorry", joined)
