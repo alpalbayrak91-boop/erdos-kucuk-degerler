@@ -1,0 +1,16 @@
+# P2(n): Number of 2-cut-connected (bridge-cut-free, straddle(k)>=2 for all k=1..n-1) bases in the interval transversal matroid of all nonempty subintervals [a, d] of {1..n} (offset 1)
+# Independently verified (n=1..11) and extended (n=12..14) via COI=0 Carbon blind referee C++17 Left-to-Right EDF Automaton (exact __uint128_t + 3-prime CRT mod 998244353, 1004535809, 1007681537)
+1 1
+2 0
+3 1
+4 21
+5 406
+6 8775
+7 216252
+8 6036347
+9 188907139
+10 6564114251
+11 251103369969
+12 10496548824345
+13 476353858581778
+14 23335210271575614
