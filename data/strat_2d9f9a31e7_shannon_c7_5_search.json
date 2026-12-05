@@ -1,0 +1,30 @@
+{
+  "package": "STRAT-2D9F9A31E7",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "problem": "Shannon capacity C_7^5 (>= 368 codewords)",
+  "method": "1-Coordinate Hyperplane Fiber-Slice CP-SAT LNS with 2^4 Box-Clique Cuts (OR-Tools, local sandbox VM)",
+  "baseline_size": 367,
+  "baseline_sha256": "0c42fc4cff04fe8b29b4a88488ec7d7be5723e2c95e1f71249e6f0fc81f89556",
+  "best_size_found": 367,
+  "target_368_reached": false,
+  "optimal_local_maximality_slices": 15,
+  "total_slices_tested": 15,
+  "total_elapsed_s": 4.5974,
+  "slices": [
+    {"coord": 0, "val": 0, "destroyed": 55, "candidates": 124, "pairwise_edges": 442, "box_cliques": 149, "status": "OPTIMAL", "best_pack": 55, "total_size": 367, "elapsed_s": 0.0812},
+    {"coord": 0, "val": 3, "destroyed": 52, "candidates": 114, "pairwise_edges": 512, "box_cliques": 155, "status": "OPTIMAL", "best_pack": 52, "total_size": 367, "elapsed_s": 0.0752},
+    {"coord": 0, "val": 6, "destroyed": 50, "candidates": 149, "pairwise_edges": 658, "box_cliques": 182, "status": "OPTIMAL", "best_pack": 50, "total_size": 367, "elapsed_s": 1.1533},
+    {"coord": 1, "val": 0, "destroyed": 54, "candidates": 120, "pairwise_edges": 443, "box_cliques": 142, "status": "OPTIMAL", "best_pack": 54, "total_size": 367, "elapsed_s": 0.0755},
+    {"coord": 1, "val": 3, "destroyed": 50, "candidates": 147, "pairwise_edges": 644, "box_cliques": 178, "status": "OPTIMAL", "best_pack": 50, "total_size": 367, "elapsed_s": 1.2573},
+    {"coord": 1, "val": 6, "destroyed": 52, "candidates": 114, "pairwise_edges": 512, "box_cliques": 155, "status": "OPTIMAL", "best_pack": 52, "total_size": 367, "elapsed_s": 0.0737},
+    {"coord": 2, "val": 0, "destroyed": 55, "candidates": 123, "pairwise_edges": 439, "box_cliques": 149, "status": "OPTIMAL", "best_pack": 55, "total_size": 367, "elapsed_s": 0.0765},
+    {"coord": 2, "val": 3, "destroyed": 52, "candidates": 114, "pairwise_edges": 512, "box_cliques": 155, "status": "OPTIMAL", "best_pack": 52, "total_size": 367, "elapsed_s": 0.0778},
+    {"coord": 2, "val": 6, "destroyed": 50, "candidates": 138, "pairwise_edges": 498, "box_cliques": 150, "status": "OPTIMAL", "best_pack": 50, "total_size": 367, "elapsed_s": 0.0845},
+    {"coord": 3, "val": 0, "destroyed": 53, "candidates": 111, "pairwise_edges": 330, "box_cliques": 109, "status": "OPTIMAL", "best_pack": 53, "total_size": 367, "elapsed_s": 0.0709},
+    {"coord": 3, "val": 3, "destroyed": 50, "candidates": 147, "pairwise_edges": 644, "box_cliques": 178, "status": "OPTIMAL", "best_pack": 50, "total_size": 367, "elapsed_s": 1.2501},
+    {"coord": 3, "val": 6, "destroyed": 52, "candidates": 114, "pairwise_edges": 512, "box_cliques": 155, "status": "OPTIMAL", "best_pack": 52, "total_size": 367, "elapsed_s": 0.0763},
+    {"coord": 4, "val": 0, "destroyed": 55, "candidates": 127, "pairwise_edges": 488, "box_cliques": 169, "status": "OPTIMAL", "best_pack": 55, "total_size": 367, "elapsed_s": 0.0806},
+    {"coord": 4, "val": 3, "destroyed": 52, "candidates": 114, "pairwise_edges": 512, "box_cliques": 155, "status": "OPTIMAL", "best_pack": 52, "total_size": 367, "elapsed_s": 0.0767},
+    {"coord": 4, "val": 6, "destroyed": 50, "candidates": 138, "pairwise_edges": 498, "box_cliques": 150, "status": "OPTIMAL", "best_pack": 50, "total_size": 367, "elapsed_s": 0.0872}
+  ]
+}

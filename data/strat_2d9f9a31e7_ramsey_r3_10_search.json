@@ -1,0 +1,36 @@
+{
+  "package": "STRAT-2D9F9A31E7",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "problem": "Ramsey R(3,10) 40-vertex triangle-free graph with alpha(G) <= 9",
+  "d20_anticirculant_exhaustive_certificate": {
+    "family": "2-orbit Z_20 circulant blocks A, B with anti-circulant (dihedral D_20) cross-block E(A,B) = {(a, 20+b) : (a+b) mod 20 in S_C}, degrees in {8, 9}",
+    "canonical_graphs_tested": 53577,
+    "witnesses_found": 0,
+    "global_min_exact_I10_dC_4_to_6": 80,
+    "best_masks_hex": {"A": "0x81102", "B": "0x1b00", "C": "0x4a9"},
+    "elapsed_s": 0.059,
+    "backend": "C++17 OpenMP local sandbox VM (0% alp-bulut CPU)"
+  },
+  "tabu_sa_n40_probe": {
+    "seed": "best D_20 anti-circulant (A=0x81102, B=0x1b00, C=0x4a9, edges=180, 9-regular)",
+    "steps": 25000,
+    "best_exact_I10": 80,
+    "edges": 180,
+    "min_degree": 9,
+    "max_degree": 9,
+    "triangles": 0,
+    "witness_found": false,
+    "elapsed_s": 0.222,
+    "adj_masks": [
+      1251479810, 550380773893, 275190400010, 137595226132, 618552954920,
+      309276581968, 704393789600, 352197312832, 725853733505, 362926966018,
+      181463681540, 640487527432, 320243509265, 160121770018, 80060915780,
+      40030519432, 20015382800, 10007937568, 5004461120, 2502166657,
+      7247758505, 14496039508, 28991291690, 57982189717, 115964706890,
+      231928528933, 463857139730, 927713271817, 755915984900, 412320352258,
+      824640185345, 549770056192, 28616960, 56775808, 113322560,
+      226530592, 453003920, 905979208, 1811944100, 3623881042
+    ],
+    "adj_masks_sha256": "c24d6cacac9d138485644abfa87744a3b887373f5eac9410f587cc4abbd82cc7"
+  }
+}
