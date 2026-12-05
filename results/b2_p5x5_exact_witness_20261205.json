@@ -1,0 +1,114 @@
+{
+  "package": "STRAT-B0C2C49432",
+  "started_utc": "2026-12-05T21:06:19Z",
+  "status": "PROVED",
+  "backend": "isolated_sandbox_local_solver",
+  "execution_host": "isolated_gemini_sandbox_container",
+  "python_version": "3.11.2",
+  "modal_token_status": "ALP_GEREKLI",
+  "modal_image_spec": {
+    "app_name": "modal-b2-p5x5-verifier",
+    "base_image": "modal.Image.debian_slim",
+    "python_version": "3.11",
+    "pip_packages": [
+      "ortools>=9.9",
+      "python-sat>=1.8",
+      "z3-solver>=4.12"
+    ]
+  },
+  "usage": {
+    "modal_free_tier_pool_usd": 30.0,
+    "modal_safe_cap_usd": 28.5,
+    "modal_consumed_usd": 0.0,
+    "modal_consumed_nano_usd": 0,
+    "alp_bulut_cpu_sec": 0.0
+  },
+  "exact_b2_p5x5": 8,
+  "sequence_b2_Pn_x_Pn_n1_to_5": [
+    1,
+    3,
+    5,
+    6,
+    8
+  ],
+  "one_line_summary": "b_2(P_5 x P_5) = 8, kanit: UNSAT(T=7, CaDiCaL195+Glucose42+CP-SAT) + SAT(T=8, CP-SAT OPTIMAL min_seeds=6) + tanik hash=5708a776e6cbfbcf1544e5f1a21cd367d352f0f6a05be4a46dc326192394cc6b",
+  "witness_sha256": "5708a776e6cbfbcf1544e5f1a21cd367d352f0f6a05be4a46dc326192394cc6b",
+  "direction_1_sat_b2_le_7": {
+    "direction": "lower_bound_sat",
+    "graph": "P_5 x P_5",
+    "T": 7,
+    "sym_break": false,
+    "num_vars": 375,
+    "num_clauses": 3718,
+    "status": "UNSAT",
+    "solution_count": 0,
+    "lower_bound_proved": 8,
+    "solvers": [
+      "cadical195",
+      "glucose42"
+    ],
+    "exit_code": 0,
+    "elapsed_sec": 23.6505,
+    "solver_runs": [
+      {
+        "solver": "cadical195",
+        "status": "UNSAT",
+        "solution_count": 0,
+        "elapsed_sec": 4.9211
+      },
+      {
+        "solver": "glucose42",
+        "status": "UNSAT",
+        "solution_count": 0,
+        "elapsed_sec": 18.7267
+      }
+    ],
+    "sha256": "3be1351557abed729373c2da6f037f1f7d5d65bfed0c322c0ec71a8893a55465",
+    "cpsat_t7_crosscheck": {
+      "status": "INFEASIBLE",
+      "solution_count": 0,
+      "elapsed_sec": 4.0417,
+      "sym_break": true
+    }
+  },
+  "direction_2_cpsat_b2_le_8": {
+    "direction": "upper_bound_cpsat",
+    "graph": "P_5 x P_5",
+    "T": 8,
+    "minimize_seeds": true,
+    "sym_break": false,
+    "status": "OPTIMAL",
+    "solution_count": 1,
+    "seeds_count": 6,
+    "witness_seeds": [
+      [2, 2],
+      [2, 4],
+      [2, 0],
+      [0, 2],
+      [3, 2],
+      [4, 2]
+    ],
+    "independent_sim_bitmask": [8, 6],
+    "independent_sim_2d_array": [8, 6],
+    "independent_verified": true,
+    "exit_code": 0,
+    "elapsed_sec": 7.9718,
+    "round_schedule": [
+      {"round": 1, "ignite": [2, 2], "burned_after_round": 1},
+      {"round": 2, "ignite": [2, 4], "burned_after_round": 2},
+      {"round": 3, "ignite": [2, 0], "burned_after_round": 4},
+      {"round": 4, "ignite": [0, 2], "burned_after_round": 6},
+      {"round": 5, "ignite": [3, 2], "burned_after_round": 8},
+      {"round": 6, "ignite": [4, 2], "burned_after_round": 13},
+      {"round": 7, "ignite": null, "burned_after_round": 21},
+      {"round": 8, "ignite": null, "burned_after_round": 25}
+    ],
+    "sha256": "073ec17e4ddb37a29b658b748f2e7d2700dad5db6ff4dc1516637a958090da2a"
+  },
+  "sanity_n1_to_n4": {
+    "P_1xP_1": {"exact_b2": 1, "lower_bound_unsat": true, "upper_bound_verified": true},
+    "P_2xP_2": {"exact_b2": 3, "lower_bound_unsat": true, "upper_bound_verified": true},
+    "P_3xP_3": {"exact_b2": 5, "lower_bound_unsat": true, "upper_bound_verified": true},
+    "P_4xP_4": {"exact_b2": 6, "lower_bound_unsat": true, "upper_bound_verified": true}
+  }
+}
