@@ -1,0 +1,6 @@
+--- a/FormalConjectures/ErdosProblems/673.lean
++++ b/FormalConjectures/ErdosProblems/673.lean
+@@ -79 +79,2 @@
+-@[category textbook, AMS 11]
++@[category textbook, AMS 11, formal_proof using lean4 at
++  "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/177e0cf2ede0bc61abaf563363bc1a1f4d251841/formal/Erdos673TaoBound.lean#L81"]
