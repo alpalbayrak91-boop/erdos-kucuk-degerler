@@ -1,0 +1,94 @@
+{
+  "chr36": 0,
+  "cost_usd": "0.0000 USD",
+  "elapsed_s": 19.437,
+  "method": "pure_python_ldlt_inverse_power_plus_gershgorin",
+  "results": {
+    "128": {
+      "circulant": {
+        "M": 4,
+        "max_sqrt_n_smin": 37.881376,
+        "mean_gershgorin_smax_bound": 35.2736,
+        "median_sqrt_n_smin": 20.735723,
+        "min_sqrt_n_smin": 0.0,
+        "p_le_0_50": 0.25,
+        "singular_count": 1,
+        "singular_rate": 0.25
+      },
+      "iid": {
+        "M": 4,
+        "max_sqrt_n_smin": 0.821001,
+        "mean_gershgorin_smax_bound": 38.8178,
+        "median_sqrt_n_smin": 0.452633,
+        "min_sqrt_n_smin": 0.08876,
+        "p_le_0_50": 0.5,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      },
+      "symmetric": {
+        "M": 4,
+        "max_sqrt_n_smin": 1.829328,
+        "mean_gershgorin_smax_bound": 38.1218,
+        "median_sqrt_n_smin": 0.749727,
+        "min_sqrt_n_smin": 0.083632,
+        "p_le_0_50": 0.5,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      },
+      "toeplitz": {
+        "M": 4,
+        "max_sqrt_n_smin": 6.26548,
+        "mean_gershgorin_smax_bound": 36.4091,
+        "median_sqrt_n_smin": 3.74292,
+        "min_sqrt_n_smin": 1.982922,
+        "p_le_0_50": 0.0,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      }
+    },
+    "64": {
+      "circulant": {
+        "M": 10,
+        "max_sqrt_n_smin": 13.272429,
+        "mean_gershgorin_smax_bound": 21.8022,
+        "median_sqrt_n_smin": 8.829916,
+        "min_sqrt_n_smin": 0.0,
+        "p_le_0_50": 0.2,
+        "singular_count": 2,
+        "singular_rate": 0.2
+      },
+      "iid": {
+        "M": 10,
+        "max_sqrt_n_smin": 1.368196,
+        "mean_gershgorin_smax_bound": 23.5534,
+        "median_sqrt_n_smin": 0.626335,
+        "min_sqrt_n_smin": 0.038911,
+        "p_le_0_50": 0.4,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      },
+      "symmetric": {
+        "M": 10,
+        "max_sqrt_n_smin": 2.139769,
+        "mean_gershgorin_smax_bound": 23.5814,
+        "median_sqrt_n_smin": 1.037174,
+        "min_sqrt_n_smin": 0.099379,
+        "p_le_0_50": 0.4,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      },
+      "toeplitz": {
+        "M": 10,
+        "max_sqrt_n_smin": 7.517253,
+        "mean_gershgorin_smax_bound": 23.1769,
+        "median_sqrt_n_smin": 3.513203,
+        "min_sqrt_n_smin": 0.382888,
+        "p_le_0_50": 0.1,
+        "singular_count": 0,
+        "singular_rate": 0.0
+      }
+    }
+  },
+  "seed": 20261205,
+  "task": "EYLEM-86408"
+}
