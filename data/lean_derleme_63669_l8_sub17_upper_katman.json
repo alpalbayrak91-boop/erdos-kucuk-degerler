@@ -1,0 +1,108 @@
+{
+  "paket_kodu": "PAKET-E272-L8-SUB17-UPPER-LEAN-20261208",
+  "konu_id": "KONU-3-LEAN4-META-DENETIM",
+  "hesap": "mahokardas1",
+  "cost_usd": "0.0000 USD",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "upstream_formal_conjectures_commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",
+  "upstream_272_lean_sha256": "0cb0ce577a44238bf48789de396bba72ce5ffedef6a3572a4a233561a3596418",
+  "layer_l8_threshold": {
+    "module_name": "Erdos272L5ThresholdNLe16Theorem",
+    "source_relpath": "formal/Erdos272L5ThresholdNLe16Theorem.lean",
+    "synced_relpath": "formal/erdos272/Erdos272L5ThresholdNLe16Theorem.lean",
+    "source_sha256": "81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd",
+    "source_bytes": 176996,
+    "exit_code": 0,
+    "elapsed_sec": 531.998,
+    "warning_as_error": true,
+    "has_sorry_ax": false,
+    "olean": {
+      "sha256": "6c3509c8db2d99fe88b4a62d3f9d392bfb054a0162375c75451f48d0d49a70a6",
+      "bytes": 17149304,
+      "nlink": 1
+    },
+    "leanchecker": {
+      "returncode": 0,
+      "elapsed_sec": 127.61,
+      "stdout": "",
+      "stderr": ""
+    },
+    "trust0_probe": {
+      "exit_code": 0,
+      "trust_zero": true,
+      "warning_as_error": true,
+      "elapsed_sec": 20.107,
+      "stdout_lines": [
+        "'Erdos272.card_le_choose_two_sub_three_of_avoider_card_ge_four_le_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_le_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_five_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.card_filter_mem_le_choose_two_sub_three_of_avoider_mem_le_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr_lines": []
+    },
+    "theorems": [
+      "Erdos272.card_le_choose_two_sub_three_of_avoider_card_ge_four_le_sixteen",
+      "Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_le_sixteen",
+      "Erdos272.card_le_choose_two_sub_three_of_sdiff_avoider_card_ge_four_five_to_sixteen",
+      "Erdos272.card_filter_mem_le_choose_two_sub_three_of_avoider_mem_le_sixteen"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "layer_l8_plateau_bridge": {
+    "module_name": "Erdos272L8Sub17FourAvoidersExactPlateau",
+    "source_relpath": "formal/Erdos272L8Sub17FourAvoidersExactPlateau.lean",
+    "synced_relpath": "formal/erdos272/Erdos272L8Sub17FourAvoidersExactPlateau.lean",
+    "source_sha256": "31fd796d22ef4ed8de04c9eef99d28067068ffad7f02db3eed0c57683e370e37",
+    "source_bytes": 5427,
+    "exit_code": 0,
+    "elapsed_sec": 21.287,
+    "warning_as_error": true,
+    "stdout_lines": [
+      "'Erdos272.four_avoider_upper_bound_five_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.four_avoider_sharp_extremal_nine_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Erdos272.four_avoider_phase_transition_all_ge_nine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr_lines": [],
+    "olean": {
+      "sha256": "9f2a8ece74b0b84e2a33b30d6cd636af6c3ccc35a340b8d2901f73849e4ff965",
+      "bytes": 88480,
+      "nlink": 1
+    },
+    "leanchecker": {
+      "returncode": 0,
+      "elapsed_sec": 29.087,
+      "stdout": "",
+      "stderr": ""
+    },
+    "trust0_probe": {
+      "exit_code": 0,
+      "trust_zero": true,
+      "warning_as_error": true,
+      "elapsed_sec": 18.928,
+      "stdout_lines": [
+        "'Erdos272.four_avoider_upper_bound_five_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.four_avoider_sharp_extremal_nine_to_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos272.four_avoider_phase_transition_all_ge_nine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr_lines": []
+    }
+  },
+  "sync_results": {
+    "Erdos272L5ThresholdNLe16Theorem": {
+      "src_sha256": "81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd",
+      "dst_sha256": "81552b111828c58cc2b41b08f0b1972e2b225627d5a877d81dd90dffba04ddfd",
+      "byte_identical": true,
+      "dst_nlink": 1
+    },
+    "Erdos272L8Sub17FourAvoidersExactPlateau": {
+      "src_sha256": "31fd796d22ef4ed8de04c9eef99d28067068ffad7f02db3eed0c57683e370e37",
+      "dst_sha256": "31fd796d22ef4ed8de04c9eef99d28067068ffad7f02db3eed0c57683e370e37",
+      "byte_identical": true,
+      "dst_nlink": 1
+    }
+  }
+}
