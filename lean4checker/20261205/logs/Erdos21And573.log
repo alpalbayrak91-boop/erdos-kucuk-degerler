@@ -1,0 +1,94 @@
+# Colab lean4checker replay log: Erdos21And573
+timestamp_utc: 2026-12-05T19:20:13.442456+00:00
+runner: google_colab_cpu (4ef178cca1c8)
+leanchecker_sha256: 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+source_kind: preexisting_olean_from_alp_bulut_v4370rc1_mismatch_check
+olean_sha256: 1ded2c9cd9f2bb57538166b1228552252429b18dfae85e7468f212cdee9ab1fc
+toolchain: v4.37.0-rc1_vs_v4.36.0_checker
+status: TASLAK_ONERI
+
+=== 1. lean4_meta_audit_gate.py --lean4checker-module (fresh) ===
+returncode: 2
+elapsed_s: 0.918
+--- stdout ---
+{
+  "konu": "KONU-3-LEAN4-META-DENETIM",
+  "target_file": "/content/strat304e/formal/Lean4MetaAuditCleanSample.lean",
+  "target_sha256": "7ad31971af5fb937b713791299e7f63f3eb4e30c19568b34a6c48c7107842d49",
+  "lean_exit_code": 0,
+  "gate_exit_code": 2,
+  "passed": false,
+  "blocking_errors": [
+    "lean4checker --fresh basarisiz (rc=1)."
+  ],
+  "warnings": [],
+  "records": [
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_add_comm_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 2,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    },
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_succ_ne_self_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 1,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    },
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_mul_add_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 3,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    }
+  ],
+  "lean4checker": {
+    "available": true,
+    "returncode": 1,
+    "module": "Erdos21And573",
+    "stdout": "",
+    "stderr": "uncaught exception: failed to read file '/content/strat304e/iso_erdos21/Erdos21And573.olean', incompatible header"
+  },
+  "timestamp_utc": "2026-12-05T19:20:13.142161+00:00"
+}
+--- stderr ---
+
+
+=== 2. lean4checker -v (import-mode) ===
+returncode: 1
+elapsed_s: 0.284
+--- stdout ---
+replaying Erdos21And573
+--- stderr ---
+leanchecker found a problem in Erdos21And573
+uncaught exception: failed to read file '/content/strat304e/iso_erdos21/Erdos21And573.olean', incompatible header

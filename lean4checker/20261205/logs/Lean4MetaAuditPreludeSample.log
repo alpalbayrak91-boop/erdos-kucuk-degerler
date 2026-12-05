@@ -1,0 +1,91 @@
+# Colab lean4checker replay log: Lean4MetaAuditPreludeSample
+timestamp_utc: 2026-12-05T19:13:37.930413+00:00
+runner: google_colab_cpu (4ef178cca1c8)
+leanchecker_sha256: 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+source_kind: existing_lean_compiled_on_colab_v4360
+olean_sha256: 53de3b3fb6823cc173b7e322bbd4cc14278db37034db1057dd292cb77297eeca
+toolchain: v4.36.0
+status: KANITLI
+
+=== 1. lean4_meta_audit_gate.py --lean4checker-module (fresh) ===
+returncode: 0
+elapsed_s: 1.385
+--- stdout ---
+{
+  "konu": "KONU-3-LEAN4-META-DENETIM",
+  "target_file": "/content/strat304e/formal/Lean4MetaAuditCleanSample.lean",
+  "target_sha256": "7ad31971af5fb937b713791299e7f63f3eb4e30c19568b34a6c48c7107842d49",
+  "lean_exit_code": 0,
+  "gate_exit_code": 0,
+  "passed": true,
+  "blocking_errors": [],
+  "warnings": [],
+  "records": [
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_add_comm_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 2,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    },
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_succ_ne_self_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 1,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    },
+    {
+      "boundedGuardCount": 0,
+      "circularHypFound": false,
+      "compilerAxioms": [],
+      "conclusionIsTrivial": false,
+      "declKind": "theorem",
+      "declName": "AlpLab.MetaAuditCleanSample.nat_mul_add_clean",
+      "explicitPropHyps": [],
+      "hasSorryAx": false,
+      "instHypCount": 0,
+      "nonStandardAxioms": [],
+      "standardAxiomsUsed": [],
+      "unboundedParamCount": 3,
+      "vacuousHypFound": false,
+      "verdict": "GECTI_GENEL_KOSULSUZ"
+    }
+  ],
+  "lean4checker": {
+    "available": true,
+    "returncode": 0,
+    "module": "Lean4MetaAuditPreludeSample",
+    "stdout": "",
+    "stderr": ""
+  },
+  "timestamp_utc": "2026-12-05T19:13:37.413905+00:00"
+}
+--- stderr ---
+
+
+=== 2. lean4checker -v (import-mode) ===
+returncode: 0
+elapsed_s: 0.49
+--- stdout ---
+replaying Lean4MetaAuditPreludeSample
+--- stderr ---
+

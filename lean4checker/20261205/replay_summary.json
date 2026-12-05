@@ -1,0 +1,111 @@
+{
+  "paket_kodu": "STRAT-304E88E842",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "runner": "google_colab_pro_ultra_cpu",
+  "colab_host": {
+    "system": "Linux",
+    "node": "4ef178cca1c8",
+    "release": "6.6.159+",
+    "version": "#1 SMP Thu Oct 22 03:07:54 UTC 2026",
+    "machine": "x86_64",
+    "processor": "x86_64"
+  },
+  "timestamp_utc": "2026-12-05T19:20:13.445709+00:00",
+  "lean436_tarball_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+  "leanchecker_bin_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+  "compile_logs": {
+    "Lean4MetaAuditPreludeSample": {
+      "rc": 0,
+      "elapsed_s": 0.122
+    },
+    "Lean4MetaAuditPureInitSample": {
+      "rc": 0,
+      "elapsed_s": 1.624
+    },
+    "Lean4MetaAuditCleanSample": {
+      "rc": 0,
+      "elapsed_s": 1.538
+    }
+  },
+  "total_modules": 5,
+  "kanitli_count": 4,
+  "taslak_oneri_count": 1,
+  "results": [
+    {
+      "module": "Lean4MetaAuditPreludeSample",
+      "source_kind": "existing_lean_compiled_on_colab_v4360",
+      "olean_sha256": "53de3b3fb6823cc173b7e322bbd4cc14278db37034db1057dd292cb77297eeca",
+      "toolchain": "v4.36.0",
+      "gate_exit_code": 0,
+      "gate_elapsed_s": 1.385,
+      "gate_timed_out": false,
+      "gate_passed": true,
+      "import_mode_exit_code": 0,
+      "import_mode_elapsed_s": 0.49,
+      "import_mode_timed_out": false,
+      "status": "KANITLI",
+      "log_file": "lean4checker/20261205/logs/Lean4MetaAuditPreludeSample.log"
+    },
+    {
+      "module": "Lean4MetaAuditPureInitSample",
+      "source_kind": "existing_lean_compiled_on_colab_v4360",
+      "olean_sha256": "b16ccee98c166b47c45b7bb3bcb457525478f5a58b139658ffcad89df5ad268f",
+      "toolchain": "v4.36.0",
+      "gate_exit_code": 0,
+      "gate_elapsed_s": 112.568,
+      "gate_timed_out": false,
+      "gate_passed": true,
+      "import_mode_exit_code": 0,
+      "import_mode_elapsed_s": 0.454,
+      "import_mode_timed_out": false,
+      "status": "KANITLI",
+      "log_file": "lean4checker/20261205/logs/Lean4MetaAuditPureInitSample.log"
+    },
+    {
+      "module": "Lean4MetaAuditCleanSample",
+      "source_kind": "existing_lean_compiled_on_colab_v4360",
+      "olean_sha256": "13c53c822660bca7dfadca494c15e3ca6636a30d2617b5e5b6908c627222356b",
+      "toolchain": "v4.36.0",
+      "gate_exit_code": 0,
+      "gate_elapsed_s": 139.92,
+      "gate_timed_out": false,
+      "gate_passed": true,
+      "import_mode_exit_code": 0,
+      "import_mode_elapsed_s": 0.923,
+      "import_mode_timed_out": false,
+      "status": "KANITLI",
+      "log_file": "lean4checker/20261205/logs/Lean4MetaAuditCleanSample.log"
+    },
+    {
+      "module": "Lean4MetaAudit",
+      "source_kind": "preexisting_olean_from_alp_bulut_v4360",
+      "olean_sha256": "56525c7a1b2c5b484b00effe82d0c20a6ace6abba389fbfa01805d677082cfba",
+      "toolchain": "v4.36.0",
+      "gate_exit_code": 0,
+      "gate_elapsed_s": 139.807,
+      "gate_timed_out": false,
+      "gate_passed": true,
+      "import_mode_exit_code": 0,
+      "import_mode_elapsed_s": 0.609,
+      "import_mode_timed_out": false,
+      "status": "KANITLI",
+      "log_file": "lean4checker/20261205/logs/Lean4MetaAudit.log"
+    },
+    {
+      "module": "Erdos21And573",
+      "source_kind": "preexisting_olean_from_alp_bulut_v4370rc1_mismatch_check",
+      "olean_sha256": "1ded2c9cd9f2bb57538166b1228552252429b18dfae85e7468f212cdee9ab1fc",
+      "toolchain": "v4.37.0-rc1_vs_v4.36.0_checker",
+      "gate_exit_code": 2,
+      "gate_elapsed_s": 0.918,
+      "gate_timed_out": false,
+      "gate_passed": false,
+      "import_mode_exit_code": 1,
+      "import_mode_elapsed_s": 0.284,
+      "import_mode_timed_out": false,
+      "status": "TASLAK_ONERI",
+      "log_file": "lean4checker/20261205/logs/Erdos21And573.log"
+    }
+  ]
+}

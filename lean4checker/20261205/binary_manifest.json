@@ -1,0 +1,50 @@
+{
+  "paket_kodu": "STRAT-304E88E842",
+  "konu": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "gugilokan7",
+  "timestamp_utc": "2026-12-05T19:04:45.228865+00:00",
+  "host": {
+    "system": "Linux",
+    "node": "alp-bulut",
+    "release": "6.1.0-57-cloud-amd64",
+    "version": "#1 SMP PREEMPT_DYNAMIC Debian 6.1.192-3 (2026-11-26)",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "lean4checker_in_path": "/usr/local/bin/lean4checker",
+  "wrapper_sha256": "66a703ff970a949de5b43ae03554a3c162fa23e4fda0575cb44ba917a56df566",
+  "version_output": "lean4checker (built-in Lean 4 leanchecker; Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release); sha256=2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798)",
+  "version_returncode": 0,
+  "elan_toolchains": [
+    {
+      "toolchain": "leanprover--lean4---v4.33.1",
+      "path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+      "size_bytes": 50896,
+      "sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    },
+    {
+      "toolchain": "leanprover--lean4---v4.35.0",
+      "path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.35.0/bin/leanchecker",
+      "size_bytes": 59656,
+      "sha256": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6"
+    },
+    {
+      "toolchain": "leanprover--lean4---v4.35.0-rc2",
+      "path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/leanchecker",
+      "size_bytes": 59832,
+      "sha256": "9e36e955a251b1313c8eb5b7fa101282d51df109d34d8bb7c1cfdf51985aba29"
+    },
+    {
+      "toolchain": "leanprover--lean4---v4.36.0",
+      "path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+      "size_bytes": 59208,
+      "sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798"
+    },
+    {
+      "toolchain": "leanprover--lean4---v4.37.0-rc1",
+      "path": "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/leanchecker",
+      "size_bytes": 71568,
+      "sha256": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0"
+    }
+  ]
+}
