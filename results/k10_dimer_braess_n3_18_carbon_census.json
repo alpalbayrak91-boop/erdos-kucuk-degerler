@@ -1,0 +1,68 @@
+{
+  "package": "FLEX-202612051224-549DE9",
+  "task_id": "K10-DIMER-BRAESS-CIFT-HAKEM-N16",
+  "referee": "mahokardas1@gmail.com",
+  "role": "Carbon COI=0 Independent Referee (!= hortazork@gmail.com)",
+  "origin_finding": "BLG-66E4663F (V15-TUR-20261205122408-70AED5, SAAT-hortazork-202612051205, commit 39cbb4753c63 / main bdf5c19276)",
+  "engines": [
+    "C++17 WROM level-sequence + division-free __int128 topological leaf-peeling (n=3..18, 205047 trees, 7.163s)",
+    "Python 3 WROM level-sequence + division-free topological leaf-peeling + AHU uniqueness (n=3..16, 32551 trees, 19.133s)",
+    "Brute-force edge-backtracking cross-check (n=3..9 trees, n=3..8 all 733 chords, 0 mismatches)"
+  ],
+  "oeis_novelty_check": {
+    "local_snapshot": "OEIS 2026-01 (392167 sequences)",
+    "B_dimer_matches": 0,
+    "I_dimer_matches": 0,
+    "C_chords_matches": 0,
+    "live_oeis_search_matches": 0
+  },
+  "sequences_n3_to_18": {
+    "n": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+    "A000055": [1, 2, 3, 6, 11, 23, 47, 106, 235, 551, 1301, 3159, 7741, 19320, 48629, 123867],
+    "B_dimer": [0, 0, 2, 3, 9, 18, 44, 99, 232, 541, 1297, 3143, 7736, 19291, 48623, 123813],
+    "I_dimer": [1, 2, 1, 3, 2, 5, 3, 7, 3, 10, 4, 16, 5, 29, 6, 54],
+    "C_chords": [0, 0, 2, 5, 17, 51, 164, 463, 1357, 3934, 11465, 33188, 96231, 278887, 808745, 2346421],
+    "ties": [0, 2, 0, 3, 2, 11, 5, 30, 15, 113, 49, 292, 138, 889, 387, 2332]
+  },
+  "parity_n3_to_15_vs_hortazork": "EXACT_MATCH_100_PERCENT",
+  "non_canonical_immune_count_n3_to_18": 0,
+  "immune_decomposition_n16_to_18": [
+    {
+      "n": 16,
+      "A000055": 19320,
+      "ahu_unique": 19320,
+      "B_dimer": 19291,
+      "I_dimer": 29,
+      "C_chords": 278887,
+      "ties": 889,
+      "stars": 1,
+      "double_stars": ["DS(7,7)", "DS(8,6)", "DS(9,5)", "DS(10,4)", "DS(11,3)"],
+      "corona": 23,
+      "other": 0
+    },
+    {
+      "n": 17,
+      "A000055": 48629,
+      "B_dimer": 48623,
+      "I_dimer": 6,
+      "C_chords": 808745,
+      "ties": 387,
+      "stars": 1,
+      "double_stars": ["DS(8,7)", "DS(9,6)", "DS(10,5)", "DS(11,4)", "DS(12,3)"],
+      "corona": 0,
+      "other": 0
+    },
+    {
+      "n": 18,
+      "A000055": 123867,
+      "B_dimer": 123813,
+      "I_dimer": 54,
+      "C_chords": 2346421,
+      "ties": 2332,
+      "stars": 1,
+      "double_stars": ["DS(8,8)", "DS(9,7)", "DS(10,6)", "DS(11,5)", "DS(12,4)", "DS(13,3)"],
+      "corona": 47,
+      "other": 0
+    }
+  ]
+}
