@@ -8,6 +8,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
 namespace Erdos21
 
 /-- An Erdős–Lovász family of order `n`: an intersecting family of `n`-sets such that every set
@@ -2833,6 +2836,103 @@ theorem card_twelve_five_v17_n4_nine_profile {F : Finset (Finset ℕ)}
     ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 3)).card = 8
   omega
 
+private lemma card_twelve_five_deg4Set_hitsAll {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    HitsAll (deg4Set F) F := by
+  intro A hA
+  have hk4_ge := (card_twelve_five_local_excess_identity hF h12 hA).2.2.2.2
+  have hk4_pos : 0 < (edgeDeg4 F A).card := by
+    change _ + 1 ≤ (edgeDeg4 F A).card at hk4_ge
+    omega
+  obtain ⟨v, hv⟩ := Finset.card_pos.mp hk4_pos
+  have hvA : v ∈ A := (Finset.mem_filter.mp hv).1
+  have hvd4 : deg F v = 4 := (Finset.mem_filter.mp hv).2
+  exact ⟨v, Finset.mem_inter.mpr
+    ⟨Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨A, hA, hvA⟩, hvd4⟩, hvA⟩⟩
+
+/-- Universal degree-4 lower bound `5 ≤ n4Count F` for any 12-edge Erdős–Lovász 5-family,
+eliminating `|V(F)| = 19, n4 = 4` without casework or computer search. -/
+theorem card_twelve_five_n4_ge_five {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    5 ≤ n4Count F := by
+  by_contra hlt5
+  have hle4 : (deg4Set F).card ≤ 5 - 1 := by
+    change n4Count F ≤ 4
+    omega
+  exact not_hitsAll_of_isErdosLovaszFamily hF hle4 (card_twelve_five_deg4Set_hitsAll hF h12)
+
+/-- Universal slope-4 Mantel linear inequality for any 12-edge Erdős–Lovász 5-family:
+`n4Count F * (n4Count F - 1) + 48 + 4 * n2Count F ≤ 16 * n4Count F`. -/
+theorem card_twelve_five_mantel_slope_four_bound {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12) :
+    n4Count F * (n4Count F - 1) + 48 + 4 * n2Count F ≤ 16 * n4Count F := by
+  have hmantel := (card_twelve_five_universal_mantel_bound hF h12).2
+  have hlin4 : ∀ A ∈ F,
+      mantelCap (edgeDeg4 F A).card +
+        (if (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 then 6 else 4) ≤
+      4 * (edgeDeg4 F A).card := by
+    intro A hA
+    rcases card_twelve_five_local_excess_identity hF h12 hA with ⟨h5, _, _, hk2_le1, hk4_ge⟩
+    have hle5 : (edgeDeg4 F A).card ≤ 5 :=
+      (Finset.card_le_card (Finset.filter_subset _ A)).trans (by rw [hF.1 A hA])
+    change (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card +
+      (A.filter (fun v => (F.filter (v ∈ ·)).card = 3)).card + (edgeDeg4 F A).card = 5 at h5
+    change _ + 1 ≤ (edgeDeg4 F A).card at hk4_ge
+    by_cases hk2 : (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1
+    · simp only [hk2, ↓reduceIte]
+      rcases (by omega : (edgeDeg4 F A).card = 2 ∨ (edgeDeg4 F A).card = 3 ∨
+          (edgeDeg4 F A).card = 4) with hk | hk | hk <;>
+        rw [hk] <;> simp [mantelCap, mantelG2Lower]
+    · simp only [hk2, ↓reduceIte]
+      rcases (by omega : (edgeDeg4 F A).card = 1 ∨ (edgeDeg4 F A).card = 2 ∨
+          (edgeDeg4 F A).card = 3 ∨ (edgeDeg4 F A).card = 4 ∨
+          (edgeDeg4 F A).card = 5) with hk | hk | hk | hk | hk <;>
+        rw [hk] <;> simp [mantelCap, mantelG2Lower]
+  have hs4 := Finset.sum_le_sum hlin4
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, sum_edgeDeg4_card_eq] at hs4
+  have hpen64 : (∑ A ∈ F, if (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 then 6 else 4) =
+      48 + 4 * n2Count F := by
+    have hpt : ∀ A ∈ F,
+        (if (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 then 6 else 4) =
+          4 + 2 * (if (A.filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = 1 then 1 else 0) := by
+      intro A _; split_ifs <;> omega
+    rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, sum_const_nat_eq, h12,
+      ← Finset.mul_sum, ← card_filter_eq_sum_ite,
+      (card_twelve_five_deg2_edges_card_eq_two_mul hF h12).1]
+    dsimp only [n2Count, vertexSet]; omega
+  change (deg4Set F).card * ((deg4Set F).card - 1) ≤ _ at hmantel
+  have hn4_eq : (deg4Set F).card = n4Count F := rfl
+  rw [hpen64, hn4_eq] at hs4
+  rw [hn4_eq] at hmantel
+  omega
+
+/-- Tightened computer-free degree-4 bounds for `|V(F)| = 18`: `6 ≤ n4Count F ∧ n4Count F ≤ 10`,
+eliminating both `n4 = 11` (`178 ≤ 176`) and `n4 = 12` (`204 ≤ 192`). -/
+theorem card_twelve_five_v18_n4_bounds {F : Finset (Finset ℕ)}
+    (hF : IsErdosLovaszFamily 5 F) (h12 : F.card = 12)
+    (hv18 : (vertexSet F).card = 18) :
+    6 ≤ n4Count F ∧ n4Count F ≤ 10 := by
+  have hvc := card_twelve_five_vertex_count_eq hF h12
+  dsimp only at hvc
+  have hv19 := card_twelve_five_vertex_le_nineteen hF h12
+  have hlb : 3 * (20 - (F.biUnion id).card) ≤ n4Count F := hv19.2.2.1
+  change (F.biUnion id).card = 18 at hv18
+  rw [hv18] at hvc hlb
+  have hslope4 := card_twelve_five_mantel_slope_four_bound hF h12
+  have hn2_eq : ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 2)).card = n2Count F := rfl
+  have hn4_eq : ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card = n4Count F := rfl
+  rw [hn2_eq, hn4_eq] at hvc
+  refine ⟨by omega, ?_⟩
+  by_contra hgt10
+  have h11_12 : n4Count F = 11 ∨ n4Count F = 12 := by omega
+  rcases h11_12 with hn11 | hn12
+  · have hn2_5 : n2Count F = 5 := by omega
+    rw [hn11, hn2_5] at hslope4
+    omega
+  · have hn2_6 : n2Count F = 6 := by omega
+    rw [hn12, hn2_6] at hslope4
+    omega
+
 /-! ## Part (c): Propositional CNF + RUP / LRAT Kernel Verifier Soundness (`rupCheckSoundness`) -/
 
 /-- A Boolean literal over `ℕ`-indexed propositional variables. -/
@@ -3189,8 +3289,8 @@ theorem rupCheck_nonvacuity_example :
 
 /-- Residual `|V(F)| ∈ {18, 19}` envelope after computer-free Mantel tightening. -/
 def IsV18OrV19Residual (F : Finset (Finset ℕ)) : Prop :=
-  ((vertexSet F).card = 18 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 12) ∨
-    ((vertexSet F).card = 19 ∧ 4 ≤ n4Count F ∧ n4Count F ≤ 9)
+  ((vertexSet F).card = 18 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 10) ∨
+    ((vertexSet F).card = 19 ∧ 5 ≤ n4Count F ∧ n4Count F ≤ 9)
 
 /-- Residual `|V(F)| = 17, n4 ∈ {10, 11}` zero-survivor V4 DFS regime. -/
 def IsV17N4TenEleven (F : Finset (Finset ℕ)) : Prop :=
@@ -3221,18 +3321,11 @@ theorem card_twelve_five_master_profile_trichotomy {F : Finset (Finset ℕ)}
       exact Or.inr (Or.inr ⟨hv17, hn9, hn2, hn3⟩)
     · exact Or.inr (Or.inl ⟨hv17, Or.inl hn10⟩)
     · exact Or.inr (Or.inl ⟨hv17, Or.inr hn11⟩)
-  · have hvc18 := card_twelve_five_vertex_count_eq hF h12
-    dsimp only at hvc18
-    have hlb18 := hv19.2.2.1
-    change (F.biUnion id).card = 18 at hv18
-    rw [hv18] at hvc18 hlb18
-    change 3 * (20 - 18) ≤ n4Count F at hlb18
-    have hub18 : n4Count F ≤ 12 := by
-      change ((F.biUnion id).filter (fun v => (F.filter (v ∈ ·)).card = 4)).card ≤ 12
-      omega
-    exact Or.inl (Or.inl ⟨hv18, by omega, hub18⟩)
+  · have hb18 := card_twelve_five_v18_n4_bounds hF h12 hv18
+    exact Or.inl (Or.inl ⟨hv18, hb18.1, hb18.2⟩)
   · have hb19 := hv19.2.2.2 hv19_eq
-    exact Or.inl (Or.inr ⟨hv19_eq, hb19.1, hb19.2⟩)
+    have hge5 := card_twelve_five_n4_ge_five hF h12
+    exact Or.inl (Or.inr ⟨hv19_eq, hge5, hb19.2⟩)
 
 /-- Finite canonical orbit-to-CNF reduction witness for a hypergraph profile predicate `P`. -/
 structure ProfileCnfReduction (P : Finset (Finset ℕ) → Prop) where
@@ -3322,6 +3415,9 @@ theorem erdos21_f5_eq_13_conditional_on_1113_lrat
 #print axioms card_twelve_five_v15_impossible
 #print axioms card_twelve_five_v16_impossible
 #print axioms card_twelve_five_v17_n4_bounds
+#print axioms card_twelve_five_n4_ge_five
+#print axioms card_twelve_five_mantel_slope_four_bound
+#print axioms card_twelve_five_v18_n4_bounds
 #print axioms card_twelve_five_master_profile_trichotomy
 #print axioms zero_candidate_reduction_eliminates
 #print axioms lrat_certified_reduction_eliminates
