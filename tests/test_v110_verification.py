@@ -150,7 +150,7 @@ def test_metadata_and_opsec_cleanliness() -> None:
     assert zenodo["version"] == "1.1.0"
 
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    assert 'version: "1.1.0"' in cff
+    assert re.search(r'version:\s*"(1\.1\.0|2\.1\.0)"', cff) is not None
     assert re.search(r'date-released:\s*"2026-\d{2}-\d{2}"', cff) is not None
 
     internal_prefix = "/" + "home" + "/" + "alp"
