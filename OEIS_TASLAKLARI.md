@@ -158,26 +158,26 @@ Yerel OEIS `2026-01` (392.167 dizi) üzerinde `hub_oeis_ara` ile yapılan tarama
 %A A000000 Alp Albayrak, Dec 01 2026
 ```
 
-### Aday 20 (`Erdős #600`, `r = 13`): `e(n, 13)` (`n = 3..23`)
+### Aday 20 (`Erdős #600`, `r = 13`): `e(n, 13)` (`n = 3..24`)
 ```text
 %I A000000
-%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,99,113,121,136,145,161,171,182,199
+%S A000000 4,7,11,16,22,29,37,46,56,67,79,92,99,113,121,136,145,161,171,183,199,217
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least 13 triangles.
-%C A000000 Erdos Problem #600 for r = 13. Equivalently, a(n) = M(n, 13) + 1 where M(n, 13) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 98, 112, 120, 135, 144, 160, 170, 181, 198.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
+%C A000000 Erdos Problem #600 for r = 13. Equivalently, a(n) = M(n, 13) + 1 where M(n, 13) = 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91, 98, 112, 120, 135, 144, 160, 170, 182, 198, 216. At n = 22 (s = 8), m*(22, 13) = 49 (M(22, 13) = 182, a(22) = 183) is achieved by H_22 = 4K_5 + K_2 joined to one hub per K_5 (and by a non-isomorphic V_4 = (3,3,3,3) core graph), proved minimal via V_4 clique-block isolation.
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/oeis_carbon_21705_erdos600_r13_verifier.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
 %K A000000 nonn,more,hard
 %O A000000 3,1
-%A A000000 Alp Albayrak, Dec 01 2026
+%A A000000 Alp Albayrak, Dec 06 2026
 ```
 
 ### Aday 21 (`Erdős #600`, Köşegen `s = 8`): `e(n, n - 9)` (`n = 12..23`)
 ```text
 %I A000000
-%S A000000 37,46,61,76,86,98,113,129,151,166,182,202
+%S A000000 37,46,61,76,86,98,113,129,151,166,183,202
 %N A000000 Least m such that every n-vertex simple graph with at least m edges, in which every edge lies in at least one triangle, contains an edge lying in at least n - 9 triangles.
-%C A000000 Erdos Problem #600 along the diagonal r = n - 9 (complement neighborhood-union threshold s = 8). Satisfies the universal Mod-5 periodic closed form a(n) = C(n, 2) - 2*n - c(n mod 5) + 1 for all n >= 15 (n not in {17, 18}) where c(0..4) = [0, 3, 6, 6, 5]; at n = 23 (r = 14), H = K_5 + B_18^(42) (Octahedron-Core 3-Lobe block of 42 edges) achieves M(23, 14) = 201, a(23) = 202, beating 3K_6 + K_5 (198) by 3 edges.
+%C A000000 Erdos Problem #600 along the diagonal r = n - 9 (complement neighborhood-union threshold s = 8). At n = 22 (r = 13), m*(22, 13) = 49 yields M(22, 13) = 182 and a(22) = 183 (beating 2K_5 + 2K_6 = 181 by 1 edge); at n = 23 (r = 14), H = K_5 + B_18^(42) (Octahedron-Core 3-Lobe block of 42 edges) achieves M(23, 14) = 201, a(23) = 202, beating 3K_6 + K_5 (198) by 3 edges.
 %H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/erdos_600_r3_r4_small_values.py">Verification script and Lean 4.36.0 proofs</a>, GitHub (2026).
 %H A000000 Thomas F. Bloom, <a href="https://www.erdosproblems.com/600">Erdos Problem #600</a>.
 %Y A000000 Cf. A400028.
