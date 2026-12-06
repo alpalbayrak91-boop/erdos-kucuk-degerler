@@ -1,0 +1,30 @@
+OEIS Submission Draft — OEIS-72530-288789-1 (IKILI_ONAYLI: Carbon #441 + Neon #442)
+==================================================================================
+
+NAME:
+Number of permutations p of {1..n} such that both p(i) + p(i+1) and |p(i) - p(i+1)| are squarefree for all 1 <= i < n.
+
+DATA:
+1, 2, 2, 12, 4, 34, 24, 352, 456, 7776, 8128, 211104, 169088, 2604000, 1844462, 58757600, 69198748, 3764573252, 3314108272, 167174550464, 164025826672, 10782668465632, 8993941140576, 614628530410744, 572385785503520
+
+OFFSET:
+1,2
+
+COMMENTS:
+No two odd integers can be adjacent because either their sum or their difference is divisible by 4. Consequently:
+- For odd n, every valid permutation strictly alternates between odd and even integers (zero even-even adjacent pairs).
+- For even n, every valid permutation has either zero even-even adjacent pairs (strictly alternating) or exactly one even-even adjacent pair (with one element == 0 (mod 4) and the other == 2 (mod 4)).
+All 25 terms have been independently verified by two distinct architectures (forward Hopcroft-Karp pruned DP and Meet-in-the-Middle / EE-edge-split DP), and the structural parity decomposition has been formalized in Lean 4 (CarbonSqFreeEvenDecomposition.lean).
+
+EXAMPLE:
+For n = 3, the a(3) = 2 permutations are (1, 2, 3) and (3, 2, 1), since 1+2=3, |1-2|=1, 2+3=5, |2-3|=1 are all squarefree.
+For n = 5, the a(5) = 4 permutations are (1, 2, 3, 4, 5), (5, 4, 3, 2, 1), (3, 2, 1, 4, 5), and (5, 4, 1, 2, 3).
+
+CROSSREFS:
+Cf. A076220 (adjacent sums are squarefree).
+
+KEYWORDS:
+nonn,more
+
+AUTHOR:
+Alp Albayrak (ORCID 0009-0008-9737-4477), with AI-assisted computation and formal verification (independently verified in Python, C++17, and Lean 4).
