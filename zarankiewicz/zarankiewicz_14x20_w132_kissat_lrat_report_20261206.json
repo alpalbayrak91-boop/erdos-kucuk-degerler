@@ -1,0 +1,515 @@
+{
+  "certified_witnesses": {
+    "induced_14x19_w127_deletion": {
+      "col_deg_hist": {
+        "5": 1,
+        "6": 7,
+        "7": 8,
+        "8": 3
+      },
+      "col_deg_min_max": [
+        5,
+        8
+      ],
+      "k33_col_mask": 0,
+      "k33_row_mask": 0,
+      "k33_sets": 0,
+      "m": 14,
+      "n": 19,
+      "row_deg_hist": {
+        "8": 2,
+        "9": 9,
+        "10": 3
+      },
+      "row_deg_min_max": [
+        8,
+        10
+      ],
+      "sha256": "94133cf3046c8a90e6a7aed4b238bb4e272941344519c2d204aa71c36f6c3666",
+      "valid_k33_free": true,
+      "weight": 127
+    },
+    "kissat_sat_resynthesis_w131_rmin9": {
+      "audit": {
+        "col_deg_hist": {
+          "4": 1,
+          "5": 1,
+          "6": 7,
+          "7": 8,
+          "8": 3
+        },
+        "col_deg_min_max": [
+          4,
+          8
+        ],
+        "k33_col_mask": 0,
+        "k33_row_mask": 0,
+        "k33_sets": 0,
+        "m": 14,
+        "n": 20,
+        "row_deg_hist": {
+          "9": 9,
+          "10": 5
+        },
+        "row_deg_min_max": [
+          9,
+          10
+        ],
+        "sha256": "e25bedf6ee8712c8c8ef55ada18dc5c40f87da854f121934f8f1c7671eb06223",
+        "valid_k33_free": true,
+        "weight": 131
+      },
+      "free_cols": [
+        0,
+        3,
+        4,
+        8,
+        12,
+        19
+      ],
+      "kissat_sec": 1.562,
+      "status": "SAT_VERIFIED"
+    },
+    "non_isomorphic_by_row_deg_hist": true,
+    "w131_rmin8_baseline": {
+      "col_deg_hist": {
+        "5": 3,
+        "6": 6,
+        "7": 8,
+        "8": 3
+      },
+      "col_deg_min_max": [
+        5,
+        8
+      ],
+      "k33_col_mask": 0,
+      "k33_row_mask": 0,
+      "k33_sets": 0,
+      "m": 14,
+      "n": 20,
+      "row_deg_hist": {
+        "8": 1,
+        "9": 7,
+        "10": 6
+      },
+      "row_deg_min_max": [
+        8,
+        10
+      ],
+      "sha256": "ecfde5ec01474c1771a5767e526dec9ade0a4df401c5ec76f4042d6ae9bda0d3",
+      "valid_k33_free": true,
+      "weight": 131
+    },
+    "w131_rmin9_new_nonisomorphic": {
+      "col_deg_hist": {
+        "4": 1,
+        "5": 1,
+        "6": 7,
+        "7": 8,
+        "8": 3
+      },
+      "col_deg_min_max": [
+        4,
+        8
+      ],
+      "k33_col_mask": 0,
+      "k33_row_mask": 0,
+      "k33_sets": 0,
+      "m": 14,
+      "n": 20,
+      "row_deg_hist": {
+        "9": 9,
+        "10": 5
+      },
+      "row_deg_min_max": [
+        9,
+        10
+      ],
+      "sha256": "af47f5514dd1c645ebc58efb37889b835d41500abb71289f6386e6150c772b0f",
+      "valid_k33_free": true,
+      "weight": 131
+    }
+  },
+  "degree_and_overlap_envelopes": {
+    "col_profiles_by_cmax": {
+      "7": 17,
+      "8": 715,
+      "9": 1881,
+      "10": 1504
+    },
+    "col_profiles_cmax_le_10": 4117,
+    "col_profiles_cmin_ge_6": 34,
+    "col_profiles_dgh_mir": 4705,
+    "col_profiles_kst": 5104,
+    "deg10_pair_overlap_kst_ubs": {
+      "0": 140,
+      "1": 140,
+      "2": 140,
+      "3": 140,
+      "4": 140,
+      "5": 140,
+      "6": 138,
+      "7": 134,
+      "8": 128,
+      "9": 122,
+      "10": 116
+    },
+    "deg10_pair_overlap_pigeonhole_lb": 4,
+    "feasible_cmax_range_under_dmax10": [
+      7,
+      10
+    ],
+    "feasible_smax_deg10_window": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "k10_min_max": [
+      6,
+      13
+    ],
+    "lp_free_1col_rmax10_bounds": {
+      "1": {
+        "a_cap": 9,
+        "b_cap": 126,
+        "total_ub": 136
+      },
+      "2": {
+        "a_cap": 18,
+        "b_cap": 118,
+        "total_ub": 138
+      },
+      "3": {
+        "a_cap": 27,
+        "b_cap": 109,
+        "total_ub": 139
+      },
+      "4": {
+        "a_cap": 36,
+        "b_cap": 100,
+        "total_ub": 140
+      },
+      "5": {
+        "a_cap": 45,
+        "b_cap": 90,
+        "total_ub": 140
+      },
+      "6": {
+        "a_cap": 54,
+        "b_cap": 80,
+        "total_ub": 140
+      },
+      "7": {
+        "a_cap": 62,
+        "b_cap": 70,
+        "total_ub": 139
+      },
+      "8": {
+        "a_cap": 69,
+        "b_cap": 60,
+        "total_ub": 137
+      },
+      "9": {
+        "a_cap": 77,
+        "b_cap": 50,
+        "total_ub": 136
+      },
+      "10": {
+        "a_cap": 83,
+        "b_cap": 40,
+        "total_ub": 133
+      },
+      "11": {
+        "a_cap": 90,
+        "b_cap": 30,
+        "total_ub": 131
+      },
+      "12": {
+        "a_cap": 96,
+        "b_cap": 20,
+        "total_ub": 128
+      },
+      "13": {
+        "a_cap": 100,
+        "b_cap": 10,
+        "total_ub": 123
+      },
+      "14": {
+        "a_cap": 104,
+        "b_cap": 0,
+        "total_ub": 118
+      }
+    },
+    "row_c3_kst_cap": 2280,
+    "row_partitions_deletion_chain_rmin_ge_4": 20,
+    "row_partitions_total": 22,
+    "row_partitions_uncond_farkas_rmin_ge_3": 21,
+    "row_sum_c2_min_max": [
+      558,
+      586
+    ],
+    "row_sum_c3_min_max": [
+      1392,
+      1560
+    ]
+  },
+  "problem": "Zarankiewicz 14x20 w=132 (d_max <= 10) Kissat+LRAT Closure Suite",
+  "unsat_lrat_subregime_suite": {
+    "all_verified": true,
+    "certificates": [
+      {
+        "cnf_sha256": "4dcee0f0bd3c0d25ec14ea33cb5fa29a95eaed69c57352bc70f15c272d49033a",
+        "drat_trim_core_summary": "c 827 of 1383 lemmas in core using 21487 resolution steps",
+        "drat_trim_sec": 0.333,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.185,
+        "lrat_sha256": "11ca4661edffefabccd99f3e918779107e86ca74dcb4c4a1c488eeea569c77f1",
+        "name": "deg10_overlap_smax_le_3_all22profiles",
+        "nclauses": 6176,
+        "nvars": 3095,
+        "pure_rup_add_steps": 827,
+        "pure_rup_del_steps": 441,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "6946a414d968542a635e0354fe447cda625bf09c6a41f72ecb1b8cf1f3d46e00",
+        "drat_trim_core_summary": "c 2193 of 2749 lemmas in core using 181509 resolution steps",
+        "drat_trim_sec": 0.573,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 4.142,
+        "lrat_sha256": "0733942d10cf50d2c8edac065329611b9b504ab1c8295617c83c0bfa008e59f3",
+        "name": "col_mirror_z2_part0_5_5_5_1",
+        "nclauses": 44479,
+        "nvars": 22749,
+        "pure_rup_add_steps": 2193,
+        "pure_rup_del_steps": 1182,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "bb8396a27279ad7ed8483232288db65c9e720c1f36cc9aa5350d7ab76da4c73a",
+        "drat_trim_core_summary": "c 1046 of 1818 lemmas in core using 91560 resolution steps",
+        "drat_trim_sec": 0.606,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 1.26,
+        "lrat_sha256": "8562c8deba4d886413c4fe0f0d6c139d142ba11b8fccb98d2336df61aa1d32fa",
+        "name": "col_mirror_z2_part1_5_5_4_2",
+        "nclauses": 44432,
+        "nvars": 22748,
+        "pure_rup_add_steps": 1046,
+        "pure_rup_del_steps": 711,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "d15ff4898c1b34fb82bc2e3d23eea45c9b71e1eb2661f7f8a400f424f88d3c2d",
+        "drat_trim_core_summary": "c 1046 of 1818 lemmas in core using 91560 resolution steps",
+        "drat_trim_sec": 1.354,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 1.7,
+        "lrat_sha256": "e523fa71b4ef69d9935ac748d62df6f22f1cf34a33c5462443fecfb7bffacd58",
+        "name": "col_mirror_z2_part2_5_5_3_3",
+        "nclauses": 44460,
+        "nvars": 22758,
+        "pure_rup_add_steps": 1046,
+        "pure_rup_del_steps": 711,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "61b53c8d674ec77a13325fa3768507f3b8e8dab22d2a92efde9d1f36f9535483",
+        "drat_trim_core_summary": "c 1664 of 3734 lemmas in core using 150942 resolution steps",
+        "drat_trim_sec": 2.877,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 1.312,
+        "lrat_sha256": "286d83b5947f774917590faf2a0205841dceb1c15506d2e22e3bb620aca048ae",
+        "name": "col_mirror_z2_part3_5_4_4_3",
+        "nclauses": 44432,
+        "nvars": 22748,
+        "pure_rup_add_steps": 1664,
+        "pure_rup_del_steps": 1017,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "48dafba2dcdee6ad72bbd456a160f2b341df71c0311ca061d13e560cef219c10",
+        "drat_trim_core_summary": "c 2270 of 3637 lemmas in core using 196962 resolution steps",
+        "drat_trim_sec": 2.159,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 4.012,
+        "lrat_sha256": "498c524c2123f63e2b1d60ee94beade282f252017ffc818317c4e9da30e53d7a",
+        "name": "col_mirror_z2_part4_4_4_4_4",
+        "nclauses": 44460,
+        "nvars": 22758,
+        "pure_rup_add_steps": 2270,
+        "pure_rup_del_steps": 1291,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "650d786d4c4f425eb347859988211c6caf68668596b6235d3f3897153dfc8424",
+        "drat_trim_core_summary": "c 57 of 2598 lemmas in core using 700 resolution steps",
+        "drat_trim_sec": 1.913,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.455,
+        "lrat_sha256": "75b54d2f058d95adcc5c97cdb267e415a3656fcb6d55b37e8cde7112825909f9",
+        "name": "row_mirror_z2_part0_10_10_10_6",
+        "nclauses": 46340,
+        "nvars": 23720,
+        "pure_rup_add_steps": 57,
+        "pure_rup_del_steps": 55,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "d56e3e66941664d178074afca20f86a6d2855aad96a586a73ad702986159ed34",
+        "drat_trim_core_summary": "c 24 of 2167 lemmas in core using 388 resolution steps",
+        "drat_trim_sec": 1.93,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.425,
+        "lrat_sha256": "933d5e02ed62df34f89465991e19d28cfb85c44af809359ca500fd0d7244be54",
+        "name": "row_mirror_z2_part1_10_10_9_7",
+        "nclauses": 46282,
+        "nvars": 23700,
+        "pure_rup_add_steps": 24,
+        "pure_rup_del_steps": 24,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "491737e0513bc87a8d103ccc6b9245d0639bd0170eeabb9aeb8fa53f42e677a5",
+        "drat_trim_core_summary": "c 69 of 2994 lemmas in core using 1270 resolution steps",
+        "drat_trim_sec": 0.472,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.468,
+        "lrat_sha256": "13a723f636fc220f148f46a835844b3c6cff1ff8c7e7592935191df53fb4afc7",
+        "name": "row_mirror_z2_part2_10_10_8_8",
+        "nclauses": 46340,
+        "nvars": 23720,
+        "pure_rup_add_steps": 69,
+        "pure_rup_del_steps": 66,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "cee30ee85fa9856cfc5d22e890e8de5ed74007b6492bd1c4e392e85695257cb1",
+        "drat_trim_core_summary": "c 369 of 2716 lemmas in core using 8419 resolution steps",
+        "drat_trim_sec": 2.395,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.277,
+        "lrat_sha256": "0e3509766ca00ab43b5329bbad5d92e74c517a6152f9da05478560718aac2b46",
+        "name": "row_mirror_z2_part3_10_9_9_8",
+        "nclauses": 46282,
+        "nvars": 23700,
+        "pure_rup_add_steps": 369,
+        "pure_rup_del_steps": 233,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "0b67b824760f9f7b7f86c62f5dc8be53014ed22623aab8f3ca185115aab8d909",
+        "drat_trim_core_summary": "c 1203 of 3487 lemmas in core using 37599 resolution steps",
+        "drat_trim_sec": 2.448,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 2.07,
+        "lrat_sha256": "3a9e7098e613ba7998e6e8bd62c176bb33dfe6ec84be8944633a64594072f8a5",
+        "name": "row_mirror_z2_part4_9_9_9_9",
+        "nclauses": 46340,
+        "nvars": 23720,
+        "pure_rup_add_steps": 1203,
+        "pure_rup_del_steps": 668,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "086cb314cce9342ba10743e28afb55ecbc54b8149fa40f299c81164919b2c5ce",
+        "drat_trim_core_summary": "c 305 of 1554 lemmas in core using 10012 resolution steps",
+        "drat_trim_sec": 1.611,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 1.088,
+        "lrat_sha256": "b001396a61fe57d50eba50c6d75b3f947a855a3726a4eb1bdc557aa0e64477d1",
+        "name": "z7_double_circulant_10_10",
+        "nclauses": 36162,
+        "nvars": 15376,
+        "pure_rup_add_steps": 305,
+        "pure_rup_del_steps": 221,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "571a9bdbe5a0716f833c23cfeaf2b061a974b04aa1194b9a7044cf423481530c",
+        "drat_trim_core_summary": "c 636 of 1731 lemmas in core using 31404 resolution steps",
+        "drat_trim_sec": 1.44,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.326,
+        "lrat_sha256": "041dd6466de1b556789e9b31b4a4e053d8748290bcacae4a7bcd614d16a9d8d8",
+        "name": "z7_double_circulant_10_9",
+        "nclauses": 36162,
+        "nvars": 15376,
+        "pure_rup_add_steps": 636,
+        "pure_rup_del_steps": 415,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "eda0ff742d034113e8bf5c713df26a1ebd91f6f2b8e5aa81a4e08c42a026671a",
+        "drat_trim_core_summary": "c 61 of 1039 lemmas in core using 1247 resolution steps",
+        "drat_trim_sec": 2.015,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.344,
+        "lrat_sha256": "b56b65442da209dc431ff010264b825808f0f36b749f58639e5f292e306a5b29",
+        "name": "profile_R22_rmin9_overlap_s10",
+        "nclauses": 46900,
+        "nvars": 23868,
+        "pure_rup_add_steps": 61,
+        "pure_rup_del_steps": 59,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "68628be591c2ecf9ebae13147d25230692bc56dfcd82052c4d1d07f3a551b911",
+        "drat_trim_core_summary": "c 143 of 1362 lemmas in core using 5624 resolution steps",
+        "drat_trim_sec": 0.823,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 0.477,
+        "lrat_sha256": "8e33a3447c20c78aee89a6c29bc9f61e1f06e463cd3c0d69e0b633d93a2ff14d",
+        "name": "profile_R22_rmin9_overlap_s9",
+        "nclauses": 46772,
+        "nvars": 23820,
+        "pure_rup_add_steps": 143,
+        "pure_rup_del_steps": 114,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      },
+      {
+        "cnf_sha256": "47e88ca3877f2e4ddfd59f84a16552b72faf13963b38464d384b81fbbab84634",
+        "drat_trim_core_summary": "c 698 of 3871 lemmas in core using 20259 resolution steps",
+        "drat_trim_sec": 1.248,
+        "independent_pure_rup_verified": true,
+        "kissat_sec": 2.314,
+        "lrat_sha256": "0d857f0f82a19df5b390a0a82ee6ede3c775427e5e6109e6d25d7226f0bc65c1",
+        "name": "lns_k8_cmin_ge_6_around_w131_rmin8",
+        "nclauses": 28553,
+        "nvars": 10339,
+        "pure_rup_add_steps": 698,
+        "pure_rup_del_steps": 521,
+        "status": "UNSAT_LRAT_VERIFIED",
+        "zero_rat_lemmas": true
+      }
+    ],
+    "honest_scope_summary": {
+      "col_mirror_z2_w132_dmax10": "5/5 COMPLETE UNSAT (100%)",
+      "general_unrestricted_14x20_w132_dmax10_s_in_4_to_7": "OPEN (narrowed to 21 row profiles x 4117 col profiles, 7<=c_max<=10, 4<=s_max<=7)",
+      "k8_free_col_cmin_ge_6_around_w131": "1/1 COMPLETE UNSAT",
+      "profile_R22_rmin9_overlap_s9_s10": "2/2 COMPLETE UNSAT",
+      "row_mirror_z2_w132_dmax10": "5/5 COMPLETE UNSAT (100%)",
+      "smax_deg10_le_3_all_22_profiles": "1/1 COMPLETE UNSAT",
+      "z7_double_circulant_6core_w132_dmax10": "2/2 COMPLETE UNSAT (100%)"
+    },
+    "total_cubes": 16,
+    "verified_unsat_cubes": 16,
+    "wall_time_sec": 21.17
+  }
+}
