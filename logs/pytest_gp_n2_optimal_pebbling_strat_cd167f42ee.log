@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /working_dir/c_d748ba16c00d00b0/gp_n2_work
+plugins: anyio-4.16.0
+collecting ... collected 6 items
+
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_gp_n2_cubic_structure_and_diameters PASSED [ 16%]
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_petersen_gp5_2_exact_is_4_not_5 PASSED [ 33%]
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_gp6_and_gp7_exact_cpsat_and_witnesses PASSED [ 50%]
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_gp8_k6_k7_unsat_and_k8_witness PASSED [ 66%]
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_gp9_gp10_gp11_verified_witnesses PASSED [ 83%]
+test_gp_n2_optimal_pebbling_strat_cd167f42ee.py::test_lp_export_and_oeis_query_builder PASSED [100%]
+
+============================== 6 passed in 11.46s ==============================

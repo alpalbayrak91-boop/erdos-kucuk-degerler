@@ -1,0 +1,51 @@
+{
+  "paket_kodu": "STRAT-CD167F42EE",
+  "exact_sequence_n5_to_n10": [4, 6, 6, 8, 8, 8],
+  "n11_status": "pi*(GP(11,2)) in {9, 10}; K=7 UNSAT (9.505s) and K=8 UNSAT (all 14 D_11 max-pebble cases closed via OR-Tools CP-SAT); K=9 all max_p>=3 closed (CP-SAT + connected-component reachability lemma for p[11]=3, others<=1); remaining max_p=2 (num_twos in {2,3,4}) delegated to gugilokan7 Colab Pro/Ultra",
+  "cpsat_unsat_timings_s": {
+    "GP(5,2)_K3": 0.132,
+    "GP(6,2)_K5": 0.854,
+    "GP(7,2)_K5": 2.98,
+    "GP(8,2)_K6": 1.314,
+    "GP(8,2)_K7": 7.801,
+    "GP(9,2)_K6": 1.42,
+    "GP(9,2)_K7": 11.379,
+    "GP(10,2)_K6": 1.628,
+    "GP(10,2)_K7": 11.894,
+    "GP(11,2)_K7": 9.505,
+    "GP(11,2)_K8_case_split_total": 54.85
+  },
+  "lp_files_generated_and_verified": {
+    "GP(8,2)_K7": {"file": "gp_8_2_k7.lp", "bytes": 47344, "sha256": "86f422cc0e627969235e9c8d1a8cd0d62575b400338a262fb96d5985aa674b8e"},
+    "GP(9,2)_K7": {"file": "gp_9_2_k7.lp", "bytes": 60960, "sha256": "ff62433d8d71c17e237acb96c326709514fda4ff60d9b7f282e011c8caa2ad14"},
+    "GP(10,2)_K7": {"file": "gp_10_2_k7.lp", "bytes": 76367, "sha256": "c016b760943be20a23e54d1077b0eb485dc2792283b96d6b252fa9985cb5a0f4"},
+    "GP(11,2)_K8": {"file": "gp_11_2_k8.lp", "bytes": 93436, "sha256": "6bdff24ba0334f96defac432b385aeff1c4d566e851ee8d84a82b676c48c7dbb"}
+  },
+  "drat_certificates_cadical195": {
+    "GP(5,2)_K3": {"vars": 3465, "clauses": 6094, "drat_steps": 6507, "drat_sha256": "ccb53eebcf8f4e047ab92243e262c084f1e1e25e3058b71fa7218bdd3ae89e69", "time_s": 0.028},
+    "GP(6,2)_K5": {"vars": 17368, "clauses": 32830, "drat_steps": 198145, "drat_sha256": "8f569f0cfc152091730095db3169b1ce7eda553e62beddebe95871d87d04dd7e", "time_s": 1.144},
+    "GP(7,2)_K5": {"vars": 23847, "clauses": 45080, "drat_steps": 463683, "drat_sha256": "d5c6dbbd43c56fc2d6750529903181d2c036f6a51f3d6e555b9136f12095816a", "time_s": 3.198}
+  },
+  "verified_witnesses_n5_to_n14": {
+    "5": {"total_pebbles": 4, "valid": true, "support": [[0, 4]]},
+    "6": {"total_pebbles": 6, "valid": true, "support": [[0, 2], [2, 2], [3, 1], [4, 1]]},
+    "7": {"total_pebbles": 6, "valid": true, "support": [[7, 4], [10, 1], [11, 1]]},
+    "8": {"total_pebbles": 8, "valid": true, "support": [[2, 4], [7, 4]]},
+    "9": {"total_pebbles": 8, "valid": true, "support": [[1, 4], [5, 4]]},
+    "10": {"total_pebbles": 8, "valid": true, "support": [[0, 4], [5, 4]]},
+    "11": {"total_pebbles": 10, "valid": true, "support": [[0, 4], [5, 4], [19, 2]]},
+    "12": {"total_pebbles": 10, "valid": true, "support": [[13, 1], [14, 1], [17, 4], [22, 4]]},
+    "13": {"total_pebbles": 11, "valid": true, "support": [[13, 4], [16, 2], [18, 1], [21, 4]]},
+    "14": {"total_pebbles": 12, "valid": true, "support": [[1, 4], [5, 4], [10, 4]]}
+  },
+  "oeis_precheck": {
+    "offset_n5_exact_4_6_6_8_8_8": {"local_matches": 10, "pebbling_related": 0, "sample_unrelated": ["A008331", "A035114", "A050829", "A096494"]},
+    "offset_n5_4_6_6_8_8_8_10": {"local_matches": 5, "pebbling_related": 0, "sample_unrelated": ["A096494", "A116568", "A156726", "A239933", "A260984"]},
+    "offset_n5_4_6_6_8_8_8_9": {"local_matches": 2, "pebbling_related": 0, "sample_unrelated": ["A111653", "A161655"]},
+    "offset_n6_6_6_8_8_8": {"local_matches": 10, "pebbling_related": 0, "sample_unrelated": ["A001670", "A005185", "A007614", "A018838"]},
+    "web_keyword_matches": [
+      {"id": "A046699", "note": "Optimal pebbling of complete binary trees (Lewis & Salinas, arXiv:2109.07328)"},
+      {"id": "A135318", "note": "Standard pebbling number of cycle graph C_{n+1}, not optimal pebbling"}
+    ]
+  }
+}
