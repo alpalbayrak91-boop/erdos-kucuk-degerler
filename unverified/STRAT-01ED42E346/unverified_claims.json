@@ -1,0 +1,18 @@
+{
+  "package": "STRAT-01ED42E346",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "taylanyaylan78@gmail.com",
+  "timestamp_utc": "2026-12-06T09:21:03Z",
+  "unverified_claims": [
+    {
+      "claim_id": "modal_live_serverless_execution",
+      "status": "dogrulanmadi",
+      "reason": "MODAL_TOKEN_MISSING: /home/alp/.modal.toml bulunamadi ve MODAL_TOKEN_ID/MODAL_TOKEN_SECRET ortam degiskenleri tanimli degil (modal 1.7.0 CLI: 'Error: Token missing. Could not authenticate client.'). Canli Modal bulut kosumu ALP_GEREKLI nedeniyle gerceklestirilmedi; canli Modal maliyeti 0.000000 USD."
+    },
+    {
+      "claim_id": "weak_schur_ws3_n24_unsat_modal_run",
+      "status": "dogrulanmadi",
+      "reason": "WS(3)=23 (n=24 UNSAT) 32-shard paralel Modal kosusu canli Modal tokeni saglanana dek ertelendi; alp-bulut CPU (%100.0) korunumu icin yerelde calistirilmadi."
+    }
+  ]
+}

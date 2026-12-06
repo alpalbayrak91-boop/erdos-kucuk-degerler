@@ -1,0 +1,95 @@
+{
+  "package": "STRAT-01ED42E346",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "taylanyaylan78@gmail.com",
+  "timestamp_utc": "2026-12-06T09:21:03Z",
+  "verification_backend": "hub_sandbox_python (job_id=strat-01ed42e346-verify-01, exit_code=0, unittest 4/4 OK in 0.222s)",
+  "modal_live_execution_status": "dogrulanmadi",
+  "modal_actual_spent_usd": 0.000000,
+  "net_billed_usd": 0.00,
+  "witness_bundle_sha256": "c6d77f2355f843950f8cc1ec4df855618466024ed106ff0f9cfa5a608b9f0638",
+  "verified_witnesses": {
+    "van_der_waerden_w33": {
+      "claim": "W(3, 3) = 9",
+      "status": "dogrulandi",
+      "n8_sat": {
+        "num_vars": 8,
+        "num_clauses": 24,
+        "num_cubes": 4,
+        "satisfiable": true,
+        "witness_certified": true,
+        "independent_3ap_free": true,
+        "coloring": [1, 1, 0, 0, 1, 1, 0, 0],
+        "color_classes": {"color_1": [1, 2, 5, 6], "color_0": [3, 4, 7, 8]},
+        "worker_sec": 0.000646
+      },
+      "n9_unsat": {
+        "num_vars": 9,
+        "num_clauses": 32,
+        "num_cubes": 8,
+        "satisfiable": false,
+        "cube_cover_complete": true,
+        "all_shards_drat_certified": true,
+        "total_drat_rup_steps": 10,
+        "nodes_explored": 16,
+        "worker_sec": 0.004294,
+        "shard_drat_sha256": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "62981ee8a3050fe6f1f34085a185bc456ea5b584d21a6bb213fbdef217cfe902",
+          "62981ee8a3050fe6f1f34085a185bc456ea5b584d21a6bb213fbdef217cfe902",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "04579b80abc2b96bf9c00705b6e3b117f95c2d2c33ff035da7c5fa8b90236dbc",
+          "04579b80abc2b96bf9c00705b6e3b117f95c2d2c33ff035da7c5fa8b90236dbc",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ]
+      }
+    },
+    "weak_schur_ws2": {
+      "claim": "WS(2) = 8 (Erdos/Irving distinct sum-free 2-coloring)",
+      "status": "dogrulandi",
+      "n8_sat": {
+        "num_vars": 8,
+        "num_clauses": 24,
+        "num_cubes": 4,
+        "satisfiable": true,
+        "witness_certified": true,
+        "independent_weak_schur_free": true,
+        "coloring": [1, 1, 0, 1, 0, 0, 0, 1],
+        "color_classes": {"color_1": [1, 2, 4, 8], "color_0": [3, 5, 6, 7]},
+        "worker_sec": 0.000569
+      },
+      "n9_unsat": {
+        "num_vars": 9,
+        "num_clauses": 32,
+        "num_cubes": 8,
+        "satisfiable": false,
+        "cube_cover_complete": true,
+        "all_shards_drat_certified": true,
+        "total_drat_rup_steps": 6,
+        "nodes_explored": 12,
+        "worker_sec": 0.00428,
+        "shard_drat_sha256": [
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "62981ee8a3050fe6f1f34085a185bc456ea5b584d21a6bb213fbdef217cfe902",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "04579b80abc2b96bf9c00705b6e3b117f95c2d2c33ff035da7c5fa8b90236dbc",
+          "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+        ]
+      }
+    },
+    "polignac_erdos_a006285": {
+      "claim": "Odd n in [3, 1001] not expressible as p + 2^k (OEIS A006285)",
+      "status": "dogrulandi",
+      "num_shards": 8,
+      "total_odd_checked": 500,
+      "counterexample_count": 17,
+      "counterexamples": [127, 149, 251, 331, 337, 373, 509, 599, 701, 757, 809, 877, 905, 907, 959, 977, 997],
+      "all_counterexamples_independently_verified": true,
+      "worker_sec": 0.023688
+    }
+  }
+}
