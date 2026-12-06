@@ -2,6 +2,7 @@
 universal prime-power obstruction theorem and modular certificate verifier.
 """
 import pathlib
+import re
 import unittest
 
 import a113258_power_obstruction as mod
@@ -54,11 +55,28 @@ class TestA113258PowerObstruction(unittest.TestCase):
             "test_a113258_verifier.py",
             "a113258_power_obstruction.py",
             "OEIS113258PowerObstruction.lean",
+            "lakefile.toml",
         ]:
             fpath = HERE / fname
             if fpath.exists():
                 text = fpath.read_text(encoding="utf-8")
                 self.assertEqual(text.count(chr(36)), 0, f"chr(36) found in {fname}")
+
+    def test_06_proofgate_zero_set_option_and_euler_evaluator(self):
+        lean_path = HERE / "OEIS113258PowerObstruction.lean"
+        text = lean_path.read_text(encoding="utf-8")
+        self.assertEqual(text.count("set_option"), 0, "set_option override must not appear")
+        code_only = re.sub(r"/-.*?-/", "", text, flags=re.S)
+        code_only = re.sub(r"--[^\n]*", "", code_only, flags=re.M)
+        for pattern in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"(?m)^\s*axiom\b"]:
+            self.assertIsNone(re.search(pattern, code_only), f"Forbidden pattern {pattern} found")
+        for required in [
+            "theorem aModPrime_eq",
+            "theorem aModPrimeSq_eq",
+            "theorem a_not_seventh_power_of_gt_four",
+            "theorem a_not_eleventh_power_of_gt_four",
+        ]:
+            self.assertIn(required, text)
 
 
 if __name__ == "__main__":
