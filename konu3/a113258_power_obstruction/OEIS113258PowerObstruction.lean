@@ -13,17 +13,20 @@ Target upstream statement: `google-deepmind/formal-conjectures` `FormalConjectur
 3. **Universal prime-power tail obstruction** (`a_mod_prime_sq`, `a_not_prime_power_of_ge_two_mul`):
    For EVERY odd prime `p` and EVERY `n ≥ 2 * p`, `a n % (p * p) = p - 1`, and `p - 1` is
    never a `p`-th power modulo `p * p`; hence for ALL `b` and `m`, `a n ≠ b ^ (p * m)`.
-4. **Complete elimination of prime exponents `p ∈ {3, 5, 7}` for ALL `n > 4`**
-   (`a_not_cube_of_gt_four`, `a_not_fifth_power_of_gt_four`, `a_not_seventh_power_of_gt_four`):
-   Combines the universal tail `n ≥ 2 * p` with modular obstruction certificates for the
-   finite prefix `5 ≤ n < 2 * p` (including `n = 8` mod 11 for `p = 5`, and `n = 12` mod 29
-   for `p = 7`).
+4. **Complete elimination of prime exponents `p ∈ {3, 5, 7, 11}` for ALL `n > 4`**
+   (`a_not_cube_of_gt_four`, `a_not_fifth_power_of_gt_four`, `a_not_seventh_power_of_gt_four`,
+   `a_not_eleventh_power_of_gt_four`):
+   Combines the universal tail `n ≥ 2 * p` with Pure-Init Euler/Fermat exponent-reduced
+   modular obstruction certificates (`aModPrime`, `aModPrimeSq`, default recursion depth) for the
+   finite prefix `5 ≤ n < 2 * p` (including `n = 8` mod 11 for `p = 5`, `n = 12` mod 29 for
+   `p = 7`, and `n = 5` mod 67, `n ∈ {10, 14, 20}` mod 23 for `p = 11`).
 
 ## What is NOT proved in this file:
 - The full open conjecture `¬ ∃ n > 4, ∃ b > 1, ∃ e > 1, a n = b ^ e` remains open for
-  arbitrary prime exponents `p > n / 2` (and for `p ≥ 11` in this Lean file; primes `11..23`
+  arbitrary prime exponents `p > n / 2` (and for `p ≥ 13` in this Lean file; primes `13..23`
   are additionally certificate-checked in `a113258_power_obstruction.py`).
-- Finite prefix checks (`n = 5..13`) use `decide` on bounded residues modulo `m ∈ {9, 11, 25, 29, 49}`;
+- Finite prefix checks (`n = 5..21`) use `decide` on Euler-reduced bounded residues modulo
+  `m ∈ {9, 11, 23, 25, 29, 49, 67, 121}` (default recursion depth without compiler option overrides);
   all infinite families (`∀ n ≥ 3`, `∀ odd prime p, ∀ n ≥ 2 * p`) are proved universally.
 -/
 
@@ -625,7 +628,7 @@ theorem a_not_even_power {n b k : Nat} (hn : 3 ≤ n) : a n ≠ b ^ (2 * k) := b
   have hcases : b ^ k % 3 = 0 ∨ b ^ k % 3 = 1 ∨ b ^ k % 3 = 2 := by omega
   rcases hcases with h | h | h <;> rw [h] at hmod <;> omega
 
-/-! ### Part 6: Structurally Recursive Modular Evaluator & Complete Elimination for `p ∈ {3, 5, 7}` -/
+/-! ### Part 6: Pure-Init Euler/Fermat Modular Evaluator & Complete Elimination for `p ∈ {3, 5, 7, 11}` -/
 
 def factMod : Nat → Nat → Nat
   | 0, m => 1 % m
@@ -669,9 +672,6 @@ theorem powModFuel_eq (fuel base exp m : Nat) (h : exp < 2 ^ fuel) :
       · rename_i hodd
         rw [hsq, ← Nat.mul_mod, ← Nat.pow_succ, show (2 * (exp / 2)).succ = exp by omega]
 
-def aModFuel (fuel n m : Nat) : Nat :=
-  sumRange (fun i => powModFuel fuel (factMod (i + 1) m) (fact (n - i)) m) n % m
-
 private theorem pow_mod_eq_mod_pow (b e m : Nat) : (b ^ e) % m = ((b % m) ^ e) % m := by
   induction e with
   | zero => rfl
@@ -679,82 +679,245 @@ private theorem pow_mod_eq_mod_pow (b e m : Nat) : (b ^ e) % m = ((b % m) ^ e) %
     rw [Nat.pow_succ, Nat.pow_succ, Nat.mul_mod, ih]
     rw [Nat.mul_mod ((b % m) ^ e) (b % m) m, Nat.mod_mod_of_dvd _ (Nat.dvd_refl m)]
 
-theorem aModFuel_eq (fuel n m : Nat) (h : fact n < 2 ^ fuel) : aModFuel fuel n m = a n % m := by
-  unfold aModFuel a
+private theorem pow_mod_reduce_exp {x phi e m : Nat}
+    (hphi : x ^ phi % m = 1) (hm : 1 < m) :
+    x ^ e % m = x ^ (e % phi) % m := by
+  have hdiv : e = phi * (e / phi) + e % phi := (Nat.div_add_mod e phi).symm
+  conv => lhs; rw [hdiv]
+  rw [Nat.pow_add, Nat.mul_mod]
+  have h1 : x ^ (phi * (e / phi)) % m = 1 :=
+    pow_mod_eq_one_of_dvd hphi (Nat.dvd_mul_right phi (e / phi)) hm
+  rw [h1, Nat.one_mul, Nat.mod_mod]
+
+def noDivisorUpTo (q : Nat) : Nat → Bool
+  | 0 => true
+  | 1 => true
+  | k + 1 => (q % (k + 1) != 0) && noDivisorUpTo q k
+
+private theorem noDivisorUpTo_sound {q k : Nat} (h : noDivisorUpTo q k = true) :
+    ∀ d : Nat, 2 ≤ d → d ≤ k → q % d ≠ 0 := by
+  induction k with
+  | zero => intro d hd1 hd2; omega
+  | succ k ih =>
+    cases k with
+    | zero => intro d hd1 hd2; omega
+    | succ m =>
+      unfold noDivisorUpTo at h
+      have hboth : (q % (m + 2) != 0) = true ∧ noDivisorUpTo q (m + 1) = true := by
+        cases h1 : (q % (m + 2) != 0) <;> cases h2 : noDivisorUpTo q (m + 1) <;> simp_all
+      intro d hd1 hd2
+      by_cases hdm : d = m + 2
+      · subst hdm
+        intro hzero
+        rw [hzero] at hboth
+        exact Bool.noConfusion hboth.1
+      · exact ih hboth.2 d hd1 (by omega)
+
+def isPrimeCheck (q : Nat) : Bool :=
+  decide (2 ≤ q) && noDivisorUpTo q (q - 1)
+
+theorem isPrime_of_check {q : Nat} (h : isPrimeCheck q = true) : IsPrime q := by
+  unfold isPrimeCheck at h
+  have hboth : decide (2 ≤ q) = true ∧ noDivisorUpTo q (q - 1) = true := by
+    cases h1 : decide (2 ≤ q) <;> cases h2 : noDivisorUpTo q (q - 1) <;> simp_all
+  have hq2 : 2 ≤ q := of_decide_eq_true hboth.1
+  refine ⟨hq2, fun d hd => ?_⟩
+  have hd_pos : 0 < d := Nat.pos_of_dvd_of_pos hd (by omega)
+  have hd_le : d ≤ q := Nat.le_of_dvd (by omega) hd
+  by_cases h1 : d = 1
+  · exact Or.inl h1
+  · by_cases h2 : d = q
+    · exact Or.inr h2
+    · exfalso
+      have hmod0 : q % d = 0 := Nat.mod_eq_zero_of_dvd hd
+      exact noDivisorUpTo_sound hboth.2 d (by omega) (by omega) hmod0
+
+def termModPrime (fuel q n i : Nat) : Nat :=
+  let base := factMod (i + 1) q
+  if base = 0 then 0
+  else powModFuel fuel base (factMod (n - i) (q - 1)) q
+
+theorem termModPrime_eq {fuel q n i : Nat}
+    (hq : IsPrime q) (hfuel : q - 1 ≤ 2 ^ fuel) :
+    termModPrime fuel q n i = (fact (i + 1) ^ fact (n - i)) % q := by
+  unfold termModPrime
+  have hq2 : 2 ≤ q := hq.1
+  have hq1 : 1 < q := by omega
+  dsimp only
+  split
+  · rename_i hbase0
+    rw [factMod_eq] at hbase0
+    have hdvd : q ∣ fact (i + 1) := Nat.dvd_of_mod_eq_zero hbase0
+    have hpos : 1 ≤ fact (n - i) := fact_pos (n - i)
+    have hpow : q ∣ fact (i + 1) ^ fact (n - i) := by
+      rw [show fact (n - i) = 1 + (fact (n - i) - 1) by omega, Nat.pow_add, Nat.pow_one]
+      exact Nat.dvd_trans hdvd (Nat.dvd_mul_right _ _)
+    exact (Nat.mod_eq_zero_of_dvd hpow).symm
+  · rename_i hbasene
+    have hnd : ¬ q ∣ fact (i + 1) := by
+      intro hdvd
+      apply hbasene
+      rw [factMod_eq]
+      exact Nat.mod_eq_zero_of_dvd hdvd
+    have hflt : fact (i + 1) ^ (q - 1) % q = 1 := fermat_little_one hq hnd
+    have hexp_lt : factMod (n - i) (q - 1) < 2 ^ fuel := by
+      rw [factMod_eq]
+      exact Nat.lt_of_lt_of_le (Nat.mod_lt _ (by omega)) hfuel
+    rw [powModFuel_eq fuel _ _ _ hexp_lt, factMod_eq, factMod_eq, ← pow_mod_eq_mod_pow]
+    exact (pow_mod_reduce_exp hflt hq1).symm
+
+def aModPrime (fuel q n : Nat) : Nat :=
+  sumRange (fun i => termModPrime fuel q n i) n % q
+
+theorem aModPrime_eq {fuel q n : Nat} (hq : IsPrime q) (hfuel : q - 1 ≤ 2 ^ fuel) :
+    aModPrime fuel q n = a n % q := by
+  unfold aModPrime a
   apply sumRange_mod_eq
   intro i hi
-  have hfi : fact (n - i) < 2 ^ fuel := by
-    have hle : fact (n - i) ≤ fact n := Nat.le_of_dvd (fact_pos n) (fact_dvd_fact (by omega))
-    omega
-  rw [powModFuel_eq fuel _ _ _ hfi, factMod_eq, ← pow_mod_eq_mod_pow, Nat.mod_mod]
+  rw [termModPrime_eq hq hfuel, Nat.mod_mod]
 
-private theorem isPrime_3 : IsPrime 3 := by
-  refine ⟨by omega, fun d hd => ?_⟩
-  have hle : d ≤ 3 := Nat.le_of_dvd (by omega) hd
-  have hpos : 0 < d := Nat.pos_of_dvd_of_pos hd (by omega)
-  rcases hd with ⟨k, hk⟩
-  have hcases : d = 1 ∨ d = 2 ∨ d = 3 := by omega
-  rcases hcases with rfl | rfl | rfl <;> omega
+def termModPrimeSq (fuel p n i : Nat) : Nat :=
+  if factMod (i + 1) p = 0 then
+    if n - i = 1 then factMod (i + 1) (p * p) else 0
+  else
+    powModFuel fuel (factMod (i + 1) (p * p)) (factMod (n - i) (p * (p - 1))) (p * p)
 
-private theorem isPrime_5 : IsPrime 5 := by
-  refine ⟨by omega, fun d hd => ?_⟩
-  have hle : d ≤ 5 := Nat.le_of_dvd (by omega) hd
-  have hpos : 0 < d := Nat.pos_of_dvd_of_pos hd (by omega)
-  rcases hd with ⟨k, hk⟩
-  have hcases : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 := by omega
-  rcases hcases with rfl | rfl | rfl | rfl | rfl <;> omega
+theorem termModPrimeSq_eq {fuel p n i : Nat}
+    (hp : IsPrime p) (hfuel : p * (p - 1) ≤ 2 ^ fuel) (hi : i < n) :
+    termModPrimeSq fuel p n i = (fact (i + 1) ^ fact (n - i)) % (p * p) := by
+  unfold termModPrimeSq
+  have hp2 : 2 ≤ p := hp.1
+  have hpp : 1 < p * p := Nat.lt_of_lt_of_le (by omega) (Nat.mul_le_mul hp2 hp2)
+  split
+  · rename_i hbase0
+    rw [factMod_eq] at hbase0
+    have hdvd : p ∣ fact (i + 1) := Nat.dvd_of_mod_eq_zero hbase0
+    split
+    · rename_i h1
+      rw [h1, factMod_eq]
+      simp [fact]
+    · rename_i hne1
+      have h2le : 2 ≤ n - i := by omega
+      have hexp2 : 2 ≤ fact (n - i) := Nat.le_of_dvd (fact_pos _) (dvd_fact (by omega) h2le)
+      have hsq : p * p ∣ fact (i + 1) ^ 2 := by
+        rw [Nat.pow_two]; exact Nat.mul_dvd_mul hdvd hdvd
+      have hpow : p * p ∣ fact (i + 1) ^ fact (n - i) := by
+        rw [show fact (n - i) = 2 + (fact (n - i) - 2) by omega, Nat.pow_add]
+        exact Nat.dvd_trans hsq (Nat.dvd_mul_right _ _)
+      exact (Nat.mod_eq_zero_of_dvd hpow).symm
+  · rename_i hbasene
+    have hnd : ¬ p ∣ fact (i + 1) := by
+      intro hdvd
+      apply hbasene
+      rw [factMod_eq]
+      exact Nat.mod_eq_zero_of_dvd hdvd
+    have heuler : fact (i + 1) ^ (p * (p - 1)) % (p * p) = 1 := euler_prime_sq hp hnd
+    have hphi_pos : 0 < p * (p - 1) := Nat.mul_pos (by omega) (by omega)
+    have hexp_lt : factMod (n - i) (p * (p - 1)) < 2 ^ fuel := by
+      rw [factMod_eq]
+      exact Nat.lt_of_lt_of_le (Nat.mod_lt _ hphi_pos) hfuel
+    rw [powModFuel_eq fuel _ _ _ hexp_lt, factMod_eq, factMod_eq, ← pow_mod_eq_mod_pow]
+    exact (pow_mod_reduce_exp heuler hpp).symm
 
-private theorem isPrime_7 : IsPrime 7 := by
-  refine ⟨by omega, fun d hd => ?_⟩
-  have hle : d ≤ 7 := Nat.le_of_dvd (by omega) hd
-  have hpos : 0 < d := Nat.pos_of_dvd_of_pos hd (by omega)
-  rcases hd with ⟨k, hk⟩
-  have hcases : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6 ∨ d = 7 := by omega
-  rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega
+def aModPrimeSq (fuel p n : Nat) : Nat :=
+  sumRange (fun i => termModPrimeSq fuel p n i) n % (p * p)
 
-private theorem not_pow_of_mod_cert {fuel n b e m c : Nat}
-    (hfuel : fact n < 2 ^ fuel)
-    (hres : aModFuel fuel n m = c)
-    (hobs : ∀ r : Fin m, (r.val ^ e) % m ≠ c)
-    (hm : 0 < m) : a n ≠ b ^ e := by
+theorem aModPrimeSq_eq {fuel p n : Nat} (hp : IsPrime p) (hfuel : p * (p - 1) ≤ 2 ^ fuel) :
+    aModPrimeSq fuel p n = a n % (p * p) := by
+  unfold aModPrimeSq a
+  apply sumRange_mod_eq
+  intro i hi
+  rw [termModPrimeSq_eq hp hfuel hi, Nat.mod_mod]
+
+private theorem isPrime_3 : IsPrime 3 := isPrime_of_check (by decide)
+private theorem isPrime_5 : IsPrime 5 := isPrime_of_check (by decide)
+private theorem isPrime_7 : IsPrime 7 := isPrime_of_check (by decide)
+private theorem isPrime_11 : IsPrime 11 := isPrime_of_check (by decide)
+private theorem isPrime_23 : IsPrime 23 := isPrime_of_check (by decide)
+private theorem isPrime_29 : IsPrime 29 := isPrime_of_check (by decide)
+private theorem isPrime_67 : IsPrime 67 := isPrime_of_check (by decide)
+
+private theorem not_pow_of_prime_cert {fuel efuel q n b e c : Nat}
+    (hq : IsPrime q)
+    (hfuel : q - 1 ≤ 2 ^ fuel)
+    (hefuel : e < 2 ^ efuel)
+    (hres : aModPrime fuel q n = c)
+    (hobs : ∀ r : Fin q, powModFuel efuel r.val e q ≠ c) : a n ≠ b ^ e := by
   intro heq
-  have h1 : c = (b ^ e) % m := by rw [← hres, aModFuel_eq fuel n m hfuel, heq]
-  rw [pow_mod_eq_mod_pow] at h1
-  exact hobs ⟨b % m, Nat.mod_lt b hm⟩ h1.symm
+  have hq0 : 0 < q := by have := hq.1; omega
+  have h1 : c = (b ^ e) % q := by rw [← hres, aModPrime_eq hq hfuel, heq]
+  rw [pow_mod_eq_mod_pow, ← powModFuel_eq efuel (b % q) e q hefuel] at h1
+  exact hobs ⟨b % q, Nat.mod_lt b hq0⟩ h1.symm
+
+private theorem not_pow_of_prime_sq_cert {fuel efuel p n b e c : Nat}
+    (hp : IsPrime p)
+    (hfuel : p * (p - 1) ≤ 2 ^ fuel)
+    (hefuel : e < 2 ^ efuel)
+    (hres : aModPrimeSq fuel p n = c)
+    (hobs : ∀ r : Fin (p * p), powModFuel efuel r.val e (p * p) ≠ c) : a n ≠ b ^ e := by
+  intro heq
+  have hp0 : 0 < p * p := Nat.mul_pos (by have := hp.1; omega) (by have := hp.1; omega)
+  have h1 : c = (b ^ e) % (p * p) := by rw [← hres, aModPrimeSq_eq hp hfuel, heq]
+  rw [pow_mod_eq_mod_pow, ← powModFuel_eq efuel (b % (p * p)) e (p * p) hefuel] at h1
+  exact hobs ⟨b % (p * p), Nat.mod_lt b hp0⟩ h1.symm
 
 theorem a_not_cube_of_gt_four {n b : Nat} (hn : 4 < n) : a n ≠ b ^ 3 := by
   by_cases h6 : 6 ≤ n
   · simpa using a_not_prime_power_of_ge_two_mul isPrime_3 rfl h6 (b := b) (m := 1)
   · have h5 : n = 5 := by omega
     subst h5
-    exact not_pow_of_mod_cert (fuel := 34) (m := 9) (c := 5) (by decide) (by decide) (by decide) (by omega)
+    exact not_pow_of_prime_sq_cert (fuel := 3) (efuel := 2) (c := 5) isPrime_3 (by decide) (by decide) (by decide) (by decide)
 
 theorem a_not_fifth_power_of_gt_four {n b : Nat} (hn : 4 < n) : a n ≠ b ^ 5 := by
   by_cases h10 : 10 ≤ n
   · simpa using a_not_prime_power_of_ge_two_mul isPrime_5 rfl h10 (b := b) (m := 1)
   · have hcases : n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 := by omega
     rcases hcases with rfl | rfl | rfl | rfl | rfl
-    · exact not_pow_of_mod_cert (fuel := 34) (m := 25) (c := 19) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 34) (m := 25) (c := 19) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 34) (m := 25) (c := 19) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 34) (m := 11) (c := 8) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 20) (m := 25) (c := 9) (by decide) (by decide) (by decide) (by omega)
+    · exact not_pow_of_prime_sq_cert (fuel := 5) (efuel := 3) (c := 19) isPrime_5 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 5) (efuel := 3) (c := 19) isPrime_5 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 5) (efuel := 3) (c := 19) isPrime_5 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_cert (fuel := 4) (efuel := 3) (c := 8) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 5) (efuel := 3) (c := 9) isPrime_5 (by decide) (by decide) (by decide) (by decide)
 
-set_option maxRecDepth 2000 in
 theorem a_not_seventh_power_of_gt_four {n b : Nat} (hn : 4 < n) : a n ≠ b ^ 7 := by
   by_cases h14 : 14 ≤ n
   · simpa using a_not_prime_power_of_ge_two_mul isPrime_7 rfl h14 (b := b) (m := 1)
   · have hcases : n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ n = 11 ∨ n = 12 ∨ n = 13 := by omega
     rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-    · exact not_pow_of_mod_cert (fuel := 10) (m := 49) (c := 27) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 12) (m := 49) (c := 32) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 15) (m := 49) (c := 6) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 18) (m := 49) (c := 20) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 20) (m := 49) (c := 41) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 24) (m := 49) (c := 6) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 28) (m := 49) (c := 20) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 31) (m := 29) (c := 14) (by decide) (by decide) (by decide) (by omega)
-    · exact not_pow_of_mod_cert (fuel := 34) (m := 49) (c := 13) (by decide) (by decide) (by decide) (by omega)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 27) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 32) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 6) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 20) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 41) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 6) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 20) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_cert (fuel := 5) (efuel := 3) (c := 14) isPrime_29 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 6) (efuel := 3) (c := 13) isPrime_7 (by decide) (by decide) (by decide) (by decide)
+
+theorem a_not_eleventh_power_of_gt_four {n b : Nat} (hn : 4 < n) : a n ≠ b ^ 11 := by
+  by_cases h22 : 22 ≤ n
+  · simpa using a_not_prime_power_of_ge_two_mul isPrime_11 rfl h22 (b := b) (m := 1)
+  · have hcases :
+      n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ n = 11 ∨ n = 12 ∨
+      n = 13 ∨ n = 14 ∨ n = 15 ∨ n = 16 ∨ n = 17 ∨ n = 18 ∨ n = 19 ∨ n = 20 ∨ n = 21 := by omega
+    rcases hcases with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact not_pow_of_prime_cert (fuel := 7) (efuel := 4) (c := 65) isPrime_67 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 92) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 91) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 74) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 82) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_cert (fuel := 5) (efuel := 4) (c := 19) isPrime_23 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 51) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 54) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 65) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_cert (fuel := 5) (efuel := 4) (c := 5) isPrime_23 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 32) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 76) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 21) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 98) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 87) isPrime_11 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_cert (fuel := 5) (efuel := 4) (c := 7) isPrime_23 (by decide) (by decide) (by decide) (by decide)
+    · exact not_pow_of_prime_sq_cert (fuel := 7) (efuel := 4) (c := 21) isPrime_11 (by decide) (by decide) (by decide) (by decide)
 
 #print axioms a_mod_3
 #print axioms a_not_even_power
@@ -763,5 +926,6 @@ theorem a_not_seventh_power_of_gt_four {n b : Nat} (hn : 4 < n) : a n ≠ b ^ 7 
 #print axioms a_not_cube_of_gt_four
 #print axioms a_not_fifth_power_of_gt_four
 #print axioms a_not_seventh_power_of_gt_four
+#print axioms a_not_eleventh_power_of_gt_four
 
 end OEIS113258PowerObstruction

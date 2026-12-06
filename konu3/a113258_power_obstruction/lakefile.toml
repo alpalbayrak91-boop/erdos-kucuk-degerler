@@ -1,0 +1,6 @@
+name = "a113258_power_obstruction"
+version = "0.2.0"
+defaultTargets = ["OEIS113258PowerObstruction"]
+
+[[lean_lib]]
+name = "OEIS113258PowerObstruction"
