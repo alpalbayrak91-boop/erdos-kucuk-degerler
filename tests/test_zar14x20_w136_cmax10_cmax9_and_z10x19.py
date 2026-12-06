@@ -101,35 +101,56 @@ class TestZar14x20W136Cmax10Cmax9AndZ10x19(unittest.TestCase):
         self.assertEqual(wf["cmax_10_analytic_cap_from_z10x19_eq_79"], 135)
         self.assertEqual(tuple(wf["open_frontier_12_profiles"]), mod.EXPECTED_OPEN_12_PROFILES)
 
-    def test_05_lean_file_scope_and_zero_sorry_decide(self) -> None:
+    def test_05_lean_file_scope_and_zero_sorry_decide_choice(self) -> None:
         lean_path = REPO_ROOT / "formal" / "Zarankiewicz14x20W136Cmax10Cmax9AndZ10x19.lean"
         text = lean_path.read_text(encoding="utf-8")
         self.assertNotIn("set_option", text)
         code_only = re.sub(r"/-.*?-/", "", text, flags=re.S)
         code_only = re.sub(r"--[^\n]*", "", code_only)
-        for tok in ("sorry", "admit", "native_decide", "decide"):
+        for tok in ("sorry", "admit", "native_decide", "decide", "by_cases"):
             self.assertIsNone(re.search(rf"\b{tok}\b", code_only))
+        self.assertIsNone(re.search(r"(?<![A-Za-z0-9_])\?_[A-Za-z0-9_']*", code_only))
         for line in code_only.splitlines():
             self.assertFalse(line.lstrip().startswith("axiom "))
             self.assertFalse(line.lstrip().startswith("import "))
-        for thm in (
+        all_34_thms = (
             "witness10x19_k32_valid",
             "witness10x19_k23_valid",
             "witness4x19_k33_valid",
+            "choose2_secant_3_4",
+            "sumList_choose2_10_bound",
             "sum19_le_68_of_k23_pair_cap",
             "z10x19_23_row_partition_balance",
             "z4x19_33_upper_46",
             "four_size4_blocks_in_9pts_impossible",
             "master_9pt_row_ineq_w24",
+            "w24_pointwise_lb",
+            "w24_pointwise_strict_gap",
+            "sumList_w24_bound",
             "sum19_le_81_of_row_trace_240",
+            "sumList_w24_all_four_or_five",
             "sum19_eq_81_all_four_or_five",
             "cmax_10_le_135_of_z10x19_le_79",
+            "cmax_10_le_137_pure_lean",
             "nine_pt_inter2_row_deg_le_7",
+            "choose2_le_3_mul_of_le_7",
+            "choose2_strict_lt_3_mul_of_not_zero_seven",
+            "sumMap_choose2_le_3_sumList",
+            "allZeroOrSeven_of_tight_choose2",
+            "sumList_mod7_zero_of_allZeroOrSeven",
             "q1_cmax9_13_deg7_impossible",
             "q2_cmax9_14_deg7_impossible",
             "c8_supp_c1_triple_pigeonhole_contradiction",
+            "c8_profile_8x3_7x12_6x4_4x1_excess",
+            "c8_profile_8x4_7x10_6x5_4x1_excess",
+            "c8_profile_8x4_7x11_6x2_5x3_excess",
+            "c8_profile_8x2_7x14_6x2_5x2_locked_excess",
+            "ordered_pair_tangent_9_10",
+            "sumMap_orderedPairs_lb",
             "w136_ordered_row_pairs_ge_1188",
-        ):
+        )
+        self.assertEqual(len(all_34_thms), 34)
+        for thm in all_34_thms:
             self.assertIn(f"theorem {thm}", text)
             self.assertIn(f"#print axioms {thm}", text)
 

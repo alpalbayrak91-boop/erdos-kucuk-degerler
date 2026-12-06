@@ -1,7 +1,7 @@
 /-!
 # Zarankiewicz z(10, 19; 3, 2) = 79, z(10, 19; 2, 3) = 68, z(4, 19; 3, 3) = 46, and 14x20 w=136 c_max <= 8 Barrier
 
-## Scope — What IS proved in this Lean 4 file (Pure-Init, zero custom axioms, zero sorry, zero decide):
+## Scope — What IS proved in this Lean 4 file (Pure-Init, zero custom axioms, zero sorry, zero decide, zero Classical.choice across all 34 theorems):
 1. **Three Constructive Extremal Witnesses (`rfl` kernel reduction, zero axioms)**:
    - `witness10x19_k32_valid`: Explicit 10 x 19 binary matrix of weight `79` (`5^4, 4^14, 3^1`),
      pairwise column intersection `<= 2` (`K_{3,2}`-free), proving `z(10, 19; 3, 2) >= 79`.
@@ -13,16 +13,18 @@
 2. **Computer-Free Exact Upper Bounds `z(10, 19; 2, 3) <= 68` and `z(4, 19; 3, 3) <= 46`**:
    - `sum19_le_68_of_k23_pair_cap`: Secant `3 * a <= C(a, 2) + 6` summed over 19 columns with
      `sum C(a_j, 2) <= 2 * C(10, 2) = 90` proves `W <= 68` (hence `z(10, 19; 2, 3) = 68`), plus
-     exact row-type classification `3 * x + 2 * y = 18` (`z10x19_23_row_partition_balance`).
+     exact constructive row-type classification `3 * x + 2 * y = 18` (`z10x19_23_row_partition_balance`,
+     zero `Classical.choice`).
    - `z4x19_33_upper_46`: From `4 * k4 + k3 <= 2 * C(4, 3) = 8`, proves `S_out <= 46` (hence
      `z(4, 19; 3, 3) = 46`).
 3. **9-Point `K_{2,2}`-Free Master Row-Trace Inequality `w24` (`z(10, 19; 3, 2) <= 81`)**:
    - `four_size4_blocks_in_9pts_impossible`: Elementary inclusion-exclusion proof that every row
      of a 10 x m `K_{3,2}`-free matrix meets at most 3 columns of weight `>= 5`.
    - `master_9pt_row_ineq_w24`, `sum19_le_81_of_row_trace_240`, `sum19_eq_81_all_four_or_five`:
-     Universal `List Nat` induction + `omega` proving `24 * (c10 + c9) + 22 * c8 + 18 * c7 +
-     12 * c6 + 5 * c5 + 2 * c4 <= 24` per row, eliminating 100% of `S_in >= 82` profiles on
-     `10 x 19` and forcing `AllFourOrFive` at `S_in = 81` (strict gap `+ 9` at `a = 3`).
+     Universal `List Nat` induction + constructive `Nat` case splits + `omega` proving
+     `24 * (c10 + c9) + 22 * c8 + 18 * c7 + 12 * c6 + 5 * c5 + 2 * c4 <= 24` per row, eliminating
+     100% of `S_in >= 82` profiles on `10 x 19` and forcing `AllFourOrFive` at `S_in = 81`
+     (strict gap `+ 9` at `a = 3`).
 4. **14 x 20 `w = 136` Degree Barrier Tightening (`c_max = 10` and `c_max = 9` Residual Closures)**:
    - `cmax_10_le_135_of_z10x19_le_79`: Given `s_out <= 46` and `s_in <= 79`, `10 + s_out + s_in <= 135`
      (`< 136`), eliminating all 105 KST-admissible `c_1 = 10` profiles.
@@ -207,11 +209,9 @@ def choose2 (n : Nat) : Nat := n * (n - 1) / 2
 def choose3 (n : Nat) : Nat := n * (n - 1) * (n - 2) / 6
 
 theorem choose2_secant_3_4 (a : Nat) (ha : a <= 10) : 3 * a <= choose2 a + 6 := by
-  have hc :
-    a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 ∨
-    a = 6 ∨ a = 7 ∨ a = 8 ∨ a = 9 ∨ a = 10 := by omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp [choose2]
+  match a with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 => simp [choose2]
+  | _ + 11 => exfalso; omega
 
 theorem sumList_choose2_10_bound : ∀ (xs : List Nat), AllLe 10 xs ->
     3 * sumList xs <= sumMap choose2 xs + 6 * xs.length
@@ -230,12 +230,24 @@ theorem sum19_le_68_of_k23_pair_cap (xs : List Nat)
 
 theorem z10x19_23_row_partition_balance
     (x y n6 n4 n2 : Nat)
-    (hy : y <= 8)
+    (_hy : y <= 8)
     (hrow : 3 * x + 2 * y = 18)
     (hrows : n6 + n4 + n2 = 10)
     (hinc : 6 * n6 + 4 * n4 + 2 * n2 = 44) :
     ((x = 6 ∧ y = 0) ∨ (x = 4 ∧ y = 3) ∨ (x = 2 ∧ y = 6)) ∧ n6 = n2 + 2 := by
-  omega
+  constructor
+  · match y with
+    | 0 => left; constructor <;> omega
+    | 1 => exfalso; omega
+    | 2 => exfalso; omega
+    | 3 => right; left; constructor <;> omega
+    | 4 => exfalso; omega
+    | 5 => exfalso; omega
+    | 6 => right; right; constructor <;> omega
+    | 7 => exfalso; omega
+    | 8 => exfalso; omega
+    | _ + 9 => exfalso; omega
+  · omega
 
 theorem z4x19_33_upper_46
     (k4 k3 : Nat) (hcols : k4 + k3 <= 19) (htri : 4 * k4 + k3 <= 8) :
@@ -266,20 +278,44 @@ theorem master_9pt_row_ineq_w24
     (hc5_cap : c10 + c9 = 0 -> c8 = 0 -> c7 = 0 -> c6 = 0 ->
       c5 <= 3 ∧ (c5 = 3 -> c4 <= 4) ∧ (c5 = 2 -> c4 <= 7) ∧ (c5 = 1 -> c4 <= 8)) :
     24 * (c10 + c9) + 22 * c8 + 18 * c7 + 12 * c6 + 5 * c5 + 2 * c4 <= 24 := by
-  by_cases h9 : 1 <= c10 + c9
-  · have h := hc9_cap h9; omega
-  · have h9z : c10 + c9 = 0 := by omega
-    by_cases h8 : 1 <= c8
-    · have h := hc8_cap h9z h8; omega
-    · have h8z : c8 = 0 := by omega
-      by_cases h7 : 1 <= c7
-      · have h := hc7_cap h9z h8z h7; omega
-      · have h7z : c7 = 0 := by omega
-        by_cases h6 : 1 <= c6
-        · have h := hc6_cap h9z h8z h7z h6; omega
-        · have h6z : c6 = 0 := by omega
-          have h := hc5_cap h9z h8z h7z h6z
+  if h9 : 1 <= c10 + c9 then
+    have h := hc9_cap h9; omega
+  else
+    have h9z : c10 + c9 = 0 := by omega
+    if h8 : 1 <= c8 then
+      have h := hc8_cap h9z h8; omega
+    else
+      have h8z : c8 = 0 := by omega
+      if h7 : 1 <= c7 then
+        have h7c := hc7_cap h9z h8z h7
+        if h5 : c5 = 1 then
+          have h4z := h7c.2.2.2.1 h5; omega
+        else
           omega
+      else
+        have h7z : c7 = 0 := by omega
+        if h6 : 1 <= c6 then
+          have h6c := hc6_cap h9z h8z h7z h6
+          if h62 : c6 = 2 then
+            have h00 := h6c.2.1 h62; omega
+          else
+            have h61 : c6 = 1 := by omega
+            have h61c := h6c.2.2 h61
+            if h51 : c5 = 1 then
+              have h43 := h61c.2.1 h51; omega
+            else
+              omega
+        else
+          have h6z : c6 = 0 := by omega
+          have h5c := hc5_cap h9z h8z h7z h6z
+          if h53 : c5 = 3 then
+            have h44 := h5c.2.1 h53; omega
+          else if h52 : c5 = 2 then
+            have h47 := h5c.2.2.1 h52; omega
+          else if h51 : c5 = 1 then
+            have h48 := h5c.2.2.2 h51; omega
+          else
+            omega
 
 def w24 : Nat -> Nat
   | 0 => 0
@@ -295,19 +331,17 @@ def w24 : Nat -> Nat
   | _ + 10 => 240
 
 theorem w24_pointwise_lb (a : Nat) (ha : a <= 10) : 17 * a <= w24 a + 60 := by
-  have hc :
-    a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 ∨ a = 5 ∨
-    a = 6 ∨ a = 7 ∨ a = 8 ∨ a = 9 ∨ a = 10 := by omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp [w24]
+  match a with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 => simp [w24]
+  | _ + 11 => exfalso; omega
 
 theorem w24_pointwise_strict_gap (a : Nat) (ha : a <= 10) (h4 : a ≠ 4) (h5 : a ≠ 5) :
     17 * a + 9 <= w24 a + 60 := by
-  have hc :
-    a = 0 ∨ a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 6 ∨
-    a = 7 ∨ a = 8 ∨ a = 9 ∨ a = 10 := by omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp [w24]
+  match a with
+  | 0 | 1 | 2 | 3 | 6 | 7 | 8 | 9 | 10 => simp [w24]
+  | 4 => exact False.elim (h4 rfl)
+  | 5 => exact False.elim (h5 rfl)
+  | _ + 11 => exfalso; omega
 
 theorem sumList_w24_bound : ∀ (xs : List Nat), AllLe 10 xs ->
     17 * sumList xs <= sumMap w24 xs + 60 * xs.length
@@ -331,14 +365,15 @@ theorem sumList_w24_all_four_or_five : ∀ (xs : List Nat), AllLe 10 xs ->
       simp [sumList, sumMap] at hlt
       have htail_lb := sumList_w24_bound xs hxs
       have hx_lb := w24_pointwise_lb x hx
-      refine ⟨?_, ?_⟩
-      · by_cases h4 : x = 4
-        · exact Or.inl h4
-        · by_cases h5 : x = 5
-          · exact Or.inr h5
-          · exfalso
-            have hgap := w24_pointwise_strict_gap x hx h4 h5
-            omega
+      constructor
+      · if h4 : x = 4 then
+          exact Or.inl h4
+        else if h5 : x = 5 then
+          exact Or.inr h5
+        else
+          exfalso
+          have hgap := w24_pointwise_strict_gap x hx h4 h5
+          omega
       · apply sumList_w24_all_four_or_five xs hxs
         omega
 
@@ -369,16 +404,18 @@ theorem nine_pt_inter2_row_deg_le_7
   omega
 
 theorem choose2_le_3_mul_of_le_7 (d : Nat) (hd : d <= 7) : choose2 d <= 3 * d := by
-  have hc : d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6 ∨ d = 7 := by omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp [choose2]
+  match d with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 => simp [choose2]
+  | _ + 8 => exfalso; omega
 
 theorem choose2_strict_lt_3_mul_of_not_zero_seven
     (d : Nat) (hd : d <= 7) (h0 : d ≠ 0) (h7 : d ≠ 7) :
     choose2 d + 3 <= 3 * d := by
-  have hc : d = 1 ∨ d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6 := by omega
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl <;>
-    simp [choose2]
+  match d with
+  | 0 => exact False.elim (h0 rfl)
+  | 1 | 2 | 3 | 4 | 5 | 6 => simp [choose2]
+  | 7 => exact False.elim (h7 rfl)
+  | _ + 8 => exfalso; omega
 
 theorem sumMap_choose2_le_3_sumList : ∀ (ds : List Nat), AllLe 7 ds ->
     sumMap choose2 ds <= 3 * sumList ds
@@ -396,14 +433,15 @@ theorem allZeroOrSeven_of_tight_choose2 : ∀ (ds : List Nat), AllLe 7 ds ->
       simp [sumList, sumMap] at hlt
       have htail := sumMap_choose2_le_3_sumList ds hds
       have hd_ub := choose2_le_3_mul_of_le_7 d hd
-      refine ⟨?_, ?_⟩
-      · by_cases h0 : d = 0
-        · exact Or.inl h0
-        · by_cases h7 : d = 7
-          · exact Or.inr h7
-          · exfalso
-            have hgap := choose2_strict_lt_3_mul_of_not_zero_seven d hd h0 h7
-            omega
+      constructor
+      · if h0 : d = 0 then
+          exact Or.inl h0
+        else if h7 : d = 7 then
+          exact Or.inr h7
+        else
+          exfalso
+          have hgap := choose2_strict_lt_3_mul_of_not_zero_seven d hd h0 h7
+          omega
       · apply allZeroOrSeven_of_tight_choose2 ds hds
         omega
 
@@ -452,17 +490,13 @@ theorem c8_profile_8x2_7x14_6x2_5x2_locked_excess :
 def orderedPairs (r : Nat) : Nat := r * (r - 1)
 
 theorem ordered_pair_tangent_9_10 (r : Nat) : 18 * r <= orderedPairs r + 90 := by
-  by_cases hr : r <= 19
-  · have hc :
-      r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 ∨ r = 7 ∨ r = 8 ∨ r = 9 ∨
-      r = 10 ∨ r = 11 ∨ r = 12 ∨ r = 13 ∨ r = 14 ∨ r = 15 ∨ r = 16 ∨ r = 17 ∨ r = 18 ∨ r = 19 := by omega
-    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
-      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      simp [orderedPairs]
-  · have h18 : 18 <= r - 1 := by omega
-    have hmul : r * 18 <= r * (r - 1) := Nat.mul_le_mul_left r h18
-    simp [orderedPairs]
-    omega
+  match r with
+  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 => simp [orderedPairs]
+  | k + 11 =>
+      have h18 : 18 <= k + 18 := by omega
+      have hmul : k * 18 <= k * (k + 18) := Nat.mul_le_mul_left k h18
+      simp [orderedPairs, Nat.add_mul, Nat.mul_add]
+      omega
 
 theorem sumMap_orderedPairs_lb : ∀ (rs : List Nat),
     18 * sumList rs <= sumMap orderedPairs rs + 90 * rs.length
@@ -482,16 +516,27 @@ theorem w136_ordered_row_pairs_ge_1188 (rs : List Nat)
 #print axioms witness10x19_k32_valid
 #print axioms witness10x19_k23_valid
 #print axioms witness4x19_k33_valid
+#print axioms choose2_secant_3_4
+#print axioms sumList_choose2_10_bound
 #print axioms sum19_le_68_of_k23_pair_cap
 #print axioms z10x19_23_row_partition_balance
 #print axioms z4x19_33_upper_46
 #print axioms four_size4_blocks_in_9pts_impossible
 #print axioms master_9pt_row_ineq_w24
+#print axioms w24_pointwise_lb
+#print axioms w24_pointwise_strict_gap
+#print axioms sumList_w24_bound
 #print axioms sum19_le_81_of_row_trace_240
+#print axioms sumList_w24_all_four_or_five
 #print axioms sum19_eq_81_all_four_or_five
 #print axioms cmax_10_le_135_of_z10x19_le_79
 #print axioms cmax_10_le_137_pure_lean
 #print axioms nine_pt_inter2_row_deg_le_7
+#print axioms choose2_le_3_mul_of_le_7
+#print axioms choose2_strict_lt_3_mul_of_not_zero_seven
+#print axioms sumMap_choose2_le_3_sumList
+#print axioms allZeroOrSeven_of_tight_choose2
+#print axioms sumList_mod7_zero_of_allZeroOrSeven
 #print axioms q1_cmax9_13_deg7_impossible
 #print axioms q2_cmax9_14_deg7_impossible
 #print axioms c8_supp_c1_triple_pigeonhole_contradiction
@@ -499,6 +544,8 @@ theorem w136_ordered_row_pairs_ge_1188 (rs : List Nat)
 #print axioms c8_profile_8x4_7x10_6x5_4x1_excess
 #print axioms c8_profile_8x4_7x11_6x2_5x3_excess
 #print axioms c8_profile_8x2_7x14_6x2_5x2_locked_excess
+#print axioms ordered_pair_tangent_9_10
+#print axioms sumMap_orderedPairs_lb
 #print axioms w136_ordered_row_pairs_ge_1188
 
 end Zarankiewicz14x20W136Cmax10Cmax9
