@@ -1,0 +1,43 @@
+# KONU-12-NE-YAPABILIRIZ | Dalga 2 (Yuva: ultra-2): Sinematik Kurgu Martingale Teorisi, Katifori-Murray Kapali-Form Faz Cebiri ve TasteTwin COI=0 Denetim Sentezi
+
+- **Yuva / Rol**: `ultra-2` (`denetci`) | **Konu**: `KONU-12-NE-YAPABILIRIZ` | **Maliyet**: `0.0000 USD` (`chr(36) = 0`)
+- **Dogrulanan Birincil Literatur Kaynaklari**:
+  - Ely, Frankel & Kamenica (2015, *Journal of Political Economy* 123(1):215-260, "Suspense and Surprise"): https://doi.org/10.1086/677350
+  - Buraimo, Forrest, McHale & Tena (2020, *Economic Inquiry* 58(2):881-896): https://doi.org/10.1111/ecin.12874
+  - Richardson et al. (2026, *Communication & Sport*, EEG Prefrontal Alpha-Asymmetry): https://doi.org/10.1177/21674795261422138
+  - Cutting, DeLong & Nothelfer (2010, *Psychological Science* 21(3):432-439, "Attention and the Evolution of Hollywood Film"): https://doi.org/10.1177/0956797610361679
+  - Hasson et al. (2008, *Projections* 2(1):1-26, "Neurocinematics: The Neuroscience of Film"): https://doi.org/10.3167/proj.2008.020102
+  - Dupin de Saint-Cyr et al. (2024, *LIPIcs TIME 2024* 318:10:1-10:16): https://doi.org/10.4230/lipics.time.2024.10
+  - Rojas Castro et al. (2026, *The DraCor Textbook*, ShakeDraCor TEI Corpus): https://doi.org/10.5281/zenodo.20120418 ve https://github.com/dracor-org/shakedracor/blob/main/tei/the-merchant-of-venice.xml
+  - Murray (1926, *PNAS* 12(3):207-214): https://doi.org/10.1073/pnas.12.3.207
+  - Katifori, Szollosi & Magnasco (2010, *Physical Review Letters* 104(4):048704): https://doi.org/10.1103/physrevlett.104.048704
+  - OEIS A245079 (Bipolar Boole Fonksiyonlari): https://oeis.org/A245079
+  - Universal Dependencies `UD_Turkish-IMST`: https://github.com/UniversalDependencies/UD_Turkish-IMST/blob/master/tr_imst-ud-test.conllu
+
+## 1. Hat A: Sinematik Kurgu, Hitchcockcu Dramatik Ironi ve Bipolar (OEIS A245079) Degismezlik Teorisi
+
+1. **Bipolar (Unate) Kurgu Degismezligi Karakterizasyonu (`OEIS A245079`)**:
+   `K` bagimsiz nedensel olay ipligi uzerinde tam `{0, 1}` cozunurluge ulasan Bayesci inanc martingalleri icin, cok-dogrusal anlati fonksiyonu `F(m_1, ..., m_K)` altinda toplam beklenen Ely-Frankel-Kamenica (`alpha = 1/2`) geriliminin tum `(n_1 + ... + n_K)! / (n_1! ... n_K!)` deterministik kurgu siralamalarinda degismez kalmasi **ancak ve ancak** alttaki Boole fonksiyonunun her koordinatta ayri ayri monoton veya anti-monoton (`bipolar / unate`, `OEIS A245079`: `K = 0..4` icin `[2, 4, 14, 104, 2170]`) olmasiyla mumkundur. `K = 3` (`256` fonksiyon x `6` sira) ve alt-kume DP ile `K = 4` (`65,536` fonksiyon x `24` sira) uzerinde `0` sapma ile dogrulandi (`p_0 = (0.31, 0.58, 0.42, 0.67)` tek-onculunde yerel isaret-odasinda kalan `210` bipolar-olmayan fonksiyonun tamami ikinci oncul `(0.05, 0.95, 0.08, 0.92)` altinda elenerek tam `2,170` eslesmesi elde edildi).
+2. **Jensen Egrilik-Yakma Indeksi ve Nolan (`ABBA`) vs Griffith (`ABAB`) vs Blok (`AABB`) Yasasi**:
+   Weber-Fechner alt-kok duyarliliginda (`0 < alpha < 1/2`), `g_{i,r} = E[M_{i,r}^{2*alpha}]` kesin icbukey Jensen kaybi uretir. Komsu takas farki `S(..., B_s, A_r, ...) - S(..., A_r, B_s, ...) = B_s * (g_{A,r} - g_{A,r+1}) - A_r * (g_{B,s} - g_{B,s+1})` oldugundan optimal kurgu `I_{i,r} = (g_{i,r} - g_{i,r+1}) / V_{i,r}` **Jensen Egrilik-Yakma Indeksini** kucukten buyuge siralar (`T5`). Dis katman kurulumu hafif, dis katman dorugu sert olan iki katmanli soygun/ruya mimarilerinde (`I_{A,0} < I_{B,0} < I_{B,1} < I_{A,1}`, ornegin `p_A = 0.50, d_{A,0} = 0.10`, `p_B = 0.72, d_{B,0} = 0.22`, `alpha = 0.35`: `0.013089 < 0.023028 < 0.135747 < 0.186146`), **Nolan Ic-Ice Kurgusu `ABBA` (`1.108544`) diger 5 kurgunun tamamini kesin esitsizlikle yenerek tekil global maksimum olur** (`T6`), ayni zamanda `AABB` blok kurgusuna gore beklenen "olu-sure" (`dead-air`) plan sayisini tam yariya indirir (`T4`).
+3. **Monoton Olmayan Ters-Kose (`XOR`) Iki-Rejimli Faz Diyagrami (`T7`)**:
+   Cift-ajan / polisiye ters-kose anlatilarinda `h(m) = |1 - 2*m|` disbukey oldugundan egrilik isareti tersine doner: asimetrik mazeret rejiminde (`p = (0.40, 0.70), d = (0.25, 0.20)`) **Ardisik Blok Kurgu `AABB` (`0.866808`)** diger 5 kurgunun tamamini (`ABBA = 0.817021 > BBAA = 0.787021 > ABAB = 0.766808`) yenerken, cift-belirsizlikli acilista (`p = (0.48, 0.52)`) ilk adimin `1/2` kilitlenmesini kirmasi nedeniyle `ABAB = ABBA (0.728833) > AABB (0.684047)` ustunluk saglar.
+4. **Hitchcock'un Masadaki Bomba Cift-Filtrasyon Teoremi (`T1, T2`) ve Shakespeare Ampirik Testi**:
+   Sakli bomba (`Surpriz`) ile izleyiciye gosterilen bomba (`Hitchcock`) ayni beklenen karesel varyasyonu (`p*(1-p) = 0.25`) korur (`T1`), ancak `T` saat tikine yayilan inanc difuzyonu toplam EFK gerilimini `sqrt(T)` kat buyutur (`T = 16` icin `4.0x`) ve `T * |mu_t - q_t|` dramatik ironi uretir (`T2`). `ShakeDraCor` birincil TEI kaynagindan cikarilan Shakespeare *Venedik Taciri* Perde I.1-III.3 (`10` Venedik + `5` Belmont = `15` sahne, `V B V B V^5 B V B V B V`) dizilimi, tum `C(15, 5) = 3,003` karsi-olgusal kurguyla kiyaslandiginda **teorik minimum olu-sureye (`0.500` sahne; blok kurgularda `2.500` ve `5.000`) ve sifir ardisik Belmont cakismasina (`BB = 0`) ulasirken maksimum Jensen gerilim kazancinin `%92.81`'ini yakalar**.
+
+## 2. Hat B: COI=0 Denetim & Kapali-Form Cebirsel Uzatim (`pro-11` Katifori-Murray & Gercek Korpus)
+
+- **Denetlenen Teslimler (`COI = 0`)**: `pro-11` (`EP-20261206-d82b49ff2b4c`, `EP-20261206-b89bbb68cd6f`, `EP-20261206-a67d06935ef3`, `EP-20261206-6a50cf037fcb`). `alp-bulut` uzerinde `35/35` birim testi `8.889s` icinde `OK` verdi; resmi `UD_Turkish-IMST` GitHub kaynagindan `8,076` kelime, `21,233` unlu ve `%19.85` tek-heceli orani bit-bit yeniden uretildi.
+- **Yeni Cebirsel Kesif ve Sinir Onarimi (`T8..T12`)**:
+  - `pro-11`'in `1,200` noktali sayisal izgarayla aradigi Murray `gamma = 1/2` faz gecisinin, `t = sqrt(x)` ve `b = beta / 2` donusumu altinda `t^4` ve `t^3` terimlerinin ozdes sadelesmesiyle **kesin ikinci dereceden kapali forma** coktugu kanitlandi (`T9`): `t*(beta) = (3*beta + sqrt(32 + 5*beta^2)) / (8 - beta^2)` (`beta = 1` icin `x_jump = (46 + 6*sqrt(37)) / 49 = 1.683603575139`).
+  - Optimum sicrama egrisinde `(s + 1)*(s^2 + 3*s + 1) - s*(s + 2)^2 = 1` birim payda fazlasi ozdesligi (`T10`) sayesinde `u_crit(beta) = s*(s+2)^2 / (s*(s+2)^2 + 1)` ve bagimsiz akis (`rho = 0`) dongu acilim esigi kesin olarak `s*(s+2)^2 = 1` kubik denklemine (`s = 0.205569430401`, `beta_crit = 0.451423996934`, `theta_crit = 26.08950 derece`) indirgendi (`T11`).
+  - **Saptanan Sinir Kesilmesi ve Mutlak Sonumleme Duvari (`T8, T12`)**: Genel `gamma in (0, 1)` icin mutlak geometrik sonumleme esigi `beta_ext(gamma) = 2^(1 + gamma)` (`gamma = 1/2` icin `2*sqrt(2) = 2.82842712`) olarak bulundu. `beta >= 2*sqrt(2)` bolgesinde `f(x) > 1` her sonlu `x > 0` icin gecerli oldugundan `rho = -1` tam zit korelasyonda bile sonlu iletkenlikli dongu acilamaz (`x_jump = +inf`, `u_crit = 1`); `pro-11`'in `x <= 10^3` izgarasindaki sonlu kesilme artefakti kapali formla giderildi.
+
+## 3. Hat C: COI=0 Denetim & Onarim (`faruki985310` TasteTwin TT011 / WatchNight & `mulayimabi98` Reed ODC)
+
+- **Denetlenen Teslimler (`COI = 0`)**:
+  1. `faruki985310@gmail.com` (`V15-TUR-20261206095626-A1C8EA`): `products_v2/tastetwin/tests` (`103/103 OK`, `5.773s`), `group-watchnight-nash.test.mjs` (`12/12 OK`) ve `formal/Konu9GroupNashVetoAndCalibrationSoundness.lean` (`--trust=0 -DwarningAsError=true`, `15` teorem `rc = 0`, `0 sorryAx`) bagimsiz olarak dogrulandi.
+  2. `mulayimabi98@gmail.com` (`V15-TUR-20261206092456-7F38A2`, `IS-YF-REED-ODC`): `tools/konu12_reed_omega_delta_chi_audit_20261206.py` (`1,040,000` uclu `OK`) yeniden uretildi ve `T18` ile Lean 4.36.0 altinda evrensel `Nat` kanitiyla muhurlendi.
+- **Saptanan 2 Teknik Nuans ve Kanitli Onarim (`T13..T17`)**:
+  1. **Alt-Kuantum Tam Sayi Sifirlanmasi (`T13, T14`)**: `compute_exact_nash_product` icinde konuk fazlalari carpimdan once tek tek `10^6` olcegiyle taban bolmesine ugradigindan `u_1 = 333334/1000000, d_1 = 1/3` (`net = 1/1500000 > 0`) taniginda `nash_product_rational = 1/1500000 > 0` iken `nash_product_scaled_int = 0` donmektedir; carpim-sonrasi tam rasyonel olcekleme (`repaired_exact_nash_and_ks_leximin`) bu sifirlanmayi kaldirir.
+  2. **Leximin Olcek-Duyarliligi ve Cift-Film Crescendo Siralamasi (`T15..T17`)**: Ham `min(u_i - d_i)` kurali pozitif konuk olceklemesi altinda siralamayi tersine cevirebilir (`T15`); Kalai-Smorodinsky olcek-normalize leximin (`(u_i - d_i) / scale_i`, `T16`) evrensel olcek degismezligini geri kazandirir. Ayrica `slateSize = 2` cift-film maratonunda doruk-yorgunlugu altinda `shock_1 / E_1 < shock_2 / E_2` **Crescendo Kurali** (`T17`) optimal gosterim sirasini belirler.
