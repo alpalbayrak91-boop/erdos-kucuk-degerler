@@ -1,0 +1,845 @@
+{
+  "schema_version": "alplab.konu4.b2_grid_p3x10_p4x8_p8x8_lrat.v1",
+  "task_ids": [
+    "FLEX-202612071729-A4AF4C",
+    "KONU4-OZEL-DIREKTIF-3-P8XP8"
+  ],
+  "parent_bulgu_id": "BLG-FD9E1D97",
+  "parent_episode_ref": "SAAT-keremp309-202612071520",
+  "account_id": "fsporkulubu9@gmail.com",
+  "cost": "0.0000 USD",
+  "model_reference": "Jacobs, Messinger, Trenk (2024), Bootstrap Burning in Graphs, arXiv:2411.02050",
+  "small_grid_calibration": {
+    "P_1xP_1": {
+      "exact_b2": 1,
+      "unrestricted_eq_s2s3_eq_cpsat": true
+    },
+    "P_2xP_2": {
+      "exact_b2": 3,
+      "unrestricted_eq_s2s3_eq_cpsat": true
+    },
+    "P_3xP_3": {
+      "exact_b2": 5,
+      "unrestricted_eq_s2s3_eq_cpsat": true
+    },
+    "P_4xP_4": {
+      "exact_b2": 6,
+      "unrestricted_eq_s2s3_eq_cpsat": true
+    }
+  },
+  "part_a_flex_a4af4c": {
+    "P_3xP_10": {
+      "exact_b2": 9,
+      "unsat_T": 8,
+      "sat_T": 9,
+      "orbit_reduction": {
+        "vertices": 30,
+        "aut_order": 4,
+        "ordered_distinct_pairs": 870,
+        "can_pairs_total": 130,
+        "overlap_can_pairs": 22,
+        "disjoint_can_pairs": 108,
+        "all_can_triples": 1070,
+        "disjoint_can_triples": 596,
+        "kept_t3_s3_triples": 596,
+        "lex_prefix_compatibility_ok": true
+      },
+      "unsat_vars": 919,
+      "unsat_clauses": 9199,
+      "pure_rup_lrat": {
+        "engine": "cpp17_strict_pure_rup_kernel",
+        "verified": true,
+        "rat_steps": 0,
+        "add_steps": 200731,
+        "del_steps": 106616,
+        "total_hints": 25299998,
+        "empty_clause_id": 209930,
+        "cnf_bytes": 144274,
+        "cnf_sha256": "020a9d98abd261573d15754f2bb563b720a07528d962629470747bb6ed4abd1b",
+        "lrat_bytes": 137279783,
+        "lrat_sha256": "32350afed0f5578c9754d6592db161686a68921f27de2fff9ce08c8c148e9722"
+      },
+      "optimal_T9_witnesses": [
+        {
+          "seeds": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "burned": 30,
+          "burned_at_T_minus_1": 24,
+          "trace_counts": [
+            1,
+            2,
+            5,
+            7,
+            9,
+            14,
+            18,
+            24,
+            30
+          ],
+          "trace_semi_perims": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            15,
+            13
+          ]
+        },
+        {
+          "seeds": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "burned": 30,
+          "burned_at_T_minus_1": 24,
+          "trace_counts": [
+            1,
+            2,
+            4,
+            7,
+            9,
+            13,
+            17,
+            24,
+            30
+          ],
+          "trace_semi_perims": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14,
+            15,
+            13
+          ]
+        }
+      ]
+    },
+    "P_4xP_8": {
+      "exact_b2": 9,
+      "unsat_T": 8,
+      "sat_T": 9,
+      "orbit_reduction": {
+        "vertices": 32,
+        "aut_order": 4,
+        "ordered_distinct_pairs": 992,
+        "can_pairs_total": 136,
+        "overlap_can_pairs": 21,
+        "disjoint_can_pairs": 115,
+        "all_can_triples": 1240,
+        "disjoint_can_triples": 701,
+        "kept_t3_s3_triples": 701,
+        "lex_prefix_compatibility_ok": true
+      },
+      "unsat_vars": 985,
+      "unsat_clauses": 10304,
+      "pure_rup_lrat": {
+        "engine": "cpp17_strict_pure_rup_kernel",
+        "verified": true,
+        "rat_steps": 0,
+        "add_steps": 220630,
+        "del_steps": 118367,
+        "total_hints": 30422561,
+        "empty_clause_id": 230934,
+        "cnf_bytes": 162359,
+        "cnf_sha256": "576f4443d6e40e55a27e8015fa0e3fc481b6efccab508ed9bc820508ab7f4d35",
+        "lrat_bytes": 163880319,
+        "lrat_sha256": "bbe2642cbaceb7cf53889af6de1c9357f687d0732fdf794cdd07e112f8e679d3"
+      },
+      "optimal_T9_witnesses": [
+        {
+          "seeds": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "burned": 32,
+          "burned_at_T_minus_1": 26,
+          "trace_counts": [
+            1,
+            2,
+            5,
+            8,
+            12,
+            15,
+            20,
+            26,
+            32
+          ],
+          "trace_semi_perims": [
+            2,
+            4,
+            6,
+            8,
+            9,
+            11,
+            12,
+            13,
+            12
+          ]
+        },
+        {
+          "seeds": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "burned": 32,
+          "burned_at_T_minus_1": 25,
+          "trace_counts": [
+            1,
+            2,
+            5,
+            7,
+            10,
+            14,
+            19,
+            25,
+            32
+          ],
+          "trace_semi_perims": [
+            2,
+            4,
+            6,
+            7,
+            9,
+            11,
+            12,
+            13,
+            12
+          ]
+        }
+      ]
+    }
+  },
+  "part_b_p8xp8_closure": {
+    "grid": "P_8xP_8",
+    "resolved_decision_11_vs_12": 12,
+    "exact_b2": 12,
+    "orbit_summary": {
+      "vertices": 64,
+      "aut_order": 8,
+      "ordered_distinct_pairs": 4032,
+      "can_pairs_total": 278,
+      "overlap_can_pairs": 28,
+      "disjoint_can_pairs": 250,
+      "all_can_triples": 5278,
+      "disjoint_can_triples": 3859,
+      "kept_t3_s3_triples": 3859,
+      "lex_prefix_compatibility_ok": true
+    },
+    "t10_unsat_layers": [
+      28,
+      1102,
+      36586,
+      8832,
+      0
+    ],
+    "t11_unsat_layers_lex_min": [
+      28,
+      1102,
+      36586,
+      891780,
+      9321640,
+      3171021,
+      41412,
+      107
+    ],
+    "t11_unsat_layers_lex_max": [
+      28,
+      1102,
+      36586,
+      891780,
+      9321640,
+      3171021,
+      41412,
+      107
+    ],
+    "t11_frontier_107_verification": {
+      "frontier_count": 107,
+      "d4_lex_min_canonical_verified": true,
+      "bitboard_2step_completions": 0,
+      "cpsat_status": "INFEASIBLE",
+      "pysat_cadical195_unsat": true,
+      "pure_rup_lrat": {
+        "engine": "pure_python_lrat_kernel",
+        "verified": true,
+        "rat_steps": 0,
+        "add_steps": 16,
+        "del_steps": 16,
+        "total_hints": 776,
+        "empty_clause_id": 6059,
+        "cnf_bytes": 79891,
+        "cnf_sha256": "a3ae4a400a3d3efe0dfde74ef9aa637d2602b3e16c018c71be7f9a09b50b1539",
+        "lrat_bytes": 31820,
+        "lrat_sha256": "6eb840b03263897dfcb0d22fda81618c596bb81e36ff54d987ea09d5e77259cc"
+      }
+    },
+    "optimal_T12_witnesses": [
+      {
+        "seeds": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            7
+          ]
+        ],
+        "d1_s1_s2": 2,
+        "burned": 64,
+        "burned_at_T_minus_1": 55,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          16,
+          22,
+          30,
+          38,
+          45,
+          55,
+          64
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          15,
+          17,
+          18,
+          18,
+          16
+        ]
+      },
+      {
+        "seeds": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            7,
+            0
+          ]
+        ],
+        "d1_s1_s2": 2,
+        "burned": 64,
+        "burned_at_T_minus_1": 55,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          16,
+          23,
+          30,
+          37,
+          45,
+          55,
+          64
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          15,
+          16,
+          18,
+          20,
+          16
+        ]
+      }
+    ],
+    "square_diagonal_n1_to_8": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "square_diagonal_records": {
+      "P_1xP_1": {
+        "exact_b2": 1,
+        "burned": 1,
+        "total": 1,
+        "trace_counts": [
+          1
+        ],
+        "trace_semi_perims": [
+          2
+        ]
+      },
+      "P_2xP_2": {
+        "exact_b2": 3,
+        "burned": 4,
+        "total": 4,
+        "trace_counts": [
+          1,
+          2,
+          4
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          4
+        ]
+      },
+      "P_3xP_3": {
+        "exact_b2": 5,
+        "burned": 9,
+        "total": 9,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          7,
+          9
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          6,
+          6
+        ]
+      },
+      "P_4xP_4": {
+        "exact_b2": 6,
+        "burned": 16,
+        "total": 16,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          16
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          8
+        ]
+      },
+      "P_5xP_5": {
+        "exact_b2": 8,
+        "burned": 25,
+        "total": 25,
+        "trace_counts": [
+          1,
+          2,
+          3,
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          12,
+          10
+        ]
+      },
+      "P_6xP_6": {
+        "exact_b2": 9,
+        "burned": 36,
+        "total": 36,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          16,
+          22,
+          29,
+          36
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          15,
+          12
+        ]
+      },
+      "P_7xP_7": {
+        "exact_b2": 10,
+        "burned": 49,
+        "total": 49,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          13,
+          17,
+          23,
+          31,
+          41,
+          49
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          14,
+          16,
+          14
+        ]
+      },
+      "P_8xP_8": {
+        "exact_b2": 12,
+        "burned": 64,
+        "total": 64,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          8,
+          12,
+          16,
+          22,
+          30,
+          38,
+          45,
+          55,
+          64
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          13,
+          15,
+          17,
+          18,
+          18,
+          16
+        ]
+      }
+    }
+  },
+  "coi0_dual_referee_audit": {
+    "auditor_account": "fsporkulubu9@gmail.com",
+    "upstream_blg_id": "BLG-FD9E1D97",
+    "upstream_blg_producer": "deepseek/deepseek-v4.1-flash",
+    "coi0_vs_blg_fd9e1d97": true,
+    "upstream_flex_parent": "SAAT-keremp309-202612071520",
+    "upstream_flex_producer": "keremp309@gmail.com",
+    "coi0_vs_flex_parent": true,
+    "p8x8_dual_bitboard_engines": [
+      "D4_row_major_lex_min_uint64",
+      "D4_row_major_lex_max_uint64"
+    ],
+    "p8x8_t11_layers_parity": true,
+    "p8x8_t11_frontier107_orbit_bijection": true,
+    "p8x8_frontier_independent_solvers": [
+      "kissat_4.0.2_plain_lrat",
+      "cadical195",
+      "ortools_cpsat",
+      "python_lrat_rup_kernel"
+    ],
+    "oeis_diagonal_candidate_terms": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+    ],
+    "p8x8_producer_account": "fsporkulubu9@gmail.com",
+    "self_coi_oeis_promotion_blocked": true,
+    "external_oeis_required_referees": [
+      "Carbon (COI=0 != fsporkulubu9@gmail.com)",
+      "Neon (COI=0 != fsporkulubu9@gmail.com)"
+    ]
+  },
+  "all_verified": true,
+  "file_hygiene_audit": {
+    "tools/grid_b2_p3x10_p4x8_p8x8_lrat_closer.py": {
+      "bytes": 53703,
+      "sha256": "73ecf505ee13acc0c8c30f334e26dfa5c60f9a4305b9f8825f4d54e2fa53b4b2",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "tests/test_grid_b2_p3x10_p4x8_p8x8_lrat_closer.py": {
+      "bytes": 8791,
+      "sha256": "56edd2085f1116f53e74aecb82c1e1e122e4b21ff19dc8a50ea044e241395d21",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "data/grid_b2_p8x8_t11_frontier_107.json": {
+      "bytes": 2691,
+      "sha256": "52e3574f4ae7e77e388f96debb1fbf026c307dd09ba4b653c2437110638a35a4",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "data/grid_b2_p3x10_p4x8_p8x8_lrat_certificates.json": {
+      "bytes": 15093,
+      "sha256": "12e751fd06bcabda38c016381cd384a93e90ea29f6923e3fa32c5ef1cf58c2f8",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    }
+  },
+  "elapsed_s": 188.373
+}
