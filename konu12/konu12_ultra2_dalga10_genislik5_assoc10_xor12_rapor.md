@@ -59,3 +59,55 @@ Cift-ortu uzerindeki 2-sutunluk bagisik bariyer ve `Z_{2m}` donme yorungeleriyle
   - **`m(9) = 390`**: `[6, 21, 26, 110, 146, 170, 182, 356, 390]` (`36/36` ikili carpim `+ 1` asal; `m(1..9)` yerel + canli OEIS'te `0` eslesme).
 - **Mod-6 Plato Filtresi Kaniti (`diophantine_odd_odd_even_gt_two`, `diophantine_clique_at_most_one_odd`, `diophantine_mod3_cross_divisible_by_3`, `diophantine_1mod6_neighbor_filter`)**: `n == 1 (mod 6)` (`n >= 7`, ornegin `n = 7, 19, 31` sifir-artisli platolari) icin tum komsularin `{0, 4} (mod 6)` siniflarina hapsoldugu Pure-Init Lean 4'te kanitlanmistir.
 - **Karar**: `TAM_DOGRULAMA_VE_UZATIM` (canli OEIS kontrolu + `m(8)=170, m(9)=390` + Lean 4 kanitlari tamamlandi).
+
+## 3. Dogrulama Kanitlari (--trust=0, 0 sorryAx, Unittest exit_code=0 ve Tam SHA-256 Degerleri)
+
+### 3.1 Pure-Init Lean 4.36.0 `--trust=0 -DwarningAsError=true` ve `#print axioms` Ciktisi
+Komut: `lean -j 4 --trust=0 -DwarningAsError=true formal/Konu12Width5EvenAndAudits.lean` -> **`exit_code = 0`**, `stderr = ""`, **`0 sorryAx`**, **`0 decide`**, **`0 Classical.choice`**:
+
+```text
+'Konu12Dalga10.even_path_no_adj_false_lower_bound' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.open_hemisphere_hitboth_forces_odd_latitudes_empty' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.mob_w5_even_ge_thirteen' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.mob_w5_even_fourth_order_recurrence' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.mob_w5_ogf_matches_closed_form' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.kv_w6_even_doubling_identity' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.ke_w5_prehelical_fourth_order_recurrence' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.helical_winding_threshold_criterion' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.closed_regular_all_ones_kernel' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.open_regular_all_ones_kernel' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.alternating_rank_even_nullity_parity' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.sutner_kernel_even_weight_obstruction' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.even_order_lightsout_rank_parity_dichotomy' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.xor_cancel_right' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.complement_bijection_2k_minus_1' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.testBit_two_pow_sub_five_bit2_false' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.transvection_involutive_and_xor_intertwining' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.four_point_affine_plane_obstruction_r4' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.diophantine_odd_odd_even_gt_two' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.diophantine_clique_at_most_one_odd' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.diophantine_mod3_cross_divisible_by_3' depends on axioms: [propext, Quot.sound]
+'Konu12Dalga10.diophantine_1mod6_neighbor_filter' depends on axioms: [propext, Quot.sound]
+LEAN_TRUST0_EXIT_CODE=0
+```
+
+### 3.2 Birim Testleri (`python3 -O -W error`) Ciktisi
+Komut: `python3 -O -W error -m unittest discover -s tests -p 'test_konu12_ultra2_width5_even_assoc_xor_dioph_suite.py' -v` -> **`exit_code = 0`**:
+
+```text
+test_artifact_hygiene_and_cumulative_200_lean_theorems ... ok
+test_audit1_associahedron_gf2_parity_and_even_lightsout ... ok
+test_audit2_adjacent_xor_and_transvection_bijection ... ok
+test_audit3_prime_diophantine_cliques_m1_to_9 ... ok
+test_ke_even_w5_prehelical_exact_and_n14_phase_transition ... ok
+test_mob_and_kv_even_w5_closed_forms_and_ogf ... ok
+
+Ran 6 tests in 1.780s
+OK
+UNITTEST_EXIT_CODE=0
+```
+
+### 3.3 Teslim Dosyalarinin Tam 64-Haneli SHA-256 Degerleri
+- `formal/Konu12Width5EvenAndAudits.lean`: `ba4821f40b765cf8be144d40e5fc608bf25e6f3d9cf9eb6df124240209d68edc`
+- `tools/konu12_ultra2_width5_even_assoc_xor_dioph_suite.py`: `63aa3dcf4290f3e8853643b05c2dc067852cd12d2e98db7935c22349da660049`
+- `tests/test_konu12_ultra2_width5_even_assoc_xor_dioph_suite.py`: `145c1dec86555fa6545c88d988a26e1f40ef0f8a6a0a1b25a9289821fd95650e`
