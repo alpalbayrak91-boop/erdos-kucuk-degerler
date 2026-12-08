@@ -1,0 +1,612 @@
+{
+  "schema": "alplab.konu4.b2_gp_p5_p11_coi0_referee.v1",
+  "date_utc": "2026-12-08",
+  "account_id": "fsporkulubu9@gmail.com",
+  "task_ids": [
+    "KONU-4-OZEL-DIREKTIF-2",
+    "FLEX-202612081635-58B3BC"
+  ],
+  "cost": "0.0000 USD",
+  "verify_heavy_lrat": true,
+  "elapsed_s": 248.155,
+  "referee_hygiene": {
+    "path": "/home/alp/workspace/agent-hub/projects/tools/b2_gp_p5_p11_coi0_referee_20261208.py",
+    "bytes": 69979,
+    "sha256": "8cd6b97252c86fcca9b3cc9fe0f8c5d5b57cbc317a82fccb7825b4f988c356f2",
+    "chr36_count": 0,
+    "ast_assert_count": 0
+  },
+  "cpp_rup_kernel_sha256": "d774d9913a76fad914222a263f91eecd7b12bfeb7629e2d227e654cd8d660a27",
+  "objective_A1_gp_n2": {
+    "gp_n2_seq_n5_to_24": [
+      5,
+      5,
+      6,
+      6,
+      7,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      11,
+      11,
+      12,
+      12,
+      13,
+      13,
+      14,
+      14,
+      15
+    ],
+    "closed_form_verified_range": "n=5..100 (96/96 dual-engine + potential drop PASS)",
+    "gp14_lean_witness_trace": [
+      1,
+      2,
+      4,
+      7,
+      8,
+      9,
+      13,
+      16,
+      21,
+      28
+    ],
+    "gp15_lean_witness_trace": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "oeis_a111684_split_at_n23": {
+      "b2_gp23_2": 14,
+      "a111684_25": 15,
+      "oeis_2026_01_hits": 0
+    },
+    "saat19_json_sha256": "780e0b093cbd5dcecf403146e0b4cba30e1ae509d8bfa383b4691d8353b3b514",
+    "saat19_43_lrat_verified": 43,
+    "saat19_43_total_rup_steps": 633151,
+    "saat19_python_dual_checked": 4,
+    "d12_276_pair_orbits_covered": true,
+    "heavy_gp14_gp15_t9_lrat": {
+      "GP(14,2)_T9": {
+        "cnf_sha256": "46b2831b2db43c62f510104c264f434dde427b020a61a0623dcd5a710defbe97",
+        "expected_lrat_sha256": "c6d5400973a39b35f053d39eaaf49079ce26dbc64a409478a161bdb217ac1c08",
+        "reconstructed_cnf_exact_match": true,
+        "lrat_verified": true,
+        "rup_steps": 745480,
+        "del_steps": 426855,
+        "rat_steps": 0
+      },
+      "GP(15,2)_T9": {
+        "cnf_sha256": "1945b447629a7c917dab92bd2f89ca183e0eb92f538aa707e7c073deda325d1f",
+        "expected_lrat_sha256": "666dc8340a0baca36d00c3d5641069c9174bc3c2c0abab311cb1e3981a225c91",
+        "reconstructed_cnf_exact_match": true,
+        "lrat_verified": true,
+        "rup_steps": 572697,
+        "del_steps": 326628,
+        "rat_steps": 0
+      }
+    },
+    "lean_files_audit": {
+      "formal/GPn2BootstrapExactBand.lean": {
+        "bytes": 2729,
+        "sha256": "31ef124d4c062b78f7760deff980fc8f188d27198a24d74e99b88122c666a42f",
+        "chr36": 0,
+        "zero_sorry": true,
+        "zero_native_decide": true,
+        "uses_kernel_decide": false
+      },
+      "formal/B2GP14x2Exact10Witness.lean": {
+        "bytes": 4204,
+        "sha256": "b367459ead657463b7ce4869a0134ffd4f65fa514459add7d82c3f867566d1e2",
+        "chr36": 0,
+        "zero_sorry": true,
+        "zero_native_decide": true,
+        "uses_kernel_decide": true
+      },
+      "formal/B2GP15Exact10Witness.lean": {
+        "bytes": 8500,
+        "sha256": "16e67cd168fe854db8a0a5ce3eada6b9f386fa12dc468c14d89357a9f6722226",
+        "chr36": 0,
+        "zero_sorry": true,
+        "zero_native_decide": true,
+        "uses_kernel_decide": false
+      },
+      "formal/CubicGirth5B2LowerBound.lean": {
+        "bytes": 49600,
+        "sha256": "43778560543db6de1347988c7a4ef012e372f7b442ac77185cedbc51e3c4defc",
+        "chr36": 0,
+        "zero_sorry": true,
+        "zero_native_decide": true,
+        "uses_kernel_decide": false
+      }
+    },
+    "lean_scope_note": "GPn2BootstrapExactBand.lean proves odd-n exactness and even-n m+2 lower bound from C4-free 4T>=2n+8; CubicGirth5B2LowerBound.lean upgrades girth>=5 (all n>=9) to 4T>=2n+10 => T>=floor(n/2)+3."
+  },
+  "objective_A2_p5_grid": {
+    "report_json_sha256": "6c38e116f022e617b975cae5ad81ca6ca0bcf032b96bffe96587792b83a376a6",
+    "row_P5_x_P1_to_16": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      9,
+      10,
+      10,
+      11,
+      11,
+      12,
+      12,
+      13,
+      13,
+      14
+    ],
+    "certificates_verified": 21,
+    "python_dual_rup_verified": 5,
+    "total_rup_add_steps": 245859,
+    "total_rup_hints": 24571917,
+    "total_rat_steps": 0,
+    "p7x9_frontier443_2step_completions": 0,
+    "oeis_a248355_split_at_n16": {
+      "b2_p5x16": 14,
+      "a248355_16": 13,
+      "oeis_2026_01_hits": 0
+    }
+  },
+  "objective_B_harvest": {
+    "C_3xC_13": {
+      "status": "EXACT_CLOSED",
+      "exact_b2": 9,
+      "t8_cnf_sha256": "ab9bdd1064a61a838227d49f0818103c5620f9943994919bb10c8c100c6087ef",
+      "t8_lrat_sha256": "bd0704cd1c8bc81d63d081ed124b3d1793a7844f6460a891871ed26c6dc7c861",
+      "t8_rup_steps": 50228,
+      "t8_del_steps": 28781,
+      "t8_rat_steps": 0,
+      "t9_sat_out_sha256": "47620da805d083e0ff996af8d0cf0b649f774c25c2b654a9a380f1dc76a0abfb",
+      "t9_witness": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "t9_trace": [
+        1,
+        2,
+        4,
+        7,
+        12,
+        18,
+        24,
+        31,
+        39
+      ],
+      "lean_witness_sha256": "bc2dcab9064b4a5afbcd0781030d7b075584adbbab5a4e79a34867db31416ff5"
+    },
+    "P_8xP_10": {
+      "status": "PROVED_BAND_12_13_T12_SOLVER_RUNNING",
+      "proved_band": [
+        12,
+        13
+      ],
+      "lower_bound_proof": "Retraction to P_7xP_10 (T=11 Pure-RUP LRAT 32,506 RUP) and P_8xP_9=12",
+      "t13_distinct_witness": [
+        [
+          5,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "t13_trace": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        16,
+        22,
+        30,
+        39,
+        50,
+        62,
+        72,
+        80
+      ],
+      "t12_bitboard_ceiling": "76/80 (K_loss=6, 3.81M LNS evals)"
+    },
+    "P_9xP_10": {
+      "status": "PROVED_BAND_13_14_T13_SOLVER_RUNNING",
+      "proved_band": [
+        13,
+        14
+      ],
+      "lower_bound_proof": "Retraction to P_9xP_9 (T=12 Pure-RUP LRAT 132384 RUP, RAT=0)",
+      "p9x9_t12_cnf_gz_sha256": "2fde0f911df099fb11813dd4d02cf60eefe4f3f3bfd7bed39ef61711f75a94a2",
+      "p9x9_t12_lrat_gz_sha256": "46a1f01d0c9ad25f211c2c88bd8ed5fa76250eba1b349b0cd192e0f8d815afa5",
+      "t14_distinct_witness": [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          0
+        ]
+      ],
+      "t14_trace": [
+        1,
+        2,
+        4,
+        6,
+        9,
+        16,
+        23,
+        28,
+        35,
+        44,
+        56,
+        68,
+        83,
+        90
+      ],
+      "t13_bitboard_ceiling": "88/90 (K_loss=7, 3.95M T-2 LNS + 728k T-3 exact-completion evals)"
+    },
+    "P_11xP_11": {
+      "status": "PROVED_BAND_15_16_T15_SOLVERS_RUNNING",
+      "proved_band": [
+        15,
+        16
+      ],
+      "t14_lower_bound": {
+        "cnf_gz_sha256": "bbc4c29923a20895f27f3ea313ab18655ff8f1a55d92fe0a83908bfd5a289da4",
+        "lrat_gz_bytes": 450675235,
+        "lrat_gz_sha256": "997bba57a8a23b62ece2f5d3b7d05fe6402e3d253a38ed568566295f38e0ae04",
+        "rup_verified": {
+          "verified": true,
+          "vars": 43399,
+          "clauses": 135913,
+          "fnv1a64": "65396043a2cca5c0",
+          "rat_steps": 0,
+          "add_steps": 174998,
+          "del_steps": 91545,
+          "total_hints": 171076485,
+          "empty_clause_id": 561037
+        }
+      },
+      "t16_distinct_witness": [
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          0
+        ]
+      ],
+      "t16_trace": [
+        1,
+        2,
+        3,
+        6,
+        9,
+        14,
+        19,
+        28,
+        37,
+        47,
+        60,
+        75,
+        89,
+        103,
+        116,
+        121
+      ],
+      "t15_empirical_search": {
+        "cp_sat_8workers_184s": "UNKNOWN",
+        "t2_lns_4_44M_evals": "119/121",
+        "t3_exact_completion_1_54M_evals": "119/121",
+        "best_119_trace": [
+          1,
+          2,
+          5,
+          6,
+          9,
+          14,
+          18,
+          24,
+          33,
+          45,
+          57,
+          72,
+          89,
+          106,
+          119
+        ],
+        "oeis_a080036_n11_prediction": 15
+      }
+    },
+    "live_host_processes": {
+      "tmp_p8x10_t12": {
+        "cnf_sha256": "f635d6e7cb489ec0396bc533d56bfd3a65a785a64f5146afa4cead63eb0b011b",
+        "drat_bytes": 517591040,
+        "out_bytes": 0,
+        "processes": [
+          {
+            "pid": 2205233,
+            "pcpu": 4.5,
+            "nice": 19,
+            "elapsed": "09:44:24",
+            "cmd": "cadical -q /tmp/b2_20261208/p8x10_t12.cnf /tmp/b2_20261208/p8x10_t12.drat"
+          }
+        ]
+      },
+      "tmp_p9x10_t13": {
+        "cnf_sha256": "70f870181d9ceb0c83f4847e0abbbe69e36b7c7d2d896292e06e82b58c9d5f47",
+        "drat_bytes": 385622016,
+        "out_bytes": 0,
+        "processes": [
+          {
+            "pid": 2205258,
+            "pcpu": 4.5,
+            "nice": 19,
+            "elapsed": "09:44:24",
+            "cmd": "cadical -q /tmp/b2_20261208/p9x10_t13.cnf /tmp/b2_20261208/p9x10_t13.drat"
+          }
+        ]
+      },
+      "tmp_p11x11_t15": {
+        "cnf_sha256": "7781d5b0ec8c1128ba2a16ac93d10485511346fdd4d422a921cbbaec3d6262c4",
+        "drat_bytes": 241451008,
+        "out_bytes": 0,
+        "processes": [
+          {
+            "pid": 2205259,
+            "pcpu": 4.5,
+            "nice": 19,
+            "elapsed": "09:44:24",
+            "cmd": "cadical -q /tmp/b2_20261208/p11x11_t15.cnf /tmp/b2_20261208/p11x11_t15.drat"
+          }
+        ]
+      },
+      "shm_p11x11_t15": {
+        "cnf_sha256": "2bbfced1c889449e022e3dde28712ea4609d4ce54e2f8ea7f60546c1c0d6d602",
+        "kissat_log": {
+          "present": true,
+          "bytes": 45882,
+          "sha256": "db03da108d8aa456830ecf2043491e9daa0f41330cbb696a0b676fd8e3984a25",
+          "finished": false,
+          "exit_markers": [],
+          "tail_progress": [
+            "c W 1272.41 89 51 35 122 3261 2 898771 64094 3.2 72 22 2 9 63% 20042 88305 10371 18%",
+            "c - 1278.60 89 50 35 123 3265 2 904725 59788 3.2 70 22 2 9 62% 20042 88305 10371 18%",
+            "c - 1292.35 89 49 35 124 3272 2 915816 58494 3.3 70 21 2 9 61% 20042 88305 10371 18%",
+            "c - 1312.47 91 49 35 125 3273 2 926951 56423 3.6 76 21 2 8 62% 20042 88305 10371 18%",
+            "c - 1327.48 91 49 35 126 3280 2 938131 55623 3.6 76 21 2 8 62% 20042 88305 10371 18%"
+          ]
+        },
+        "cadical_log": {
+          "present": true,
+          "bytes": 23515,
+          "sha256": "f1d5eafa7352fca83f8f0d9eca64d04d26248edfce1560b958f4048e852c6d79",
+          "finished": false,
+          "exit_markers": [],
+          "tail_progress": [
+            "c - 1369.80 112 89 119 510 2153898 117313 70% 50 96130 18629 32%",
+            "c   seconds     reductions       redundant    irredundant",
+            "c            MB      restarts            trail       variables",
+            "c             level       conflicts          glue         remaining",
+            "c p 1389.35 112 97 119 510 2175037 136526 70% 55 96130 18629 32%"
+          ]
+        },
+        "processes": [
+          {
+            "pid": 2389478,
+            "pcpu": 4.6,
+            "nice": 19,
+            "elapsed": "08:01:29",
+            "cmd": "kissat --sat /dev/shm/p11x11_t15.cnf"
+          },
+          {
+            "pid": 2389766,
+            "pcpu": 4.8,
+            "nice": 19,
+            "elapsed": "08:01:19",
+            "cmd": "cadical --sat /dev/shm/p11x11_t15.cnf"
+          }
+        ]
+      }
+    }
+  }
+}
