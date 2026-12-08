@@ -1,0 +1,386 @@
+{
+  "date_utc": "2026-12-08",
+  "scope": "KONU-4-ONCU-ARGE-VITRIN ozel_direktif (4)",
+  "problem": "Erdos Problem #609 (K_17 {C_3, C_5, C_7}-Free 4-Coloring, 12 Delta_max in {5, 6} Profiles)",
+  "cost_usd": "0.0000 USD",
+  "lean_sandbox_job_id": "erdos609-k17-delta56-max36-20261208",
+  "external_urls": [
+    "https://www.erdosproblems.com/609",
+    "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/609.lean",
+    "https://arxiv.org/abs/2412.07708",
+    "https://doi.org/10.1017/S0305004125101801"
+  ],
+  "master_k17_profile_counts": {
+    "total_canonical_profiles": 64,
+    "prior_closed_delta_ge_7": 51,
+    "prior_closed_delta_eq_4_symbolic_and_lrat": 1,
+    "target_delta56_profiles": 12,
+    "closed_delta56_pure_rup_lrat": 7,
+    "total_closed_k17_profiles": 59,
+    "remaining_open_delta56_profiles": 5
+  },
+  "sharp_delta5_max36_lemma": {
+    "name": "lemma_n17_alpha8_delta5_max36",
+    "nvars": 5041,
+    "nclauses": 32588,
+    "rup_steps": 20999,
+    "del_steps": 11483,
+    "rat_steps": 0,
+    "verified_cpp_fast_lrat_check2": true,
+    "auxiliary_n16_verified_pure_python_rup_steps": 6040,
+    "cnf_sha256": "2890aee6878ecee37f440d01670be7616d17b49d30f38f6ea99051160f7ceffd",
+    "lrat_sha256": "b7366b975567ceb4fecc2ed450a79fec087ec39f062f7aa51609961ed624730e",
+    "forced_4color_edge_band_delta5": [
+      28,
+      36
+    ],
+    "sharp_36edge_witness": {
+      "vertices": 17,
+      "edges": 36,
+      "min_degree": 2,
+      "max_degree": 5,
+      "odd_girth": 9,
+      "alpha": 8
+    }
+  },
+  "closed_7_delta56_profiles": [
+    [
+      6,
+      6,
+      4,
+      0
+    ],
+    [
+      6,
+      6,
+      3,
+      1
+    ],
+    [
+      6,
+      6,
+      2,
+      2
+    ],
+    [
+      6,
+      5,
+      5,
+      0
+    ],
+    [
+      6,
+      5,
+      4,
+      1
+    ],
+    [
+      6,
+      4,
+      4,
+      2
+    ],
+    [
+      5,
+      5,
+      5,
+      1
+    ]
+  ],
+  "open_5_delta56_profiles": [
+    [
+      6,
+      5,
+      3,
+      2
+    ],
+    [
+      6,
+      4,
+      3,
+      3
+    ],
+    [
+      5,
+      5,
+      4,
+      2
+    ],
+    [
+      5,
+      5,
+      3,
+      3
+    ],
+    [
+      5,
+      4,
+      4,
+      3
+    ]
+  ],
+  "delta56_12_records": [
+    {
+      "profile": [
+        6,
+        6,
+        4,
+        0
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 6009,
+      "nclauses": 55778,
+      "rup_steps": 17575,
+      "del_steps": 9630,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2+cadical_rc20",
+      "cnf_sha256": "e3cfa7cfd041d72c6beb6f260a7c0332fbb6589e4234852287ed096d33e2ee04",
+      "lrat_sha256": "5c9c449a6125098ff6d47cbe64728814c08df4269f15b4a2ad158e16b6ec240c",
+      "lrat_bytes": 4433074,
+      "verify_elapsed_s": 6.567
+    },
+    {
+      "profile": [
+        6,
+        6,
+        3,
+        1
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 11423,
+      "nclauses": 67236,
+      "rup_steps": 377169,
+      "del_steps": 187240,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2_verified_receipt",
+      "cnf_sha256": "f75e80ff44b495e02a7813b52d5079bb8ec54c415795b7da9914b3ab40c5cc74",
+      "lrat_sha256": "3680f67607a188bf9fb35811fb6a5a7cf6da02f6b2b04daacf08bf2e891d2a78",
+      "lrat_bytes": 125864386,
+      "verify_elapsed_s": 0.0
+    },
+    {
+      "profile": [
+        6,
+        6,
+        2,
+        2
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 11695,
+      "nclauses": 68031,
+      "rup_steps": 736950,
+      "del_steps": 363975,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2_verified_receipt",
+      "cnf_sha256": "96a8003c60b86b551508f0aae802ba492944a4f28229454a65808eb9ad091628",
+      "lrat_sha256": "387b12ead8623007a1061ff9eea6fb1d75f995532b5f76ced5b74093cb561ed3",
+      "lrat_bytes": 252649607,
+      "verify_elapsed_s": 0.0
+    },
+    {
+      "profile": [
+        6,
+        5,
+        5,
+        0
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 6013,
+      "nclauses": 55786,
+      "rup_steps": 17324,
+      "del_steps": 9348,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2",
+      "cnf_sha256": "8ccedfaca813f6502e1919d221034ac25e6de36690981aa2265e4ef997aeb88a",
+      "lrat_sha256": "fca2d5a718407291e02c4c0440c00d2ec02c4fcfc8d8268c065cdd3ec406de5d",
+      "lrat_bytes": 4354723,
+      "verify_elapsed_s": 0.651
+    },
+    {
+      "profile": [
+        6,
+        5,
+        4,
+        1
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 11431,
+      "nclauses": 67252,
+      "rup_steps": 1141902,
+      "del_steps": 564511,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2_verified_receipt",
+      "cnf_sha256": "8615c7f1a729a8ff9670c4a2a72b7e999ed60801821d3488d50003cbf59a4802",
+      "lrat_sha256": "e4cd01086acfb39d2afa1e5c8b3f340ff68be822698e2a0ef2b85a11a640b171",
+      "lrat_bytes": 391783974,
+      "verify_elapsed_s": 0.0
+    },
+    {
+      "profile": [
+        6,
+        5,
+        3,
+        2
+      ],
+      "delta_max": 6,
+      "status": "OPEN_FRONTIER",
+      "nvars": 11448,
+      "nclauses": 67277,
+      "cnf_sha256": "ea02acf3928aecd764ef0078530dcf752b1d21b7be2a60f7b8725906ee12ab7e",
+      "tightened_global_degree_range": [
+        1,
+        6
+      ],
+      "tightened_single_color_edge_band": [
+        13,
+        41
+      ]
+    },
+    {
+      "profile": [
+        6,
+        4,
+        4,
+        2
+      ],
+      "delta_max": 6,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 11711,
+      "nclauses": 68063,
+      "rup_steps": 1053975,
+      "del_steps": 515460,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2_verified_receipt",
+      "cnf_sha256": "136561c82f81cde3c86dae0eb44d27ddd3beda8239b8271d880fbf9b92ea65b1",
+      "lrat_sha256": "b4407da3db92c311297b277ed5760d368142408999e9c0f374844f7895e0d147",
+      "lrat_bytes": 357708906,
+      "verify_elapsed_s": 0.0
+    },
+    {
+      "profile": [
+        6,
+        4,
+        3,
+        3
+      ],
+      "delta_max": 6,
+      "status": "OPEN_FRONTIER",
+      "nvars": 11715,
+      "nclauses": 68071,
+      "cnf_sha256": "469da776f0eeda3239e33c2214ee7a6d0dc093552323b37c7ef0aba79ee502ab",
+      "tightened_global_degree_range": [
+        1,
+        6
+      ],
+      "tightened_single_color_edge_band": [
+        13,
+        41
+      ]
+    },
+    {
+      "profile": [
+        5,
+        5,
+        5,
+        1
+      ],
+      "delta_max": 5,
+      "status": "CLOSED_UNSAT_PURE_RUP_LRAT",
+      "nvars": 11417,
+      "nclauses": 67822,
+      "rup_steps": 1235287,
+      "del_steps": 615343,
+      "rat_steps": 0,
+      "verified_cpp": true,
+      "independent_verifiers": "fast_lrat_check2_verified_receipt",
+      "cnf_sha256": "a3ef67df54c402f3954e9f36a41a6c6cc3fcf16c18bcc2402a3736abd21cc0e4",
+      "lrat_sha256": "d2e0a535772f0bfffee7c46f8493a9b9579fbe319f5a66592a81347f657b5f22",
+      "lrat_bytes": 504971175,
+      "verify_elapsed_s": 0.0
+    },
+    {
+      "profile": [
+        5,
+        5,
+        4,
+        2
+      ],
+      "delta_max": 5,
+      "status": "OPEN_FRONTIER",
+      "nvars": 11178,
+      "nclauses": 67072,
+      "cnf_sha256": "b7af4851a87db494e9dd1428062946e36455223b8a23062c4fb98ea30e31063a",
+      "tightened_global_degree_range": [
+        2,
+        5
+      ],
+      "tightened_single_color_edge_band": [
+        28,
+        36
+      ]
+    },
+    {
+      "profile": [
+        5,
+        5,
+        3,
+        3
+      ],
+      "delta_max": 5,
+      "status": "OPEN_FRONTIER",
+      "nvars": 11443,
+      "nclauses": 67864,
+      "cnf_sha256": "2ef7dfd05c034e8c1f24ac381eda8780c3430388379c30a0e89d2805e21bdd29",
+      "tightened_global_degree_range": [
+        2,
+        5
+      ],
+      "tightened_single_color_edge_band": [
+        28,
+        36
+      ]
+    },
+    {
+      "profile": [
+        5,
+        4,
+        4,
+        3
+      ],
+      "delta_max": 5,
+      "status": "OPEN_FRONTIER",
+      "nvars": 11447,
+      "nclauses": 67872,
+      "cnf_sha256": "90b5d14f3a576551934ce85a709e1c6023f8a2ac4d9c6a138fadc457a149d1bd",
+      "tightened_global_degree_range": [
+        2,
+        5
+      ],
+      "tightened_single_color_edge_band": [
+        28,
+        36
+      ]
+    }
+  ],
+  "lean_soundness_module": {
+    "path": "formal/Erdos609K17Delta56FrontierAndMax36Soundness.lean",
+    "sha256": "edf891b5a5265b4f2fc0f96d2519c4243640b1e09173afcb16d53e4e14c5f031"
+  },
+  "total_elapsed_s": 8.539,
+  "chr36_audit": {
+    "erdos609_k17_delta56_frontier_verifier.py": 0,
+    "Erdos609K17Delta56FrontierAndMax36Soundness.lean": 0,
+    "delta56_12profiles_manifest_20261208.json": 0
+  }
+}

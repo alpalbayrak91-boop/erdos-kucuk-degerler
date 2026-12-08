@@ -1,0 +1,556 @@
+{
+  "schema_version": "alplab.konu4.b2_p9x9_t12_unsat_exact13.v1",
+  "date_utc": "2026-12-08",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "directive": "Ozel Direktif (3): b_2(P_9 x P_9) = 13 Exact Lower & Upper Bound Closure (T=12 UNSAT Pure-RUP LRAT)",
+  "parent_bulgu_id": "BLG-FD9E1D97",
+  "external_references": [
+    "https://arxiv.org/abs/2411.02050",
+    "https://doi.org/10.61091/ars161-16",
+    "https://oeis.org/A080036"
+  ],
+  "cost": "0.0000 USD",
+  "small_grid_calibration_and_blg_fd9e1d97": {
+    "n1_to_4_unrestricted_eq_4cut_eq_cpsat": {
+      "P_1xP_1": {
+        "exact_b2": 1,
+        "unrestricted_eq_4cut_eq_cpsat": true
+      },
+      "P_2xP_2": {
+        "exact_b2": 3,
+        "unrestricted_eq_4cut_eq_cpsat": true
+      },
+      "P_3xP_3": {
+        "exact_b2": 5,
+        "unrestricted_eq_4cut_eq_cpsat": true
+      },
+      "P_4xP_4": {
+        "exact_b2": 6,
+        "unrestricted_eq_4cut_eq_cpsat": true
+      }
+    },
+    "p5xp5_t7_live_kissat_plain_drat_lrat": {
+      "grid": "P_5xP_5",
+      "unsat_horizon": 7,
+      "vars": 2608,
+      "clauses": 8094,
+      "clauses_fnv1a64": "61a46ecacdfec176",
+      "kissat_plain_no_binary_unsat": true,
+      "drat_trim_U_L_verified": true,
+      "dual_cpp17_and_safe_rust_rup_verified": true,
+      "pure_python_rup_verified": true,
+      "rat_steps": 0,
+      "add_steps": 1971,
+      "cadical_unsat": true
+    },
+    "early_trigger_constructive_reordering_audit": {
+      "adversarial_schedules_tested": 80,
+      "canonical_d2_orbits_9x9": 40,
+      "all_passed": true
+    }
+  },
+  "p8xp8_prior_closure_cross_audit": {
+    "exact_b2": 12,
+    "t11_frontier107_dual_lrat": {
+      "dual_verified": true,
+      "engines": [
+        "cpp17_stamp_pure_rup_kernel",
+        "rust_forbid_unsafe_trail_pure_rup_kernel"
+      ],
+      "rat_steps": 0,
+      "add_steps": 16,
+      "del_steps": 16,
+      "total_hints": 776,
+      "empty_clause_id": 6059,
+      "cnf_fnv1a64": "48537435c96d8cbf",
+      "cnf_uncompressed_bytes": 79891,
+      "cnf_uncompressed_sha256": "a3ae4a400a3d3efe0dfde74ef9aa637d2602b3e16c018c71be7f9a09b50b1539",
+      "lrat_uncompressed_bytes": 31820,
+      "lrat_uncompressed_sha256": "6eb840b03263897dfcb0d22fda81618c596bb81e36ff54d987ea09d5e77259cc",
+      "cnf_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_a4af4c_p8x8/b2_p8x8_t11_frontier107.cnf",
+      "cnf_stored_bytes": 79891,
+      "cnf_stored_sha256": "a3ae4a400a3d3efe0dfde74ef9aa637d2602b3e16c018c71be7f9a09b50b1539",
+      "lrat_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_a4af4c_p8x8/b2_p8x8_t11_frontier107.lrat",
+      "lrat_stored_bytes": 31820,
+      "lrat_stored_sha256": "6eb840b03263897dfcb0d22fda81618c596bb81e36ff54d987ea09d5e77259cc"
+    },
+    "t12_witnesses_verified": [
+      {
+        "burned": 64,
+        "burned_at_T_minus_1": 55,
+        "slack": 8
+      },
+      {
+        "burned": 64,
+        "burned_at_T_minus_1": 55,
+        "slack": 8
+      }
+    ]
+  },
+  "p9xp9_exact_closure": {
+    "grid": "P_9xP_9",
+    "vertices": 81,
+    "exact_b2": 13,
+    "t11_live_kissat_plain_drat_lrat": null,
+    "t11_stored_dual_lrat": {
+      "encoding_meta": {
+        "vertices": 81,
+        "horizon": 11,
+        "semi_perimeter_target": 18,
+        "four_boundary_deficit": 36,
+        "max_semi_perimeter_slack": 4,
+        "all_pair_orbits": 446,
+        "early_trigger_d2_orbits": 40,
+        "loss_literals_count": 2466,
+        "clauses_fnv1a64": "a66c588832bbd556"
+      },
+      "dual_lrat": {
+        "dual_verified": true,
+        "engines": [
+          "cpp17_stamp_pure_rup_kernel",
+          "rust_forbid_unsafe_trail_pure_rup_kernel"
+        ],
+        "rat_steps": 0,
+        "add_steps": 4881,
+        "del_steps": 3371,
+        "total_hints": 1206299,
+        "empty_clause_id": 79300,
+        "cnf_fnv1a64": "a66c588832bbd556",
+        "cnf_uncompressed_bytes": 1043661,
+        "cnf_uncompressed_sha256": "41a5549d8a8d9ed92cef1903f4b1b59c8afcaef9233172de859c8510b6d99422",
+        "lrat_uncompressed_bytes": 7951376,
+        "lrat_uncompressed_sha256": "0658c5921374556a82ccdf83370b6602b95cdf162bebed2421c7f98e7ffc2677",
+        "cnf_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_p9x9_20261208/b2_p9x9_t11_4cut_d2.cnf.gz",
+        "cnf_stored_bytes": 215531,
+        "cnf_stored_sha256": "3aa4169bee451f47c6644ff9e035f43613c4ffb479e41ea8d939629091fc02fa",
+        "lrat_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_p9x9_20261208/b2_p9x9_t11_4cut_d2.lrat.gz",
+        "lrat_stored_bytes": 1611519,
+        "lrat_stored_sha256": "95dd506b4343dcf47496ea0e8363195d0a545f76868c9392820d700837712a76"
+      }
+    },
+    "t12_stored_dual_lrat": {
+      "encoding_meta": {
+        "vertices": 81,
+        "horizon": 12,
+        "semi_perimeter_target": 18,
+        "four_boundary_deficit": 36,
+        "max_semi_perimeter_slack": 6,
+        "all_pair_orbits": 446,
+        "early_trigger_d2_orbits": 40,
+        "loss_literals_count": 2740,
+        "clauses_fnv1a64": "3ad06888edc88c51"
+      },
+      "dual_lrat": {
+        "dual_verified": true,
+        "engines": [
+          "cpp17_stamp_pure_rup_kernel",
+          "rust_forbid_unsafe_trail_pure_rup_kernel"
+        ],
+        "rat_steps": 0,
+        "add_steps": 132384,
+        "del_steps": 80960,
+        "total_hints": 28541556,
+        "empty_clause_id": 426517,
+        "cnf_fnv1a64": "3ad06888edc88c51",
+        "cnf_uncompressed_bytes": 1357229,
+        "cnf_uncompressed_sha256": "71452ac606a623902ea3f2c41aed996e851ff9728d2ab57b6ab82ae9bd5319cf",
+        "lrat_uncompressed_bytes": 212807272,
+        "lrat_uncompressed_sha256": "389e81549de7bef66cc2a519dd51085435ac52c8c889c1aacc19a180a469fecd",
+        "cnf_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_p9x9_20261208/b2_p9x9_t12_4cut_d2.cnf.gz",
+        "cnf_stored_bytes": 352209,
+        "cnf_stored_sha256": "2fde0f911df099fb11813dd4d02cf60eefe4f3f3bfd7bed39ef61711f75a94a2",
+        "lrat_stored_path": "/home/alp/workspace/agent-hub/projects/data/certs_b2_p9x9_20261208/b2_p9x9_t12_4cut_d2.lrat.gz",
+        "lrat_stored_bytes": 66359351,
+        "lrat_stored_sha256": "46a1f01d0c9ad25f211c2c88bd8ed5fa76250eba1b349b0cd192e0f8d815afa5"
+      }
+    },
+    "optimal_T13_non_isomorphic_witnesses": [
+      {
+        "id": "W1_diagonal_d2",
+        "kind": "diagonal_d1_eq_2_start",
+        "seeds": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "burned": 81,
+        "burned_at_T_minus_1": 71,
+        "trace_counts": [
+          1,
+          2,
+          5,
+          7,
+          10,
+          16,
+          23,
+          29,
+          37,
+          47,
+          59,
+          71,
+          81
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          18
+        ],
+        "total_semi_perim_slack": 8
+      },
+      {
+        "id": "W2_axial_d2",
+        "kind": "axial_d1_eq_2_start",
+        "seeds": [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "burned": 81,
+        "burned_at_T_minus_1": 71,
+        "trace_counts": [
+          1,
+          2,
+          4,
+          5,
+          8,
+          12,
+          17,
+          24,
+          34,
+          46,
+          58,
+          71,
+          81
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          18
+        ],
+        "total_semi_perim_slack": 8
+      },
+      {
+        "id": "W3_offcenter_axial_d2",
+        "kind": "offcenter_axial_d1_eq_2_start",
+        "seeds": [
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "burned": 81,
+        "burned_at_T_minus_1": 72,
+        "trace_counts": [
+          1,
+          2,
+          4,
+          5,
+          8,
+          11,
+          16,
+          24,
+          35,
+          48,
+          61,
+          72,
+          81
+        ],
+        "trace_semi_perims": [
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          18,
+          20,
+          22,
+          18
+        ],
+        "total_semi_perim_slack": 8
+      }
+    ]
+  },
+  "higher_square_honest_bounds": {
+    "P_10xP_10": {
+      "proved_lower_bound": 13,
+      "lower_bound_proof": "Grid clamping retraction homomorphism from b_2(P_9xP_9) = 13 (Lean 4 row_clamp_homomorphism)",
+      "proved_upper_bound": 14,
+      "t13_lrat_stored_on_disk": false,
+      "t14_witnesses": [
+        {
+          "id": "W1_p10_center_diag",
+          "horizon": 14,
+          "burned": 100,
+          "slack": 8
+        },
+        {
+          "id": "W2_p10_offdiag_chain",
+          "horizon": 14,
+          "burned": 100,
+          "slack": 8
+        }
+      ]
+    },
+    "P_11xP_11_and_8E9180_audit": {
+      "proved_lower_bound": 13,
+      "proved_upper_bound": 16,
+      "t16_full_witness_burned": 121,
+      "probe_V15_TUR_20261208022650_8E9180_T15_burned": 119,
+      "probe_V15_TUR_20261208022650_8E9180_unburned_vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  },
+  "oeis_discrimination_audit": {
+    "snapshot": "OEIS 2026-01 (392,167 sequences, hub_oeis_ara)",
+    "exact_proved_n1_to_9": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13
+    ],
+    "n1_to_8_hub_hits": [
+      "A002150",
+      "A026430",
+      "A080036",
+      "A165290",
+      "A242535",
+      "A350738"
+    ],
+    "eliminated_at_n9_by_exact_13": {
+      "A002150": "has a(9)=14 != 13",
+      "A026430": "has a(9)=14 != 13",
+      "A165290": "has a(9)=14 != 13",
+      "A350738": "signed expansion with negative terms (-1,-1,0,...), non-matching prefix"
+    },
+    "eliminated_at_n10_by_unconditional_upper_bound_le_14": {
+      "A242535": "has a(10)=16, unconditionally refuted by 2 explicit T=14 witnesses proving b_2(P_10xP_10) <= 14 < 16"
+    },
+    "unique_surviving_oeis_sequence": "A080036",
+    "a080036_1_indexed_formula": "a(n) = n + round(sqrt(2*(n-1)))",
+    "a080036_terms_n1_to_12": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      17
+    ]
+  },
+  "all_verified": true,
+  "file_hygiene_and_sha256": {
+    "tools/b2_p9x9_t12_unsat_exact13_verifier.py": {
+      "bytes": 70221,
+      "sha256": "e800637560438198918f027ed9a6869cb6a5bed62c0c10b1af05e07e689b1e94",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "formal/Grid2BurningP9x9ExactAndEarlyTrigger.lean": {
+      "bytes": 13789,
+      "sha256": "ea6f5b90cd24580db4f074f6f480ce14ab3afc695b1ddeb30144f79b06705d97",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "tests/test_b2_p9x9_t12_unsat_exact13_verifier.py": {
+      "bytes": 6131,
+      "sha256": "5f57b9ae3149696888885996597fed78a456ddfcd81daa24ee20900ed9459894",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "results/b2_p9x9_t12_unsat_exact13_certificate_20261208.json": {
+      "bytes": 12416,
+      "sha256": "cd9231cab332ca51ba0f8ef2fe0d32245f809faa97641951165ed14996325f7c",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    }
+  },
+  "elapsed_s": 17.816
+}
