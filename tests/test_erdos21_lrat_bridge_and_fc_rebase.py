@@ -7,8 +7,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BRIDGE_PATH = REPO_ROOT / 'formal' / 'Erdos21V17N4NineLratBridge.lean'
 
-EXPECTED_BRIDGE_SHA256 = 'ee4817548456c17cc4ed326eb8b5fec0908d4e42734344bc115f5c476908511e'
-EXPECTED_BRIDGE_BYTES = 170183
+EXPECTED_BRIDGE_SHA256 = '0f19a07710f5867db27c64a09f59821fba43aa7c1fa76cd083dae76d150b6783'
+EXPECTED_BRIDGE_BYTES = 306813
 
 UPSTREAM_IS_EL_DEF = (
     'def IsErdosLovaszFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=\n'
@@ -147,6 +147,12 @@ class TestErdos21LratBridgeAndCrossToolchain(unittest.TestCase):
             'theorem f_two : f 2 = 3',
             'theorem f_three : f 3 = 6',
             'theorem f_four : f 4 = 9',
+            'theorem card_twelve_five_n4_ge_five',
+            'theorem card_twelve_five_mantel_slope_four_bound',
+            'theorem card_twelve_five_v18_n4_bounds',
+            'theorem card_twelve_five_v19_n4_ne_five',
+            'theorem card_twelve_five_v19_n4_ne_nine',
+            'theorem card_twelve_five_v19_n4_bounds',
             'theorem rupCheckSoundness',
             'structure V17N4Nine1113LratCertificate',
             'theorem card_twelve_five_v17_n4_nine_impossible_of_1113_lrat',
