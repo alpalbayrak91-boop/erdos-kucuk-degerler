@@ -1,0 +1,114 @@
+/content/is/calistir.py:140: SyntaxWarning: invalid escape sequence '\ '
+  Exact 32-clique CP-SAT formulation on the unblocked vertices U = V \ N[fixed_set].
+[SETUP] Installing ortools...
+[START] STRAT-EB38622969 Shannon C7^5 v22 | host=a448376253b3 cpus=2 ortools=9.15.6755
+[PARAMS] num_search_workers=2, slab_max_time_in_seconds=10.0, lns_max_time_in_seconds=12.0, linearization_level=2
+[SEEDS] PS-367 spec=9124a5b2b34fb390 | Non-PS-367 spec=7b1f07d0a49767e3 (non-isomorphic=True)
+[PRECOMP] Built 16807x243 closed neighborhood table in 0.74s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=dfa9f272ceaa838a total_classes=3
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=2fcb8fe2d3ebee27 total_classes=4
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=06eb03f28bbdfee5 total_classes=5
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=f1cb9d19da1a64e1 total_classes=6
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=383b0674f595d8c1 total_classes=7
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=5cece8543adca07e total_classes=8
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=f29f67b53a54bb75 total_classes=9
+[SLAB 10] ps_367 c=1 l=2 U=720 status=OPTIMAL size=367 t=0.2371s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=be6314f1a579b6a7 total_classes=10
+[SLAB 20] ps_367 c=2 l=5 U=615 status=OPTIMAL size=367 t=0.3766s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=4641d354373af8c1 total_classes=11
+[SLAB 30] ps_367 c=4 l=1 U=652 status=OPTIMAL size=367 t=0.1988s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=e4fde00100c723ba total_classes=12
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=cdb12b2882a846e8 total_classes=13
+[SLAB 40] nonps_367_v21 c=0 l=4 U=706 status=OPTIMAL size=367 t=0.2288s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=ad5dd6a6982b205d total_classes=14
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=67cf5f5585852e9b total_classes=15
+[SLAB 50] nonps_367_v21 c=2 l=0 U=661 status=OPTIMAL size=367 t=0.4984s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=a859e8e85c5a932e total_classes=16
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=0bab44e94b0249e6 total_classes=17
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=9b37c49ceacccfbd total_classes=18
+[SLAB 60] nonps_367_v21 c=3 l=3 U=624 status=OPTIMAL size=367 t=0.2134s
+[NEW_NONISO_367] Found new non-isomorphic 367 witness! spec=2b3e6c5c14b87aea total_classes=19
+[SLAB 70] nonps_367_v21 c=4 l=6 U=694 status=OPTIMAL size=367 t=0.326s
+[PHASE_A_DONE] slabs=70 exact_optimal_367=70 distinct_367_spectra=19 elapsed=38.2s
+[LNS 5] slab_divcut_c1_l1 U=724 status=OPTIMAL size=366 t=0.9653s classes=19
+[LNS 10] lee_ball_k52 U=239 status=OPTIMAL size=366 t=0.1465s classes=19
+[LNS 15] 2d_block_c4c0 U=565 status=OPTIMAL size=366 t=0.2374s classes=19
+[LNS_NEW_NONISO_367] iter=18 spec=acfc144e1bccdbab total_classes=20
+[LNS 20] slab_divcut_c2_l0 U=690 status=OPTIMAL size=366 t=0.3412s classes=20
+[LNS_NEW_NONISO_367] iter=21 spec=c98108bbd3ac420c total_classes=21
+[LNS_NEW_NONISO_367] iter=24 spec=938c13b0fa253f0b total_classes=22
+[LNS 25] lee_ball_k52 U=256 status=OPTIMAL size=366 t=0.0818s classes=22
+[LNS_NEW_NONISO_367] iter=30 spec=9baff4297af4e3b2 total_classes=23
+[LNS 30] 2d_block_c1c0 U=645 status=OPTIMAL size=367 t=0.3005s classes=23
+[LNS_NEW_NONISO_367] iter=31 spec=83dc75abb5797dfa total_classes=24
+[LNS 35] slab_divcut_c0_l0 U=675 status=OPTIMAL size=366 t=0.3965s classes=24
+[LNS 40] lee_ball_k44 U=184 status=OPTIMAL size=366 t=0.1777s classes=24
+[LNS 45] 2d_block_c4c2 U=550 status=OPTIMAL size=366 t=0.486s classes=24
+[LNS 50] slab_divcut_c2_l3 U=717 status=OPTIMAL size=366 t=0.4328s classes=24
+[LNS 55] lee_ball_k52 U=263 status=OPTIMAL size=366 t=0.0963s classes=24
+[LNS_NEW_NONISO_367] iter=60 spec=95304269a68d8065 total_classes=25
+[LNS 60] 2d_block_c2c1 U=613 status=OPTIMAL size=367 t=0.2092s classes=25
+[LNS 65] slab_divcut_c4_l5 U=615 status=OPTIMAL size=366 t=0.4103s classes=25
+[LNS_NEW_NONISO_367] iter=69 spec=97499471f7d1aa61 total_classes=26
+[LNS 70] lee_ball_k44 U=184 status=OPTIMAL size=366 t=0.0588s classes=26
+[LNS 75] 2d_block_c4c3 U=575 status=OPTIMAL size=366 t=0.3809s classes=26
+[LNS 80] slab_divcut_c4_l6 U=716 status=OPTIMAL size=366 t=0.6871s classes=26
+[LNS_NEW_NONISO_367] iter=83 spec=da0c3a94ee8cd513 total_classes=27
+[LNS 85] lee_ball_k36 U=96 status=OPTIMAL size=365 t=0.0662s classes=27
+[LNS_NEW_NONISO_367] iter=86 spec=3d49a2b931634eaf total_classes=28
+[LNS 90] 2d_block_c1c2 U=584 status=OPTIMAL size=366 t=0.3099s classes=28
+[LNS_NEW_NONISO_367] iter=92 spec=9384900cdb366f43 total_classes=29
+[LNS 95] slab_divcut_c3_l5 U=692 status=OPTIMAL size=366 t=0.8361s classes=29
+[LNS_NEW_NONISO_367] iter=99 spec=7ccaaf58ab216adf total_classes=30
+[LNS 100] lee_ball_k52 U=260 status=OPTIMAL size=367 t=0.1062s classes=30
+[LNS 105] 2d_block_c1c0 U=565 status=OPTIMAL size=366 t=0.2394s classes=30
+[LNS 110] slab_divcut_c3_l5 U=693 status=OPTIMAL size=366 t=0.3922s classes=30
+[LNS 115] lee_ball_k36 U=123 status=OPTIMAL size=366 t=0.0398s classes=30
+[LNS 120] 2d_block_c1c3 U=572 status=OPTIMAL size=366 t=0.5852s classes=30
+[LNS 125] slab_divcut_c0_l1 U=673 status=OPTIMAL size=366 t=0.6966s classes=30
+[LNS_NEW_NONISO_367] iter=127 spec=f980260db2f964a2 total_classes=31
+[LNS 130] lee_ball_k52 U=247 status=OPTIMAL size=366 t=0.0789s classes=31
+[LNS_NEW_NONISO_367] iter=133 spec=75161b2999a6ae8b total_classes=32
+[LNS 135] 2d_block_c4c1 U=593 status=OPTIMAL size=366 t=0.5119s classes=32
+[LNS 140] slab_divcut_c4_l1 U=674 status=OPTIMAL size=366 t=0.5s classes=32
+[LNS 145] lee_ball_k36 U=142 status=OPTIMAL size=366 t=0.0469s classes=32
+[LNS 150] 2d_block_c4c1 U=650 status=OPTIMAL size=367 t=0.2514s classes=32
+[LNS 155] slab_divcut_c2_l1 U=664 status=OPTIMAL size=366 t=1.1365s classes=32
+[LNS 160] lee_ball_k36 U=138 status=OPTIMAL size=366 t=0.0699s classes=32
+[LNS 165] 2d_block_c1c0 U=565 status=OPTIMAL size=366 t=0.2377s classes=32
+[LNS 170] slab_divcut_c4_l0 U=702 status=OPTIMAL size=366 t=0.444s classes=32
+[LNS 175] lee_ball_k44 U=170 status=OPTIMAL size=366 t=0.0462s classes=32
+[LNS 180] 2d_block_c3c4 U=555 status=OPTIMAL size=367 t=0.1971s classes=32
+[LNS 185] slab_divcut_c1_l4 U=699 status=OPTIMAL size=366 t=0.5829s classes=32
+[LNS_NEW_NONISO_367] iter=186 spec=9ee799bbfdc9abcc total_classes=33
+[LNS 190] lee_ball_k36 U=149 status=OPTIMAL size=367 t=0.0634s classes=33
+[LNS 195] 2d_block_c0c4 U=575 status=OPTIMAL size=366 t=0.2242s classes=33
+[LNS 200] slab_divcut_c1_l4 U=684 status=OPTIMAL size=366 t=0.5129s classes=33
+[LNS 205] lee_ball_k52 U=225 status=OPTIMAL size=366 t=0.0711s classes=33
+[LNS 210] 2d_block_c1c0 U=583 status=OPTIMAL size=367 t=0.1894s classes=33
+[LNS_NEW_NONISO_367] iter=213 spec=8564a02336d6a64a total_classes=34
+[LNS 215] slab_divcut_c1_l6 U=669 status=OPTIMAL size=366 t=0.31s classes=34
+[LNS 220] lee_ball_k44 U=195 status=OPTIMAL size=366 t=0.0769s classes=34
+[LNS 225] 2d_block_c0c1 U=562 status=OPTIMAL size=366 t=0.6875s classes=34
+[LNS 230] slab_divcut_c3_l5 U=681 status=OPTIMAL size=366 t=0.8752s classes=34
+[LNS 235] lee_ball_k36 U=142 status=OPTIMAL size=367 t=0.0403s classes=34
+[LNS 240] 2d_block_c2c1 U=648 status=OPTIMAL size=367 t=0.1751s classes=34
+[LNS 245] slab_divcut_c4_l1 U=658 status=OPTIMAL size=366 t=0.4688s classes=34
+[LNS 250] lee_ball_k52 U=238 status=OPTIMAL size=366 t=0.0923s classes=34
+[LNS 255] 2d_block_c2c1 U=566 status=OPTIMAL size=367 t=0.2766s classes=34
+[LNS 260] slab_divcut_c3_l4 U=698 status=OPTIMAL size=366 t=0.5463s classes=34
+[LNS 265] lee_ball_k52 U=260 status=OPTIMAL size=366 t=0.1017s classes=34
+[LNS_NEW_NONISO_367] iter=267 spec=8f2ae61091f992c5 total_classes=35
+[LNS 270] 2d_block_c2c3 U=669 status=OPTIMAL size=367 t=0.196s classes=35
+[LNS 275] slab_divcut_c1_l4 U=699 status=OPTIMAL size=366 t=0.5166s classes=35
+[LNS 280] lee_ball_k36 U=122 status=OPTIMAL size=366 t=0.0436s classes=35
+[LNS 285] 2d_block_c3c2 U=664 status=OPTIMAL size=366 t=0.242s classes=35
+[LNS 290] slab_divcut_c4_l6 U=696 status=OPTIMAL size=366 t=1.1292s classes=35
+[LNS 295] lee_ball_k44 U=208 status=OPTIMAL size=366 t=0.0621s classes=35
+[LNS 300] 2d_block_c3c1 U=603 status=OPTIMAL size=366 t=0.4248s classes=35
+[LNS 305] slab_divcut_c0_l1 U=673 status=OPTIMAL size=366 t=0.4978s classes=35
+[LNS 310] lee_ball_k52 U=269 status=OPTIMAL size=366 t=0.1102s classes=35
+[LNS 315] 2d_block_c3c4 U=582 status=OPTIMAL size=366 t=0.2663s classes=35
+[LNS 320] slab_divcut_c1_l4 U=713 status=OPTIMAL size=366 t=0.6453s classes=35
+[LNS 325] lee_ball_k36 U=121 status=OPTIMAL size=366 t=0.0579s classes=35
+[DONE] Wrote /content/is/cikti/shannon_c7_5_v22_live_results.json | best=367 | target_368=False | exact_slabs=70/70 | classes=35 | elapsed=165.103s

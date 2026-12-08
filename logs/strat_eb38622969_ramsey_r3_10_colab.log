@@ -1,0 +1,5 @@
+[START] STRAT-EB38622969 Ramsey R(3,10;40) v22 | host=8898ccdd2a73 cpus=2 budget=155.0s
+[BUILD] Compiling ramsey_tabu_v22.cpp with g++ -O3 -fopenmp...
+[CPP_INIT] seed edges=178 maxdeg=9 tf=1 exact_I10=21 exact_I9=5101
+[CPP_DONE] elapsed=155.007s evals=377683 best_I10=21 best_I9=5101 edges=178 tf=1
+[DONE] Wrote /content/is/cikti/ramsey_r3_10_v22_live_results.json | best_I10=21 | best_I9=5101 | evals=377683 | elapsed=157.389s
