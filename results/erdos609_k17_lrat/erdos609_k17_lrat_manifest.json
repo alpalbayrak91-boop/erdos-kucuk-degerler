@@ -1,0 +1,144 @@
+{
+  "paket_kodu": "STRAT-A0ACD06CFF",
+  "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "hesap": "taylanyaylan78",
+  "date_utc": "2026-12-08",
+  "cost_usd": "0.0000 USD",
+  "problem": "Erdos Problem #609 (K_17 4-coloring avoiding {C_3, C_5, C_7})",
+  "lean_certificate": {
+    "path": "formal/Erdos609K17LratCert.lean",
+    "bytes": 21551,
+    "sha256": "0e2b0ef109c3f901e6c03ea60f5b02f6241edf108e0f46c960a3eb69ae41338f",
+    "lean_version": "4.37.0-rc1",
+    "exit_code": 0,
+    "sorry_count": 0,
+    "theorems": [
+      "cnf_subset_unsat",
+      "k17_deg16_pigeonhole_ge5",
+      "k17_d0_ge_9_subclique",
+      "pureRupCheckSoundness",
+      "pureRupCheck_nonvacuity_rfl",
+      "erdos609_k17_deg16_core_unsat"
+    ],
+    "trust_boundary": {
+      "pure_kernel_theorems": [
+        "cnf_subset_unsat",
+        "k17_deg16_pigeonhole_ge5",
+        "k17_d0_ge_9_subclique",
+        "pureRupCheckSoundness",
+        "pureRupCheck_nonvacuity_rfl"
+      ],
+      "lrat_check_sound_theorem": "erdos609_k17_deg16_core_unsat",
+      "lrat_check_sound_tactic": "Std.Tactic.BVDecide.LRAT.check_sound + native_decide (same compiler trust base as bv_decide; zero external SAT solver trust)"
+    }
+  },
+  "core_in_lean_artifacts": {
+    "k17_deg16_core_cnf": {
+      "path": "results/erdos609_k17_lrat/k17_deg16_core.cnf",
+      "nvars": 124,
+      "nclauses": 128,
+      "parent_full_clauses": 518,
+      "bytes": 1622,
+      "sha256": "4daa80aeb31b1a06b02ca3ff31955bc6b044b782d040c77c3a518ead46d6cc9a"
+    },
+    "k17_deg16_core_lrat": {
+      "path": "results/erdos609_k17_lrat/k17_deg16_core.lrat",
+      "rup_steps": 66,
+      "rat_steps": 0,
+      "bytes": 3258,
+      "sha256": "4c80733ec837300ed52d3cacdb3ff3ef6bc0e76fe18e1fa2e4c51ddfefee99bf"
+    }
+  },
+  "archived_k17_certificates_audited": [
+    {
+      "name": "elim_16_0_0_0",
+      "cnf_path": "data/erdos609_k17_c357/elim_16_0_0_0.cnf",
+      "cnf_bytes": 936358,
+      "cnf_sha256": "cf76012853fdeaa8819a47338ab3afc84d745c1e4672a55c60c7c0d8316a2a57",
+      "lrat_path": "data/erdos609_k17_c357/elim_16_0_0_0.lrat",
+      "lrat_bytes": 667688,
+      "lrat_sha256": "11e4aab2dfa9dfd4731c1afd69d5e362c3e19bdab5d88a8c0fb95dbedb4ffac0",
+      "rup_steps": 3217,
+      "rat_steps": 0,
+      "trimmed_core_vars": 296,
+      "trimmed_core_clauses": 1324,
+      "trimmed_core_lrat_steps": 3131,
+      "trimmed_core_cnf_sha256": "cec4ad0e1661af89c68dbf011b73364cb93df4497d6e7962e6af51e26b5791d7",
+      "trimmed_core_lrat_sha256": "40553fd47c08be126772ff6ca2024f947c98de594a27d5b9f23544b4b9ca6770",
+      "fast_lrat_check2_rc": 0
+    },
+    {
+      "name": "elim_9_7_0_0",
+      "cnf_path": "data/erdos609_k17_c357/elim_9_7_0_0.cnf",
+      "cnf_bytes": 933025,
+      "cnf_sha256": "db0c4e76aa8524d7f278fcaf968250a9d5eee9a30bbd5bba7ba2e60310a33727",
+      "lrat_path": "data/erdos609_k17_c357/elim_9_7_0_0.lrat",
+      "lrat_bytes": 667249,
+      "lrat_sha256": "4492b27e27bc3f2f316de17b599621c8513b5387d88d42aa7f771d3e07297482",
+      "rup_steps": 3203,
+      "rat_steps": 0
+    },
+    {
+      "name": "elim_9_3_2_2",
+      "cnf_path": "data/erdos609_k17_c357/elim_9_3_2_2.cnf",
+      "cnf_bytes": 926317,
+      "cnf_sha256": "78bbfa884f70d870025ef5afd7dbef69d6cd054f238811194502204517dd2deb",
+      "lrat_path": "data/erdos609_k17_c357/elim_9_3_2_2.lrat",
+      "lrat_bytes": 667249,
+      "lrat_sha256": "5ab4bda9d6fbdef8110274a239c584ec43265414f1ed6ce4d6a64eada817f312",
+      "rup_steps": 3203,
+      "rat_steps": 0
+    },
+    {
+      "name": "lemma_n16_alpha7_deg_ge4",
+      "cnf_path": "data/erdos609_k17_c357/delta456_20261208/lemma_n16_alpha7_deg_ge4.cnf",
+      "cnf_bytes": 1290788,
+      "cnf_sha256": "266be9a7dc6f06586dead1d01fb19f44473f05b7f7847efbb8ffb7a005541bad",
+      "lrat_path": "data/erdos609_k17_c357/delta456_20261208/lemma_n16_alpha7_deg_ge4.lrat",
+      "lrat_bytes": 1641428,
+      "lrat_sha256": "a2eea3a457554b0ec72b9a54751cd161c046be824086a3deba856a9d4b0dbc73",
+      "rup_steps": 6040,
+      "rat_steps": 0
+    },
+    {
+      "name": "p_4_4_4_4",
+      "cnf_path": "data/erdos609_k17_c357/delta456_20261208/p_4_4_4_4.cnf",
+      "cnf_bytes": 1002902,
+      "cnf_sha256": "d8c7139980d15f739b0ae6786e4a18ee6eee2ea14e798a79b0fe1b7cea5f0a7b",
+      "lrat_path": "data/erdos609_k17_c357/delta456_20261208/p_4_4_4_4.lrat",
+      "lrat_bytes": 3388781,
+      "lrat_sha256": "d089cb841df6bee7901fd682183c4fd1a46b1f7644ab10567912f5dca1269672",
+      "rup_steps": 10151,
+      "rat_steps": 0
+    },
+    {
+      "name": "p_6_6_4_0",
+      "cnf_path": "data/erdos609_k17_c357/delta456_20261208/p_6_6_4_0.cnf",
+      "cnf_bytes": 938361,
+      "cnf_sha256": "e3cfa7cfd041d72c6beb6f260a7c0332fbb6589e4234852287ed096d33e2ee04",
+      "lrat_path": "data/erdos609_k17_c357/delta456_20261208/p_6_6_4_0.lrat",
+      "lrat_bytes": 4433074,
+      "lrat_sha256": "5c9c449a6125098ff6d47cbe64728814c08df4269f15b4a2ad158e16b6ec240c",
+      "rup_steps": 17575,
+      "rat_steps": 0
+    },
+    {
+      "name": "p_6_5_5_0",
+      "cnf_path": "data/erdos609_k17_c357/delta456_20261208/p_6_5_5_0.cnf",
+      "cnf_bytes": 938479,
+      "cnf_sha256": "8ccedfaca813f6502e1919d221034ac25e6de36690981aa2265e4ef997aeb88a",
+      "lrat_path": "data/erdos609_k17_c357/delta456_20261208/p_6_5_5_0.lrat",
+      "lrat_bytes": 4354723,
+      "lrat_sha256": "fca2d5a718407291e02c4c0440c00d2ec02c4fcfc8d8268c065cdd3ec406de5d",
+      "rup_steps": 17324,
+      "rat_steps": 0
+    }
+  ],
+  "remaining_open_k17_profiles": [
+    [6, 5, 3, 2],
+    [6, 4, 3, 3],
+    [5, 5, 4, 2],
+    [5, 5, 3, 3],
+    [5, 4, 4, 3]
+  ]
+}
