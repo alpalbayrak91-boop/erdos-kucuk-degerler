@@ -1,0 +1,78 @@
+{
+  "packet": "EYLEM-67115-12040350",
+  "eylem_id": 67115,
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "alchengtang7",
+  "timestamp_utc": "2026-12-08T18:37:00Z",
+  "cost_usd": 0.0,
+  "lean_file": "proofs/cross_orbit_lemma5b_ii.lean",
+  "lean_file_bytes": 38282,
+  "lean_file_sha256": "9965f064d20813fbf33e697cb910c7f9ad56b945a9ff66d40d067f24613b3358",
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "cli_note": "lake env lean --make failed with exit_code=1 (lean: unrecognized option '--make' in Lean 4.36.0); compiled with Lean 4 equivalent lake env lean --trust=0 -DwarningAsError=true -o /tmp/cross_orbit_lemma5b_ii.olean proofs/cross_orbit_lemma5b_ii.lean and also verified in hub_sandbox_lean (exit_code=0).",
+  "compile_command": "lake env lean --trust=0 -DwarningAsError=true -o /tmp/cross_orbit_lemma5b_ii.olean proofs/cross_orbit_lemma5b_ii.lean",
+  "compile_returncode": 0,
+  "compile_stderr": "",
+  "olean_bytes": 2252600,
+  "hub_sandbox_lean_returncode": 0,
+  "hub_sandbox_lean_stderr": "",
+  "uses_sorry": false,
+  "uses_decide": false,
+  "uses_native_decide": false,
+  "axioms": {
+    "Erdos272CrossOrbitLemma5bii.two_pow_mul_odd_unique": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.inOddOrbit_disjoint": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_neg5_to_neg1_not_AP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_pos2_to_pos8_not_AP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_step6_not_in_Pd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_rescue_pair_not_in_Pd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_step7_nonmultiple_dvd_d1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_step7_d1_multiple_dichotomy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_lemma5b_ii_no_rescue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Erdos272CrossOrbitLemma5bii.cross_orbit_lemma5b_ii_deficit_ge_3": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "prior_baseline": "erdos-kucuk-degerler/formal/Erdos272CrossOrbitLemma5biiAndC6.lean (STRAT-549A7564FE)",
+  "new_theorems_beyond_baseline": [
+    "cross_orbit_pos2_to_pos8_not_AP",
+    "cross_orbit_step7_nonmultiple_dvd_d1",
+    "cross_orbit_step7_d1_multiple_dichotomy",
+    "cross_orbit_lemma5b_ii_no_rescue"
+  ]
+}
