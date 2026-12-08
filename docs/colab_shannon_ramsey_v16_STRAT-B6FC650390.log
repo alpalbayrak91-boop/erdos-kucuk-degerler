@@ -1,0 +1,35 @@
+[03:12:12] Starting AlpLab v16 Colab Suite (STRAT-B6FC650390) smoke=False
+[03:12:12] Hardware: 8 vCPU (AMD EPYC 7B12), RAM=50.99 GiB, pkgs={'ortools': '9.15.6755', 'python_sat': '1.9.dev26'}
+[03:12:12] === STAGE 2A: All 14/14 Kalbfleisch G_35 + H_5 Dual-Engine (CaDiCaL Pure-RUP LRAT + CP-SAT) ===
+[03:12:24]   [Stage 2A #01 E5      ] CaDiCaL=UNSAT (3.9666s) + Pure-RUP LRAT (58121 steps) + CP-SAT=INFEASIBLE (5.7355s)
+[03:12:27]   [Stage 2A #02 K2_3K1  ] CaDiCaL=UNSAT (3.8871s) + Pure-RUP LRAT (50105 steps) + CP-SAT=INFEASIBLE (9.0275s)
+[03:12:27]   [Stage 2A #03 P3_2K1  ] CaDiCaL=UNSAT (4.2418s) + Pure-RUP LRAT (55670 steps) + CP-SAT=INFEASIBLE (6.3138s)
+[03:12:29]   [Stage 2A #04 2K2_K1  ] CaDiCaL=UNSAT (4.314s) + Pure-RUP LRAT (61039 steps) + CP-SAT=INFEASIBLE (10.7929s)
+[03:12:29]   [Stage 2A #05 K1_3_K1 ] CaDiCaL=UNSAT (2.6924s) + Pure-RUP LRAT (49194 steps) + CP-SAT=INFEASIBLE (5.9954s)
+[03:12:29]   [Stage 2A #06 P4_K1   ] CaDiCaL=UNSAT (2.4088s) + Pure-RUP LRAT (49270 steps) + CP-SAT=INFEASIBLE (4.8958s)
+[03:12:29]   [Stage 2A #07 P3_K2   ] CaDiCaL=UNSAT (3.0199s) + Pure-RUP LRAT (45902 steps) + CP-SAT=INFEASIBLE (5.153s)
+[03:12:29]   [Stage 2A #08 K1_4    ] CaDiCaL=UNSAT (3.2062s) + Pure-RUP LRAT (50765 steps) + CP-SAT=INFEASIBLE (3.947s)
+[03:12:34]   [Stage 2A #09 Chair   ] CaDiCaL=UNSAT (3.9338s) + Pure-RUP LRAT (52404 steps) + CP-SAT=INFEASIBLE (6.896s)
+[03:12:34]   [Stage 2A #10 C4_K1   ] CaDiCaL=UNSAT (3.6231s) + Pure-RUP LRAT (56414 steps) + CP-SAT=INFEASIBLE (4.5553s)
+[03:12:34]   [Stage 2A #11 P5      ] CaDiCaL=UNSAT (3.1479s) + Pure-RUP LRAT (53805 steps) + CP-SAT=INFEASIBLE (4.8518s)
+[03:12:34]   [Stage 2A #12 Banner  ] CaDiCaL=UNSAT (3.3712s) + Pure-RUP LRAT (52843 steps) + CP-SAT=INFEASIBLE (6.0416s)
+[03:12:35]   [Stage 2A #13 C5      ] CaDiCaL=UNSAT (5.6437s) + Pure-RUP LRAT (115454 steps) + CP-SAT=INFEASIBLE (2.2211s)
+[03:12:35]   [Stage 2A #14 K2_3    ] CaDiCaL=UNSAT (3.1038s) + Pure-RUP LRAT (54499 steps) + CP-SAT=INFEASIBLE (2.4005s)
+[03:12:48] === STAGE 1A & 1B: Shannon C_7^5 (<tau^2> ~ Z_5, <sigma> ~ Z_5, Non-PS & PS-367 Large-Ball LNS) ===
+[03:13:34]   [Stage 1A <tau^2> ~ Z_5 RECORD! round=432] size -> 362
+[03:13:55]   [Stage 1A <sigma> Cyclic-5] size -> 276
+[03:13:56]   [Stage 1A <sigma> Cyclic-5] size -> 293
+[03:13:57]   [Stage 1A <sigma> Cyclic-5] size -> 298
+[03:13:58]   [Stage 1A <sigma> Cyclic-5] size -> 306
+[03:13:58]   [Stage 1A <sigma> Cyclic-5] size -> 307
+[03:14:07]   [Stage 1A <sigma> Cyclic-5] size -> 308
+[03:16:01] === STAGE 2B: Ramsey 8-Orbit Z_5 (156-bit) & 10-Orbit Z_4 (200-bit) Hot-Orbit Lazy-I_10 CP-SAT LNS ===
+[03:16:19]   [Z5-8orbit max_deg=9 rd=6] NEW RECORD exact_I10 -> 898
+[03:16:20]   [Z5-8orbit max_deg=9 rd=6] NEW RECORD exact_I10 -> 883
+[03:16:20]   [Z5-8orbit max_deg=9 rd=6] NEW RECORD exact_I10 -> 778
+[03:16:28]   [Z5-8orbit max_deg=9 rd=9] NEW RECORD exact_I10 -> 759
+[03:17:43] === STAGE 2C: Ramsey General n=40 C++17 OpenMP Tabu/Tunneling ===
+[03:17:58]   [Stage 2C OpenMP deg_le_9_from_i10_21] threads=8 evals=353657 best_i10=21 (14.0046s)
+[03:18:12]   [Stage 2C OpenMP general_tf_from_i10_19] threads=8 evals=422392 best_i10=19 (14.002s)
+[03:18:12] Saved bundle sha256=3569bed2950854b1fc418ff41ad0af0ba4450eb7ebef4f84980dfcead0820ce6 total_runtime_sec=360.3294
+[03:18:12] ===V16_COLAB_COMPLETE===
