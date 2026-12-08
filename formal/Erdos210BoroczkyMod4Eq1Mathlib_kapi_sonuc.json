@@ -1,0 +1,375 @@
+{
+  "hukum": "GECTI",
+  "sinif": "",
+  "durum": "KABUL_GERCEK_TRUST0",
+  "cikis_kodu": 0,
+  "aksiyomlar": {
+    "Erdos210.f_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.eq_of_mul_eq_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.mod_add_of_lt": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.eq_of_add_mod_eq_two_mul_mod": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.partner_mod_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.cos_sub_cos_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.sin_sub_sin_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.line_eq_of_mem_of_mem_of_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.denom_linear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.denom_P_pos": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.denom_P_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.denom_Q_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.projPt_eq_imp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.projPt_mem_line_of_lincomb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.not_mem_line_Q_Q_of_z_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.P_ne_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.P_injOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.Q_injOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.eq_of_Q_mem_of_Q_mem_of_z_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.boroczkySet_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.boroczkySet_not_collinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.Q_mem_line_Q_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.P_sub_P_eq_smul_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.Q_mem_line_P_P": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.P_mem_line_P_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.not_mem_ordinaryLines_of_third": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_card_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.EvenUpperBound.f_two_mul_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.erdos_210.variants.even_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.denom_O_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.O_ne_P": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.O_ne_Q": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.O_notMem_boroczkySet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.boroczkyCenterSet_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.boroczkyCenterSet_not_collinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.diam_val": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.diam_ne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.add_diam_mod_ne_two_mul_mod": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.add_diam_mod_parity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.P_diam_mem_line": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.P_mem_line_O_Q_of_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.filter_mod2_ne_eq_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.card_filter_mod2_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.filter_tangent_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.filter_centerRay_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.tangentLines_subset_ordinaryLines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.centerRayLines_subset_ordinaryLines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.tangentLines_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.centerRayLines_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.disjoint_tangentLines_centerRayLines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_card_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_card_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.f_four_mul_add_one_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_eq_one_subset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.Mod4Eq1Center.f_five_le_four": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.erdos_210.variants.mod_four_one_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.erdos_210.variants.mod4_eq1_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Erdos210.eventually_mod_four_one_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "notlar": [
+    "IFADE_DENETIMI:upstream_imza_uyumlu"
+  ],
+  "ortam": "formal_conjectures_v433",
+  "sure_sn": 111.0,
+  "cikti_ilk40": "'Erdos210.f_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.eq_of_mul_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.mod_add_of_lt' depends on axioms: [propext, Quot.sound]\n'Erdos210.EvenUpperBound.eq_of_add_mod_eq_two_mul_mod' depends on axioms: [propext, Quot.sound]\n'Erdos210.EvenUpperBound.partner_mod_add' depends on axioms: [propext, Quot.sound]\n'Erdos210.EvenUpperBound.cos_sub_cos_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.sin_sub_sin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.line_eq_of_mem_of_mem_of_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.denom_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.denom_P_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.denom_P_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.denom_Q_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.projPt_eq_imp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.projPt_mem_line_of_lincomb' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.not_mem_line_Q_Q_of_z_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.P_ne_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.P_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.Q_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.eq_of_Q_mem_of_Q_mem_of_z_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.boroczkySet_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.boroczkySet_not_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.Q_mem_line_Q_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.P_sub_P_eq_smul_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.Q_mem_line_P_P' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.P_mem_line_P_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.not_mem_ordinaryLines_of_third' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.EvenUpperBound.f_two_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.erdos_210.variants.even_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.denom_O_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.O_ne_P' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.O_ne_Q' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.O_notMem_boroczkySet' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.boroczkyCenterSet_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.boroczkyCenterSet_not_collinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos210.Mod4Eq1Center.diam_val' depends on axioms: [propext, Quot.sound]\n'Erdos210.Mod4Eq1Center.diam_ne' depends on axioms: [propext, Quot.sound]\n'Erdos210.Mod4Eq1Center.add_diam_mod_ne_two_mul_mod' depends on axioms: [propext, Quot.sound]\n'Erdos210.Mod4Eq1Center.add_diam_mod_parity' depends on axioms: [propext, Quot.sound]",
+  "teoremler": [
+    "Erdos210.f_le",
+    "Erdos210.EvenUpperBound.eq_of_mul_eq_sub",
+    "Erdos210.EvenUpperBound.mod_add_of_lt",
+    "Erdos210.EvenUpperBound.eq_of_add_mod_eq_two_mul_mod",
+    "Erdos210.EvenUpperBound.partner_mod_add",
+    "Erdos210.EvenUpperBound.cos_sub_cos_eq",
+    "Erdos210.EvenUpperBound.sin_sub_sin_eq",
+    "Erdos210.EvenUpperBound.line_eq_of_mem_of_mem_of_ne",
+    "Erdos210.EvenUpperBound.denom_linear",
+    "Erdos210.EvenUpperBound.denom_P_pos",
+    "Erdos210.EvenUpperBound.denom_P_ne_zero",
+    "Erdos210.EvenUpperBound.denom_Q_ne_zero",
+    "Erdos210.EvenUpperBound.projPt_eq_imp",
+    "Erdos210.EvenUpperBound.projPt_mem_line_of_lincomb",
+    "Erdos210.EvenUpperBound.not_mem_line_Q_Q_of_z_ne_zero",
+    "Erdos210.EvenUpperBound.P_ne_Q",
+    "Erdos210.EvenUpperBound.P_injOn",
+    "Erdos210.EvenUpperBound.Q_injOn",
+    "Erdos210.EvenUpperBound.eq_of_Q_mem_of_Q_mem_of_z_ne_zero",
+    "Erdos210.EvenUpperBound.boroczkySet_card",
+    "Erdos210.EvenUpperBound.boroczkySet_not_collinear",
+    "Erdos210.EvenUpperBound.Q_mem_line_Q_Q",
+    "Erdos210.EvenUpperBound.P_sub_P_eq_smul_Q",
+    "Erdos210.EvenUpperBound.Q_mem_line_P_P",
+    "Erdos210.EvenUpperBound.P_mem_line_P_Q",
+    "Erdos210.EvenUpperBound.not_mem_ordinaryLines_of_third",
+    "Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_subset",
+    "Erdos210.EvenUpperBound.ordinaryLines_boroczkySet_card_le",
+    "Erdos210.EvenUpperBound.f_two_mul_le",
+    "Erdos210.erdos_210.variants.even_upper_bound",
+    "Erdos210.Mod4Eq1Center.denom_O_ne_zero",
+    "Erdos210.Mod4Eq1Center.O_ne_P",
+    "Erdos210.Mod4Eq1Center.O_ne_Q",
+    "Erdos210.Mod4Eq1Center.O_notMem_boroczkySet",
+    "Erdos210.Mod4Eq1Center.boroczkyCenterSet_card",
+    "Erdos210.Mod4Eq1Center.boroczkyCenterSet_not_collinear",
+    "Erdos210.Mod4Eq1Center.diam_val",
+    "Erdos210.Mod4Eq1Center.diam_ne",
+    "Erdos210.Mod4Eq1Center.add_diam_mod_ne_two_mul_mod",
+    "Erdos210.Mod4Eq1Center.add_diam_mod_parity",
+    "Erdos210.Mod4Eq1Center.P_diam_mem_line",
+    "Erdos210.Mod4Eq1Center.P_mem_line_O_Q_of_parity",
+    "Erdos210.Mod4Eq1Center.filter_mod2_ne_eq_image",
+    "Erdos210.Mod4Eq1Center.card_filter_mod2_ne",
+    "Erdos210.Mod4Eq1Center.filter_tangent_eq",
+    "Erdos210.Mod4Eq1Center.filter_centerRay_eq",
+    "Erdos210.Mod4Eq1Center.tangentLines_subset_ordinaryLines",
+    "Erdos210.Mod4Eq1Center.centerRayLines_subset_ordinaryLines",
+    "Erdos210.Mod4Eq1Center.tangentLines_card",
+    "Erdos210.Mod4Eq1Center.centerRayLines_card",
+    "Erdos210.Mod4Eq1Center.disjoint_tangentLines_centerRayLines",
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_subset",
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_eq",
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_card_eq",
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_card_le",
+    "Erdos210.Mod4Eq1Center.f_four_mul_add_one_le",
+    "Erdos210.Mod4Eq1Center.ordinaryLines_boroczkyCenterSet_eq_one_subset",
+    "Erdos210.Mod4Eq1Center.f_five_le_four",
+    "Erdos210.erdos_210.variants.mod_four_one_upper_bound",
+    "Erdos210.erdos_210.variants.mod4_eq1_upper_bound",
+    "Erdos210.eventually_mod_four_one_exact"
+  ]
+}

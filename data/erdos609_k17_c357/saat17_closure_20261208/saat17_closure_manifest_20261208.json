@@ -1,0 +1,1233 @@
+{
+  "date_utc": "2026-12-08",
+  "directive": "AlpLab Saat 17 - KONU-4-ONCU-ARGE-VITRIN Ozel Direktif 3 - Erdos #609 K_17 rem-5 Closer",
+  "cost_usd": "0.0000 USD",
+  "chr36_count": 0,
+  "verifier_script_path": "/home/alp/workspace/agent-hub/projects/tools/k4_erdos609_k17_saat17_closer_20261208.py",
+  "verifier_script_sha256": "06a88f72034a7c9c5c307c7dce48fc6cc2b542f947e5580fdd7468ae401aedb0",
+  "k17_profile_accounting": {
+    "total_canonical_profiles": 64,
+    "prior_closed_profiles": 59,
+    "newly_closed_full_profiles_d0_eq_6": [
+      [
+        6,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        4,
+        3,
+        3
+      ]
+    ],
+    "newly_closed_full_profiles_count": 2,
+    "updated_closed_profiles": 61,
+    "closure_percentage": 95.3125,
+    "delta_max_ge_6_remaining": 0,
+    "delta_max_eq_4_remaining": 0,
+    "remaining_open_profiles_delta_max_5": [
+      [
+        5,
+        5,
+        4,
+        2
+      ],
+      [
+        5,
+        5,
+        3,
+        3
+      ],
+      [
+        5,
+        4,
+        4,
+        3
+      ]
+    ],
+    "remaining_open_profiles_count": 3
+  },
+  "audit_1730_trt_7plus7_status": {
+    "rem5_manifest_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/rem5_audit_20261208/rem5_audit_manifest_20261208.json",
+    "rem5_manifest_sha256": "9958e01f5230b890d2f463fd5432a2a1d443ab4aef9a115ad57cd5c4c5c5a6f4",
+    "unboosted_7plus7_manifest_exists": false,
+    "profiles": {
+      "p_6_5_3_2": {
+        "profile": [
+          6,
+          5,
+          3,
+          2
+        ],
+        "total_cubes": 18,
+        "prior_bcp_closed_11": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12,
+          17
+        ],
+        "open_7_at_1730_trt": [
+          5,
+          6,
+          10,
+          13,
+          14,
+          15,
+          16
+        ],
+        "unboosted_7plus7_closed_count": 0,
+        "closed_via_boosted_monolithic_lrat_all_18": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      "p_6_4_3_3": {
+        "profile": [
+          6,
+          4,
+          3,
+          3
+        ],
+        "total_cubes": 18,
+        "prior_bcp_closed_11": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          11,
+          12,
+          17
+        ],
+        "open_7_at_1730_trt": [
+          5,
+          6,
+          10,
+          13,
+          14,
+          15,
+          16
+        ],
+        "unboosted_7plus7_closed_count": 0,
+        "closed_via_boosted_monolithic_lrat_all_18": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    "prior_bcp_cubes_verified_pure_python": 22,
+    "unboosted_7plus7_closed_at_1730_trt": 0,
+    "unboosted_7plus7_closed_live": 0,
+    "boosted_monolithic_closed_target_cubes": 14,
+    "boosted_monolithic_closed_all_d6_cubes": 36
+  },
+  "from_scratch_cnf_regeneration_sha256": {
+    "p_6_5_3_2.cnf": "94e9ade280c4239ce64b47d5eceea2adfd93f735ef3f210de78f63c5648aca18",
+    "p_6_4_3_3.cnf": "9499ce1c2dc22f6f31111a7b0de311ede14fe528d73a00aeaca22aee6a5147f2",
+    "5542_base.cnf": "f5a225b10b74b8cb261cb6d08a09d6d6bc89dc38e10ed4c866d81d820f6493c0",
+    "5533_casc.cnf": "172c18071ff32272dfc6b7038c97ea8c56294dd117e807fab1f3f79828d66161",
+    "5443_casc.cnf": "00eca6a54dac17ea6c15e11ff4087deb91ce3155e6fe4c6f58e744fed1a45a14"
+  },
+  "monolithic_pure_rup_lrat_closures": [
+    {
+      "name": "profile_6_5_3_2_monolithic",
+      "status": "UNSAT_PURE_RUP_LRAT_VERIFIED",
+      "nvars": 18291,
+      "nclauses": 158154,
+      "rup_steps": 193311,
+      "del_steps": 93379,
+      "rat_steps": 0,
+      "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/p_6_5_3_2.cnf",
+      "cnf_sha256": "94e9ade280c4239ce64b47d5eceea2adfd93f735ef3f210de78f63c5648aca18",
+      "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/p_6_5_3_2.lrat",
+      "lrat_sha256": "4825df26586d2ad23eb5bc2f340bea2bc9187f30cfb8465be0794b5d15efa4c9",
+      "lrat_bytes": 59691170,
+      "verify_elapsed_s": 10.181
+    },
+    {
+      "name": "profile_6_4_3_3_monolithic",
+      "status": "UNSAT_PURE_RUP_LRAT_VERIFIED",
+      "nvars": 14102,
+      "nclauses": 130272,
+      "rup_steps": 338781,
+      "del_steps": 163852,
+      "rat_steps": 0,
+      "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/p_6_4_3_3.cnf",
+      "cnf_sha256": "9499ce1c2dc22f6f31111a7b0de311ede14fe528d73a00aeaca22aee6a5147f2",
+      "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/p_6_4_3_3.lrat",
+      "lrat_sha256": "5e9839d6ff5005daf2dc796301544145ae9889b115adcd6719e92ed9528c1458",
+      "lrat_bytes": 108147575,
+      "verify_elapsed_s": 17.491
+    },
+    {
+      "name": "lemma_n17_alpha8_dmin3_delta5_max35",
+      "status": "UNSAT_PURE_RUP_LRAT_VERIFIED",
+      "nvars": 5682,
+      "nclauses": 33388,
+      "rup_steps": 6292,
+      "del_steps": 3960,
+      "rat_steps": 0,
+      "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/lemma_n17_alpha8_dmin3_delta5_max35.cnf",
+      "cnf_sha256": "52d55a8eecfb963786c868a1713cb36c06daa039c1c009068152f371ba39ca2f",
+      "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/lemma_n17_alpha8_dmin3_delta5_max35.lrat",
+      "lrat_sha256": "3c809dd1ae1cbd5b6dbd199c0928630ce7d1477b4c15aa875bbc3b3d8b2263cf",
+      "lrat_bytes": 1781989,
+      "verify_elapsed_s": 1.214
+    }
+  ],
+  "saat17_boosted_delta5_cnc_closures": {
+    "total_saat17_d5_cubes": 45,
+    "closed_saat17_d5_cubes": 20,
+    "open_saat17_d5_cubes": 25,
+    "total_verified_rup_steps": 259,
+    "rat_steps": 0,
+    "profiles": {
+      "saat17_p_5_4_4_3": {
+        "profile": [
+          5,
+          4,
+          4,
+          3
+        ],
+        "mode": "5443_casc",
+        "nvars": 14022,
+        "nclauses": 128247,
+        "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3.cnf",
+        "cnf_sha256": "76a8dc9840c8344240626754972c92fd3f15c791b740461f3e29bc87c5553877",
+        "cube_tree_tautology_verified": true,
+        "total_cubes": 13,
+        "closed_cubes": 9,
+        "open_cubes": 4,
+        "closed_cube_indices": [
+          0,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "open_cube_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "verified_pure_rup_steps": 42,
+        "rat_steps": 0,
+        "l2_eq6_halfspace_closed": true,
+        "closed_cube_receipts": [
+          {
+            "idx": 0,
+            "cube": [
+              81,
+              585
+            ],
+            "rup_steps": 2,
+            "del_steps": 2,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "0a3cccf3dca2a58916add8c26d8176c80a56ca9983102d963221159904778b09",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_00.lrat",
+            "lrat_sha256": "78fcb018f908c132c83258d5c82848e077841fc18bea1c5522baa20c31699e28"
+          },
+          {
+            "idx": 5,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              93
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "c9153705ea55803309dd9df31f67f2d6127210a79556bcaa00e4d59de5d5e0cc",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_05.lrat",
+            "lrat_sha256": "217fade119edb8bfbcca181aca8063d58c82e6f3749c7778e2e7c3c21a253ca8"
+          },
+          {
+            "idx": 6,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              1137
+            ],
+            "rup_steps": 30,
+            "del_steps": 30,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "ff7a069cdba1e9f5628cab2010138b0453196baf65ca4044db4183da36c89836",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_06.lrat",
+            "lrat_sha256": "7e3ebcf87f14bcb27a825d56d32f21440bfd92bae71d65a3fe077c38a6197bb8"
+          },
+          {
+            "idx": 7,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              -1137
+            ],
+            "rup_steps": 4,
+            "del_steps": 4,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "18c8e6ce480fba61b1dac0a6fff44b78745dabc4fe05030b6931941c2edc2a16",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_07.lrat",
+            "lrat_sha256": "742fde40cf034fa051af8076cd47d7dcf349dcadc6ee123a0a68d79c77604112"
+          },
+          {
+            "idx": 8,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              145
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "628f4acf61da3c69a21e6e4763ec9bf7163a80dfa9d0c8c9d199e9ef87c7f6ef",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_08.lrat",
+            "lrat_sha256": "77ace8a4ff5a16b7a4f218a254892aadcbf3b78ae1054dc323c9fa431ddfa7ae"
+          },
+          {
+            "idx": 9,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              -145
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "f99ac011820c3033edfd3650eb2dfa1ee3d0b5661fe37998b5fb2724cd1554b1",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_09.lrat",
+            "lrat_sha256": "77ace8a4ff5a16b7a4f218a254892aadcbf3b78ae1054dc323c9fa431ddfa7ae"
+          },
+          {
+            "idx": 10,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              26
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "e1bc359347d0aa3f517db72e78782465d53fe24ac07894ef53748b7e6da2ad8a",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_10.lrat",
+            "lrat_sha256": "77ace8a4ff5a16b7a4f218a254892aadcbf3b78ae1054dc323c9fa431ddfa7ae"
+          },
+          {
+            "idx": 11,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              -26
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "17d908ddcc4829463ffb37f16bf1d841f9d3377b4007c9cb29385eab1f462bde",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_11.lrat",
+            "lrat_sha256": "77ace8a4ff5a16b7a4f218a254892aadcbf3b78ae1054dc323c9fa431ddfa7ae"
+          },
+          {
+            "idx": 12,
+            "cube": [
+              -81
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "3d4cf5ad4a90f2c766b4c9f880ddc89527d8023f64a19ea67a9b875957d9e3ef",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_4_4_3_cubes/cube_12.lrat",
+            "lrat_sha256": "45c37ef29bbf4a39c68291994233c4189dd3d2372a78be4e1a2ba3dc4eb2b2e3"
+          }
+        ],
+        "open_subcubes": [
+          {
+            "idx": 1,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              93
+            ],
+            "cube_cnf_sha256": "1e7b071e338bd10576320ab5ac21345c5e309d10bf005a7596c771ed37d274d8"
+          },
+          {
+            "idx": 2,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              -93
+            ],
+            "cube_cnf_sha256": "50f1eb96d8fea9e0f8fc896e72922a07450390aa2a15b03c374fd3a3844d1b60"
+          },
+          {
+            "idx": 3,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              93
+            ],
+            "cube_cnf_sha256": "bdd81922d38ae9d2262ebfff42a585b3d4e495bf2cfe58a6131452a9be368ab3"
+          },
+          {
+            "idx": 4,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              -93
+            ],
+            "cube_cnf_sha256": "50b8d891a34e127e22d32bf4f4bdcea62125ff2479cf6ffddc790de9ec8db227"
+          }
+        ]
+      },
+      "saat17_p_5_5_3_3": {
+        "profile": [
+          5,
+          5,
+          3,
+          3
+        ],
+        "mode": "5533_casc",
+        "nvars": 14018,
+        "nclauses": 128037,
+        "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3.cnf",
+        "cnf_sha256": "c16bfcdcacaf061a4260d8d60b1ae0416c732f3d2a8eaf5d851219e5fb2c46ee",
+        "cube_tree_tautology_verified": true,
+        "total_cubes": 13,
+        "closed_cubes": 8,
+        "open_cubes": 5,
+        "closed_cube_indices": [
+          0,
+          5,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "open_cube_indices": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "verified_pure_rup_steps": 13,
+        "rat_steps": 0,
+        "l2_eq6_halfspace_closed": true,
+        "closed_cube_receipts": [
+          {
+            "idx": 0,
+            "cube": [
+              81,
+              585
+            ],
+            "rup_steps": 2,
+            "del_steps": 2,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "bdb39862f7b5a5c0f3c69dc4c6274a069ef5143d000207ebe26f1586c8e94b48",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_00.lrat",
+            "lrat_sha256": "13ebfc5164d8e777a67a1534c5bdfda581fbf4f70aaaaff4b4f470cd774fd747"
+          },
+          {
+            "idx": 5,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              93
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "a37a7624bd6660c17c4f775170224f01f59412977e9ea3e6a581a4e383a102a4",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_05.lrat",
+            "lrat_sha256": "355bee861e42561535f4bb45ce86b09dbfdbdc9d09fd49bb140c865880890679"
+          },
+          {
+            "idx": 7,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              -1137
+            ],
+            "rup_steps": 5,
+            "del_steps": 5,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "db9c69056c8d025a57c3bfb6fca7885ead9c96255d8295a5aa9f58cf8ad1a056",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_07.lrat",
+            "lrat_sha256": "0ad66f40745f5058c4ca1b9ae382dc2927dec1a0b561d03dc57195a294aa21d0"
+          },
+          {
+            "idx": 8,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              145
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "882b40864121def0f8cc1964efbc2c094b7f527898c52e240dcab9269c732a49",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_08.lrat",
+            "lrat_sha256": "cc12f6d71faf9cd3be924b8eae85ed698147d45536a13c5af7506a8cdb0dcebe"
+          },
+          {
+            "idx": 9,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              -145
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "6e30922d651eb072e8f2574cda68e3071883174d816546d355f768239906e62a",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_09.lrat",
+            "lrat_sha256": "cc12f6d71faf9cd3be924b8eae85ed698147d45536a13c5af7506a8cdb0dcebe"
+          },
+          {
+            "idx": 10,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              26
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "fe88a844a36d878142339d4101e4b7d80fae5f530fc322cbfb88af4627eb1ca4",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_10.lrat",
+            "lrat_sha256": "cc12f6d71faf9cd3be924b8eae85ed698147d45536a13c5af7506a8cdb0dcebe"
+          },
+          {
+            "idx": 11,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              -26
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "9f8073a46c54b25b1449fb6ee97a8b8aac0ec23522036a5dd345b250c404615d",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_11.lrat",
+            "lrat_sha256": "cc12f6d71faf9cd3be924b8eae85ed698147d45536a13c5af7506a8cdb0dcebe"
+          },
+          {
+            "idx": 12,
+            "cube": [
+              -81
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "8c470df6a9cf74a9035d0ae673c3cc517bdcc0666220820e3d7f7f4dd48fbbe2",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_3_3_cubes/cube_12.lrat",
+            "lrat_sha256": "251547f5d1633d973fe76900733440ac3a8e2425e947275cc8750bba65bad9a2"
+          }
+        ],
+        "open_subcubes": [
+          {
+            "idx": 1,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              93
+            ],
+            "cube_cnf_sha256": "1b507e747e7567e5b0f5064d8d7f6b459ae9389c01a85aef80b90c87636281a4"
+          },
+          {
+            "idx": 2,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              -93
+            ],
+            "cube_cnf_sha256": "4fbb533f32c1302a0fdd6232539a3c00b26191b7bf4b1fb895947221f0d0149a"
+          },
+          {
+            "idx": 3,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              93
+            ],
+            "cube_cnf_sha256": "470bd542b58e82f2dcf1444adb40a529e931acd9ae4641f84489f305a4a77db7"
+          },
+          {
+            "idx": 4,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              -93
+            ],
+            "cube_cnf_sha256": "64ea773f18547443dc43ae22410b413dbd46704e88505c5e2735ebe840926e33"
+          },
+          {
+            "idx": 6,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              1137
+            ],
+            "cube_cnf_sha256": "76a90dfa6347e9220ec186a4cd1e0bda96abdf1363c35601c2dca3bcf162b222"
+          }
+        ]
+      },
+      "saat17_p_5_5_4_2": {
+        "profile": [
+          5,
+          5,
+          4,
+          2
+        ],
+        "mode": "5542_base",
+        "nvars": 13765,
+        "nclauses": 128393,
+        "cnf_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_4_2.cnf",
+        "cnf_sha256": "39412684162ee4c28aa9a9bd42038f62ec8502c0c3c4717866fcd3f6c76438d3",
+        "cube_tree_tautology_verified": true,
+        "total_cubes": 19,
+        "closed_cubes": 3,
+        "open_cubes": 16,
+        "closed_cube_indices": [
+          11,
+          15,
+          18
+        ],
+        "open_cube_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17
+        ],
+        "verified_pure_rup_steps": 204,
+        "rat_steps": 0,
+        "l2_eq6_halfspace_closed": false,
+        "closed_cube_receipts": [
+          {
+            "idx": 11,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              93
+            ],
+            "rup_steps": 86,
+            "del_steps": 75,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "a64f22a734336ca024f52797dc41893a7a0660bb82ac80ca741f99177ba8d5cd",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_4_2_cubes/cube_11.lrat",
+            "lrat_sha256": "560e545a546df01e975cc6773422d8e55dbeca9cdb0be0d5ce892504f2079fc6"
+          },
+          {
+            "idx": 15,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              -145
+            ],
+            "rup_steps": 117,
+            "del_steps": 87,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "24ba3d17db5c9748dbbdbad3ec364482f817d89105c708ce26ebc3d2efdfdbce",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_4_2_cubes/cube_15.lrat",
+            "lrat_sha256": "7606ed731e563994046934cc9408f12799bef97033f9533687a759a8d9ac3773"
+          },
+          {
+            "idx": 18,
+            "cube": [
+              -81
+            ],
+            "rup_steps": 1,
+            "del_steps": 1,
+            "rat_steps": 0,
+            "verified_python": true,
+            "verified_cpp": true,
+            "cube_cnf_sha256": "4ffa5e0377907c92e2843de2f420796fe2a2c8296869694ddaef102af9edd69f",
+            "lrat_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/saat17_closure_20261208/saat17_p_5_5_4_2_cubes/cube_18.lrat",
+            "lrat_sha256": "4f5e8494299c638904f21a9a3787af32e16afd915daf691c9e50363cb8860c63"
+          }
+        ],
+        "open_subcubes": [
+          {
+            "idx": 0,
+            "cube": [
+              81,
+              585,
+              85,
+              137,
+              93
+            ],
+            "cube_cnf_sha256": "ce7172a80b395222f6e3ef19a525133a187077491fdb76f20edf0d94efc0e9e9"
+          },
+          {
+            "idx": 1,
+            "cube": [
+              81,
+              585,
+              85,
+              137,
+              -93
+            ],
+            "cube_cnf_sha256": "55fbd7e572cd85f9a6c2f4ee65806105ee76b8541ffcb39c1fc361f48aa538e1"
+          },
+          {
+            "idx": 2,
+            "cube": [
+              81,
+              585,
+              85,
+              -137
+            ],
+            "cube_cnf_sha256": "b4760ceef2f7607baff0d180e0156169485a7e31487621cb8e55973afce38c77"
+          },
+          {
+            "idx": 3,
+            "cube": [
+              81,
+              585,
+              -85,
+              141,
+              145
+            ],
+            "cube_cnf_sha256": "5bfe88e558a4da3edb73b2f8cda98a68e52830f1de0d04f8c393f6b799ac0aca"
+          },
+          {
+            "idx": 4,
+            "cube": [
+              81,
+              585,
+              -85,
+              141,
+              -145
+            ],
+            "cube_cnf_sha256": "78468c81ab65fd40f114521593617ea77ddf319468dcab63765815b9724e8412"
+          },
+          {
+            "idx": 5,
+            "cube": [
+              81,
+              585,
+              -85,
+              -141,
+              26
+            ],
+            "cube_cnf_sha256": "e116db712516da1428c872d1e5e7ec0ea97e2a60b3073cb20fa352d500cb15da"
+          },
+          {
+            "idx": 6,
+            "cube": [
+              81,
+              585,
+              -85,
+              -141,
+              -26
+            ],
+            "cube_cnf_sha256": "40292a9c6b42db98428fa469a65b6e9e20331c79e95fa7330c3c62e7f8f96d3c"
+          },
+          {
+            "idx": 7,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              93
+            ],
+            "cube_cnf_sha256": "d0fd5637f9b02e674f646a3f9f74729044dffea849b549ee177f76a0ffdfc810"
+          },
+          {
+            "idx": 8,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              1137,
+              -93
+            ],
+            "cube_cnf_sha256": "d7dd2a5753f16f4065c2c2699236f4bdc12238ad583237fc9690417236583a61"
+          },
+          {
+            "idx": 9,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              93
+            ],
+            "cube_cnf_sha256": "6292870ffca9c44150b07e7a8c25c83a800eddc1d1ef0074275c8cc2fdd93dc1"
+          },
+          {
+            "idx": 10,
+            "cube": [
+              81,
+              -585,
+              85,
+              137,
+              -1137,
+              -93
+            ],
+            "cube_cnf_sha256": "1ce7ccfd595348423a8f8fb1af209fbfdb71eee80796375cb0f27b03aecc261c"
+          },
+          {
+            "idx": 12,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              1137
+            ],
+            "cube_cnf_sha256": "70c26f02eb8659d91e154504b99b0071ebf55621668f23d971da924f03f7d24b"
+          },
+          {
+            "idx": 13,
+            "cube": [
+              81,
+              -585,
+              85,
+              -137,
+              -93,
+              -1137
+            ],
+            "cube_cnf_sha256": "e0b0437c6c42fa3b129f24fdd6f662ed59c24f3676195b64e82a1dcf1b7c79e6"
+          },
+          {
+            "idx": 14,
+            "cube": [
+              81,
+              -585,
+              -85,
+              141,
+              145
+            ],
+            "cube_cnf_sha256": "d940e34c781cfdbf897526c067ffb7a9777dad8fe7609be8b324bca7dc860b76"
+          },
+          {
+            "idx": 16,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              26
+            ],
+            "cube_cnf_sha256": "fe25ce9a0b88dafac91e5273bac789e4592fca4d2ba72890cf93cb12836442c8"
+          },
+          {
+            "idx": 17,
+            "cube": [
+              81,
+              -585,
+              -85,
+              -141,
+              -26
+            ],
+            "cube_cnf_sha256": "25359215b5c1e19569f07e0cbd61c6d3bf27d0806a82d16e3894be48dcde651d"
+          }
+        ]
+      }
+    }
+  },
+  "prior_w2_delta5_gzipped_subcubes_verified": {
+    "trees_w2_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/trees_w2.json",
+    "trees_w2_sha256": "0d4116579660021eb1805703a876d1253d7a3d74f38f1d2dd055f7f0ee6e2eee",
+    "verified_w2_subcubes_count": 16,
+    "total_rup_steps": 1100,
+    "rat_steps": 0,
+    "subcubes": [
+      {
+        "mode": "5443_casc",
+        "idx": 10,
+        "cube": [
+          81,
+          85,
+          -137,
+          93
+        ],
+        "rup_steps": 31,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c010.lrat_gz",
+        "lrat_gz_sha256": "f1c3224396a36e6610f105ec04b650861d1c58da86eab6c2a3d1beea202c8ad4"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 11,
+        "cube": [
+          81,
+          85,
+          -137,
+          -93
+        ],
+        "rup_steps": 145,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c011.lrat_gz",
+        "lrat_gz_sha256": "87582a18ccac55460f65402a1865e094ff80d28c692aec645fe977f5f0edc194"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 12,
+        "cube": [
+          81,
+          -85,
+          141,
+          145
+        ],
+        "rup_steps": 26,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c012.lrat_gz",
+        "lrat_gz_sha256": "5e1fe820e249bd4a3ba88d0c10c776cf2f245bfed660c65cee96e23f1f6d763b"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 13,
+        "cube": [
+          81,
+          -85,
+          141,
+          -145
+        ],
+        "rup_steps": 23,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c013.lrat_gz",
+        "lrat_gz_sha256": "52401dda6bbf11b523a112f5c227dac12b4ca3d0f510c1d50afe8628c5115ee1"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 14,
+        "cube": [
+          81,
+          -85,
+          -141,
+          22
+        ],
+        "rup_steps": 32,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c014.lrat_gz",
+        "lrat_gz_sha256": "e951c5c3b7d6102d97dc7907503cbe969e10a2f40712b9f5499e630c1cf7716f"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 15,
+        "cube": [
+          81,
+          -85,
+          -141,
+          -22
+        ],
+        "rup_steps": 26,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c015.lrat_gz",
+        "lrat_gz_sha256": "d3da86f3e6c8712c6cfda198912336bbb5de5f4e866d169acc36ab5135ad6d06"
+      },
+      {
+        "mode": "5443_casc",
+        "idx": 16,
+        "cube": [
+          -81
+        ],
+        "rup_steps": 1,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5443_casc_w2_c016.lrat_gz",
+        "lrat_gz_sha256": "ed691d9d9eed6499c5e4b78abbab5b3408c2527020f632616cfb865b89357942"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 10,
+        "cube": [
+          81,
+          85,
+          -137,
+          93
+        ],
+        "rup_steps": 62,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c010.lrat_gz",
+        "lrat_gz_sha256": "e7d1d547326a247d6a011aac0871590d5b2857bc63df36eee895a388015e79a2"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 16,
+        "cube": [
+          81,
+          -85,
+          141,
+          145
+        ],
+        "rup_steps": 30,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c016.lrat_gz",
+        "lrat_gz_sha256": "d8d0c81ec2f85804a9eb515185529962465d5003dd5e914698fdcbd2c5c0eb5f"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 17,
+        "cube": [
+          81,
+          -85,
+          141,
+          -145
+        ],
+        "rup_steps": 19,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c017.lrat_gz",
+        "lrat_gz_sha256": "42da9cb30d12e151160150f7fb015f4da069e1b3f391d5644349a57c736a522e"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 18,
+        "cube": [
+          81,
+          -85,
+          -141,
+          22
+        ],
+        "rup_steps": 120,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c018.lrat_gz",
+        "lrat_gz_sha256": "642e14b020570451c874349c93de7a8833eb3934a872489d7828427e898cafb1"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 19,
+        "cube": [
+          81,
+          -85,
+          -141,
+          -22
+        ],
+        "rup_steps": 83,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c019.lrat_gz",
+        "lrat_gz_sha256": "50e0e7de26cbbc96a12e2ee48752ac8f176d76131d2f9242c035782b3a173fe5"
+      },
+      {
+        "mode": "5533_casc",
+        "idx": 20,
+        "cube": [
+          -81
+        ],
+        "rup_steps": 1,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5533_casc_w2_c020.lrat_gz",
+        "lrat_gz_sha256": "d41ccd584195093b29e0d5f1592148417f8449b3c7c1a52954e26066e24f75f4"
+      },
+      {
+        "mode": "5542_base",
+        "idx": 10,
+        "cube": [
+          81,
+          93,
+          -137,
+          585
+        ],
+        "rup_steps": 78,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5542_base_w2_c010.lrat_gz",
+        "lrat_gz_sha256": "6d6512fed85fa4c30309294351d95c849fff7aacf4fdec0b2861b9c8903d3b5e"
+      },
+      {
+        "mode": "5542_base",
+        "idx": 11,
+        "cube": [
+          81,
+          93,
+          -137,
+          -585
+        ],
+        "rup_steps": 422,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5542_base_w2_c011.lrat_gz",
+        "lrat_gz_sha256": "a40a676ae55c1209802e388cd05dd3ea8e85bc4bc86be75db10941a28d9c1680"
+      },
+      {
+        "mode": "5542_base",
+        "idx": 32,
+        "cube": [
+          -81
+        ],
+        "rup_steps": 1,
+        "rat_steps": 0,
+        "lrat_gz_path": "/home/alp/workspace/agent-hub/projects/data/erdos609_k17_c357/open5_closure_20261208/cnc_subcubes/5542_base_w2_c032.lrat_gz",
+        "lrat_gz_sha256": "24fe8011eb4576d8eb0512387cec7fcd78fb1f9e8bd510c73c8581bf4276b3ef"
+      }
+    ]
+  },
+  "lean_4_36_0_trust0_soundness": {
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "lean_path": "/home/alp/workspace/agent-hub/projects/formal/Erdos609K17Saat17ClosureSoundness.lean",
+    "lean_sha256": "612d097629caccee13df26cbe4307ab543749830acc55ebe815524e9fab1b0ee",
+    "trust_level": 0,
+    "warning_as_error": true,
+    "sorryAx_count": 0,
+    "classical_choice_count": 0,
+    "universal_zero_decide_theorems": 9,
+    "finite_decide_theorems": 3,
+    "total_theorems": 12,
+    "exit_code": 0,
+    "elapsed_s": 12.94
+  },
+  "total_elapsed_s": 60.177
+}
