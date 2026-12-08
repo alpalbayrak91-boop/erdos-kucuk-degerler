@@ -1,0 +1,197 @@
+{
+  "canonical_sha256": "92dcdd0ead52f91a851c42744db9ca4adf3e53d2265de1626cb54ff5614ecb91",
+  "coi0_sentez_V15_TUR_20261208212321_4F91E1": {
+    "c_n_1_5_n11_to_34": [
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8
+    ],
+    "c_n_2_3_n7_to_34": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      8
+    ],
+    "matched_44_of_44": true,
+    "n_max_T7_c15": 30,
+    "n_max_T7_c23": 31,
+    "verdict": "TUTUYOR"
+  },
+  "cost_usd": 0.0,
+  "elapsed_sec": 15.499,
+  "kneser_and_odd_graphs": {
+    "kg_12_4_two_seed_t5": true,
+    "kg_13_4_two_seed_t4": true,
+    "kg_n_2_exact_4_to_10": [
+      6,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "kg_n_3_exact_6_to_11": [
+      20,
+      9,
+      5,
+      5,
+      4,
+      4
+    ],
+    "odd_graph_O3_kg73_exact_b2": 9,
+    "odd_graph_O3_kg73_witness": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        1,
+        6
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        0,
+        2,
+        4
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        0,
+        5,
+        6
+      ]
+    ]
+  },
+  "status": "ALL_CHECKS_PASSED",
+  "suite": "SAAT-fsporkulubu9-202612082120",
+  "twin_collapse_and_cubic_parity": {
+    "antiprism_isomorphic_to_C2n_1_2": true,
+    "cubic_min_achievers_n2_to_8_nauty_census": [
+      1,
+      1,
+      5,
+      1,
+      82,
+      1,
+      3988
+    ],
+    "cubic_total_connected_n2_to_8_A002851": [
+      1,
+      2,
+      5,
+      19,
+      85,
+      509,
+      4060
+    ],
+    "k14_two_round_drop": {
+      "C_29_1_14": 8,
+      "C_30_1_14": 6,
+      "drop": 2
+    },
+    "odd_cubic_family_G_4m_plus_2_verified_m": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "twin_quotient_b2_m3_to_23": [
+      3,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8
+    ]
+  }
+}
