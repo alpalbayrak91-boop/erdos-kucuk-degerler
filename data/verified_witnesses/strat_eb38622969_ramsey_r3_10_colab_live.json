@@ -1,0 +1,103 @@
+{
+  "problem": "Ramsey_R_3_10_n40",
+  "n": 40,
+  "witness": [
+    43026252866,
+    17330931861,
+    138782314762,
+    37046460948,
+    4333256746,
+    567474786896,
+    69831237793,
+    551979336002,
+    38805735044,
+    146298439976,
+    71408568577,
+    4336948738,
+    283551803428,
+    154754240584,
+    1344545936,
+    567206807809,
+    70334452226,
+    277067669540,
+    554135339080,
+    421041308816,
+    897664950789,
+    489760538664,
+    824977720400,
+    70351194241,
+    139629695234,
+    43570563152,
+    154791055489,
+    551167729922,
+    71542292996,
+    279483319336,
+    53829779524,
+    5654054024,
+    148714555664,
+    571266830849,
+    353328209954,
+    1031899447561,
+    51819643968,
+    38741221892,
+    52084477952,
+    43089428640
+  ],
+  "sha256": "c52386a57de54cdbd74c463d98d73c4785ccdef53d82dd52d11470bb5e6503c5",
+  "tarih": "2026-12-08T20:45:24Z",
+  "paket": "STRAT-EB38622969",
+  "target_i10_zero_reached": false,
+  "literature_bounds": {
+    "lower_bound": 40,
+    "lower_bound_ref": "Exoo (1989), 39-vertex triangle-free graph with alpha=9",
+    "upper_bound_2013": 42,
+    "upper_bound_2013_ref": "Goedgebeur & Radziszowski (2013), EJC",
+    "upper_bound_2023": 41,
+    "upper_bound_2023_ref": "Angeltveit (2023), arXiv:2401.00392 (R(3,10) <= 41)"
+  },
+  "host": "8898ccdd2a73",
+  "cpus": 2,
+  "total_elapsed_s": 157.389,
+  "search_parameters": {
+    "algorithm": "C++17 OpenMP Exact-Bitmask Triangle-Free Edge-Transfer Tabu Search",
+    "threads": 2,
+    "time_budget_s": 155.0,
+    "tabu_tenure_range": "11 + (tid % 7) * 3",
+    "max_degree_bound": 9
+  },
+  "metrics": {
+    "seed_exact_i10": 21,
+    "seed_exact_i9": 5101,
+    "best_exact_i10": 21,
+    "best_exact_i9": 5101,
+    "best_edges": 178,
+    "best_deg_range": [
+      8,
+      9
+    ],
+    "triangle_free": true,
+    "total_evals": 377683,
+    "total_steps": 24143,
+    "evals_per_sec": 2436.6,
+    "workers": [
+      {
+        "tid": 0,
+        "mode": "incumbent_tabu",
+        "best_i10": 21,
+        "best_i9": 5101,
+        "edges": 178,
+        "evals": 193134,
+        "steps": 12280
+      },
+      {
+        "tid": 1,
+        "mode": "perturbed_incumbent_tabu",
+        "best_i10": 21,
+        "best_i9": 5101,
+        "edges": 178,
+        "evals": 184549,
+        "steps": 11863
+      }
+    ]
+  }
+}
