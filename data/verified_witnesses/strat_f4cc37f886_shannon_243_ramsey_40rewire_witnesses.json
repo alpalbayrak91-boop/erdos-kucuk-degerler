@@ -1,0 +1,157 @@
+{
+  "schema_version": "alplab.modal_shannon_ramsey.strat_f4cc37f886.v3",
+  "package_code": "STRAT-F4CC37F886",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "mulayimabi98",
+  "generated_utc": "2026-12-08T20:02:00Z",
+  "currency": "USD",
+  "modal_preflight_quota_and_cost": {
+    "pool_id": "MODAL_SERVERLESS_30",
+    "priority": 85,
+    "monthly_free_pool_usd": 30.0,
+    "monthly_safe_cap_usd": 28.5,
+    "pilot_budget_cap_usd": 1.0,
+    "pilot_wall_cap_sec": 300,
+    "daily_alarm_usd": 0.5,
+    "supported_regions": [
+      "us-east",
+      "us-west",
+      "us-central",
+      "eu-west",
+      "ap-south",
+      "ap-northeast"
+    ],
+    "default_pilot_region": "us-east",
+    "modal_cli_path": "/home/alp/.venvs/modal/bin/modal",
+    "modal_cli_installed": true,
+    "modal_cli_version": "1.7.0",
+    "modal_toml_present": false,
+    "modal_env_tokens_present": false,
+    "modal_profile_count": 0,
+    "cloud_deploy_status": "ALP_GEREKLI",
+    "root_cause_one_line": "KOK_NEDEN: kimlik_dogrulama_eksik — /home/alp/.modal.toml yok ve MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimsiz (modal 1.7.0 kurulu, profil bos; 0.00 USD harcama).",
+    "actual_modal_spent_nano_usd": 0,
+    "actual_modal_spent_usd": 0.0,
+    "net_billed_usd": 0.0,
+    "alp_bulut_search_cpu_sec": 0.0,
+    "compute_environment": "isolated_sandbox_vm_cpp17_pysat_cadical195_ortools_cpsat"
+  },
+  "shannon_c7_5_p4_manifold_243_states_certificate": {
+    "theorem": "SHANNON_C7_5_P4_MANIFOLD_243_STATES_UNIVERSAL_CLIQUE_AND_R_LE_4_NONEXISTENCE",
+    "verdict": "TANIK_YOK_PROVED_ALL_243_STATES_R_LE_4",
+    "graph": "C_7^5 (16807 vertices)",
+    "manifold_definition": "CORE_357 + 5 disjoint P4 paths, 3^5 = 243 independent sets of size 367",
+    "target_codeword_size": 368,
+    "valid_367_states_verified": 243,
+    "owner_cell_clique_audit_le6": {
+      "states_with_non_clique_le6": 0,
+      "total_non_clique_cells_le6": 0,
+      "cells_le6_range": [12082, 12139],
+      "cells_size1_range": [5, 10],
+      "max_cell_multiplicity": 3,
+      "distinct_size_signatures": 38,
+      "extremal_state_mask": 121,
+      "extremal_state_signature": [10, 250, 1475, 3010, 3610, 3727],
+      "elapsed_sec": 0.9145
+    },
+    "exhaustive_r_le_4_all_243_states": {
+      "r1_verdict": "TRIVIAL_BY_CLIQUE_THEOREM (max_cells=1, max_alpha<=1 < 2)",
+      "r2_active_ge3": 0,
+      "r2_max_alpha": 0,
+      "r2_witnesses": 0,
+      "r3_active_ge4": 7290,
+      "r3_max_alpha": 2,
+      "r3_witnesses": 0,
+      "r123_elapsed_sec": 0.7858,
+      "r4_total_4_subsets_certified": 180798367815,
+      "r4_grand_unique_evaluated": 22485435,
+      "r4_grand_active_ge5_cells": 174240,
+      "r4_grand_max_alpha_freed": 3,
+      "r4_grand_witnesses": 0,
+      "r4_elapsed_sec": 30.5104
+    },
+    "independent_pysat_cadical195_and_cpsat_crosscheck": {
+      "elapsed_sec": 1.6046,
+      "samples": [
+        {"state_mask": 0, "r4_vertices": [10217, 12604, 14733, 15685], "freed_count": 5, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 3, "pysat_cadical195_alpha_ge_5": "UNSAT"},
+        {"state_mask": 121, "r4_vertices": [1553, 10708, 3716, 8888], "freed_count": 4, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 2, "pysat_cadical195_alpha_ge_5": "UNSAT"},
+        {"state_mask": 121, "r4_vertices": [1553, 10708, 14329, 15075], "freed_count": 4, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 2, "pysat_cadical195_alpha_ge_5": "UNSAT"},
+        {"state_mask": 121, "r4_vertices": [14329, 15075, 13065, 15996], "freed_count": 4, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 2, "pysat_cadical195_alpha_ge_5": "UNSAT"},
+        {"state_mask": 121, "r4_vertices": [13065, 15996, 14027, 15384], "freed_count": 4, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 2, "pysat_cadical195_alpha_ge_5": "UNSAT"},
+        {"state_mask": 242, "r4_vertices": [15910, 10708, 6110, 8888], "freed_count": 4, "cpsat_status": "OPTIMAL", "cpsat_exact_alpha": 4, "pysat_cadical195_alpha_ge_5": "UNSAT"}
+      ]
+    }
+  },
+  "ramsey_r3_10_n40_certificates": {
+    "baseline_v8_deg9_i10_21": {
+      "g6": "ghSKIC`DK@GBH@C_`HK@GOCcc@Gc@GQOe_P?D?K?SOOOG_`OG_hA`@?oGOPI@AA`GCKACSGGDHC@OG_aOGCSGcA_D_C_SOIGA_@CqC??GO?aALABGCOSgH??On?`_I?dO_g",
+      "n": 40,
+      "edges": 178,
+      "min_deg": 8,
+      "max_deg": 9,
+      "triangles": 0,
+      "exact_I10": 21
+    },
+    "baseline_v9_tf_i10_19": {
+      "g6": "ghSKIC`DK@GBH@C_`HK@GOCcc@Gc@GQOe_P?D?K?SOOOG_`OG_hA`@?oGOPI@AA`GCKACSGGDHC@OG_aOGCSGcA_D_C_SOIGA_@CqC??GOAaALABGCOSgH??On?`_I?dO_g",
+      "n": 40,
+      "edges": 179,
+      "min_deg": 8,
+      "max_deg": 10,
+      "triangles": 0,
+      "exact_I10": 19
+    },
+    "exact_1_and_2_edge_swap_audit": {
+      "v8_deg9_1edge_tf_moves": 179,
+      "v8_deg9_1edge_deg9_moves": 178,
+      "v8_deg9_1edge_deg9_best_I10": 24,
+      "v8_deg9_2edge_swap_tf_moves": 474,
+      "v8_deg9_2edge_swap_tf_best_I10": 20,
+      "v8_deg9_2edge_swap_deg9_moves": 48,
+      "v8_deg9_2edge_swap_deg9_best_I10": 22,
+      "v9_tf_1edge_tf_moves": 179,
+      "v9_tf_1edge_tf_best_I10": 19,
+      "v9_tf_2edge_swap_tf_moves": 288,
+      "v9_tf_2edge_swap_tf_best_I10": 19,
+      "elapsed_sec": 0.0121
+    },
+    "exact_2rem_maximal_tf_completion_audit": {
+      "v8_deg9_pairs_tested": 15753,
+      "v8_deg9_completions_tested": 31506,
+      "v8_deg9_best_tf_I10": 21,
+      "v8_deg9_best_deg9_I10": 21,
+      "v9_tf_pairs_tested": 15931,
+      "v9_tf_completions_tested": 17576,
+      "v9_tf_best_tf_I10": 19,
+      "elapsed_sec": 1.752
+    },
+    "all_40_one_vertex_deg9_rewiring_pysat_cpsat_certificate": {
+      "theorem": "RAMSEY_R3_10_N40_V8_DEG9_ALL_40_ONE_VERTEX_REWIRING_EXACT_OPTIMUM_21",
+      "verdict": "OPTIMAL_LOCAL_MINIMUM_PROVED_40_OF_40",
+      "vertices_tested": 40,
+      "all_I10_eq_0_UNSAT_cadical195": true,
+      "all_cpsat_OPTIMAL": true,
+      "global_min_exact_I10": 21,
+      "baseline_exact_I10": 21,
+      "improved": false,
+      "elapsed_sec": 7.2299,
+      "best_rewire": {
+        "v_del": 0,
+        "i10_in_V_minus_v": 19,
+        "i9_in_V_minus_v": 3979,
+        "pysat_cadical195_I10_eq_0": "UNSAT",
+        "cpsat_status": "OPTIMAL",
+        "exact_min_i10": 21,
+        "deg_v": 9,
+        "neighbors_v": [1, 6, 10, 15, 20, 23, 26, 33, 35]
+      }
+    },
+    "sa_tunneling_audit": {
+      "restarts": 24,
+      "total_steps": 288000,
+      "best_tf_I10": 19,
+      "best_deg9_I10": 21,
+      "elapsed_sec": 0.8155
+    }
+  }
+}
