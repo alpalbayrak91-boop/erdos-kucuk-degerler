@@ -185,11 +185,14 @@ def audit_lrat_bridge_lean(lean_src: str) -> dict[str, Any]:
     has_auto_false = "set_option autoImplicit false" in stripped
     has_relaxed_false = "set_option relaxedAutoImplicit false" in stripped
     has_v18_tight = "(vertexSet F).card = 18 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 10" in stripped
-    has_v19_tight = "(vertexSet F).card = 19 ∧ 5 ≤ n4Count F ∧ n4Count F ≤ 9" in stripped
+    has_v19_tight = "(vertexSet F).card = 19 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 8" in stripped
     required_theorems = [
         "card_twelve_five_n4_ge_five",
         "card_twelve_five_mantel_slope_four_bound",
         "card_twelve_five_v18_n4_bounds",
+        "card_twelve_five_v19_n4_ne_five",
+        "card_twelve_five_v19_n4_ne_nine",
+        "card_twelve_five_v19_n4_bounds",
         "card_twelve_five_master_profile_trichotomy",
         "rupCheckSoundness",
         "erdos21_f5_eq_13_conditional_on_1113_lrat",
@@ -211,7 +214,7 @@ def audit_lrat_bridge_lean(lean_src: str) -> dict[str, Any]:
     if not has_v18_tight:
         issues.append("IsV18OrV19Residual |V|=18 bound not tightened to 6 <= n4 <= 10")
     if not has_v19_tight:
-        issues.append("IsV18OrV19Residual |V|=19 bound not tightened to 5 <= n4 <= 9")
+        issues.append("IsV18OrV19Residual |V|=19 bound not tightened to 6 <= n4 <= 8")
     if missing_theorems:
         issues.append(f"missing theorems: {missing_theorems}")
     return {
@@ -224,7 +227,7 @@ def audit_lrat_bridge_lean(lean_src: str) -> dict[str, Any]:
         "has_autoImplicit_false": has_auto_false,
         "has_relaxedAutoImplicit_false": has_relaxed_false,
         "has_v18_tight_6_to_10": has_v18_tight,
-        "has_v19_tight_5_to_9": has_v19_tight,
+        "has_v19_tight_6_to_8": has_v19_tight,
         "missing_theorems": missing_theorems,
         "issues": issues,
     }

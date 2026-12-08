@@ -77,10 +77,13 @@ class TestErdos21FcPrPreflightGuard(unittest.TestCase):
             "namespace Erdos21\n"
             "def IsV18OrV19Residual (F : Finset (Finset ℕ)) : Prop :=\n"
             "  ((vertexSet F).card = 18 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 10) ∨\n"
-            "    ((vertexSet F).card = 19 ∧ 5 ≤ n4Count F ∧ n4Count F ≤ 9)\n"
+            "    ((vertexSet F).card = 19 ∧ 6 ≤ n4Count F ∧ n4Count F ≤ 8)\n"
             "theorem card_twelve_five_n4_ge_five : True := trivial\n"
             "theorem card_twelve_five_mantel_slope_four_bound : True := trivial\n"
             "theorem card_twelve_five_v18_n4_bounds : True := trivial\n"
+            "theorem card_twelve_five_v19_n4_ne_five : True := trivial\n"
+            "theorem card_twelve_five_v19_n4_ne_nine : True := trivial\n"
+            "theorem card_twelve_five_v19_n4_bounds : True := trivial\n"
             "theorem card_twelve_five_master_profile_trichotomy : True := trivial\n"
             "theorem rupCheckSoundness : True := trivial\n"
             "theorem erdos21_f5_eq_13_conditional_on_1113_lrat : True := trivial\n"
@@ -95,6 +98,10 @@ class TestErdos21FcPrPreflightGuard(unittest.TestCase):
         self.assertTrue(
             any("6 <= n4 <= 10" in issue for issue in bad_report["issues"])
         )
+        v19_drift = minimal_valid.replace("6 ≤ n4Count F ∧ n4Count F ≤ 8", "5 ≤ n4Count F ∧ n4Count F ≤ 9")
+        bad_v19 = audit_lrat_bridge_lean(v19_drift)
+        self.assertFalse(bad_v19["ok"])
+        self.assertTrue(any("6 <= n4 <= 8" in issue for issue in bad_v19["issues"]))
 
 
 if __name__ == "__main__":
