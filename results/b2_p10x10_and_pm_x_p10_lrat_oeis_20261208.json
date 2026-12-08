@@ -1,0 +1,1136 @@
+{
+  "schema_version": "alplab.konu4.b2_p10x10_and_pm_x_p10_lrat_oeis.v1",
+  "date_utc": "2026-12-08",
+  "account": "fsporkulubu9@gmail.com",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "directive": "Ozel Direktif (3) \u2014 BLG-FD9E1D97 uzerine b_2(P_10xP_10)=14 Pure-RUP LRAT + b_2(P_mxP_10) / b_2(P_nxP_n) + OEIS",
+  "model": "Gemini",
+  "cost": "0.0000 USD",
+  "p10xp10_closure": {
+    "exact_b2": 14,
+    "t13_unsat_pure_rup_lrat": {
+      "tag": "b2_p10x10_t13_4cut_d2",
+      "m": 10,
+      "n": 10,
+      "T": 13,
+      "vars": 32554,
+      "clauses": 100679,
+      "fnv1a64": "d46061ec4027651d",
+      "cnf_bytes": 1919509,
+      "cnf_sha256": "0b4a2ccd2df1047269257125a7f78262776e37fc7c96cec1e1c08b0f4c0bf699",
+      "cnf_gz_bytes": 482484,
+      "cnf_gz_sha256": "a3d6572da2e03b6f6b8f5cbe22d29b17a7c5a7327307588e4aad778793670d22",
+      "lrat_bytes": 576006491,
+      "lrat_sha256": "e9e3a39b3261dd4b4d0bd6a6ea9cb14f6a6760201b538b3af4c6a91601a29465",
+      "lrat_gz_bytes": 220715648,
+      "lrat_gz_sha256": "7d3ba8955898577dc0072ecc15e1e2e5be31f9aaaab446e97f86a591f48982b2",
+      "rat_steps": 0,
+      "add_steps": 123681,
+      "del_steps": 66427,
+      "total_hints": 90358981,
+      "empty_clause_id": 402330
+    },
+    "t13_live_full_stream_run_in_this_call": false,
+    "t14_nonisomorphic_d4_witnesses": [
+      {
+        "id": "W1_p10_center_diag",
+        "horizon": 14,
+        "burned_at_T14": 100,
+        "burned_at_T13_prefix": 89,
+        "total_semi_perim_slack": 8,
+        "seeds": [
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            9,
+            9
+          ]
+        ]
+      },
+      {
+        "id": "W2_p10_offdiag_chain",
+        "horizon": 14,
+        "burned_at_T14": 100,
+        "burned_at_T13_prefix": 89,
+        "total_semi_perim_slack": 8,
+        "seeds": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ]
+      },
+      {
+        "id": "W3_p10_asym_d2",
+        "horizon": 14,
+        "burned_at_T14": 100,
+        "burned_at_T13_prefix": 90,
+        "total_semi_perim_slack": 8,
+        "seeds": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            9
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            9,
+            6
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "p10xp11_67568d_cross_check": {
+    "episode": "V15-TUR-20261208091608-67568D",
+    "proved_band": [
+      14,
+      15
+    ],
+    "t15_burned": 110,
+    "t14_prefix_burned": 101
+  },
+  "pm_x_p10_column_m1_to_10": {
+    "P_1xP_10": {
+      "grid": "P_1xP_10",
+      "vertices": 10,
+      "exact_b2": 6,
+      "proved_band": [
+        6,
+        6
+      ],
+      "upper_witness_T": 6,
+      "burned_at_T": 10,
+      "burned_at_T_minus_1": 8,
+      "total_semi_perim_slack": 1,
+      "witness_seeds": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p1x10_t5_master",
+        "unsat_T": 5,
+        "vars": 225,
+        "clauses": 549,
+        "rat_steps": 0,
+        "add_steps": 159,
+        "del_steps": 111,
+        "total_hints": 6279,
+        "empty_clause_id": 939,
+        "cnf_sha256": "06bb22fd92455b9926ea4e2b7ee8a3b5ebc6aae5cc7026bf8db460810fa22962",
+        "cnf_gz_sha256": "f73f68ad6b72fe9650ea3b1b1e5930d5bf90b55df6eb23b91a16021401a19d6c",
+        "lrat_sha256": "097f61ada072fe4536124ce66df491bb3687f6a9a84d437e8bb36c24b5ed0673",
+        "lrat_gz_sha256": "1cbe678b6a8f20843dd7de1b22379c5edd43e514d44495b9e9569c7f54ea7493",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": true
+      }
+    },
+    "P_2xP_10": {
+      "grid": "P_2xP_10",
+      "vertices": 20,
+      "exact_b2": 8,
+      "proved_band": [
+        8,
+        8
+      ],
+      "upper_witness_T": 8,
+      "burned_at_T": 20,
+      "burned_at_T_minus_1": 17,
+      "total_semi_perim_slack": 4,
+      "witness_seeds": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p2x10_t7_master",
+        "unsat_T": 7,
+        "vars": 1330,
+        "clauses": 4655,
+        "rat_steps": 0,
+        "add_steps": 112,
+        "del_steps": 99,
+        "total_hints": 3997,
+        "empty_clause_id": 5486,
+        "cnf_sha256": "bbf4fbcef2ef2af3a1adbde4bc75ff3e860b555caaad3d7d128e8dcb220425c4",
+        "cnf_gz_sha256": "858fc0fcc337609b396802ebdce0ab7239f19d152245217a24dce94ed628ce00",
+        "lrat_sha256": "cfeebde7784ed4c2651214e80b4f48794faad5d761de6056a47a49f9bbbe123a",
+        "lrat_gz_sha256": "c51777535f1a9d05290d91dddfab4a22f98a928f2332aafc2edd6cba7fbcda3f",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": true
+      }
+    },
+    "P_3xP_10": {
+      "grid": "P_3xP_10",
+      "vertices": 30,
+      "exact_b2": 9,
+      "proved_band": [
+        9,
+        9
+      ],
+      "upper_witness_T": 9,
+      "burned_at_T": 30,
+      "burned_at_T_minus_1": 23,
+      "total_semi_perim_slack": 5,
+      "witness_seeds": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p3x10_t8_master",
+        "unsat_T": 8,
+        "vars": 3106,
+        "clauses": 10351,
+        "rat_steps": 0,
+        "add_steps": 1061,
+        "del_steps": 859,
+        "total_hints": 74099,
+        "empty_clause_id": 13958,
+        "cnf_sha256": "99c567b4f9492aaad5452b603299283d9f927640ad60c35afea9ede323ccd2dd",
+        "cnf_gz_sha256": "01db863a6b9c035043b7a9319f9f02c8f7a0fbc69fa7e5cef9912d29339c261d",
+        "lrat_sha256": "c784496648b4b7800d7128406d394d17878327127469a4e130cf8aacfa66720b",
+        "lrat_gz_sha256": "4235235da6189dfadf1b79aaacf42c37a3ee87aa6eb49029d46d87465be7c4b7",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": true
+      }
+    },
+    "P_4xP_10": {
+      "grid": "P_4xP_10",
+      "vertices": 40,
+      "exact_b2": 10,
+      "proved_band": [
+        10,
+        10
+      ],
+      "upper_witness_T": 10,
+      "burned_at_T": 40,
+      "burned_at_T_minus_1": 35,
+      "total_semi_perim_slack": 6,
+      "witness_seeds": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p4x10_t9_master",
+        "unsat_T": 9,
+        "vars": 5891,
+        "clauses": 18988,
+        "rat_steps": 0,
+        "add_steps": 8330,
+        "del_steps": 6983,
+        "total_hints": 300956,
+        "empty_clause_id": 55684,
+        "cnf_sha256": "b1f572d3b8e7eef4b8f611ac6359d917b5768e8164bb93ba8834844ddaf9edbc",
+        "cnf_gz_sha256": "41d33918ea919cb1770e8c3a65bced0e0f693910cef02561b73cd1cea067aa7b",
+        "lrat_sha256": "9043eb04662e0856f35c88b6e229aabe5187f174e844790d5c2037d876ef9393",
+        "lrat_gz_sha256": "f381a0b090adfa12ad8595c1c7ab31fa26daf634b106d410fa94c78e723fe709",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": false
+      }
+    },
+    "P_5xP_10": {
+      "grid": "P_5xP_10",
+      "vertices": 50,
+      "exact_b2": 11,
+      "proved_band": [
+        11,
+        11
+      ],
+      "upper_witness_T": 11,
+      "burned_at_T": 50,
+      "burned_at_T_minus_1": 45,
+      "total_semi_perim_slack": 7,
+      "witness_seeds": [
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p5x10_t10_master",
+        "unsat_T": 10,
+        "vars": 9907,
+        "clauses": 30803,
+        "rat_steps": 0,
+        "add_steps": 28259,
+        "del_steps": 21741,
+        "total_hints": 2378683,
+        "empty_clause_id": 116115,
+        "cnf_sha256": "e08ce11541887d90ffae660329081c946f66431b6fe864623a3e1333638ddcf0",
+        "cnf_gz_sha256": "9b001235e23f814a740b0ef199e472c31afaf7cbbfafb7282fabb97284797c3f",
+        "lrat_sha256": "34e4c4b420fb328abdf9d302ca023e3ade1f846781245ebbabdfd640a9ceb337",
+        "lrat_gz_sha256": "ba30f7452279166e142a4add9cdc3573eb2161cc9d824617a95f759d1becac6c",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": false
+      }
+    },
+    "P_6xP_10": {
+      "grid": "P_6xP_10",
+      "vertices": 60,
+      "exact_b2": 11,
+      "proved_band": [
+        11,
+        11
+      ],
+      "upper_witness_T": 11,
+      "burned_at_T": 60,
+      "burned_at_T_minus_1": 52,
+      "total_semi_perim_slack": 6,
+      "witness_seeds": [
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p6x10_t10_master",
+        "unsat_T": 10,
+        "vars": 10580,
+        "clauses": 35346,
+        "rat_steps": 0,
+        "add_steps": 8716,
+        "del_steps": 7304,
+        "total_hints": 416486,
+        "empty_clause_id": 91624,
+        "cnf_sha256": "9912f09c1f81183fb6a1b36bd261a95dad0e023ef8244d293d71bac6956ba747",
+        "cnf_gz_sha256": "d6b0fe6c059df72e63f6e745c3e79a0edad34e2e19de3a42b3f81f6e34241235",
+        "lrat_sha256": "f7413c105adcbd4f11d1dbff08df5c8404b35599621636671901ffb093d06091",
+        "lrat_gz_sha256": "5dafee2b20a3ed6bfdb3f41fe8e18d36a6c4256115af2091607cfabb63bae94f",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": false
+      }
+    },
+    "P_7xP_10": {
+      "grid": "P_7xP_10",
+      "vertices": 70,
+      "exact_b2": 12,
+      "proved_band": [
+        12,
+        12
+      ],
+      "upper_witness_T": 12,
+      "burned_at_T": 70,
+      "burned_at_T_minus_1": 61,
+      "total_semi_perim_slack": 7,
+      "witness_seeds": [
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p7x10_t11_master",
+        "unsat_T": 11,
+        "vars": 16126,
+        "clauses": 51407,
+        "rat_steps": 0,
+        "add_steps": 32506,
+        "del_steps": 24222,
+        "total_hints": 3624488,
+        "empty_clause_id": 175511,
+        "cnf_sha256": "2c0e7219180a5c047a5e93cb43226087d514a6f332b598c7c7ddca143904f552",
+        "cnf_gz_sha256": "c9faf707ccd0375e026df908dbb848573c6eb1fc8e3cff14405f25a7933dc8b1",
+        "lrat_sha256": "815d72ed0b6cae88885e5d73f1faa1e8fd226a98432a88f3f00beb48ca9b2b61",
+        "lrat_gz_sha256": "9e46fb8107c04d7d2ff56568c57597253372365d0914215b67b1f7c53db3197c",
+        "dual_cpp17_and_safe_rust_verified": true,
+        "pure_python_rup_verified": false
+      }
+    },
+    "P_8xP_10": {
+      "grid": "P_8xP_10",
+      "vertices": 80,
+      "exact_b2": null,
+      "proved_band": [
+        12,
+        13
+      ],
+      "upper_witness_T": 13,
+      "burned_at_T": 80,
+      "burned_at_T_minus_1": 73,
+      "total_semi_perim_slack": 8,
+      "witness_seeds": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "lower_bound_proof": "Column-clamping retraction P_8xP_10 -> P_8xP_8 from exact b_2(P_8xP_8) = 12"
+    },
+    "P_9xP_10": {
+      "grid": "P_9xP_10",
+      "vertices": 90,
+      "exact_b2": null,
+      "proved_band": [
+        13,
+        14
+      ],
+      "upper_witness_T": 14,
+      "burned_at_T": 90,
+      "burned_at_T_minus_1": 83,
+      "total_semi_perim_slack": 9,
+      "witness_seeds": [
+        [
+          3,
+          6
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          7
+        ]
+      ],
+      "lower_bound_proof": "Column-clamping retraction P_9xP_10 -> P_9xP_9 from exact b_2(P_9xP_9) = 13"
+    },
+    "P_10xP_10": {
+      "grid": "P_10xP_10",
+      "vertices": 100,
+      "exact_b2": 14,
+      "proved_band": [
+        14,
+        14
+      ],
+      "upper_witness_T": 14,
+      "burned_at_T": 100,
+      "burned_at_T_minus_1": 89,
+      "total_semi_perim_slack": 8,
+      "witness_seeds": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "pure_rup_lrat_certificate": {
+        "tag": "b2_p10x10_t13_4cut_d2",
+        "m": 10,
+        "n": 10,
+        "T": 13,
+        "vars": 32554,
+        "clauses": 100679,
+        "fnv1a64": "d46061ec4027651d",
+        "cnf_bytes": 1919509,
+        "cnf_sha256": "0b4a2ccd2df1047269257125a7f78262776e37fc7c96cec1e1c08b0f4c0bf699",
+        "cnf_gz_bytes": 482484,
+        "cnf_gz_sha256": "a3d6572da2e03b6f6b8f5cbe22d29b17a7c5a7327307588e4aad778793670d22",
+        "lrat_bytes": 576006491,
+        "lrat_sha256": "e9e3a39b3261dd4b4d0bd6a6ea9cb14f6a6760201b538b3af4c6a91601a29465",
+        "lrat_gz_bytes": 220715648,
+        "lrat_gz_sha256": "7d3ba8955898577dc0072ecc15e1e2e5be31f9aaaab446e97f86a591f48982b2",
+        "rat_steps": 0,
+        "add_steps": 123681,
+        "del_steps": 66427,
+        "total_hints": 90358981,
+        "empty_clause_id": 402330
+      }
+    }
+  },
+  "retraction_homomorphisms": {
+    "P_8xP_10_to_P_8xP_8": {
+      "neighbor_pairs_verified": 376,
+      "projected_witness_ok": true
+    },
+    "P_9xP_10_to_P_9xP_9": {
+      "neighbor_pairs_verified": 430,
+      "projected_witness_ok": true
+    },
+    "P_10xP_10_to_P_9xP_10": {
+      "neighbor_pairs_verified": 484
+    },
+    "P_9xP_10_to_P_8xP_10": {
+      "neighbor_pairs_verified": 430
+    },
+    "P_8xP_10_to_P_7xP_10": {
+      "neighbor_pairs_verified": 376
+    },
+    "P_7xP_10_to_P_6xP_10": {
+      "neighbor_pairs_verified": 322
+    },
+    "P_6xP_10_to_P_5xP_10": {
+      "neighbor_pairs_verified": 268
+    },
+    "P_5xP_10_to_P_4xP_10": {
+      "neighbor_pairs_verified": 214
+    },
+    "P_4xP_10_to_P_3xP_10": {
+      "neighbor_pairs_verified": 160
+    },
+    "P_3xP_10_to_P_2xP_10": {
+      "neighbor_pairs_verified": 106
+    },
+    "P_2xP_10_to_P_1xP_10": {
+      "neighbor_pairs_verified": 52
+    }
+  },
+  "oeis_audit": {
+    "snapshot": "OEIS 2026-01 (392,167 sequences, hub_oeis_ara)",
+    "square_diagonal_b2_Pn_x_Pn_n1_to_10": {
+      "exact_terms": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "matches_count": 1,
+      "unique_match": "A080036",
+      "a080036_formula_1_indexed": "a(n) = n + round(sqrt(2*(n-1)))",
+      "a080036_terms_n1_to_14": [
+        1,
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19
+      ],
+      "eliminated_at_n10": {
+        "A242535": "has a(10) = 16 != 14"
+      },
+      "next_frontier_n11_test": {
+        "proved_band_P11xP11": [
+          15,
+          16
+        ],
+        "query_with_15_matches": [
+          "A080036"
+        ],
+        "query_with_16_matches": []
+      }
+    },
+    "column_series_b2_Pm_x_P10": {
+      "exact_prefix_m1_to_7": [
+        6,
+        8,
+        9,
+        10,
+        11,
+        11,
+        12
+      ],
+      "proved_bands_m1_to_10": [
+        [
+          6,
+          6
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          14
+        ]
+      ],
+      "m1_to_6_prefix_6_8_9_10_11_11_matches": [
+        "A074753",
+        "A143999"
+      ],
+      "m1_to_7_prefix_6_8_9_10_11_11_12_matches_count": 0,
+      "m1_to_7_prefix_6_8_9_10_11_11_12_matches": [],
+      "novel_in_oeis_2026_01": true
+    }
+  },
+  "all_verified": true,
+  "hygiene_and_sha256": {
+    "tools/b2_p10x10_and_pm_x_p10_lrat_oeis_verifier_20261208.py": {
+      "bytes": 72402,
+      "sha256": "ccda2471bb8ed8d9fd3d72b2775d3ccc5cf039c71464711f61e9506d74894478",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "tests/test_b2_p10x10_and_pm_x_p10_lrat_oeis_verifier_20261208.py": {
+      "bytes": 2370,
+      "sha256": "73d162760cd17a5461ec2bb1b16f3b07369eaaf50fa56aeae3d6218c018acd27",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    },
+    "results/b2_p10x10_and_pm_x_p10_lrat_oeis_20261208.json": {
+      "bytes": 21601,
+      "sha256": "147f67f1a4d5f7b4bbdcddf750afc5fa9b4ab36604d83ee8de6b3abc97575d9c",
+      "chr36_count": 0,
+      "ast_assert_count": 0
+    }
+  },
+  "elapsed_s": 10.789
+}
