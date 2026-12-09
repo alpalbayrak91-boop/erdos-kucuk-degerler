@@ -4,7 +4,7 @@
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
   "parent_bulgu_id": "BLG-FD9E1D97",
   "verifier": {
-    "path": "/home/alp/workspace/agent-hub/projects/tools/k4_b2_r34_n21_24_and_diag25_verifier_20261209.py",
+    "path": "tools/k4_b2_r34_n21_24_and_diag25_verifier_20261209.py",
     "bytes": 29073,
     "sha256": "fe7a8d8ed8f352f8b3d349bf94d27a12817c29caacd951057489ad7d222e913e"
   },

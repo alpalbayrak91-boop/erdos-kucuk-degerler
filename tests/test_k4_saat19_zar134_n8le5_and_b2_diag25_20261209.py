@@ -38,7 +38,7 @@ class TestK4Saat19Deliverables20261209(unittest.TestCase):
         # Fast structural + hygiene check when workspace bundle is present or in git repo
         lean_candidates = [
             ROOT / "formal" / "Zar14x20N8Le5AndB2Diag25Soundness.lean",
-            Path("/home/alp/workspace/agent-hub/projects/formal/Zar14x20N8Le5AndB2Diag25Soundness.lean"),
+            Path("formal/Zar14x20N8Le5AndB2Diag25Soundness.lean"),
         ]
         lean_p = next((p for p in lean_candidates if p.is_file()), None)
         self.assertIsNotNone(lean_p)
@@ -48,9 +48,9 @@ class TestK4Saat19Deliverables20261209(unittest.TestCase):
         self.assertNotIn("sorry", txt.split("zero `sorry`")[-1])
         self.assertNotIn("native_decide", txt.split("zero `native_decide`")[-1])
 
-        zar_bundle = Path("/home/alp/workspace/agent-hub/projects/data/k4_zar14x20_w134_n8le5_saat19_bundle_20261209.json.xz")
+        zar_bundle = Path("data/k4_zar14x20_w134_n8le5_saat19_bundle_20261209.json.xz")
         if (ROOT / "tools" / "k4_zar14x20_w134_n8le5_saat19_verifier_20261209.py").is_file() and zar_bundle.is_file():
-            ws_root = Path("/home/alp/workspace/agent-hub/projects")
+            ws_root = Path("workspace/agent-hub/projects")
             if str(ws_root) not in sys.path:
                 sys.path.insert(0, str(ws_root))
             import tools.k4_zar14x20_w134_n8le5_saat19_verifier_20261209 as zar_mod
