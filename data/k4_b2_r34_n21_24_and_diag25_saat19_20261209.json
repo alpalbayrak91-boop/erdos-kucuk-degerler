@@ -1,0 +1,980 @@
+{
+  "schema": "alplab.konu4.b2_r34_n21_24_and_diag25_saat19.v1",
+  "date": "2026-12-09",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "parent_bulgu_id": "BLG-FD9E1D97",
+  "verifier": {
+    "path": "/home/alp/workspace/agent-hub/projects/tools/k4_b2_r34_n21_24_and_diag25_verifier_20261209.py",
+    "bytes": 29073,
+    "sha256": "fe7a8d8ed8f352f8b3d349bf94d27a12817c29caacd951057489ad7d222e913e"
+  },
+  "new_exact_closures": {
+    "P_3xP_21": 14,
+    "P_3xP_22": 15,
+    "P_3xP_23": 15,
+    "P_3xP_24": 16,
+    "P_4xP_21": 15,
+    "P_4xP_22": 16,
+    "P_4xP_23": 16,
+    "P_4xP_24": 17,
+    "P_5xP_21": 16
+  },
+  "new_diag25_lower_bounds_ge_15": [
+    "P_6xP_19",
+    "P_7xP_18",
+    "P_8xP_17",
+    "P_9xP_16",
+    "P_10xP_15"
+  ],
+  "new_upper_bound": {
+    "P_10xP_11": "<= 15 (band [14, 15])"
+  },
+  "oeis_audit": {
+    "P_3xP_1_to_24": {
+      "terms": "3,4,5,5,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16",
+      "matches": 0,
+      "closed_form_n_ge_4": "floor(n/2) + 4"
+    },
+    "P_4xP_1_to_24": {
+      "terms": "3,5,5,6,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17",
+      "matches": 0,
+      "closed_form_n_ge_6": "floor(n/2) + 5"
+    }
+  },
+  "certificate_totals": {
+    "witnesses_3way_verified": 10,
+    "pure_rup_lrat_proofs_verified": 13,
+    "python_stdlib_lrat_crosschecked": 3,
+    "total_rup_steps": 85329,
+    "total_rat_steps": 0
+  },
+  "witnesses": [
+    {
+      "grid": "P_3xP_21",
+      "m": 3,
+      "n": 21,
+      "vertices": 63,
+      "T": 14,
+      "slack_2T_minus_m_plus_n": 4,
+      "status": "EXACT=14 (T=13 Pure-RUP LRAT + T=14 witness)",
+      "burned_at_T_minus_1": 58,
+      "seeds": [
+        [
+          1,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "grid": "P_3xP_22",
+      "m": 3,
+      "n": 22,
+      "vertices": 66,
+      "T": 15,
+      "slack_2T_minus_m_plus_n": 5,
+      "status": "EXACT=15 (T=14 Pure-RUP LRAT + T=15 witness)",
+      "burned_at_T_minus_1": 58,
+      "seeds": [
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          17
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "grid": "P_3xP_23",
+      "m": 3,
+      "n": 23,
+      "vertices": 69,
+      "T": 15,
+      "slack_2T_minus_m_plus_n": 4,
+      "status": "EXACT=15 (T=14 Pure-RUP LRAT + T=15 witness)",
+      "burned_at_T_minus_1": 63,
+      "seeds": [
+        [
+          2,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          2,
+          22
+        ]
+      ]
+    },
+    {
+      "grid": "P_3xP_24",
+      "m": 3,
+      "n": 24,
+      "vertices": 72,
+      "T": 16,
+      "slack_2T_minus_m_plus_n": 5,
+      "status": "EXACT=16 (T=15 Pure-RUP LRAT + T=16 witness)",
+      "burned_at_T_minus_1": 65,
+      "seeds": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          23
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "grid": "P_4xP_21",
+      "m": 4,
+      "n": 21,
+      "vertices": 84,
+      "T": 15,
+      "slack_2T_minus_m_plus_n": 5,
+      "status": "EXACT=15 (T=14 Pure-RUP LRAT + T=15 witness)",
+      "burned_at_T_minus_1": 79,
+      "seeds": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          19
+        ]
+      ]
+    },
+    {
+      "grid": "P_4xP_22",
+      "m": 4,
+      "n": 22,
+      "vertices": 88,
+      "T": 16,
+      "slack_2T_minus_m_plus_n": 6,
+      "status": "EXACT=16 (T=15 Pure-RUP LRAT + T=16 witness)",
+      "burned_at_T_minus_1": 79,
+      "seeds": [
+        [
+          1,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          3,
+          21
+        ],
+        [
+          1,
+          21
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "grid": "P_4xP_23",
+      "m": 4,
+      "n": 23,
+      "vertices": 92,
+      "T": 16,
+      "slack_2T_minus_m_plus_n": 5,
+      "status": "EXACT=16 (T=15 Pure-RUP LRAT + T=16 witness)",
+      "burned_at_T_minus_1": 86,
+      "seeds": [
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "grid": "P_4xP_24",
+      "m": 4,
+      "n": 24,
+      "vertices": 96,
+      "T": 17,
+      "slack_2T_minus_m_plus_n": 6,
+      "status": "EXACT=17 (T=16 Pure-RUP LRAT + T=17 witness)",
+      "burned_at_T_minus_1": 89,
+      "seeds": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          0,
+          21
+        ],
+        [
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "grid": "P_5xP_21",
+      "m": 5,
+      "n": 21,
+      "vertices": 105,
+      "T": 16,
+      "slack_2T_minus_m_plus_n": 6,
+      "status": "EXACT=16 (col-retraction from certified P_5xP_20=16 + T=16 witness)",
+      "burned_at_T_minus_1": 97,
+      "seeds": [
+        [
+          2,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "grid": "P_10xP_11",
+      "m": 10,
+      "n": 11,
+      "vertices": 110,
+      "T": 15,
+      "slack_2T_minus_m_plus_n": 9,
+      "status": "UPPER_BOUND<=15 (band [14, 15] via certified P_10xP_10=14)",
+      "burned_at_T_minus_1": 100,
+      "seeds": [
+        [
+          5,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "lrat_unsat": [
+    {
+      "stem": "b2_p3xp21_t13_4cut_d2",
+      "grid": "P_3xP_21",
+      "T_unsat": 13,
+      "slack": 2,
+      "vars": 9899,
+      "clauses": 36217,
+      "cnf_gz_sha256": "5d5d2f6143db10bd6d32f52bf01d370d52959e2ccc58316d8786ac1023868903",
+      "lrat_gz_sha256": "e148e0e83112b28ee9b5988ae449f841b42b19ba6d67b6fc77ac5b119ba098cc",
+      "add_steps": 614,
+      "del_steps": 570,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p3xp22_t14_4cut_d2",
+      "grid": "P_3xP_22",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 13600,
+      "clauses": 45824,
+      "cnf_gz_sha256": "59c56b89fcc686548059c2a2fac4412c88dcffe948f1ba3c5110dfb6996263fe",
+      "lrat_gz_sha256": "4d27e74ebe132e529a996eb1ca8b294fc6d7d062f166b6221187427cdd13d84b",
+      "add_steps": 5987,
+      "del_steps": 5004,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p3xp23_t14_4cut_d2",
+      "grid": "P_3xP_23",
+      "T_unsat": 14,
+      "slack": 2,
+      "vars": 11809,
+      "clauses": 43329,
+      "cnf_gz_sha256": "1fdbe1cdbd327e0376fc1377a94f5a069743aa8a577b96bc6d3a6248789b080e",
+      "lrat_gz_sha256": "74de2606b77e0c71d503026bc40c613e582fcad1eee9ddce78b9a09ad49b932a",
+      "add_steps": 667,
+      "del_steps": 619,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p3xp24_t15_4cut_d2",
+      "grid": "P_3xP_24",
+      "T_unsat": 15,
+      "slack": 3,
+      "vars": 16063,
+      "clauses": 54249,
+      "cnf_gz_sha256": "4bf662816d9da87268b0483ecd09ec26fa206a7a4494e9159dfe3662443cf68a",
+      "lrat_gz_sha256": "3d9d6852543970dd0b68b1d49cf8dd4f58efdcae81e3aa4bcb490f5ad84c20b2",
+      "add_steps": 5866,
+      "del_steps": 5129,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p4xp21_t14_4cut_d2",
+      "grid": "P_4xP_21",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 18244,
+      "clauses": 64067,
+      "cnf_gz_sha256": "60e7928d95d7528c93d0d1bf74a9d485d6a4efef43087b7a06ead74521dff09f",
+      "lrat_gz_sha256": "4c69f12481266d663ba7f849dcf1bdbab835b7329affca3c0c08e1074fcb0661",
+      "add_steps": 5129,
+      "del_steps": 4644,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p4xp22_t15_4cut_d2",
+      "grid": "P_4xP_22",
+      "T_unsat": 15,
+      "slack": 4,
+      "vars": 24293,
+      "clauses": 79683,
+      "cnf_gz_sha256": "c3e75d6cd312e558d6c9260128b5ced69d3a2395b9d4245984750cbeec1e1487",
+      "lrat_gz_sha256": "1e2befe10dc7246712ece37bec770c42f92d801ed5d0ee9449db1e272e7c79df",
+      "add_steps": 15979,
+      "del_steps": 13627,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p4xp23_t15_4cut_d2",
+      "grid": "P_4xP_23",
+      "T_unsat": 15,
+      "slack": 3,
+      "vars": 21643,
+      "clauses": 76219,
+      "cnf_gz_sha256": "f1a06701232f5407d7d82424ec0cd251028c25094ef0e23a12c00f38431679df",
+      "lrat_gz_sha256": "07467a3705fecfe1fd1e93f7eaccb1ab80707121eb500b6b179c914818633953",
+      "add_steps": 5466,
+      "del_steps": 4738,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p4xp24_t16_4cut_d2",
+      "grid": "P_4xP_24",
+      "T_unsat": 16,
+      "slack": 4,
+      "vars": 28550,
+      "clauses": 93873,
+      "cnf_gz_sha256": "c622042420345a641f077ebb0054b872ee8d3f8961a2bbe62d348de56652408f",
+      "lrat_gz_sha256": "e26fada0510854c7fef4940b7978e76a88bee3b0856f7c9fc069587ea71d35a0",
+      "add_steps": 20148,
+      "del_steps": 17081,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p6xp19_t14_4cut_d2",
+      "grid": "P_6xP_19",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 25984,
+      "clauses": 95896,
+      "cnf_gz_sha256": "3774d3e2f0abaf094d70951414849df6b6a2edd115b205ad89c24f317ca4bc93",
+      "lrat_gz_sha256": "ff1373763889f413a8b78641cce2a0aa5cfb42f896899ddeaa241507ae665850",
+      "add_steps": 1870,
+      "del_steps": 1664,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p7xp18_t14_4cut_d2",
+      "grid": "P_7xP_18",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 29080,
+      "clauses": 109126,
+      "cnf_gz_sha256": "30abb7e3d5bab9fd2c604eb80ae17af104abf8372b573b8a416dc13ffb9d0aa1",
+      "lrat_gz_sha256": "9de9fc827ac6f26b471e4483f85efe38e4239cea70e62a22978d68a5cad926aa",
+      "add_steps": 5203,
+      "del_steps": 4813,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p8xp17_t14_4cut_d2",
+      "grid": "P_8xP_17",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 31660,
+      "clauses": 120381,
+      "cnf_gz_sha256": "50e1294482509344b06900c7837d85bdf8ed8dc1cdb7b71f31e4d4c47593e6b9",
+      "lrat_gz_sha256": "986926bf570ce4a2ee168fb0f79307189fbed08988e71b28d36bdd34ee70b434",
+      "add_steps": 2896,
+      "del_steps": 2509,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p9xp16_t14_4cut_d2",
+      "grid": "P_9xP_16",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 33724,
+      "clauses": 129521,
+      "cnf_gz_sha256": "944c861113e08ed4a18da4fac1835a85aaa164bc6427df67eade83162e30cc96",
+      "lrat_gz_sha256": "db2342e7f1d27a48c04a367b52eb18b7d4990263963f6b6088ec84969f643ce2",
+      "add_steps": 7225,
+      "del_steps": 6510,
+      "rat_steps": 0,
+      "derived_empty": true
+    },
+    {
+      "stem": "b2_p10xp15_t14_4cut_d2",
+      "grid": "P_10xP_15",
+      "T_unsat": 14,
+      "slack": 3,
+      "vars": 35272,
+      "clauses": 136466,
+      "cnf_gz_sha256": "9c38576a9e9de740f1584891692c5fbd53a49337cec0647449012734658e39f7",
+      "lrat_gz_sha256": "cbb019d164cec967e7918a390c3831a4070888c86fcc9ac2b69fc40401d47354",
+      "add_steps": 8279,
+      "del_steps": 7385,
+      "rat_steps": 0,
+      "derived_empty": true
+    }
+  ],
+  "cost_usd": "0.0000 USD",
+  "chr36_count": 0,
+  "elapsed_s": 12.551
+}
