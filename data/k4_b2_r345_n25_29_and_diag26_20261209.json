@@ -1,0 +1,1956 @@
+{
+  "certificate_totals": {
+    "lrat_unsat_count": 20,
+    "total_pure_rup_add_steps": 149084,
+    "total_rat_steps": 0,
+    "witness_count": 18
+  },
+  "chr36_count": 0,
+  "cost_usd": "0.0000 USD",
+  "date": "2026-12-09",
+  "elapsed_sec": 666.089,
+  "lrat_unsat": [
+    {
+      "add_steps": 798,
+      "clauses": 51077,
+      "cnf_gz_bytes": 203368,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp25_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "d7bb50edae025522bf72f14a17ae13b35c4c495f851bebbbe7672a3397371bb9",
+      "del_steps": 745,
+      "dimacs_sha256": "d7f05067eb969af534357dff7d96bf4c8b9cd16ca83ecf202645d6a94db00349",
+      "grid": "P_3xP_25",
+      "lrat_gz_bytes": 143118,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp25_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "06b8c2222de22da14f22d805c57a4fd6671698f0233d118eff6339fc52098615",
+      "lrat_sha256": "914e56df457c4d78fe55b188fea5b10c22913b9abaf5fad45029e447edf5d409",
+      "m": 3,
+      "n": 25,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 2,
+      "unsat_T": 15,
+      "vars": 13887
+    },
+    {
+      "add_steps": 3225,
+      "clauses": 63382,
+      "cnf_gz_bytes": 257062,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp26_t16_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "84c5da8daabbd71fffb6f312311fbac13c91cfeb0befa96650a64fca454106ad",
+      "del_steps": 2675,
+      "dimacs_sha256": "1b0d53b963b1c5bfba85df1a6e688cfc817df10fd3b430c8809c06826cc8574c",
+      "grid": "P_3xP_26",
+      "lrat_gz_bytes": 446526,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp26_t16_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "b6d29f7d0402dd5dd903b06d805778b0cf05f1e298901d98279be126e7ad2168",
+      "lrat_sha256": "851ccb4693d4e35e638b88e4ea0bd0fcdf4e876ccab57a81deaf74352b685a1e",
+      "m": 3,
+      "n": 26,
+      "proved_lower_bound": 17,
+      "rat_steps": 0,
+      "slack": 3,
+      "unsat_T": 16,
+      "vars": 18730
+    },
+    {
+      "add_steps": 907,
+      "clauses": 59461,
+      "cnf_gz_bytes": 242414,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp27_t16_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "d0da774f3abfa50d97a9d5ebe269cee0191e3686a92de1bd6de3329c28cce9e1",
+      "del_steps": 852,
+      "dimacs_sha256": "59953e7aa72391da13c15e9f2c022d3c7333fa9bba99e888700881dd5a6ca4ce",
+      "grid": "P_3xP_27",
+      "lrat_gz_bytes": 164772,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp27_t16_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "052e04586c158ea76e13c152d8112991d487c768f6d9f3294fb0139af9a23938",
+      "lrat_sha256": "c4acd95cb41367c881190f38cbc26a2a0d604548587f5a864407568a3d3e6c25",
+      "m": 3,
+      "n": 27,
+      "proved_lower_bound": 17,
+      "rat_steps": 0,
+      "slack": 2,
+      "unsat_T": 16,
+      "vars": 16133
+    },
+    {
+      "add_steps": 2926,
+      "clauses": 73223,
+      "cnf_gz_bytes": 297060,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp28_t17_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "4c27e0038cfb3adea1729c90a96402520e08c7a349539d58a6ea9062a283d8f8",
+      "del_steps": 2356,
+      "dimacs_sha256": "b7f88c7dfc6cdc59128a10d176c1aabed0a1e59ed7d32afa3eda3fb31effdf69",
+      "grid": "P_3xP_28",
+      "lrat_gz_bytes": 561783,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p3xp28_t17_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "ddbffab1c980776bf2b4f15761554b0bbcb91c1f0ad1bc58cf323a2206339f68",
+      "lrat_sha256": "b89d9911d2a69856b54438241d2b44445cb92078f8351d46b69b59865d459bf6",
+      "m": 3,
+      "n": 28,
+      "proved_lower_bound": 18,
+      "rat_steps": 0,
+      "slack": 3,
+      "unsat_T": 17,
+      "vars": 21601
+    },
+    {
+      "add_steps": 2819,
+      "clauses": 89419,
+      "cnf_gz_bytes": 347818,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp25_t16_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "6582cfb9122001c0667b861c226f210bccd2cf18b9a2070fda5bef934c0d5eca",
+      "del_steps": 2411,
+      "dimacs_sha256": "eefb672fe5f2c058f5a2722b10a025f6ccea4c80c4dfa805744952a8b91925b5",
+      "grid": "P_4xP_25",
+      "lrat_gz_bytes": 519385,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp25_t16_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "8853add6d7db206da10bc221c019e9754b51f29f2a17222801ac7ccbaedd399a",
+      "lrat_sha256": "66daea3205418e35c0dead5d2693e38f31e25e926ded5f8b454876307c348669",
+      "m": 4,
+      "n": 25,
+      "proved_lower_bound": 17,
+      "rat_steps": 0,
+      "slack": 3,
+      "unsat_T": 16,
+      "vars": 25330
+    },
+    {
+      "add_steps": 7908,
+      "clauses": 109215,
+      "cnf_gz_bytes": 439514,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp26_t17_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "7b9a23e7ef24e4aa186b40767c77c7d517f0e2217fb189c2a558ac36c0474942",
+      "del_steps": 5779,
+      "dimacs_sha256": "f9ec11a61ca8d3c5d43c509c13827cbc60050e6c83874aa55e3301f5a5456299",
+      "grid": "P_4xP_26",
+      "lrat_gz_bytes": 3335588,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp26_t17_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "3f28e63dad847f70c2abf3d05bf5cc3e948fc68bd32114a8040e3caf1223a82f",
+      "lrat_sha256": "1a633dec085cf990951afd1aa8096727fd0fe56510a6eea7aedb51701ea8c421",
+      "m": 4,
+      "n": 26,
+      "proved_lower_bound": 18,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 17,
+      "vars": 33147
+    },
+    {
+      "add_steps": 2852,
+      "clauses": 103667,
+      "cnf_gz_bytes": 419119,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp27_t17_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "2c1bc6dea287ebd4716638d7ca5553365c5a9766601ca7adffdda18e676c6acd",
+      "del_steps": 2456,
+      "dimacs_sha256": "8cc7420f730d4d6c82b800d58833999fcde276640294cb3a98d3840cf25b9630",
+      "grid": "P_4xP_27",
+      "lrat_gz_bytes": 713887,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp27_t17_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "6ffe6e1323e164b057ba8ad5bbd64fc20deb5015ceed463844ffff02781520ed",
+      "lrat_sha256": "401e090d7d77e0255f429a0aebe791abc5885f0f2b562f86cf939608f628e4a9",
+      "m": 4,
+      "n": 27,
+      "proved_lower_bound": 18,
+      "rat_steps": 0,
+      "slack": 3,
+      "unsat_T": 17,
+      "vars": 29305
+    },
+    {
+      "add_steps": 9553,
+      "clauses": 125709,
+      "cnf_gz_bytes": 509584,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp28_t18_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "97edaf41f3bc1a6f04cdd9bcd8b1a3250cf58eeb1d6bcbee6d2abea800f32958",
+      "del_steps": 6597,
+      "dimacs_sha256": "94150514f26599486ac1e62a17a816698eede465ebe6208bfcb9837843a5216c",
+      "grid": "P_4xP_28",
+      "lrat_gz_bytes": 4885367,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p4xp28_t18_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "ea7cb43da1da2270faeeb744c5dad7c1471b8a41c7b633f3e1983266221daa30",
+      "lrat_sha256": "914cfb2bd4102bb8e1aae336fea97b491b81950992d262b0546fde2fad902ea0",
+      "m": 4,
+      "n": 28,
+      "proved_lower_bound": 19,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 18,
+      "vars": 38084
+    },
+    {
+      "add_steps": 7483,
+      "clauses": 119092,
+      "cnf_gz_bytes": 472045,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp23_t16_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "3e384ba31bae0f4ce2cc546ba74e52f1ac0867c245a07c845d9d4ad3a0c6f043",
+      "del_steps": 5327,
+      "dimacs_sha256": "212e2b1b605e3d1d9fcc09f08ded3757b93fcfdc23d19b0df238dea197bf5ec3",
+      "grid": "P_5xP_23",
+      "lrat_gz_bytes": 3041604,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp23_t16_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "cd541567f1f09077b42b4c18bb41d079e3f68d0f507cc768490cb6f9a21aebed",
+      "lrat_sha256": "ca8644673eabbc25d039e49157443bd0542aea732275ad7b201273492c68cda7",
+      "m": 5,
+      "n": 23,
+      "proved_lower_bound": 17,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 16,
+      "vars": 35314
+    },
+    {
+      "add_steps": 9476,
+      "clauses": 139126,
+      "cnf_gz_bytes": 552798,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp25_t17_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "1ce294627dc23bc4bcc292253153c4478af3d37ef89e45122ef5a62c325ed622",
+      "del_steps": 6628,
+      "dimacs_sha256": "40f0e232f8711775b0b1bc8aad12a5fea353ea528c826c33854a5ba00c999054",
+      "grid": "P_5xP_25",
+      "lrat_gz_bytes": 4286094,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp25_t17_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "9fbfb1727830aa67c5fb4bbffba692a8af0b49ee7c403dbaf5fff043dfbcf2a1",
+      "lrat_sha256": "79074a558f815d605a58ca66de64152332229a4f31e9c4fefac23cb4f541145b",
+      "m": 5,
+      "n": 25,
+      "proved_lower_bound": 18,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 17,
+      "vars": 41148
+    },
+    {
+      "add_steps": 8618,
+      "clauses": 160700,
+      "cnf_gz_bytes": 644618,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp27_t18_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "49f19a61f8e552c7e6570ed5bfcea306df69d492a69f32f764bf2d0ad12c3378",
+      "del_steps": 6165,
+      "dimacs_sha256": "324c76ef782b27eec6e0988a0bae7da052f9d9584d82177317c6884f87806022",
+      "grid": "P_5xP_27",
+      "lrat_gz_bytes": 4262084,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp27_t18_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "3d42ae7255af5b9c0765465a103705b097b39186665057ece232462149db607a",
+      "lrat_sha256": "76ccf4c0aea577c212823deb082d54953af17be17b4aa47fc4460860528fa017",
+      "m": 5,
+      "n": 27,
+      "proved_lower_bound": 19,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 18,
+      "vars": 47422
+    },
+    {
+      "add_steps": 9623,
+      "clauses": 183814,
+      "cnf_gz_bytes": 723099,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp29_t19_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "989a667160abb9931dc11f3ba3ad6ad3cd04c37bb66320f2902d4d12e7581c13",
+      "del_steps": 6755,
+      "dimacs_sha256": "067a57f57fd60698738c6c603f27f05ae526705ef38e6f82e30f9a973e01999e",
+      "grid": "P_5xP_29",
+      "lrat_gz_bytes": 4208452,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p5xp29_t19_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "4428f4dc15a4256a92da04eecff8c3dd0d53a87a033c11f3511f99489b79d449",
+      "lrat_sha256": "bc78335ec7eaab556c8cb7bf4fef16d78513be8f2742aec4455a3cbfb73a9aa2",
+      "m": 5,
+      "n": 29,
+      "proved_lower_bound": 20,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 19,
+      "vars": 54136
+    },
+    {
+      "add_steps": 7449,
+      "clauses": 119555,
+      "cnf_gz_bytes": 462919,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p6xp20_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "e12d4c9a8884cf69d9b1b937da9018535d0c20aa25c4ed488738cef3665b7002",
+      "del_steps": 5270,
+      "dimacs_sha256": "b2a9f3e42b6d39e2020a0cf9f7d6293a96c4cf9e1ef103a27c74c7a676a2d24c",
+      "grid": "P_6xP_20",
+      "lrat_gz_bytes": 4185278,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p6xp20_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "7a43dc304569d319fcf78ab74f268334591b050aae5e94f5646e1d6763d4da0a",
+      "lrat_sha256": "afe144ea78656fe7bf56ea53edfca52d2459ca49df99da4c26823233e5d929e1",
+      "m": 6,
+      "n": 20,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 34885
+    },
+    {
+      "add_steps": 8743,
+      "clauses": 136326,
+      "cnf_gz_bytes": 531621,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p7xp19_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "1644742ce116b8a527435c0c4dff91ab2f56cb860707c9aa71928810f03bc417",
+      "del_steps": 6292,
+      "dimacs_sha256": "45fd27fbe839d8ebbf7d63a98333c63dc91b37fe9e3fec67670c00882826c044",
+      "grid": "P_7xP_19",
+      "lrat_gz_bytes": 3468496,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p7xp19_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "eebb504c3ab411ba8ad5d7cb6457e57422528ae002397795fc9da3d5a3f8dd10",
+      "lrat_sha256": "e2cf189228e6ea2df8e5640adaf97f7e4b8831c59c5b0a525a59339300aa4e66",
+      "m": 7,
+      "n": 19,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 39188
+    },
+    {
+      "add_steps": 7882,
+      "clauses": 150803,
+      "cnf_gz_bytes": 587874,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p8xp18_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "5d0b6c78335a2af18def9e813be83efba0ca50490487d1bb55968e9ff604b038",
+      "del_steps": 5603,
+      "dimacs_sha256": "55c057ae516ecb1f8b7a00ad07c930022fa021a63100350b588377d43fb08ae3",
+      "grid": "P_8xP_18",
+      "lrat_gz_bytes": 4392791,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p8xp18_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "c1155db438138a3b192350711ccd7caf36c2ff785451e5946f4ca88d851670a4",
+      "lrat_sha256": "3d9669129872c5b1dc985c877410bbfbadb197d9934f200e0bc57e86506b6b52",
+      "m": 8,
+      "n": 18,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 42829
+    },
+    {
+      "add_steps": 11517,
+      "clauses": 162806,
+      "cnf_gz_bytes": 641198,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p9xp17_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "a2c899d015d0c8c8bbaf569601b2b1125344031f54ad8ce0e4b67930291c47a0",
+      "del_steps": 8097,
+      "dimacs_sha256": "97717c7bf64fb11ca3474053b2d8c277297bc4721aec8bd4fd5c0d6f2d6b8275",
+      "grid": "P_9xP_17",
+      "lrat_gz_bytes": 6689681,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p9xp17_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "78e0c46bc5375132975fc9cc521a72e81deb29a67484f18b40879316c5f6de93",
+      "lrat_sha256": "f4c43aa0f30372db49b6518c0c00e59e2af506c6d1d0783c58df87b7a74d60c2",
+      "m": 9,
+      "n": 17,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 45808
+    },
+    {
+      "add_steps": 12958,
+      "clauses": 172275,
+      "cnf_gz_bytes": 667732,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p10xp16_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "fb4ad48342d545453767e8947cb026e1096b5295387ac296fd4092cfd009052d",
+      "del_steps": 8712,
+      "dimacs_sha256": "7ffcdb0fff3f8607791cb0142117c000158799aab1bfe0793af2a0a74eff401e",
+      "grid": "P_10xP_16",
+      "lrat_gz_bytes": 10548038,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p10xp16_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "0c0723c54c4eb754d48bc7f564a1771a8d883d05f9218b26f1d5ef886483af24",
+      "lrat_sha256": "a3ded890200fdf774b9e7cdc79fd60aa8a2330a8c631fdff3eb0c09696da05fc",
+      "m": 10,
+      "n": 16,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 48125
+    },
+    {
+      "add_steps": 12573,
+      "clauses": 179078,
+      "cnf_gz_bytes": 694452,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p11xp15_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "c64a0e3deed9d15ffcf4db5130f9d6d9bb5f45dac0972927417d2348b255ba78",
+      "del_steps": 8640,
+      "dimacs_sha256": "b06eeb546fb3239167d61363793ab12795357656f74cacd08b509296d945366a",
+      "grid": "P_11xP_15",
+      "lrat_gz_bytes": 8332169,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p11xp15_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "d7be8255acf273ab9b000ac1e0d6694a6ed9c5c1fe330c030ac9e47ae5386963",
+      "lrat_sha256": "6aef03b27af6a5503de584bd03a1b9c2246f118d86dc5acb1ba611dcc5df5fc5",
+      "m": 11,
+      "n": 15,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 49780
+    },
+    {
+      "add_steps": 10704,
+      "clauses": 183203,
+      "cnf_gz_bytes": 716069,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p12xp14_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "381403ab661cb752729a31bd552973620be6596aff9bf0e4352130d06811cc42",
+      "del_steps": 8000,
+      "dimacs_sha256": "5c9b4e8d99c68e164cbe77a35f4d8380f14d119dad001561d5d1d71c71efe02f",
+      "grid": "P_12xP_14",
+      "lrat_gz_bytes": 5564845,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p12xp14_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "b1081f43a9b27e0529fb23a08f9c1b6dc216106d5ab6c1fadf03bb87dc78dd59",
+      "lrat_sha256": "be7b1d9298a0f18956b1b32c770e6a1c84f7b189d35b3a2e4bc20df94c21b50f",
+      "m": 12,
+      "n": 14,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 50773
+    },
+    {
+      "add_steps": 11070,
+      "clauses": 184638,
+      "cnf_gz_bytes": 721704,
+      "cnf_gz_path": "data/certs_b2_saat2205_20261209/b2_p13xp13_t15_4cut_d2.cnf.gz",
+      "cnf_gz_sha256": "fdc52a378c3d9f2e67b02018f5c84f5c37ed0a6a80259c72c2e6d402c2b5acc9",
+      "del_steps": 8042,
+      "dimacs_sha256": "e05d65f832bde79f3ea812ffece3c36ec5b0888185156b7ed29057b6d3bd3fff",
+      "grid": "P_13xP_13",
+      "lrat_gz_bytes": 6735769,
+      "lrat_gz_path": "data/certs_b2_saat2205_20261209/b2_p13xp13_t15_4cut_d2.lrat.gz",
+      "lrat_gz_sha256": "583e66745b999220c9f8b89ce3ad24ab046ab5c263fa3d392b6ce7ddee0373d9",
+      "lrat_sha256": "147b67c86bc6df8f9669301788a8461a0efa8e0755a1dc0b09169aa08b6c0ceb",
+      "m": 13,
+      "n": 13,
+      "proved_lower_bound": 16,
+      "rat_steps": 0,
+      "slack": 4,
+      "unsat_T": 15,
+      "vars": 51104
+    }
+  ],
+  "new_diag26_lower_bounds_ge_16": [
+    "P_6xP_20",
+    "P_7xP_19",
+    "P_8xP_18",
+    "P_9xP_17",
+    "P_10xP_16",
+    "P_11xP_15",
+    "P_12xP_14",
+    "P_13xP_13"
+  ],
+  "new_exact_closures": {
+    "P_3xP_25": 16,
+    "P_3xP_26": 17,
+    "P_3xP_27": 17,
+    "P_3xP_28": 18,
+    "P_4xP_25": 17,
+    "P_4xP_26": 18,
+    "P_4xP_27": 18,
+    "P_4xP_28": 19,
+    "P_5xP_23": 17,
+    "P_5xP_25": 18,
+    "P_5xP_27": 19,
+    "P_5xP_29": 20
+  },
+  "new_two_point_bands": {
+    "P_13xP_13": [
+      16,
+      18
+    ],
+    "P_5xP_22": [
+      16,
+      17
+    ],
+    "P_5xP_24": [
+      17,
+      18
+    ],
+    "P_5xP_26": [
+      18,
+      19
+    ],
+    "P_5xP_28": [
+      19,
+      20
+    ],
+    "P_6xP_19": [
+      15,
+      16
+    ]
+  },
+  "oeis_and_literature_audit": {
+    "P_3xP_1_to_28": {
+      "closed_form_n_ge_4": "floor(n/2) + 4",
+      "google_oeis_live_matches": 0,
+      "hub_oeis_ara_2026_01_matches": 0,
+      "terms": "3,4,5,5,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18"
+    },
+    "P_4xP_1_to_28": {
+      "closed_form_n_ge_6": "floor(n/2) + 5",
+      "google_oeis_live_matches": 0,
+      "hub_oeis_ara_2026_01_matches": 0,
+      "terms": "3,5,5,6,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19"
+    },
+    "arxiv_scan_2026_12_09": "arXiv API HTTP 200 (2026-12-09T22:45:18Z): 0 prior papers computing exact b_2(P_m x P_n) for n >= 25 or z(14,20;3,3) w=134 n_8<=4; model reference Jacobs-Messinger-Trenk arXiv:2411.02050.",
+    "zenodo_scan_2026_12_09": "Zenodo REST API HTTP 200: 0 records matching bootstrap burning."
+  },
+  "parent_bulgu_id": "BLG-FD9E1D97",
+  "schema": "alplab.konu4.b2_r345_n25_29_and_diag26.v1",
+  "task_id": "SAAT-fsporkulubu9-202612092205",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "witnesses": [
+    {
+      "T": 16,
+      "grid": "P_3xP_25",
+      "m": 3,
+      "n": 25,
+      "role": "EXACT",
+      "seeds": [
+        [
+          1,
+          12
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 17,
+      "grid": "P_3xP_26",
+      "m": 3,
+      "n": 26,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          2,
+          25
+        ]
+      ]
+    },
+    {
+      "T": 17,
+      "grid": "P_3xP_27",
+      "m": 3,
+      "n": 27,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          18
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          20
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          22
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          24
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          0,
+          26
+        ],
+        [
+          2,
+          26
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_3xP_28",
+      "m": 3,
+      "n": 28,
+      "role": "EXACT",
+      "seeds": [
+        [
+          1,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          26
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          27
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 17,
+      "grid": "P_4xP_25",
+      "m": 4,
+      "n": 25,
+      "role": "EXACT",
+      "seeds": [
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_4xP_26",
+      "m": 4,
+      "n": 26,
+      "role": "EXACT",
+      "seeds": [
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_4xP_27",
+      "m": 4,
+      "n": 27,
+      "role": "EXACT",
+      "seeds": [
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          22
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          26
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 19,
+      "grid": "P_4xP_28",
+      "m": 4,
+      "n": 28,
+      "role": "EXACT",
+      "seeds": [
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          27
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          0,
+          27
+        ],
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    {
+      "T": 17,
+      "grid": "P_5xP_22",
+      "m": 5,
+      "n": 22,
+      "role": "UPPER_BOUND_BAND_2",
+      "seeds": [
+        [
+          2,
+          11
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          21
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 17,
+      "grid": "P_5xP_23",
+      "m": 5,
+      "n": 23,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          11
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_5xP_24",
+      "m": 5,
+      "n": 24,
+      "role": "UPPER_BOUND_BAND_2",
+      "seeds": [
+        [
+          2,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          23
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_5xP_25",
+      "m": 5,
+      "n": 25,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          12
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          3,
+          16
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          24
+        ]
+      ]
+    },
+    {
+      "T": 19,
+      "grid": "P_5xP_26",
+      "m": 5,
+      "n": 26,
+      "role": "UPPER_BOUND_BAND_2",
+      "seeds": [
+        [
+          2,
+          13
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 19,
+      "grid": "P_5xP_27",
+      "m": 5,
+      "n": 27,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          13
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          17
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          19
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          21
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          23
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          26
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "T": 20,
+      "grid": "P_5xP_28",
+      "m": 5,
+      "n": 28,
+      "role": "UPPER_BOUND_BAND_2",
+      "seeds": [
+        [
+          2,
+          14
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          26
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          27
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          27
+        ]
+      ]
+    },
+    {
+      "T": 20,
+      "grid": "P_5xP_29",
+      "m": 5,
+      "n": 29,
+      "role": "EXACT",
+      "seeds": [
+        [
+          2,
+          14
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          3,
+          18
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          20
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          22
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          24
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          26
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          28
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          28
+        ]
+      ]
+    },
+    {
+      "T": 16,
+      "grid": "P_6xP_19",
+      "m": 6,
+      "n": 19,
+      "role": "UPPER_BOUND_BAND_15_16",
+      "seeds": [
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2,
+          18
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          18
+        ]
+      ]
+    },
+    {
+      "T": 18,
+      "grid": "P_13xP_13",
+      "m": 13,
+      "n": 13,
+      "role": "UPPER_BOUND_BAND_16_18",
+      "seeds": [
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          12,
+          0
+        ]
+      ]
+    }
+  ]
+}
