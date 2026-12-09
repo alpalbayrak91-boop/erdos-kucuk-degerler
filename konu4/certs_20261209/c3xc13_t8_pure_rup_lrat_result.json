@@ -1,0 +1,55 @@
+{
+  "graph": "C_3 x C_13",
+  "n_vertices": 39,
+  "b2_exact": 9,
+  "symmetry_breaking": "vertex-transitive s(1,0)=True",
+  "t9_sat": true,
+  "t9_bitmask_ok": true,
+  "t9_sources": [
+    0,
+    14,
+    24,
+    3,
+    22,
+    5,
+    20,
+    32,
+    7
+  ],
+  "t9_trace": [
+    1,
+    2,
+    5,
+    9,
+    13,
+    19,
+    25,
+    31,
+    39
+  ],
+  "t9_time_s": 25.811,
+  "t8_cnf_vars": 890,
+  "t8_cnf_clauses": 4184,
+  "t8_cadical_rc": 20,
+  "t8_cadical_time_s": 210.12,
+  "t8_drat_trim_rc": 0,
+  "t8_drat_trim_time_s": 174.452,
+  "t8_drat_trim_output": "c turning on binary mode checking\n\nc parsing input formula with 890 variables and 4184 clauses\n\nc WARNING: backward mode ignores deletion of (pseudo) unit clause [0] 852 0\n\nc finished parsing, read 9968282 bytes from proof file\n\nc detected empty clause; start verification via backward checking\n\nc 2274 of 4184 clauses in core                            \n\nc 50115 of 79604 lemmas in core using 4141043 resolution steps\n\nc 0 RAT lemmas in core; 0 redundant literals in core lemmas\n\ns VERIFIED\n\nc verification time: 173.706 seconds",
+  "files": {
+    "cnf": {
+      "path": "/home/alp/agent-hub/projects/konu4/certs_20261209/c3xc13_t8_sym.cnf",
+      "bytes": 70094,
+      "sha256": "2cfcd340386770b23d4dc8435fa29602415e6e6fc447783fe4a47d66114d3caa"
+    },
+    "drat": {
+      "path": "/home/alp/agent-hub/projects/konu4/certs_20261209/c3xc13_t8_sym.drat",
+      "bytes": 9968282,
+      "sha256": "63605e7527d7caefbcecc94cc3059a9619aa82ada9d199fea45e420641b198fa"
+    },
+    "lrat": {
+      "path": "/home/alp/agent-hub/projects/konu4/certs_20261209/c3xc13_t8_sym.lrat",
+      "bytes": 28707493,
+      "sha256": "b1445e01413ce7dbe59cde4cd1bb9a5130bae7b126414332af323c3702e28646"
+    }
+  }
+}
