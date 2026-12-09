@@ -1,0 +1,80 @@
+{
+  "package_code": "STRAT-2386188C2D",
+  "eylem_code": "EYLEM-148145",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "fsporkulubu9",
+  "generated_utc": "2026-12-09T04:50:10Z",
+  "currency": "USD",
+  "modal_actual_spent_usd": 0.0,
+  "net_billed_usd": 0.0,
+  "alp_bulut_host_search_cpu_sec": 0.0,
+  "file_count": 11,
+  "files": [
+    {
+      "path": "modal-paralel-dogrulayici/strat_2386188c2d_modal_e714_e272_lean_ce_runner.py",
+      "bytes": 51510,
+      "sha256": "ba5bbf6b4e98834a8a5e894bcd0471a7d25def84082c395b57755ba15b260424",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/Strat2386188c2dModalParallelSoundness.lean",
+      "bytes": 9658,
+      "sha256": "341fd99fc4172b5fe691e491ba8590b94616fcb2f7bf70dc2ee5ff611ee26400",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/tests/test_strat_2386188c2d_modal_e714_e272_lean_ce.py",
+      "bytes": 4634,
+      "sha256": "563b91208a98b006baf6a7329656a849c7988850d0735ae84f013b75deae1170",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/outputs/manifest_STRAT-2386188C2D.json",
+      "bytes": 996,
+      "sha256": "bfc412b72e79e920edf060d643a72d030eda57a030207d98c62f80195805d3cf",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/outputs/smoke_STRAT-2386188C2D.json",
+      "bytes": 1802,
+      "sha256": "d9ad285f11b19b0a0efa4003016fb08c76a45999778ff41e37061c6ce6b9ce1e",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/outputs/modal_spend_ledger_STRAT-2386188C2D.json",
+      "bytes": 3419,
+      "sha256": "ebe5ab8c2e053b7a36ce4f9c45447d0c691d105e19e8879f76ff2ae0d5356bb6",
+      "chr36_count": 0
+    },
+    {
+      "path": "modal-paralel-dogrulayici/outputs/full_witnesses_STRAT-2386188C2D.json",
+      "bytes": 7059,
+      "sha256": "6660c65fb7ead86644eb7449e874cd41bc046192f13d291f494e658b7f1fdae4",
+      "chr36_count": 0
+    },
+    {
+      "path": "erdos-kucuk-degerler/formal/Strat2386188c2dModalParallelSoundness.lean",
+      "bytes": 9464,
+      "sha256": "a58027cbab8a2342a98acddbd24313cb6be92544ec25d24d0a878aeb0691bb98",
+      "chr36_count": 0
+    },
+    {
+      "path": "erdos-kucuk-degerler/tools/strat_2386188c2d_modal_e714_e272_lean_ce_runner.py",
+      "bytes": 6716,
+      "sha256": "c3cd39afb38aa91829f1574b041527305b676eee72f83f73f9dda3bba6b6fe52",
+      "chr36_count": 0
+    },
+    {
+      "path": "erdos-kucuk-degerler/tests/test_strat_2386188c2d_modal_e714_e272_lean_ce.py",
+      "bytes": 2837,
+      "sha256": "1b71b7f3f144b6875f286e2a86ef9919968d35a54884e9c1bb7b81c3d15d978f",
+      "chr36_count": 0
+    },
+    {
+      "path": "erdos-kucuk-degerler/data/verified_witnesses/strat_2386188c2d_modal_e714_e272_lean_ce_witnesses.json",
+      "bytes": 6804,
+      "sha256": "71b6e81aaef5d2009215a2fa9f1b28427168c2729e024f0080ccd74e4cbda624",
+      "chr36_count": 0
+    }
+  ]
+}

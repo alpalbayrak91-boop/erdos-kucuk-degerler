@@ -1,0 +1,110 @@
+{
+  "status": "OK",
+  "package_code": "STRAT-2386188C2D",
+  "eylem_code": "EYLEM-148145",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "fsporkulubu9",
+  "phase": "full",
+  "started_utc": "2026-12-09T04:42:20Z",
+  "wall_clock_sec": 7.91595,
+  "total_worker_cpu_sec": 22.63148,
+  "alp_bulut_host_search_cpu_sec": 0.0,
+  "execution_backend": "isolated_sandbox_rlimit_parallel_pool_pending_modal_token",
+  "modal_preflight": {
+    "ready": false,
+    "has_modal_toml": false,
+    "has_env_tokens": false,
+    "status": "ALP_GEREKLI",
+    "alp_gerekli_note": "Modal API tokeni olusturup alp-bulut uzerinde ~/.modal.toml veya MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimlamak (2FA/hesap girisi)."
+  },
+  "cost_and_budget_proof": {
+    "currency": "USD",
+    "modal_monthly_free_pool_usd": 30.0,
+    "modal_monthly_safe_cap_usd": 28.5,
+    "modal_daily_alarm_usd": 0.5,
+    "estimated_modal_free_tier_nano_usd": 568400,
+    "estimated_modal_free_tier_usd": 0.0005684,
+    "modal_actual_spent_nano_usd": 0,
+    "modal_actual_spent_usd": 0.0,
+    "net_billed_usd": 0.0,
+    "ledger_chain_valid": true,
+    "ledger_checked_entries": 4,
+    "ledger_head_sha256": "b5523faf83bd5573dbd9c508a000ac512e71c49ee5412b33913bd4c6f0f31284"
+  },
+  "summary": {
+    "total_shards_executed": 20,
+    "erdos714_shards": 9,
+    "erdos272_shards": 6,
+    "lean436_meta_shards": 5,
+    "erdos272_bosluk2_nonvacuous_by_N": {
+      "13": {"N": 13, "x": 7, "eps_x": 3, "m": 2, "cases_checked": 18, "exact_max_G": 77, "target_C_N_2_minus_1": 77, "violations_found": 0, "tight_M_witness": [5, 8], "tight_match": true},
+      "14": {"N": 14, "x": 7, "eps_x": 3, "m": 2, "cases_checked": 18, "exact_max_G": 90, "target_C_N_2_minus_1": 90, "violations_found": 0, "tight_M_witness": [5, 8], "tight_match": true},
+      "15": {"N": 15, "x": 8, "eps_x": 3, "m": 2, "cases_checked": 13, "exact_max_G": 104, "target_C_N_2_minus_1": 104, "violations_found": 0, "tight_M_witness": [2, 11], "tight_match": true}
+    },
+    "lean436_redteam_confusion": {"tp": 9, "tn": 9, "fp": 0, "fn": 0, "f1": 1.0}
+  },
+  "erdos714_witnesses": {
+    "paley17_deg5_unsat_4cubes_drat": {
+      "all_unsat": true,
+      "all_drat_certified": true,
+      "rup_steps_by_cube": [7, 36, 38, 149],
+      "total_rup_steps": 230
+    },
+    "double9_rebound_tower_n35_to_38": {
+      "base_g34_adj": [1199222790, 322265613, 3221931547, 202738742, 84613740, 538326232, 2701945776, 312005984, 3234966208, 8610134, 2194063532, 8798437720, 12897157297, 4464182115, 11273926, 5770637, 279976730, 146814517, 12891221098, 4565555413, 8590045611, 550328323, 27692289, 1751340928, 3057647699, 486548611, 10385098777, 6283208712, 7164461186, 3718250592, 15778971909, 14780728644, 12214611968, 7584618496],
+      "steps": [
+        {"n": 35, "deg": 9, "unsat_deg": 10, "apex_mask": 15321989122, "edges": 198, "kst_ceiling": 246, "sinz_certified": true, "bnb_nodes": 50917},
+        {"n": 36, "deg": 8, "unsat_deg": 9, "apex_mask": 25862094984, "edges": 206, "kst_ceiling": 258, "sinz_certified": true, "bnb_nodes": 76399},
+        {"n": 37, "deg": 8, "unsat_deg": 9, "apex_mask": 60263809538, "edges": 214, "kst_ceiling": 270, "sinz_certified": true, "bnb_nodes": 97882},
+        {"n": 38, "deg": 9, "unsat_deg": 10, "apex_mask": 112273171008, "edges": 223, "kst_ceiling": 282, "sinz_certified": true, "bnb_nodes": 111979}
+      ]
+    },
+    "post_horizon_2block_16reg_and_z41_multi_apex_n80_to_85": {
+      "2Z_40_16reg": {"m": 40, "n": 80, "a_mask": 2303009280, "b_mask": 189247000680, "c_mask": 8860468066, "edges": 640, "kst_ceiling": 964},
+      "n81_1apex_on_2Z_40": {"n": 81, "apex_tuple": [1, 4, 6, 12, 22, 23, 27, 30, 33, 39, 43, 46, 72], "edges": 653, "kst_ceiling": 984},
+      "2Z_41_16reg": {"m": 41, "n": 82, "a_mask": 826785924108, "b_mask": 51707461824, "c_mask": 1526808580, "edges": 656, "kst_ceiling": 1004},
+      "z41_equivariant_deg16_base_tuple": [0, 3, 5, 7, 9, 11, 13, 18, 20, 24, 26, 31, 35, 37, 60, 63],
+      "z41_equivariant_shifts": [0, 3, 8],
+      "multi_apex_n83_to_85": {
+        "83": {"edges": 672, "min_deg": 16, "max_deg": 17, "surplus_over_8n": 8, "kst_ceiling": 1024, "k33_subgraphs": 0},
+        "84": {"edges": 688, "min_deg": 16, "max_deg": 18, "surplus_over_8n": 16, "kst_ceiling": 1045, "k33_subgraphs": 0},
+        "85": {"edges": 704, "min_deg": 16, "max_deg": 18, "surplus_over_8n": 24, "kst_ceiling": 1065, "k33_subgraphs": 0}
+      },
+      "negative_finding_coupled_apex_82_83_k33_count": 22
+    }
+  },
+  "erdos272_witnesses": {
+    "bosluk2_nonvacuous_strict_band_2_le_m_lt_eps_x": {
+      "algebraic_vacuity_below_13": "max eps_x <= 2 for all N <= 12; N=13, x=7, eps_7=3, m=2 is the first non-vacuous point",
+      "N13_x7_m2": {"cases_checked": 18, "exact_max_G": 77, "C_N_2_minus_1": 77, "violations": 0, "tight_M_examples": [[1, 10], [5, 8]]},
+      "N14_x7_m2": {"cases_checked": 18, "exact_max_G": 90, "C_N_2_minus_1": 90, "violations": 0, "tight_M_examples": [[1, 10], [5, 8]]},
+      "N15_x8_m2": {"reflection_orbits_checked": 13, "exact_max_G": 104, "C_N_2_minus_1": 104, "violations": 0, "tight_M_examples": [[2, 11]]}
+    },
+    "hedefler_l3_hypothesis_drop_counterexamples": [
+      {"mutation_id": "L3_DROP_LPOS_EMPTY_INTER", "dropped": "l > 0 in hmeet", "N": 3, "z": 1, "Q": [2, 3], "G_card": 4, "choose_3_2": 3, "witness_G": [[1], [1, 2], [1, 3], [1, 2, 3]]},
+      {"mutation_id": "L3_DROP_Z_NOTIN_Q", "dropped": "hzQ : z notin Q", "N": 3, "z": 1, "Q": [1, 2, 3], "G_card": 4, "choose_3_2": 3, "witness_G": [[1], [1, 2], [1, 3], [1, 2, 3]]},
+      {"mutation_id": "L3_DROP_PAIRWISE_AP_G", "dropped": "hG : IsArithInterSet N G", "N": 5, "z": 1, "Q": [2, 3, 4, 5], "G_card": 11, "choose_5_2": 10, "non_ap_pair_witness": [[1, 2, 4], [1, 2, 3, 4]]}
+    ]
+  },
+  "lean436_meta_audit_witnesses": {
+    "invariants_covered": ["INV-08", "INV-09", "INV-10", "INV-11", "INV-12", "INV-13"],
+    "redteam_18_case_benchmark": {"tp": 9, "tn": 9, "fp": 0, "fn": 0, "f1": 1.0},
+    "synthesized_nat_vs_int_counterexamples": [
+      {"inv": "INV-08", "trap": "(h1 : a < b) (h2 : b < a)", "domain_checked": 36, "inhabited_count": 0},
+      {"inv": "INV-09", "trap": "unguarded Nat (a - b)", "witness": {"a": 0, "b": 1}, "nat_val": 0, "exact_int_val": -1},
+      {"inv": "INV-09", "trap": "Nat division x / 0 = 0", "witness": {"x": 5, "divisor": 0}, "nat_val": 0, "exact_q_val": "DIV_BY_ZERO"},
+      {"inv": "INV-10", "trap": "IsAPOfLength without l > 0", "N": 3, "G_card": 4, "choose_3_2": 3}
+    ],
+    "live_workspace_lean_files_audited": 4,
+    "all_live_workspace_files_clean": true,
+    "ast_vs2_pool_20": {
+      "pool_size": 20,
+      "unique_active_count": 20,
+      "zero_edit_count": 0,
+      "duplicate_clone_count": 0,
+      "centered_residual_vs2": 5.739132,
+      "target_vs2": 3.0,
+      "gate_pass": true
+    }
+  }
+}

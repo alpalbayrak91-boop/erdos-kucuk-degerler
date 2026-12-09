@@ -1,0 +1,61 @@
+{
+  "status": "OK",
+  "package_code": "STRAT-2386188C2D",
+  "eylem_code": "EYLEM-148145",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "fsporkulubu9",
+  "phase": "smoke",
+  "started_utc": "2026-12-09T04:41:26Z",
+  "wall_clock_sec": 0.4779,
+  "total_worker_cpu_sec": 0.47281,
+  "alp_bulut_host_search_cpu_sec": 0.0,
+  "execution_backend": "isolated_sandbox_rlimit_parallel_pool_pending_modal_token",
+  "modal_preflight": {
+    "ready": false,
+    "has_modal_toml": false,
+    "has_env_tokens": false,
+    "status": "ALP_GEREKLI",
+    "alp_gerekli_note": "Modal API tokeni olusturup alp-bulut uzerinde ~/.modal.toml veya MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimlamak (2FA/hesap girisi)."
+  },
+  "cost_and_budget_proof": {
+    "currency": "USD",
+    "modal_monthly_free_pool_usd": 30.0,
+    "modal_monthly_safe_cap_usd": 28.5,
+    "modal_daily_alarm_usd": 0.5,
+    "estimated_modal_free_tier_nano_usd": 85260,
+    "estimated_modal_free_tier_usd": 8.526e-05,
+    "modal_actual_spent_nano_usd": 0,
+    "modal_actual_spent_usd": 0.0,
+    "net_billed_usd": 0.0,
+    "ledger_chain_valid": true,
+    "ledger_checked_entries": 2,
+    "ledger_head_sha256": "155b42ae763bc2bbda208af791149241637219b907a76e99654bb983b720ad513"
+  },
+  "summary": {
+    "total_shards_executed": 3,
+    "erdos714_shards": 1,
+    "erdos272_shards": 1,
+    "lean436_meta_shards": 1,
+    "erdos272_bosluk2_nonvacuous_by_N": {
+      "13": {
+        "N": 13,
+        "x": 7,
+        "eps_x": 3,
+        "m": 2,
+        "cases_checked": 2,
+        "exact_max_G": 77,
+        "target_C_N_2_minus_1": 77,
+        "violations_found": 0,
+        "tight_M_witness": [1, 10],
+        "tight_match": true
+      }
+    },
+    "lean436_redteam_confusion": {
+      "tp": 2,
+      "tn": 1,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0
+    }
+  }
+}

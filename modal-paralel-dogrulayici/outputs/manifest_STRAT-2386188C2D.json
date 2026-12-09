@@ -1,0 +1,34 @@
+{
+  "package_code": "STRAT-2386188C2D",
+  "eylem_code": "EYLEM-148145",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "fsporkulubu9",
+  "phase": "full",
+  "mode_requested": "auto",
+  "created_utc": "2026-12-09T04:41:26Z",
+  "currency": "USD",
+  "modal_preflight": {
+    "ready": false,
+    "has_modal_toml": false,
+    "has_env_tokens": false,
+    "status": "ALP_GEREKLI",
+    "alp_gerekli_note": "Modal API tokeni olusturup alp-bulut uzerinde ~/.modal.toml veya MODAL_TOKEN_ID/MODAL_TOKEN_SECRET tanimlamak (2FA/hesap girisi)."
+  },
+  "host_cpu_guard": {
+    "heavy_local_allowed": false,
+    "trial_local_allowed": true,
+    "cpu_count": 12,
+    "load_1m": 61.583,
+    "normalized_load": 5.1319,
+    "max_local_load_ratio": 0.85,
+    "reason": "HOST_CPU_SATURATED_OFFLOAD_REQUIRED"
+  },
+  "shard_counts": {
+    "erdos714": 9,
+    "erdos272": 6,
+    "lean436_meta": 5
+  },
+  "total_shards": 20,
+  "estimated_modal_free_tier_nano_usd": 568400,
+  "estimated_modal_free_tier_usd": 0.0005684
+}
