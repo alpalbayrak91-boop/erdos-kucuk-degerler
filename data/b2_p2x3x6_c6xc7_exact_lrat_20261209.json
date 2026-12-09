@@ -1,0 +1,81 @@
+{
+  "schema": "alplab.konu4.b2_p2x3x6_c6xc7_exact_lrat.v1",
+  "date_utc": "2026-12-09",
+  "account_id": "fsporkulubu9@gmail.com",
+  "model": "Gemini",
+  "cost_usd": 0.0,
+  "parent_finding": "BLG-FD9E1D97",
+  "closed_handoff_code": "K4-B2-P2X3X6-C6X7-LRAT-20261212",
+  "exact_closures": {
+    "P_2xP_3xP_6": {
+      "graph_family": "3D Cartesian grid P_2 x P_3 x P_6",
+      "vertices": 36,
+      "exact_b2": 8,
+      "witness_seeds": [22, 20, 10, 17, 18, 13, 30, 6],
+      "burn_history": [1, 2, 4, 7, 12, 20, 28, 36],
+      "neg_ctrl_burned_at_T_minus_1": 28,
+      "unsat_T": 7,
+      "symmetry_reduction": "Z_2^3 axis reflections -> s_1 in {0}x{0,1}x{0,1,2} (6 canonical orbits)",
+      "cnf_vars": 749,
+      "cnf_clauses": 1665,
+      "cnf_sha256": "c992f86e03985f23a20b4e42547ae38c932dddef107678cff8c5ad0306ab8239",
+      "solver": "cadical sc2021 --no-binary --elim=false (exit 20, 15.58s CPU / 34.27s wall)",
+      "drat_trim_status": "VERIFIED",
+      "core_clauses": 1513,
+      "core_lemmas": 90084,
+      "total_lemmas": 162117,
+      "resolution_steps": 12016466,
+      "rat_lemmas_in_core": 0,
+      "redundant_literals_in_core": 0,
+      "drat_trim_time_s": 18.687,
+      "lrat_sha256": "633cce4af30a26e52cc1452ab305842354144a6991d8318335e73b38220bc4a4"
+    },
+    "C_6xC_7": {
+      "graph_family": "2D Torus C_6 x C_7",
+      "vertices": 42,
+      "exact_b2": 9,
+      "witness_seeds": [0, 12, 34, 20, 17, 29, 9, 37, 38],
+      "burn_history": [1, 2, 3, 4, 8, 13, 21, 31, 42],
+      "neg_ctrl_burned_at_T_minus_1": 31,
+      "unsat_T": 8,
+      "symmetry_reduction": "Z_6 x Z_7 vertex-transitivity (s_1=(0,0)) + commuting reflections -> s_2 in {0..3}x{0..3} (16 canonical orbits)",
+      "cnf_vars": 1000,
+      "cnf_clauses": 2238,
+      "cnf_sha256": "272a48d1e9fa8841f367c5c9790b777429116af126b6a430e8e53fa91ba7089c",
+      "solver": "cadical sc2021 --no-binary --elim=false (exit 20, 130.11s CPU / 193.84s wall)",
+      "drat_trim_status": "VERIFIED",
+      "core_clauses": 1860,
+      "core_lemmas": 472850,
+      "total_lemmas": 738559,
+      "resolution_steps": 71328452,
+      "rat_lemmas_in_core": 0,
+      "redundant_literals_in_core": 0,
+      "drat_trim_time_s": 292.244,
+      "lrat_sha256": "62bd02bec06b640743ccad773c4642ab63b136faa13bbda5a2560ea2c8fee69d"
+    }
+  },
+  "p2x3xpn_exact_n1_to_6": [4, 5, 6, 7, 7, 8],
+  "certified_upper_bounds": {
+    "P_2xP_3xP_7": {"vertices": 42, "upper_bound": 9, "neg_ctrl_at_8": 34, "seeds": [36, 12, 8, 10, 21, 20, 27, 33, 4]},
+    "C_6xC_8": {"vertices": 48, "upper_bound": 10, "neg_ctrl_at_9": 37, "seeds": [0, 11, 22, 13, 9, 38, 6, 35, 33, 32]},
+    "C_7xC_7": {"vertices": 49, "upper_bound": 10, "neg_ctrl_at_9": 38, "seeds": [0, 15, 20, 28, 10, 26, 48, 31, 38, 46]}
+  },
+  "p11x11_t15_lns_diagnostic": {
+    "grid": "P_11xP_11",
+    "target_T": 15,
+    "restarts": 271,
+    "evaluations": 67750000,
+    "best_burned": 119,
+    "total_vertices": 121,
+    "status": "NO_T15_WITNESS_FOUND_DIAGNOSTIC"
+  },
+  "lean4_module": {
+    "path": "lean/B2P2x3x6C6x7Exact20261209.lean",
+    "toolchain": "Lean 4.36.0",
+    "flags": "--trust=0 -DwarningAsError=true",
+    "sorry_count": 0,
+    "universal_theorems": 7,
+    "finite_kernel_decide_theorems": 6,
+    "sha256": "79b5dd53ad24b8f8af276178479f411bb6817cffe35668c4aee0d57f53125f5a"
+  }
+}
