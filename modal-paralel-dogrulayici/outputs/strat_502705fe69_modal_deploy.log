@@ -1,0 +1,13 @@
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/alp/workspace/agent-hub/projects/modal-paralel-dogrulayici/strat_50270
+│   5fe69_modal_deploy_sat_colab.py
+├── ✓ Created Function modal_sat_cube_worker.
+├── ✓ Created Function modal_python_ce_worker.
+├── ✓ Created Function modal_colab_shannon_c7_5_worker.
+└── ✓ Created Function modal_colab_ramsey_n40_worker.
+✓ App deployed in 19.030s! 🎉
+
+View Deployment: 
+https://modal.com/apps/alpalbayrak91-boop/main/deployed/alplab-modal-paralel-dog
+rulayici
