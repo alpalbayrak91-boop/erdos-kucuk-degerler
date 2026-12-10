@@ -1,0 +1,635 @@
+{
+  "app_name": "alplab-strat-d79560d7b7-el-large-sat-ce",
+  "budget_report": {
+    "currency": "USD",
+    "daily_alarm_usd": 0.5,
+    "daily_spent_nano_usd": 213905,
+    "event_count": 2,
+    "events": [
+      {
+        "action": "reserve",
+        "admitted": true,
+        "estimated_nano_usd": 2415700,
+        "job_label": "strat_d79560d7b7_batch",
+        "reason": "ADMITTED_FREE_TIER"
+      },
+      {
+        "action": "commit",
+        "actual_nano_usd": 213905,
+        "job_label": "strat_d79560d7b7_batch",
+        "reserved_nano_usd": 2415700
+      }
+    ],
+    "guard_class": "FreeTierBudgetGuard",
+    "hard_limit_enforced": true,
+    "monthly_pool_usd": 30.0,
+    "net_billed_usd": 0.0,
+    "remaining_pool_usd": 29.999786,
+    "remaining_safe_cap_usd": 28.499786,
+    "reserved_nano_usd": 0,
+    "safe_cap_usd": 28.5,
+    "spent_nano_usd": 213905,
+    "spent_usd": 0.000214
+  },
+  "ce_results": [
+    {
+      "baseline_el_c_small_ce_verified": false,
+      "d_big_checks": 52,
+      "d_big_max_ratio_vs_u_minus_z": 1.0,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "7": 21,
+        "8": 28
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 2,
+          "lean_8_times_cm2_rhs": 48,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 8,
+          "m_odd": 4,
+          "n": 7
+        },
+        {
+          "exact_non_ap_odd_triples": 2,
+          "lean_8_times_cm2_rhs": 48,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 15,
+          "m_odd": 4,
+          "n": 8
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8FZMKJ9A1SGA8F594C78E",
+      "n_values": [
+        7,
+        8
+      ],
+      "shard_id": "ce-n7-8",
+      "trials_per_n": 80,
+      "wall_sec": 0.0224,
+      "worker_host": "modal"
+    },
+    {
+      "baseline_el_c_small_ce_verified": false,
+      "d_big_checks": 52,
+      "d_big_max_ratio_vs_u_minus_z": 1.0,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "10": 44,
+        "9": 35
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 6,
+          "lean_8_times_cm2_rhs": 80,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 24,
+          "m_odd": 5,
+          "n": 9
+        },
+        {
+          "exact_non_ap_odd_triples": 6,
+          "lean_8_times_cm2_rhs": 80,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 35,
+          "m_odd": 5,
+          "n": 10
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8FZWY52A9BENR0999YNEH",
+      "n_values": [
+        9,
+        10
+      ],
+      "shard_id": "ce-n9-10",
+      "trials_per_n": 80,
+      "wall_sec": 0.049,
+      "worker_host": "modal"
+    },
+    {
+      "baseline_el_c_small_ce_verified": true,
+      "d_big_checks": 26,
+      "d_big_max_ratio_vs_u_minus_z": 1.0,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "11": 50
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 14,
+          "lean_8_times_cm2_rhs": 120,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 48,
+          "m_odd": 6,
+          "n": 11
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8G08PMYY2AFESR7RZ3A0A",
+      "n_values": [
+        11
+      ],
+      "shard_id": "ce-n11",
+      "trials_per_n": 80,
+      "wall_sec": 0.0401,
+      "worker_host": "modal"
+    },
+    {
+      "baseline_el_c_small_ce_verified": false,
+      "d_big_checks": 20,
+      "d_big_max_ratio_vs_u_minus_z": 1.0,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "12": 61
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 14,
+          "lean_8_times_cm2_rhs": 120,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 63,
+          "m_odd": 6,
+          "n": 12
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8G0PR0PKS4FHHWR7RACF8",
+      "n_values": [
+        12
+      ],
+      "shard_id": "ce-n12",
+      "trials_per_n": 60,
+      "wall_sec": 0.0387,
+      "worker_host": "modal"
+    },
+    {
+      "baseline_el_c_small_ce_verified": false,
+      "d_big_checks": 26,
+      "d_big_max_ratio_vs_u_minus_z": 0.4545,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "13": 59,
+        "14": 63
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 26,
+          "lean_8_times_cm2_rhs": 168,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 80,
+          "m_odd": 7,
+          "n": 13
+        },
+        {
+          "exact_non_ap_odd_triples": 26,
+          "lean_8_times_cm2_rhs": 168,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 99,
+          "m_odd": 7,
+          "n": 14
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8G1KVB81RVBJPY694MX90",
+      "n_values": [
+        13,
+        14
+      ],
+      "shard_id": "ce-n13-14",
+      "trials_per_n": 40,
+      "wall_sec": 0.0503,
+      "worker_host": "modal"
+    },
+    {
+      "baseline_el_c_small_ce_verified": false,
+      "d_big_checks": 20,
+      "d_big_max_ratio_vs_u_minus_z": 0.0769,
+      "el_large_candidates_reached": 0,
+      "el_large_counterexample_count": 0,
+      "el_large_counterexamples": [],
+      "gp2_all_lean_bounds_hold": true,
+      "gp2_avoider_max_family_size": {
+        "15": 61,
+        "16": 64
+      },
+      "gp2_bound_checks": [
+        {
+          "exact_non_ap_odd_triples": 44,
+          "lean_8_times_cm2_rhs": 224,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 120,
+          "m_odd": 8,
+          "n": 15
+        },
+        {
+          "exact_non_ap_odd_triples": 44,
+          "lean_8_times_cm2_rhs": 224,
+          "lean_bound_holds": true,
+          "lean_n2_over_8_lhs": 143,
+          "m_odd": 8,
+          "n": 16
+        }
+      ],
+      "modal_function_call_id": "fc-01M9G8G303QVDYCNC0YQ5S3VC6",
+      "n_values": [
+        15,
+        16
+      ],
+      "shard_id": "ce-n15-16",
+      "trials_per_n": 30,
+      "wall_sec": 0.0459,
+      "worker_host": "modal"
+    }
+  ],
+  "distinct_worker_hosts": [
+    "modal"
+  ],
+  "elapsed_wall_sec": 65.2305,
+  "function_call_count": 17,
+  "function_call_ids": [
+    {
+      "function_call_id": "fc-01M9G8FMVH76TXH7ZPWGK73SDA",
+      "kind": "sat",
+      "shard_id": "php65-c00"
+    },
+    {
+      "function_call_id": "fc-01M9G8FNJ3RKMCB4DFYATR8SMW",
+      "kind": "sat",
+      "shard_id": "php65-c01"
+    },
+    {
+      "function_call_id": "fc-01M9G8FNQZM59Q4KQN648962TQ",
+      "kind": "sat",
+      "shard_id": "php65-c10"
+    },
+    {
+      "function_call_id": "fc-01M9G8FP05YK4WT6SCG1V5FZ39",
+      "kind": "sat",
+      "shard_id": "php65-c11"
+    },
+    {
+      "function_call_id": "fc-01M9G8FPPY3BZQZ16NGBF39EQ8",
+      "kind": "sat",
+      "shard_id": "r33k6-c00"
+    },
+    {
+      "function_call_id": "fc-01M9G8FQFEQYPSTJ4EF4KGYZPG",
+      "kind": "sat",
+      "shard_id": "r33k6-c01"
+    },
+    {
+      "function_call_id": "fc-01M9G8FRZ4WEF43KMD9762YJ8C",
+      "kind": "sat",
+      "shard_id": "r33k6-c10"
+    },
+    {
+      "function_call_id": "fc-01M9G8FV08M74RXSH849C5TXE6",
+      "kind": "sat",
+      "shard_id": "r33k6-c11"
+    },
+    {
+      "function_call_id": "fc-01M9G8FWJH8AP1D7TJ98R9H4QN",
+      "kind": "sat",
+      "shard_id": "e272-gp2-n6"
+    },
+    {
+      "function_call_id": "fc-01M9G8FZ0XZVK6X7Z9RP6980VV",
+      "kind": "sat",
+      "shard_id": "e272-gp2-n7"
+    },
+    {
+      "function_call_id": "fc-01M9G8FZ906SNCQT39H686ECP9",
+      "kind": "sat",
+      "shard_id": "e272-gp2-n8"
+    },
+    {
+      "function_call_id": "fc-01M9G8FZMKJ9A1SGA8F594C78E",
+      "kind": "ce",
+      "shard_id": "ce-n7-8"
+    },
+    {
+      "function_call_id": "fc-01M9G8FZWY52A9BENR0999YNEH",
+      "kind": "ce",
+      "shard_id": "ce-n9-10"
+    },
+    {
+      "function_call_id": "fc-01M9G8G08PMYY2AFESR7RZ3A0A",
+      "kind": "ce",
+      "shard_id": "ce-n11"
+    },
+    {
+      "function_call_id": "fc-01M9G8G0PR0PKS4FHHWR7RACF8",
+      "kind": "ce",
+      "shard_id": "ce-n12"
+    },
+    {
+      "function_call_id": "fc-01M9G8G1KVB81RVBJPY694MX90",
+      "kind": "ce",
+      "shard_id": "ce-n13-14"
+    },
+    {
+      "function_call_id": "fc-01M9G8G303QVDYCNC0YQ5S3VC6",
+      "kind": "ce",
+      "shard_id": "ce-n15-16"
+    }
+  ],
+  "modal_app_id": "ap-9G4ORz0HhTchvfkzM0aAJX",
+  "mode": "modal",
+  "paket_kodu": "STRAT-D79560D7B7",
+  "preflight": {
+    "alp_gerekli_note": null,
+    "found_toml_paths": [
+      "/home/alp/.modal.toml"
+    ],
+    "has_env_tokens": false,
+    "has_modal_toml": true,
+    "ready": true,
+    "status": "READY"
+  },
+  "sat_results": [
+    {
+      "assumptions": [
+        -1,
+        -2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "php_6_5",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FMVH76TXH7ZPWGK73SDA",
+      "model_extra_sets": null,
+      "num_clauses": 81,
+      "num_vars": 30,
+      "shard_id": "php65-c00",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0011,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        -1,
+        2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "php_6_5",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FNJ3RKMCB4DFYATR8SMW",
+      "model_extra_sets": null,
+      "num_clauses": 81,
+      "num_vars": 30,
+      "shard_id": "php65-c01",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0006,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        1,
+        -2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "php_6_5",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FNQZM59Q4KQN648962TQ",
+      "model_extra_sets": null,
+      "num_clauses": 81,
+      "num_vars": 30,
+      "shard_id": "php65-c10",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0005,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        1,
+        2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "php_6_5",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FP05YK4WT6SCG1V5FZ39",
+      "model_extra_sets": null,
+      "num_clauses": 81,
+      "num_vars": 30,
+      "shard_id": "php65-c11",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0004,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        -1,
+        -2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "ramsey_r33_k6",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FPPY3BZQZ16NGBF39EQ8",
+      "model_extra_sets": null,
+      "num_clauses": 40,
+      "num_vars": 15,
+      "shard_id": "r33k6-c00",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0004,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        -1,
+        2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "ramsey_r33_k6",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FQFEQYPSTJ4EF4KGYZPG",
+      "model_extra_sets": null,
+      "num_clauses": 40,
+      "num_vars": 15,
+      "shard_id": "r33k6-c01",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0002,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        1,
+        -2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "ramsey_r33_k6",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FRZ4WEF43KMD9762YJ8C",
+      "model_extra_sets": null,
+      "num_clauses": 40,
+      "num_vars": 15,
+      "shard_id": "r33k6-c10",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0003,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [
+        1,
+        2
+      ],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {},
+      "family": "ramsey_r33_k6",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FV08M74RXSH849C5TXE6",
+      "model_extra_sets": null,
+      "num_clauses": 40,
+      "num_vars": 15,
+      "shard_id": "r33k6-c11",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0005,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {
+        "conflict_clause_count": 327,
+        "el_large_threshold": 17,
+        "n": 6,
+        "num_candidates": 52,
+        "target_size": 17,
+        "u_elements": [
+          1,
+          3,
+          5
+        ]
+      },
+      "family": "erdos272_gp2_card",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FWJH8AP1D7TJ98R9H4QN",
+      "model_extra_sets": null,
+      "num_clauses": 1459,
+      "num_vars": 628,
+      "shard_id": "e272-gp2-n6",
+      "verdict": "UNSAT",
+      "wall_sec": 0.0289,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {
+        "conflict_clause_count": 1302,
+        "el_large_threshold": 23,
+        "n": 7,
+        "num_candidates": 99,
+        "target_size": 23,
+        "u_elements": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "family": "erdos272_gp2_card",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FZ0XZVK6X7Z9RP6980VV",
+      "model_extra_sets": null,
+      "num_clauses": 4635,
+      "num_vars": 1793,
+      "shard_id": "e272-gp2-n7",
+      "verdict": "UNSAT",
+      "wall_sec": 0.7127,
+      "worker_host": "modal"
+    },
+    {
+      "assumptions": [],
+      "cadical153": "UNSAT",
+      "dual_solver_agree": true,
+      "extra": {
+        "conflict_clause_count": 6833,
+        "el_large_threshold": 30,
+        "n": 8,
+        "num_candidates": 203,
+        "target_size": 30,
+        "u_elements": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "family": "erdos272_gp2_card",
+      "glucose4": "UNSAT",
+      "modal_function_call_id": "fc-01M9G8FZ906SNCQT39H686ECP9",
+      "model_extra_sets": null,
+      "num_clauses": 16780,
+      "num_vars": 5249,
+      "shard_id": "e272-gp2-n8",
+      "verdict": "UNSAT",
+      "wall_sec": 14.0611,
+      "worker_host": "modal"
+    }
+  ],
+  "summary": {
+    "all_dual_solvers_agree": true,
+    "all_gp2_n2_over_8_bounds_hold": true,
+    "ce_shard_count": 6,
+    "erdos272_gp2_exact_sat": [
+      {
+        "dual_solver_agree": true,
+        "n": 6,
+        "num_candidates": 52,
+        "shard_id": "e272-gp2-n6",
+        "target_size": 17,
+        "verdict": "UNSAT"
+      },
+      {
+        "dual_solver_agree": true,
+        "n": 7,
+        "num_candidates": 99,
+        "shard_id": "e272-gp2-n7",
+        "target_size": 23,
+        "verdict": "UNSAT"
+      },
+      {
+        "dual_solver_agree": true,
+        "n": 8,
+        "num_candidates": 203,
+        "shard_id": "e272-gp2-n8",
+        "target_size": 30,
+        "verdict": "UNSAT"
+      }
+    ],
+    "max_d_big_ratio_vs_u_minus_z": 1.0,
+    "php_6_5_all_cubes_unsat": true,
+    "ramsey_r33_k6_all_cubes_unsat": true,
+    "sat_shard_count": 11,
+    "total_el_large_counterexamples_found": 0
+  },
+  "total_worker_cpu_sec": 15.0531
+}
