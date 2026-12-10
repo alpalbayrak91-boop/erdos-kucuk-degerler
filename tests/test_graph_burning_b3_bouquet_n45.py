@@ -8,14 +8,14 @@ import sys
 import unittest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
-if str(REPO_ROOT / "tools") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "tools"))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import graph_burning_b3_a395528_verifier as verifier  # noqa: E402
+from tools import graph_burning_b3_a395528_verifier as verifier  # noqa: E402
 
 
 class TestGraphBurningB3BouquetExtension(unittest.TestCase):
-    def test_pure_python_a395528_and_a000055_conservation_n13(self) -> None:
+    def test_pure_python_a395528_and_a000055_conservation_n12(self) -> None:
         rows = verifier.pure_python_census(12)
         for n in range(1, 13):
             self.assertEqual(sum(rows[n]), verifier.A000055_1_TO_23[n - 1])
@@ -32,7 +32,6 @@ class TestGraphBurningB3BouquetExtension(unittest.TestCase):
         self.assertEqual(b2[:4], (1, 1, 2, 2))
         self.assertTrue(all(x == 2 for x in b2[2:]))
         self.assertEqual(b3, verifier.VERIFIED_B3_N5_TO_N45[:22])
-        # Check boundary with A395528 b-file (n=22, 23) and first new terms (n=24, 25, 26)
         self.assertEqual(b3[17], 50721)
         self.assertEqual(b3[18], 71243)
         self.assertEqual(b3[19], 98875)
