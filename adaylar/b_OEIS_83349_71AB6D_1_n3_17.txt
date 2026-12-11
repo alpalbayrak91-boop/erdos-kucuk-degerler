@@ -1,0 +1,17 @@
+# b-file for OEIS-83349-71AB6D-1 (n = 3..17)
+# Number of unlabeled trees on n nodes (n >= 3) whose adjacency graph energy strictly decreases when at least one new edge is added.
+3 0
+4 1
+5 0
+6 2
+7 2
+8 7
+9 13
+10 38
+11 88
+12 225
+13 566
+14 1470
+15 3801
+16 10015
+17 26283
