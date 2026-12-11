@@ -1,0 +1,359 @@
+{
+  "paket": "STRAT-7A2C17EFC3",
+  "task": "Ramsey_R3_10_40_v26_DualPotentialI10I9_2SwitchTabu_Deg10Repair_TransversalCEGAR",
+  "timestamp_utc": "2026-12-11T02:57:26Z",
+  "host": "e05b9f942846",
+  "cpus": 8,
+  "ortools_version": "9.15.6755",
+  "smoke_mode": false,
+  "total_elapsed_s": 105.784,
+  "ramsey_r3_10_40_witness_found": false,
+  "target_status": "DOGRULANMADI",
+  "improved_over_v25_deg9_20": false,
+  "improved_over_v25_any_17": false,
+  "stage1_cpp_dual_potential_2switch_tabu": {
+    "self_test_100_i10_i9_passed": true,
+    "threads": 8,
+    "elapsed_s": 75.0002,
+    "total_evals": 7687051,
+    "total_2switches": 13,
+    "total_compound_moves": 10,
+    "best_deg9_i10": 20,
+    "best_any_i10": 17
+  },
+  "stage2a_deg10_repair_cegar": {
+    "label": "deg10_repair_cegar",
+    "var_count": 252,
+    "d_max": 18,
+    "elapsed_s": 25.027,
+    "solves": 11,
+    "cuts": 457,
+    "best_deg9_i10": 363,
+    "logs": [
+      {
+        "round": 0,
+        "status": "OPTIMAL",
+        "cand_I10": 577,
+        "best_deg9_I10": 577,
+        "added_cuts": 40,
+        "wall_s": 2.509
+      },
+      {
+        "round": 1,
+        "status": "OPTIMAL",
+        "cand_I10": 487,
+        "best_deg9_I10": 487,
+        "added_cuts": 40,
+        "wall_s": 2.337
+      },
+      {
+        "round": 2,
+        "status": "OPTIMAL",
+        "cand_I10": 363,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.715
+      },
+      {
+        "round": 3,
+        "status": "OPTIMAL",
+        "cand_I10": 749,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.975
+      },
+      {
+        "round": 4,
+        "status": "OPTIMAL",
+        "cand_I10": 459,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.978
+      },
+      {
+        "round": 5,
+        "status": "OPTIMAL",
+        "cand_I10": 599,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.284
+      },
+      {
+        "round": 6,
+        "status": "OPTIMAL",
+        "cand_I10": 499,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 2.546
+      },
+      {
+        "round": 7,
+        "status": "OPTIMAL",
+        "cand_I10": 637,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.626
+      },
+      {
+        "round": 8,
+        "status": "OPTIMAL",
+        "cand_I10": 481,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 1.781
+      },
+      {
+        "round": 9,
+        "status": "FEASIBLE",
+        "cand_I10": 407,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 4.026
+      },
+      {
+        "round": 10,
+        "status": "FEASIBLE",
+        "cand_I10": 589,
+        "best_deg9_I10": 363,
+        "added_cuts": 40,
+        "wall_s": 3.187
+      }
+    ]
+  },
+  "stage2b_i10_transversal_cegar": {
+    "label": "i10_transversal_cegar",
+    "var_count": 220,
+    "d_max": 20,
+    "elapsed_s": 1.312,
+    "solves": 12,
+    "cuts": 500,
+    "best_deg9_i10": 20,
+    "logs": [
+      {
+        "round": 0,
+        "status": "OPTIMAL",
+        "cand_I10": 745,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.087
+      },
+      {
+        "round": 1,
+        "status": "OPTIMAL",
+        "cand_I10": 398,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.096
+      },
+      {
+        "round": 2,
+        "status": "OPTIMAL",
+        "cand_I10": 476,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.129
+      },
+      {
+        "round": 3,
+        "status": "OPTIMAL",
+        "cand_I10": 382,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.134
+      },
+      {
+        "round": 4,
+        "status": "OPTIMAL",
+        "cand_I10": 920,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.105
+      },
+      {
+        "round": 5,
+        "status": "OPTIMAL",
+        "cand_I10": 884,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.145
+      },
+      {
+        "round": 6,
+        "status": "OPTIMAL",
+        "cand_I10": 887,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.085
+      },
+      {
+        "round": 7,
+        "status": "OPTIMAL",
+        "cand_I10": 798,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.228
+      },
+      {
+        "round": 8,
+        "status": "OPTIMAL",
+        "cand_I10": 452,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.083
+      },
+      {
+        "round": 9,
+        "status": "OPTIMAL",
+        "cand_I10": 498,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.061
+      },
+      {
+        "round": 10,
+        "status": "OPTIMAL",
+        "cand_I10": 557,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.056
+      },
+      {
+        "round": 11,
+        "status": "OPTIMAL",
+        "cand_I10": 520,
+        "best_deg9_I10": 20,
+        "added_cuts": 40,
+        "wall_s": 0.055
+      }
+    ]
+  },
+  "best_deg9_witness": {
+    "ok": true,
+    "n": 40,
+    "edges": 176,
+    "min_deg": 8,
+    "max_deg": 9,
+    "deg_hist": {
+      "8": 8,
+      "9": 32
+    },
+    "triangles": 0,
+    "exact_I10": 20,
+    "deg_valid_4_9": true,
+    "is_ramsey_witness": false,
+    "sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+    "adj_masks": [
+      43026220114,
+      567086745733,
+      138782314762,
+      37046460948,
+      4333256745,
+      567474786896,
+      1111793825,
+      2223522114,
+      279323903620,
+      146298439976,
+      71408568577,
+      279214855682,
+      77393373220,
+      154754240584,
+      1344545936,
+      567206807872,
+      1614975490,
+      36549500964,
+      4380573768,
+      180523140240,
+      895500952069,
+      489760538664,
+      824910611536,
+      70351194241,
+      173988385026,
+      77930301520,
+      704542675073,
+      1411916034,
+      37182554628,
+      279483319336,
+      569225855044,
+      5655102600,
+      217432983824,
+      571266830849,
+      353328209954,
+      893639065609,
+      55879668736,
+      4381483524,
+      52083820800,
+      44095799330
+    ]
+  },
+  "best_unrestricted_witness": {
+    "ok": true,
+    "n": 40,
+    "edges": 175,
+    "min_deg": 8,
+    "max_deg": 10,
+    "deg_hist": {
+      "8": 11,
+      "9": 28,
+      "10": 1
+    },
+    "triangles": 0,
+    "exact_I10": 17,
+    "deg_valid_4_9": false,
+    "is_ramsey_witness": false,
+    "sha256": "85b3a983685bdff8e9b6f08d032168a09feacda834ce7c073e6a940559038a21",
+    "adj_masks": [
+      43026252882,
+      567086745733,
+      138782314762,
+      37046460948,
+      4333256745,
+      567474786896,
+      1111761057,
+      2223522114,
+      279323903620,
+      146298439976,
+      71408568577,
+      279214855682,
+      77393373220,
+      154754240584,
+      1344545936,
+      567206807809,
+      1614975490,
+      36549500964,
+      4380573768,
+      180523140240,
+      895500952069,
+      489760538664,
+      824910611536,
+      70351194241,
+      139628646658,
+      77930301520,
+      704542675073,
+      1411916034,
+      37182554628,
+      279483319336,
+      569225855044,
+      5655102600,
+      217432983824,
+      571266830849,
+      353328209954,
+      893622288393,
+      55879668736,
+      4381483524,
+      52083820800,
+      44095799330
+    ]
+  },
+  "colab_telemetry": {
+    "session_name": "ramsey_v26_7a2c",
+    "runtime": "CPU High-RAM (8 vCPU)",
+    "exit_code": 0,
+    "cu_balance_before": 1745.47,
+    "cu_balance_after": 1745.47,
+    "cu_used_combined_dual_run": 0.0,
+    "monthly_pool_cu": 1800.0,
+    "idle_capacity_pct_after": 96.97,
+    "active_sessions_after": 0,
+    "external_spend_usd": 0.0
+  }
+}
