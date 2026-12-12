@@ -7,11 +7,11 @@ import sys
 import unittest
 from pathlib import Path
 
-TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
-if str(TOOLS_DIR) not in sys.path:
-    sys.path.insert(0, str(TOOLS_DIR))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import oeis_31751_carbon_audit_and_sun_extensions as mod  # noqa: E402
+from tools import oeis_31751_carbon_audit_and_sun_extensions as mod  # noqa: E402
 
 
 class TestOeis31751AndSunExtensions(unittest.TestCase):
