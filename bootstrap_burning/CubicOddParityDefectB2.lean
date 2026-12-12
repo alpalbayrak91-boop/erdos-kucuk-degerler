@@ -8,20 +8,24 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
 /-!
-# Odd-Half Cubic Zero-Slack Obstruction Theorem for 2-Neighbor Bootstrap Burning b_2(G)
+# Sharp Odd-Half Cubic Zero-Slack Obstruction Theorem for 2-Neighbor Bootstrap Burning b_2(G)
 
-Universal Lean 4 + Mathlib formalization proving the +1 parity defect for odd prisms
-`GP(2k+1, 1)` (all `k >= 1`) and odd Mobius ladders `M_{2(2k+1)}` (all `k >= 2`),
-the general cubic lower bound `4 * T >= |V| + 6`, and the odd-half cubic obstruction theorem:
-
-If `G` is a finite 3-regular simple graph on `4k + 2` vertices containing neither a
-diamond (`K_4 - e`) nor `K_{2,3}` (twin vertices with identical 3-neighborhoods),
-then every 2-neighbor bootstrap burning sequence of `G` requires at least `k + 3` rounds.
+Universal Lean 4 + Mathlib formalization proving:
+1. The sharp cubic cardinality recursion `|B_t| <= 4*t - 6` for all `t >= 2` (`burnSet_card_le_cubic`).
+2. The general cubic lower bound `4 * T >= |V| + 6` (`cubic_b2_lower_bound`).
+3. The sharp odd-half cubic obstruction theorem (`cubic_odd_half_lower_bound`):
+   If `G` is a finite 3-regular simple graph on `4k + 2` vertices containing no `K_{2,3}`
+   (no two distinct vertices sharing all 3 neighbors), then every 2-neighbor bootstrap
+   burning sequence of `G` requires at least `k + 3` rounds.
+   (No triangle-free or diamond-free hypothesis is needed, because `|B_{k+1}| <= 4k - 2`
+   unconditionally forces `|U| >= 4`, ruling out the `|U| = 3` diamond branch.)
+4. Universal corollaries for `C_4`-free cubic graphs, odd and even prisms `GP(n, 1)`,
+   and odd and even Mobius ladders `M_{2n}`.
 
 Context:
 - Package: `FLEX-202612081625-042E2B` (KONU-4-ONCU-ARGE-VITRIN)
 - Builds on episode `V15-TUR-20261208162524-C3060F` (exact CP-SAT n=3..12 and zipper upper bound)
-- Universal over all `k : ℕ` (no finite `decide` check).
+- Universal over all `k : ℕ` (no finite `decide` or `native_decide` check).
 -/
 
 open Finset BigOperators
@@ -32,12 +36,6 @@ section SubgraphPredicates
 
 variable {V : Type*}
 
-/-- Presence of a diamond subgraph (`K_4 - e`): two adjacent vertices sharing 2 common neighbors. -/
-def HasDiamond (G : SimpleGraph V) : Prop :=
-  ∃ a b c d : V,
-    a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
-    G.Adj a b ∧ G.Adj a c ∧ G.Adj a d ∧ G.Adj b c ∧ G.Adj b d
-
 /-- Presence of `K_{2,3}`: two distinct vertices sharing 3 common neighbors. -/
 def HasK23 (G : SimpleGraph V) : Prop :=
   ∃ a b c d e : V,
@@ -45,19 +43,11 @@ def HasK23 (G : SimpleGraph V) : Prop :=
     G.Adj a c ∧ G.Adj a d ∧ G.Adj a e ∧
     G.Adj b c ∧ G.Adj b d ∧ G.Adj b e
 
-/-- Presence of a triangle (`K_3`). -/
-def HasTriangle (G : SimpleGraph V) : Prop :=
-  ∃ a b c : V, G.Adj a b ∧ G.Adj b c ∧ G.Adj a c
-
 /-- Presence of a 4-cycle (`C_4`). -/
 def HasC4 (G : SimpleGraph V) : Prop :=
   ∃ a b c d : V,
     a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧
     G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a
-
-lemma hasTriangle_of_hasDiamond {G : SimpleGraph V} (h : HasDiamond G) : HasTriangle G := by
-  rcases h with ⟨a, b, c, _, _, _, _, _, _, _, hab, hac, _, hbc, _⟩
-  exact ⟨a, b, c, hab, hbc, hac⟩
 
 lemma hasC4_of_hasK23 {G : SimpleGraph V} (h : HasK23 G) : HasC4 G := by
   rcases h with ⟨a, b, c, d, _, hab, hcd, _, _, hac, had, _, hbc, hbd, _⟩
@@ -322,21 +312,103 @@ lemma neighbor_split_card (G : SimpleGraph V) [DecidableRel G.Adj]
     by_cases hx : x ∈ B <;> simp [hx]
   rw [← Finset.card_union_of_disjoint hdisj, hunion, h3 u]
 
+lemma cut_edges_cubic_eq (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h3 : IsCubic G) (B : Finset V) :
+    dirEdges G B + ∑ u ∈ B, (G.neighborFinset u ∩ (Finset.univ \ B)).card = 3 * B.card := by
+  unfold dirEdges
+  rw [← Finset.sum_add_distrib]
+  calc
+    ∑ u ∈ B, ((G.neighborFinset u ∩ B).card + (G.neighborFinset u ∩ (Finset.univ \ B)).card)
+        = ∑ _u ∈ B, 3 := by
+          apply Finset.sum_congr rfl
+          intro u _
+          exact neighbor_split_card G h3 B u
+    _ = 3 * B.card := by simp [mul_comm]
+
+lemma card_propStep_le_cubic (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h3 : IsCubic G) (B : Finset V) :
+    2 * (propStep G B).card ≤ potential G B + B.card := by
+  set U := Finset.univ \ B
+  set F := (Finset.univ.filter (fun v => 2 ≤ (G.neighborFinset v ∩ B).card)) \ B
+  have hdisj : Disjoint B F := Finset.disjoint_sdiff
+  have hunion : propStep G B = B ∪ F := by
+    unfold propStep
+    ext x
+    simp only [Finset.mem_union, Finset.mem_sdiff, F]
+    by_cases hx : x ∈ B <;> simp [hx]
+  have hcardP : (propStep G B).card = B.card + F.card := by
+    rw [hunion, Finset.card_union_of_disjoint hdisj]
+  have hFsubU : F ⊆ U := by
+    intro v hv
+    exact Finset.mem_sdiff.mpr ⟨Finset.mem_univ v, (Finset.mem_sdiff.mp hv).2⟩
+  have h2F : 2 * F.card ≤ ∑ v ∈ U, (G.neighborFinset v ∩ B).card := by
+    calc
+      2 * F.card = ∑ _v ∈ F, 2 := by simp [mul_comm]
+      _ ≤ ∑ v ∈ F, (G.neighborFinset v ∩ B).card := by
+            apply Finset.sum_le_sum
+            intro v hv
+            exact (Finset.mem_filter.mp (Finset.mem_sdiff.mp hv).1).2
+      _ ≤ ∑ v ∈ U, (G.neighborFinset v ∩ B).card :=
+            Finset.sum_le_sum_of_subset hFsubU
+  have hcross : ∑ u ∈ B, (G.neighborFinset u ∩ U).card = ∑ v ∈ U, (G.neighborFinset v ∩ B).card :=
+    cross_edges_symm G B U
+  have hcut : dirEdges G B + ∑ u ∈ B, (G.neighborFinset u ∩ U).card = 3 * B.card :=
+    cut_edges_cubic_eq G h3 B
+  have hleB := dirEdges_le_three_mul G h3 B
+  unfold potential
+  omega
+
+/-- Sharp Cubic Cardinality Recursion: for every finite 3-regular graph `G`, seed sequence `s`,
+    and `t >= 2`, at most `4 * t - 6` vertices are burned after `t` rounds. -/
+theorem burnSet_card_le_cubic (G : SimpleGraph V) [DecidableRel G.Adj]
+    (h3 : IsCubic G) (s : ℕ → V) (t : ℕ) (ht : 2 ≤ t) :
+    (burnSet G s t).card ≤ 4 * t - 6 := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    by_cases ht2 : t = 1
+    · subst ht2
+      have hprop0 : propStep G ∅ = ∅ := by
+        unfold propStep
+        ext v
+        simp
+      have hb1 : burnSet G s 1 = {s 0} := by
+        simp [burnSet, hprop0]
+      have hprop1 : propStep G {s 0} = {s 0} := by
+        unfold propStep
+        ext v
+        simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and,
+          Finset.mem_singleton, or_iff_left_iff_imp]
+        intro h2
+        have hle1 : (G.neighborFinset v ∩ {s 0}).card ≤ 1 := by
+          calc
+            (G.neighborFinset v ∩ {s 0}).card ≤ ({s 0} : Finset V).card :=
+              Finset.card_le_card Finset.inter_subset_right
+            _ = 1 := Finset.card_singleton (s 0)
+        omega
+      have hb2 : burnSet G s 2 = insert (s 1) {s 0} := by
+        change insert (s 1) (propStep G (burnSet G s 1)) = insert (s 1) {s 0}
+        rw [hb1, hprop1]
+      rw [hb2]
+      have hle : (insert (s 1) ({s 0} : Finset V)).card ≤ ({s 0} : Finset V).card + 1 :=
+        Finset.card_insert_le _ _
+      simp only [Finset.card_singleton] at hle
+      omega
+    · have htge2 : 2 ≤ t := by omega
+      have hih := ih htge2
+      have hpot := potential_burnSet_le G h3 s t
+      have hstep := card_propStep_le_cubic G h3 (burnSet G s t)
+      have hins : (burnSet G s (t + 1)).card ≤ (propStep G (burnSet G s t)).card + 1 :=
+        Finset.card_insert_le (s t) (propStep G (burnSet G s t))
+      omega
+
 lemma complement_potential_eq (G : SimpleGraph V) [DecidableRel G.Adj]
     (h3 : IsCubic G) (B : Finset V) :
     Fintype.card V + 2 * (Finset.univ \ B).card =
       potential G B + dirEdges G (Finset.univ \ B) := by
   set U := Finset.univ \ B
-  have hBsum : dirEdges G B + ∑ u ∈ B, (G.neighborFinset u ∩ U).card = 3 * B.card := by
-    unfold dirEdges
-    rw [← Finset.sum_add_distrib]
-    calc
-      ∑ u ∈ B, ((G.neighborFinset u ∩ B).card + (G.neighborFinset u ∩ U).card)
-          = ∑ _u ∈ B, 3 := by
-            apply Finset.sum_congr rfl
-            intro u _
-            exact neighbor_split_card G h3 B u
-      _ = 3 * B.card := by simp [mul_comm]
+  have hBsum : dirEdges G B + ∑ u ∈ B, (G.neighborFinset u ∩ U).card = 3 * B.card :=
+    cut_edges_cubic_eq G h3 B
   have hUsum : (∑ v ∈ U, (G.neighborFinset v ∩ B).card) + dirEdges G U = 3 * U.card := by
     unfold dirEdges
     rw [← Finset.sum_add_distrib]
@@ -498,15 +570,29 @@ theorem cubic_b2_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   have hdir := final_round_dirEdges_le G h3 hbt hUt
   omega
 
-/-- Main Theorem (Odd-Half Cubic Zero-Slack Obstruction Theorem):
-    If `G` is a finite cubic graph on `4 * k + 2` vertices containing neither a diamond
-    (`K_4 - e`) nor `K_{2,3}`, then no 2-neighbor bootstrap burning sequence finishes in
-    fewer than `k + 3` rounds. -/
+/-- Main Theorem (Sharp Odd-Half Cubic Zero-Slack Obstruction Theorem):
+    If `G` is a finite cubic graph on `4 * k + 2` vertices containing no `K_{2,3}`,
+    then no 2-neighbor bootstrap burning sequence finishes in fewer than `k + 3` rounds.
+    (No triangle-free or diamond-free assumption is required.) -/
 theorem cubic_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (h3 : IsCubic G) (k : ℕ) (hcard : Fintype.card V = 4 * k + 2)
-    (hNoDiam : ¬ HasDiamond G) (hNoK23 : ¬ HasK23 G)
+    (hNoK23 : ¬ HasK23 G)
     (s : ℕ → V) (T : ℕ) (hBurn : burnSet G s T = Finset.univ) :
     k + 3 ≤ T := by
+  have hk1 : 1 ≤ k := by
+    have hpos : 0 < Fintype.card V := by omega
+    rcases Fintype.card_pos_iff.mp hpos with ⟨v0⟩
+    have hv0_not : v0 ∉ G.neighborFinset v0 := by
+      intro h
+      exact G.loopless.irrefl v0 ((SimpleGraph.mem_neighborFinset G v0 v0).mp h)
+    have hcard4 : 4 ≤ Fintype.card V := by
+      calc
+        4 = (G.neighborFinset v0).card + 1 := by rw [h3 v0]
+        _ = (insert v0 (G.neighborFinset v0)).card :=
+              (Finset.card_insert_of_notMem hv0_not).symm
+        _ ≤ (Finset.univ : Finset V).card := Finset.card_le_card (Finset.subset_univ _)
+        _ = Fintype.card V := Finset.card_univ
+    omega
   have hbase : 4 * k + 8 ≤ 4 * T := by
     have h := cubic_b2_lower_bound G h3 (by omega) s T hBurn
     omega
@@ -531,6 +617,17 @@ theorem cubic_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
   have hpotEq : potential G (burnSet G s (k + 1)) = 4 * (k + 1) := by omega
   have hdirEq : dirEdges G (Finset.univ \ burnSet G s (k + 1)) + 2 =
       2 * (Finset.univ \ burnSet G s (k + 1)).card := by omega
+  have hBcard : (burnSet G s (k + 1)).card ≤ 4 * (k + 1) - 6 :=
+    burnSet_card_le_cubic G h3 s (k + 1) (by omega)
+  have hBU : (burnSet G s (k + 1)).card + (Finset.univ \ burnSet G s (k + 1)).card =
+      Fintype.card V := by
+    have hdisj : Disjoint (burnSet G s (k + 1)) (Finset.univ \ burnSet G s (k + 1)) :=
+      Finset.disjoint_sdiff
+    have hunion : burnSet G s (k + 1) ∪ (Finset.univ \ burnSet G s (k + 1)) = Finset.univ := by
+      ext x
+      simp
+    rw [← Finset.card_union_of_disjoint hdisj, hunion, Finset.card_univ]
+  have hU_ge_4 : 4 ≤ (Finset.univ \ burnSet G s (k + 1)).card := by omega
   have hiso := zero_slack_seed_isolated G h3 s k hpotEq
   have hsk_in_B : s k ∈ burnSet G s (k + 1) := Finset.mem_insert_self (s k) _
   have hsk_nbrs_U : G.neighborFinset (s k) ⊆ Finset.univ \ burnSet G s (k + 1) := by
@@ -540,10 +637,6 @@ theorem cubic_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     have : x ∈ G.neighborFinset (s k) ∩ burnSet G s (k + 1) := Finset.mem_inter.mpr ⟨hx, hxB⟩
     rw [hiso.2] at this
     exact Finset.notMem_empty x this
-  have hU_ge_3 : 3 ≤ (Finset.univ \ burnSet G s (k + 1)).card := by
-    calc
-      3 = (G.neighborFinset (s k)).card := (h3 (s k)).symm
-      _ ≤ (Finset.univ \ burnSet G s (k + 1)).card := Finset.card_le_card hsk_nbrs_U
   have hs_in_U : s (k + 1) ∈ Finset.univ \ burnSet G s (k + 1) := by
     by_contra hnot
     have hle := dirEdges_final_le_of_not_mem G h3 hBurn hnot
@@ -554,93 +647,57 @@ theorem cubic_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
       (G.neighborFinset (s (k + 1)) ∩ (Finset.univ \ burnSet G s (k + 1))).card
           ≤ (G.neighborFinset (s (k + 1))).card := Finset.card_le_card Finset.inter_subset_left
       _ = 3 := h3 (s (k + 1))
-  have hdegU :
-      (G.neighborFinset (s (k + 1)) ∩ (Finset.univ \ burnSet G s (k + 1))).card ≤
-        (Finset.univ \ burnSet G s (k + 1)).card - 1 := by
-    calc
-      (G.neighborFinset (s (k + 1)) ∩ (Finset.univ \ burnSet G s (k + 1))).card
-          ≤ ((Finset.univ \ burnSet G s (k + 1)).erase (s (k + 1))).card :=
-            Finset.card_le_card (neighbor_inter_subset_erase G (s (k + 1)) _)
-      _ = (Finset.univ \ burnSet G s (k + 1)).card - 1 := Finset.card_erase_of_mem hs_in_U
-  have hU_le_4 : (Finset.univ \ burnSet G s (k + 1)).card ≤ 4 := by omega
+  have hU4 : (Finset.univ \ burnSet G s (k + 1)).card = 4 := by omega
   have hdeg_eq :
-      (G.neighborFinset (s (k + 1)) ∩ (Finset.univ \ burnSet G s (k + 1))).card =
-        (Finset.univ \ burnSet G s (k + 1)).card - 1 := by omega
+      (G.neighborFinset (s (k + 1)) ∩ (Finset.univ \ burnSet G s (k + 1))).card = 3 := by omega
   set U := Finset.univ \ burnSet G s (k + 1)
+  have herase3 : (U.erase (s (k + 1))).card = 3 := by
+    rw [Finset.card_erase_of_mem hs_in_U, hU4]
   have hNbr_eq_erase : G.neighborFinset (s (k + 1)) ∩ U = U.erase (s (k + 1)) := by
     apply Finset.eq_of_subset_of_card_le (neighbor_inter_subset_erase G (s (k + 1)) U)
-    rw [Finset.card_erase_of_mem hs_in_U, hdeg_eq]
+    rw [herase3, hdeg_eq]
   have hsk_ne_sk1 : s k ≠ s (k + 1) := by
     intro hEq
     exact (Finset.mem_sdiff.mp hs_in_U).2 (hEq ▸ hsk_in_B)
-  by_cases hU3 : U.card = 3
-  · have hsk_eq_U : G.neighborFinset (s k) = U :=
-      Finset.eq_of_subset_of_card_le hsk_nbrs_U (by rw [h3 (s k), hU3])
-    have herase2 : (U.erase (s (k + 1))).card = 2 := by
-      rw [Finset.card_erase_of_mem hs_in_U, hU3]
-    rcases Finset.card_eq_two.mp herase2 with ⟨c, d, hcd, hcd_eq⟩
-    have hc_er : c ∈ U.erase (s (k + 1)) := by rw [hcd_eq]; simp
-    have hd_er : d ∈ U.erase (s (k + 1)) := by rw [hcd_eq]; simp
-    have hc_ne_b : c ≠ s (k + 1) := (Finset.mem_erase.mp hc_er).1
-    have hd_ne_b : d ≠ s (k + 1) := (Finset.mem_erase.mp hd_er).1
-    have hc_in_U : c ∈ U := (Finset.mem_erase.mp hc_er).2
-    have hd_in_U : d ∈ U := (Finset.mem_erase.mp hd_er).2
-    have hc_ne_a : s k ≠ c := fun h => (Finset.mem_sdiff.mp hc_in_U).2 (h ▸ hsk_in_B)
-    have hd_ne_a : s k ≠ d := fun h => (Finset.mem_sdiff.mp hd_in_U).2 (h ▸ hsk_in_B)
-    have hab : G.Adj (s k) (s (k + 1)) :=
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_eq_U.symm ▸ hs_in_U)
-    have hac : G.Adj (s k) c :=
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_eq_U.symm ▸ hc_in_U)
-    have had : G.Adj (s k) d :=
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_eq_U.symm ▸ hd_in_U)
-    have hbc : G.Adj (s (k + 1)) c :=
-      (SimpleGraph.mem_neighborFinset G _ _).mp (Finset.mem_inter.mp (hNbr_eq_erase.symm ▸ hc_er)).1
-    have hbd : G.Adj (s (k + 1)) d :=
-      (SimpleGraph.mem_neighborFinset G _ _).mp (Finset.mem_inter.mp (hNbr_eq_erase.symm ▸ hd_er)).1
-    exact hNoDiam ⟨s k, s (k + 1), c, d, hsk_ne_sk1, hc_ne_a, hd_ne_a,
-      hc_ne_b.symm, hd_ne_b.symm, hcd, hab, hac, had, hbc, hbd⟩
-  · have hU4 : U.card = 4 := by omega
-    have herase3 : (U.erase (s (k + 1))).card = 3 := by
-      rw [Finset.card_erase_of_mem hs_in_U, hU4]
-    have hsk1_nbrs_eq : G.neighborFinset (s (k + 1)) = U.erase (s (k + 1)) := by
-      have hsub : U.erase (s (k + 1)) ⊆ G.neighborFinset (s (k + 1)) := by
-        rw [← hNbr_eq_erase]
-        exact Finset.inter_subset_left
-      exact (Finset.eq_of_subset_of_card_le hsub (by rw [h3 (s (k + 1)), herase3])).symm
-    have hnot_adj : ¬ G.Adj (s k) (s (k + 1)) := by
-      intro hadj
-      have hmem : s k ∈ G.neighborFinset (s (k + 1)) :=
-        (SimpleGraph.mem_neighborFinset G _ _).mpr ((G.adj_comm _ _).mp hadj)
-      rw [hsk1_nbrs_eq] at hmem
-      exact (Finset.mem_sdiff.mp (Finset.mem_erase.mp hmem).2).2 hsk_in_B
-    have hsk_sub_erase : G.neighborFinset (s k) ⊆ U.erase (s (k + 1)) := by
-      intro x hx
-      refine Finset.mem_erase.mpr ⟨?_, hsk_nbrs_U hx⟩
-      intro hxeq
-      subst hxeq
-      exact hnot_adj ((SimpleGraph.mem_neighborFinset G _ _).mp hx)
-    have hsk_nbrs_eq : G.neighborFinset (s k) = U.erase (s (k + 1)) :=
-      Finset.eq_of_subset_of_card_le hsk_sub_erase (by rw [h3 (s k), herase3])
-    rcases Finset.card_eq_three.mp herase3 with ⟨c, d, e, hcd, hce, hde, hcde_eq⟩
-    have hc_er : c ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
-    have hd_er : d ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
-    have he_er : e ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
-    exact hNoK23 ⟨s k, s (k + 1), c, d, e, hsk_ne_sk1, hcd, hce, hde,
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ hc_er),
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ hd_er),
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ he_er),
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ hc_er),
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ hd_er),
-      (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ he_er)⟩
+  have hsk1_nbrs_eq : G.neighborFinset (s (k + 1)) = U.erase (s (k + 1)) := by
+    have hsub : U.erase (s (k + 1)) ⊆ G.neighborFinset (s (k + 1)) := by
+      rw [← hNbr_eq_erase]
+      exact Finset.inter_subset_left
+    exact (Finset.eq_of_subset_of_card_le hsub (by rw [h3 (s (k + 1)), herase3])).symm
+  have hnot_adj : ¬ G.Adj (s k) (s (k + 1)) := by
+    intro hadj
+    have hmem : s k ∈ G.neighborFinset (s (k + 1)) :=
+      (SimpleGraph.mem_neighborFinset G _ _).mpr ((G.adj_comm _ _).mp hadj)
+    rw [hsk1_nbrs_eq] at hmem
+    exact (Finset.mem_sdiff.mp (Finset.mem_erase.mp hmem).2).2 hsk_in_B
+  have hsk_sub_erase : G.neighborFinset (s k) ⊆ U.erase (s (k + 1)) := by
+    intro x hx
+    refine Finset.mem_erase.mpr ⟨?_, hsk_nbrs_U hx⟩
+    intro hxeq
+    subst hxeq
+    exact hnot_adj ((SimpleGraph.mem_neighborFinset G _ _).mp hx)
+  have hsk_nbrs_eq : G.neighborFinset (s k) = U.erase (s (k + 1)) :=
+    Finset.eq_of_subset_of_card_le hsk_sub_erase (by rw [h3 (s k), herase3])
+  rcases Finset.card_eq_three.mp herase3 with ⟨c, d, e, hcd, hce, hde, hcde_eq⟩
+  have hc_er : c ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
+  have hd_er : d ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
+  have he_er : e ∈ U.erase (s (k + 1)) := by rw [hcde_eq]; simp
+  exact hNoK23 ⟨s k, s (k + 1), c, d, e, hsk_ne_sk1, hcd, hce, hde,
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ hc_er),
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ hd_er),
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk_nbrs_eq.symm ▸ he_er),
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ hc_er),
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ hd_er),
+    (SimpleGraph.mem_neighborFinset G _ _).mp (hsk1_nbrs_eq.symm ▸ he_er)⟩
 
-/-- Corollary for girth >= 5 cubic graphs on `4k + 2` vertices (e.g., Petersen, Heawood, etc.). -/
-theorem cubic_girth5_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
+/-- Corollary for `C_4`-free cubic graphs on `4k + 2` vertices (including girth >= 5 graphs
+    such as Petersen `GP(5,2)`, Heawood `N=14`, etc.). -/
+theorem cubic_c4free_odd_half_lower_bound (G : SimpleGraph V) [DecidableRel G.Adj]
     (h3 : IsCubic G) (k : ℕ) (hcard : Fintype.card V = 4 * k + 2)
-    (hNoTri : ¬ HasTriangle G) (hNoC4 : ¬ HasC4 G)
+    (hNoC4 : ¬ HasC4 G)
     (s : ℕ → V) (T : ℕ) (hBurn : burnSet G s T = Finset.univ) :
     k + 3 ≤ T :=
   cubic_odd_half_lower_bound G h3 k hcard
-    (fun h => hNoTri (hasTriangle_of_hasDiamond h))
     (fun h => hNoC4 (hasC4_of_hasK23 h))
     s T hBurn
 
@@ -713,65 +770,6 @@ lemma prismGraph_isCubic (n : ℕ) (hn : 3 ≤ n) [NeZero n] : IsCubic (prismGra
   rw [Finset.card_insert_of_notMem (by simp [h12, h13]),
       Finset.card_insert_of_notMem (by simp [h23]),
       Finset.card_singleton]
-
-lemma prismGraph_no_diamond (n : ℕ) (hn : 3 ≤ n) : ¬ HasDiamond (prismGraph n hn) := by
-  rintro ⟨⟨ia, ba⟩, ⟨ib, bb⟩, ⟨ic, bc⟩, ⟨id, bd⟩,
-    hab_ne, hac_ne, had_ne, hbc_ne, hbd_ne, hcd_ne,
-    hab, hac, had, hbc, hbd⟩
-  unfold prismGraph at hab hac had hbc hbd
-  dsimp at hab hac had hbc hbd
-  have h1ne : (1 : ZMod n) ≠ 0 := by
-    simpa using zmod_natCast_ne_zero (m := n) (a := 1) (by omega) (by omega)
-  rcases hab with ⟨hba_bb, hib | hib⟩ | ⟨hba_bb, hiab⟩
-  · have hcommon : ∀ (ix : ZMod n) (bx : Bool),
-        ((ba = bx ∧ (ix = ia + 1 ∨ ix = ia - 1)) ∨ (ba ≠ bx ∧ ia = ix)) →
-        ((bb = bx ∧ (ix = ib + 1 ∨ ix = ib - 1)) ∨ (bb ≠ bx ∧ ib = ix)) →
-        (ix, bx) = (ia - 1, ba) := by
-      intro ix bx ha hb
-      rcases ha with ⟨hb1, hi1 | hi1⟩ | ⟨hb1, hi1⟩
-      · subst hb1; subst hi1; subst hba_bb
-        rcases hb with ⟨_, hi2 | hi2⟩ | ⟨hb2, _⟩
-        · exfalso; rw [hib] at hi2; exact h1ne (by linear_combination -hi2)
-        · exfalso; rw [hib] at hi2; exact h1ne (by linear_combination hi2)
-        · exact absurd rfl hb2
-      · subst hb1; subst hi1; subst hba_bb
-        rfl
-      · rcases hb with ⟨hb2, _⟩ | ⟨_, hi2⟩
-        · exact absurd (hba_bb.trans hb2) hb1
-        · exfalso; rw [hib, ← hi1] at hi2; exact h1ne (by linear_combination hi2)
-    have hc_eq := hcommon ic bc hac hbc
-    have hd_eq := hcommon id bd had hbd
-    exact hcd_ne (hc_eq.trans hd_eq.symm)
-  · have hcommon : ∀ (ix : ZMod n) (bx : Bool),
-        ((ba = bx ∧ (ix = ia + 1 ∨ ix = ia - 1)) ∨ (ba ≠ bx ∧ ia = ix)) →
-        ((bb = bx ∧ (ix = ib + 1 ∨ ix = ib - 1)) ∨ (bb ≠ bx ∧ ib = ix)) →
-        (ix, bx) = (ia + 1, ba) := by
-      intro ix bx ha hb
-      rcases ha with ⟨hb1, hi1 | hi1⟩ | ⟨hb1, hi1⟩
-      · subst hb1; subst hi1; subst hba_bb
-        rfl
-      · subst hb1; subst hi1; subst hba_bb
-        rcases hb with ⟨_, hi2 | hi2⟩ | ⟨hb2, _⟩
-        · exfalso; rw [hib] at hi2; exact h1ne (by linear_combination -hi2)
-        · exfalso; rw [hib] at hi2; exact h1ne (by linear_combination hi2)
-        · exact absurd rfl hb2
-      · rcases hb with ⟨hb2, _⟩ | ⟨_, hi2⟩
-        · exact absurd (hba_bb.trans hb2) hb1
-        · exfalso; rw [hib, ← hi1] at hi2; exact h1ne (by linear_combination -hi2)
-    have hc_eq := hcommon ic bc hac hbc
-    have hd_eq := hcommon id bd had hbd
-    exact hcd_ne (hc_eq.trans hd_eq.symm)
-  · rcases hac with ⟨hba_bc, hic | hic⟩ | ⟨hba_bc, hiac⟩
-    · rcases hbc with ⟨hbb_bc, _⟩ | ⟨_, hibc⟩
-      · exact hba_bb (hba_bc.trans hbb_bc.symm)
-      · rw [← hiab, hic] at hibc; exact h1ne (by linear_combination -hibc)
-    · rcases hbc with ⟨hbb_bc, _⟩ | ⟨_, hibc⟩
-      · exact hba_bb (hba_bc.trans hbb_bc.symm)
-      · rw [← hiab, hic] at hibc; exact h1ne (by linear_combination hibc)
-    · rcases hbc with ⟨_, hibc | hibc⟩ | ⟨hbb_bc, _⟩
-      · rw [← hiac, ← hiab] at hibc; exact h1ne (by linear_combination -hibc)
-      · rw [← hiac, ← hiab] at hibc; exact h1ne (by linear_combination hibc)
-      · cases ba <;> cases bb <;> cases bc <;> simp_all
 
 lemma prismGraph_no_k23 (n : ℕ) (hn : 3 ≤ n) : ¬ HasK23 (prismGraph n hn) := by
   rintro ⟨⟨ia, ba⟩, ⟨ib, bb⟩, ⟨ic, bc⟩, ⟨id, bd⟩, ⟨ie, be⟩,
@@ -860,7 +858,6 @@ theorem prism_odd_b2_lower_bound (k : ℕ) (hk : 1 ≤ k)
     omega
   exact cubic_odd_half_lower_bound (prismGraph (2 * k + 1) (by omega))
     (prismGraph_isCubic (2 * k + 1) (by omega)) k hcard
-    (prismGraph_no_diamond (2 * k + 1) (by omega))
     (prismGraph_no_k23 (2 * k + 1) (by omega)) s T hBurn
 
 /-- Universal Even Prism Theorem: for ALL `k ≥ 2`, `b_2(GP(2k, 1)) ≥ k + 2`. -/
@@ -942,76 +939,6 @@ lemma mobiusGraph_isCubic (n : ℕ) (hn : 3 ≤ n) [NeZero (2 * n)] : IsCubic (m
       Finset.card_insert_of_notMem (by simp [h23]),
       Finset.card_singleton]
 
-lemma mobius_step_sum_ne (n : ℕ) (hn : 3 ≤ n) (x y z : ZMod (2 * n))
-    (hx : x = 1 ∨ x = -1 ∨ x = (n : ZMod (2 * n)))
-    (hy : y = 1 ∨ y = -1 ∨ y = (n : ZMod (2 * n)))
-    (hz : z = 1 ∨ z = -1 ∨ z = (n : ZMod (2 * n)))
-    (hsum : x + y = z) : False := by
-  have h2n : (n : ZMod (2 * n)) + (n : ZMod (2 * n)) = 0 := by
-    have : ((2 * n : ℕ) : ZMod (2 * n)) = 0 := ZMod.natCast_self (2 * n)
-    push_cast at this
-    linear_combination this
-  have h1ne : (1 : ZMod (2 * n)) ≠ 0 := by
-    simpa using zmod_natCast_ne_zero (m := 2 * n) (a := 1) (by omega) (by omega)
-  have h3ne : (3 : ZMod (2 * n)) ≠ 0 := by
-    simpa using zmod_natCast_ne_zero (m := 2 * n) (a := 3) (by omega) (by omega)
-  have hnne : (n : ZMod (2 * n)) ≠ 0 :=
-    zmod_natCast_ne_zero (m := 2 * n) (a := n) (by omega) (by omega)
-  have hnp2 : (n : ZMod (2 * n)) + 2 ≠ 0 := by
-    have hc : ((n + 2 : ℕ) : ZMod (2 * n)) = (n : ZMod (2 * n)) + 2 := by push_cast; ring
-    rw [← hc]
-    exact zmod_natCast_ne_zero (by omega) (by omega)
-  have hnm2 : (n : ZMod (2 * n)) - 2 ≠ 0 := by
-    have hc : ((n - 2 : ℕ) : ZMod (2 * n)) = (n : ZMod (2 * n)) - 2 := by
-      rw [Nat.cast_sub (by omega)]; simp
-    rw [← hc]
-    exact zmod_natCast_ne_zero (by omega) (by omega)
-  rcases hx with rfl | rfl | rfl <;>
-    rcases hy with rfl | rfl | rfl <;>
-    rcases hz with rfl | rfl | rfl
-  · exact h1ne (by linear_combination hsum)
-  · exact h3ne (by linear_combination hsum)
-  · exact hnm2 (by linear_combination -hsum)
-  · exact h1ne (by linear_combination -hsum)
-  · exact h1ne (by linear_combination hsum)
-  · exact hnne (by linear_combination -hsum)
-  · exact hnne (by linear_combination hsum)
-  · exact hnp2 (by linear_combination hsum)
-  · exact h1ne (by linear_combination hsum)
-  · exact h1ne (by linear_combination -hsum)
-  · exact h1ne (by linear_combination hsum)
-  · exact hnne (by linear_combination -hsum)
-  · exact h3ne (by linear_combination -hsum)
-  · exact h1ne (by linear_combination -hsum)
-  · exact hnp2 (by linear_combination -hsum)
-  · exact hnm2 (by linear_combination hsum)
-  · exact hnne (by linear_combination hsum)
-  · exact h1ne (by linear_combination -hsum)
-  · exact hnne (by linear_combination hsum)
-  · exact hnp2 (by linear_combination hsum)
-  · exact h1ne (by linear_combination hsum)
-  · exact hnm2 (by linear_combination hsum)
-  · exact hnne (by linear_combination hsum)
-  · exact h1ne (by linear_combination -hsum)
-  · exact h1ne (by linear_combination -hsum + h2n)
-  · exact h1ne (by linear_combination hsum - h2n)
-  · exact hnne (by linear_combination hsum)
-
-lemma mobiusGraph_no_triangle (n : ℕ) (hn : 3 ≤ n) : ¬ HasTriangle (mobiusGraph n hn) := by
-  rintro ⟨a, b, c, hab, hbc, hac⟩
-  unfold mobiusGraph at hab hbc hac
-  dsimp at hab hbc hac
-  have to_diff : ∀ u v : ZMod (2 * n),
-      (v = u + 1 ∨ v = u - 1 ∨ v = u + (n : ZMod (2 * n))) →
-      (v - u = 1 ∨ v - u = -1 ∨ v - u = (n : ZMod (2 * n))) := by
-    intro u v h
-    rcases h with rfl | rfl | rfl
-    · exact Or.inl (by ring)
-    · exact Or.inr (Or.inl (by ring))
-    · exact Or.inr (Or.inr (by ring))
-  exact mobius_step_sum_ne n hn (b - a) (c - b) (c - a)
-    (to_diff a b hab) (to_diff b c hbc) (to_diff a c hac) (by ring)
-
 lemma mobiusGraph_no_k23 (n : ℕ) (hn : 4 ≤ n) [NeZero (2 * n)] :
     ¬ HasK23 (mobiusGraph n (by omega)) := by
   rintro ⟨a, b, c, d, e, hab_ne, hcd_ne, hce_ne, hde_ne,
@@ -1070,8 +997,8 @@ lemma mobiusGraph_no_k23 (n : ℕ) (hn : 4 ≤ n) [NeZero (2 * n)] :
     · exact h2ne (by linear_combination h1 - h2)
     · exact hnp3 (by linear_combination h1 - h2)
   · rcases hbm1_in with h2 | h2 | h2
-    · exact hnm3 (by linear_combination -h1 + h2)
-    · exact hnm1 (by linear_combination -h1 + h2)
+    · exact hnm3 (by linear_combination h2 - h1)
+    · exact hnm1 (by linear_combination h2 - h1)
     · exact h2ne (by linear_combination h1 - h2)
 
 /-- Universal Odd Mobius Ladder Theorem: for ALL `k ≥ 2`, `b_2(M_{2(2k + 1)}) ≥ k + 3`. -/
@@ -1084,7 +1011,6 @@ theorem mobius_odd_b2_lower_bound (k : ℕ) (hk : 2 ≤ k)
     rw [ZMod.card]; omega
   exact cubic_odd_half_lower_bound (mobiusGraph (2 * k + 1) (by omega))
     (mobiusGraph_isCubic (2 * k + 1) (by omega)) k hcard
-    (fun h => mobiusGraph_no_triangle (2 * k + 1) (by omega) (hasTriangle_of_hasDiamond h))
     (mobiusGraph_no_k23 (2 * k + 1) (by omega)) s T hBurn
 
 /-- Universal Even Mobius Ladder Theorem: for ALL `k ≥ 2`, `b_2(M_{4k}) ≥ k + 2`. -/
@@ -1103,9 +1029,10 @@ end MobiusLadders
 
 end CubicOddParityDefectB2
 
+#print axioms CubicOddParityDefectB2.burnSet_card_le_cubic
 #print axioms CubicOddParityDefectB2.cubic_b2_lower_bound
 #print axioms CubicOddParityDefectB2.cubic_odd_half_lower_bound
-#print axioms CubicOddParityDefectB2.cubic_girth5_odd_half_lower_bound
+#print axioms CubicOddParityDefectB2.cubic_c4free_odd_half_lower_bound
 #print axioms CubicOddParityDefectB2.prism_odd_b2_lower_bound
 #print axioms CubicOddParityDefectB2.prism_even_b2_lower_bound
 #print axioms CubicOddParityDefectB2.mobius_odd_b2_lower_bound
