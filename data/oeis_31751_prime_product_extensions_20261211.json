@@ -1,0 +1,73 @@
+{
+  "package_code": "OEIS-KOR-HAKEM-CARBON-31751-4CBE81-1",
+  "account": "fsporkulubu9@gmail.com",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "timestamp_utc": "2026-12-12T01:45:00Z",
+  "referee_decisions": [
+    {
+      "aday_id": "OEIS-31751-4CBE81-1",
+      "producer_account": "taylanyaylan78@gmail.com",
+      "coi": 0,
+      "decision": "RED",
+      "local_oeis_2026_01_matches": 0,
+      "live_oeis_json_api_http": 200,
+      "live_oeis_json_api_matches": 1,
+      "matched_oeis_id": "A397619",
+      "verified_terms_n1_13": [1, 2, 2, 8, 4, 40, 40, 56, 88, 1288, 1040, 18200, 17600]
+    },
+    {
+      "aday_id": "OEIS-50318-8BED1A-1",
+      "producer_account": "veira8897@gmail.com",
+      "coi": 0,
+      "decision": "ONAY",
+      "local_oeis_2026_01_matches": 0,
+      "live_oeis_json_api_http": 200,
+      "live_oeis_json_api_matches": 0,
+      "verified_terms_n1_19": [1, 0, 2, 12, 4, 72, 72, 208, 292, 1264, 600, 31894, 3326, 134146, 150832, 1945196, 682186, 38912630, 17795832],
+      "extended_terms_n20_22": [540705696, 498535870, 25162690934]
+    }
+  ],
+  "oeis_more_extensions": {
+    "A397619": {
+      "keyword": "nonn,more",
+      "previous_max_n": 27,
+      "previous_a27": 696555511396,
+      "new_terms": {
+        "28": 36460123737542,
+        "29": 6220677894266
+      },
+      "dual_verification": "Symmetric parity-pair MITM (14+14 / 14+1+14) == Asymmetric split MITM (12+16 / 13+16)"
+    },
+    "A398356": {
+      "keyword": "nonn,hard,more",
+      "previous_max_n": 12,
+      "previous_a12": 91335778,
+      "new_terms": {
+        "13": 1276154274,
+        "14": 40373197748,
+        "15": 1280765991935
+      },
+      "dual_verification": "Anchor-1 Antipodal MITM == Anchor-3 Antipodal MITM == Ryser-Karp Inclusion-Exclusion (n<=13)"
+    }
+  },
+  "new_oeis_candidates_zhi_wei_sun_arxiv_1309_1679": [
+    {
+      "name": "Number of undirected circular permutations pi of {1..n} such that 2*pi(i)*pi(i+1) - 1 is prime for all 1 <= i <= n (with pi(n+1) = pi(1)).",
+      "offset": 3,
+      "range": "n = 3..22",
+      "terms": [1, 1, 1, 8, 8, 14, 64, 400, 833, 10976, 27238, 157088, 2178752, 7405981, 20825682, 194609477, 1281362614, 6199664163, 83652542412, 346617027845],
+      "local_oeis_matches": 0,
+      "live_oeis_json_matches": 0,
+      "reference": "Zhi-Wei Sun, arXiv:1309.1679, Conjecture 3.9(ii); OEIS A229232 Comment (1)"
+    },
+    {
+      "name": "Number of undirected circular permutations pi of {1..n} such that 2*pi(i)*pi(i+1) + 1 is prime for all 1 <= i <= n (with pi(n+1) = pi(1)).",
+      "offset": 3,
+      "range": "n = 3..22",
+      "terms": [1, 0, 2, 4, 3, 15, 106, 224, 672, 2719, 9494, 40140, 582996, 2361586, 11551349, 113054015, 391006556, 3961822567, 54501555598, 198720641366],
+      "local_oeis_matches": 0,
+      "live_oeis_json_matches": 0,
+      "reference": "Zhi-Wei Sun, arXiv:1309.1679, Conjecture 3.9(ii); OEIS A229232 Comment (1)"
+    }
+  ]
+}
