@@ -1,0 +1,201 @@
+{
+  "report": {
+    "chrono_hypermem_bitemporal": {
+      "active_records": 4,
+      "entries": [
+        {
+          "active_at_2026_01_15_pre_retraction": false,
+          "active_at_eval_tx": true,
+          "artifact_md5": "841b27e83261beb49e88d4fb23dca642",
+          "doi": "10.5281/zenodo.22143108",
+          "extracted_statement": "Sharp star spectral threshold in induced subgraphs of Q_d, complete classification of nonstar spectral extremizers, and exceptional order m = 18.",
+          "lean_symbol": "OuyangHypercubeSharpStarProp",
+          "openalex_id": "zenodo:22143108",
+          "publication_date": "2026-08-28",
+          "record_id": "ZENODO-22143108"
+        },
+        {
+          "active_at_2026_01_15_pre_retraction": false,
+          "active_at_eval_tx": true,
+          "artifact_md5": "d5960dcae51c57f78874b703f6a78a74",
+          "doi": "10.5281/zenodo.20693260",
+          "extracted_statement": "Exact Theorem 1.1: M3(l, 1) = 2l + 2 for l >= 2; Theorem 1.2: (1/2 - o(1))l^2 <= M3(l, 2) <= 3l^2 - l + 2; Open Question 6.1: is growth exponent theta(t) = 2 for all fixed t >= 2; Open Question 6.2: is M3(l, 2) = 2 * I3(l, 2) + O(1).",
+          "lean_symbol": "MitchellExponentQuestion6_1Prop",
+          "openalex_id": "https://openalex.org/W7164587029",
+          "publication_date": "2026-06-14",
+          "record_id": "ZENODO-20693260"
+        },
+        {
+          "active_at_2026_01_15_pre_retraction": false,
+          "active_at_eval_tx": true,
+          "artifact_md5": "448b5df42b0caea8c0c1e68cbbff6a4c",
+          "doi": "10.5281/zenodo.24803424",
+          "extracted_statement": "For fixed k >= 3 and l >= 2k - 1, unweighted [l, k]_q Reed-Solomon codes intersecting pairwise in the constant line admit size >= c_{k,l} q^(l-2k+2) log q via O(q^(4d-5)) sparse neighborhoods; exact sharp asymptotic order remains open.",
+          "lean_symbol": "HeReedSolomonSharpLogOrderProp",
+          "openalex_id": "https://openalex.org/W7242482975",
+          "publication_date": "2026-12-04",
+          "record_id": "ZENODO-24803424"
+        },
+        {
+          "active_at_2026_01_15_pre_retraction": false,
+          "active_at_eval_tx": true,
+          "artifact_md5": "259afb3fd8132b7439cf1a5a3acab60a",
+          "doi": "10.5281/zenodo.21992250",
+          "extracted_statement": "Erdos-Rado Sunflower Conjecture (Erdos Problem 20): f(n, k) < c(k)^n, paired with (k-1)-shadow double-counting k * |F| <= tau(F) * |shadow(F)| and bounded VC-dimension resolution (Ge-Wang-Xu-Zhao 2026, arXiv:2609.18995).",
+          "lean_symbol": "Erdos20SunflowerConjectureProp",
+          "openalex_id": "https://openalex.org/W7203701969",
+          "publication_date": "2026-08-18",
+          "record_id": "ZENODO-21992250"
+        },
+        {
+          "active_at_2026_01_15_pre_retraction": true,
+          "active_at_eval_tx": false,
+          "artifact_md5": "bc76e425bc4965682d161f7d95aae6cd",
+          "doi": "10.5281/zenodo.18260198",
+          "extracted_statement": "RETRACTED v1 Lemma 4.2 claim (piercing number bounded independently of r); refuted by Thomas Bloom via r - 1 disjoint petals and quarantined in CHRONO-HYPERMEM.",
+          "lean_symbol": "bloom_zenodo18256088_lemma42_refutation",
+          "openalex_id": "zenodo:18256088",
+          "publication_date": "2026-01-15",
+          "record_id": "ZENODO-18260198-RETRACTED-V1"
+        }
+      ],
+      "eval_tx_unix": 1797035700,
+      "eval_valid_unix": 1797035700,
+      "quarantined_retracted_records": 1
+    },
+    "github_branch": "feat/HIBRIT-KESIF-202612120035-1B871A",
+    "github_proof_url": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/feat/HIBRIT-KESIF-202612120035-1B871A/formal/Konu10SunflowerStarThreshold2026Trust0.lean",
+    "github_repo": "alpalbayrak91-boop/erdos-kucuk-degerler",
+    "kernel_checker_metrics": {
+      "command": "lean --trust=0 -DwarningAsError=true formal/Konu10SunflowerStarThreshold2026Trust0.lean",
+      "compile_sys_cpu_ms": 863.54,
+      "compile_user_cpu_ms": 2510.3,
+      "compile_wall_ms": 3104.13,
+      "exit_code": 0,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "non_zero_axiom_declarations": [],
+      "peak_rss_kb": 534824,
+      "peak_rss_mb": 522.29,
+      "printed_axiom_lines": 27,
+      "stderr_clean": true,
+      "zero_axioms_all_declarations": true
+    },
+    "lean_module_path": "formal/Konu10SunflowerStarThreshold2026Trust0.lean",
+    "oeis_combinatorial_discoveries": {
+      "S1_nonempty_t1_sunflower_free_l0_to_6": [
+        2,
+        5,
+        13,
+        28,
+        78,
+        250,
+        1156
+      ],
+      "W2l_near_extremal_triple_plateau_l1_to_12": [
+        2,
+        4,
+        6,
+        8,
+        8,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "dual_engine_exact_match_l2_l3": {
+        "S1_l2": 13,
+        "S1_l2_by_m": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            6,
+            1
+          ]
+        ],
+        "S1_l3": 28,
+        "S1_l3_by_m": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      "oeis_live_api_matches": 0,
+      "oeis_local_392167_matches": 0
+    },
+    "package_code": "HIBRIT-KESIF-202612120035-1B871A",
+    "rfc9162_merkle_root_sha256": "7325386e7ccc82c98a97c7491a847bda826dbf8b6cdf9428a8709649d9a44385",
+    "schema": "alplab.omega_lean.vaieg.chrono_report.v1",
+    "static_faithfulness_gate": {
+      "auto_implicit_false": true,
+      "custom_axiom_count": 0,
+      "decide_count": 0,
+      "full_axiom_print_coverage": true,
+      "native_decide_count": 0,
+      "print_axioms_count": 27,
+      "sorry_count": 0,
+      "source_sha256": "b3f56b7fba73a4c3324b75f0d740dd17c6be0b845f1794f5ed9cf6a68bdaf464",
+      "theorem_count": 27
+    },
+    "topic": "KONU-10-DISIPLINLERARASI-BILIM"
+  },
+  "vaieg_attestation": {
+    "payload_sha256": "bfefa76a40aa835f7e8d1b4a416f71a84b69b38a984e8255df11dd4f70a78eb5",
+    "public_key_hex": "ffe45f8690ef02ad8ab70ed69c7234cf8ad63cc12b225bd568e334a493ed7844",
+    "rfc8032_tv1_self_test": true,
+    "signature_hex": "8b55b766e31912075bbc89ae0f95abaa9b5fe55ba5589aae691a98f87978e51730569cbdaf17163757d69dc18ca1beb4dc68f0533968b8bcf563c49b423fff07",
+    "signature_scheme": "Ed25519-RFC8032-JCS-RFC8785-Merkle-RFC9162",
+    "signature_verified": true,
+    "tamper_probe_rejected": true
+  },
+  "verification_status": "VERIFIED_TRUST0_ZERO_AXIOM"
+}
