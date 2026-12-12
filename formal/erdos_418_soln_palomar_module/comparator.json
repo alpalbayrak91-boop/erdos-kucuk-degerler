@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos418.erdos_418.variants.soln"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+    ],
+    "con-ron": [
+      "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron"
+    ]
+  }
+}
