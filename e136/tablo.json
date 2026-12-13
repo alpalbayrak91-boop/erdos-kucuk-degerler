@@ -1,0 +1,192 @@
+{
+ "baslik": "E136 yasayan tablo: f(n) = K_n kenarlarini her K_4 en az 5 renk gorecek sekilde boyayan en az renk sayisi",
+ "yazan": "claude-sonnet-5.5 2026-12-01 (ONERI)",
+ "kural": "deger: tur=kesin ise f(n); tur=ust_sinir ise f(n) <= deger (tanikla gosterilen yon). alt_sinir kuramdan (Erdos-Gyarfas), tanikla degil. Eski satiri silme, yeni satir ekle.",
+ "satirlar": [
+  {
+   "n": 4,
+   "deger": 5,
+   "tur": "kesin",
+   "alt_sinir": 3,
+   "kaynak": "kart S1 (f(4..8)=5,5,5,7,7) + araclar/cpsat_ara.py (c-1 renk UNSAT) + sinama.py geri izleme kaba kuvvet (n<=8: c-1 renkle yok)",
+   "tanik": "tanik/n04.json"
+  },
+  {
+   "n": 5,
+   "deger": 5,
+   "tur": "kesin",
+   "alt_sinir": 4,
+   "kaynak": "kart S1 (f(4..8)=5,5,5,7,7) + araclar/cpsat_ara.py (c-1 renk UNSAT) + sinama.py geri izleme kaba kuvvet (n<=8: c-1 renkle yok)",
+   "tanik": "tanik/n05.json"
+  },
+  {
+   "n": 6,
+   "deger": 5,
+   "tur": "kesin",
+   "alt_sinir": 5,
+   "kaynak": "kart S1 (f(4..8)=5,5,5,7,7) + araclar/cpsat_ara.py (c-1 renk UNSAT) + sinama.py geri izleme kaba kuvvet (n<=8: c-1 renkle yok)",
+   "tanik": "tanik/n06.json"
+  },
+  {
+   "n": 7,
+   "deger": 7,
+   "tur": "kesin",
+   "alt_sinir": 6,
+   "kaynak": "kart S1 (f(4..8)=5,5,5,7,7) + araclar/cpsat_ara.py (c-1 renk UNSAT) + sinama.py geri izleme kaba kuvvet (n<=8: c-1 renkle yok)",
+   "tanik": "tanik/n07.json"
+  },
+  {
+   "n": 8,
+   "deger": 7,
+   "tur": "kesin",
+   "alt_sinir": 6,
+   "kaynak": "kart S1 (f(4..8)=5,5,5,7,7) + araclar/cpsat_ara.py (c-1 renk UNSAT) + sinama.py geri izleme kaba kuvvet (n<=8: c-1 renkle yok)",
+   "tanik": "tanik/n08.json"
+  },
+  {
+   "n": 9,
+   "deger": 8,
+   "tur": "ust_sinir",
+   "alt_sinir": 7,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n09.json",
+   "not": "kart S1 sayfada f(9)=8 diyor ama sayfa metninde (1 Ara 2026 Tavily) bu deger gorulmedi; k=7 CP-SAT 60 sn kapanmadi. Kesin sayma."
+  },
+  {
+   "n": 10,
+   "deger": 10,
+   "tur": "ust_sinir",
+   "alt_sinir": 8,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n10.json"
+  },
+  {
+   "n": 11,
+   "deger": 11,
+   "tur": "ust_sinir",
+   "alt_sinir": 9,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n11.json"
+  },
+  {
+   "n": 12,
+   "deger": 12,
+   "tur": "ust_sinir",
+   "alt_sinir": 10,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n12.json"
+  },
+  {
+   "n": 13,
+   "deger": 13,
+   "tur": "ust_sinir",
+   "alt_sinir": 11,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n13.json"
+  },
+  {
+   "n": 14,
+   "deger": 14,
+   "tur": "ust_sinir",
+   "alt_sinir": 11,
+   "kaynak": "ust sinir: araclar/cpsat_ara.py (60 sn, 3 isci, k=c-1 ZAMAN); alt sinir: Erdos-Gyarfas 5(n-1)/6 < f(n) (problem sayfasi), tam sayi tavani",
+   "tanik": "tanik/n14.json"
+  },
+  {
+   "n": 9,
+   "deger": 8,
+   "tur": "kesin",
+   "alt_sinir": 8,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Kiris-Yalitim alt siniri ceil((5n+1)/6)=8 (Erdos-Gyarfas=7) + kanit_f9_f10_kiris_yalitim_20261209.py (k=7 UNSAT)",
+   "tanik": "tanik/n09.json"
+  },
+  {
+   "n": 10,
+   "deger": 9,
+   "tur": "kesin",
+   "alt_sinir": 9,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): 9 renkli tanik + Kiris-Yalitim alt siniri ceil((5n+1)/6)=9 (Erdos-Gyarfas=8)",
+   "tanik": "tanik/mulayimabi98_n10_k09.json"
+  },
+  {
+   "n": 11,
+   "deger": 10,
+   "tur": "kesin",
+   "alt_sinir": 10,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): 5 bagimsiz yaklasimla 10 renkli tanik (Z_5-equivariant |Aut|=5, P in 5..13) + Kiris-Yalitim ceil((5n+1)/6)=10 + C++17 260136 dugum tam UNSAT (Erdos-Gyarfas=9)",
+   "tanik": "tanik/mulayimabi98_n11_k10.json"
+  },
+  {
+   "n": 12,
+   "deger": 11,
+   "tur": "kesin",
+   "alt_sinir": 11,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): 5 bagimsiz yaklasimla 11 renkli tanik (GK_12 1-faktorizasyon P=0 ve P in 2..15) + Kiris-Yalitim ceil((5n+1)/6)=11 (Erdos-Gyarfas=10)",
+   "tanik": "tanik/mulayimabi98_n12_k11.json"
+  },
+  {
+   "n": 13,
+   "deger": 12,
+   "tur": "kesin",
+   "alt_sinir": 12,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_6 x Z_2 U {inf} 12 renkli tanik + YENI Sonsuz Mod-6+1 Diofant Engel Teoremi f(6t+1)>=5t+2 (t=2 => f(13)>=12) + 474/474 CP-SAT UNSAT (Erdos-Gyarfas=11)",
+   "tanik": "tanik/mulayimabi98_n13_k12.json"
+  },
+  {
+   "n": 14,
+   "deger": 13,
+   "tur": "ust_sinir",
+   "alt_sinir": 12,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_13 U {inf} C_4-suz 1-faktorizasyon 13 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=12 (Erdos-Gyarfas=11; k=12 388->2 profil P28-1/P28-2 acik)",
+   "tanik": "tanik/mulayimabi98_n14_k13.json"
+  },
+  {
+   "n": 15,
+   "deger": 14,
+   "tur": "ust_sinir",
+   "alt_sinir": 13,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_7 x Z_2 U {inf} 14 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=13 (Erdos-Gyarfas=12)",
+   "tanik": "tanik/mulayimabi98_n15_k14.json"
+  },
+  {
+   "n": 16,
+   "deger": 15,
+   "tur": "ust_sinir",
+   "alt_sinir": 14,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_15 U {inf} P=30 starter 15 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=14 (Erdos-Gyarfas=13; k=14 bad_K4=5/1820 yaklasildi)",
+   "tanik": "tanik/mulayimabi98_n16_k15.json"
+  },
+  {
+   "n": 17,
+   "deger": 16,
+   "tur": "ust_sinir",
+   "alt_sinir": 15,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_8 x Z_2 U {inf} 16 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=15 (Erdos-Gyarfas=14)",
+   "tanik": "tanik/mulayimabi98_n17_k16.json"
+  },
+  {
+   "n": 18,
+   "deger": 17,
+   "tur": "ust_sinir",
+   "alt_sinir": 16,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_17 U {inf} C_4-suz 1-faktorizasyon 17 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=16 (Erdos-Gyarfas=15)",
+   "tanik": "tanik/mulayimabi98_n18_k17.json"
+  },
+  {
+   "n": 20,
+   "deger": 19,
+   "tur": "ust_sinir",
+   "alt_sinir": 17,
+   "kaynak": "DALGA-E136-121211-mulayimabi (2026-12-12): Z_19 U {inf} C_4-suz 1-faktorizasyon 19 renkli tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=17 (Erdos-Gyarfas=16)",
+   "tanik": "tanik/mulayimabi98_n20_k19.json"
+  },
+  {
+   "n": 19,
+   "deger": 18,
+   "tur": "ust_sinir",
+   "alt_sinir": 17,
+   "kaynak": "DALGA-E136-121315-faruki9853 (2026-12-13): (Z_9 x Z_2) U {inf} uzerinde 19 serbest Z_9-starter kenar yorungeli |Aut|=9 18 renkli tanik; alt sinir Sonsuz Mod-6+1 Teoremi f(6t+1)>=5t+2 (t=3 => f(19)>=17; Erdos-Gyarfas=16)",
+   "tanik": "tanik/faruki985310_n19_k18.json"
+  }
+ ]
+}
