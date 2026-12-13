@@ -1,0 +1,53 @@
+# erdos-kucuk-degerler
+
+> Exact small values, explicit combinatorial witnesses, independent solver scripts (C, Python, OR-Tools CP-SAT, Z3 CEGAR), and machine-checked Lean 4 proofs for Erdős problems aligned with google-deepmind/formal-conjectures, authored by Alp Albayrak (MIT License).
+
+## Key Files
+
+- [README.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/README.md): Bilingual (Turkish and English) overview of computed sequences, bounds, witnesses, and Lean 4 audits.
+- [CITATION.cff](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/CITATION.cff): Machine-readable CFF 1.2.0 citation metadata, ORCID, and Zenodo DOIs.
+- [requirements.txt](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/requirements.txt): Python dependencies (`ortools`, `networkx`, `z3-solver`, `pytest`).
+- [OEIS_TASLAKLARI.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/OEIS_TASLAKLARI.md): OEIS sequence drafts and cross-checks (including published A400028 and A400041).
+- [e600/THEORY.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e600/THEORY.md) & [e600/cpsat_T.py](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e600/cpsat_T.py): Erdős #600 exact values `T(n)` and `e(n,2) = 3*T(n) + 1` for `n = 3..14`.
+- [e642/THEORY.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e642/THEORY.md), [e642/e642_exact.c](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e642/e642_exact.c), [e642/verify_e642.py](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e642/verify_e642.py), & [e642/witnesses_n0_to_9.json](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e642/witnesses_n0_to_9.json): Erdős #642 exact values `f(n)` for `n = 0..9` and `3n - 7` lower-bound construction.
+- [e983/THEORY.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e983/THEORY.md), [e983/e983_exact_z3.py](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e983/e983_exact_z3.py), & [e983/e983_exact_46.json](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e983/e983_exact_46.json): Erdős #983 exact values `f(pi(n)+1, n)` for `n = 2..46`.
+- [e151_audit/THEORY.md](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e151_audit/THEORY.md) & [formal/Erdos151EvenCycleA032766Audit.lean](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/formal/Erdos151EvenCycleA032766Audit.lean): Even-cycle-free extremal audit (`A032766` vs `A380408`, disambiguated from Erdős #151).
+- [e1033/Erdos1033ThreeHalves.lean](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e1033/Erdos1033ThreeHalves.lean) & [e1033/verify_erdos1033_n23.py](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/e1033/verify_erdos1033_n23.py): Lean 4 and Python disproof of `erdos_1033.variants.three_halves` at `n = 23`.
+- [formal/Erdos23BlowupPositivstellensatz.lean](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/formal/Erdos23BlowupPositivstellensatz.lean): Standalone Lean 4 proof of Erdős #23 (`b_Delta(5) = 1` and `C_5[n]` blow-up tightness).
+- [formal/erdos272/](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/formal/erdos272) & [papers/erdos_272_t13_82/](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/papers/erdos_272_t13_82): Erdős #272 Lean 4 proofs (`t(13) >= 82`, non-starred `C(N,2) + 1` construction, degree theorem) and `t(13) = 82` exhaustive-search note.
+- [formal/](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/formal), [betikler/](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/betikler), & [tests/](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/tree/main/tests): Complete Lean 4 proof modules, standalone solver scripts, and verification test suite.
+- [.github/workflows/proofgate-ci.yml](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/.github/workflows/proofgate-ci.yml) & [.github/workflows/erdos272-lean.yml](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/.github/workflows/erdos272-lean.yml): Continuous integration workflows for Python tests, standalone Lean 4.36.0 kernel verification, and pinned `formal-conjectures` Lean 4.33.1 builds.
+
+## How to Verify
+
+1. Install Python dependencies (Python 3.12, plus `gcc` and `nauty` for C/graph tests):
+   `pip install -r requirements.txt`
+2. Run the full repository unittest suite (matches `proofgate-ci.yml`):
+   `python -W error::DeprecationWarning -W error::SyntaxWarning -m unittest discover -s tests -v`
+3. Run the v1.1.0 core verification suite:
+   `pytest -v tests/test_v110_verification.py`
+4. Verify standalone zero-dependency Lean 4 files (Lean 4.36.0):
+   `lean --trust=0 formal/Erdos151EvenCycleA032766Audit.lean`
+   `lean --trust=0 formal/Erdos23BlowupPositivstellensatz.lean`
+5. Verify Erdős #272 Lean 4 proofs against `google-deepmind/formal-conjectures` commit `0cad5b952cd6db11cf9d9b0e014a4d692553e882` (Lean `v4.33.1`, matches `erdos272-lean.yml`):
+   `lake exe cache get && lake build FormalConjectures.ErdosProblems.«272»`
+   `lake env lean ../formal/erdos272/Erdos272NonStarredConstruction.lean`
+   `lake env lean ../formal/erdos272/Erdos272LowerBoundThirteen.lean`
+   `lake env lean ../formal/erdos272/Erdos272DegreeTheorem.lean`
+6. Verify the Erdős #1033 `n = 23` counterexample in Python:
+   `python3 e1033/verify_erdos1033_n23.py`
+
+## Citation and DOIs
+
+- Author: Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)
+- License: MIT
+- Canonical dataset & code release DOI (v1.1.0): https://doi.org/10.5281/zenodo.24729216 (concept DOI: https://doi.org/10.5281/zenodo.24457109)
+- Companion Zenodo preprints:
+  - Erdős #585 (v1.1): https://doi.org/10.5281/zenodo.24736092
+  - Power-of-two cycle-free upper bound `f(6) <= 8514` (v1.2): https://doi.org/10.5281/zenodo.24735880
+  - Zarankiewicz bound `z(23,24;3,3) <= 233` (v1.1): https://doi.org/10.5281/zenodo.24734930
+  - Erdős #600 `e(19,10) = 129` (v1.0): https://doi.org/10.5281/zenodo.24753308
+  - Erdős #272 `t(13) = 82` (v1.0): https://doi.org/10.5281/zenodo.24780738
+  - `0 (mod 4)` cycle-free graphs (v1.3): https://doi.org/10.5281/zenodo.24806973
+- Zenodo collection: https://zenodo.org/communities/alp-albayrak
+- Published OEIS sequences: https://oeis.org/A400028 and https://oeis.org/A400041
