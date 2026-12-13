@@ -1,0 +1,1977 @@
+{
+  "account": "veira8897",
+  "alp_bulut_client_metrics": {
+    "client_cpu_percent": 0.58,
+    "client_cpu_sec": 1.0174,
+    "total_wall_sec": 174.6774
+  },
+  "app_name": "alplab-strat-f04365f0eb-shannon-ramsey-v6-veira",
+  "completed_utc": "2026-12-13T18:11:02Z",
+  "cost_protection_audit": {
+    "billing_day_after_usd": 0,
+    "billing_day_before_usd": 0,
+    "billing_month_after_usd": 0.57835646,
+    "billing_month_before_usd": 0.57835646,
+    "budget_guard_report": {
+      "currency": "USD",
+      "daily_alarm_usd": 0.5,
+      "daily_spent_nano_usd": 19964808,
+      "event_count": 2,
+      "events": [
+        {
+          "action": "reserve",
+          "admitted": true,
+          "estimated_nano_usd": 37237370,
+          "job_label": "STRAT-F04365F0EB",
+          "reason": "ADMITTED_FREE_TIER"
+        },
+        {
+          "action": "commit",
+          "actual_nano_usd": 19964808,
+          "job_label": "STRAT-F04365F0EB",
+          "reserved_nano_usd": 37237370
+        }
+      ],
+      "guard_class": "FreeTierBudgetGuard",
+      "hard_limit_enforced": true,
+      "monthly_pool_usd": 30.0,
+      "net_billed_usd": 0.0,
+      "remaining_pool_usd": 29.401679,
+      "remaining_safe_cap_usd": 27.901679,
+      "reserved_nano_usd": 0,
+      "safe_cap_usd": 28.5,
+      "spent_nano_usd": 598321268,
+      "spent_usd": 0.598321
+    },
+    "daily_alarm_usd": 0.5,
+    "estimated_run_compute_usd": 0.019965,
+    "monthly_pool_usd": 30.0,
+    "monthly_safe_cap_usd": 28.5,
+    "total_remote_worker_sec": 684.6062
+  },
+  "currency": "USD",
+  "modal_run_id": "ap-mz4X1XRvI8sJsIMSrl0OrZ",
+  "net_billed_usd": 0.0,
+  "package_code": "STRAT-F04365F0EB",
+  "preflight": {
+    "alp_gerekli_note": null,
+    "found_toml_paths": [
+      "/home/alp/.modal.toml"
+    ],
+    "has_env_tokens": false,
+    "has_modal_toml": true,
+    "ready": true,
+    "status": "READY"
+  },
+  "ramsey_r3_10_40_status": "DOGRULANMADI",
+  "raw_results": {
+    "ramsey_3vertex_repair": [
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 14866,
+            "i9_count_37": 2600,
+            "triple": [
+              0,
+              6,
+              20
+            ],
+            "wall_s": 8.7228
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 16301,
+            "i9_count_37": 2958,
+            "triple": [
+              0,
+              6,
+              21
+            ],
+            "wall_s": 9.7284
+          },
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 15329,
+            "i9_count_37": 2662,
+            "triple": [
+              0,
+              20,
+              36
+            ],
+            "wall_s": 12.8304
+          }
+        ],
+        "elapsed_sec": 31.2817,
+        "feasible_triples": 0,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 3,
+        "shard_id": 0,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 16166,
+            "i9_count_37": 2906,
+            "triple": [
+              0,
+              6,
+              17
+            ],
+            "wall_s": 12.1238
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 14315,
+            "i9_count_37": 2441,
+            "triple": [
+              0,
+              6,
+              22
+            ],
+            "wall_s": 7.7454
+          },
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 14574,
+            "i9_count_37": 2503,
+            "triple": [
+              0,
+              20,
+              38
+            ],
+            "wall_s": 9.1219
+          }
+        ],
+        "elapsed_sec": 28.9911,
+        "feasible_triples": 0,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 3,
+        "shard_id": 1,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 14665,
+            "i9_count_37": 2490,
+            "triple": [
+              0,
+              15,
+              20
+            ],
+            "wall_s": 8.8153
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 15380,
+            "i9_count_37": 2683,
+            "triple": [
+              0,
+              6,
+              29
+            ],
+            "wall_s": 9.7668
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 1,
+            "i8_count_37": 15123,
+            "i9_count_37": 2664,
+            "triple": [
+              0,
+              6,
+              26
+            ],
+            "wall_s": 9.7437
+          }
+        ],
+        "elapsed_sec": 28.3261,
+        "feasible_triples": 0,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 3,
+        "shard_id": 2,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 17046,
+            "i9_count_37": 3128,
+            "triple": [
+              0,
+              17,
+              20
+            ],
+            "wall_s": 9.9062
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 14484,
+            "i9_count_37": 2473,
+            "triple": [
+              0,
+              6,
+              30
+            ],
+            "wall_s": 9.4781
+          },
+          {
+            "cpsat_lower_bound": 1,
+            "cpsat_status": "FEASIBLE",
+            "exact_min_i10_deg_le_9": 122,
+            "i10_base_37": 1,
+            "i8_count_37": 16485,
+            "i9_count_37": 2955,
+            "triple": [
+              0,
+              17,
+              37
+            ],
+            "wall_s": 21.7179
+          }
+        ],
+        "elapsed_sec": 41.1028,
+        "feasible_triples": 1,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 2,
+        "shard_id": 3,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 14381,
+            "i9_count_37": 2387,
+            "triple": [
+              0,
+              20,
+              33
+            ],
+            "wall_s": 9.1617
+          },
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 15845,
+            "i9_count_37": 2787,
+            "triple": [
+              0,
+              10,
+              17
+            ],
+            "wall_s": 11.0497
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 1,
+            "i8_count_37": 16142,
+            "i9_count_37": 2902,
+            "triple": [
+              0,
+              6,
+              8
+            ],
+            "wall_s": 7.099
+          }
+        ],
+        "elapsed_sec": 27.3106,
+        "feasible_triples": 0,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 3,
+        "shard_id": 4,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 16934,
+            "i9_count_37": 3077,
+            "triple": [
+              0,
+              3,
+              20
+            ],
+            "wall_s": 11.627
+          },
+          {
+            "cpsat_lower_bound": 0,
+            "cpsat_status": "FEASIBLE",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 16025,
+            "i9_count_37": 2875,
+            "triple": [
+              0,
+              14,
+              20
+            ],
+            "wall_s": 21.5519
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 2,
+            "i8_count_37": 14975,
+            "i9_count_37": 2627,
+            "triple": [
+              0,
+              1,
+              6
+            ],
+            "wall_s": 7.4455
+          }
+        ],
+        "elapsed_sec": 40.6248,
+        "feasible_triples": 1,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 2,
+        "shard_id": 5,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 23,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 23,
+            "i10_base_37": 0,
+            "i8_count_37": 15696,
+            "i9_count_37": 2772,
+            "triple": [
+              0,
+              4,
+              17
+            ],
+            "wall_s": 11.3603
+          },
+          {
+            "cpsat_lower_bound": 0,
+            "cpsat_status": "FEASIBLE",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 15177,
+            "i9_count_37": 2636,
+            "triple": [
+              0,
+              17,
+              23
+            ],
+            "wall_s": 21.7894
+          },
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 2,
+            "i8_count_37": 15683,
+            "i9_count_37": 2784,
+            "triple": [
+              0,
+              6,
+              11
+            ],
+            "wall_s": 9.2863
+          }
+        ],
+        "elapsed_sec": 42.4365,
+        "feasible_triples": 1,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 2,
+        "shard_id": 6,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "cpsat_lower_bound": 20,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 20,
+            "i10_base_37": 0,
+            "i8_count_37": 17022,
+            "i9_count_37": 3123,
+            "triple": [
+              0,
+              6,
+              19
+            ],
+            "wall_s": 10.1341
+          },
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 0,
+            "i8_count_37": 14220,
+            "i9_count_37": 2404,
+            "triple": [
+              0,
+              17,
+              35
+            ],
+            "wall_s": 8.6713
+          },
+          {
+            "cpsat_lower_bound": 26,
+            "cpsat_status": "OPTIMAL",
+            "exact_min_i10_deg_le_9": 26,
+            "i10_base_37": 2,
+            "i8_count_37": 14296,
+            "i9_count_37": 2441,
+            "triple": [
+              0,
+              26,
+              37
+            ],
+            "wall_s": 9.7669
+          }
+        ],
+        "elapsed_sec": 28.5732,
+        "feasible_triples": 0,
+        "global_min_exact_i10": 20,
+        "graph_label": "v25_unres17_pin_v0_to_deg9",
+        "improved_deg9_graphs": [],
+        "improved_deg9_lt20_count": 0,
+        "max_deg_cap": 9,
+        "optimal_triples": 3,
+        "shard_id": 7,
+        "triples_tested": 3,
+        "worker_host": "modal"
+      }
+    ],
+    "ramsey_sa_2tri": [
+      {
+        "accepted": 1,
+        "best_verification": {
+          "deg_hist": {
+            "7": 1,
+            "8": 10,
+            "9": 29
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 126,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 7,
+          "n": 40,
+          "ok": true,
+          "sha256": "6abb06fde91614db097d048bb40f8abee21f8e55fcb814013ace11c091943673",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.3299,
+        "evals": 3259,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_unres17_repaired_deg9",
+        "shard_id": 0,
+        "steps": 251,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 0,
+        "best_verification": {
+          "deg_hist": {
+            "8": 12,
+            "9": 28
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 335,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "6c6d4c1b6884465861bd4228449271c4d621d4825e95f3c1e78b4f5de012ebff",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.2157,
+        "evals": 3943,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_unres17_repaired_deg9",
+        "shard_id": 1,
+        "steps": 282,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 3,
+        "best_verification": {
+          "deg_hist": {
+            "7": 1,
+            "8": 10,
+            "9": 29
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 236,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 7,
+          "n": 40,
+          "ok": true,
+          "sha256": "66bb9c98efd160ed951a637ee3af4216fadf3efac1e5d57ec1a050054d53aa1c",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.1155,
+        "evals": 5974,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_unres17_repaired_deg9",
+        "shard_id": 2,
+        "steps": 460,
+        "two_tri_swaps_accepted": 1,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 0,
+        "best_verification": {
+          "deg_hist": {
+            "8": 8,
+            "9": 32
+          },
+          "deg_valid_4_9": true,
+          "edges": 176,
+          "exact_I10": 20,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.2859,
+        "evals": 3311,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_deg9_I10_20_sa",
+        "shard_id": 3,
+        "steps": 276,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 0,
+        "best_verification": {
+          "deg_hist": {
+            "8": 8,
+            "9": 32
+          },
+          "deg_valid_4_9": true,
+          "edges": 176,
+          "exact_I10": 20,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.3442,
+        "evals": 2817,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_deg9_I10_20_sa",
+        "shard_id": 4,
+        "steps": 235,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 1,
+        "best_verification": {
+          "deg_hist": {
+            "8": 6,
+            "9": 34
+          },
+          "deg_valid_4_9": true,
+          "edges": 177,
+          "exact_I10": 20,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "c3d9aaddb28e3dbd1adb67ddd414992b00097dab829e6bf2bd7a0562196e8b2d",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.4017,
+        "evals": 2373,
+        "fresh_start": false,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "v25_deg9_I10_20_sa",
+        "shard_id": 5,
+        "steps": 216,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 0,
+        "best_verification": {
+          "deg_hist": {
+            "7": 3,
+            "8": 6,
+            "9": 31
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 11351,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 7,
+          "n": 40,
+          "ok": true,
+          "sha256": "7b154d5a9986fc2647346a3fac888d0176aa79ae741e483820c0b4320b1caffe",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.0518,
+        "evals": 33306,
+        "fresh_start": true,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "fresh_greedy_n40_deg9",
+        "shard_id": 6,
+        "steps": 5552,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 0,
+        "best_verification": {
+          "deg_hist": {
+            "7": 3,
+            "8": 6,
+            "9": 31
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 8437,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 7,
+          "n": 40,
+          "ok": true,
+          "sha256": "cbe700846ab0ca6f5cc910339b8b17ef9efac2644a4ea53327f0839ec0275877",
+          "triangles": 0
+        },
+        "elapsed_sec": 28.0491,
+        "evals": 34040,
+        "fresh_start": true,
+        "max_deg_cap": 9,
+        "n39_witnesses": [],
+        "n39_witnesses_count": 0,
+        "seed_label": "fresh_greedy_n40_deg9",
+        "shard_id": 7,
+        "steps": 4256,
+        "two_tri_swaps_accepted": 0,
+        "worker_host": "modal"
+      }
+    ],
+    "shannon_diagonal": [
+      {
+        "details": [
+          {
+            "U_size": 145,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_cosets": [
+              0,
+              1
+            ],
+            "maximal_box_cliques": 69,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 0.0126,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 126,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 271,
+            "found_368": false,
+            "free_cosets": [
+              0,
+              1
+            ],
+            "maximal_box_cliques": 48,
+            "pysat_crosscheck": null,
+            "removed_from_367": 96,
+            "target_in_hole": 97,
+            "wall_s": 0.0112,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0303,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 0,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 155,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 253,
+            "found_368": false,
+            "free_cosets": [
+              1,
+              2
+            ],
+            "maximal_box_cliques": 69,
+            "pysat_crosscheck": null,
+            "removed_from_367": 114,
+            "target_in_hole": 115,
+            "wall_s": 0.0146,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 103,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 274,
+            "found_368": false,
+            "free_cosets": [
+              1,
+              2
+            ],
+            "maximal_box_cliques": 16,
+            "pysat_crosscheck": null,
+            "removed_from_367": 93,
+            "target_in_hole": 94,
+            "wall_s": 0.0113,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.1805,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 1,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 119,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 273,
+            "found_368": false,
+            "free_cosets": [
+              2,
+              3
+            ],
+            "maximal_box_cliques": 50,
+            "pysat_crosscheck": null,
+            "removed_from_367": 94,
+            "target_in_hole": 95,
+            "wall_s": 0.0131,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 112,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 274,
+            "found_368": false,
+            "free_cosets": [
+              2,
+              3
+            ],
+            "maximal_box_cliques": 24,
+            "pysat_crosscheck": null,
+            "removed_from_367": 93,
+            "target_in_hole": 94,
+            "wall_s": 0.0118,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0318,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 2,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 148,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 255,
+            "found_368": false,
+            "free_cosets": [
+              3,
+              4
+            ],
+            "maximal_box_cliques": 58,
+            "pysat_crosscheck": null,
+            "removed_from_367": 112,
+            "target_in_hole": 113,
+            "wall_s": 0.0121,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 171,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 262,
+            "found_368": false,
+            "free_cosets": [
+              3,
+              4
+            ],
+            "maximal_box_cliques": 91,
+            "pysat_crosscheck": null,
+            "removed_from_367": 105,
+            "target_in_hole": 106,
+            "wall_s": 0.0139,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0315,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 3,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 141,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 262,
+            "found_368": false,
+            "free_cosets": [
+              4,
+              5
+            ],
+            "maximal_box_cliques": 70,
+            "pysat_crosscheck": null,
+            "removed_from_367": 105,
+            "target_in_hole": 106,
+            "wall_s": 0.0123,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 249,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 244,
+            "found_368": false,
+            "free_cosets": [
+              4,
+              5
+            ],
+            "maximal_box_cliques": 201,
+            "pysat_crosscheck": null,
+            "removed_from_367": 123,
+            "target_in_hole": 124,
+            "wall_s": 0.019,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.1019,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 4,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 124,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_cosets": [
+              5,
+              6
+            ],
+            "maximal_box_cliques": 42,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 0.0195,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 235,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 247,
+            "found_368": false,
+            "free_cosets": [
+              5,
+              6
+            ],
+            "maximal_box_cliques": 193,
+            "pysat_crosscheck": null,
+            "removed_from_367": 120,
+            "target_in_hole": 121,
+            "wall_s": 0.0319,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0586,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 5,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 129,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_cosets": [
+              6,
+              0
+            ],
+            "maximal_box_cliques": 42,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 0.0128,
+            "weights": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "U_size": 154,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_cosets": [
+              6,
+              0
+            ],
+            "maximal_box_cliques": 81,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 0.0136,
+            "weights": [
+              1,
+              2,
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0331,
+        "infeasible_count": 2,
+        "mode": "diagonal_2coset",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 6,
+        "slabs_tested": 2,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      }
+    ],
+    "shannon_gap3": [
+      {
+        "details": [
+          {
+            "U_size": 237,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              0,
+              3
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 169,
+            "pysat_crosscheck": {
+              "clauses": 31215,
+              "engine": "pysat_cadical195",
+              "sat": false,
+              "status": "UNSAT",
+              "vars": 2295,
+              "wall_s": 0.0618
+            },
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.1127
+          },
+          {
+            "U_size": 274,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_layers": [
+              0,
+              3
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 231,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 13.9521
+          },
+          {
+            "U_size": 238,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              0,
+              3
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 172,
+            "pysat_crosscheck": null,
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.0202
+          },
+          {
+            "U_size": 264,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_layers": [
+              0,
+              3
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 225,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 0.0211
+          },
+          {
+            "U_size": 239,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              0,
+              3
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 175,
+            "pysat_crosscheck": null,
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.017
+          }
+        ],
+        "elapsed_sec": 14.1297,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 1,
+        "shard_id": 0,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 247,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              1,
+              4
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 181,
+            "pysat_crosscheck": {
+              "clauses": 33926,
+              "engine": "pysat_cadical195",
+              "sat": false,
+              "status": "UNSAT",
+              "vars": 2445,
+              "wall_s": 0.1072
+            },
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.1687
+          },
+          {
+            "U_size": 261,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              1,
+              4
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 216,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 11.5703
+          },
+          {
+            "U_size": 247,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              1,
+              4
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 181,
+            "pysat_crosscheck": null,
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.0292
+          },
+          {
+            "U_size": 257,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 266,
+            "found_368": false,
+            "free_layers": [
+              1,
+              4
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 214,
+            "pysat_crosscheck": null,
+            "removed_from_367": 101,
+            "target_in_hole": 102,
+            "wall_s": 10.2067
+          },
+          {
+            "U_size": 238,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 261,
+            "found_368": false,
+            "free_layers": [
+              1,
+              4
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 174,
+            "pysat_crosscheck": null,
+            "removed_from_367": 106,
+            "target_in_hole": 107,
+            "wall_s": 0.019
+          }
+        ],
+        "elapsed_sec": 22.0024,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 1,
+        "shard_id": 1,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 259,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              2,
+              5
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 216,
+            "pysat_crosscheck": {
+              "clauses": 36820,
+              "engine": "pysat_cadical195",
+              "sat": false,
+              "status": "UNSAT",
+              "vars": 2498,
+              "wall_s": 2.463
+            },
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 16.6692
+          },
+          {
+            "U_size": 242,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 258,
+            "found_368": false,
+            "free_layers": [
+              2,
+              5
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 174,
+            "pysat_crosscheck": null,
+            "removed_from_367": 109,
+            "target_in_hole": 110,
+            "wall_s": 0.0182
+          },
+          {
+            "U_size": 259,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              2,
+              5
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 216,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 8.2962
+          },
+          {
+            "U_size": 253,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 257,
+            "found_368": false,
+            "free_layers": [
+              2,
+              5
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 183,
+            "pysat_crosscheck": null,
+            "removed_from_367": 110,
+            "target_in_hole": 111,
+            "wall_s": 0.0192
+          },
+          {
+            "U_size": 265,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_layers": [
+              2,
+              5
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 222,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 0.0746
+          }
+        ],
+        "elapsed_sec": 25.0839,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 1,
+        "shard_id": 2,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 256,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              3,
+              6
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 220,
+            "pysat_crosscheck": {
+              "clauses": 36217,
+              "engine": "pysat_cadical195",
+              "sat": false,
+              "status": "UNSAT",
+              "vars": 2489,
+              "wall_s": 0.7117
+            },
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 0.7722
+          },
+          {
+            "U_size": 264,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              3,
+              6
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 223,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 14.3248
+          },
+          {
+            "U_size": 267,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              3,
+              6
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 228,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 14.0924
+          },
+          {
+            "U_size": 255,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              3,
+              6
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 218,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 0.0266
+          },
+          {
+            "U_size": 265,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              3,
+              6
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 225,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 14.9701
+          }
+        ],
+        "elapsed_sec": 44.1932,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 1,
+        "shard_id": 3,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 254,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 257,
+            "found_368": false,
+            "free_layers": [
+              4,
+              0
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 186,
+            "pysat_crosscheck": {
+              "clauses": 35530,
+              "engine": "pysat_cadical195",
+              "sat": false,
+              "status": "UNSAT",
+              "vars": 2434,
+              "wall_s": 0.1009
+            },
+            "removed_from_367": 110,
+            "target_in_hole": 111,
+            "wall_s": 0.1533
+          },
+          {
+            "U_size": 275,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 262,
+            "found_368": false,
+            "free_layers": [
+              4,
+              0
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 230,
+            "pysat_crosscheck": null,
+            "removed_from_367": 105,
+            "target_in_hole": 106,
+            "wall_s": 10.5823
+          },
+          {
+            "U_size": 255,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 257,
+            "found_368": false,
+            "free_layers": [
+              4,
+              0
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 189,
+            "pysat_crosscheck": null,
+            "removed_from_367": 110,
+            "target_in_hole": 111,
+            "wall_s": 0.0331
+          },
+          {
+            "U_size": 270,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 263,
+            "found_368": false,
+            "free_layers": [
+              4,
+              0
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 226,
+            "pysat_crosscheck": null,
+            "removed_from_367": 104,
+            "target_in_hole": 105,
+            "wall_s": 9.4979
+          },
+          {
+            "U_size": 247,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 258,
+            "found_368": false,
+            "free_layers": [
+              4,
+              0
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 184,
+            "pysat_crosscheck": null,
+            "removed_from_367": 109,
+            "target_in_hole": 110,
+            "wall_s": 0.1899
+          }
+        ],
+        "elapsed_sec": 20.4634,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 1,
+        "shard_id": 4,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 264,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              5,
+              1
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 221,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 14.4132
+          },
+          {
+            "U_size": 228,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 262,
+            "found_368": false,
+            "free_layers": [
+              5,
+              1
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 160,
+            "pysat_crosscheck": null,
+            "removed_from_367": 105,
+            "target_in_hole": 106,
+            "wall_s": 0.0275
+          },
+          {
+            "U_size": 264,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 265,
+            "found_368": false,
+            "free_layers": [
+              5,
+              1
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 221,
+            "pysat_crosscheck": null,
+            "removed_from_367": 102,
+            "target_in_hole": 103,
+            "wall_s": 9.1418
+          },
+          {
+            "U_size": 237,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 261,
+            "found_368": false,
+            "free_layers": [
+              5,
+              1
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 167,
+            "pysat_crosscheck": null,
+            "removed_from_367": 106,
+            "target_in_hole": 107,
+            "wall_s": 0.0192
+          },
+          {
+            "U_size": 269,
+            "axis": 4,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              5,
+              1
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 225,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 0.0225
+          }
+        ],
+        "elapsed_sec": 23.6315,
+        "infeasible_count": 5,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 5,
+        "slabs_tested": 5,
+        "timeout_count": 0,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 253,
+            "axis": 0,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              6,
+              2
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 216,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 0.0311
+          },
+          {
+            "U_size": 234,
+            "axis": 1,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              6,
+              2
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 166,
+            "pysat_crosscheck": null,
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.0234
+          },
+          {
+            "U_size": 264,
+            "axis": 2,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              6,
+              2
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 224,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 19.1872
+          },
+          {
+            "U_size": 236,
+            "axis": 3,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 260,
+            "found_368": false,
+            "free_layers": [
+              6,
+              2
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 167,
+            "pysat_crosscheck": null,
+            "removed_from_367": 107,
+            "target_in_hole": 108,
+            "wall_s": 0.0309
+          },
+          {
+            "U_size": 263,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 264,
+            "found_368": false,
+            "free_layers": [
+              6,
+              2
+            ],
+            "layer_gap_mod7": 3,
+            "maximal_box_cliques": 222,
+            "pysat_crosscheck": null,
+            "removed_from_367": 103,
+            "target_in_hole": 104,
+            "wall_s": 20.0297
+          }
+        ],
+        "elapsed_sec": 39.3095,
+        "infeasible_count": 4,
+        "mode": "nonadj_gap3",
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 6,
+        "slabs_tested": 5,
+        "timeout_count": 1,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      }
+    ]
+  },
+  "shannon_368_status": "DOGRULANMADI",
+  "started_utc": "2026-12-13T18:08:07Z",
+  "status": "OK_MODAL_LIVE",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "workload_0_modal_v6_unittest": {
+    "elapsed_sec": 0.8843,
+    "errors": 0,
+    "failures": 0,
+    "modal_wall_sec": 6.1456,
+    "ortools_version": "9.15.6755",
+    "pysat_version": "1.9.dev27",
+    "skipped": 0,
+    "tests_run": 6,
+    "unittest_output": "test_01_coords_modular_residue_and_shannon_verifier (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_01_coords_modular_residue_and_shannon_verifier) ... ok\ntest_02_gap3_35_and_diagonal_14_shard_geometry (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_02_gap3_35_and_diagonal_14_shard_geometry) ... ok\ntest_03_ramsey_verifier_c5_and_triangle (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_03_ramsey_verifier_c5_and_triangle) ... ok\ntest_04_sa_2tri_swap_preserves_triangle_free_and_deg_cap (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_04_sa_2tri_swap_preserves_triangle_free_and_deg_cap) ... ok\ntest_05_kural3_zero_currency_symbol_in_source (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_05_kural3_zero_currency_symbol_in_source) ... ok\ntest_06_cpsat_and_pysat_crosscheck_if_installed (test_strat_f04365f0eb_modal_shannon_ramsey_v6_veira.TestStratF04365F0EBModalV6Veira.test_06_cpsat_and_pysat_crosscheck_if_installed) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.821s\n\nOK\n",
+    "v6_module_sha256": "ed4f0887f753d812339e0395912ef48a7f5547bcdb864ffad567732e85611fa0",
+    "v6_test_sha256": "4996972955a29ffe2edc3993b91fed6ab44b4c7b7a9ef67433bcc7e69fb79f23",
+    "was_successful": true,
+    "worker_host": "modal"
+  },
+  "workload_1a_shannon_v26_gap3_35_summary": {
+    "cumulative_2layer_axis_closure": "105/105 (35 gap=1 + 35 gap=2 + 35 gap=3)",
+    "infeasible_count": 34,
+    "modal_wall_sec": 48.6775,
+    "pysat_unsat_confirmed": 5,
+    "seed_v26_sha256": "2b09ec9de5cde219284e322247ca45ae8843fd32a0854f792a44e4fe86fe4a0b",
+    "shards": 7,
+    "slabs_tested": 35,
+    "timeout_count": 1,
+    "witnesses_368_found": 0,
+    "worker_sec_sum": 188.8136
+  },
+  "workload_1b_shannon_v26_diagonal_14_summary": {
+    "infeasible_count": 14,
+    "modal_wall_sec": 0.6014,
+    "seed_v26_sha256": "2b09ec9de5cde219284e322247ca45ae8843fd32a0854f792a44e4fe86fe4a0b",
+    "shards": 7,
+    "slabs_tested": 14,
+    "timeout_count": 0,
+    "witnesses_368_found": 0,
+    "worker_sec_sum": 0.4677
+  },
+  "workload_2a_ramsey_unres17_to_deg9_cpsat_summary": {
+    "feasible_triples": 3,
+    "improved_deg9_graphs": [],
+    "improved_deg9_lt20_count": 0,
+    "min_exact_I10_deg_le_9": 20,
+    "modal_wall_sec": 47.5789,
+    "optimal_triples": 21,
+    "seed_unres17_sha256": "85b3a983685bdff8e9b6f08d032168a09feacda834ce7c073e6a940559038a21",
+    "shards": 8,
+    "triples_tested": 24,
+    "worker_sec_sum": 268.6468
+  },
+  "workload_2b_ramsey_sa_2tri_summary": {
+    "best_deg9_I10": 20,
+    "improved_deg9_graphs": [],
+    "improved_deg9_lt20_count": 0,
+    "modal_wall_sec": 42.0848,
+    "n39_witnesses_found": 0,
+    "shards": 8,
+    "total_2tri_swaps_accepted": 1,
+    "total_accepted": 5,
+    "total_evals": 89023,
+    "total_steps": 11528,
+    "worker_sec_sum": 225.7938
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "account": "veira8897",
+  "alp_bulut_client_metrics": {
+    "client_cpu_percent": 1.22,
+    "client_cpu_sec": 0.3251,
+    "total_wall_sec": 26.6791
+  },
+  "app_name": "alplab-strat-f04365f0eb-shannon-ramsey-v6-veira",
+  "completed_utc": "2026-12-13T18:13:29Z",
+  "currency": "USD",
+  "modal_run_id": "ap-TM9AQPQzXZIQy6wZgKosQa",
+  "net_billed_usd": 0.0,
+  "package_code": "STRAT-F04365F0EB",
+  "result": {
+    "details": [
+      {
+        "U_size": 263,
+        "axis": 4,
+        "cpsat_status": "INFEASIBLE",
+        "fixed_size": 264,
+        "found_368": false,
+        "free_layers": [
+          6,
+          2
+        ],
+        "layer_gap_mod7": 3,
+        "maximal_box_cliques": 222,
+        "pysat_crosscheck": {
+          "clauses": 37981,
+          "engine": "pysat_cadical195",
+          "sat": false,
+          "status": "UNSAT",
+          "vars": 2561,
+          "wall_s": 3.6
+        },
+        "removed_from_367": 103,
+        "target_in_hole": 104,
+        "wall_s": 19.7149
+      }
+    ],
+    "elapsed_sec": 19.722,
+    "infeasible_count": 1,
+    "mode": "nonadj_gap3",
+    "pysat_unsat_confirmed": 1,
+    "shard_id": 99,
+    "slabs_tested": 1,
+    "timeout_count": 0,
+    "witnesses_368": [],
+    "witnesses_368_found": 0,
+    "worker_host": "modal"
+  }
+}
