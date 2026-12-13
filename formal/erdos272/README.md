@@ -200,3 +200,15 @@ modules exited with code `0` and empty `stderr` (`L1` 23.876s, `L2` 27.557s, `L3
 The Lean proofs were written by AI systems (Gemini models) under the author's direction and checked
 by compiling them; the author, Alp Albayrak, is responsible for the content. No human has refereed
 the proofs line by line; the Lean kernel has.
+
+
+## Layers L9 and L10 (`c = 5` Phase Transition Completion)
+
+`Erdos272L9FiveAvoidersSharpnessAllNGe25.lean`: explicit `N = 25, z = 13, C = {5, 7, 11, 17, 19}` (`c = 5`) witness of cardinality `298 = C(25, 2) - 2` (`|X| = 19, |Y| = 251, |Z| = 28`) and inductive step-extension proving exact sharpness `M_5(N) = N.choose 2 - 2` for all `N >= 25` (`526 > 524` at `N = 33`).
+
+`Erdos272L10FiveAvoidersSharpnessAll17LeNLe24.lean`: sharp intermediate-window upper bound `G.card <= N.choose 2 - 3` for all `N <= 24` with `c >= 5` (via `2 <= L, R <= 23` Euler totient envelope, `d <= 5` wide-step lock, `T1345 = {1, 3, 4, 5}` disjoint window packing, and crooked private-pair obstructions), closing `M_5(N) = N.choose 2 - 3` across `17 <= N <= 24` (`133, 150, 168, 187, 207, 228, 250, 273`) and completing the full `N >= 13` five-avoiders phase diagram alongside standalone Pure-Init Lean 4.36.0 `--trust=0` module `formal/Erdos272L4ToL10DeficitHierarchySoundness.lean`.
+
+```
+27210139dbe15d9fd45882afd9e31be004dc04db64d3e6b0d0dbaf8107bfcf8c  Erdos272L9FiveAvoidersSharpnessAllNGe25.lean
+c34526add5a73b8c7fe99da5b9c10c849903db42da04428dc9001ddcf1f91a02  Erdos272L10FiveAvoidersSharpnessAll17LeNLe24.lean
+```
