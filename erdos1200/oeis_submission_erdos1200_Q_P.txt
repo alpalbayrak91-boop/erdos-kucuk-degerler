@@ -1,0 +1,74 @@
+========================================================================
+OEIS NEW SEQUENCE SUBMISSION PACKAGE — ERDOS PROBLEM #1200
+Prepared: 2026-12-12 | Author: Alp Albayrak (ORCID 0009-0008-9737-4477)
+Live oeis.org verification: 2026-12-12 (HTTP 200, 0 matches across 19 queries)
+Status: READY FOR CARBON + NEON INDEPENDENT DOUBLE-REFEREE SIGN-OFF
+========================================================================
+
+--- CANDIDATE 1: Q(n) (Denominator of minimal reciprocal prime cover sum mu(n)) ---
+
+NAME:
+Denominator of the minimum value of Sum_{p in P} 1/p over all sets P of primes <= n for which there exist residue classes a_p (mod p) covering {1, 2, ..., n}.
+
+DATA (offset 11,1; n = 11..45, 35 terms; full b-file in b_Q_erdos1200.txt):
+2310, 2310, 4290, 30030, 30030, 30030, 72930, 46410, 1939938, 1939938, 1939938, 881790, 44618574, 44618574, 44618574, 20281170, 20281170, 17160990, 1293938646, 1293938646, 2359535178, 2359535178
+(Full 35 terms n=11..45 in b_Q_erdos1200.txt: 2310, 2310, 4290, 30030, 30030, 30030, 72930, 46410, 1939938, 1939938, 1939938, 881790, 44618574, 44618574, 44618574, 20281170, 20281170, 17160990, 1293938646, 1293938646, 2359535178, 2359535178, 2359535178, 40112098026, 40112098026, 40112098026, 78113032998, 62359143990, 62359143990, 1484147626962, 3202634352918, 2645654465454, 6541380665835015, 6541380665835015, 373793180904858)
+
+OFFSET:
+11,1
+
+COMMENTS:
+Equivalently, a(n) is the product of the primes in the unique set P*(n) subseteq {p prime : p <= n} minimizing Sum_{p in P} 1/p among all prime covering systems of {1, 2, ..., n}.
+Uniqueness of P*(n) follows from p-adic valuation: distinct finite sets of primes have distinct reciprocal sums, and the reduced fraction mu(n) = P(n)/Q(n) always satisfies Q(n) = Prod_{p in P*(n)} p and gcd(P(n), Q(n)) = 1.
+For n in {1, 2, 4, 6, 10}, no prime cover of {1, ..., n} with primes <= n exists because n > j(p_{pi(n)}#) - 1, where j(p_k#) = A048670(k) is the Jacobsthal function of the k-th primorial. For all n >= 11, a cover exists, so offset = 11 is canonical. (Isolated smaller finite values: Q(3)=6, Q(5)=30, Q(7)=Q(8)=Q(9)=210.)
+Related to Erdos Problem #1200, which asks whether limsup_{n -> infinity} P(n)/Q(n) < infinity.
+Notably, a(n) is even for all 11 <= n <= 42, and first becomes odd at n = 43, 44, where P*(43) = P*(44) = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43} omits p = 2, giving a(43) = a(44) = A070826(14) = 6541380665835015 and mu(43) = mu(44) = 7459593754902673/6541380665835015 = 1.140369922... Exhaustive search confirms j(43#/2) - 1 = 44 < 45, forcing p = 2 back into P*(45) while omitting both 5 and 7.
+
+LINKS:
+Thomas Bloom, Erdos Problem #1200, https://www.erdosproblems.com/1200
+Erdos Problem a Day, Working report on Erdos #1200 (exact values n <= 40), https://erdosproblemaday.com/report/1200
+W. Banks, K. Ford, and T. Tao, Large prime gaps and probabilistic models, Invent. Math. 233 (2023), 1471-1518, https://doi.org/10.1007/s00222-023-01199-0
+
+EXAMPLE:
+For n = 11, P*(11) = {2, 3, 5, 7, 11} with residue classes (1 mod 2, 1 mod 3, 1 mod 5, 2 mod 7, 8 mod 11) covers {1..11} with minimal reciprocal sum 1/2 + 1/3 + 1/5 + 1/7 + 1/11 = 2927/2310, so a(11) = 2310.
+For n = 13, P*(13) = {2, 3, 5, 11, 13} drops p = 7 in favor of p = 13, giving 5153/4290 < 2927/2310, so a(13) = 4290.
+For n = 43, P*(43) = {3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43} drops p = 2 for the first time, so a(43) = 6541380665835015.
+
+CROSSREFS:
+Cf. A048670 (Jacobsthal function of primorials), A002110 (primorials), A070826 (odd primorials), A203008, and the companion numerator sequence P(n).
+
+KEYWORDS:
+nonn,frac,hard,more
+
+AUTHOR:
+Alp Albayrak, Dec 12 2026
+
+--- CANDIDATE 2: P(n) (Numerator of minimal reciprocal prime cover sum mu(n)) ---
+
+NAME:
+Numerator of the minimum value of Sum_{p in P} 1/p over all sets P of primes <= n for which there exist residue classes a_p (mod p) covering {1, 2, ..., n}.
+
+DATA (offset 11,1; n = 11..45, 35 terms; full b-file in b_P_erdos1200.txt):
+2927, 2927, 5153, 40361, 40361, 40361, 91891, 60887, 2435549, 2435549, 2435549, 1203263, 57957565, 57957565, 57957565, 28556839, 28556839, 24403493, 1725387959, 1725387959, 3083613541, 3083613541
+(Full 35 terms n=11..45 in b_P_erdos1200.txt: 2927, 2927, 5153, 40361, 40361, 40361, 91891, 60887, 2435549, 2435549, 2435549, 1203263, 57957565, 57957565, 57957565, 28556839, 28556839, 24403493, 1725387959, 1725387959, 3083613541, 3083613541, 3083613541, 54780965375, 54780965375, 54780965375, 104678672837, 86744262653, 86744262653, 2067007816901, 4369938619315, 3634165811063, 7459593754902673, 7459593754902673, 485001428708059)
+
+OFFSET:
+11,1
+
+COMMENTS:
+Companion numerator sequence to Q(n) for Erdos Problem #1200.
+For n in {1, 2, 4, 6, 10}, no cover exists (see A048670). Isolated smaller values: P(3)=5, P(5)=31, P(7)=P(8)=P(9)=247.
+At n = 43, 44, P(43) = P(44) = A203008(13) = 7459593754902673 because P*(43) = P*(44) consists of all 13 odd primes <= 43.
+
+LINKS:
+Thomas Bloom, Erdos Problem #1200, https://www.erdosproblems.com/1200
+Erdos Problem a Day, Working report on Erdos #1200 (exact values n <= 40), https://erdosproblemaday.com/report/1200
+
+CROSSREFS:
+Cf. A048670, A070826, A203008, and the companion denominator sequence Q(n).
+
+KEYWORDS:
+nonn,frac,hard,more
+
+AUTHOR:
+Alp Albayrak, Dec 12 2026
