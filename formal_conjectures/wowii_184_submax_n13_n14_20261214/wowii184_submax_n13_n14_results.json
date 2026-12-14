@@ -1,0 +1,761 @@
+{
+  "task_id": "K4-WOWII184-SUBMAX-N13-N14-CLOSURE-20261214",
+  "closes_handoffs": [
+    "K4-WOWII184-GC6-ULTRA-20261218",
+    "K4-WOWII184-DNM3-20261219"
+  ],
+  "parent_episodes": [
+    "V15-TUR-20261214051939-9A3702",
+    "V15-TUR-20261214094838-4D7A91",
+    "V15-TUR-20261214220834-E7BCC1"
+  ],
+  "theorem_result": "n_min(WrittenOnTheWallII.GraphConjecture184) = 15 unconditionally across all 29,054,023,593,295,627 connected simple graphs on 2 <= n <= 14",
+  "grand_totals": {
+    "raw_chunk_runs": 58,
+    "total_Z_cfg": 13579527,
+    "total_surv_Z": 670325,
+    "total_bnb_nodes": 167273515,
+    "total_hits": 0,
+    "total_cpu_sec": 632.462
+  },
+  "k1_gc6_slices": [
+    {
+      "n": 13,
+      "k_out": 1,
+      "d1": 4,
+      "d2": 7,
+      "max_ls": 7,
+      "num_chunks": 1,
+      "X_tot": 16660,
+      "Z_cfg": 58008,
+      "surv_Z": 21292,
+      "nodes": 3026734,
+      "hits": 0,
+      "sec": 5.109,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 16660,
+          "Z_cfg": 58008,
+          "surv_Z": 21292,
+          "nodes": 3026734,
+          "hits": 0,
+          "sec": 5.109
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "k_out": 1,
+      "d1": 5,
+      "d2": 6,
+      "max_ls": 7,
+      "num_chunks": 1,
+      "X_tot": 90141,
+      "Z_cfg": 49182,
+      "surv_Z": 20226,
+      "nodes": 2798686,
+      "hits": 0,
+      "sec": 5.435,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 90141,
+          "Z_cfg": 49182,
+          "surv_Z": 20226,
+          "nodes": 2798686,
+          "hits": 0,
+          "sec": 5.435
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "k_out": 1,
+      "d1": 6,
+      "d2": 5,
+      "max_ls": 7,
+      "num_chunks": 1,
+      "X_tot": 130921,
+      "Z_cfg": 6318,
+      "surv_Z": 3086,
+      "nodes": 271100,
+      "hits": 0,
+      "sec": 0.873,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 130921,
+          "Z_cfg": 6318,
+          "surv_Z": 3086,
+          "nodes": 271100,
+          "hits": 0,
+          "sec": 0.873
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "k_out": 1,
+      "d1": 7,
+      "d2": 4,
+      "max_ls": 7,
+      "num_chunks": 1,
+      "X_tot": 41192,
+      "Z_cfg": 105,
+      "surv_Z": 70,
+      "nodes": 4048,
+      "hits": 0,
+      "sec": 0.095,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 41192,
+          "Z_cfg": 105,
+          "surv_Z": 70,
+          "nodes": 4048,
+          "hits": 0,
+          "sec": 0.095
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k_out": 1,
+      "d1": 4,
+      "d2": 8,
+      "max_ls": 8,
+      "num_chunks": 8,
+      "X_tot": 50058,
+      "Z_cfg": 438669,
+      "surv_Z": 138195,
+      "nodes": 36030090,
+      "hits": 0,
+      "sec": 90.947,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54499,
+          "surv_Z": 17107,
+          "nodes": 4711883,
+          "hits": 0,
+          "sec": 28.235
+        },
+        {
+          "chunk_idx": 1,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 55340,
+          "surv_Z": 17258,
+          "nodes": 4415343,
+          "hits": 0,
+          "sec": 9.246
+        },
+        {
+          "chunk_idx": 2,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54786,
+          "surv_Z": 17298,
+          "nodes": 4712478,
+          "hits": 0,
+          "sec": 9.365
+        },
+        {
+          "chunk_idx": 3,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54582,
+          "surv_Z": 17530,
+          "nodes": 4334604,
+          "hits": 0,
+          "sec": 9.438
+        },
+        {
+          "chunk_idx": 4,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54828,
+          "surv_Z": 17142,
+          "nodes": 4637081,
+          "hits": 0,
+          "sec": 9.337
+        },
+        {
+          "chunk_idx": 5,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 55162,
+          "surv_Z": 17212,
+          "nodes": 4103487,
+          "hits": 0,
+          "sec": 6.908
+        },
+        {
+          "chunk_idx": 6,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54624,
+          "surv_Z": 17309,
+          "nodes": 4987080,
+          "hits": 0,
+          "sec": 9.328
+        },
+        {
+          "chunk_idx": 7,
+          "num_chunks": 8,
+          "X_tot": 50058,
+          "Z_cfg": 54848,
+          "surv_Z": 17339,
+          "nodes": 4128134,
+          "hits": 0,
+          "sec": 9.09
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k_out": 1,
+      "d1": 5,
+      "d2": 7,
+      "max_ls": 8,
+      "num_chunks": 32,
+      "X_tot": 530168,
+      "Z_cfg": 968461,
+      "surv_Z": 332630,
+      "nodes": 102509833,
+      "hits": 0,
+      "sec": 433.072,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29824,
+          "surv_Z": 10342,
+          "nodes": 3164811,
+          "hits": 0,
+          "sec": 12.112
+        },
+        {
+          "chunk_idx": 1,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30137,
+          "surv_Z": 10188,
+          "nodes": 3408824,
+          "hits": 0,
+          "sec": 11.729
+        },
+        {
+          "chunk_idx": 2,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31127,
+          "surv_Z": 10479,
+          "nodes": 3609110,
+          "hits": 0,
+          "sec": 14.758
+        },
+        {
+          "chunk_idx": 3,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30745,
+          "surv_Z": 10619,
+          "nodes": 3572513,
+          "hits": 0,
+          "sec": 15.575
+        },
+        {
+          "chunk_idx": 4,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30611,
+          "surv_Z": 10704,
+          "nodes": 3185337,
+          "hits": 0,
+          "sec": 13.055
+        },
+        {
+          "chunk_idx": 5,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30826,
+          "surv_Z": 10491,
+          "nodes": 3255194,
+          "hits": 0,
+          "sec": 12.081
+        },
+        {
+          "chunk_idx": 6,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31498,
+          "surv_Z": 10779,
+          "nodes": 2974957,
+          "hits": 0,
+          "sec": 11.488
+        },
+        {
+          "chunk_idx": 7,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31331,
+          "surv_Z": 10768,
+          "nodes": 2792110,
+          "hits": 0,
+          "sec": 11.102
+        },
+        {
+          "chunk_idx": 8,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31628,
+          "surv_Z": 10622,
+          "nodes": 3348620,
+          "hits": 0,
+          "sec": 18.379
+        },
+        {
+          "chunk_idx": 9,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30868,
+          "surv_Z": 10604,
+          "nodes": 3008992,
+          "hits": 0,
+          "sec": 14.32
+        },
+        {
+          "chunk_idx": 10,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31130,
+          "surv_Z": 10801,
+          "nodes": 3100194,
+          "hits": 0,
+          "sec": 14.852
+        },
+        {
+          "chunk_idx": 11,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30842,
+          "surv_Z": 10645,
+          "nodes": 2946437,
+          "hits": 0,
+          "sec": 13.977
+        },
+        {
+          "chunk_idx": 12,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 31338,
+          "surv_Z": 10681,
+          "nodes": 2841226,
+          "hits": 0,
+          "sec": 13.678
+        },
+        {
+          "chunk_idx": 13,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30695,
+          "surv_Z": 10432,
+          "nodes": 2973978,
+          "hits": 0,
+          "sec": 12.974
+        },
+        {
+          "chunk_idx": 14,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30739,
+          "surv_Z": 10365,
+          "nodes": 2791181,
+          "hits": 0,
+          "sec": 14.038
+        },
+        {
+          "chunk_idx": 15,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30566,
+          "surv_Z": 10621,
+          "nodes": 3265002,
+          "hits": 0,
+          "sec": 15.645
+        },
+        {
+          "chunk_idx": 16,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30525,
+          "surv_Z": 10682,
+          "nodes": 3117343,
+          "hits": 0,
+          "sec": 15.676
+        },
+        {
+          "chunk_idx": 17,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29887,
+          "surv_Z": 10215,
+          "nodes": 3081592,
+          "hits": 0,
+          "sec": 14.041
+        },
+        {
+          "chunk_idx": 18,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29418,
+          "surv_Z": 9940,
+          "nodes": 2962408,
+          "hits": 0,
+          "sec": 12.069
+        },
+        {
+          "chunk_idx": 19,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30299,
+          "surv_Z": 10503,
+          "nodes": 3562444,
+          "hits": 0,
+          "sec": 17.068
+        },
+        {
+          "chunk_idx": 20,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30822,
+          "surv_Z": 10438,
+          "nodes": 3435375,
+          "hits": 0,
+          "sec": 12.506
+        },
+        {
+          "chunk_idx": 21,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29893,
+          "surv_Z": 10160,
+          "nodes": 3290910,
+          "hits": 0,
+          "sec": 12.785
+        },
+        {
+          "chunk_idx": 22,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29109,
+          "surv_Z": 10007,
+          "nodes": 3099752,
+          "hits": 0,
+          "sec": 12.687
+        },
+        {
+          "chunk_idx": 23,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29575,
+          "surv_Z": 10535,
+          "nodes": 3195946,
+          "hits": 0,
+          "sec": 12.621
+        },
+        {
+          "chunk_idx": 24,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29308,
+          "surv_Z": 10358,
+          "nodes": 3360537,
+          "hits": 0,
+          "sec": 11.99
+        },
+        {
+          "chunk_idx": 25,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29015,
+          "surv_Z": 9906,
+          "nodes": 3157380,
+          "hits": 0,
+          "sec": 14.711
+        },
+        {
+          "chunk_idx": 26,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29163,
+          "surv_Z": 10163,
+          "nodes": 3485425,
+          "hits": 0,
+          "sec": 14.54
+        },
+        {
+          "chunk_idx": 27,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29317,
+          "surv_Z": 9988,
+          "nodes": 3317318,
+          "hits": 0,
+          "sec": 13.075
+        },
+        {
+          "chunk_idx": 28,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29376,
+          "surv_Z": 10092,
+          "nodes": 3388730,
+          "hits": 0,
+          "sec": 12.842
+        },
+        {
+          "chunk_idx": 29,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29265,
+          "surv_Z": 9973,
+          "nodes": 3361311,
+          "hits": 0,
+          "sec": 12.705
+        },
+        {
+          "chunk_idx": 30,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 29483,
+          "surv_Z": 10188,
+          "nodes": 3250803,
+          "hits": 0,
+          "sec": 12.217
+        },
+        {
+          "chunk_idx": 31,
+          "num_chunks": 32,
+          "X_tot": 530168,
+          "Z_cfg": 30101,
+          "surv_Z": 10341,
+          "nodes": 3204073,
+          "hits": 0,
+          "sec": 11.776
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k_out": 1,
+      "d1": 6,
+      "d2": 6,
+      "max_ls": 8,
+      "num_chunks": 8,
+      "X_tot": 1676596,
+      "Z_cfg": 361508,
+      "surv_Z": 138049,
+      "nodes": 21107718,
+      "hits": 0,
+      "sec": 79.529,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 45693,
+          "surv_Z": 17414,
+          "nodes": 2716266,
+          "hits": 0,
+          "sec": 10.436
+        },
+        {
+          "chunk_idx": 1,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 44499,
+          "surv_Z": 16856,
+          "nodes": 2595014,
+          "hits": 0,
+          "sec": 8.54
+        },
+        {
+          "chunk_idx": 2,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 45392,
+          "surv_Z": 17213,
+          "nodes": 2597203,
+          "hits": 0,
+          "sec": 8.56
+        },
+        {
+          "chunk_idx": 3,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 45830,
+          "surv_Z": 17578,
+          "nodes": 2806648,
+          "hits": 0,
+          "sec": 9.377
+        },
+        {
+          "chunk_idx": 4,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 45387,
+          "surv_Z": 17405,
+          "nodes": 2573818,
+          "hits": 0,
+          "sec": 9.944
+        },
+        {
+          "chunk_idx": 5,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 44663,
+          "surv_Z": 17249,
+          "nodes": 2659365,
+          "hits": 0,
+          "sec": 10.837
+        },
+        {
+          "chunk_idx": 6,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 44515,
+          "surv_Z": 16941,
+          "nodes": 2513262,
+          "hits": 0,
+          "sec": 10.913
+        },
+        {
+          "chunk_idx": 7,
+          "num_chunks": 8,
+          "X_tot": 1676596,
+          "Z_cfg": 45529,
+          "surv_Z": 17393,
+          "nodes": 2646142,
+          "hits": 0,
+          "sec": 10.922
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k_out": 1,
+      "d1": 7,
+      "d2": 5,
+      "max_ls": 8,
+      "num_chunks": 1,
+      "X_tot": 1306962,
+      "Z_cfg": 21364,
+      "surv_Z": 10146,
+      "nodes": 1208136,
+      "hits": 0,
+      "sec": 4.019,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 1306962,
+          "Z_cfg": 21364,
+          "surv_Z": 10146,
+          "nodes": 1208136,
+          "hits": 0,
+          "sec": 4.019
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "k_out": 1,
+      "d1": 8,
+      "d2": 4,
+      "max_ls": 8,
+      "num_chunks": 1,
+      "X_tot": 209128,
+      "Z_cfg": 180,
+      "surv_Z": 120,
+      "nodes": 13501,
+      "hits": 0,
+      "sec": 0.196,
+      "chunks": [
+        {
+          "chunk_idx": 0,
+          "num_chunks": 1,
+          "X_tot": 209128,
+          "Z_cfg": 180,
+          "surv_Z": 120,
+          "nodes": 13501,
+          "hits": 0,
+          "sec": 0.196
+        }
+      ]
+    }
+  ],
+  "kout_ge2_slices": [
+    {
+      "n": 13,
+      "k_out": 2,
+      "d1_lo": 2,
+      "d1_hi": 9,
+      "max_ls": 11,
+      "X_tot": 27546,
+      "Z_cfg": 13506,
+      "surv_Z": 1087,
+      "nodes": 32225,
+      "hits": 0,
+      "sec": 0.196
+    },
+    {
+      "n": 13,
+      "k_out": 3,
+      "d1_lo": 2,
+      "d1_hi": 8,
+      "max_ls": 11,
+      "X_tot": 3451,
+      "Z_cfg": 648361,
+      "surv_Z": 12,
+      "nodes": 126,
+      "hits": 0,
+      "sec": 0.633
+    },
+    {
+      "n": 14,
+      "k_out": 2,
+      "d1_lo": 2,
+      "d1_hi": 10,
+      "max_ls": 12,
+      "X_tot": 282366,
+      "Z_cfg": 80501,
+      "surv_Z": 5168,
+      "nodes": 264350,
+      "hits": 0,
+      "sec": 1.74
+    },
+    {
+      "n": 14,
+      "k_out": 3,
+      "d1_lo": 2,
+      "d1_hi": 9,
+      "max_ls": 12,
+      "X_tot": 27546,
+      "Z_cfg": 10933364,
+      "surv_Z": 244,
+      "nodes": 6968,
+      "hits": 0,
+      "sec": 10.618
+    }
+  ]
+}
