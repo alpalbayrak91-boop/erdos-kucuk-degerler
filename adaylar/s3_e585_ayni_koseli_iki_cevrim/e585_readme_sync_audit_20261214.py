@@ -2,8 +2,9 @@
 """
 Erdos 585 (IS-E585-README-SYNC) Cross-Surface Audit & Unittest Suite
 Verifies strict graph6 decoding, (n, m) integrity, monotonicity a(n+1) >= a(n) + 3
-(backed by Lean 4 theorem deg3_extension_preserves_no4reg), absence of stale
-BEKLIYOR tags in README_kisa.md, and 100% agreement across:
+(backed by Lean 4 theorem deg3_extension_preserves_no4reg), vertex-deletion bound
+a(n+1) - min_deg(G_{n+1}) <= a(n) (backed by Erdos585TwoCycleBridge.deleteAnyVertex_preserves_erdos585),
+absence of stale BEKLIYOR tags in README_kisa.md, and 100% agreement across:
   - tanik_tablosu.txt
   - rekorlar.json
   - README_kisa.md
@@ -11,7 +12,6 @@ BEKLIYOR tags in README_kisa.md, and 100% agreement across:
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import re
@@ -185,12 +185,29 @@ class TestErdos585ReadmeSync(unittest.TestCase):
         self.assertEqual(len(rows_43), 2, "Expected 2 witnesses at n=43, m=177")
         self.assertNotEqual(rows_43[0], rows_43[1])
 
+    def test_07_vertex_deletion_invariant(self) -> None:
+        """Every witness G_{n+1} satisfies m(G_{n+1}) - min_deg(G_{n+1}) <= a(n)."""
+        for n_next, m_next, g6 in self.rows:
+            if n_next <= 12:
+                continue
+            dn, edges = decode_graph6_strict(g6)
+            deg = [0] * dn
+            for u, v in edges:
+                deg[u] += 1
+                deg[v] += 1
+            md = min(deg)
+            self.assertLessEqual(
+                m_next - md,
+                self.best[n_next - 1],
+                f"Vertex-deletion gap at n={n_next}->{n_next-1}: {m_next}-{md}={m_next-md} > {self.best[n_next-1]}",
+            )
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--build-json":
         base = Path(os.environ.get("E585_SYNC_DIR", Path(__file__).resolve().parent))
         _, rows = parse_tanik_tablosu(base / "tanik_tablosu.txt")
-        out = build_rekorlar_json(rows, "2026-12-14T22:15:00+03:00")
+        out = build_rekorlar_json(rows, "2026-12-14T22:35:00+03:00")
         (base / "rekorlar.json").write_text(
             json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
