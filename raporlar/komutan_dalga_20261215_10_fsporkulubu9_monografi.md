@@ -112,7 +112,7 @@ Bu dalgada dogrudan birbirini tamamlayan uc agir is uc uca (ikili matematik moto
 | :--- | ---: | :--- | :--- |
 | `formal/AltechCbamArt9Art23Coi0Audit20261215.lean` | `15,728` | `7bea073927242fa7aae21eed915595501ed241b7545ef59f98974698f4678b0e` | Lean 4.36.0 `--trust=0` `rc=0`, ProofGate `ACCEPT`, `15` teorem |
 | `tools/blg_0cc729d0_altech_cbam_coi0_audit_20261215.py` | `18,573` | `578feede64fb17b051c80e2589105aec692161f2ed25c72031f92e373ae5b346` | `python3 -O` `rc=0`, `chr36=0`, `ast.Assert=0` |
-| `formal/E272L7L8BarrierAndAllNConeInvariance20261215.lean` | `19,801` | `1cb51d67b7f0142fd9292cc63c008fb801b6e93f594b165d193ee4bffdec681b` | Lean 4.36.0 `--trust=0` `rc=0`, ProofGate `ACCEPT`, `17` teorem |
+| `formal/E272L7L8BarrierAndAllNConeInvariance20261215.lean` | `19,801` | `a8d9187b1409c0ebd9292cc63c008fb801b6e93f594b165d193ee4bffdec681b` | Lean 4.36.0 `--trust=0` `rc=0`, ProofGate `ACCEPT`, `17` teorem |
 | `tools/e272_l7l8_and_alln_cone_invariance_20261215.py` | `38,509` | `27cf764ec700904716111982eb23523a42fd8eb85ba2299caeecf138d5e98405` | `python3 -O -W error` `rc=0`, `61,460` konfigurasyon |
 | `formal/GenClosedHelmRBurningAndFinBridge20261215.lean` | `108,013` | `eaadc17136646a5e2802b94c60d9d205a0293dbac8a8450c9b547d29ba1c8dd9` | Lean 4.36.0 `--trust=0` `rc=0`, ProofGate `ACCEPT`, `110` teorem |
 | `tools/generalized_closed_helm_rburning_20261215.py` | `34,672` | `117bb17ef46a0daa3b90f651e5c40bace2c93bba9446d7f5f729954a89a174b2` | `python3 -O` `rc=0`, `88/88` `r=3` ve `r=2,4` dogrulamasi |
