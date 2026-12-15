@@ -1,12 +1,15 @@
 # Erdős problemleri — küçük değerler (AlpLab)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24457110.svg)](https://doi.org/10.5281/zenodo.24457110)
+[![Live Verification Node](https://img.shields.io/badge/Live_Verification_Node-erdos--small--values.enzonic.dev-0284c7)](https://erdos-small-values.enzonic.dev) [![Powered by Enzonic](https://img.shields.io/badge/Powered_by-Enzonic-2563eb)](https://enzonic.com/r/3MZ4LSPP)
 
 Bu depo, [erdosproblems.com](https://www.erdosproblems.com) problemlerinin
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
 deposundaki Lean tanımlarına göre hesapladığımız küçük değerleri, açık tanık grafları/kümeleri ve
 doğrulama betiklerini yayımlar (`v1.1.0`). Betikler `betikler/`, `e600/`, `e642/`, `e983/`,
 `e151_audit/` ve `formal/` altındadır.
+
+**Canlı Doğrulama Düğümü / Live Open Verification Node:** [https://erdos-small-values.enzonic.dev](https://erdos-small-values.enzonic.dev) — *Powered by [Enzonic](https://enzonic.com/r/3MZ4LSPP) Community Grant (4 vCPU, 8 GiB RAM, Europe).*
 
 *English summary below.*
 
