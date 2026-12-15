@@ -1,0 +1,5810 @@
+{
+  "account": "alpeinstein2018",
+  "alp_bulut_client_metrics": {
+    "client_cpu_percent": 0.76,
+    "client_cpu_sec": 1.577,
+    "total_remote_containers": 31,
+    "total_remote_worker_sec": 901.6712,
+    "total_wall_sec": 206.7561
+  },
+  "app_name": "alplab-strat-5ff621be75-shannon-ramsey-v7",
+  "completed_utc": "2026-12-15T11:31:53Z",
+  "cost_protection_audit": {
+    "billing_day_after_usd": 0,
+    "billing_day_before_usd": 0,
+    "billing_day_delta_usd": 0.0,
+    "billing_month_after_usd": 2.75459206,
+    "billing_month_before_usd": 2.75459206,
+    "billing_month_entries_after": 36,
+    "budget_guard_report": {
+      "currency": "USD",
+      "daily_alarm_usd": 0.5,
+      "daily_spent_nano_usd": 26511383,
+      "event_count": 2,
+      "events": [
+        {
+          "action": "reserve",
+          "admitted": true,
+          "estimated_nano_usd": 28397890,
+          "job_label": "STRAT-5FF621BE75",
+          "reason": "ADMITTED_FREE_TIER"
+        },
+        {
+          "action": "commit",
+          "actual_nano_usd": 26511383,
+          "job_label": "STRAT-5FF621BE75",
+          "reserved_nano_usd": 28397890
+        }
+      ],
+      "guard_class": "FreeTierBudgetGuard",
+      "hard_limit_enforced": true,
+      "monthly_pool_usd": 30.0,
+      "net_billed_usd": 0.0,
+      "remaining_pool_usd": 27.218897,
+      "remaining_safe_cap_usd": 25.718897,
+      "reserved_nano_usd": 0,
+      "safe_cap_usd": 28.5,
+      "spent_nano_usd": 2781103443,
+      "spent_usd": 2.781103
+    },
+    "daily_alarm_usd": 0.5,
+    "estimated_run_compute_usd": 0.026511,
+    "monthly_free_pool_usd": 30.0,
+    "monthly_safe_cap_usd": 28.5,
+    "net_external_billed_usd": 0.0,
+    "remaining_free_pool_after_usd": 27.245408
+  },
+  "currency": "USD",
+  "modal_run_id": "ap-HFficA7G4b4xgm9xHBHM3u",
+  "net_billed_usd": 0.0,
+  "package_code": "STRAT-5FF621BE75",
+  "preflight": {
+    "alp_gerekli_note": null,
+    "found_toml_paths": [
+      "~/.modal.toml"
+    ],
+    "has_env_tokens": false,
+    "has_modal_toml": true,
+    "ready": true,
+    "status": "READY"
+  },
+  "ramsey_r3_10_40_status": "DOGRULANMADI",
+  "raw_results": {
+    "ramsey_cegar": [
+      {
+        "details": [
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2600,
+            "label": "unres17_indep_triple_00_0_6_20",
+            "pool_cuts_total": 52398,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.8638
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              3,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 3077,
+            "label": "unres17_indep_triple_05_0_3_20",
+            "pool_cuts_total": 60033,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.2836
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              29
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2683,
+            "label": "unres17_indep_triple_10_0_6_29",
+            "pool_cuts_total": 54189,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.749
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              17,
+              35
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2404,
+            "label": "unres17_indep_triple_15_0_17_35",
+            "pool_cuts_total": 49872,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.3879
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              8
+            ],
+            "i10_base_outside": 1,
+            "i9_outside": 2902,
+            "label": "unres17_indep_triple_20_0_6_8",
+            "pool_cuts_total": 57132,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.9054
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              1,
+              20
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2953,
+            "label": "unres17_indep_triple_25_0_1_20",
+            "pool_cuts_total": 57504,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.9627
+          },
+          {
+            "best_verified_i10": 52,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              15,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1689,
+            "label": "unres17_quad4_00_0_6_15_20",
+            "pool_cuts_total": 8211,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 11.5078
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              15,
+              17
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1887,
+            "label": "unres17_quad4_05_0_6_15_17",
+            "pool_cuts_total": 9259,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 9.4012
+          },
+          {
+            "best_verified_i10": 200,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              9,
+              22,
+              29
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2449,
+            "label": "deg9_20_quad4_00_0_9_22_29",
+            "pool_cuts_total": 11005,
+            "rounds": 5,
+            "status": "TIMEOUT_R5_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 8.8091
+          }
+        ],
+        "elapsed_sec": 54.0325,
+        "improved_lt20_count": 0,
+        "improved_witnesses": [],
+        "infeasible_le_19_certified": 0,
+        "jobs_tested": 9,
+        "shard_id": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              17
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2906,
+            "label": "unres17_indep_triple_01_0_6_17",
+            "pool_cuts_total": 57216,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.7569
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              4,
+              17
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2772,
+            "label": "unres17_indep_triple_06_0_4_17",
+            "pool_cuts_total": 55404,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.2825
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              30
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2473,
+            "label": "unres17_indep_triple_11_0_6_30",
+            "pool_cuts_total": 50871,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.2225
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              36
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2662,
+            "label": "unres17_indep_triple_16_0_20_36",
+            "pool_cuts_total": 53973,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.3342
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              1,
+              6
+            ],
+            "i10_base_outside": 2,
+            "i9_outside": 2627,
+            "label": "unres17_indep_triple_21_0_1_6",
+            "pool_cuts_total": 52806,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.8816
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              15,
+              17
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2742,
+            "label": "unres17_indep_triple_26_0_15_17",
+            "pool_cuts_total": 55428,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.215
+          },
+          {
+            "best_verified_i10": 116,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              17,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2331,
+            "label": "unres17_quad4_01_0_6_17_20",
+            "pool_cuts_total": 11415,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 8.9973
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              17,
+              33
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1842,
+            "label": "unres17_quad4_06_0_6_17_33",
+            "pool_cuts_total": 9230,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 10.2368
+          },
+          {
+            "best_verified_i10": 189,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              15,
+              22,
+              29
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2276,
+            "label": "deg9_20_quad4_01_0_15_22_29",
+            "pool_cuts_total": 11033,
+            "rounds": 7,
+            "status": "TIMEOUT_R7_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 12.1599
+          }
+        ],
+        "elapsed_sec": 58.7329,
+        "improved_lt20_count": 0,
+        "improved_witnesses": [],
+        "infeasible_le_19_certified": 0,
+        "jobs_tested": 9,
+        "shard_id": 1,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              15,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2490,
+            "label": "unres17_indep_triple_02_0_15_20",
+            "pool_cuts_total": 51465,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.7104
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              19
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 3123,
+            "label": "unres17_indep_triple_07_0_6_19",
+            "pool_cuts_total": 60435,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.9619
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              10,
+              17
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2787,
+            "label": "unres17_indep_triple_12_0_10_17",
+            "pool_cuts_total": 55896,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.811
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              38
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2503,
+            "label": "unres17_indep_triple_17_0_20_38",
+            "pool_cuts_total": 51231,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.3039
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              11
+            ],
+            "i10_base_outside": 2,
+            "i9_outside": 2784,
+            "label": "unres17_indep_triple_22_0_6_11",
+            "pool_cuts_total": 55401,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.7586
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              27
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2567,
+            "label": "unres17_indep_triple_27_0_20_27",
+            "pool_cuts_total": 52488,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.4874
+          },
+          {
+            "best_verified_i10": 52,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              20,
+              33
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1596,
+            "label": "unres17_quad4_02_0_6_20_33",
+            "pool_cuts_total": 7916,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 11.8025
+          },
+          {
+            "best_verified_i10": 26,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              17,
+              37
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2145,
+            "label": "unres17_quad4_07_0_6_17_37",
+            "pool_cuts_total": 9659,
+            "rounds": 6,
+            "status": "TIMEOUT_R6_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 9.3962
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              22,
+              29,
+              36
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2443,
+            "label": "deg9_20_quad4_02_0_22_29_36",
+            "pool_cuts_total": 11703,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 11.7226
+          }
+        ],
+        "elapsed_sec": 58.8129,
+        "improved_lt20_count": 0,
+        "improved_witnesses": [],
+        "infeasible_le_19_certified": 0,
+        "jobs_tested": 9,
+        "shard_id": 2,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              17,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 3128,
+            "label": "unres17_indep_triple_03_0_17_20",
+            "pool_cuts_total": 60522,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.49
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              21
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2958,
+            "label": "unres17_indep_triple_08_0_6_21",
+            "pool_cuts_total": 57777,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.195
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              14,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2875,
+            "label": "unres17_indep_triple_13_0_14_20",
+            "pool_cuts_total": 56700,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.1349
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              26
+            ],
+            "i10_base_outside": 1,
+            "i9_outside": 2664,
+            "label": "unres17_indep_triple_18_0_6_26",
+            "pool_cuts_total": 53361,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.9429
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              26,
+              37
+            ],
+            "i10_base_outside": 2,
+            "i9_outside": 2441,
+            "label": "unres17_indep_triple_23_0_26_37",
+            "pool_cuts_total": 50211,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.7006
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              26
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2832,
+            "label": "unres17_indep_triple_28_0_20_26",
+            "pool_cuts_total": 55803,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.2104
+          },
+          {
+            "best_verified_i10": 37,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              6,
+              20,
+              37
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1990,
+            "label": "unres17_quad4_03_0_6_20_37",
+            "pool_cuts_total": 8772,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 12.12
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              15,
+              17,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2114,
+            "label": "unres17_quad4_08_0_15_17_20",
+            "pool_cuts_total": 9098,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 9.1835
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              9,
+              15,
+              22,
+              29
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2447,
+            "label": "deg9_20_quad4_03_9_15_22_29",
+            "pool_cuts_total": 11119,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 12.2211
+          }
+        ],
+        "elapsed_sec": 59.2553,
+        "improved_lt20_count": 0,
+        "improved_witnesses": [],
+        "infeasible_le_19_certified": 0,
+        "jobs_tested": 9,
+        "shard_id": 3,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              33
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2387,
+            "label": "unres17_indep_triple_04_0_20_33",
+            "pool_cuts_total": 50304,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.1198
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              22
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2441,
+            "label": "unres17_indep_triple_09_0_6_22",
+            "pool_cuts_total": 50268,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 3.9194
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              17,
+              23
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 2636,
+            "label": "unres17_indep_triple_14_0_17_23",
+            "pool_cuts_total": 53439,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.3815
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              17,
+              37
+            ],
+            "i10_base_outside": 1,
+            "i9_outside": 2955,
+            "label": "unres17_indep_triple_19_0_17_37",
+            "pool_cuts_total": 58320,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.815
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              20,
+              37
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2826,
+            "label": "unres17_indep_triple_24_0_20_37",
+            "pool_cuts_total": 56025,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.5618
+          },
+          {
+            "best_verified_i10": -1,
+            "force_internal_independent": true,
+            "free_verts": [
+              0,
+              6,
+              12
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2819,
+            "label": "unres17_indep_triple_29_0_6_12",
+            "pool_cuts_total": 55824,
+            "rounds": 1,
+            "status": "TIMEOUT_R1_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 4.2859
+          },
+          {
+            "best_verified_i10": 187,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              4,
+              6,
+              20
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1769,
+            "label": "unres17_quad4_04_0_4_6_20",
+            "pool_cuts_total": 9224,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 12.1772
+          },
+          {
+            "best_verified_i10": 52,
+            "force_internal_independent": false,
+            "free_verts": [
+              0,
+              15,
+              20,
+              33
+            ],
+            "i10_base_outside": 0,
+            "i9_outside": 1720,
+            "label": "unres17_quad4_09_0_15_20_33",
+            "pool_cuts_total": 8274,
+            "rounds": 7,
+            "status": "ROUND_CAP",
+            "target_max_i10": 19,
+            "wall_s": 12.1387
+          },
+          {
+            "best_verified_i10": 20,
+            "force_internal_independent": false,
+            "free_verts": [
+              9,
+              22,
+              29,
+              36
+            ],
+            "i10_base_outside": 3,
+            "i9_outside": 2358,
+            "label": "deg9_20_quad4_04_9_22_29_36",
+            "pool_cuts_total": 10335,
+            "rounds": 6,
+            "status": "TIMEOUT_R6_UNKNOWN",
+            "target_max_i10": 19,
+            "wall_s": 10.622
+          }
+        ],
+        "elapsed_sec": 62.8328,
+        "improved_lt20_count": 0,
+        "improved_witnesses": [],
+        "infeasible_le_19_certified": 0,
+        "jobs_tested": 9,
+        "shard_id": 4,
+        "worker_host": "modal"
+      }
+    ],
+    "ramsey_tabu": [
+      {
+        "accepted": 3650,
+        "best_deg9_I10": 20,
+        "best_verification": {
+          "deg_hist": {
+            "8": 8,
+            "9": 32
+          },
+          "deg_valid_4_9": true,
+          "edges": 176,
+          "exact_I10": 20,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+          "structural_fingerprint": "4045e0a6ca4f08b6905437f0",
+          "triangles": 0
+        },
+        "distinct_deg9_le20_harvested": 1,
+        "elapsed_sec": 20.0126,
+        "evals": 21986,
+        "n39_witnesses_found": 0,
+        "seed_label": "v29_deg9_I10_20_polish",
+        "shard_id": 0,
+        "steps": 3662,
+        "two_tri_swaps_accepted": 1003,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 4953,
+        "best_deg9_I10": 102,
+        "best_verification": {
+          "deg_hist": {
+            "8": 10,
+            "9": 30
+          },
+          "deg_valid_4_9": true,
+          "edges": 175,
+          "exact_I10": 102,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "959a635dcb4225915e368268fe1de623aebbd67e9533b453a247ccc5854f7061",
+          "structural_fingerprint": "e85e863754130e77caeb1978",
+          "triangles": 0
+        },
+        "distinct_deg9_le20_harvested": 0,
+        "elapsed_sec": 20.0088,
+        "evals": 29359,
+        "n39_witnesses_found": 0,
+        "seed_label": "v29_deg9_I10_20_kick2",
+        "shard_id": 1,
+        "steps": 4967,
+        "two_tri_swaps_accepted": 1375,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 6319,
+        "best_deg9_I10": 26,
+        "best_verification": {
+          "deg_hist": {
+            "8": 12,
+            "9": 28
+          },
+          "deg_valid_4_9": true,
+          "edges": 174,
+          "exact_I10": 26,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "2bf8d30541c97eb837940a1d5a8cd1056fd0a3afabc8b904da4e26ce33c19fa1",
+          "structural_fingerprint": "e4ac5b6fc6e6a8a6fffde65a",
+          "triangles": 0
+        },
+        "distinct_deg9_le20_harvested": 0,
+        "elapsed_sec": 20.0096,
+        "evals": 36906,
+        "n39_witnesses_found": 0,
+        "seed_label": "v29_unres17_repaired_deg9_a",
+        "shard_id": 2,
+        "steps": 6337,
+        "two_tri_swaps_accepted": 1702,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 3805,
+        "best_deg9_I10": 616,
+        "best_verification": {
+          "deg_hist": {
+            "7": 1,
+            "8": 14,
+            "9": 25
+          },
+          "deg_valid_4_9": true,
+          "edges": 172,
+          "exact_I10": 616,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 7,
+          "n": 40,
+          "ok": true,
+          "sha256": "235a65ec121834be709f43920f526c9401dc7e6cf8bd11b65f4dbe9994bb0e38",
+          "structural_fingerprint": "b1685413a33eb7e13f73d096",
+          "triangles": 0
+        },
+        "distinct_deg9_le20_harvested": 0,
+        "elapsed_sec": 20.0152,
+        "evals": 23823,
+        "n39_witnesses_found": 0,
+        "seed_label": "v29_unres17_repaired_deg9_b",
+        "shard_id": 3,
+        "steps": 3805,
+        "two_tri_swaps_accepted": 991,
+        "worker_host": "modal"
+      },
+      {
+        "accepted": 4304,
+        "best_deg9_I10": 9876,
+        "best_verification": {
+          "deg_hist": {
+            "6": 1,
+            "7": 6,
+            "8": 5,
+            "9": 28
+          },
+          "deg_valid_4_9": true,
+          "edges": 170,
+          "exact_I10": 9876,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 6,
+          "n": 40,
+          "ok": true,
+          "sha256": "2a67e34d801f2e851422f6eb3390d1726a6ce67fb7561e0efb317e0c65c96623",
+          "structural_fingerprint": "55e3029f8ec766b21fb614ab",
+          "triangles": 0
+        },
+        "distinct_deg9_le20_harvested": 0,
+        "elapsed_sec": 20.0258,
+        "evals": 26835,
+        "n39_witnesses_found": 0,
+        "seed_label": "fresh_greedy_n40_deg9",
+        "shard_id": 4,
+        "steps": 4306,
+        "two_tri_swaps_accepted": 1144,
+        "worker_host": "modal"
+      }
+    ],
+    "shannon_3layer_and_saddle": [
+      {
+        "details": [
+          {
+            "U_size": 3140,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 206,
+            "found_368": false,
+            "free_layers": [
+              0,
+              1,
+              2
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_0_1_2",
+            "maximal_box_cliques": 3225,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 161,
+            "target_in_hole": 162,
+            "wall_s": 6.7489
+          },
+          {
+            "U_size": 3055,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              3,
+              4,
+              5
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_3_4_5",
+            "maximal_box_cliques": 3179,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7306
+          },
+          {
+            "U_size": 3116,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              6,
+              0,
+              1
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_6_0_1",
+            "maximal_box_cliques": 3205,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.8642
+          },
+          {
+            "U_size": 3116,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              2,
+              3,
+              4
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_2_3_4",
+            "maximal_box_cliques": 3197,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7301
+          }
+        ],
+        "elapsed_sec": 27.0741,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 0,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3016,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              1,
+              2,
+              3
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_1_2_3",
+            "maximal_box_cliques": 3099,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7374
+          },
+          {
+            "U_size": 3123,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              4,
+              5,
+              6
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_4_5_6",
+            "maximal_box_cliques": 3219,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7577
+          },
+          {
+            "U_size": 3100,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 208,
+            "found_368": false,
+            "free_layers": [
+              0,
+              1,
+              2
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_0_1_2",
+            "maximal_box_cliques": 3170,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 159,
+            "target_in_hole": 160,
+            "wall_s": 6.9533
+          },
+          {
+            "U_size": 3123,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              3,
+              4,
+              5
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_3_4_5",
+            "maximal_box_cliques": 3220,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7196
+          }
+        ],
+        "elapsed_sec": 27.1682,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 1,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3107,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              2,
+              3,
+              4
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_2_3_4",
+            "maximal_box_cliques": 3203,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7956
+          },
+          {
+            "U_size": 3097,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 208,
+            "found_368": false,
+            "free_layers": [
+              5,
+              6,
+              0
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_5_6_0",
+            "maximal_box_cliques": 3177,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 159,
+            "target_in_hole": 160,
+            "wall_s": 6.7504
+          },
+          {
+            "U_size": 3103,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 211,
+            "found_368": false,
+            "free_layers": [
+              1,
+              2,
+              3
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_1_2_3",
+            "maximal_box_cliques": 3182,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 156,
+            "target_in_hole": 157,
+            "wall_s": 6.8503
+          },
+          {
+            "U_size": 3055,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              4,
+              5,
+              6
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_4_5_6",
+            "maximal_box_cliques": 3179,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7272
+          }
+        ],
+        "elapsed_sec": 27.1237,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 2,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3110,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 211,
+            "found_368": false,
+            "free_layers": [
+              3,
+              4,
+              5
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_3_4_5",
+            "maximal_box_cliques": 3197,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 156,
+            "target_in_hole": 157,
+            "wall_s": 6.7011
+          },
+          {
+            "U_size": 3023,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              6,
+              0,
+              1
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_6_0_1",
+            "maximal_box_cliques": 3111,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.6883
+          },
+          {
+            "U_size": 3073,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              2,
+              3,
+              4
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_2_3_4",
+            "maximal_box_cliques": 3165,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 7.0602
+          },
+          {
+            "U_size": 3060,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              5,
+              6,
+              0
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_5_6_0",
+            "maximal_box_cliques": 3175,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.6619
+          }
+        ],
+        "elapsed_sec": 27.1125,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 3,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3068,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              4,
+              5,
+              6
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_4_5_6",
+            "maximal_box_cliques": 3169,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7516
+          },
+          {
+            "U_size": 3105,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              0,
+              1,
+              2
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_0_1_2",
+            "maximal_box_cliques": 3194,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7476
+          },
+          {
+            "U_size": 3062,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 211,
+            "found_368": false,
+            "free_layers": [
+              3,
+              4,
+              5
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_3_4_5",
+            "maximal_box_cliques": 3192,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 156,
+            "target_in_hole": 157,
+            "wall_s": 6.9971
+          },
+          {
+            "U_size": 3111,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              6,
+              0,
+              1
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_6_0_1",
+            "maximal_box_cliques": 3207,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7299
+          }
+        ],
+        "elapsed_sec": 27.227,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 4,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3059,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              5,
+              6,
+              0
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_5_6_0",
+            "maximal_box_cliques": 3168,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7409
+          },
+          {
+            "U_size": 3016,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              1,
+              2,
+              3
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_1_2_3",
+            "maximal_box_cliques": 3099,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7146
+          },
+          {
+            "U_size": 3088,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              4,
+              5,
+              6
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_4_5_6",
+            "maximal_box_cliques": 3196,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.8333
+          },
+          {
+            "U_size": 388,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 272,
+            "found_368": false,
+            "heptagon_tube_cuts": 672,
+            "label": "v29_x_v26_saddle_ball_K95",
+            "maximal_box_cliques": 408,
+            "mode": "cross_basin_saddle",
+            "pysat_check": null,
+            "removed_seed_size": 95,
+            "target_in_hole": 96,
+            "wall_s": 0.1231
+          }
+        ],
+        "elapsed_sec": 20.4122,
+        "infeasible_count": 1,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 5,
+        "timeout_count": 3,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3089,
+            "axis": 0,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              6,
+              0,
+              1
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis0_3layers_6_0_1",
+            "maximal_box_cliques": 3177,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.7774
+          },
+          {
+            "U_size": 3121,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              2,
+              3,
+              4
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_2_3_4",
+            "maximal_box_cliques": 3206,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7443
+          },
+          {
+            "U_size": 3136,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 206,
+            "found_368": false,
+            "free_layers": [
+              5,
+              6,
+              0
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_5_6_0",
+            "maximal_box_cliques": 3227,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 161,
+            "target_in_hole": 162,
+            "wall_s": 6.9495
+          },
+          {
+            "U_size": 840,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 247,
+            "found_368": false,
+            "heptagon_tube_cuts": 826,
+            "label": "v29_x_v26_saddle_ball_K120",
+            "maximal_box_cliques": 992,
+            "mode": "cross_basin_saddle",
+            "pysat_check": null,
+            "removed_seed_size": 120,
+            "target_in_hole": 121,
+            "wall_s": 0.5387
+          }
+        ],
+        "elapsed_sec": 21.0102,
+        "infeasible_count": 1,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 6,
+        "timeout_count": 3,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3123,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              0,
+              1,
+              2
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_0_1_2",
+            "maximal_box_cliques": 3199,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7833
+          },
+          {
+            "U_size": 3104,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              3,
+              4,
+              5
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_3_4_5",
+            "maximal_box_cliques": 3206,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.8226
+          },
+          {
+            "U_size": 3023,
+            "axis": 3,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              6,
+              0,
+              1
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis3_3layers_6_0_1",
+            "maximal_box_cliques": 3111,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.9083
+          },
+          {
+            "U_size": 1679,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 222,
+            "found_368": false,
+            "heptagon_tube_cuts": 1142,
+            "label": "v29_x_v26_saddle_ball_K145",
+            "maximal_box_cliques": 1926,
+            "mode": "cross_basin_saddle",
+            "pysat_check": null,
+            "removed_seed_size": 145,
+            "target_in_hole": 146,
+            "wall_s": 6.6737
+          }
+        ],
+        "elapsed_sec": 27.1885,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 7,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3094,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              1,
+              2,
+              3
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_1_2_3",
+            "maximal_box_cliques": 3194,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.743
+          },
+          {
+            "U_size": 3055,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              4,
+              5,
+              6
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_4_5_6",
+            "maximal_box_cliques": 3179,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7245
+          },
+          {
+            "U_size": 3124,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 207,
+            "found_368": false,
+            "free_layers": [
+              0,
+              1,
+              2
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_0_1_2",
+            "maximal_box_cliques": 3205,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 160,
+            "target_in_hole": 161,
+            "wall_s": 6.7771
+          },
+          {
+            "U_size": 3225,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 197,
+            "found_368": false,
+            "heptagon_tube_cuts": 1370,
+            "label": "v29_x_v26_saddle_ball_K170",
+            "maximal_box_cliques": 3356,
+            "mode": "cross_basin_saddle",
+            "pysat_check": null,
+            "removed_seed_size": 170,
+            "target_in_hole": 171,
+            "wall_s": 6.743
+          }
+        ],
+        "elapsed_sec": 26.9881,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 8,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 3068,
+            "axis": 1,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 211,
+            "found_368": false,
+            "free_layers": [
+              2,
+              3,
+              4
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis1_3layers_2_3_4",
+            "maximal_box_cliques": 3195,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 156,
+            "target_in_hole": 157,
+            "wall_s": 6.7923
+          },
+          {
+            "U_size": 3060,
+            "axis": 2,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 212,
+            "found_368": false,
+            "free_layers": [
+              5,
+              6,
+              0
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis2_3layers_5_6_0",
+            "maximal_box_cliques": 3175,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 155,
+            "target_in_hole": 156,
+            "wall_s": 6.7546
+          },
+          {
+            "U_size": 3016,
+            "axis": 4,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 210,
+            "found_368": false,
+            "free_layers": [
+              1,
+              2,
+              3
+            ],
+            "heptagon_tube_cuts": 2401,
+            "label": "v29_axis4_3layers_1_2_3",
+            "maximal_box_cliques": 3099,
+            "mode": "axis_3layer",
+            "pysat_check": null,
+            "removed_seed_size": 157,
+            "target_in_hole": 158,
+            "wall_s": 6.9827
+          },
+          {
+            "U_size": 1809,
+            "cpsat_status": "UNKNOWN",
+            "fixed_size": 217,
+            "found_368": false,
+            "heptagon_tube_cuts": 1207,
+            "label": "ps367_origin_lee_ball_K150",
+            "maximal_box_cliques": 2216,
+            "mode": "cross_basin_saddle",
+            "pysat_check": null,
+            "removed_seed_size": 150,
+            "target_in_hole": 151,
+            "wall_s": 6.6333
+          }
+        ],
+        "elapsed_sec": 27.1632,
+        "infeasible_count": 0,
+        "jobs_tested": 4,
+        "pysat_unsat_confirmed": 0,
+        "shard_id": 9,
+        "timeout_count": 4,
+        "witnesses_368": [],
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      }
+    ]
+  },
+  "shannon_368_status": "DOGRULANMADI",
+  "started_utc": "2026-12-15T11:28:26Z",
+  "status": "OK_MODAL_LIVE",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "verified_witness_bundle": {
+    "ramsey_deg9_le20_basins": [
+      {
+        "adj_masks": [
+          43026220114,
+          567086745733,
+          138782314762,
+          37046460948,
+          4333256745,
+          567474786896,
+          1111793825,
+          2223522114,
+          279323903620,
+          146298439976,
+          71408568577,
+          279214855682,
+          77393373220,
+          154754240584,
+          1344545936,
+          567206807872,
+          1614975490,
+          36549500964,
+          4380573768,
+          180523140240,
+          895500952069,
+          489760538664,
+          824910611536,
+          70351194241,
+          173988385026,
+          77930301520,
+          704542675073,
+          1411916034,
+          37182554628,
+          279483319336,
+          569225855044,
+          5655102600,
+          217432983824,
+          571266830849,
+          353328209954,
+          893639065609,
+          55879668736,
+          4381483524,
+          52083820800,
+          44095799330
+        ],
+        "alpha_cpsat_check": {
+          "alpha_exact": 10,
+          "status": "OPTIMAL"
+        },
+        "tag": "s0_init",
+        "verification": {
+          "deg_hist": {
+            "8": 8,
+            "9": 32
+          },
+          "deg_valid_4_9": true,
+          "edges": 176,
+          "exact_I10": 20,
+          "is_ramsey_r3_10_witness": false,
+          "max_deg": 9,
+          "min_deg": 8,
+          "n": 40,
+          "ok": true,
+          "sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+          "structural_fingerprint": "4045e0a6ca4f08b6905437f0",
+          "triangles": 0
+        }
+      }
+    ],
+    "ramsey_deg9_lt20_witnesses": [],
+    "ramsey_n39_r3_10_witnesses": [],
+    "shannon_368_witnesses": [],
+    "shannon_v29_367_codewords": [
+      [
+        0,
+        0,
+        0,
+        6,
+        3
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        5,
+        4
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        2,
+        5
+      ],
+      [
+        0,
+        0,
+        4,
+        4,
+        5
+      ],
+      [
+        0,
+        0,
+        5,
+        6,
+        2
+      ],
+      [
+        0,
+        0,
+        6,
+        2,
+        6
+      ],
+      [
+        0,
+        1,
+        0,
+        4,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        1,
+        5
+      ],
+      [
+        0,
+        1,
+        1,
+        6,
+        6
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        2
+      ],
+      [
+        0,
+        1,
+        3,
+        5,
+        0
+      ],
+      [
+        0,
+        1,
+        4,
+        2,
+        3
+      ],
+      [
+        0,
+        1,
+        5,
+        4,
+        1
+      ],
+      [
+        0,
+        1,
+        6,
+        2,
+        4
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        6,
+        4
+      ],
+      [
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        3,
+        3,
+        5
+      ],
+      [
+        0,
+        2,
+        3,
+        5,
+        5
+      ],
+      [
+        0,
+        2,
+        4,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        5,
+        2,
+        6
+      ],
+      [
+        0,
+        2,
+        6,
+        0,
+        3
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        3,
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        1,
+        4,
+        3
+      ],
+      [
+        0,
+        3,
+        2,
+        6,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        0,
+        3,
+        4,
+        5,
+        1
+      ],
+      [
+        0,
+        3,
+        5,
+        2,
+        4
+      ],
+      [
+        0,
+        3,
+        6,
+        5,
+        2
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        4,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        4,
+        2,
+        2,
+        1
+      ],
+      [
+        0,
+        4,
+        3,
+        4,
+        6
+      ],
+      [
+        0,
+        4,
+        3,
+        6,
+        5
+      ],
+      [
+        0,
+        4,
+        4,
+        1,
+        2
+      ],
+      [
+        0,
+        4,
+        5,
+        3,
+        6
+      ],
+      [
+        0,
+        5,
+        0,
+        1,
+        6
+      ],
+      [
+        0,
+        5,
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        5,
+        1,
+        5,
+        3
+      ],
+      [
+        0,
+        5,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        3,
+        4,
+        4
+      ],
+      [
+        0,
+        5,
+        4,
+        6,
+        1
+      ],
+      [
+        0,
+        5,
+        5,
+        3,
+        4
+      ],
+      [
+        0,
+        5,
+        6,
+        6,
+        2
+      ],
+      [
+        0,
+        6,
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        6,
+        1,
+        3,
+        1
+      ],
+      [
+        0,
+        6,
+        2,
+        0,
+        5
+      ],
+      [
+        0,
+        6,
+        2,
+        5,
+        6
+      ],
+      [
+        0,
+        6,
+        3,
+        2,
+        2
+      ],
+      [
+        0,
+        6,
+        4,
+        4,
+        0
+      ],
+      [
+        0,
+        6,
+        5,
+        1,
+        3
+      ],
+      [
+        0,
+        6,
+        6,
+        4,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        4,
+        4
+      ],
+      [
+        1,
+        0,
+        1,
+        6,
+        1
+      ],
+      [
+        1,
+        0,
+        2,
+        3,
+        4
+      ],
+      [
+        1,
+        0,
+        3,
+        5,
+        2
+      ],
+      [
+        1,
+        0,
+        4,
+        0,
+        6
+      ],
+      [
+        1,
+        0,
+        5,
+        4,
+        3
+      ],
+      [
+        1,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        4,
+        0
+      ],
+      [
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      [
+        1,
+        1,
+        3,
+        3,
+        0
+      ],
+      [
+        1,
+        1,
+        4,
+        0,
+        4
+      ],
+      [
+        1,
+        1,
+        5,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        6,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        6,
+        5,
+        6
+      ],
+      [
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        2,
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        2,
+        2,
+        6,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        1,
+        6
+      ],
+      [
+        1,
+        2,
+        4,
+        5,
+        3
+      ],
+      [
+        1,
+        2,
+        5,
+        0,
+        0
+      ],
+      [
+        1,
+        2,
+        6,
+        5,
+        4
+      ],
+      [
+        1,
+        3,
+        0,
+        5,
+        0
+      ],
+      [
+        1,
+        3,
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        3,
+        2,
+        4,
+        1
+      ],
+      [
+        1,
+        3,
+        3,
+        1,
+        4
+      ],
+      [
+        1,
+        3,
+        4,
+        3,
+        1
+      ],
+      [
+        1,
+        3,
+        5,
+        0,
+        5
+      ],
+      [
+        1,
+        3,
+        5,
+        5,
+        6
+      ],
+      [
+        1,
+        3,
+        6,
+        3,
+        2
+      ],
+      [
+        1,
+        4,
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        1,
+        5,
+        5
+      ],
+      [
+        1,
+        4,
+        2,
+        0,
+        2
+      ],
+      [
+        1,
+        4,
+        3,
+        2,
+        6
+      ],
+      [
+        1,
+        4,
+        4,
+        6,
+        3
+      ],
+      [
+        1,
+        4,
+        5,
+        1,
+        0
+      ],
+      [
+        1,
+        4,
+        6,
+        5,
+        4
+      ],
+      [
+        1,
+        5,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        5,
+        1,
+        3,
+        3
+      ],
+      [
+        1,
+        5,
+        2,
+        5,
+        1
+      ],
+      [
+        1,
+        5,
+        3,
+        2,
+        4
+      ],
+      [
+        1,
+        5,
+        4,
+        4,
+        2
+      ],
+      [
+        1,
+        5,
+        5,
+        1,
+        5
+      ],
+      [
+        1,
+        5,
+        5,
+        6,
+        6
+      ],
+      [
+        1,
+        5,
+        6,
+        4,
+        2
+      ],
+      [
+        1,
+        6,
+        0,
+        6,
+        5
+      ],
+      [
+        1,
+        6,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        6,
+        2,
+        3,
+        6
+      ],
+      [
+        1,
+        6,
+        3,
+        0,
+        3
+      ],
+      [
+        1,
+        6,
+        4,
+        2,
+        0
+      ],
+      [
+        1,
+        6,
+        5,
+        6,
+        4
+      ],
+      [
+        1,
+        6,
+        6,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        4
+      ],
+      [
+        2,
+        0,
+        1,
+        4,
+        2
+      ],
+      [
+        2,
+        0,
+        2,
+        1,
+        5
+      ],
+      [
+        2,
+        0,
+        2,
+        6,
+        6
+      ],
+      [
+        2,
+        0,
+        3,
+        3,
+        2
+      ],
+      [
+        2,
+        0,
+        4,
+        5,
+        0
+      ],
+      [
+        2,
+        0,
+        5,
+        2,
+        3
+      ],
+      [
+        2,
+        0,
+        6,
+        5,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        3
+      ],
+      [
+        2,
+        1,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        2,
+        6,
+        4
+      ],
+      [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        4,
+        3,
+        5
+      ],
+      [
+        2,
+        1,
+        4,
+        5,
+        5
+      ],
+      [
+        2,
+        1,
+        5,
+        0,
+        2
+      ],
+      [
+        2,
+        1,
+        6,
+        3,
+        6
+      ],
+      [
+        2,
+        2,
+        0,
+        5,
+        2
+      ],
+      [
+        2,
+        2,
+        1,
+        0,
+        6
+      ],
+      [
+        2,
+        2,
+        1,
+        2,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        4,
+        3
+      ],
+      [
+        2,
+        2,
+        3,
+        6,
+        0
+      ],
+      [
+        2,
+        2,
+        4,
+        3,
+        3
+      ],
+      [
+        2,
+        2,
+        5,
+        5,
+        1
+      ],
+      [
+        2,
+        2,
+        6,
+        3,
+        4
+      ],
+      [
+        2,
+        3,
+        0,
+        3,
+        0
+      ],
+      [
+        2,
+        3,
+        1,
+        0,
+        4
+      ],
+      [
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        3,
+        4,
+        6
+      ],
+      [
+        2,
+        3,
+        3,
+        6,
+        5
+      ],
+      [
+        2,
+        3,
+        4,
+        1,
+        2
+      ],
+      [
+        2,
+        3,
+        6,
+        1,
+        3
+      ],
+      [
+        2,
+        4,
+        0,
+        6,
+        2
+      ],
+      [
+        2,
+        4,
+        1,
+        1,
+        6
+      ],
+      [
+        2,
+        4,
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        4,
+        2,
+        5,
+        3
+      ],
+      [
+        2,
+        4,
+        3,
+        0,
+        0
+      ],
+      [
+        2,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        2,
+        4,
+        5,
+        6,
+        1
+      ],
+      [
+        2,
+        4,
+        6,
+        3,
+        5
+      ],
+      [
+        2,
+        5,
+        0,
+        4,
+        0
+      ],
+      [
+        2,
+        5,
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        5,
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        5,
+        3,
+        0,
+        5
+      ],
+      [
+        2,
+        5,
+        3,
+        5,
+        6
+      ],
+      [
+        2,
+        5,
+        4,
+        2,
+        2
+      ],
+      [
+        2,
+        5,
+        5,
+        4,
+        0
+      ],
+      [
+        2,
+        5,
+        6,
+        2,
+        3
+      ],
+      [
+        2,
+        6,
+        0,
+        2,
+        6
+      ],
+      [
+        2,
+        6,
+        1,
+        6,
+        3
+      ],
+      [
+        2,
+        6,
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        6,
+        3,
+        5,
+        4
+      ],
+      [
+        2,
+        6,
+        4,
+        0,
+        1
+      ],
+      [
+        2,
+        6,
+        5,
+        4,
+        5
+      ],
+      [
+        2,
+        6,
+        6,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        5
+      ],
+      [
+        3,
+        0,
+        0,
+        5,
+        6
+      ],
+      [
+        3,
+        0,
+        1,
+        2,
+        2
+      ],
+      [
+        3,
+        0,
+        2,
+        4,
+        0
+      ],
+      [
+        3,
+        0,
+        3,
+        1,
+        3
+      ],
+      [
+        3,
+        0,
+        4,
+        3,
+        0
+      ],
+      [
+        3,
+        0,
+        5,
+        0,
+        4
+      ],
+      [
+        3,
+        0,
+        6,
+        3,
+        1
+      ],
+      [
+        3,
+        1,
+        0,
+        5,
+        4
+      ],
+      [
+        3,
+        1,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        1,
+        2,
+        4,
+        5
+      ],
+      [
+        3,
+        1,
+        3,
+        6,
+        2
+      ],
+      [
+        3,
+        1,
+        4,
+        1,
+        6
+      ],
+      [
+        3,
+        1,
+        5,
+        5,
+        3
+      ],
+      [
+        3,
+        1,
+        6,
+        1,
+        0
+      ],
+      [
+        3,
+        2,
+        0,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        1,
+        5,
+        0
+      ],
+      [
+        3,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        3,
+        2,
+        3,
+        4,
+        1
+      ],
+      [
+        3,
+        2,
+        4,
+        1,
+        4
+      ],
+      [
+        3,
+        2,
+        6,
+        1,
+        5
+      ],
+      [
+        3,
+        2,
+        6,
+        6,
+        6
+      ],
+      [
+        3,
+        3,
+        0,
+        1,
+        1
+      ],
+      [
+        3,
+        3,
+        1,
+        5,
+        5
+      ],
+      [
+        3,
+        3,
+        2,
+        0,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        2,
+        6
+      ],
+      [
+        3,
+        3,
+        4,
+        6,
+        3
+      ],
+      [
+        3,
+        3,
+        5,
+        2,
+        0
+      ],
+      [
+        3,
+        3,
+        6,
+        6,
+        4
+      ],
+      [
+        3,
+        4,
+        0,
+        4,
+        3
+      ],
+      [
+        3,
+        4,
+        1,
+        6,
+        0
+      ],
+      [
+        3,
+        4,
+        2,
+        3,
+        3
+      ],
+      [
+        3,
+        4,
+        3,
+        5,
+        1
+      ],
+      [
+        3,
+        4,
+        4,
+        2,
+        4
+      ],
+      [
+        3,
+        4,
+        5,
+        4,
+        2
+      ],
+      [
+        3,
+        4,
+        6,
+        0,
+        6
+      ],
+      [
+        3,
+        5,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        5,
+        1,
+        6,
+        5
+      ],
+      [
+        3,
+        5,
+        2,
+        1,
+        2
+      ],
+      [
+        3,
+        5,
+        3,
+        3,
+        6
+      ],
+      [
+        3,
+        5,
+        4,
+        0,
+        3
+      ],
+      [
+        3,
+        5,
+        5,
+        2,
+        0
+      ],
+      [
+        3,
+        5,
+        6,
+        0,
+        4
+      ],
+      [
+        3,
+        6,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        6,
+        1,
+        4,
+        4
+      ],
+      [
+        3,
+        6,
+        2,
+        6,
+        1
+      ],
+      [
+        3,
+        6,
+        3,
+        3,
+        4
+      ],
+      [
+        3,
+        6,
+        4,
+        5,
+        2
+      ],
+      [
+        3,
+        6,
+        5,
+        0,
+        6
+      ],
+      [
+        3,
+        6,
+        5,
+        2,
+        5
+      ],
+      [
+        3,
+        6,
+        6,
+        5,
+        3
+      ],
+      [
+        4,
+        0,
+        0,
+        3,
+        6
+      ],
+      [
+        4,
+        0,
+        1,
+        0,
+        3
+      ],
+      [
+        4,
+        0,
+        2,
+        2,
+        0
+      ],
+      [
+        4,
+        0,
+        3,
+        6,
+        4
+      ],
+      [
+        4,
+        0,
+        4,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        5,
+        5,
+        5
+      ],
+      [
+        4,
+        0,
+        6,
+        1,
+        2
+      ],
+      [
+        4,
+        1,
+        0,
+        3,
+        4
+      ],
+      [
+        4,
+        1,
+        1,
+        5,
+        2
+      ],
+      [
+        4,
+        1,
+        2,
+        0,
+        6
+      ],
+      [
+        4,
+        1,
+        2,
+        2,
+        5
+      ],
+      [
+        4,
+        1,
+        3,
+        4,
+        3
+      ],
+      [
+        4,
+        1,
+        4,
+        6,
+        0
+      ],
+      [
+        4,
+        1,
+        5,
+        3,
+        4
+      ],
+      [
+        4,
+        1,
+        6,
+        6,
+        1
+      ],
+      [
+        4,
+        2,
+        0,
+        1,
+        3
+      ],
+      [
+        4,
+        2,
+        1,
+        3,
+        0
+      ],
+      [
+        4,
+        2,
+        2,
+        0,
+        4
+      ],
+      [
+        4,
+        2,
+        3,
+        2,
+        1
+      ],
+      [
+        4,
+        2,
+        4,
+        4,
+        6
+      ],
+      [
+        4,
+        2,
+        4,
+        6,
+        5
+      ],
+      [
+        4,
+        2,
+        5,
+        2,
+        2
+      ],
+      [
+        4,
+        2,
+        6,
+        4,
+        0
+      ],
+      [
+        4,
+        3,
+        0,
+        6,
+        2
+      ],
+      [
+        4,
+        3,
+        1,
+        1,
+        6
+      ],
+      [
+        4,
+        3,
+        1,
+        3,
+        5
+      ],
+      [
+        4,
+        3,
+        2,
+        5,
+        3
+      ],
+      [
+        4,
+        3,
+        3,
+        0,
+        0
+      ],
+      [
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        3,
+        5,
+        0,
+        1
+      ],
+      [
+        4,
+        3,
+        6,
+        4,
+        5
+      ],
+      [
+        4,
+        4,
+        0,
+        2,
+        3
+      ],
+      [
+        4,
+        4,
+        1,
+        4,
+        1
+      ],
+      [
+        4,
+        4,
+        2,
+        1,
+        4
+      ],
+      [
+        4,
+        4,
+        3,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        4,
+        0,
+        5
+      ],
+      [
+        4,
+        4,
+        4,
+        5,
+        6
+      ],
+      [
+        4,
+        4,
+        5,
+        2,
+        2
+      ],
+      [
+        4,
+        4,
+        6,
+        5,
+        0
+      ],
+      [
+        4,
+        5,
+        0,
+        0,
+        2
+      ],
+      [
+        4,
+        5,
+        1,
+        2,
+        6
+      ],
+      [
+        4,
+        5,
+        1,
+        4,
+        6
+      ],
+      [
+        4,
+        5,
+        2,
+        6,
+        3
+      ],
+      [
+        4,
+        5,
+        3,
+        1,
+        0
+      ],
+      [
+        4,
+        5,
+        4,
+        5,
+        4
+      ],
+      [
+        4,
+        5,
+        5,
+        0,
+        1
+      ],
+      [
+        4,
+        5,
+        6,
+        5,
+        5
+      ],
+      [
+        4,
+        6,
+        0,
+        5,
+        1
+      ],
+      [
+        4,
+        6,
+        1,
+        2,
+        4
+      ],
+      [
+        4,
+        6,
+        2,
+        4,
+        2
+      ],
+      [
+        4,
+        6,
+        3,
+        1,
+        5
+      ],
+      [
+        4,
+        6,
+        3,
+        6,
+        6
+      ],
+      [
+        4,
+        6,
+        4,
+        3,
+        2
+      ],
+      [
+        4,
+        6,
+        5,
+        5,
+        0
+      ],
+      [
+        4,
+        6,
+        6,
+        3,
+        3
+      ],
+      [
+        5,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        5,
+        0,
+        1,
+        5,
+        4
+      ],
+      [
+        5,
+        0,
+        1,
+        5,
+        6
+      ],
+      [
+        5,
+        0,
+        2,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        3,
+        4,
+        5
+      ],
+      [
+        5,
+        0,
+        4,
+        6,
+        2
+      ],
+      [
+        5,
+        0,
+        5,
+        1,
+        6
+      ],
+      [
+        5,
+        0,
+        6,
+        6,
+        3
+      ],
+      [
+        5,
+        1,
+        0,
+        1,
+        5
+      ],
+      [
+        5,
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        5,
+        1,
+        3,
+        2,
+        3
+      ],
+      [
+        5,
+        1,
+        4,
+        4,
+        1
+      ],
+      [
+        5,
+        1,
+        5,
+        1,
+        4
+      ],
+      [
+        5,
+        1,
+        6,
+        4,
+        2
+      ],
+      [
+        5,
+        2,
+        0,
+        6,
+        4
+      ],
+      [
+        5,
+        2,
+        0,
+        6,
+        6
+      ],
+      [
+        5,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        2,
+        5,
+        0
+      ],
+      [
+        5,
+        2,
+        2,
+        5,
+        5
+      ],
+      [
+        5,
+        2,
+        3,
+        0,
+        2
+      ],
+      [
+        5,
+        2,
+        4,
+        2,
+        6
+      ],
+      [
+        5,
+        2,
+        5,
+        6,
+        3
+      ],
+      [
+        5,
+        2,
+        6,
+        2,
+        0
+      ],
+      [
+        5,
+        3,
+        0,
+        4,
+        3
+      ],
+      [
+        5,
+        3,
+        2,
+        3,
+        3
+      ],
+      [
+        5,
+        3,
+        4,
+        2,
+        4
+      ],
+      [
+        5,
+        3,
+        4,
+        5,
+        1
+      ],
+      [
+        5,
+        3,
+        6,
+        2,
+        5
+      ],
+      [
+        5,
+        4,
+        0,
+        0,
+        4
+      ],
+      [
+        5,
+        4,
+        1,
+        2,
+        1
+      ],
+      [
+        5,
+        4,
+        2,
+        6,
+        5
+      ],
+      [
+        5,
+        4,
+        3,
+        1,
+        2
+      ],
+      [
+        5,
+        4,
+        4,
+        3,
+        6
+      ],
+      [
+        5,
+        4,
+        5,
+        0,
+        3
+      ],
+      [
+        5,
+        4,
+        6,
+        0,
+        6
+      ],
+      [
+        5,
+        4,
+        6,
+        3,
+        0
+      ],
+      [
+        5,
+        5,
+        0,
+        5,
+        3
+      ],
+      [
+        5,
+        5,
+        1,
+        0,
+        0
+      ],
+      [
+        5,
+        5,
+        2,
+        4,
+        4
+      ],
+      [
+        5,
+        5,
+        3,
+        6,
+        1
+      ],
+      [
+        5,
+        5,
+        4,
+        3,
+        4
+      ],
+      [
+        5,
+        5,
+        5,
+        5,
+        2
+      ],
+      [
+        5,
+        5,
+        6,
+        3,
+        5
+      ],
+      [
+        5,
+        6,
+        0,
+        3,
+        1
+      ],
+      [
+        5,
+        6,
+        1,
+        0,
+        5
+      ],
+      [
+        5,
+        6,
+        2,
+        2,
+        2
+      ],
+      [
+        5,
+        6,
+        3,
+        4,
+        0
+      ],
+      [
+        5,
+        6,
+        4,
+        1,
+        3
+      ],
+      [
+        5,
+        6,
+        5,
+        3,
+        0
+      ],
+      [
+        5,
+        6,
+        6,
+        1,
+        4
+      ],
+      [
+        6,
+        0,
+        0,
+        1,
+        2
+      ],
+      [
+        6,
+        0,
+        1,
+        3,
+        6
+      ],
+      [
+        6,
+        0,
+        2,
+        0,
+        3
+      ],
+      [
+        6,
+        0,
+        3,
+        2,
+        0
+      ],
+      [
+        6,
+        0,
+        4,
+        6,
+        4
+      ],
+      [
+        6,
+        0,
+        5,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        6,
+        6,
+        5
+      ],
+      [
+        6,
+        1,
+        0,
+        6,
+        1
+      ],
+      [
+        6,
+        1,
+        1,
+        3,
+        4
+      ],
+      [
+        6,
+        1,
+        2,
+        5,
+        2
+      ],
+      [
+        6,
+        1,
+        3,
+        0,
+        6
+      ],
+      [
+        6,
+        1,
+        4,
+        4,
+        3
+      ],
+      [
+        6,
+        1,
+        5,
+        6,
+        0
+      ],
+      [
+        6,
+        1,
+        6,
+        4,
+        4
+      ],
+      [
+        6,
+        2,
+        0,
+        4,
+        0
+      ],
+      [
+        6,
+        2,
+        1,
+        1,
+        3
+      ],
+      [
+        6,
+        2,
+        2,
+        3,
+        0
+      ],
+      [
+        6,
+        2,
+        3,
+        0,
+        4
+      ],
+      [
+        6,
+        2,
+        4,
+        2,
+        1
+      ],
+      [
+        6,
+        2,
+        5,
+        4,
+        6
+      ],
+      [
+        6,
+        2,
+        5,
+        6,
+        5
+      ],
+      [
+        6,
+        2,
+        6,
+        2,
+        2
+      ],
+      [
+        6,
+        3,
+        0,
+        4,
+        5
+      ],
+      [
+        6,
+        3,
+        1,
+        6,
+        2
+      ],
+      [
+        6,
+        3,
+        2,
+        1,
+        6
+      ],
+      [
+        6,
+        3,
+        3,
+        5,
+        3
+      ],
+      [
+        6,
+        3,
+        4,
+        0,
+        0
+      ],
+      [
+        6,
+        3,
+        5,
+        4,
+        4
+      ],
+      [
+        6,
+        3,
+        6,
+        0,
+        1
+      ],
+      [
+        6,
+        4,
+        0,
+        2,
+        3
+      ],
+      [
+        6,
+        4,
+        0,
+        5,
+        0
+      ],
+      [
+        6,
+        4,
+        2,
+        1,
+        4
+      ],
+      [
+        6,
+        4,
+        2,
+        4,
+        1
+      ],
+      [
+        6,
+        4,
+        4,
+        3,
+        1
+      ],
+      [
+        6,
+        4,
+        5,
+        5,
+        6
+      ],
+      [
+        6,
+        5,
+        0,
+        5,
+        5
+      ],
+      [
+        6,
+        5,
+        1,
+        0,
+        2
+      ],
+      [
+        6,
+        5,
+        2,
+        2,
+        6
+      ],
+      [
+        6,
+        5,
+        3,
+        6,
+        3
+      ],
+      [
+        6,
+        5,
+        4,
+        1,
+        0
+      ],
+      [
+        6,
+        5,
+        4,
+        1,
+        5
+      ],
+      [
+        6,
+        5,
+        5,
+        5,
+        4
+      ],
+      [
+        6,
+        5,
+        6,
+        1,
+        1
+      ],
+      [
+        6,
+        6,
+        0,
+        3,
+        3
+      ],
+      [
+        6,
+        6,
+        1,
+        5,
+        1
+      ],
+      [
+        6,
+        6,
+        2,
+        2,
+        4
+      ],
+      [
+        6,
+        6,
+        3,
+        4,
+        2
+      ],
+      [
+        6,
+        6,
+        4,
+        6,
+        6
+      ],
+      [
+        6,
+        6,
+        5,
+        3,
+        2
+      ],
+      [
+        6,
+        6,
+        6,
+        6,
+        0
+      ]
+    ],
+    "shannon_z7_quotient_classes_0_3_closed": [
+      {
+        "analytic_max_cosets": 33,
+        "analytic_max_lifted": 231,
+        "class_id": 0,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "lean_theorem": "exact_c7_3_blowup",
+        "lifted_sha256": "1ecdf51193d21669e812e3e668fb76276bffa1a6140ed507abddcc46d2694e72",
+        "proof_mechanism": "C_7^3 x K_7 exact quotient projection (alpha(C_7^3) = 33)",
+        "verified_lifted_size": 231,
+        "verified_quotient_size": 33,
+        "weight": 2
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 1,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "6aa3eec892a3777744786a0c262466beab062943b529e9e31a664e2ebaae8580",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 2,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "f90d5469fbdeb3f26e806bf38f80203a8cd80034e171d425e9131f70b251232b",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 3,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "120bbe005bf942eb739919a63e02f0f98553dd35e654a0cdae7e8c3573e94ef7",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      }
+    ],
+    "shannon_z7_quotient_classes_4_13": [
+      {
+        "class_id": 4,
+        "cpsat_upper_bound_cosets": 52,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "lifted_sha256": "502d0d2c69766873286eb42db9684c0781d4c1c8c9d8d5d133000b80314aa736",
+        "quotient_cosets": [
+          0,
+          36,
+          131,
+          145,
+          242,
+          339,
+          401,
+          437,
+          441,
+          476,
+          499,
+          534,
+          545,
+          642,
+          693,
+          740,
+          753,
+          811,
+          837,
+          851,
+          939,
+          1045,
+          1134,
+          1143,
+          1156,
+          1238,
+          1252,
+          1291,
+          1349,
+          1446,
+          1448,
+          1537,
+          1550,
+          1583,
+          1597,
+          1687,
+          1793,
+          1889,
+          1902,
+          1985,
+          1999,
+          2039,
+          2090,
+          2092,
+          2105,
+          2194,
+          2240,
+          2291,
+          2331,
+          2351
+        ],
+        "verified_lifted_size": 350,
+        "verified_quotient_size": 50
+      },
+      {
+        "class_id": 5,
+        "cpsat_upper_bound_cosets": 52,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          1,
+          3
+        ],
+        "lifted_sha256": "9506393766cfdf94ced0fd5b82c86e7b1c6b06477cafc35bc24a5bc75bace970",
+        "quotient_cosets": [
+          0,
+          86,
+          123,
+          160,
+          239,
+          276,
+          313,
+          376,
+          406,
+          443,
+          529,
+          566,
+          596,
+          682,
+          696,
+          782,
+          812,
+          849,
+          886,
+          972,
+          1002,
+          1065,
+          1102,
+          1139,
+          1218,
+          1255,
+          1292,
+          1329,
+          1392,
+          1422,
+          1508,
+          1545,
+          1575,
+          1661,
+          1698,
+          1761,
+          1798,
+          1828,
+          1865,
+          1951,
+          1981,
+          2018,
+          2081,
+          2118,
+          2204,
+          2234,
+          2271,
+          2308,
+          2387
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 6,
+        "cpsat_upper_bound_cosets": 52,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "lifted_sha256": "66752cb0b6da1486a4bce64a9d094381f859f94694db7c276fc9155f5014b991",
+        "quotient_cosets": [
+          0,
+          85,
+          121,
+          157,
+          242,
+          278,
+          314,
+          384,
+          413,
+          449,
+          534,
+          570,
+          606,
+          642,
+          712,
+          748,
+          826,
+          862,
+          898,
+          934,
+          1019,
+          1040,
+          1125,
+          1161,
+          1190,
+          1226,
+          1311,
+          1347,
+          1417,
+          1453,
+          1489,
+          1525,
+          1603,
+          1639,
+          1675,
+          1745,
+          1781,
+          1817,
+          1902,
+          1938,
+          1967,
+          2052,
+          2073,
+          2109,
+          2194,
+          2230,
+          2266,
+          2351,
+          2380
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 7,
+        "cpsat_upper_bound_cosets": 52,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "lifted_sha256": "98e2aee272b554b23797df2d57b114b3a2114f93d2b6dfe6a17ed6c03193fc9a",
+        "quotient_cosets": [
+          0,
+          69,
+          131,
+          193,
+          206,
+          268,
+          330,
+          382,
+          395,
+          457,
+          519,
+          581,
+          601,
+          663,
+          694,
+          756,
+          825,
+          838,
+          900,
+          962,
+          1024,
+          1076,
+          1089,
+          1151,
+          1213,
+          1226,
+          1288,
+          1357,
+          1381,
+          1443,
+          1505,
+          1525,
+          1587,
+          1649,
+          1711,
+          1742,
+          1804,
+          1817,
+          1879,
+          1941,
+          2003,
+          2016,
+          2096,
+          2109,
+          2171,
+          2233,
+          2302,
+          2315,
+          2377
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 8,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "lifted_sha256": "7a72cce7eb6ed9ff10693103e2bf6e777039c4551b018c12291ada45f8d3637b",
+        "quotient_cosets": [
+          0,
+          74,
+          140,
+          164,
+          232,
+          257,
+          323,
+          363,
+          429,
+          453,
+          521,
+          539,
+          612,
+          681,
+          718,
+          735,
+          810,
+          877,
+          901,
+          970,
+          988,
+          1073,
+          1092,
+          1166,
+          1183,
+          1259,
+          1277,
+          1350,
+          1381,
+          1455,
+          1472,
+          1541,
+          1615,
+          1632,
+          1705,
+          1737,
+          1810,
+          1830,
+          1897,
+          1921,
+          1994,
+          2013,
+          2099,
+          2119,
+          2186,
+          2210,
+          2276,
+          2351,
+          2369
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 9,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "lifted_sha256": "8fd200315f9e4a396bc2ae4ad28e3ffb423cf07b3cc9bc4d1c75528b366d7521",
+        "quotient_cosets": [
+          0,
+          2,
+          15,
+          27,
+          46,
+          61,
+          252,
+          306,
+          311,
+          488,
+          491,
+          535,
+          551,
+          556,
+          587,
+          590,
+          634,
+          721,
+          733,
+          736,
+          780,
+          1217,
+          1222,
+          1257,
+          1269,
+          1304,
+          1309,
+          1321,
+          1368,
+          1403,
+          1408,
+          1437,
+          1442,
+          1462,
+          1496,
+          1501,
+          1506,
+          1541,
+          1595,
+          1741,
+          1985,
+          2025,
+          2030,
+          2124,
+          2171,
+          2183,
+          2218,
+          2223,
+          2270,
+          2275
+        ],
+        "verified_lifted_size": 350,
+        "verified_quotient_size": 50
+      },
+      {
+        "class_id": 10,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "lifted_sha256": "6ff7930a3cca6ab0726639e26c7a6fb270b559a0db053c0d70ad1f1d6cdc5bdc",
+        "quotient_cosets": [
+          0,
+          12,
+          58,
+          63,
+          116,
+          167,
+          297,
+          464,
+          518,
+          523,
+          562,
+          577,
+          624,
+          629,
+          676,
+          728,
+          730,
+          740,
+          787,
+          792,
+          846,
+          1057,
+          1240,
+          1243,
+          1301,
+          1346,
+          1348,
+          1410,
+          1454,
+          1468,
+          1505,
+          1507,
+          1520,
+          1525,
+          1565,
+          1736,
+          1738,
+          1921,
+          1968,
+          1980,
+          2027,
+          2140,
+          2185,
+          2187,
+          2246,
+          2291,
+          2293,
+          2345,
+          2399
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 11,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          2,
+          3
+        ],
+        "lifted_sha256": "98a21ac21179bb88e75d6ea622f75030072a750c2fd1b25876b0eed1b3aecd58",
+        "quotient_cosets": [
+          0,
+          87,
+          102,
+          104,
+          170,
+          237,
+          332,
+          348,
+          415,
+          517,
+          578,
+          589,
+          660,
+          724,
+          756,
+          788,
+          822,
+          869,
+          886,
+          937,
+          1001,
+          1034,
+          1114,
+          1129,
+          1203,
+          1227,
+          1300,
+          1359,
+          1375,
+          1442,
+          1544,
+          1604,
+          1634,
+          1706,
+          1715,
+          1790,
+          1848,
+          1850,
+          1865,
+          1952,
+          1963,
+          2081,
+          2147,
+          2206,
+          2279,
+          2304,
+          2326,
+          2377,
+          2392
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 12,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "lifted_sha256": "52990a5733d20a206c33fd70b337c27c45144946145012077ff6bcb5118d265f",
+        "quotient_cosets": [
+          0,
+          86,
+          123,
+          160,
+          239,
+          276,
+          313,
+          352,
+          438,
+          475,
+          505,
+          542,
+          628,
+          658,
+          704,
+          741,
+          820,
+          857,
+          894,
+          973,
+          1010,
+          1056,
+          1086,
+          1172,
+          1209,
+          1239,
+          1276,
+          1362,
+          1401,
+          1438,
+          1475,
+          1554,
+          1591,
+          1628,
+          1714,
+          1753,
+          1790,
+          1820,
+          1906,
+          1943,
+          1980,
+          2010,
+          2105,
+          2135,
+          2172,
+          2209,
+          2295,
+          2325,
+          2362
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      },
+      {
+        "class_id": 13,
+        "cpsat_upper_bound_cosets": 54,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "lifted_sha256": "65bc460dcfc3ba57f138be63c19d0a07be4e2be1eb0901d911f46e81c257d82b",
+        "quotient_cosets": [
+          0,
+          5,
+          30,
+          77,
+          175,
+          212,
+          229,
+          259,
+          313,
+          375,
+          410,
+          457,
+          489,
+          536,
+          671,
+          681,
+          716,
+          861,
+          891,
+          915,
+          938,
+          977,
+          1036,
+          1041,
+          1054,
+          1175,
+          1222,
+          1350,
+          1367,
+          1493,
+          1495,
+          1530,
+          1577,
+          1594,
+          1624,
+          1656,
+          1715,
+          1720,
+          1740,
+          1752,
+          1848,
+          1883,
+          1952,
+          2036,
+          2162,
+          2172,
+          2174,
+          2209,
+          2341
+        ],
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49
+      }
+    ]
+  },
+  "workload_0_modal_v7_unittest": {
+    "elapsed_sec": 3.5018,
+    "errors": 0,
+    "failures": 0,
+    "modal_wall_sec": 6.9115,
+    "ortools_version": "9.15.6755",
+    "pysat_version": "1.9.dev27",
+    "skipped": 0,
+    "tests_run": 8,
+    "unittest_output": "test_01_coords_lee_distance_and_c7_5_verifier (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_01_coords_lee_distance_and_c7_5_verifier) ... ok\ntest_02_z7_quotient_generators_and_box32_injectivity (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_02_z7_quotient_generators_and_box32_injectivity) ... ok\ntest_03_analytic_z7_quotient_ceilings_match_lean_theorems (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_03_analytic_z7_quotient_ceilings_match_lean_theorems) ... ok\ntest_04_budget_guard_and_host_path_sanitizer (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_04_budget_guard_and_host_path_sanitizer) ... ok\ntest_05_ramsey_exact_verifier_and_transversal_deletion (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_05_ramsey_exact_verifier_and_transversal_deletion) ... ok\ntest_06_shannon_lns_and_pysat_dual_engine_small (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_06_shannon_lns_and_pysat_dual_engine_small) ... ok\ntest_07_z7_quotient_worker_smoke (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_07_z7_quotient_worker_smoke) ... ok\ntest_08_ramsey_target_cegar_and_tabu_smoke (test_strat_5ff621be75_modal_shannon_ramsey_v7.TestStrat5FF621BE75ModalV7.test_08_ramsey_target_cegar_and_tabu_smoke) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 3.467s\n\nOK\n",
+    "v7_module_sha256": "52c542829a3c87dcf0063036019a60c428e3480135db6bfecb8841fabf89c8ab",
+    "v7_test_sha256": "7aafed46746b06b71a241a430e35668e66bbf98f80f22d286a4053094c8f7cc2",
+    "was_successful": true,
+    "worker_host": "modal"
+  },
+  "workload_1a_shannon_14class_z7_quotient_summary": {
+    "analytic_closed_classes_0_3": [
+      {
+        "analytic_max_cosets": 33,
+        "analytic_max_lifted": 231,
+        "class_id": 0,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          0,
+          1,
+          2
+        ],
+        "lean_theorem": "exact_c7_3_blowup",
+        "lifted_sha256": "1ecdf51193d21669e812e3e668fb76276bffa1a6140ed507abddcc46d2694e72",
+        "proof_mechanism": "C_7^3 x K_7 exact quotient projection (alpha(C_7^3) = 33)",
+        "verified_lifted_size": 231,
+        "verified_quotient_size": 33,
+        "weight": 2
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 1,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "6aa3eec892a3777744786a0c262466beab062943b529e9e31a664e2ebaae8580",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 2,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "f90d5469fbdeb3f26e806bf38f80203a8cd80034e171d425e9131f70b251232b",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      },
+      {
+        "analytic_max_cosets": 49,
+        "analytic_max_lifted": 343,
+        "class_id": 3,
+        "exact_optimum_proved": true,
+        "generator": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lean_theorem": "AlpLabModalV7Soundness.weight3_z7_quotient_le_49_and_343",
+        "lifted_sha256": "120bbe005bf942eb739919a63e02f0f98553dd35e654a0cdae7e8c3573e94ef7",
+        "proof_mechanism": "K_4 x C_7^3 2x2-square rounding floor(33/7)=4 -> 4*m <= 196 -> m <= 49",
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 3
+      }
+    ],
+    "classes_4_13_results": [
+      {
+        "analytic_max_cosets": 52,
+        "analytic_max_lifted": 364,
+        "box32_cliques_count": 2401,
+        "class_id": 4,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 52,
+        "cpsat_upper_bound_lifted": 364,
+        "elapsed_sec": 24.5303,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          1,
+          2
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 1015,
+        "ils_plateau_moves": 47013,
+        "ils_steps": 196726,
+        "lifted_sha256": "502d0d2c69766873286eb42db9684c0781d4c1c8c9d8d5d133000b80314aa736",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 50,
+        "verified_lifted_size": 350,
+        "verified_quotient_size": 50,
+        "weight": 4,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 52,
+        "analytic_max_lifted": 364,
+        "box32_cliques_count": 2401,
+        "class_id": 5,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 52,
+        "cpsat_upper_bound_lifted": 364,
+        "elapsed_sec": 24.5034,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          1,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 1100,
+        "ils_plateau_moves": 30990,
+        "ils_steps": 194000,
+        "lifted_sha256": "9506393766cfdf94ced0fd5b82c86e7b1c6b06477cafc35bc24a5bc75bace970",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 4,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 52,
+        "analytic_max_lifted": 364,
+        "box32_cliques_count": 2401,
+        "class_id": 6,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 52,
+        "cpsat_upper_bound_lifted": 364,
+        "elapsed_sec": 24.5363,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 972,
+        "ils_plateau_moves": 39071,
+        "ils_steps": 181497,
+        "lifted_sha256": "66752cb0b6da1486a4bce64a9d094381f859f94694db7c276fc9155f5014b991",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 4,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 52,
+        "analytic_max_lifted": 364,
+        "box32_cliques_count": 2401,
+        "class_id": 7,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 52,
+        "cpsat_upper_bound_lifted": 364,
+        "elapsed_sec": 24.5499,
+        "exact_optimum_proved": false,
+        "generator": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 896,
+        "ils_plateau_moves": 40584,
+        "ils_steps": 177280,
+        "lifted_sha256": "98e2aee272b554b23797df2d57b114b3a2114f93d2b6dfe6a17ed6c03193fc9a",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 4,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 8,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.6434,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 1067,
+        "ils_plateau_moves": 37061,
+        "ils_steps": 177824,
+        "lifted_sha256": "7a72cce7eb6ed9ff10693103e2bf6e777039c4551b018c12291ada45f8d3637b",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 5,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 9,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.7952,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          1,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 857,
+        "ils_plateau_moves": 22917,
+        "ils_steps": 168731,
+        "lifted_sha256": "8fd200315f9e4a396bc2ae4ad28e3ffb423cf07b3cc9bc4d1c75528b366d7521",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 50,
+        "verified_lifted_size": 350,
+        "verified_quotient_size": 50,
+        "weight": 5,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 10,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.6127,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 1160,
+        "ils_plateau_moves": 46056,
+        "ils_steps": 180548,
+        "lifted_sha256": "6ff7930a3cca6ab0726639e26c7a6fb270b559a0db053c0d70ad1f1d6cdc5bdc",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 5,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 11,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.3026,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          2,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 1150,
+        "ils_plateau_moves": 44723,
+        "ils_steps": 198010,
+        "lifted_sha256": "98a21ac21179bb88e75d6ea622f75030072a750c2fd1b25876b0eed1b3aecd58",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 5,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 12,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.5669,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          1,
+          3,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 886,
+        "ils_plateau_moves": 34624,
+        "ils_steps": 186752,
+        "lifted_sha256": "52990a5733d20a206c33fd70b337c27c45144946145012077ff6bcb5118d265f",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 5,
+        "worker_host": "modal"
+      },
+      {
+        "analytic_max_cosets": 54,
+        "analytic_max_lifted": 378,
+        "box32_cliques_count": 2401,
+        "class_id": 13,
+        "cpsat_status": "FEASIBLE",
+        "cpsat_upper_bound_cosets": 54,
+        "cpsat_upper_bound_lifted": 378,
+        "elapsed_sec": 24.9226,
+        "exact_optimum_proved": false,
+        "generator": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "heptagon_tube_cuts": 4802,
+        "hyperplane_pair_cuts": 35,
+        "ils_one_for_two_gains": 726,
+        "ils_plateau_moves": 35845,
+        "ils_steps": 136016,
+        "lifted_sha256": "65bc460dcfc3ba57f138be63c19d0a07be4e2be1eb0901d911f46e81c257d82b",
+        "reaches_368": false,
+        "residual_edges_count": 0,
+        "seed_coset_count": 49,
+        "verified_lifted_size": 343,
+        "verified_quotient_size": 49,
+        "weight": 5,
+        "worker_host": "modal"
+      }
+    ],
+    "exact_optimum_classes_proved_total": 4,
+    "max_verified_lifted_size_across_14_classes": 350,
+    "modal_wall_sec": 30.8388,
+    "remote_open_shards_4_13": 10,
+    "total_classes": 14,
+    "total_ils_1for2_gains": 9829,
+    "total_ils_steps": 1797384,
+    "weight_le_4_strict_lt_368_classes_certified": 8,
+    "worker_sec_sum": 245.9633
+  },
+  "workload_1b_shannon_3layer_and_cross_basin_summary": {
+    "infeasible_count": 2,
+    "jobs_tested": 40,
+    "modal_wall_sec": 32.9823,
+    "pysat_unsat_confirmed": 0,
+    "seed_ps_sha256": "6d5b629f838f772d5536033a57784ed6bccd6636c9e02e7dc95452300e673418",
+    "seed_v26_sha256": "2b09ec9de5cde219284e322247ca45ae8843fd32a0854f792a44e4fe86fe4a0b",
+    "seed_v29_sha256": "d602a152be1796115a3d2710a2ebd37cebd01a14337a6e91540f65383986354d",
+    "shards": 10,
+    "symdiff_v26_v29_count": 34,
+    "timeout_count": 38,
+    "witnesses_368_found": 0,
+    "worker_sec_sum": 258.4677
+  },
+  "workload_2a_ramsey_indep_triple_and_quad4_cegar_summary": {
+    "improved_deg9_lt20_count": 0,
+    "infeasible_le_19_certified": 0,
+    "jobs_tested": 45,
+    "modal_wall_sec": 66.6898,
+    "seed_deg9_20_sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c",
+    "seed_unres17_sha256": "85b3a983685bdff8e9b6f08d032168a09feacda834ce7c073e6a940559038a21",
+    "shards": 5,
+    "worker_sec_sum": 293.6664
+  },
+  "workload_2b_ramsey_tabu_2tri_and_n39_summary": {
+    "best_deg9_I10": 20,
+    "modal_wall_sec": 24.3732,
+    "shards": 5,
+    "total_2tri_swaps_accepted": 6215,
+    "total_accepted": 23031,
+    "total_evals": 138909,
+    "total_steps": 23077,
+    "unique_deg9_le20_basins_harvested": 1,
+    "unique_n39_r3_10_witnesses_verified": 0,
+    "worker_sec_sum": 100.072
+  }
+}
