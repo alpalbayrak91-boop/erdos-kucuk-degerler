@@ -50,19 +50,34 @@ for _p in (str(THIS_DIR), str(MODAL_GUARD_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from strat_6f146b5d98_unittest_drat_runner import (  # type: ignore
-    FreeTierBudgetGuard,
-    LRAT_CPP_CHECKER_SOURCE,
-    NANO_USD_PER_USD,
-    SINGLE_MODULE_RUNNER_SOURCE,
-    check_modal_token_preflight,
-    discover_local_drat_pairs,
-    partition_modules_into_shards,
-    query_modal_spend_usd,
-    remote_drat_trim_worker_core,
-    remote_unittest_shard_core,
-    validate_teslim_report_schema,
-)
+try:
+    from modal_strat_6f146b5d98_unittest_drat_runner import (  # type: ignore
+        FreeTierBudgetGuard,
+        LRAT_CPP_CHECKER_SOURCE,
+        NANO_USD_PER_USD,
+        SINGLE_MODULE_RUNNER_SOURCE,
+        check_modal_token_preflight,
+        discover_local_drat_pairs,
+        partition_modules_into_shards,
+        query_modal_spend_usd,
+        remote_drat_trim_worker_core,
+        remote_unittest_shard_core,
+        validate_teslim_report_schema,
+    )
+except ImportError:
+    from strat_6f146b5d98_unittest_drat_runner import (  # type: ignore
+        FreeTierBudgetGuard,
+        LRAT_CPP_CHECKER_SOURCE,
+        NANO_USD_PER_USD,
+        SINGLE_MODULE_RUNNER_SOURCE,
+        check_modal_token_preflight,
+        discover_local_drat_pairs,
+        partition_modules_into_shards,
+        query_modal_spend_usd,
+        remote_drat_trim_worker_core,
+        remote_unittest_shard_core,
+        validate_teslim_report_schema,
+    )
 
 try:
     import modal  # type: ignore
