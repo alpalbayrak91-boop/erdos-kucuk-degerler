@@ -1,0 +1,15 @@
+{
+  "task_id": "IS-GUNDEM01-E878-KOR-HAKEM",
+  "paket_kodu": "FLEX-202612121001-6AB6E4",
+  "referee_account": "hortazork",
+  "original_author_account": "fsporkulubu9",
+  "coi": 0,
+  "source_episode": "V15-TUR-20261212100107-6268AC",
+  "verification_date_utc": "2026-12-16",
+  "b_files": {
+    "b_OEIS_00107_6268AC_1_erdos703_T_n_2.txt": {"bytes": 42, "sha256": "cfb6d35762d7e79a1ac105391deb59a2cf3a7692b2fc2d41e830ff3bb8ea0495", "range": "1..9"},
+    "b_OEIS_00107_6268AC_2_erdos767_g_3_n_solver1_8.txt": {"bytes": 36, "sha256": "06dc8b38d84f0a063b5ecd9362203e0f46be09deba7c7b847ac09c405a3535fb", "range": "1..8"},
+    "b_OEIS_00107_6268AC_2_erdos767_g_3_n_chen_ning1_100.txt": {"bytes": 660, "sha256": "23c93ea69cf43d5693c033cbaa9f7f0482373398602df20c3c4f41f1ec7ecfe8", "range": "1..100"},
+    "b_OEIS_00107_6268AC_3_erdos878_F_n_dual1_300.txt": {"bytes": 2197, "sha256": "954906d746da1577f1cbb8ae1f9d9dda3e554c876eb79791c50d97ab93d00831", "range": "1..300"}
+  }
+}
