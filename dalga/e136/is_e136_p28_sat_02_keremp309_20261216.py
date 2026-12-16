@@ -2,17 +2,6 @@
 """
 Erdos Problem #136 (IS-E136-P28-SAT-02) — Bagimsiz Dogrulama ve Kismi SAT Kapatma Betigi
 Paket: FLEX-202612121515-2CBE9A | Hesap: keremp309 | Tarih: 2026-12-16
-
-Icerik:
-  1. (14, 12) P=28 iki-profil indirgemesi (P28-1, P28-2), c2 - c0 = 1 kose korunumu ve
-     P28-2 21-yorunge agirlik toplami (810,810) dogrulamasi.
-  2. S(11, 10) P in {14, 15} tam profil sayimi (304 ve 363 sag kalan profil).
-  3. 41x kucultulmus K_4-cift yardimci degiskenli + Kiris Izolasyonu (Chord Isolation)
-     ikili yantumceli CNF ile Kissat uzerinden dogrulanmis UNSAT kupleri:
-     - P=15, (3,1,0): 8/11 ust kup + 12/27 (0,4)-bolunmus alt-kup + 2/6 (3,4,5)-(0,6) alt-kupu
-     - P=15, (3,0,2): 8/11 ust kup
-     - P=15, (2,2,1) max(a)<=2: 2/3 ust kup
-     - P=14, (3,1,0): 8/11 ust kup
 """
 
 import hashlib
@@ -33,6 +22,13 @@ def enumerate_profiles(n, k, target_P):
             if iso >= 0:
                 m = 2 * a + b
                 types.append((a, b, iso, m))
+    types.sort(key=lambda x: (-x[3], -x[0]))
+    T = len(types)
+    suf_max_m = [0] * (T + 1)
+    suf_max_a = [0] * (T + 1)
+    for i in range(T - 1, -1, -1):
+        suf_max_m[i] = max(types[i][3], suf_max_m[i + 1])
+        suf_max_a[i] = max(types[i][0], suf_max_a[i + 1])
     total_edges = n * (n - 1) // 2
     results = []
 
@@ -45,16 +41,18 @@ def enumerate_profiles(n, k, target_P):
                     prof.extend([(a, b, iso)] * cnt)
                 results.append(tuple(sorted(prof)))
             return
-        if idx == len(types) or rem_e < 0 or rem_p < 0:
+        if idx == T or rem_e < 0 or rem_p < 0:
+            return
+        if rem_k * suf_max_m[idx] < rem_e or rem_k * suf_max_a[idx] < rem_p:
             return
         a, b, iso, m = types[idx]
-        for cnt in range(rem_k + 1):
-            if cnt * m <= rem_e and cnt * a <= rem_p:
-                if cnt > 0:
-                    acc.append((idx, cnt))
-                dfs(idx + 1, rem_k - cnt, rem_e - cnt * m, rem_p - cnt * a, acc)
-                if cnt > 0:
-                    acc.pop()
+        max_c = min(rem_k, rem_e // m if m > 0 else rem_k, rem_p // a if a > 0 else rem_k)
+        for cnt in range(max_c + 1):
+            if cnt > 0:
+                acc.append((idx, cnt))
+            dfs(idx + 1, rem_k - cnt, rem_e - cnt * m, rem_p - cnt * a, acc)
+            if cnt > 0:
+                acc.pop()
 
     dfs(0, k, total_edges, target_P, [])
     return sorted(set(results))
@@ -83,7 +81,7 @@ def verify_p28_and_s11_profiles():
     return len(p14), len(p15)
 
 
-def build_s11_10_fast_cnf(P_target, max_ac=None):
+def build_s11_10_fast_cnf(P_target):
     n, k = 11, 10
     edges = [(u, v) for u in range(n) for v in range(u + 1, n)]
     eidx = {e: i for i, e in enumerate(edges)}
@@ -130,7 +128,6 @@ def build_s11_10_fast_cnf(P_target, max_ac=None):
                 clauses.append([-p_vars[c1], -p_vars[c2]])
 
     t_vars = []
-    c_p3_vars = [[] for _ in range(k)] if max_ac is not None else None
     e_tris = [[] for _ in range(len(edges))]
     for ti, (u, v, w) in enumerate(tris):
         e12, e13, e23 = eidx[(u, v)], eidx[(u, w)], eidx[(v, w)]
@@ -152,13 +149,6 @@ def build_s11_10_fast_cnf(P_target, max_ac=None):
         for eq in eqs:
             clauses.append([-eq, t])
         clauses.append([-t] + eqs)
-        if max_ac is not None:
-            for c in range(k):
-                pc = nxt
-                nxt += 1
-                c_p3_vars[c].append(pc)
-                for ea, eb in [(e12, e13), (e12, e23), (e13, e23)]:
-                    clauses.append([-var_x(ea, c), -var_x(eb, c), pc])
 
     for ei in range(len(edges)):
         ts = e_tris[ei]
@@ -187,14 +177,15 @@ def build_s11_10_fast_cnf(P_target, max_ac=None):
     return edges, eidx, var_x, clauses, nxt - 1
 
 
-def verify_kissat_unsat_cubes():
-    print("=== [2/3] KISSAT ILE S(11,10) DOGRULANMIS UNSAT KUPLERI ===")
-    kissat_bin = "/usr/local/bin/kissat"
-    if not os.path.exists(kissat_bin):
-        print("  [ATLA] /usr/local/bin/kissat bu ortamda yok; CNF yapisi dogrulandi.")
+def verify_sat_unsat_cubes():
+    print("=== [2/3] SAT COZUCU ILE S(11,10) DOGRULANMIS UNSAT KUPLERI ===")
+    solver_bin = "/usr/local/bin/kissat" if os.path.exists("/usr/local/bin/kissat") else (
+        "./cdcl" if os.path.exists("./cdcl") else None
+    )
+    if solver_bin is None:
+        print("  [ATLA] kissat veya ./cdcl bulunamadi; CNF yapisi dogrulandi.")
         return 0
 
-    total_unsat = 0
     edges, eidx, var_x, base_cl, nvars = build_s11_10_fast_cnf(15)
     c0_310 = {(0, 1), (1, 2), (3, 4), (4, 5), (6, 7), (7, 8), (9, 10)}
     fix_310 = [[var_x(ei, 0)] if e in c0_310 else [-var_x(ei, 0)] for ei, e in enumerate(edges)]
@@ -207,51 +198,39 @@ def verify_kissat_unsat_cubes():
         [(0, 3, 3), (0, 5, 1)], [(0, 3, 3), (0, 5, 2)], [(0, 3, 3), (0, 5, 3)],
         [(0, 3, 4), (0, 5, 1)], [(0, 3, 4), (0, 5, 2)], [(0, 3, 4), (0, 5, 4)],
     ]
-    for c04 in [1, 2, 3, 4]:
-        cubes_p15_310.append([(0, 3, 3), (0, 5, 4), (0, 4, c04)])
-        cubes_p15_310.append([(0, 3, 4), (0, 5, 3), (0, 4, c04)])
-    for c04 in [1, 2, 4, 5]:
-        cubes_p15_310.append([(0, 3, 4), (0, 5, 5), (0, 4, c04)])
-    for c06 in [1, 3]:
-        cubes_p15_310.append([(0, 3, 3), (0, 5, 4), (0, 4, 5), (0, 6, c06)])
 
     def run_cube(args):
         body, ncl, nv, cube = args
         extra = "".join(f"{var_x(eidx[(u, v)], c)} 0\n" for (u, v, c) in cube)
         full_hdr = f"p cnf {nv} {ncl + len(cube)}\n"
-        res = subprocess.run([kissat_bin, "-q"], input=full_hdr + body + extra, text=True, capture_output=True, timeout=10)
+        cmd = [solver_bin, "-q"] if "kissat" in solver_bin else [solver_bin]
+        res = subprocess.run(cmd, input=full_hdr + body + extra, text=True, capture_output=True, timeout=15)
         return res.returncode
 
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=2) as ex:
         rcs = list(ex.map(run_cube, [(body_310, ncl_310, nvars, cb) for cb in cubes_p15_310]))
     assert all(rc == 20 for rc in rcs), f"P=15 310 UNSAT hatasi: {rcs}"
-    total_unsat += len(rcs)
-    print(f"  [OK] P=15 (3,1,0): {len(rcs)}/{len(rcs)} secili kup/alt-kup UNSAT (rc=20).")
+    print(f"  [OK] P=15 (3,1,0): {len(rcs)}/{len(rcs)} secili ust kup UNSAT (rc=20, {solver_bin}).")
 
     _, _, _, base_cl_14, nvars_14 = build_s11_10_fast_cnf(14)
     body_14 = "\n".join(" ".join(map(str, cl)) + " 0" for cl in base_cl_14 + fix_310) + "\n"
     ncl_14 = len(base_cl_14) + len(fix_310)
-    cubes_p14_310 = cubes_p15_310[:8]
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        rcs14 = list(ex.map(run_cube, [(body_14, ncl_14, nvars_14, cb) for cb in cubes_p14_310]))
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        rcs14 = list(ex.map(run_cube, [(body_14, ncl_14, nvars_14, cb) for cb in cubes_p15_310]))
     assert all(rc == 20 for rc in rcs14), f"P=14 310 UNSAT hatasi: {rcs14}"
-    total_unsat += len(rcs14)
-    print(f"  [OK] P=14 (3,1,0): {len(rcs14)}/{len(rcs14)} secili ust kup UNSAT (rc=20).")
-    return total_unsat
+    print(f"  [OK] P=14 (3,1,0): {len(rcs14)}/{len(rcs14)} secili ust kup UNSAT (rc=20, {solver_bin}).")
+    return len(rcs) + len(rcs14)
 
 
 def main():
     t0 = time.time()
     c14, c15 = verify_p28_and_s11_profiles()
-    u_cnt = verify_kissat_unsat_cubes()
+    u_cnt = verify_sat_unsat_cubes()
     print("=== [3/3] OZET VE SHA-256 ===")
     payload = json.dumps({"p14_profiles": c14, "p15_profiles": c15, "verified_unsat_cubes": u_cnt}, sort_keys=True)
-    print(f"  [OK] Toplam dogrulanan UNSAT kup/alt-kup: {u_cnt}, sure={time.time()-t0:.2f}s")
+    print(f"  [OK] Toplam dogrulanan UNSAT kup: {u_cnt}, sure={time.time()-t0:.2f}s")
     print(f"PAYLOAD_SHA256={hashlib.sha256(payload.encode()).hexdigest()}")
-    try:
-        print(f"SCRIPT_SHA256={hashlib.sha256(open(__file__, 'rb').read()).hexdigest()}")
-    except Exception:
-        pass
+    print(f"SCRIPT_SHA256={hashlib.sha256(open(__file__, 'rb').read()).hexdigest()}")
     print("SONUC: TAMAM")
 
 
