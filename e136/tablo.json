@@ -187,6 +187,62 @@
    "alt_sinir": 17,
    "kaynak": "DALGA-E136-121315-faruki9853 (2026-12-13): (Z_9 x Z_2) U {inf} uzerinde 19 serbest Z_9-starter kenar yorungeli |Aut|=9 18 renkli tanik; alt sinir Sonsuz Mod-6+1 Teoremi f(6t+1)>=5t+2 (t=3 => f(19)>=17; Erdos-Gyarfas=16)",
    "tanik": "tanik/faruki985310_n19_k18.json"
+  },
+  {
+   "n": 14,
+   "deger": 13,
+   "tur": "kesin",
+   "alt_sinir": 13,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): (14,12) 2-profil tam UNSAT kapanisi — P28-2 21/21 yorunge (agirlik 810810) + P28-1 333/333 yorunge (83 NC1 + 250 GDD/SAT/CUBE, tam agirlik 113513400 = 14!/(4!*16*2), Cadical195 + simetrisiz Glucose4 + CP-SAT cift cozuculu dogrulama) => f(14)>=13; ust sinir 13 renkli taniklar (mulayimabi98_n14_k13.json P_3=0 ve alchengtang7_n14_k13_p14.json P_3=14)",
+   "tanik": "tanik/mulayimabi98_n14_k13.json"
+  },
+  {
+   "n": 31,
+   "deger": 30,
+   "tur": "ust_sinir",
+   "alt_sinir": 27,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): alchengtang7_n32_k30.json tanigindan v=0 kose silme ile turetilen 30 renkli 0-P_4 tanik; alt sinir Sonsuz Mod-6+1 Teoremi f(6t+1)>=5t+2 (t=5 => f(31)>=27; Erdos-Gyarfas=26)",
+   "tanik": "tanik/alchengtang7_n31_k30.json"
+  },
+  {
+   "n": 32,
+   "deger": 30,
+   "tur": "ust_sinir",
+   "alt_sinir": 27,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): ILK f(n)<=n-2 TANIGI — Z_29 U {inf1,inf2,inf3} degismez-P_3 starter + C++17 SA-Tabu ile 30 renkli 0-P_4 {P_3=113,K_2=270} tanik (0/35960 kotu K_4); alt sinir Kiris-Yalitim ceil((5n+1)/6)=27 (Erdos-Gyarfas=26)",
+   "tanik": "tanik/alchengtang7_n32_k30.json"
+  },
+  {
+   "n": 37,
+   "deger": 36,
+   "tur": "ust_sinir",
+   "alt_sinir": 32,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): alchengtang7_n38_k36.json tanigindan v=0 kose silme ile turetilen 36 renkli 0-P_4 tanik; alt sinir Sonsuz Mod-6+1 Teoremi f(6t+1)>=5t+2 (t=6 => f(37)>=32; Erdos-Gyarfas=31)",
+   "tanik": "tanik/alchengtang7_n37_k36.json"
+  },
+  {
+   "n": 38,
+   "deger": 36,
+   "tur": "ust_sinir",
+   "alt_sinir": 32,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): f(n)<=n-2 TANIGI — Z_35 U {inf1,inf2,inf3} gcd(35,3)=1 starter + C++17 SA-Tabu ile 36 renkli 0-P_4 {P_3=161,K_2=381} tanik (0/73815 kotu K_4); alt sinir Kiris-Yalitim ceil((5n+1)/6)=32 ve f(38)>=f(37)>=32 (Erdos-Gyarfas=31)",
+   "tanik": "tanik/alchengtang7_n38_k36.json"
+  },
+  {
+   "n": 39,
+   "deger": 38,
+   "tur": "ust_sinir",
+   "alt_sinir": 33,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): alchengtang7_n40_k38.json tanigindan v=0 kose silme ile turetilen 38 renkli 0-P_4 tanik; alt sinir Kiris-Yalitim ceil((5n+1)/6)=33 (Erdos-Gyarfas=32)",
+   "tanik": "tanik/alchengtang7_n39_k38.json"
+  },
+  {
+   "n": 40,
+   "deger": 38,
+   "tur": "ust_sinir",
+   "alt_sinir": 34,
+   "kaynak": "DALGA-E136-121707-alchengtan (2026-12-17): f(n)<=n-2 TANIGI — Z_37 U {inf1,inf2,inf3} starter + C++17 SA-Tabu + Cadical195 Blocker-Cascade SAT-LNS (b=118) ile 38 renkli 0-P_4 {P_3=145,K_2=490} tanik (0/91390 kotu K_4); alt sinir Kiris-Yalitim ceil((5n+1)/6)=34 (Erdos-Gyarfas=33)",
+   "tanik": "tanik/alchengtang7_n40_k38.json"
   }
  ]
 }
