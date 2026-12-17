@@ -1,0 +1,841 @@
+{
+  "meta": {
+    "date": "2026-12-17",
+    "wave": "KOMUTAN-DALGA-20261217-18-fsporkulubu9",
+    "branch": "KOL-6",
+    "topic": "KONU-3-LEAN4-META-DENETIM",
+    "target_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture204.lean",
+    "target_theorem": "WrittenOnTheWallII.GraphConjecture204.conjecture204",
+    "verdict": "FALSE_COUNTEREXAMPLE_PROVEN",
+    "hygiene": {
+      "chr36_count": 0,
+      "python_ast_assert_count": 0,
+      "verifier_script": "konu3_leankapi/verify_wowii204_palomar_20261217.py",
+      "verifier_bytes": 37665,
+      "verifier_sha256": "3a75594e55488c09947def712ce14fadd466f543ad138e316f3017189c3f40ac"
+    }
+  },
+  "n_min": 8,
+  "n_min_strict": 10,
+  "c_204_n2_to_n9": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    4
+  ],
+  "c_204_n1_to_n10": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    4,
+    16
+  ],
+  "strict_c_204_n2_to_n10": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "census_n2_to_n9": {
+    "total_connected_graphs": 273192,
+    "total_traceable_graphs": 259308,
+    "total_non_traceable_graphs": 13884,
+    "total_prefiltered_non_traceable_graphs": 8757,
+    "total_counterexamples": 5,
+    "orders": [
+      {
+        "n": 2,
+        "connected": 1,
+        "prefilter_med_le_nm4": 0,
+        "traceable": 1,
+        "non_traceable": 0,
+        "non_traceable_prefiltered": 0,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": null
+      },
+      {
+        "n": 3,
+        "connected": 2,
+        "prefilter_med_le_nm4": 0,
+        "traceable": 2,
+        "non_traceable": 0,
+        "non_traceable_prefiltered": 0,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": null
+      },
+      {
+        "n": 4,
+        "connected": 6,
+        "prefilter_med_le_nm4": 1,
+        "traceable": 5,
+        "non_traceable": 1,
+        "non_traceable_prefiltered": 0,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": -4.0
+      },
+      {
+        "n": 5,
+        "connected": 21,
+        "prefilter_med_le_nm4": 8,
+        "traceable": 18,
+        "non_traceable": 3,
+        "non_traceable_prefiltered": 0,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": -1.0
+      },
+      {
+        "n": 6,
+        "connected": 112,
+        "prefilter_med_le_nm4": 62,
+        "traceable": 91,
+        "non_traceable": 21,
+        "non_traceable_prefiltered": 1,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": -1.0
+      },
+      {
+        "n": 7,
+        "connected": 853,
+        "prefilter_med_le_nm4": 673,
+        "traceable": 734,
+        "non_traceable": 119,
+        "non_traceable_prefiltered": 27,
+        "c_204": 0,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": -1.0
+      },
+      {
+        "n": 8,
+        "connected": 11117,
+        "prefilter_med_le_nm4": 9748,
+        "traceable": 10030,
+        "non_traceable": 1087,
+        "non_traceable_prefiltered": 371,
+        "c_204": 1,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": 0.0
+      },
+      {
+        "n": 9,
+        "connected": 261080,
+        "prefilter_med_le_nm4": 254692,
+        "traceable": 248427,
+        "non_traceable": 12653,
+        "non_traceable_prefiltered": 8358,
+        "c_204": 4,
+        "strict_c_204": 0,
+        "max_excess_non_traceable": 0.0
+      }
+    ],
+    "bonus_order_10": {
+      "n": 10,
+      "connected": 11716571,
+      "non_traceable": 233999,
+      "c_204": 16,
+      "strict_c_204": 1,
+      "max_excess_non_traceable": 1.0,
+      "unique_strict_witness_g6": "I?qa`bo{?",
+      "all_16_witnesses_g6": [
+        "I??FCpsV?",
+        "I??F?zWl?",
+        "I??FFb[r_",
+        "I??FEror_",
+        "I??FErUz?",
+        "I??FEfgv?",
+        "I??FEfkv?",
+        "I??FEv[\u007c?",
+        "I??FeZgt_",
+        "I??FeZwx_",
+        "I??FfZwx_",
+        "I?ACNNUn_",
+        "I?ACNN]n_",
+        "I?ACNnmv_",
+        "I?B@t`g@w",
+        "I?qa`bo{?"
+      ]
+    }
+  },
+  "witnesses": {
+    "n8_unique_minimum_counterexample": {
+      "g6": "G?BvUo",
+      "n": 8,
+      "edges": 12,
+      "edge_list": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "deg_G": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "deg_Gc": [
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "circ_ind": 6,
+      "median_Gc": 4.0,
+      "rhs_2_plus_median": 6.0,
+      "excess": 0.0,
+      "ratio": 1.0,
+      "bipartite_parts": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "toughness_separator": {
+        "cutset": [
+          5,
+          6,
+          7
+        ],
+        "component_sizes": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "automorphism_group_order": 12,
+      "kirchhoff_spanning_trees": 294,
+      "isomorphic_to_upstream_docstring": true,
+      "upstream_to_g6_bijection": [
+        5,
+        6,
+        7,
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "n8_half_integer_near_misses": [
+      {
+        "g6": "G?Bedo",
+        "deg_Gc": [
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          6
+        ],
+        "circ_ind": 6,
+        "median_Gc_real": 4.5,
+        "excess_real": -0.5,
+        "note": "Lean Real.instDivInvMonoid evaluates (4+5)/2 = 4.5 so 2 + 4.5 = 6.5 > 6 (not a counterexample)"
+      },
+      {
+        "g6": "G?Beto",
+        "deg_Gc": [
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "circ_ind": 6,
+        "median_Gc_real": 4.5,
+        "excess_real": -0.5,
+        "note": "Lean Real.instDivInvMonoid evaluates (4+5)/2 = 4.5 so 2 + 4.5 = 6.5 > 6 (not a counterexample)"
+      }
+    ],
+    "n9_counterexamples": [
+      {
+        "g6": "H?ABv`k",
+        "n": 9,
+        "edges": 13,
+        "edge_list": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "deg_G": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "deg_Gc": [
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6
+        ],
+        "circ_ind": 7,
+        "median_Gc": 5.0,
+        "excess": 0.0,
+        "bipartite": false,
+        "toughness_separator": {
+          "cutset": [
+            6,
+            7,
+            8
+          ],
+          "component_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "automorphism_group_order": 4,
+        "kirchhoff_spanning_trees": 399
+      },
+      {
+        "g6": "H?AFMi{",
+        "n": 9,
+        "edges": 14,
+        "edge_list": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "deg_G": [
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5
+        ],
+        "deg_Gc": [
+          3,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          7
+        ],
+        "circ_ind": 6,
+        "median_Gc": 4.0,
+        "excess": 0.0,
+        "bipartite": false,
+        "toughness_separator": {
+          "cutset": [
+            6,
+            7,
+            8
+          ],
+          "component_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "automorphism_group_order": 4,
+        "kirchhoff_spanning_trees": 490
+      },
+      {
+        "g6": "H?AFMy{",
+        "n": 9,
+        "edges": 15,
+        "edge_list": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "deg_G": [
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          5,
+          5
+        ],
+        "deg_Gc": [
+          3,
+          3,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6
+        ],
+        "circ_ind": 6,
+        "median_Gc": 4.0,
+        "excess": 0.0,
+        "bipartite": false,
+        "toughness_separator": {
+          "cutset": [
+            6,
+            7,
+            8
+          ],
+          "component_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "automorphism_group_order": 8,
+        "kirchhoff_spanning_trees": 1260
+      },
+      {
+        "g6": "H?AFnZ[",
+        "n": 9,
+        "edges": 16,
+        "edge_list": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ]
+        ],
+        "deg_G": [
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5
+        ],
+        "deg_Gc": [
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6
+        ],
+        "circ_ind": 6,
+        "median_Gc": 4.0,
+        "excess": 0.0,
+        "bipartite": false,
+        "toughness_separator": {
+          "cutset": [
+            6,
+            7,
+            8
+          ],
+          "component_sizes": [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "automorphism_group_order": 12,
+        "kirchhoff_spanning_trees": 2430
+      }
+    ]
+  },
+  "infinite_families_and_theorems": {
+    "lemma_1_non_traceable_induced_cycle_cap": "For every connected non-traceable simple graph G on n >= 2 vertices, circ_ind(G) <= n - 2.",
+    "lemma_2_chvatal_complement_median_floor": "For every connected non-traceable simple graph G on n >= 2 vertices, median(G^c) >= 2.0, hence 2 + median(G^c) >= 4.0.",
+    "universal_upper_envelope": {
+      "excess_bound": "circ_ind(G) - (2 + median(G^c)) <= max(1, floor(n / 2) - 4)",
+      "ratio_bound": "circ_ind(G) / (2 + median(G^c)) <= max(5 / 4, floor(n / 2) / 4)",
+      "exact_asymptotic_excess_slope": "1/2",
+      "exact_asymptotic_ratio_slope": "1/8"
+    },
+    "family_H_m_unbounded_excess_and_ratio": {
+      "construction": "For m >= 0, let k = m + 4 and q = m + 7 (n = 2*m + 13). Take induced C_k on S, clique K_q on Q completely joined to S, and 2 twin leaves l_1, l_2 attached exclusively to one apex v_0 in Q.",
+      "edges_closed_form": "(3*m^2 + 37*m + 110) / 2",
+      "non_traceability_reason": "Deleting v_0 leaves 3 connected components ({l_1}, {l_2}, (S union Q) minus {v_0}), violating 1-toughness of paths (equivalently two degree-1 vertices share unique neighbor v_0 on n >= 13 >= 4 vertices).",
+      "circ_ind": "m + 4",
+      "deg_Gc_multiset": "0^1, 2^(m+6), (m+3)^(m+4), (2*m+11)^2",
+      "median_Gc": 2.0,
+      "rhs_2_plus_median": 4.0,
+      "additive_excess": "m = (n - 13) / 2 -> +infinity",
+      "multiplicative_ratio": "(m + 4) / 4 = (n - 5) / 8 -> +infinity"
+    },
+    "family_B_a_bipartite_deficiency": {
+      "construction": "For a >= 3 (n = 2*a + 2, \u007cE\u007c = 4*a), bipartite parts A (size a) and B = Y union {x_1, x_2} (size a + 2), where A union Y induces C_{2*a} and x_1, x_2 are complete to A.",
+      "a_eq_3_recovers": "G?BvUo (n = 8, circ_ind = 6, median_Gc = 4.0, excess = 0.0)",
+      "a_ge_4_law": "circ_ind(B_a) = 2*a = n - 2, median(B_a^c) = 2*a - 3, excess = +1.0 (unique strict n <= 10 witness at a = 4, I?qa`bo{?)"
+    }
+  },
+  "four_engine_verification": {
+    "python3_O": {
+      "command": "python3 -O verify_wowii204_palomar_20261217.py",
+      "exit_code": 0,
+      "code_sha256": "3a75594e55488c09947def712ce14fadd466f543ad138e316f3017189c3f40ac",
+      "output_sha256": "fe9a7a07114167f4226c3ad274350ba2b88d2e63fc11dbaa87241bbe0c286971"
+    },
+    "z3": {
+      "version": "5.4.1",
+      "exit_code": 0,
+      "code_sha256": "a85b90f107799c9d87e4a786769d129a003dd21664cfc0aa20d1fbe4f8f83d9a",
+      "output_sha256": "9e44db6d2dcf60e4a7ac597b9ba88618743ae2741a65bd6230743975bcacb39f"
+    },
+    "sympy": {
+      "version": "1.13.3",
+      "exit_code": 0,
+      "code_sha256": "266c4303bbb52f6f63d59def314553bddc02057447f1c643721390f6ba1d6b6d",
+      "output_sha256": "44e735ea83ee1a0c8d527f6fa09d6f7c94f7eb4b22720706a1b39e5df05553f4"
+    },
+    "pari_gp": {
+      "binary": "/usr/bin/gp -q",
+      "exit_code": 0,
+      "code_sha256": "d5770cdd8c28b017cae340716acd02f2e54522bc725f56a81ef70fe64f0742df",
+      "output_sha256": "7c220b509d617c2d9acc3a6e8a6ba5f1fe4d7a65bd75ca34681bd5ec93814d77"
+    }
+  },
+  "oeis_novelty_audit": {
+    "local_catalog": "OEIS 2026-01 (392167 sequences) via hub_oeis_ara",
+    "query_c204_n2_to_n9": {
+      "terms": "0,0,0,0,0,0,1,4",
+      "matches": 10,
+      "note": "Generic short prefix matches binomial floors A011797 (next=12), A011844 (next=15), A011851 (next=11), A011852 (next=14); all refuted by c_204(10) = 16."
+    },
+    "query_c204_n2_to_n10": {
+      "terms": "0,0,0,0,0,0,1,4,16",
+      "matches": 3,
+      "note": "Only offset-1 unrelated sequences A331574 (subsets with 3 evens and 3 odds, a(7)=1), A370529 (permutations, a(7)=1), A378673 (trees, a(7)=1); none has n_min = 8."
+    },
+    "query_c204_n1_to_n10": {
+      "terms": "0,0,0,0,0,0,0,1,4,16",
+      "matches": 0,
+      "status": "NOVEL_ZERO_MATCH_CANDIDATE"
+    },
+    "hub_veri_cek_oeis_json": {
+      "endpoint": "/search?fmt=json&q=0,0,0,0,0,0,1,4",
+      "http_status": 403,
+      "note": "oeis.org Cloudflare challenge on direct API; verified via local 392,167-sequence OEIS mirror and Google Search index of site:oeis.org."
+    }
+  }
+}

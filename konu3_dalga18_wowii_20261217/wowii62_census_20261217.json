@@ -1,0 +1,613 @@
+{
+  "conjecture": "FormalConjectures/WrittenOnTheWallII/GraphConjecture62.lean",
+  "date": "2026-12-17",
+  "status": "PASS",
+  "tests_run": 6,
+  "python_optimized_flag": 1,
+  "verdict": "FALSE (closed by counterexample; exact minimum connected counterexample order n_min = 9 with unique isomorphism class HCdffPw, identical to upstream docstring witness)",
+  "minimum_orders": {
+    "n_min_connected": 9,
+    "c_62_at_n9": 1,
+    "unique_n9_witness_graph6": "HCdffPw",
+    "unique_n9_profile": {
+      "n": 9,
+      "edges": 17,
+      "f": 5,
+      "gamma": 3,
+      "lambda_max": 4,
+      "rhs": 6,
+      "slack": -1,
+      "ratio": "6/5",
+      "automorphism_group_order": 12,
+      "bipartite": false,
+      "degree_sequence": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "upstream_docstring_identity_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "n_min_bipartite_connected": 10,
+    "c_62_bipartite_at_n10": 1,
+    "unique_n10_bipartite_witness_graph6": "I??FeW{~?",
+    "n_min_disconnected": 10,
+    "d_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "sequences": {
+    "A001349_connected_n1_to_n9": [
+      1,
+      1,
+      2,
+      6,
+      21,
+      112,
+      853,
+      11117,
+      261080
+    ],
+    "A001349_connected_n10": 11716571,
+    "gamma_ge_3_connected_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      42,
+      911,
+      28911
+    ],
+    "gamma_ge_3_connected_n10": 1577838,
+    "c_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "c_62_n1_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      72
+    ],
+    "eq_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      19,
+      114,
+      939,
+      12781
+    ],
+    "min_slack_n1_to_n9": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ]
+  },
+  "n10_extension_summary": {
+    "connected_total": 11716571,
+    "gamma_ge_3_count": 1577838,
+    "c_62_n10": 72,
+    "bipartite_c_62_n10": 1,
+    "min_slack_n10": -1,
+    "profile_breakdown_f_gamma_lmax_count": [
+      {
+        "f": 5,
+        "gamma": 3,
+        "lambda_max": 4,
+        "rhs": 6,
+        "count": 10,
+        "edge_range": [
+          22,
+          24
+        ]
+      },
+      {
+        "f": 6,
+        "gamma": 3,
+        "lambda_max": 5,
+        "rhs": 7,
+        "count": 58,
+        "edge_range": [
+          18,
+          23
+        ]
+      },
+      {
+        "f": 7,
+        "gamma": 3,
+        "lambda_max": 6,
+        "rhs": 8,
+        "count": 4,
+        "edge_range": [
+          17,
+          19
+        ]
+      }
+    ]
+  },
+  "universal_theorems_and_asymptotics": {
+    "U1_star_forest_bound": "For all simple G (n >= 1): f(G) >= lambda_max(G) + 1; corollary: gamma(G) <= 2 implies f(G) >= gamma(G) + lambda_max(G) - 1 (zero counterexamples) and (gamma + lambda_max - 1) - f(G) <= gamma(G) - 2",
+    "U2_indep_plus_one_bound": "For all connected simple G (n >= 2): f(G) >= alpha(G) + 1 >= gamma(G) + 1",
+    "U3_universal_ratio_ceiling": "For all connected simple G (n >= 2): gamma(G) + lambda_max(G) - 1 <= 2 * f(G) - 3 (tight on K_n for all n >= 2), hence (gamma + lambda_max - 1) / f(G) <= 2 - 3 / f(G) < 2",
+    "asymptotic_ratio_sandwich": "4/3 <= limsup_{n -> oo, G connected} (gamma(G) + lambda_max(G) - 1) / f(G) <= 2",
+    "family_G_star_upstream_generalization": {
+      "formula_n": "3*r + 3 + r * binom(3*r, 2*r) (G_1* == HCdffPw at n=9)",
+      "formula_f": "3*r + 2",
+      "formula_gamma": "3 if r == 1 else r + 1",
+      "formula_lambda_max": "3*r + 1",
+      "formula_rhs": "6 if r == 1 else 4*r + 1",
+      "additive_violation": "1 if r == 1 else r - 1 (diverges to +infinity)",
+      "asymptotic_ratio_limit": "4/3",
+      "sample_rows_r1_to_r6": [
+        {
+          "r": 1,
+          "n": 9,
+          "edges": 17,
+          "f": 5,
+          "gamma": 3,
+          "lambda_max": 4,
+          "rhs": 6,
+          "additive_violation": 1,
+          "ratio_str": "6/5",
+          "ratio_float": 1.2
+        },
+        {
+          "r": 2,
+          "n": 39,
+          "edges": 344,
+          "f": 8,
+          "gamma": 3,
+          "lambda_max": 7,
+          "rhs": 9,
+          "additive_violation": 1,
+          "ratio_str": "9/8",
+          "ratio_float": 1.125
+        },
+        {
+          "r": 3,
+          "n": 264,
+          "edges": 11990,
+          "f": 11,
+          "gamma": 4,
+          "lambda_max": 10,
+          "rhs": 13,
+          "additive_violation": 2,
+          "ratio_str": "13/11",
+          "ratio_float": 1.181818
+        },
+        {
+          "r": 4,
+          "n": 1995,
+          "edges": 504926,
+          "f": 14,
+          "gamma": 5,
+          "lambda_max": 13,
+          "rhs": 17,
+          "additive_violation": 3,
+          "ratio_str": "17/14",
+          "ratio_float": 1.214286
+        },
+        {
+          "r": 5,
+          "n": 15033,
+          "edges": 22687697,
+          "f": 17,
+          "gamma": 6,
+          "lambda_max": 16,
+          "rhs": 21,
+          "additive_violation": 4,
+          "ratio_str": "21/17",
+          "ratio_float": 1.235294
+        },
+        {
+          "r": 6,
+          "n": 111405,
+          "edges": 1035147242,
+          "f": 20,
+          "gamma": 7,
+          "lambda_max": 19,
+          "rhs": 25,
+          "additive_violation": 5,
+          "ratio_str": "25/20",
+          "ratio_float": 1.25
+        }
+      ]
+    },
+    "family_H_r_compact_4_over_3": {
+      "formula_n": "3*r + 1 + r * binom(3*r - 1, 2*r) for r >= 2 (H_2 has n=17, edges=66)",
+      "formula_f": "3*r + 1",
+      "formula_gamma": "r + 1",
+      "formula_lambda_max": "3*r",
+      "formula_rhs": "4*r",
+      "additive_violation": "r - 1 (diverges to +infinity)",
+      "asymptotic_ratio_limit": "4/3"
+    },
+    "family_B_k_polynomial_bipartite": {
+      "formula_n": "k^2 + 1 for k >= 3 (B_3 == I??FeW{~? at n=10)",
+      "formula_edges": "3 * k * (k - 1)",
+      "formula_f": "k * (k - 1) + 1",
+      "formula_gamma": "1 + ceil(k / 2)",
+      "formula_lambda_max": "k * (k - 1)",
+      "formula_rhs": "k * (k - 1) + ceil(k / 2)",
+      "additive_violation": "ceil(k / 2) - 1 (diverges to +infinity as O(sqrt(n)))",
+      "asymptotic_ratio_limit": "1",
+      "sample_rows_k3_to_k9": [
+        {
+          "k": 3,
+          "n": 10,
+          "edges": 18,
+          "bipartite": true,
+          "f": 7,
+          "gamma": 3,
+          "lambda_max": 6,
+          "rhs": 8,
+          "additive_violation": 1
+        },
+        {
+          "k": 4,
+          "n": 17,
+          "edges": 36,
+          "bipartite": true,
+          "f": 13,
+          "gamma": 3,
+          "lambda_max": 12,
+          "rhs": 14,
+          "additive_violation": 1
+        },
+        {
+          "k": 5,
+          "n": 26,
+          "edges": 60,
+          "bipartite": true,
+          "f": 21,
+          "gamma": 4,
+          "lambda_max": 20,
+          "rhs": 23,
+          "additive_violation": 2
+        },
+        {
+          "k": 6,
+          "n": 37,
+          "edges": 90,
+          "bipartite": true,
+          "f": 31,
+          "gamma": 4,
+          "lambda_max": 30,
+          "rhs": 33,
+          "additive_violation": 2
+        },
+        {
+          "k": 7,
+          "n": 50,
+          "edges": 126,
+          "bipartite": true,
+          "f": 43,
+          "gamma": 5,
+          "lambda_max": 42,
+          "rhs": 46,
+          "additive_violation": 3
+        },
+        {
+          "k": 8,
+          "n": 65,
+          "edges": 168,
+          "bipartite": true,
+          "f": 57,
+          "gamma": 5,
+          "lambda_max": 56,
+          "rhs": 60,
+          "additive_violation": 3
+        },
+        {
+          "k": 9,
+          "n": 82,
+          "edges": 216,
+          "bipartite": true,
+          "f": 73,
+          "gamma": 6,
+          "lambda_max": 72,
+          "rhs": 77,
+          "additive_violation": 4
+        }
+      ]
+    }
+  },
+  "oeis_novelty": {
+    "c_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "c_62_n1_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      72
+    ],
+    "eq_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      1,
+      3,
+      19,
+      114,
+      939,
+      12781
+    ],
+    "hub_oeis_ara_c62_n1_to_n9_matches": 10,
+    "hub_oeis_ara_c62_n1_to_n9_note": "Generic 0^8,1 prefix appears in unrelated sequences (A000249 Bessel K_n(5) -> 1,3,10; A000429 height-8 rooted trees -> 1,8,43); none count WOWII-62 counterexamples",
+    "hub_oeis_ara_c62_n1_to_n10_prefix_matches": 0,
+    "hub_oeis_ara_c62_n1_to_n10_note": "0 prefix matches in 392,167 OEIS sequences (only 1 incidental interior triangle slice in A127168); novel OEIS candidate sequence",
+    "hub_oeis_ara_eq62_n1_to_n9_matches": 0,
+    "hub_veri_cek_oeis_json_status": "HTTP 403 Cloudflare challenge on live oeis.org endpoint; verified offline against full OEIS 2026-01 392,167-sequence mirror via hub_oeis_ara"
+  },
+  "four_engine_verification": {
+    "python3_minus_O": {
+      "available": true,
+      "exit_code": 0,
+      "optimize_flag": 1,
+      "code_sha256": "10076bd23c85fb214d28d0dea39a4adbc4c20d1c4619693a81a76d4b6a036d6f"
+    },
+    "z3": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "6528f727d6af6b1a13682050803d54ef66846977625c049e0f314242e47b9dde",
+      "output_sha256": "292d8e7288d2da2d0956f68e5be2a45a699c9402ebc896810153be12dcba52d7",
+      "output": {
+        "d2": "unsat",
+        "d3": "sat",
+        "f5": "sat",
+        "f6": "unsat",
+        "g2": "unsat",
+        "hr": "unsat",
+        "ub2": "unsat",
+        "v": "5.4.1"
+      }
+    },
+    "sympy": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "f16996dfc71f86a7b50305df8fea4634372b4c839614440ff8646720a2d5776c",
+      "output_sha256": "b635735efe1568324be33c8a80d891a83da3b3b360c0820bb0bf0afc185b4e4f",
+      "output": {
+        "B_odd_gap": "m",
+        "B_odd_lim": "oo",
+        "G_gap": "r - 1",
+        "G_lim": "4/3",
+        "H_gap": "r - 1",
+        "H_lim": "4/3",
+        "ub_residual": "0",
+        "v": "1.13.3"
+      }
+    },
+    "pari_gp": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "ea5ef49a57b6de2416f7cbc92713c03a939ef434c0d863b58d2c9368c1c0b428",
+      "output_sha256": "059e33215ca9edf5d2bf730b06caedb7a6c17f14ad75d87e4bbdbf8b7d5f4dea",
+      "output": "PARI_GP_WOWII62_OK G1=(9,17,5,3,4,6) lim=4/3 B_gap=ceil(k/2)-1"
+    }
+  },
+  "nauty_geng_census": {
+    "geng_binary": "/usr/bin/nauty-geng",
+    "elapsed_seconds": 4.3104,
+    "n1_to_n9_total_connected_graphs": 273193,
+    "n1_to_n8_total_connected_graphs": 12113,
+    "c_62_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "gamma_ge_3_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      42,
+      911,
+      28911
+    ],
+    "n_min": 9,
+    "n_min_witness_count": 1,
+    "n_min_witnesses": [
+      {
+        "geng_index_1based": 241123,
+        "graph6": "HCdffPw",
+        "edges": 17,
+        "f": 5,
+        "gamma": 3,
+        "lambda_max": 4,
+        "rhs": 6,
+        "slack": -1,
+        "ratio_rhs_over_f": "6/5",
+        "bipartite": false,
+        "degree_sequence": [
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "rows_n1_to_n9": [
+      {
+        "n": 1,
+        "connected_total_A001349": 1,
+        "gamma_ge_3_count": 0,
+        "c_62": 0,
+        "eq_62": 0,
+        "min_slack_f_minus_rhs": 1,
+        "counterexamples": []
+      },
+      {
+        "n": 2,
+        "connected_total_A001349": 1,
+        "gamma_ge_3_count": 0,
+        "c_62": 0,
+        "eq_62": 0,
+        "min_slack_f_minus_rhs": 1,
+        "counterexamples": []
+      },
+      {
+        "n": 3,
+        "connected_total_A001349": 2,
+        "gamma_ge_3_count": 0,
+        "c_62": 0,
+        "eq_62": 0,
+        "min_slack_f_minus_rhs": 1,
+        "counterexamples": []
+      },
+      {
+        "n": 4,
+        "connected_total_A001349": 6,
+        "gamma_ge_3_count": 0,
+        "c_62": 0,
+        "eq_62": 1,
+        "min_slack_f_minus_rhs": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 5,
+        "connected_total_A001349": 21,
+        "gamma_ge_3_count": 0,
+        "c_62": 0,
+        "eq_62": 3,
+        "min_slack_f_minus_rhs": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 6,
+        "connected_total_A001349": 112,
+        "gamma_ge_3_count": 2,
+        "c_62": 0,
+        "eq_62": 19,
+        "min_slack_f_minus_rhs": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 7,
+        "connected_total_A001349": 853,
+        "gamma_ge_3_count": 42,
+        "c_62": 0,
+        "eq_62": 114,
+        "min_slack_f_minus_rhs": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 8,
+        "connected_total_A001349": 11117,
+        "gamma_ge_3_count": 911,
+        "c_62": 0,
+        "eq_62": 939,
+        "min_slack_f_minus_rhs": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 9,
+        "connected_total_A001349": 261080,
+        "gamma_ge_3_count": 28911,
+        "c_62": 1,
+        "eq_62": 12781,
+        "min_slack_f_minus_rhs": -1,
+        "counterexamples": [
+          {
+            "geng_index_1based": 241123,
+            "graph6": "HCdffPw",
+            "edges": 17,
+            "f": 5,
+            "gamma": 3,
+            "lambda_max": 4,
+            "rhs": 6,
+            "slack": -1,
+            "ratio_rhs_over_f": "6/5",
+            "bipartite": false,
+            "degree_sequence": [
+              2,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

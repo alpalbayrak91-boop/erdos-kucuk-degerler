@@ -1,0 +1,99 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 212: Chvatal 1-Toughness Obstruction Proof and Exact Minimum Counterexample Order n=11"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture212.conjecture212
+    from google-deepmind/formal-conjectures (upstream SHA 647d51bbda742eb400a5e5475a57ee212e98b509):
+    proves the general Chvatal 1-toughness Hamiltonian path obstruction theorem
+    (components_le_cutset_add_one) via injective last-appearance successor indexing on p.support,
+    and refutes the WOWII Conjecture 212 sufficient condition 2*(median(G^c) - 1) <= |N(A) \ A|
+    using the 11-vertex 24-edge witness G11 (cutset S = {9, 10}, four separated nonempty subsets
+    {2}, {3}, {4}, {0, 1, 5, 6, 7, 8}, median(G11^c) = 4, |N(A) \ A| = 6). Paired with an exhaustive
+    nauty-geng -c census proving zero counterexamples exist among all 11,989,763 connected simple
+    graphs on 2 <= n <= 10 vertices (so n_min = 11 is sharp).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C07", "05C40"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 212 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted via general Chvatal 1-toughness obstruction on the minimum-order 11-vertex witness."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/647d51bbda742eb400a5e5475a57ee212e98b509/FormalConjectures/WrittenOnTheWallII/GraphConjecture212.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the unproved target statement
+      WrittenOnTheWallII.GraphConjecture212.conjecture212.
+
+status:
+  scope: >-
+    Proved: general Chvatal 1-toughness Hamiltonian path obstruction theorem
+    (components_le_cutset_add_one and not_exists_hamiltonian_walk_of_toughness_obstruction) and
+    WrittenOnTheWallII.GraphConjecture212.conjecture212 in the exact formal-conjectures formulation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture212.conjecture212"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and checked Solution against Challenge with lake comparator across Lean default
+        kernel, NanoDa and con-ron. Independent computational census and semantic spec-gaming
+        audits were verified with nauty-geng -c and python3 -O.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream blob SHA
+    647d51bbda742eb400a5e5475a57ee212e98b509, importing narrow Mathlib modules and inlining
+    SimpleGraph.degreeSequence verbatim from FormalConjecturesForMathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with hub_sandbox_lean, lake build, and 3-kernel lake comparator (Lean default, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture212"
+  statements:
+    - source: "Written on the Wall II Conjecture 212 (FormalConjectures/WrittenOnTheWallII/GraphConjecture212.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture212.conjecture212"
+      module: "Solution"

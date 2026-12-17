@@ -1,0 +1,104 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 204: Refutation, Bipartite/Cut-Set Hamiltonian Path Obstructions, and Tree Satisfaction"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture204.conjecture204
+    from google-deepmind/formal-conjectures (tagged `research solved`, with a `sorry` body):
+    refutes the claim that every simple connected graph G on n > 1 vertices with
+    2 + median(G^c) <= circ_ind(G) admits a Hamiltonian path via an explicit 8-vertex bipartite
+    witness G8 (parts of sizes 3 and 5, G8^c degree sequence [3,3,3,4,4,5,5,5], median = 4,
+    circ_ind(G8) = 6), and proves the general bipartite Hamiltonian path balance theorem
+    (|A| <= |B| + 1 and |B| <= |A| + 1), Chvatal's 1-toughness cut-set component obstruction
+    (k <= |S| + 1), universal satisfaction on all acyclic graphs and trees, and universal
+    satisfaction on connected graphs with |V(G)| <= 4.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C38", "05C07"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 204 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted here alongside general Hamiltonian path obstructions and tree satisfaction."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture204.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, blob SHA 259dfad2929b5cf4ca0596620501def4e8913198) of the
+      unproved target statement WrittenOnTheWallII.GraphConjecture204.conjecture204.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture204.conjecture204 in the exact formal-conjectures
+    formulation, plus general bipartite Hamiltonian path balance (|A| <= |B| + 1 and |B| <= |A| + 1),
+    Chvatal 1-toughness cut-set obstruction (comps.card <= S.card + 1), universal satisfaction on
+    acyclic graphs and trees, and universal satisfaction on connected graphs of order at most 4.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture204.conjecture204"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and checked Solution against Challenge with lake comparator across Lean's
+        default kernel, NanoDa, and con-ron, plus isolated hub_sandbox_lean verification.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream blob
+    259dfad2929b5cf4ca0596620501def4e8913198, importing narrow Mathlib modules and inlining
+    FormalConjecturesForMathlib's SimpleGraph.degreeSequence definition verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with lake build, hub_sandbox_lean, and lake comparator (Lean default kernel, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture204"
+  statements:
+    - source: "Written on the Wall II Conjecture 204 (FormalConjectures/WrittenOnTheWallII/GraphConjecture204.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture204.conjecture204"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.

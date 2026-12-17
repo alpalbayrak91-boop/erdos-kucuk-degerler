@@ -1,0 +1,108 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 128: Refutation, Exact Minimum Order n=6, Small-Side Satisfaction, and No-Linear-Repair Theorem"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture128.conjecture128
+    from google-deepmind/formal-conjectures (tagged `research solved`, with a `sorry` body):
+    refutes min(min(freq(delta(G)), freq(sigma(G))), Delta(X^c)) <= mu(G) for connected bipartite
+    graphs (G, X) with |X| <= |X^c| via the 6-vertex double star DoubleStar 2 (S_{2,2}: |X| = 3 = |X^c|,
+    mu = 2, degreeSequence = [1, 1, 1, 1, 3, 3], freq 1 = 4, X^c.sup degree = 3, RHS = 3 > 2),
+    proves the infinite double-star family DoubleStar k (k >= 2, 2k+2 vertices) with mu = 2,
+    RHS = k + 1, unbounded additive gap k - 1, unbounded multiplicative ratio (k + 1) / 2, and
+    the impossibility of any finite multiplicative repair C * mu(G) >= RHS(G, X), and establishes
+    universal small-side satisfaction (1 <= |X| <= 2 and |X| <= 2) together with exact minimum
+    counterexample order n_min = 6 (zero counterexamples for |V(G)| <= 5).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C07", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 128 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted here and paired with exact n_min = 6, small-side satisfaction, and unbounded multiplicative divergence."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/00fdbb38f765e295e3fed5d834dfa8746f3c17c2/FormalConjectures/WrittenOnTheWallII/GraphConjecture128.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, file blob SHA 7ce0aefd3ea5406a4d1929e38de4d337a6149f21,
+      merged via PR #10241) of the unproved target statement
+      WrittenOnTheWallII.GraphConjecture128.conjecture128.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture128.conjecture128 in the exact formal-conjectures
+    formulation, plus universal small-side satisfaction (|X| <= 2 and 1 <= |X| <= 2), exact
+    matching saturation (mu(G) = |X| for |X| <= 2), n <= 5 impossibility (n_min = 6), and the
+    infinite connected bipartite family DoubleStar k (k >= 2) proving unbounded additive gap k - 1,
+    unbounded multiplicative ratio (k + 1) / 2, and impossibility of any finite linear repair.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture128.conjecture128"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and checked Solution against Challenge with lake comparator across Lean default
+        kernel, NanoDa and con-ron, plus hub_sandbox_lean verification.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream blob SHA
+    7ce0aefd3ea5406a4d1929e38de4d337a6149f21 (commit 00fdbb38f765e295e3fed5d834dfa8746f3c17c2),
+    importing narrow Mathlib modules and inlining the two FormalConjecturesForMathlib definitions
+    (degreeSequence, matchingNumber) verbatim under namespace SimpleGraph.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with lake build, hub_sandbox_lean, and lake comparator (Lean default kernel, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture128"
+  statements:
+    - source: "Written on the Wall II Conjecture 128 (FormalConjectures/WrittenOnTheWallII/GraphConjecture128.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture128.conjecture128"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.

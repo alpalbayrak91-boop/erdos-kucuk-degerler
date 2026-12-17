@@ -1,0 +1,104 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 62: Refutation, gamma<=2 Satisfaction, Factor-2 Repair, and Unbounded Walsh-Hadamard Family"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture62.conjecture62
+    from google-deepmind/formal-conjectures (tagged `research solved`, with a `sorry` body):
+    refutes `gamma(G) + lambda_max(G) - 1 <= f(G)` for simple connected graphs via the exact
+    upstream 9-vertex witness `G9` (`f = 5`, `gamma = 3`, `lambda_max = 4`), and proves the
+    universal local-star induced forest lower bound `1 + lambda(v) <= f(G)`, the unconditional
+    `gamma(G) <= 2` satisfaction theorem, the universal factor-2 repair bound
+    `gamma(G) + lambda_max(G) + 1 <= 2 * f(G)`, and the connected bipartite Walsh-Hadamard
+    family `H k` attaining unbounded linear additive violation `k - 6` for `k >= 7`.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C35", "05C05"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 62 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted here and paired with its universal structural repair theory."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/1b2e5d2db14b6e6332b20492da538c3580872cf9/FormalConjectures/WrittenOnTheWallII/GraphConjecture62.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the unproved target statement
+      WrittenOnTheWallII.GraphConjecture62.conjecture62.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture62.conjecture62 in the exact formal-conjectures
+    formulation, plus universal local-star lower bound `1 + lambda(v) <= f(G)`, unconditional
+    `gamma(G) <= 2` satisfaction, universal factor-2 repair `gamma(G) + lambda_max(G) + 1 <= 2 * f(G)`,
+    and the connected bipartite Walsh-Hadamard unbounded additive violation family `H k`.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture62.conjecture62"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and checked Solution against Challenge with lake comparator across Lean default
+        kernel, NanoDa and con-ron, alongside hub_sandbox_lean verification.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream blob SHA
+    1b2e5d2db14b6e6332b20492da538c3580872cf9, importing narrow Mathlib modules and inlining
+    the five FormalConjecturesForMathlib definitions (IsDominating, IsNDominatingSet,
+    dominationNumber, indepNeighborsCard, largestInducedForestSize) verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with lake build, hub_sandbox_lean, and lake comparator (Lean default kernel, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture62"
+  statements:
+    - source: "Written on the Wall II Conjecture 62 (FormalConjectures/WrittenOnTheWallII/GraphConjecture62.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture62.conjecture62"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaVina (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.
