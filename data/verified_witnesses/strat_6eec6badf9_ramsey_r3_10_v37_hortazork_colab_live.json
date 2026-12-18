@@ -1,0 +1,261 @@
+{
+  "paket_kodu": "STRAT-6EEC6BADF9",
+  "problem": "Ramsey R(3,10; 40) (triangle-free, I10=0)",
+  "version": "v37_hortazork",
+  "model": "Gemini",
+  "hesap": "hortazork",
+  "target_r3_10_40_verified": false,
+  "status": "ACIK",
+  "environment": {
+    "python": "3.13.18",
+    "cpu_count": 8,
+    "total_elapsed_s": 53.824
+  },
+  "stage1_deg9_i3_independent_triple_cegar": {
+    "elapsed_s": 38.084,
+    "triples_tested": 8,
+    "infeasible_certified_count": 8,
+    "improved_found": false,
+    "runs": [
+      {
+        "label": "deg9_I3_00_22_27_29",
+        "free_verts": [
+          22,
+          27,
+          29
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7870,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.7373
+      },
+      {
+        "label": "deg9_I3_01_20_22_29",
+        "free_verts": [
+          20,
+          22,
+          29
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 9054,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 183,
+        "wall_s": 4.4835
+      },
+      {
+        "label": "deg9_I3_02_0_22_27",
+        "free_verts": [
+          0,
+          22,
+          27
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7715,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.9889
+      },
+      {
+        "label": "deg9_I3_03_0_27_29",
+        "free_verts": [
+          0,
+          27,
+          29
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7423,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 5.6721
+      },
+      {
+        "label": "deg9_I3_04_9_22_27",
+        "free_verts": [
+          9,
+          22,
+          27
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7534,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.3842
+      },
+      {
+        "label": "deg9_I3_05_9_27_29",
+        "free_verts": [
+          9,
+          27,
+          29
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7890,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.8936
+      },
+      {
+        "label": "deg9_I3_06_15_22_27",
+        "free_verts": [
+          15,
+          22,
+          27
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7578,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.2879
+      },
+      {
+        "label": "deg9_I3_07_15_27_29",
+        "free_verts": [
+          15,
+          27,
+          29
+        ],
+        "i10_base_outside": 0,
+        "pool_cuts": 7253,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_19",
+        "best_i10_seen": 20,
+        "wall_s": 4.6244
+      }
+    ]
+  },
+  "stage2_cpp_2tri_swap_tabu": {
+    "elapsed_s": 15.314,
+    "cpp_elapsed_s": 13.519,
+    "threads": 8,
+    "evaluations": 829139,
+    "best_deg9_i10": 20,
+    "best_unrestricted_i10": 17
+  },
+  "best_deg9_verification": {
+    "ok": true,
+    "n": 40,
+    "edges": 176,
+    "min_deg": 8,
+    "max_deg": 9,
+    "triangles": 0,
+    "exact_I10": 20,
+    "is_r3_10_witness": false,
+    "adj_sha256": "64907c7ec99068c34a34b20869202e40a47f961c28e43be0807da6b061c9483c"
+  },
+  "best_deg9_adj_masks": [
+    43026220114,
+    567086745733,
+    138782314762,
+    37046460948,
+    4333256745,
+    567474786896,
+    1111793825,
+    2223522114,
+    279323903620,
+    146298439976,
+    71408568577,
+    279214855682,
+    77393373220,
+    154754240584,
+    1344545936,
+    567206807872,
+    1614975490,
+    36549500964,
+    4380573768,
+    180523140240,
+    895500952069,
+    489760538664,
+    824910611536,
+    70351194241,
+    173988385026,
+    77930301520,
+    704542675073,
+    1411916034,
+    37182554628,
+    279483319336,
+    569225855044,
+    5655102600,
+    217432983824,
+    571266830849,
+    353328209954,
+    893639065609,
+    55879668736,
+    4381483524,
+    52083820800,
+    44095799330
+  ],
+  "best_unrestricted_verification": {
+    "ok": true,
+    "n": 40,
+    "edges": 175,
+    "min_deg": 8,
+    "max_deg": 10,
+    "triangles": 0,
+    "exact_I10": 17,
+    "is_r3_10_witness": false,
+    "adj_sha256": "85b3a983685bdff8e9b6f08d032168a09feacda834ce7c073e6a940559038a21"
+  },
+  "best_unrestricted_adj_masks": [
+    43026252882,
+    567086745733,
+    138782314762,
+    37046460948,
+    4333256745,
+    567474786896,
+    1111761057,
+    2223522114,
+    279323903620,
+    146298439976,
+    71408568577,
+    279214855682,
+    77393373220,
+    154754240584,
+    1344545936,
+    567206807809,
+    1614975490,
+    36549500964,
+    4380573768,
+    180523140240,
+    895500952069,
+    489760538664,
+    824910611536,
+    70351194241,
+    139628646658,
+    77930301520,
+    704542675073,
+    1411916034,
+    37182554628,
+    279483319336,
+    569225855044,
+    5655102600,
+    217432983824,
+    571266830849,
+    353328209954,
+    893622288393,
+    55879668736,
+    4381483524,
+    52083820800,
+    44095799330
+  ],
+  "colab_telemetry": {
+    "session_name": "ramsey_v37_hz",
+    "runtime": "Colab Pro/Ultra High-RAM CPU (8 vCPU)",
+    "exit_code": 0,
+    "client_wall_s": 57.184,
+    "cu_balance_before": 1740.86,
+    "cu_balance_after": 1740.86,
+    "cu_used_run": 0.0,
+    "monthly_pool_cu": 1800.0,
+    "idle_capacity_pct_after": 96.71,
+    "active_sessions_after": 0,
+    "external_spend_usd": 0.0
+  }
+}
