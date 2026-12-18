@@ -3,24 +3,35 @@
 """
 Unit Test Suite for COI=0 Carbon Referee Verifier, Universal O(1) Prime-Power Closed Form,
 n=1..30 Dynamic Extension, and Formal Refutation of OEIS-13554-802359-1 (3442 -> 3446).
-Compliance: KURAL-3 compliant, python3 -O safe, 0 ast.Assert, 0 ASCII-36.
+Compliance: KURAL-3 compliant, python3 -O safe, 0 ast.Assert, 0 ASCII-36, Trap-22 standalone_closed.
 """
 from __future__ import annotations
 
 import ast
 import hashlib
+import importlib.util
 import json
 import sys
 import unittest
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-for cand in (HERE, HERE.parent / "tools", HERE.parent / "konu4_arge"):
-    if (cand / "coi0_carbon_affine_magma_pk_verify_20261218.py").exists():
-        sys.path.insert(0, str(cand))
-        break
 
-import coi0_carbon_affine_magma_pk_verify_20261218 as mod
+def _load_verifier_module():
+    here = Path(__file__).resolve().parent
+    for cand_dir in (here.parent / "tools", here, here.parent / "konu4_arge"):
+        target = cand_dir / "coi0_carbon_affine_magma_pk_verify_20261218.py"
+        if target.exists():
+            spec = importlib.util.spec_from_file_location("coi0_carbon_affine_magma_pk_verify_20261218", target)
+            if spec is None or spec.loader is None:
+                raise RuntimeError("Failed to create module spec for verifier")
+            module = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = module
+            spec.loader.exec_module(module)
+            return module
+    raise FileNotFoundError("coi0_carbon_affine_magma_pk_verify_20261218.py not found")
+
+
+mod = _load_verifier_module()
 
 
 class TestCoi0AffineMagmaPrimePower(unittest.TestCase):
