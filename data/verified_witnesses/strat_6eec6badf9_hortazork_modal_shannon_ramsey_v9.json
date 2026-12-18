@@ -1,0 +1,2914 @@
+{
+  "account": "hortazork",
+  "alp_bulut_client_metrics": {
+    "client_cpu_percent": 1.15,
+    "client_cpu_sec": 0.5926,
+    "total_remote_containers": 24,
+    "total_remote_worker_sec": 120.3762,
+    "total_wall_sec": 51.5886
+  },
+  "app_name": "alplab-strat-6eec6badf9-hortazork-v9",
+  "completed_utc": "2026-12-18T10:51:48Z",
+  "cost_protection_audit": {
+    "billing_day_after_usd": 0,
+    "billing_day_before_usd": 0,
+    "billing_month_after_usd": 5.16822586,
+    "billing_month_before_usd": 5.16822586,
+    "budget_guard_report": {
+      "currency": "USD",
+      "daily_alarm_usd": 0.5,
+      "daily_spent_nano_usd": 3554709,
+      "event_count": 2,
+      "events": [
+        {
+          "action": "reserve",
+          "admitted": true,
+          "estimated_nano_usd": 17718000,
+          "job_label": "STRAT-6EEC6BADF9",
+          "reason": "ADMITTED_FREE_TIER"
+        },
+        {
+          "action": "commit",
+          "actual_nano_usd": 3554709,
+          "job_label": "STRAT-6EEC6BADF9",
+          "reserved_nano_usd": 17718000
+        }
+      ],
+      "guard_class": "FreeTierBudgetGuard",
+      "hard_limit_enforced": true,
+      "monthly_pool_usd": 30.0,
+      "net_billed_usd": 0.0,
+      "remaining_pool_usd": 24.828219,
+      "remaining_safe_cap_usd": 23.328219,
+      "reserved_nano_usd": 0,
+      "safe_cap_usd": 28.5,
+      "spent_nano_usd": 5171780569,
+      "spent_usd": 5.171781
+    },
+    "estimated_run_compute_usd": 0.003555,
+    "monthly_free_pool_usd": 30.0,
+    "monthly_safe_cap_usd": 28.5,
+    "net_external_billed_usd": 0.0,
+    "remaining_free_pool_after_usd": 24.831774
+  },
+  "currency": "USD",
+  "modal_run_id": "ap-fsWCu1kKTRRMZO8ZlGt1Vd",
+  "model": "Gemini",
+  "net_billed_usd": 0.0,
+  "package_code": "STRAT-6EEC6BADF9",
+  "preflight": {
+    "alp_gerekli_note": null,
+    "found_toml_paths": [
+      "~/.modal.toml"
+    ],
+    "has_env_tokens": false,
+    "has_modal_toml": true,
+    "ready": true,
+    "status": "READY"
+  },
+  "ramsey_r3_10_40_status": "ACIK",
+  "shannon_368_status": "ACIK",
+  "started_utc": "2026-12-18T10:50:56Z",
+  "status": "OK_MODAL_LIVE",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN",
+  "verified_witness_bundle": {
+    "ramsey_improved_witnesses": [],
+    "shannon_368_witnesses": []
+  },
+  "version": "v9_hortazork",
+  "workload_1a_complete_rank2_z7_83_classification": {
+    "all_83_results": [
+      {
+        "b5_orbit_size": 240,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          2,
+          0
+        ],
+        "lifted_sha256": "168979f350b3c1f02d8b430326d32ae8e4e5d81c383a5e1691c0277cf4eff747",
+        "orbit_id": 0,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1086
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        "lifted_sha256": "bd6e5756cf0760720fae477bf65b5fe1efaf46ffc05e78903a07fe8c881dc6ff",
+        "orbit_id": 1,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1231
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        "lifted_sha256": "c480c363c8c2cc38a3da07c3a3ecc46b4570daf760e61ef6ce50da6bb0b14c97",
+        "orbit_id": 2,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1139
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          2,
+          3
+        ],
+        "lifted_sha256": "9a9099dd4ec4528b22fe8997475733deedfaf13988843cb4c76bdd1211f6d466",
+        "orbit_id": 3,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1109
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          1,
+          4
+        ],
+        "lifted_sha256": "bb834aa41d12973ac0acccedd7b9b648e73b04bfdb5f6d9d1a582eaf52a38bf7",
+        "orbit_id": 4,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2039
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          2,
+          5
+        ],
+        "lifted_sha256": "17d04c463d4a8b5e1adbaff9669432d55a0a2aa9c429798ea7aa81a48b9781c0",
+        "orbit_id": 5,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.256
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "9490ce43caf2e71a988f44c78a56c3ee36209016602e61d4c884042d8d2247e0",
+        "orbit_id": 6,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1872
+      },
+      {
+        "b5_orbit_size": 320,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          3,
+          2
+        ],
+        "lifted_sha256": "4f508482119a8bb8e7df86cfe64475f7b132aca64cb8ed0b2faf9c178d03e3bc",
+        "orbit_id": 7,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.4233
+      },
+      {
+        "b5_orbit_size": 120,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "8ed4d7226b7260454802ca223ad8a01caa44a42b95ba7e8013987a36c31c2f8f",
+        "orbit_id": 8,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1173
+      },
+      {
+        "b5_orbit_size": 80,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 3,
+        "cpsat_upper_bound_lifted": 147,
+        "exact_optimum_proved": true,
+        "g1": [
+          0,
+          1,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          0,
+          1,
+          3,
+          5
+        ],
+        "lifted_sha256": "3df1c40bd78fdb8e0c2eb82d0b92770b712e65461d77a38a5022a814faeb5f41",
+        "orbit_id": 9,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 3,
+        "verified_lifted_size": 147,
+        "wall_s": 0.1287
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          0
+        ],
+        "lifted_sha256": "0f0e43829161f083043b4fc4000fdb6c8dcdbdcce7e6c036ee58444b963f5393",
+        "orbit_id": 10,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1128
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        "lifted_sha256": "70fe2e7323f9a802795d3530b34ffec75b5865f789bda1908eac05dec28b4025",
+        "orbit_id": 11,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1227
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          2
+        ],
+        "lifted_sha256": "dfd63710ce643203594215b795067316056ad8a114a5ce810aebf0311c3b30c1",
+        "orbit_id": 12,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1215
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          3
+        ],
+        "lifted_sha256": "c10f58af910c52d5bde30e657aa8315dc5c2c18b65e333c85b1ffdc95cc9cae5",
+        "orbit_id": 13,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.12
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "lifted_sha256": "181b859005267720eeffd73550624700512193003864d19e5c17314fae4b8f76",
+        "orbit_id": 14,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.092
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "8edba7d6eed29d0344ea6a1c910a0d3599a72fad7304518f3d7071a714bbbb07",
+        "orbit_id": 15,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1157
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          2
+        ],
+        "lifted_sha256": "1aa7f9a49993a744700241f866242cf29cf6e07f10ce6e3221bab116fb66eda5",
+        "orbit_id": 16,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1168
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          3
+        ],
+        "lifted_sha256": "cbc662a3b9d6edc40b1f5fadcc81c55cefd054b866278705d5517fbf2a43b301",
+        "orbit_id": 17,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1232
+      },
+      {
+        "b5_orbit_size": 320,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "lifted_sha256": "0de57957d1080eba1b5bc3b5e4024d2cbe0ca4ee767added8df035ad1976a844",
+        "orbit_id": 18,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.115
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          0,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          1
+        ],
+        "lifted_sha256": "259351f3860d147f5f5c167055074cf39ea710350e153a4f75284585449f0b17",
+        "orbit_id": 19,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.1363
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          1,
+          4
+        ],
+        "lifted_sha256": "a24390a9828e939717725c055a32c1e7ae7fcc4036b3f4dd767144145b3a3855",
+        "orbit_id": 20,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.3495
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          0
+        ],
+        "lifted_sha256": "f5ce185d6bf5a002d8a70b2aa2ba2f35b55109da52874b8d2e568dec6a5cd024",
+        "orbit_id": 21,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2048
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          5
+        ],
+        "lifted_sha256": "6eb9d6717d5d6ea4e94368e3917c864d049beb9f63168d97cf3a95f1bcd392cb",
+        "orbit_id": 22,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2194
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "lifted_sha256": "8750cf93a25dfdfbab1978e7940683a48e95515d22f7c9802c72a1779148f90b",
+        "orbit_id": 23,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1628
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "a2a97e6963d75a0b2b76558493822509b85d7f4cbde6d34eddd540bb5a3375fb",
+        "orbit_id": 24,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1228
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          2
+        ],
+        "lifted_sha256": "e8da632da99601b67ea9480530e40b63119eb1de60c601e3a58465798ffd0a55",
+        "orbit_id": 25,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.5758
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          3
+        ],
+        "lifted_sha256": "e83bca591136a9435308aa07aaea462a4648f41a8d595196b0f53a29a013efe2",
+        "orbit_id": 26,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.9379
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        "lifted_sha256": "fc1515eb5bcddc78c81fd7f3ed6be1bba7669635b25128bd217988c848597c5d",
+        "orbit_id": 27,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1606
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          0,
+          3
+        ],
+        "lifted_sha256": "f885885908215af361f7c5e156b6576399315a1dbb7ccb624375e86e75118857",
+        "orbit_id": 28,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1912
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "lifted_sha256": "c00385fc1e6a9429bb4701d6f0860e40a3d6779e26db9243977bdb46d235e539",
+        "orbit_id": 29,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.4223
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        "lifted_sha256": "1b0881083ba1ddff418dab936c82ca806da82a8ac54796fc0e0d3b35e52e193b",
+        "orbit_id": 30,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2201
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          3
+        ],
+        "lifted_sha256": "6583b602847e4492b09f7c19eb8b3773f615c31f21515e6f790c9c4adf7209e2",
+        "orbit_id": 31,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.4458
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          4
+        ],
+        "lifted_sha256": "1b96f768353ba633b404f04cb23a8ef8294dcf73b0e9e5aaad9259a6bf48ca8b",
+        "orbit_id": 32,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1989
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        "lifted_sha256": "175e89ced4750645f791e452318a50855b6ede794fe11ae357cc90a95bc0219a",
+        "orbit_id": 33,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2096
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        "lifted_sha256": "5c9fc8e4311e53971660e0ec74b8deafe9f916cdf2a7c96fa0eb949c682edec3",
+        "orbit_id": 34,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1218
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "lifted_sha256": "d5bdf59a7ef2a3bf9f8630f3f6a6e4b28e2efb25da0f658fd05e608163c2507f",
+        "orbit_id": 35,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1533
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          5
+        ],
+        "lifted_sha256": "c256afd2e511c8682254c314a25338539ad553a32e3a9898d06dad8fc13dfeb0",
+        "orbit_id": 36,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1654
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "lifted_sha256": "a3639e8467c08742983abc428582bc584f885e8ac12e467fbd9ddf89bb2205b7",
+        "orbit_id": 37,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1837
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          1
+        ],
+        "lifted_sha256": "5459a8024f74ba7d6decce002936621cef3cafdd0faa142ff727c650b9b4114d",
+        "orbit_id": 38,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.4595
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          2
+        ],
+        "lifted_sha256": "04dc4ec3aa27c0cf427626ce1cfa51482b1d6996b8ca89a1a4e52c37c404aefe",
+        "orbit_id": 39,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.4709
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          3
+        ],
+        "lifted_sha256": "978285dbd963b646173fa2c3d71013a3c8007fe65e125c5c4e9ffd7216bc2739",
+        "orbit_id": 40,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2415
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          1,
+          5
+        ],
+        "lifted_sha256": "8171dcb6d1076af716a91b646133bd223cf5dee23441181ffe28938d7e4e50e6",
+        "orbit_id": 41,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2256
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        "lifted_sha256": "793b586086fe9288bb57e6217afe47db2157d23a7b57ce94c12b9bedbec77e51",
+        "orbit_id": 42,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1945
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          0
+        ],
+        "lifted_sha256": "d0ff7efb5e170d21455b694910fcb8c040ff0ad0c18616bd1ba900e96cf1f935",
+        "orbit_id": 43,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 1.0123
+      },
+      {
+        "b5_orbit_size": 480,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 4,
+        "cpsat_upper_bound_lifted": 196,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "cf7c2c09816b0f144a5edb4185668d07b11d9b286b772479ad80144c78c948ea",
+        "orbit_id": 44,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 4,
+        "verified_lifted_size": 196,
+        "wall_s": 0.4485
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          3
+        ],
+        "lifted_sha256": "f092419ea7e5220af0909882eb5d297305a2e50ce5770727295372b1699fcacc",
+        "orbit_id": 45,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.187
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          4
+        ],
+        "lifted_sha256": "72c042bcfd57b20cc7c6ff991a41307f0731445c732f18f1a469dc5dd7d96831",
+        "orbit_id": 46,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1813
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          0,
+          3
+        ],
+        "lifted_sha256": "a7e7c6ebd97b34953170535356f66460396e90cc5e148d31cff6013321f469a2",
+        "orbit_id": 47,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1679
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        "lifted_sha256": "2d99254881e20b01eeb392cffd42857cb6b0811593f26003e6ff599b8968eba1",
+        "orbit_id": 48,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1731
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          4
+        ],
+        "lifted_sha256": "e56bed8917fc0b55d3775e0024f163574d1f0a9a61c938d211141c287056dbf6",
+        "orbit_id": 49,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.182
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          5
+        ],
+        "lifted_sha256": "18d559c6a69dc0048675a608d708642da2b4f7d59ecd7e8280d72938574c2bf7",
+        "orbit_id": 50,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2175
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          0
+        ],
+        "lifted_sha256": "466c46c24c03694e12b16a655260bc24c700f2fd9762a21d3050558d236341ff",
+        "orbit_id": 51,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1397
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        "lifted_sha256": "96cfee9a515798cea3fdf55f6c68dfb690c88a3ef6c254dbab05ee54e08fd5cd",
+        "orbit_id": 52,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1498
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "lifted_sha256": "ba11204b0b86a0a965dda5d869488a8e22b2c9457b4b10bf8ef0ad7313e0404b",
+        "orbit_id": 53,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1374
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          3
+        ],
+        "lifted_sha256": "96ece469d16e60fc917e9a1ec37ccd38ed55d9eb634cfc808074d8b1c0c4d00e",
+        "orbit_id": 54,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1484
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "lifted_sha256": "578a46e95d7e9b6e7e2bf614e6fc1f7793f92cdac7fba1f783dbf666c170adea",
+        "orbit_id": 55,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1265
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          1
+        ],
+        "lifted_sha256": "cd2e98eb2a9724719874b58c9847ffffcfca3b5af661b4b55456ad8fbee4efcb",
+        "orbit_id": 56,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1776
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          3
+        ],
+        "lifted_sha256": "47da4be0f455476ca942c20610e18e2c0e73ac1a83716cea0898dd503bec1e7f",
+        "orbit_id": 57,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1581
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lifted_sha256": "0ef46c3b02c8c59ccc53724e9712ca94438dfc0220ebc9ce6463f873f3562efa",
+        "orbit_id": 58,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1838
+      },
+      {
+        "b5_orbit_size": 320,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          1
+        ],
+        "lifted_sha256": "a509b5a0e085d5ca637406745cef31d4d6afa8c1e820c08a8fcc3751b276751c",
+        "orbit_id": 59,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.9272
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          5
+        ],
+        "lifted_sha256": "c3f3f6acd3f83f3e266505b7233d1184597be08ec4c29c51c22aae5d32ef5b63",
+        "orbit_id": 60,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.3321
+      },
+      {
+        "b5_orbit_size": 320,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          5
+        ],
+        "lifted_sha256": "0310f281566ec48e34d0ed9188c53395858f10682d16a7281adc5f8a59915df7",
+        "orbit_id": 61,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2316
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          0,
+          3
+        ],
+        "lifted_sha256": "9fe78e8f02385616ddb5c65bc41b2a4da26ff991e0eea9ad2ab8677c2a5ac051",
+        "orbit_id": 62,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1306
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          1
+        ],
+        "lifted_sha256": "20ec5aab460ea4339bdcb91585c216a582b47e82059b00890d1aef78fd7d2294",
+        "orbit_id": 63,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1379
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          2
+        ],
+        "lifted_sha256": "c9f857e95eca862b8df1979620e7b203cef40ccc50a8fc9e3a0a9acc0bf29d71",
+        "orbit_id": 64,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1378
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          3
+        ],
+        "lifted_sha256": "2562b61c77f43cc47bd5014d8dfa025155d4ff50717589946d4bf4e204e7e2c4",
+        "orbit_id": 65,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1553
+      },
+      {
+        "b5_orbit_size": 640,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          4
+        ],
+        "lifted_sha256": "6b5f9bdeb5290550e77895556d3f59d96f407adab32062e1fa81cd051d8a7b1b",
+        "orbit_id": 66,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1255
+      },
+      {
+        "b5_orbit_size": 640,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          1
+        ],
+        "lifted_sha256": "cad57fca728eed83de6b9513962593074e4514b4988b9626f56773c20e396334",
+        "orbit_id": 67,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2457
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          2,
+          5
+        ],
+        "lifted_sha256": "39e6243639dbbb4533ded5333dadc6b5e752016b3140eb5b56e9af14a0c0378f",
+        "orbit_id": 68,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1534
+      },
+      {
+        "b5_orbit_size": 640,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          0,
+          2,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "lifted_sha256": "2672c3a2a936adc70c8f168dc4a6363cb991bee938b328adfbc3d95f02dae0c6",
+        "orbit_id": 69,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1637
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          2,
+          5
+        ],
+        "lifted_sha256": "6162e4727dfbeb05ccdb7f130aec59c3f4acfc1a2c4e992d5f3f20ff4943ed2e",
+        "orbit_id": 70,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2221
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          3
+        ],
+        "lifted_sha256": "b6d5af4715e82f72fb09692a4bb2a272913fffef2f934e3857cf1d931d4829de",
+        "orbit_id": 71,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.8804
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          4
+        ],
+        "lifted_sha256": "d7d0401e044838881203c30e260b1bae0cf3eb308d7cbab0fba0db3c84bbb5e4",
+        "orbit_id": 72,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 1.0441
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          5
+        ],
+        "lifted_sha256": "b11802369d53abc07aeb27c889fcf69e83885f628564959efbe1f7966fcde324",
+        "orbit_id": 73,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.4893
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          4,
+          3
+        ],
+        "lifted_sha256": "9fe22164ccf8dfe2500024dab0b516c44b0dd1a34f2f39eb4b615b89a33fec6b",
+        "orbit_id": 74,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2963
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          4,
+          2
+        ],
+        "lifted_sha256": "f6ffeb1caa6f78a794b549c0a58f44d2c8973c5208737e2fcecf4195279bf698",
+        "orbit_id": 75,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.455
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          4,
+          3
+        ],
+        "lifted_sha256": "96638bac93fc6c2915dafa3f17242715045bfeb3b8cd365564d44f490785cad0",
+        "orbit_id": 76,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.4477
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        "lifted_sha256": "f3b4695f13ea0512751b1fe18eb01dd5e248da3e5d97a62a417f4f4bd48f50c4",
+        "orbit_id": 77,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1497
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          3,
+          5
+        ],
+        "lifted_sha256": "4ae9b2efc5b28ccb4524b2e26c880d90c9a3bc1e68f7e3bb1d27f1842760466f",
+        "orbit_id": 78,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.2712
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          1,
+          4,
+          4
+        ],
+        "lifted_sha256": "8a409c4b395d20f7ea24217bb1a69fe29e7f9c0d73a8e949493ad467eda54894",
+        "orbit_id": 79,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.1712
+      },
+      {
+        "b5_orbit_size": 1920,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 7,
+        "cpsat_upper_bound_lifted": 343,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          1,
+          3
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          4,
+          1
+        ],
+        "lifted_sha256": "5a1706fd2c92e7978b54509b1a9d4379202bb4005fe1968b9cc5af6b4b5837f5",
+        "orbit_id": 80,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 7,
+        "verified_lifted_size": 343,
+        "wall_s": 0.1471
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          2,
+          1,
+          5
+        ],
+        "lifted_sha256": "fb262f38f4c47aacd5778d2e6e4ae89699e2332b9a6c64520dffca4b17cc5134",
+        "orbit_id": 81,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.4061
+      },
+      {
+        "b5_orbit_size": 960,
+        "cpsat_status": "OPTIMAL",
+        "cpsat_upper_bound_cosets": 6,
+        "cpsat_upper_bound_lifted": 294,
+        "exact_optimum_proved": true,
+        "g1": [
+          1,
+          0,
+          1,
+          2,
+          2
+        ],
+        "g2": [
+          0,
+          1,
+          3,
+          1,
+          4
+        ],
+        "lifted_sha256": "2cc785af7276583fd41e283386b955c02779085ab5badec81e450078e4cade69",
+        "orbit_id": 82,
+        "proven_below_368": true,
+        "reaches_368": false,
+        "verified_cosets": 6,
+        "verified_lifted_size": 294,
+        "wall_s": 0.2636
+      }
+    ],
+    "b5_orbits_tested": 83,
+    "b5_orbits_total": 83,
+    "coset_optimum_histogram": {
+      "3": 6,
+      "4": 12,
+      "6": 24,
+      "7": 41
+    },
+    "exact_optimum_proved_count": 83,
+    "global_max_cosets_over_all_140050": 7,
+    "global_max_lifted_size_over_all_140050": 343,
+    "modal_wall_sec": 9.943,
+    "proven_below_368_count": 83,
+    "self_conflicting_subspaces_size_0": 42810,
+    "self_independent_subspaces_covered": 97240,
+    "total_2d_subspaces_f7_5": 140050,
+    "worker_sec_sum": 21.3653
+  },
+  "workload_1b_v8_gap_and_3res_oblique_lns": {
+    "infeasible_count": 12,
+    "modal_wall_sec": 6.5443,
+    "results": [
+      {
+        "details": [
+          {
+            "U_size": 725,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 200,
+            "found_368": false,
+            "label": "oblique3_w12345_R0_1_2",
+            "maximal_cliques": 725,
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "target_in_hole": 168,
+            "wall_s": 0.1396,
+            "weights": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "U_size": 421,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 219,
+            "found_368": false,
+            "label": "oblique3_w12345_R3_4_5",
+            "maximal_cliques": 361,
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "target_in_hole": 149,
+            "wall_s": 0.0267,
+            "weights": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "elapsed_sec": 2.5601,
+        "family": "oblique3_w12345",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 303,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 216,
+            "found_368": false,
+            "label": "oblique3_w11235_R0_1_2",
+            "maximal_cliques": 215,
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "target_in_hole": 152,
+            "wall_s": 0.0215,
+            "weights": [
+              1,
+              1,
+              2,
+              3,
+              5
+            ]
+          },
+          {
+            "U_size": 488,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 204,
+            "found_368": false,
+            "label": "oblique3_w11235_R4_5_6",
+            "maximal_cliques": 429,
+            "residues": [
+              4,
+              5,
+              6
+            ],
+            "target_in_hole": 164,
+            "wall_s": 0.0306,
+            "weights": [
+              1,
+              1,
+              2,
+              3,
+              5
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0523,
+        "family": "oblique3_w11235",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 653,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 211,
+            "found_368": false,
+            "label": "oblique3_w12234_R0_2_4",
+            "maximal_cliques": 722,
+            "residues": [
+              0,
+              2,
+              4
+            ],
+            "target_in_hole": 157,
+            "wall_s": 0.0498,
+            "weights": [
+              1,
+              2,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "U_size": 551,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 216,
+            "found_368": false,
+            "label": "oblique3_w12234_R1_3_5",
+            "maximal_cliques": 553,
+            "residues": [
+              1,
+              3,
+              5
+            ],
+            "target_in_hole": 152,
+            "wall_s": 0.0336,
+            "weights": [
+              1,
+              2,
+              2,
+              3,
+              4
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0835,
+        "family": "oblique3_w12234",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 582,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 208,
+            "found_368": false,
+            "label": "oblique3_w13246_R0_1_3",
+            "maximal_cliques": 553,
+            "residues": [
+              0,
+              1,
+              3
+            ],
+            "target_in_hole": 160,
+            "wall_s": 0.0488,
+            "weights": [
+              1,
+              3,
+              2,
+              4,
+              6
+            ]
+          },
+          {
+            "U_size": 412,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 210,
+            "found_368": false,
+            "label": "oblique3_w13246_R2_4_6",
+            "maximal_cliques": 361,
+            "residues": [
+              2,
+              4,
+              6
+            ],
+            "target_in_hole": 158,
+            "wall_s": 0.0215,
+            "weights": [
+              1,
+              3,
+              2,
+              4,
+              6
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0704,
+        "family": "oblique3_w13246",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 954,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 202,
+            "found_368": false,
+            "label": "oblique3_w23514_R0_3_6",
+            "maximal_cliques": 903,
+            "residues": [
+              0,
+              3,
+              6
+            ],
+            "target_in_hole": 166,
+            "wall_s": 0.1881,
+            "weights": [
+              2,
+              3,
+              5,
+              1,
+              4
+            ]
+          },
+          {
+            "U_size": 455,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 224,
+            "found_368": false,
+            "label": "oblique3_w23514_R1_4_5",
+            "maximal_cliques": 370,
+            "residues": [
+              1,
+              4,
+              5
+            ],
+            "target_in_hole": 144,
+            "wall_s": 0.0284,
+            "weights": [
+              2,
+              3,
+              5,
+              1,
+              4
+            ]
+          }
+        ],
+        "elapsed_sec": 0.2166,
+        "family": "oblique3_w23514",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      },
+      {
+        "details": [
+          {
+            "U_size": 588,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 206,
+            "found_368": false,
+            "label": "oblique3_w14253_R0_2_5",
+            "maximal_cliques": 586,
+            "residues": [
+              0,
+              2,
+              5
+            ],
+            "target_in_hole": 162,
+            "wall_s": 0.0409,
+            "weights": [
+              1,
+              4,
+              2,
+              5,
+              3
+            ]
+          },
+          {
+            "U_size": 435,
+            "cpsat_status": "INFEASIBLE",
+            "fixed_size": 214,
+            "found_368": false,
+            "label": "oblique3_w14253_R1_3_6",
+            "maximal_cliques": 430,
+            "residues": [
+              1,
+              3,
+              6
+            ],
+            "target_in_hole": 154,
+            "wall_s": 0.0238,
+            "weights": [
+              1,
+              4,
+              2,
+              5,
+              3
+            ]
+          }
+        ],
+        "elapsed_sec": 0.0648,
+        "family": "oblique3_w14253",
+        "infeasible_count": 2,
+        "slices_tested": 2,
+        "witnesses_368_found": 0,
+        "worker_host": "modal"
+      }
+    ],
+    "seed_367_sha256": "d602a152be1796115a3d2710a2ebd37cebd01a14337a6e91540f65383986354d",
+    "slices_tested": 12,
+    "v8_gap_closure": {
+      "U_size": 366,
+      "clauses": 75704,
+      "engines": {
+        "cadical195": {
+          "status": "UNSAT",
+          "wall_s": 1.423
+        },
+        "glucose42": {
+          "status": "UNSAT",
+          "wall_s": 0.8807
+        }
+      },
+      "label": "v8_gap_oblique_w23514_R0_3",
+      "target_in_hole": 113,
+      "vars": 5179,
+      "wall_s": 2.3935
+    },
+    "witnesses_368_found": 0,
+    "worker_sec_sum": 3.0477
+  },
+  "workload_2a_ramsey_deep_p3_cegar_unres17": {
+    "certified_infeasible_le16_count": 8,
+    "improved_count": 0,
+    "jobs_tested": 8,
+    "modal_wall_sec": 25.6032,
+    "results": [
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 22.1598,
+        "free_verts": [
+          0,
+          6,
+          20
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_00_0_6_20",
+        "pool_cuts": 9855,
+        "rounds": 11,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 12.1894,
+        "free_verts": [
+          4,
+          6,
+          22
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_01_4_6_22",
+        "pool_cuts": 7359,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 206,
+        "elapsed_sec": 5.1196,
+        "free_verts": [
+          6,
+          10,
+          22
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_02_6_10_22",
+        "pool_cuts": 6942,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 12.5731,
+        "free_verts": [
+          6,
+          13,
+          20
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_03_6_13_20",
+        "pool_cuts": 8303,
+        "rounds": 6,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 10.27,
+        "free_verts": [
+          6,
+          18,
+          20
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_04_6_18_20",
+        "pool_cuts": 7616,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 11.0578,
+        "free_verts": [
+          6,
+          22,
+          23
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_05_6_22_23",
+        "pool_cuts": 7687,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 17,
+        "elapsed_sec": 14.972,
+        "free_verts": [
+          6,
+          23,
+          30
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_06_6_23_30",
+        "pool_cuts": 8354,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      },
+      {
+        "best_i10_seen": 248,
+        "elapsed_sec": 7.6215,
+        "free_verts": [
+          10,
+          20,
+          36
+        ],
+        "i10_base_outside": 0,
+        "label": "unres_17_P3_07_10_20_36",
+        "pool_cuts": 7514,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "target_max_i10": 16,
+        "worker_host": "modal"
+      }
+    ],
+    "seed_unr_sha256": "85b3a983685bdff8e9b6f08d032168a09feacda834ce7c073e6a940559038a21",
+    "worker_sec_sum": 95.9632
+  }
+}
