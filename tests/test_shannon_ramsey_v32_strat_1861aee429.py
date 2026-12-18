@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Unit tests for STRAT-1861AEE429 (v32, Carbon COI=0) Shannon C7^5 & Ramsey R(3,10;40) Colab artifacts."""
 
+import importlib.util
 import json
 import pathlib
-import sys
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-
-import verify_shannon_ramsey_v32_strat_1861aee429 as verifier
+_SPEC = importlib.util.spec_from_file_location(
+    "verify_shannon_ramsey_v32_strat_1861aee429",
+    ROOT / "tools" / "verify_shannon_ramsey_v32_strat_1861aee429.py",
+)
+if _SPEC is None or _SPEC.loader is None:
+    raise RuntimeError("Failed to load verify_shannon_ramsey_v32_strat_1861aee429.py")
+verifier = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(verifier)
 
 
 class TestShannonRamseyV32Strat1861AEE429(unittest.TestCase):
