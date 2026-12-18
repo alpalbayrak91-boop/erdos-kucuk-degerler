@@ -1,0 +1,10 @@
+# b-file for OEIS-C494B113-K23FREE-1: Connected false-twin-free (K_{2,3}-subgraph-free) cubic simple graphs on 2n vertices (n = 1..9)
+1 0
+2 1
+3 1
+4 4
+5 15
+6 67
+7 409
+8 3370
+9 35323

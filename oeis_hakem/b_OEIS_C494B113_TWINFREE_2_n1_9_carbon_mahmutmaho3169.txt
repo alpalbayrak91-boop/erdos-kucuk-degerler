@@ -1,0 +1,10 @@
+# b-file for OEIS-C494B113-TWINFREE-2: Connected twin-free (subgraph-{K_{2,3}, diamond}-free) cubic simple graphs on 2n vertices (n = 1..9)
+1 0
+2 0
+3 1
+4 3
+5 12
+6 52
+7 321
+8 2720
+9 29314
