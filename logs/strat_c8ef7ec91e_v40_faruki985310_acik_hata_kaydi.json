@@ -1,0 +1,29 @@
+{
+  "paket_kodu": "STRAT-C8EF7EC91E",
+  "tarih_utc": "2026-12-18",
+  "version": "v40_faruki985310",
+  "hesap": "faruki985310@gmail.com",
+  "colab_pool_hesap": "gugilokan7@gmail.com",
+  "model": "Carbon",
+  "policy": "EXPLICIT_ERROR_LOG_NO_RAPORDA_KALDI",
+  "total_error_records": 2,
+  "records": [
+    {
+      "component": "shannon_c7_5_global_target",
+      "error_type": "TARGET_NOT_REACHED",
+      "target": 368,
+      "best_found": 367,
+      "seed": 2026121840,
+      "reason": "368-codeword witness was not found within the bounded Colab v40 CP-SAT/Multi-Basin-LNS/ILS run; verified best remains 367."
+    },
+    {
+      "component": "ramsey_r3_10_40_global_target",
+      "error_type": "TARGET_NOT_REACHED",
+      "target": "n=40 triangle-free with I_10=0",
+      "best_deg9_I10": 20,
+      "best_unrestricted_I10": 17,
+      "seed": 2026121840,
+      "reason": "No 40-vertex R(3,10) witness (I_10=0) was found within the bounded Colab v40 BiCayley40/CaDiCaL195-CEGAR/Tabu run."
+    }
+  ]
+}

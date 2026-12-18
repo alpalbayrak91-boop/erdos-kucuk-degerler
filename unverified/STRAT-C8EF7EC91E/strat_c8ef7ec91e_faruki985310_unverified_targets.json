@@ -1,0 +1,25 @@
+{
+  "package_code": "STRAT-C8EF7EC91E",
+  "version": "v12_faruki985310",
+  "timestamp_utc": "2026-12-18T13:22:49Z",
+  "modal_run_id": "ap-jzjcGnjfloWC8LeByVCxCq",
+  "open_global_targets": {
+    "Shannon_C7_5_ge_368": {
+      "status": "UNVERIFIED_ACIK",
+      "best_known_verified": 367,
+      "best_lifted_in_v12": 322,
+      "open_quotient_classes": []
+    },
+    "Ramsey_R3_10_40_I10_eq_0": {
+      "status": "UNVERIFIED_ACIK",
+      "best_known_unres_I10": 17,
+      "best_known_deg9_I10": 20,
+      "closed_hard_cegar_6v7v_in_v12": [
+        "cegar_6v_rank1_6_deg4_9_reopen_v39",
+        "cegar_6v_rank2_7_deg4_9",
+        "cegar_7v_rank0_6_deg4_9",
+        "cegar_7v_rank1_7_deg4_9"
+      ]
+    }
+  }
+}
