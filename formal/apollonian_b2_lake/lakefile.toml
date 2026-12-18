@@ -1,0 +1,6 @@
+name = "apollonian_b2_lake"
+version = "0.1.0"
+defaultTargets = ["ApollonianB2UniversalLowerBound"]
+
+[[lean_lib]]
+name = "ApollonianB2UniversalLowerBound"

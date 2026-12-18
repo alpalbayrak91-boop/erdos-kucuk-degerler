@@ -1,0 +1,58 @@
+[2026-12-18T10:26:03Z] === STRAT-4124FA3321 COLAB PRO/ULTRA LAKE BUILD + CP-SAT VERIFICATION ===
+[2026-12-18T10:26:03Z] Host: Linux d8c8f230ec9b 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux | vCPUs=8 | RAM_GiB=50.99 | CPU=Intel(R) Xeon(R) CPU @ 2.20GHz
+[2026-12-18T10:26:03Z] Installing elan + leanprover/lean4:v4.36.0...
+[2026-12-18T10:26:04Z] elan install rc=0 (0.45s)
+[2026-12-18T10:26:04Z] elan --version (rc=0): elan 4.5.0 (36ddaff58 2026-11-30) 
+[2026-12-18T10:26:23Z] lake --version (rc=0): Lake version 5.0.0-src+611c117 (Lean version 4.36.0) warning: could not canonicalize path: '/root/.elan/toolchains'
+warning: could not canonicalize path: '/root/.elan/toolchains'
+warning: could not canonicalize path: '/root/.elan/toolchains'
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing /root/.elan/toolchains/leanprover--lean4---v4.36.0
+[2026-12-18T10:26:23Z] lean --version (rc=0): Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release) 
+[2026-12-18T10:26:23Z] Source: ApollonianB2UniversalLowerBound.lean bytes=114612 lines=2565 sha256=95220808c0d27171f43204ee4c9d33e04c2183b9810abfc55dc7919eefef43a2
+[2026-12-18T10:26:23Z] Running: lake build ApollonianB2UniversalLowerBound
+[2026-12-18T10:26:54Z] lake build rc=0 elapsed=30.61s
+[2026-12-18T10:26:54Z] --- lake build stdout ---
+[2026-12-18T10:26:54Z] ℹ [2/4] Built ApollonianB2UniversalLowerBound (30s)
+info: ApollonianB2UniversalLowerBound.lean:2550:0: 'ApollonianB2UniversalLowerBound.apAdj_irrefl' depends on axioms: [propext]
+info: ApollonianB2UniversalLowerBound.lean:2551:0: 'ApollonianB2UniversalLowerBound.apAdj_symm' depends on axioms: [propext]
+info: ApollonianB2UniversalLowerBound.lean:2552:0: 'ApollonianB2UniversalLowerBound.vertexList_length_spec' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2553:0: 'ApollonianB2UniversalLowerBound.mem_vertexList' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2554:0: 'ApollonianB2UniversalLowerBound.vertexList_nodup' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2555:0: 'ApollonianB2UniversalLowerBound.b2_eq_a270059_all' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2556:0: 'ApollonianB2UniversalLowerBound.b2_eq_a080513_ge_one' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2557:0: 'ApollonianB2UniversalLowerBound.unburnedWitnessB2_spec' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2558:0: 'ApollonianB2UniversalLowerBound.apollonian_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2559:0: 'ApollonianB2UniversalLowerBound.apollonian_upper_bound_all' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2560:0: 'ApollonianB2UniversalLowerBound.apollonian_b2_exact_universal' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2561:0: 'ApollonianB2UniversalLowerBound.unburnedWitnessB3_spec' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2562:0: 'ApollonianB2UniversalLowerBound.apollonian_b3_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]
+info: ApollonianB2UniversalLowerBound.lean:2563:0: 'ApollonianB2UniversalLowerBound.apollonian_b3_exact_universal' depends on axioms: [propext, Quot.sound]
+Build completed successfully (4 jobs).
+[2026-12-18T10:26:54Z] --- lake build stderr ---
+[2026-12-18T10:26:54Z] info: apollonian_b2_lake: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+[2026-12-18T10:26:54Z] Artifact: .lake/build/lib/lean/ApollonianB2UniversalLowerBound.olean bytes=25176544 sha256=cefceff5ae6ccbaad1a5465b71674cf74ebb113d0ceb78084a273cd629da21da
+[2026-12-18T10:26:54Z] Running strict kernel check (--trust=0 -DwarningAsError=true)
+[2026-12-18T10:27:23Z] lean strict check rc=0 elapsed=28.69s
+[2026-12-18T10:27:23Z] --- lean strict stdout (#print axioms) ---
+[2026-12-18T10:27:23Z] 'ApollonianB2UniversalLowerBound.apAdj_irrefl' depends on axioms: [propext]
+'ApollonianB2UniversalLowerBound.apAdj_symm' depends on axioms: [propext]
+'ApollonianB2UniversalLowerBound.vertexList_length_spec' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.mem_vertexList' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.vertexList_nodup' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.b2_eq_a270059_all' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.b2_eq_a080513_ge_one' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.unburnedWitnessB2_spec' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.apollonian_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.apollonian_upper_bound_all' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.apollonian_b2_exact_universal' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.unburnedWitnessB3_spec' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.apollonian_b3_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]
+'ApollonianB2UniversalLowerBound.apollonian_b3_exact_universal' depends on axioms: [propext, Quot.sound]
+[2026-12-18T10:27:23Z] Axiom audit: Classical.choice=0 sorryAx=0
+[2026-12-18T10:27:23Z] Installing ortools for CP-SAT cross-check...
+[2026-12-18T10:27:26Z] pip install ortools rc=0 (3.12s)
+[2026-12-18T10:27:26Z] Running: python3 -O apollonian_b2_b3_verifier.py --with-cpsat --b3-k4
+[2026-12-18T10:28:27Z] verifier rc=0 elapsed=60.84s
+[2026-12-18T10:28:27Z] === ALL CHECKS DONE: final_rc=0 total_elapsed=143.65s ===
