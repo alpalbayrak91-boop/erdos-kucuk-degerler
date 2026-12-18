@@ -1,0 +1,1529 @@
+{
+  "task_id": "STRAT-4124FA3321",
+  "action_code": "EYLEM-179274",
+  "track": "KONU-4-ONCU-ARGE-VITRIN",
+  "account": "mahmutmaho3169",
+  "model": "Gemini 4 Carbon",
+  "generated_at_utc": "2026-12-18T10:31:00Z",
+  "target_repository": "https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler",
+  "target_branch": "feat/STRAT-4124FA3321",
+  "main_results": {
+    "b2_universal_lower_bound": "For all k >= 0 and every source schedule of length max(3, ceil(k/2) + 2) - 1, unburnedWitnessB2 k srcs remains unburned under 2-neighbor bootstrap burning on A_k.",
+    "b2_exact_closed_form": "b_2(A_k) = max(3, ceil(k/2) + 2) for all k >= 0 (constructive two-sided closure, zero Classical.choice).",
+    "b3_open_conjecture_resolved": "b_3(A_k) = k + 3 for all k >= 0 (resolves universal lower bound b_3(A_k) >= k + 3 left open in V15-TUR-20261218045920-90918D via depth-2 protected-face invariant |B_4| + |H_4| <= 6 and |Prot(U_4) \\ H_5| >= 2, zero Classical.choice).",
+    "oeis_alignment": {
+      "A270059": "b_2(A_k) = A270059(k + 2) for all k >= 0 (3, 3, 3, 4, 4, 5, 5, 6, 6, ...); existing OEIS sequence, not an OEIS candidate.",
+      "A080513": "b_2(A_k) = A080513(k + 2) for all k >= 1; differs at k = 0 (3 != 2)."
+    }
+  },
+  "artifacts": {
+    "lakefile": {
+      "repo_path": "formal/apollonian_b2_lake/lakefile.toml"
+    },
+    "toolchain": {
+      "repo_path": "formal/apollonian_b2_lake/lean-toolchain",
+      "value": "leanprover/lean4:v4.36.0"
+    },
+    "lean_source": {
+      "repo_path": "formal/apollonian_b2_lake/ApollonianB2UniversalLowerBound.lean",
+      "bytes": 114612,
+      "lines": 2565,
+      "sha256": "95220808c0d27171f43204ee4c9d33e04c2183b9810abfc55dc7919eefef43a2",
+      "sorry_count": 0,
+      "custom_axiom_count": 0,
+      "classical_choice_count": 0,
+      "decide_count": 0,
+      "native_decide_count": 0
+    },
+    "build_log": {
+      "repo_path": "logs/strat_4124fa3321_lake_build.log",
+      "bytes": 5984,
+      "sha256": "a7366d4ecaf80a37a12cf85822858c41a703931041fb5ab4b6cb5f694b26e77a"
+    },
+    "python_verifier": {
+      "repo_path": "tools/apollonian_b2_b3_verifier.py",
+      "bytes": 28405,
+      "sha256": "08ca23c57d3eb13160f3c84244be40dffc50ba65137447bb2c6d20163cbfd85c"
+    }
+  },
+  "colab_lake_build": {
+    "session_id": "strat-4124fa3321-lak-1218132507",
+    "runtime_profile": "Colab Pro/Ultra High-RAM CPU (0.00 USD incremental cost; idle CU pool)",
+    "cu_balance_initial": 1740.9,
+    "cu_balance_before_final_run": 1740.88,
+    "host": {
+      "uname": "Linux d8c8f230ec9b 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "vcpus": 8,
+      "ram_gib": 50.99,
+      "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz"
+    },
+    "lean_version": "Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+    "lake_build_returncode": 0,
+    "lake_build_elapsed_sec": 30.613,
+    "olean_path": ".lake/build/lib/lean/ApollonianB2UniversalLowerBound.olean",
+    "olean_bytes": 25176544,
+    "olean_sha256": "cefceff5ae6ccbaad1a5465b71674cf74ebb113d0ceb78084a273cd629da21da",
+    "lean_strict_trust0_returncode": 0,
+    "lean_strict_trust0_elapsed_sec": 28.695,
+    "classical_choice_mentions": 0,
+    "sorry_ax_mentions": 0,
+    "axioms_by_theorem": {
+      "ApollonianB2UniversalLowerBound.apAdj_irrefl": "[propext]",
+      "ApollonianB2UniversalLowerBound.apAdj_symm": "[propext]",
+      "ApollonianB2UniversalLowerBound.vertexList_length_spec": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.mem_vertexList": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.vertexList_nodup": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.b2_eq_a270059_all": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.b2_eq_a080513_ge_one": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.unburnedWitnessB2_spec": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.apollonian_universal_lower_bound_all": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.apollonian_upper_bound_all": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.apollonian_b2_exact_universal": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.unburnedWitnessB3_spec": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.apollonian_b3_universal_lower_bound_all": "[propext, Quot.sound]",
+      "ApollonianB2UniversalLowerBound.apollonian_b3_exact_universal": "[propext, Quot.sound]"
+    },
+    "axioms_stdout": "'ApollonianB2UniversalLowerBound.apAdj_irrefl' depends on axioms: [propext]\n'ApollonianB2UniversalLowerBound.apAdj_symm' depends on axioms: [propext]\n'ApollonianB2UniversalLowerBound.vertexList_length_spec' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.mem_vertexList' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.vertexList_nodup' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.b2_eq_a270059_all' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.b2_eq_a080513_ge_one' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.unburnedWitnessB2_spec' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.apollonian_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.apollonian_upper_bound_all' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.apollonian_b2_exact_universal' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.unburnedWitnessB3_spec' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.apollonian_b3_universal_lower_bound_all' depends on axioms: [propext, Quot.sound]\n'ApollonianB2UniversalLowerBound.apollonian_b3_exact_universal' depends on axioms: [propext, Quot.sound]\n",
+    "cu_balance_after_final_run": 1740.86
+  },
+  "taslak_oneri_disk_audit": [
+    {
+      "workspace_rel_path": "formal/ApollonianExactLowerBound.lean",
+      "bytes": 2903,
+      "lines": 68,
+      "sha256": "376a53cc3d3cbb8c2b56c6e558f0588ce45a418c4cb596fb6c5c0018417c0e5d",
+      "in_target_github_repo": false,
+      "diagnosis": "Abstract SourceFreeFaceTrace structure covering only finite range k in [6, 10]; not on concrete planar graph A_k; outside github/erdos-kucuk-degerler."
+    },
+    {
+      "workspace_rel_path": "formal/ApollonianUniversalB2ExactCoi0.lean",
+      "bytes": 20580,
+      "lines": 475,
+      "sha256": "ab02a7318781fe3c35a899d6669543f23ceabe0cd4525c3dbd186999d23c76dc",
+      "in_target_github_repo": false,
+      "diagnosis": "Lower bound only (k >= 3 and >= 3 separate); depends on Classical.choice; omits apAdj_irrefl, apAdj_symm, vertexList_length_spec, and b_3; outside github/erdos-kucuk-degerler."
+    },
+    {
+      "workspace_rel_path": "formal/ApollonianUniversalB2Complete.lean",
+      "bytes": 31928,
+      "lines": 735,
+      "sha256": "55184de6745036bd9daab82758001ab6cf191fd7820c6c5fce2da9e8df7932a0",
+      "in_target_github_repo": false,
+      "diagnosis": "Two-sided b_2 proof in hub root; depends on Classical.choice; omits b_3(A_k) >= k + 3; outside github/erdos-kucuk-degerler."
+    },
+    {
+      "workspace_rel_path": "formal/ApollonianUniversalB2Coi0Audit.lean",
+      "bytes": 15292,
+      "lines": 402,
+      "sha256": "bd65e09137cfa0d59b15df2dcb83944ec3cdb229719e981eccc6187a82bffcfe",
+      "in_target_github_repo": false,
+      "diagnosis": "COI=0 audit file in hub root; depends on Classical.choice; outside github/erdos-kucuk-degerler."
+    },
+    {
+      "workspace_rel_path": "formal/ApollonianHighDimBrUniversal.lean",
+      "bytes": 6005,
+      "lines": 167,
+      "sha256": "c87b329597731d1faa88e2515d869371d223269d132b1f0ca1e531e8c630073c",
+      "in_target_github_repo": false,
+      "diagnosis": "Proved only upper bound b_3(A_k) <= k + 3; universal lower bound b_3(A_k) >= k + 3 explicitly left open under YAPILMAYAN in episode V15-TUR-20261218045920-90918D."
+    },
+    {
+      "workspace_rel_path": "erdos-kucuk-degerler/formal/ApollonianB2UniversalLowerBound.lean",
+      "bytes": 39358,
+      "lines": 916,
+      "sha256": "95753468f10ce02326c8b46d1bce4657a019ed0110e17f427964caf169dc2fd7",
+      "in_target_github_repo": false,
+      "diagnosis": "Unpublished Attempt-1 draft in non-GitHub scratch directory; root lakefile mismatch with origin/main formal/*_lake convention; failed Colab 60s timeout; depended on Classical.choice; lacked b_3(A_k) = k + 3."
+    }
+  ],
+  "declaration_catalog": {
+    "total": 186,
+    "by_kind": {
+      "def": 68,
+      "theorem": 111,
+      "inductive": 5,
+      "abbrev": 2
+    },
+    "declarations": [
+      {
+        "line": 34,
+        "kind": "def",
+        "name": "b2LowerBound"
+      },
+      {
+        "line": 38,
+        "kind": "def",
+        "name": "b3ExactBound"
+      },
+      {
+        "line": 42,
+        "kind": "def",
+        "name": "a270059Formula"
+      },
+      {
+        "line": 46,
+        "kind": "def",
+        "name": "a080513Formula"
+      },
+      {
+        "line": 49,
+        "kind": "theorem",
+        "name": "b2LowerBound_eq_ite"
+      },
+      {
+        "line": 54,
+        "kind": "theorem",
+        "name": "b2LowerBound_small_values"
+      },
+      {
+        "line": 64,
+        "kind": "theorem",
+        "name": "b2_eq_a270059_all"
+      },
+      {
+        "line": 76,
+        "kind": "theorem",
+        "name": "b2_eq_a080513_ge_one"
+      },
+      {
+        "line": 82,
+        "kind": "theorem",
+        "name": "b2_ne_a080513_zero"
+      },
+      {
+        "line": 86,
+        "kind": "theorem",
+        "name": "b2_linear_recurrence"
+      },
+      {
+        "line": 99,
+        "kind": "inductive",
+        "name": "Corner"
+      },
+      {
+        "line": 103,
+        "kind": "inductive",
+        "name": "Inner"
+      },
+      {
+        "line": 107,
+        "kind": "abbrev",
+        "name": "Vertex"
+      },
+      {
+        "line": 109,
+        "kind": "def",
+        "name": "embed"
+      },
+      {
+        "line": 121,
+        "kind": "theorem",
+        "name": "embed_injective"
+      },
+      {
+        "line": 133,
+        "kind": "def",
+        "name": "apAdj"
+      },
+      {
+        "line": 146,
+        "kind": "theorem",
+        "name": "apAdj_irrefl"
+      },
+      {
+        "line": 157,
+        "kind": "theorem",
+        "name": "apAdj_symm"
+      },
+      {
+        "line": 185,
+        "kind": "theorem",
+        "name": "embed_adj"
+      },
+      {
+        "line": 202,
+        "kind": "def",
+        "name": "innerList"
+      },
+      {
+        "line": 210,
+        "kind": "def",
+        "name": "vertexList"
+      },
+      {
+        "line": 213,
+        "kind": "theorem",
+        "name": "innerList_length_spec"
+      },
+      {
+        "line": 221,
+        "kind": "theorem",
+        "name": "vertexList_length_spec"
+      },
+      {
+        "line": 227,
+        "kind": "theorem",
+        "name": "mem_innerList"
+      },
+      {
+        "line": 236,
+        "kind": "theorem",
+        "name": "mem_vertexList"
+      },
+      {
+        "line": 243,
+        "kind": "theorem",
+        "name": "pairwise_map_of_inj"
+      },
+      {
+        "line": 254,
+        "kind": "theorem",
+        "name": "pairwise_append_of_disj"
+      },
+      {
+        "line": 267,
+        "kind": "theorem",
+        "name": "innerList_nodup"
+      },
+      {
+        "line": 300,
+        "kind": "theorem",
+        "name": "vertexList_nodup"
+      },
+      {
+        "line": 315,
+        "kind": "inductive",
+        "name": "FaceEmb"
+      },
+      {
+        "line": 319,
+        "kind": "def",
+        "name": "FaceEmb.apply"
+      },
+      {
+        "line": 323,
+        "kind": "theorem",
+        "name": "FaceEmb.apply_injective"
+      },
+      {
+        "line": 329,
+        "kind": "theorem",
+        "name": "FaceEmb.adj_preserve"
+      },
+      {
+        "line": 335,
+        "kind": "theorem",
+        "name": "FaceEmb.adj_interior"
+      },
+      {
+        "line": 348,
+        "kind": "def",
+        "name": "FaceEmb.interior"
+      },
+      {
+        "line": 351,
+        "kind": "theorem",
+        "name": "FaceEmb.sep_property"
+      },
+      {
+        "line": 366,
+        "kind": "def",
+        "name": "FaceEmb.pullInner"
+      },
+      {
+        "line": 374,
+        "kind": "theorem",
+        "name": "FaceEmb.pullInner_apply"
+      },
+      {
+        "line": 385,
+        "kind": "theorem",
+        "name": "FaceEmb.apply_of_pullInner"
+      },
+      {
+        "line": 410,
+        "kind": "def",
+        "name": "Burned"
+      },
+      {
+        "line": 417,
+        "kind": "theorem",
+        "name": "burned_mono"
+      },
+      {
+        "line": 424,
+        "kind": "theorem",
+        "name": "burned_one_imp"
+      },
+      {
+        "line": 431,
+        "kind": "theorem",
+        "name": "burned_two_imp"
+      },
+      {
+        "line": 440,
+        "kind": "theorem",
+        "name": "b2_ge_three_of_three_distinct"
+      },
+      {
+        "line": 456,
+        "kind": "theorem",
+        "name": "cold_interior_preserved"
+      },
+      {
+        "line": 489,
+        "kind": "def",
+        "name": "optCorner"
+      },
+      {
+        "line": 493,
+        "kind": "def",
+        "name": "pickCornerAvoidingTwo"
+      },
+      {
+        "line": 498,
+        "kind": "theorem",
+        "name": "pickCornerAvoidingTwo_ne_left"
+      },
+      {
+        "line": 507,
+        "kind": "theorem",
+        "name": "pickCornerAvoidingTwo_ne_right"
+      },
+      {
+        "line": 517,
+        "kind": "def",
+        "name": "witnessGeThree"
+      },
+      {
+        "line": 520,
+        "kind": "theorem",
+        "name": "witnessGeThree_spec"
+      },
+      {
+        "line": 531,
+        "kind": "theorem",
+        "name": "apollonian_ge_three"
+      },
+      {
+        "line": 535,
+        "kind": "def",
+        "name": "FaceEmb.IsColdAt"
+      },
+      {
+        "line": 539,
+        "kind": "def",
+        "name": "FaceEmb.nextColdB2"
+      },
+      {
+        "line": 550,
+        "kind": "theorem",
+        "name": "FaceEmb.nextColdB2_spec"
+      },
+      {
+        "line": 616,
+        "kind": "def",
+        "name": "FaceEmb.iterColdB2"
+      },
+      {
+        "line": 624,
+        "kind": "theorem",
+        "name": "FaceEmb.iterColdB2_spec"
+      },
+      {
+        "line": 638,
+        "kind": "def",
+        "name": "d2Face"
+      },
+      {
+        "line": 641,
+        "kind": "def",
+        "name": "innerD2"
+      },
+      {
+        "line": 645,
+        "kind": "theorem",
+        "name": "innerD2_eq_of_interior"
+      },
+      {
+        "line": 653,
+        "kind": "def",
+        "name": "d2Tag"
+      },
+      {
+        "line": 663,
+        "kind": "def",
+        "name": "d2EdgeFaces"
+      },
+      {
+        "line": 683,
+        "kind": "def",
+        "name": "d2OnBdry"
+      },
+      {
+        "line": 688,
+        "kind": "theorem",
+        "name": "d2_bdry_hits"
+      },
+      {
+        "line": 700,
+        "kind": "def",
+        "name": "allCornerPairs"
+      },
+      {
+        "line": 705,
+        "kind": "def",
+        "name": "pickAvoidingFive"
+      },
+      {
+        "line": 715,
+        "kind": "theorem",
+        "name": "pickAvoidingFive_spec"
+      },
+      {
+        "line": 782,
+        "kind": "def",
+        "name": "baseColdFaceB2"
+      },
+      {
+        "line": 793,
+        "kind": "theorem",
+        "name": "baseColdFaceB2_spec"
+      },
+      {
+        "line": 839,
+        "kind": "theorem",
+        "name": "FaceEmb.cast_isColdAt"
+      },
+      {
+        "line": 844,
+        "kind": "def",
+        "name": "FaceEmb.pickRoot"
+      },
+      {
+        "line": 848,
+        "kind": "theorem",
+        "name": "FaceEmb.pickRoot_not_burned"
+      },
+      {
+        "line": 855,
+        "kind": "def",
+        "name": "witnessB2Ge3"
+      },
+      {
+        "line": 864,
+        "kind": "theorem",
+        "name": "witnessB2Ge3_spec"
+      },
+      {
+        "line": 878,
+        "kind": "def",
+        "name": "unburnedWitnessB2"
+      },
+      {
+        "line": 884,
+        "kind": "theorem",
+        "name": "unburnedWitnessB2_spec"
+      },
+      {
+        "line": 897,
+        "kind": "theorem",
+        "name": "apollonian_universal_lower_bound_all"
+      },
+      {
+        "line": 901,
+        "kind": "theorem",
+        "name": "apollonian_universal_lower_bound_ge3"
+      },
+      {
+        "line": 909,
+        "kind": "theorem",
+        "name": "burn_from_two"
+      },
+      {
+        "line": 915,
+        "kind": "def",
+        "name": "FaceEmb.CornersBurned"
+      },
+      {
+        "line": 921,
+        "kind": "theorem",
+        "name": "FaceEmb.burn_all_of_corners"
+      },
+      {
+        "line": 999,
+        "kind": "def",
+        "name": "srcsOdd"
+      },
+      {
+        "line": 1004,
+        "kind": "def",
+        "name": "srcsEven"
+      },
+      {
+        "line": 1010,
+        "kind": "theorem",
+        "name": "upper_bound_zero"
+      },
+      {
+        "line": 1028,
+        "kind": "theorem",
+        "name": "upper_bound_odd"
+      },
+      {
+        "line": 1064,
+        "kind": "theorem",
+        "name": "upper_bound_even"
+      },
+      {
+        "line": 1115,
+        "kind": "def",
+        "name": "optimalScheduleB2"
+      },
+      {
+        "line": 1125,
+        "kind": "theorem",
+        "name": "cast_burned_all"
+      },
+      {
+        "line": 1131,
+        "kind": "theorem",
+        "name": "optimalScheduleB2_spec"
+      },
+      {
+        "line": 1151,
+        "kind": "theorem",
+        "name": "apollonian_upper_bound_all"
+      },
+      {
+        "line": 1155,
+        "kind": "theorem",
+        "name": "apollonian_b2_exact_universal"
+      },
+      {
+        "line": 1164,
+        "kind": "def",
+        "name": "Burned3"
+      },
+      {
+        "line": 1174,
+        "kind": "theorem",
+        "name": "burned3_mono"
+      },
+      {
+        "line": 1181,
+        "kind": "theorem",
+        "name": "burned3_one_imp"
+      },
+      {
+        "line": 1188,
+        "kind": "theorem",
+        "name": "burned3_two_imp"
+      },
+      {
+        "line": 1197,
+        "kind": "theorem",
+        "name": "burned3_three_imp"
+      },
+      {
+        "line": 1217,
+        "kind": "theorem",
+        "name": "cold3_interior_preserved"
+      },
+      {
+        "line": 1255,
+        "kind": "def",
+        "name": "FaceEmb.IsCold3At"
+      },
+      {
+        "line": 1258,
+        "kind": "def",
+        "name": "FaceEmb.nextColdB3"
+      },
+      {
+        "line": 1269,
+        "kind": "theorem",
+        "name": "FaceEmb.nextColdB3_spec"
+      },
+      {
+        "line": 1327,
+        "kind": "def",
+        "name": "FaceEmb.iterColdB3"
+      },
+      {
+        "line": 1335,
+        "kind": "theorem",
+        "name": "FaceEmb.iterColdB3_spec"
+      },
+      {
+        "line": 1350,
+        "kind": "def",
+        "name": "witnessB3Zero"
+      },
+      {
+        "line": 1353,
+        "kind": "theorem",
+        "name": "witnessB3Zero_spec"
+      },
+      {
+        "line": 1365,
+        "kind": "inductive",
+        "name": "V1Tag"
+      },
+      {
+        "line": 1369,
+        "kind": "def",
+        "name": "tagToV1"
+      },
+      {
+        "line": 1375,
+        "kind": "def",
+        "name": "optV1Tag"
+      },
+      {
+        "line": 1382,
+        "kind": "def",
+        "name": "pickV1AvoidingThree"
+      },
+      {
+        "line": 1391,
+        "kind": "theorem",
+        "name": "pickV1AvoidingThree_spec"
+      },
+      {
+        "line": 1447,
+        "kind": "def",
+        "name": "witnessB3One"
+      },
+      {
+        "line": 1450,
+        "kind": "theorem",
+        "name": "witnessB3One_spec"
+      },
+      {
+        "line": 1467,
+        "kind": "inductive",
+        "name": "Skel2"
+      },
+      {
+        "line": 1471,
+        "kind": "abbrev",
+        "name": "D2Loc"
+      },
+      {
+        "line": 1473,
+        "kind": "def",
+        "name": "skel2Vertex"
+      },
+      {
+        "line": 1482,
+        "kind": "def",
+        "name": "classifyV2"
+      },
+      {
+        "line": 1492,
+        "kind": "theorem",
+        "name": "classifyV2_skel"
+      },
+      {
+        "line": 1496,
+        "kind": "theorem",
+        "name": "skel2Vertex_inj"
+      },
+      {
+        "line": 1503,
+        "kind": "theorem",
+        "name": "eq_skel2_of_classifyV2"
+      },
+      {
+        "line": 1515,
+        "kind": "theorem",
+        "name": "classifyV2_of_d2Interior"
+      },
+      {
+        "line": 1520,
+        "kind": "def",
+        "name": "skelAdj"
+      },
+      {
+        "line": 1531,
+        "kind": "def",
+        "name": "faceCorners"
+      },
+      {
+        "line": 1542,
+        "kind": "theorem",
+        "name": "d2Face_corner0_eq"
+      },
+      {
+        "line": 1546,
+        "kind": "theorem",
+        "name": "d2Face_corner1_eq"
+      },
+      {
+        "line": 1550,
+        "kind": "theorem",
+        "name": "d2Face_corner2_eq"
+      },
+      {
+        "line": 1554,
+        "kind": "def",
+        "name": "onFaceBdry"
+      },
+      {
+        "line": 1558,
+        "kind": "def",
+        "name": "locAdj"
+      },
+      {
+        "line": 1562,
+        "kind": "def",
+        "name": "locAdjOpt"
+      },
+      {
+        "line": 1566,
+        "kind": "theorem",
+        "name": "apAdj_skel_skel_imp"
+      },
+      {
+        "line": 1577,
+        "kind": "theorem",
+        "name": "apAdj_skel_imp_locAdj"
+      },
+      {
+        "line": 1626,
+        "kind": "def",
+        "name": "isSameSkel"
+      },
+      {
+        "line": 1630,
+        "kind": "def",
+        "name": "isValidTriple"
+      },
+      {
+        "line": 1634,
+        "kind": "def",
+        "name": "mayBurn3Pass"
+      },
+      {
+        "line": 1638,
+        "kind": "def",
+        "name": "mayBurn4"
+      },
+      {
+        "line": 1641,
+        "kind": "theorem",
+        "name": "three_distinct_perm_of_three"
+      },
+      {
+        "line": 1677,
+        "kind": "theorem",
+        "name": "burned3_four_skel_imp_mayBurn4"
+      },
+      {
+        "line": 1732,
+        "kind": "def",
+        "name": "b2n"
+      },
+      {
+        "line": 1734,
+        "kind": "def",
+        "name": "countSkel"
+      },
+      {
+        "line": 1738,
+        "kind": "def",
+        "name": "countFaces"
+      },
+      {
+        "line": 1743,
+        "kind": "def",
+        "name": "isHit3"
+      },
+      {
+        "line": 1746,
+        "kind": "def",
+        "name": "isHit4"
+      },
+      {
+        "line": 1749,
+        "kind": "def",
+        "name": "isHit5"
+      },
+      {
+        "line": 1752,
+        "kind": "theorem",
+        "name": "b2n_or_le_add"
+      },
+      {
+        "line": 1755,
+        "kind": "theorem",
+        "name": "b2n_mono"
+      },
+      {
+        "line": 1760,
+        "kind": "theorem",
+        "name": "countSkel_mono"
+      },
+      {
+        "line": 1772,
+        "kind": "theorem",
+        "name": "countSkel_add_one"
+      },
+      {
+        "line": 1788,
+        "kind": "theorem",
+        "name": "countSkel_add_opt"
+      },
+      {
+        "line": 1810,
+        "kind": "theorem",
+        "name": "countFaces_add_one"
+      },
+      {
+        "line": 1830,
+        "kind": "theorem",
+        "name": "countFaces_add_opt"
+      },
+      {
+        "line": 1855,
+        "kind": "theorem",
+        "name": "isHit3_le_add"
+      },
+      {
+        "line": 1871,
+        "kind": "theorem",
+        "name": "mayBurn3Pass_iff"
+      },
+      {
+        "line": 1883,
+        "kind": "theorem",
+        "name": "opt_inl_beq_skel"
+      },
+      {
+        "line": 1886,
+        "kind": "theorem",
+        "name": "opt_inr_beq_skel_false"
+      },
+      {
+        "line": 1889,
+        "kind": "theorem",
+        "name": "skel_beq_comm"
+      },
+      {
+        "line": 1893,
+        "kind": "theorem",
+        "name": "skel_three_distinct_bound"
+      },
+      {
+        "line": 1899,
+        "kind": "theorem",
+        "name": "one_face_two_skel_bound"
+      },
+      {
+        "line": 1907,
+        "kind": "theorem",
+        "name": "one_face_one_skel_bound"
+      },
+      {
+        "line": 1913,
+        "kind": "theorem",
+        "name": "two_faces_common_bound"
+      },
+      {
+        "line": 1920,
+        "kind": "theorem",
+        "name": "one_face_only_bound"
+      },
+      {
+        "line": 1925,
+        "kind": "theorem",
+        "name": "countFaces_single"
+      },
+      {
+        "line": 1930,
+        "kind": "theorem",
+        "name": "mayBurn3Pass_hit3_le_five"
+      },
+      {
+        "line": 2191,
+        "kind": "theorem",
+        "name": "mayBurn4_hit4_le_six"
+      },
+      {
+        "line": 2203,
+        "kind": "def",
+        "name": "pickSkelFalse"
+      },
+      {
+        "line": 2212,
+        "kind": "theorem",
+        "name": "pickSkelFalse_spec"
+      },
+      {
+        "line": 2218,
+        "kind": "def",
+        "name": "witnessB3Two"
+      },
+      {
+        "line": 2223,
+        "kind": "theorem",
+        "name": "witnessB3Two_spec"
+      },
+      {
+        "line": 2238,
+        "kind": "def",
+        "name": "isProtectedFace"
+      },
+      {
+        "line": 2242,
+        "kind": "theorem",
+        "name": "protected_expansion_bound"
+      },
+      {
+        "line": 2248,
+        "kind": "theorem",
+        "name": "countFaces_le_nine"
+      },
+      {
+        "line": 2261,
+        "kind": "theorem",
+        "name": "isHit4_le_four"
+      },
+      {
+        "line": 2272,
+        "kind": "def",
+        "name": "pickProtUnhitFace"
+      },
+      {
+        "line": 2283,
+        "kind": "theorem",
+        "name": "b2n_le_of_not_and"
+      },
+      {
+        "line": 2286,
+        "kind": "theorem",
+        "name": "pickProtUnhitFace_spec"
+      },
+      {
+        "line": 2328,
+        "kind": "def",
+        "name": "baseColdFaceB3"
+      },
+      {
+        "line": 2339,
+        "kind": "theorem",
+        "name": "baseColdFaceB3_spec"
+      },
+      {
+        "line": 2421,
+        "kind": "theorem",
+        "name": "FaceEmb.cast_isCold3At"
+      },
+      {
+        "line": 2426,
+        "kind": "def",
+        "name": "witnessB3Ge3"
+      },
+      {
+        "line": 2432,
+        "kind": "theorem",
+        "name": "witnessB3Ge3_spec"
+      },
+      {
+        "line": 2443,
+        "kind": "def",
+        "name": "unburnedWitnessB3"
+      },
+      {
+        "line": 2449,
+        "kind": "theorem",
+        "name": "unburnedWitnessB3_spec"
+      },
+      {
+        "line": 2462,
+        "kind": "theorem",
+        "name": "apollonian_b3_universal_lower_bound_all"
+      },
+      {
+        "line": 2467,
+        "kind": "def",
+        "name": "FaceEmb.CornersBurned3"
+      },
+      {
+        "line": 2473,
+        "kind": "theorem",
+        "name": "FaceEmb.burn3_all_of_corners"
+      },
+      {
+        "line": 2520,
+        "kind": "def",
+        "name": "optimalScheduleB3"
+      },
+      {
+        "line": 2526,
+        "kind": "theorem",
+        "name": "optimalScheduleB3_spec"
+      },
+      {
+        "line": 2540,
+        "kind": "theorem",
+        "name": "apollonian_b3_upper_bound_all"
+      },
+      {
+        "line": 2545,
+        "kind": "theorem",
+        "name": "apollonian_b3_exact_universal"
+      }
+    ]
+  },
+  "mathematical_verification": {
+    "colab_ortools_cpsat_and_bitmask": {
+      "status": "PASS",
+      "elapsed_sec": 60.4569,
+      "graph_checks": [
+        {
+          "k": 0,
+          "vertices": 3,
+          "edges": 3,
+          "active_faces": 1
+        },
+        {
+          "k": 1,
+          "vertices": 4,
+          "edges": 6,
+          "active_faces": 3
+        },
+        {
+          "k": 2,
+          "vertices": 7,
+          "edges": 15,
+          "active_faces": 9
+        },
+        {
+          "k": 3,
+          "vertices": 16,
+          "edges": 42,
+          "active_faces": 27
+        },
+        {
+          "k": 4,
+          "vertices": 43,
+          "edges": 123,
+          "active_faces": 81
+        },
+        {
+          "k": 5,
+          "vertices": 124,
+          "edges": 366,
+          "active_faces": 243
+        }
+      ],
+      "b2_bitmask": [
+        {
+          "k": 0,
+          "vertices": 3,
+          "b2_exact": 3,
+          "unsat_rounds": 2,
+          "unsat_dfs_states": 4,
+          "sat_dfs_states": 3,
+          "witness_schedule": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "k": 1,
+          "vertices": 4,
+          "b2_exact": 3,
+          "unsat_rounds": 2,
+          "unsat_dfs_states": 5,
+          "sat_dfs_states": 3,
+          "witness_schedule": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "k": 2,
+          "vertices": 7,
+          "b2_exact": 3,
+          "unsat_rounds": 2,
+          "unsat_dfs_states": 8,
+          "sat_dfs_states": 3,
+          "witness_schedule": [
+            3,
+            0,
+            5
+          ]
+        },
+        {
+          "k": 3,
+          "vertices": 16,
+          "b2_exact": 4,
+          "unsat_rounds": 3,
+          "unsat_dfs_states": 137,
+          "sat_dfs_states": 4,
+          "witness_schedule": [
+            3,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "k": 4,
+          "vertices": 43,
+          "b2_exact": 4,
+          "unsat_rounds": 3,
+          "unsat_dfs_states": 947,
+          "sat_dfs_states": 4,
+          "witness_schedule": [
+            3,
+            0,
+            5,
+            0
+          ]
+        }
+      ],
+      "b3_bitmask": [
+        {
+          "k": 0,
+          "vertices": 3,
+          "b3_exact": 3,
+          "unsat_rounds": 2,
+          "unsat_dfs_states": 4,
+          "sat_dfs_states": 3,
+          "witness_schedule": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "k": 1,
+          "vertices": 4,
+          "b3_exact": 4,
+          "unsat_rounds": 3,
+          "unsat_dfs_states": 11,
+          "sat_dfs_states": 4,
+          "witness_schedule": [
+            0,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "k": 2,
+          "vertices": 7,
+          "b3_exact": 5,
+          "unsat_rounds": 4,
+          "unsat_dfs_states": 64,
+          "sat_dfs_states": 5,
+          "witness_schedule": [
+            3,
+            0,
+            1,
+            5,
+            0
+          ]
+        },
+        {
+          "k": 3,
+          "vertices": 16,
+          "b3_exact": 6,
+          "unsat_rounds": 5,
+          "unsat_dfs_states": 3868,
+          "sat_dfs_states": 6,
+          "witness_schedule": [
+            3,
+            0,
+            1,
+            5,
+            13,
+            0
+          ]
+        },
+        {
+          "k": 4,
+          "vertices": 43,
+          "b3_exact": 7,
+          "unsat_rounds": 6,
+          "unsat_dfs_states": 3849422,
+          "sat_dfs_states": 7,
+          "witness_schedule": [
+            3,
+            0,
+            1,
+            5,
+            13,
+            37,
+            0
+          ]
+        }
+      ],
+      "constructive_upper": [
+        {
+          "k": 0,
+          "vertices": 3,
+          "b2_opt_len": 3,
+          "b3_opt_len": 3
+        },
+        {
+          "k": 1,
+          "vertices": 4,
+          "b2_opt_len": 3,
+          "b3_opt_len": 4
+        },
+        {
+          "k": 2,
+          "vertices": 7,
+          "b2_opt_len": 3,
+          "b3_opt_len": 5
+        },
+        {
+          "k": 3,
+          "vertices": 16,
+          "b2_opt_len": 4,
+          "b3_opt_len": 6
+        },
+        {
+          "k": 4,
+          "vertices": 43,
+          "b2_opt_len": 4,
+          "b3_opt_len": 7
+        },
+        {
+          "k": 5,
+          "vertices": 124,
+          "b2_opt_len": 5,
+          "b3_opt_len": 8
+        },
+        {
+          "k": 6,
+          "vertices": 367,
+          "b2_opt_len": 5,
+          "b3_opt_len": 9
+        }
+      ],
+      "adversarial_trials_passed": 1680,
+      "oeis_a270059_checked_range": "0..200",
+      "oeis_a080513_checked_range": "1..200 (k=0 differs: 3 != 2)",
+      "cpsat_checks": [
+        {
+          "problem": "b_2",
+          "k": 0,
+          "vertices": 3,
+          "exact_value": 3,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0035,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0077,
+          "sat_schedule": [
+            2,
+            1,
+            null
+          ]
+        },
+        {
+          "problem": "b_2",
+          "k": 1,
+          "vertices": 4,
+          "exact_value": 3,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0021,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0054,
+          "sat_schedule": [
+            3,
+            2,
+            null
+          ]
+        },
+        {
+          "problem": "b_2",
+          "k": 2,
+          "vertices": 7,
+          "exact_value": 3,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0023,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0097,
+          "sat_schedule": [
+            3,
+            0,
+            5
+          ]
+        },
+        {
+          "problem": "b_2",
+          "k": 3,
+          "vertices": 16,
+          "exact_value": 4,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0096,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0224,
+          "sat_schedule": [
+            0,
+            1,
+            0,
+            10
+          ]
+        },
+        {
+          "problem": "b_2",
+          "k": 4,
+          "vertices": 43,
+          "exact_value": 4,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.016,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.054,
+          "sat_schedule": [
+            0,
+            3,
+            5,
+            30
+          ]
+        },
+        {
+          "problem": "b_2",
+          "k": 5,
+          "vertices": 124,
+          "exact_value": 5,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.3153,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.2476,
+          "sat_schedule": [
+            3,
+            0,
+            15,
+            13,
+            77
+          ]
+        },
+        {
+          "problem": "b_3",
+          "k": 0,
+          "vertices": 3,
+          "exact_value": 3,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0013,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.009,
+          "sat_schedule": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "problem": "b_3",
+          "k": 1,
+          "vertices": 4,
+          "exact_value": 4,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0023,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0063,
+          "sat_schedule": [
+            3,
+            1,
+            2,
+            null
+          ]
+        },
+        {
+          "problem": "b_3",
+          "k": 2,
+          "vertices": 7,
+          "exact_value": 5,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.0139,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0158,
+          "sat_schedule": [
+            3,
+            2,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "problem": "b_3",
+          "k": 3,
+          "vertices": 16,
+          "exact_value": 6,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.1632,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.0433,
+          "sat_schedule": [
+            3,
+            0,
+            2,
+            null,
+            null,
+            null
+          ]
+        },
+        {
+          "problem": "b_3",
+          "k": 4,
+          "vertices": 43,
+          "exact_value": 7,
+          "unsat_status": "INFEASIBLE",
+          "unsat_sec": 0.4136,
+          "sat_status": "FEASIBLE",
+          "sat_sec": 0.1133,
+          "sat_schedule": [
+            8,
+            15,
+            38,
+            0,
+            5,
+            14,
+            38
+          ]
+        }
+      ]
+    },
+    "enzonic_zone2_exact_b3_k4": {
+      "compute_node": "ZONE-2 Enzonic (4 vCPU, 8 GiB RAM, 0.00 USD)",
+      "source_label": "STRAT-4124FA3321-b3-k4",
+      "stdout_sha256": "cf477f76d1f6441e35fea554e9f2392f7a11b26da47dce5a3555f5107a51c5c9",
+      "k4_vertices": 43,
+      "k4_t6_unsat_dfs_states": 583072,
+      "k4_t6_elapsed_sec": 10.678,
+      "k4_t7_witness": [
+        3,
+        0,
+        1,
+        5,
+        13,
+        37,
+        null
+      ],
+      "b3_exact_k0_to_k4": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "external_references": [
+    "https://arxiv.org/abs/2411.02050",
+    "https://oeis.org/A270059",
+    "https://oeis.org/A080513",
+    "https://oeis.org/wiki/Use_of_AI_for_OEIS_Submissions"
+  ]
+}
