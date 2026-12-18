@@ -1,0 +1,19 @@
+{
+  "package_code": "STRAT-12CA305203",
+  "version": "v11_gugilokan7",
+  "timestamp_utc": "2026-12-18T12:08:45Z",
+  "modal_run_id": "ap-eQgeg4IrhVR3qnnpVQmvHf",
+  "open_global_targets": {
+    "Shannon_C7_5_ge_368": {
+      "status": "UNVERIFIED_ACIK",
+      "best_known_verified": 367,
+      "best_lifted_in_v11": 308,
+      "open_quotient_classes": []
+    },
+    "Ramsey_R3_10_40_I10_eq_0": {
+      "status": "UNVERIFIED_ACIK",
+      "best_known_unres_I10": 17,
+      "best_known_deg9_I10": 20
+    }
+  }
+}
