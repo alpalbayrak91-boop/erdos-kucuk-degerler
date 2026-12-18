@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
-export PATH="/home/alp/.local/bin:$PATH"
-EKD="/home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler"
+export PATH="${HOME}/.local/bin:$PATH"
+EKD="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT_DIR="$EKD/data/verified_witnesses"
 mkdir -p "$OUT_DIR"
 LOG="/tmp/colab_v32_strat_1861aee429.log"
