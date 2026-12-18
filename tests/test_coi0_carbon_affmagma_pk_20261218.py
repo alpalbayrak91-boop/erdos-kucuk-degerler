@@ -7,12 +7,11 @@ import pathlib
 import sys
 import unittest
 
-CUR_DIR = pathlib.Path(__file__).resolve().parent
-for cand_dir in [CUR_DIR, CUR_DIR.parent / "tools", CUR_DIR.parent / "konu4_arge"]:
-    if cand_dir.exists() and str(cand_dir) not in sys.path:
-        sys.path.insert(0, str(cand_dir))
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import coi0_carbon_affmagma_pk_verify_20261218 as verifier
+import tools.coi0_carbon_affmagma_pk_verify_20261218 as verifier
 
 
 class TestCoi0CarbonAffMagmaPk(unittest.TestCase):
