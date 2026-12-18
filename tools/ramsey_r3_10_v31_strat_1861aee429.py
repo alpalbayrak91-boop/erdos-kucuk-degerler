@@ -130,7 +130,7 @@ def run_1vertex_exact_rewire_audit(adj_masks: list[int], max_deg_cap: int, worke
         nv = adj_masks[v]
         cur_hits_missed = sum(1 for s in i9_gv if (s & nv) == 0)
         fixed_i10 = sum(1 for s in base_i10 if not (s & v_bit))
-        assert fixed_i10 + cur_hits_missed == base_count
+        if fixed_i10 + cur_hits_missed != base_count: raise RuntimeError('1-vertex I10 decomposition mismatch')
 
         allowed = []
         for u in range(N):
