@@ -10,6 +10,7 @@ Rules enforced:
 from __future__ import annotations
 
 import ast
+import itertools
 import json
 import pathlib
 import sys
@@ -49,10 +50,59 @@ class TestModalStratA422853472SatUnittestDrat(unittest.TestCase):
             self.assertTrue(ver["valid"], f"Failed at a={a}: {ver}")
             self.assertEqual(ver["violations"], 0)
 
-        # Negative control: monochromatic coloring must violate for n >= a + 2
         bad_ver = runner.verify_weighted_3ap_coloring(4, [0] * 10, 2)
         self.assertFalse(bad_ver["valid"])
         self.assertGreater(bad_ver["violations"], 0)
+
+    def test_universal_15point_19triple_upper_bound_gadget(self) -> None:
+        gadget = runner.universal_w2_15point_19triple_gadget()
+        self.assertEqual(len(gadget["points"]), 15)
+        self.assertEqual(len(gadget["triples"]), 19)
+
+        for a in range(1, 31):
+            pts = runner.evaluate_w2_gadget_points(a)
+            self.assertEqual(len(pts), 15)
+            for val in pts:
+                self.assertGreaterEqual(val, 1)
+                self.assertLessEqual(val, 4 * a + 5)
+            for ix, iy, iz in gadget["triples"]:
+                xv, yv, zv = pts[ix], pts[iy], pts[iz]
+                self.assertNotEqual(xv, yv)
+                self.assertEqual(xv + a * yv, (a + 1) * zv)
+
+        triples_idx = gadget["triples"]
+        found_avoiding = False
+        for mask in range(1 << 14):
+            full = (mask << 1)
+            mono = False
+            for ix, iy, iz in triples_idx:
+                bx = (full >> ix) & 1
+                by = (full >> iy) & 1
+                bz = (full >> iz) & 1
+                if bx == by == bz:
+                    mono = True
+                    break
+            if not mono:
+                found_avoiding = True
+                break
+        self.assertFalse(found_avoiding)
+
+    def test_s3_canonical_14_cubes_partition_all_81_prefixes(self) -> None:
+        cubes = runner.S3_CANONICAL_4PREFIX_CUBES
+        self.assertEqual(len(cubes), 14)
+
+        def canon_s3(tup: tuple[int, ...]) -> tuple[int, ...]:
+            mp: dict[int, int] = {}
+            out = []
+            for c in tup:
+                if c not in mp:
+                    mp[c] = len(mp)
+                out.append(mp[c])
+            return tuple(out)
+
+        all_81 = list(itertools.product((0, 1, 2), repeat=4))
+        mapped = {canon_s3(t) for t in all_81}
+        self.assertEqual(mapped, set(cubes))
 
     def test_weighted_3ap_dimacs_and_shard_partitioning(self) -> None:
         nv_unres, cls_unres = runner.build_weighted_3ap_dimacs(1, 9, 2, symmetry_break=False)
@@ -86,7 +136,6 @@ class TestModalStratA422853472SatUnittestDrat(unittest.TestCase):
         self.assertEqual(rep["net_billed_usd"], 0.0)
         self.assertTrue(rep["hard_limit_enforced"])
 
-        # Exceeding daily alarm blocks admission
         blocked = guard.reserve("TOO-LARGE-DAILY", 600_000_000)
         self.assertFalse(blocked.admitted)
         self.assertEqual(blocked.reason, "BLOCKED_DAILY_ALARM_EXCEEDED")
@@ -94,7 +143,7 @@ class TestModalStratA422853472SatUnittestDrat(unittest.TestCase):
     def test_kural3_zero_dollar_and_zero_assert_hygiene(self) -> None:
         targets = [
             REPO_ROOT / "tools" / "modal_strat_a422853472_sat_unittest_drat.py",
-             pathlib.Path(__file__).resolve(),
+            pathlib.Path(__file__).resolve(),
             REPO_ROOT / "formal" / "Weighted3ApAndK8OddCycleRamseyLowerBounds.lean",
         ]
         for p in targets:
@@ -106,7 +155,6 @@ class TestModalStratA422853472SatUnittestDrat(unittest.TestCase):
                 assert_nodes = [n for n in ast.walk(tree) if isinstance(n, ast.Assert)]
                 self.assertEqual(len(assert_nodes), 0, f"Found assert statement in {p}")
             if p.suffix == ".lean":
-                # Verify no sorry token outside comments
                 code_lines = [
                     ln for ln in txt.splitlines() if not ln.strip().startswith(("--", "/-", "-/"))
                 ]

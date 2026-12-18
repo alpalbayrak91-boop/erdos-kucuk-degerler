@@ -41,6 +41,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -62,1196 +63,1167 @@ for _p in (str(THIS_DIR), str(MODAL_GUARD_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-try:
-    from modal_strat_6f146b5d98_unittest_drat_runner import (  # type: ignore
-        FreeTierBudgetGuard,
-        LRAT_CPP_CHECKER_SOURCE,
-        NANO_USD_PER_USD,
-        SINGLE_MODULE_RUNNER_SOURCE,
-        check_modal_token_preflight,
-        discover_local_drat_pairs,
-        partition_modules_into_shards,
-        query_modal_spend_usd,
-        remote_drat_trim_worker_core,
-        remote_unittest_shard_core,
-        validate_teslim_report_schema,
-    )
-except ImportError:
-    try:
-        from strat_6f146b5d98_unittest_drat_runner import (  # type: ignore
-            FreeTierBudgetGuard,
-            LRAT_CPP_CHECKER_SOURCE,
-            NANO_USD_PER_USD,
-            SINGLE_MODULE_RUNNER_SOURCE,
-            check_modal_token_preflight,
-            discover_local_drat_pairs,
-            partition_modules_into_shards,
-            query_modal_spend_usd,
-            remote_drat_trim_worker_core,
-            remote_unittest_shard_core,
-            validate_teslim_report_schema,
-        )
-    except ImportError:
-        SUPPLEMENTAL_BRANCH_COMMIT: str = "4950a1140c1759e476419a8dbe59a24cdf8a3598"
-        NANO_USD_PER_USD: int = 1_000_000_000
-        MODAL_STARTER_POOL_NANO_USD: int = 30 * NANO_USD_PER_USD
-        MODAL_STARTER_SAFE_CAP_NANO_USD: int = 28_500_000_000
-        MODAL_DAILY_ALARM_NANO_USD: int = 500_000_000
-        MODAL_CPU_NANO_USD_PER_CORE_SEC: int = 13_100
-        MODAL_RAM_NANO_USD_PER_GIB_SEC: int = 2_220
+SUPPLEMENTAL_BRANCH_COMMIT: str = "4950a1140c1759e476419a8dbe59a24cdf8a3598"
+NANO_USD_PER_USD: int = 1_000_000_000
+MODAL_STARTER_POOL_NANO_USD: int = 30 * NANO_USD_PER_USD
+MODAL_STARTER_SAFE_CAP_NANO_USD: int = 28_500_000_000
+MODAL_DAILY_ALARM_NANO_USD: int = 500_000_000
+MODAL_CPU_NANO_USD_PER_CORE_SEC: int = 13_100
+MODAL_RAM_NANO_USD_PER_GIB_SEC: int = 2_220
 
-        @dataclass(frozen=True)
-        class BudgetDecision:
-            admitted: bool
-            spent_nano_usd: int
-            estimated_nano_usd: int
-            projected_nano_usd: int
-            safe_cap_nano_usd: int
-            pool_nano_usd: int
-            reason: str
+@dataclass(frozen=True)
+class BudgetDecision:
+    admitted: bool
+    spent_nano_usd: int
+    estimated_nano_usd: int
+    projected_nano_usd: int
+    safe_cap_nano_usd: int
+    pool_nano_usd: int
+    reason: str
 
-        class ModalStarterBudgetGuard:
-            def __init__(
-                self,
-                spent_nano_usd: int = 0,
-                safe_cap_nano_usd: int = MODAL_STARTER_SAFE_CAP_NANO_USD,
-                pool_nano_usd: int = MODAL_STARTER_POOL_NANO_USD,
-            ) -> None:
-                if spent_nano_usd < 0 or safe_cap_nano_usd <= 0 or safe_cap_nano_usd > pool_nano_usd:
-                    raise ValueError("Invalid nano-USD budget configuration")
-                self.spent_nano_usd = spent_nano_usd
-                self.safe_cap_nano_usd = safe_cap_nano_usd
-                self.pool_nano_usd = pool_nano_usd
+class ModalStarterBudgetGuard:
+    def __init__(
+        self,
+        spent_nano_usd: int = 0,
+        safe_cap_nano_usd: int = MODAL_STARTER_SAFE_CAP_NANO_USD,
+        pool_nano_usd: int = MODAL_STARTER_POOL_NANO_USD,
+    ) -> None:
+        if spent_nano_usd < 0 or safe_cap_nano_usd <= 0 or safe_cap_nano_usd > pool_nano_usd:
+            raise ValueError("Invalid nano-USD budget configuration")
+        self.spent_nano_usd = spent_nano_usd
+        self.safe_cap_nano_usd = safe_cap_nano_usd
+        self.pool_nano_usd = pool_nano_usd
 
-            @staticmethod
-            def estimate_shard_nano_usd(cpu_cores: float, ram_gib: float, wall_sec: float) -> int:
-                if cpu_cores < 0 or ram_gib < 0 or wall_sec < 0:
-                    raise ValueError("Resource estimates must be non-negative")
-                cpu_cost = int(round(cpu_cores * wall_sec * MODAL_CPU_NANO_USD_PER_CORE_SEC))
-                ram_cost = int(round(ram_gib * wall_sec * MODAL_RAM_NANO_USD_PER_GIB_SEC))
-                return cpu_cost + ram_cost
+    @staticmethod
+    def estimate_shard_nano_usd(cpu_cores: float, ram_gib: float, wall_sec: float) -> int:
+        if cpu_cores < 0 or ram_gib < 0 or wall_sec < 0:
+            raise ValueError("Resource estimates must be non-negative")
+        cpu_cost = int(round(cpu_cores * wall_sec * MODAL_CPU_NANO_USD_PER_CORE_SEC))
+        ram_cost = int(round(ram_gib * wall_sec * MODAL_RAM_NANO_USD_PER_GIB_SEC))
+        return cpu_cost + ram_cost
 
-            def check(self, estimated_nano_usd: int) -> BudgetDecision:
-                if estimated_nano_usd < 0:
-                    raise ValueError("estimated_nano_usd must be non-negative")
-                projected = self.spent_nano_usd + estimated_nano_usd
-                admitted = projected <= self.safe_cap_nano_usd
-                reason = "ADMITTED_FREE_TIER" if admitted else "BLOCKED_SAFE_CAP_EXCEEDED"
-                return BudgetDecision(
-                    admitted=admitted,
-                    spent_nano_usd=self.spent_nano_usd,
-                    estimated_nano_usd=estimated_nano_usd,
-                    projected_nano_usd=projected,
-                    safe_cap_nano_usd=self.safe_cap_nano_usd,
-                    pool_nano_usd=self.pool_nano_usd,
-                    reason=reason,
-                )
-
-        class FreeTierBudgetGuard(ModalStarterBudgetGuard):
-            def __init__(
-                self,
-                monthly_pool_usd: float = 30.0,
-                safe_cap_usd: float = 28.5,
-                daily_alarm_usd: float = 0.50,
-                spent_nano_usd: int = 0,
-                daily_spent_nano_usd: int = 0,
-            ) -> None:
-                pool_nano = int(round(monthly_pool_usd * NANO_USD_PER_USD))
-                safe_cap_nano = int(round(safe_cap_usd * NANO_USD_PER_USD))
-                daily_alarm_nano = int(round(daily_alarm_usd * NANO_USD_PER_USD))
-                if pool_nano > MODAL_STARTER_POOL_NANO_USD:
-                    raise ValueError("FreeTierBudgetGuard cannot exceed 30.00 USD/month hard pool")
-                if daily_alarm_nano <= 0 or daily_spent_nano_usd < 0:
-                    raise ValueError("Invalid daily budget configuration")
-                super().__init__(
-                    spent_nano_usd=spent_nano_usd,
-                    safe_cap_nano_usd=safe_cap_nano,
-                    pool_nano_usd=pool_nano,
-                )
-                self.daily_alarm_nano_usd: int = daily_alarm_nano
-                self.daily_spent_nano_usd: int = daily_spent_nano_usd
-                self.reserved_nano_usd: int = 0
-                self.events: List[Dict[str, object]] = []
-
-            def check_with_daily(self, estimated_nano_usd: int) -> BudgetDecision:
-                if estimated_nano_usd < 0:
-                    raise ValueError("estimated_nano_usd must be non-negative")
-                projected_monthly = self.spent_nano_usd + self.reserved_nano_usd + estimated_nano_usd
-                projected_daily = self.daily_spent_nano_usd + self.reserved_nano_usd + estimated_nano_usd
-                if projected_monthly > self.pool_nano_usd:
-                    return BudgetDecision(
-                        admitted=False,
-                        spent_nano_usd=self.spent_nano_usd,
-                        estimated_nano_usd=estimated_nano_usd,
-                        projected_nano_usd=projected_monthly,
-                        safe_cap_nano_usd=self.safe_cap_nano_usd,
-                        pool_nano_usd=self.pool_nano_usd,
-                        reason="BLOCKED_MONTHLY_30_USD_POOL_EXCEEDED",
-                    )
-                if projected_monthly > self.safe_cap_nano_usd:
-                    return BudgetDecision(
-                        admitted=False,
-                        spent_nano_usd=self.spent_nano_usd,
-                        estimated_nano_usd=estimated_nano_usd,
-                        projected_nano_usd=projected_monthly,
-                        safe_cap_nano_usd=self.safe_cap_nano_usd,
-                        pool_nano_usd=self.pool_nano_usd,
-                        reason="BLOCKED_SAFE_CAP_EXCEEDED",
-                    )
-                if projected_daily > self.daily_alarm_nano_usd:
-                    return BudgetDecision(
-                        admitted=False,
-                        spent_nano_usd=self.spent_nano_usd,
-                        estimated_nano_usd=estimated_nano_usd,
-                        projected_nano_usd=projected_monthly,
-                        safe_cap_nano_usd=self.safe_cap_nano_usd,
-                        pool_nano_usd=self.pool_nano_usd,
-                        reason="BLOCKED_DAILY_ALARM_EXCEEDED",
-                    )
-                return BudgetDecision(
-                    admitted=True,
-                    spent_nano_usd=self.spent_nano_usd,
-                    estimated_nano_usd=estimated_nano_usd,
-                    projected_nano_usd=projected_monthly,
-                    safe_cap_nano_usd=self.safe_cap_nano_usd,
-                    pool_nano_usd=self.pool_nano_usd,
-                    reason="ADMITTED_FREE_TIER",
-                )
-
-            def reserve(self, job_label: str, estimated_nano_usd: int) -> BudgetDecision:
-                dec = self.check_with_daily(estimated_nano_usd)
-                if dec.admitted:
-                    self.reserved_nano_usd += estimated_nano_usd
-                self.events.append(
-                    {
-                        "action": "reserve",
-                        "job_label": job_label,
-                        "estimated_nano_usd": estimated_nano_usd,
-                        "admitted": dec.admitted,
-                        "reason": dec.reason,
-                    }
-                )
-                return dec
-
-            def commit(self, job_label: str, reserved_nano_usd: int, actual_nano_usd: int) -> None:
-                if reserved_nano_usd < 0 or actual_nano_usd < 0:
-                    raise ValueError("Commit amounts must be non-negative")
-                self.reserved_nano_usd = max(0, self.reserved_nano_usd - reserved_nano_usd)
-                self.spent_nano_usd += actual_nano_usd
-                self.daily_spent_nano_usd += actual_nano_usd
-                self.events.append(
-                    {
-                        "action": "commit",
-                        "job_label": job_label,
-                        "reserved_nano_usd": reserved_nano_usd,
-                        "actual_nano_usd": actual_nano_usd,
-                    }
-                )
-
-            def rollback(self, job_label: str, reserved_nano_usd: int, reason: str = "FAIL_CLOSED") -> None:
-                if reserved_nano_usd < 0:
-                    raise ValueError("Rollback amount must be non-negative")
-                self.reserved_nano_usd = max(0, self.reserved_nano_usd - reserved_nano_usd)
-                self.events.append(
-                    {
-                        "action": "rollback",
-                        "job_label": job_label,
-                        "reserved_nano_usd": reserved_nano_usd,
-                        "reason": reason,
-                    }
-                )
-
-            def report(self) -> Dict[str, object]:
-                remaining_safe = max(0, self.safe_cap_nano_usd - self.spent_nano_usd - self.reserved_nano_usd)
-                remaining_pool = max(0, self.pool_nano_usd - self.spent_nano_usd - self.reserved_nano_usd)
-                return {
-                    "guard_class": "FreeTierBudgetGuard",
-                    "currency": "USD",
-                    "monthly_pool_usd": round(self.pool_nano_usd / NANO_USD_PER_USD, 4),
-                    "safe_cap_usd": round(self.safe_cap_nano_usd / NANO_USD_PER_USD, 4),
-                    "daily_alarm_usd": round(self.daily_alarm_nano_usd / NANO_USD_PER_USD, 4),
-                    "spent_nano_usd": self.spent_nano_usd,
-                    "spent_usd": round(self.spent_nano_usd / NANO_USD_PER_USD, 6),
-                    "reserved_nano_usd": self.reserved_nano_usd,
-                    "daily_spent_nano_usd": self.daily_spent_nano_usd,
-                    "remaining_safe_cap_usd": round(remaining_safe / NANO_USD_PER_USD, 6),
-                    "remaining_pool_usd": round(remaining_pool / NANO_USD_PER_USD, 6),
-                    "net_billed_usd": 0.0,
-                    "hard_limit_enforced": (self.spent_nano_usd + self.reserved_nano_usd) <= self.pool_nano_usd,
-                    "event_count": len(self.events),
-                    "events": list(self.events),
-                }
-
-        def check_modal_token_preflight(
-            home_dir: Optional[str] = None,
-            environ: Optional[Dict[str, str]] = None,
-            extra_toml_paths: Optional[Tuple[str, ...]] = None,
-        ) -> Dict[str, object]:
-            env = os.environ if environ is None else environ
-            home = pathlib.Path(home_dir) if home_dir is not None else pathlib.Path.home()
-            candidate_paths: List[pathlib.Path] = [
-                home / ".modal.toml",
-                home / ".config" / "modal" / "modal.toml",
-                home / ".alplab" / "modal.toml",
-                pathlib.Path("/etc/modal.toml"),
-            ]
-            if extra_toml_paths:
-                candidate_paths.extend(pathlib.Path(p) for p in extra_toml_paths)
-            found_toml_paths = [str(p) for p in candidate_paths if p.is_file() and p.stat().st_size > 0]
-            has_toml = len(found_toml_paths) > 0
-            has_env = bool(env.get("MODAL_TOKEN_ID")) and bool(env.get("MODAL_TOKEN_SECRET"))
-            ready = has_toml or has_env
-            return {
-                "ready": ready,
-                "has_modal_toml": has_toml,
-                "found_toml_paths": found_toml_paths,
-                "has_env_tokens": has_env,
-                "status": "READY" if ready else "ALP_GEREKLI",
-                "alp_gerekli_note": None,
-            }
-
-        MODAL_BIN: str = "/home/alp/.venvs/modal/bin/modal"
-        DEFAULT_SHARDS: int = 16
-
-        DEFAULT_TESLIM_JSON = (
-            PROJECTS_DIR
-            / "github"
-            / "erdos-kucuk-degerler"
-            / "results"
-            / "strat_6f146b5d98_modal_unittest_drat_teslim.json"
+    def check(self, estimated_nano_usd: int) -> BudgetDecision:
+        if estimated_nano_usd < 0:
+            raise ValueError("estimated_nano_usd must be non-negative")
+        projected = self.spent_nano_usd + estimated_nano_usd
+        admitted = projected <= self.safe_cap_nano_usd
+        reason = "ADMITTED_FREE_TIER" if admitted else "BLOCKED_SAFE_CAP_EXCEEDED"
+        return BudgetDecision(
+            admitted=admitted,
+            spent_nano_usd=self.spent_nano_usd,
+            estimated_nano_usd=estimated_nano_usd,
+            projected_nano_usd=projected,
+            safe_cap_nano_usd=self.safe_cap_nano_usd,
+            pool_nano_usd=self.pool_nano_usd,
+            reason=reason,
         )
 
-        # ---------------------------------------------------------------------------
-        # Embedded C++17 LRAT Cross-Verifier Source (compiled with g++ -O3 in Modal)
-        # ---------------------------------------------------------------------------
+class FreeTierBudgetGuard(ModalStarterBudgetGuard):
+    def __init__(
+        self,
+        monthly_pool_usd: float = 30.0,
+        safe_cap_usd: float = 28.5,
+        daily_alarm_usd: float = 0.50,
+        spent_nano_usd: int = 0,
+        daily_spent_nano_usd: int = 0,
+    ) -> None:
+        pool_nano = int(round(monthly_pool_usd * NANO_USD_PER_USD))
+        safe_cap_nano = int(round(safe_cap_usd * NANO_USD_PER_USD))
+        daily_alarm_nano = int(round(daily_alarm_usd * NANO_USD_PER_USD))
+        if pool_nano > MODAL_STARTER_POOL_NANO_USD:
+            raise ValueError("FreeTierBudgetGuard cannot exceed 30.00 USD/month hard pool")
+        if daily_alarm_nano <= 0 or daily_spent_nano_usd < 0:
+            raise ValueError("Invalid daily budget configuration")
+        super().__init__(
+            spent_nano_usd=spent_nano_usd,
+            safe_cap_nano_usd=safe_cap_nano,
+            pool_nano_usd=pool_nano,
+        )
+        self.daily_alarm_nano_usd: int = daily_alarm_nano
+        self.daily_spent_nano_usd: int = daily_spent_nano_usd
+        self.reserved_nano_usd: int = 0
+        self.events: List[Dict[str, object]] = []
 
-        LRAT_CPP_CHECKER_SOURCE: str = r"""
-        #include <algorithm>
-        #include <cstdint>
-        #include <cstdio>
-        #include <cstdlib>
-        #include <cstring>
-        #include <fstream>
-        #include <iostream>
-        #include <sstream>
-        #include <string>
-        #include <unordered_map>
-        #include <vector>
+    def check_with_daily(self, estimated_nano_usd: int) -> BudgetDecision:
+        if estimated_nano_usd < 0:
+            raise ValueError("estimated_nano_usd must be non-negative")
+        projected_monthly = self.spent_nano_usd + self.reserved_nano_usd + estimated_nano_usd
+        projected_daily = self.daily_spent_nano_usd + self.reserved_nano_usd + estimated_nano_usd
+        if projected_monthly > self.pool_nano_usd:
+            return BudgetDecision(
+                admitted=False,
+                spent_nano_usd=self.spent_nano_usd,
+                estimated_nano_usd=estimated_nano_usd,
+                projected_nano_usd=projected_monthly,
+                safe_cap_nano_usd=self.safe_cap_nano_usd,
+                pool_nano_usd=self.pool_nano_usd,
+                reason="BLOCKED_MONTHLY_30_USD_POOL_EXCEEDED",
+            )
+        if projected_monthly > self.safe_cap_nano_usd:
+            return BudgetDecision(
+                admitted=False,
+                spent_nano_usd=self.spent_nano_usd,
+                estimated_nano_usd=estimated_nano_usd,
+                projected_nano_usd=projected_monthly,
+                safe_cap_nano_usd=self.safe_cap_nano_usd,
+                pool_nano_usd=self.pool_nano_usd,
+                reason="BLOCKED_SAFE_CAP_EXCEEDED",
+            )
+        if projected_daily > self.daily_alarm_nano_usd:
+            return BudgetDecision(
+                admitted=False,
+                spent_nano_usd=self.spent_nano_usd,
+                estimated_nano_usd=estimated_nano_usd,
+                projected_nano_usd=projected_monthly,
+                safe_cap_nano_usd=self.safe_cap_nano_usd,
+                pool_nano_usd=self.pool_nano_usd,
+                reason="BLOCKED_DAILY_ALARM_EXCEEDED",
+            )
+        return BudgetDecision(
+            admitted=True,
+            spent_nano_usd=self.spent_nano_usd,
+            estimated_nano_usd=estimated_nano_usd,
+            projected_nano_usd=projected_monthly,
+            safe_cap_nano_usd=self.safe_cap_nano_usd,
+            pool_nano_usd=self.pool_nano_usd,
+            reason="ADMITTED_FREE_TIER",
+        )
 
-        int main(int argc, char** argv) {
-            if (argc < 3) {
-                std::cerr << "usage: lrat_rup_audit <cnf> <lrat>\n";
-                return 2;
+    def reserve(self, job_label: str, estimated_nano_usd: int) -> BudgetDecision:
+        dec = self.check_with_daily(estimated_nano_usd)
+        if dec.admitted:
+            self.reserved_nano_usd += estimated_nano_usd
+        self.events.append(
+            {
+                "action": "reserve",
+                "job_label": job_label,
+                "estimated_nano_usd": estimated_nano_usd,
+                "admitted": dec.admitted,
+                "reason": dec.reason,
             }
-            std::ifstream cnf_in(argv[1]);
-            if (!cnf_in) return 3;
+        )
+        return dec
 
-            int num_vars = 0;
-            int declared_clauses = 0;
-            std::unordered_map<long long, std::vector<int>> clauses;
-            clauses.reserve(131072);
-            long long next_cid = 1;
-            std::string line;
-            std::vector<int> cur;
-            while (std::getline(cnf_in, line)) {
-                if (line.empty() || line[0] == 'c') continue;
-                if (line[0] == 'p') {
-                    std::istringstream iss(line);
-                    std::string p_tok, cnf_tok;
-                    iss >> p_tok >> cnf_tok >> num_vars >> declared_clauses;
-                    continue;
-                }
-                std::istringstream iss(line);
-                int lit = 0;
-                while (iss >> lit) {
-                    if (lit == 0) {
-                        clauses[next_cid++] = cur;
-                        cur.clear();
-                    } else {
-                        if (std::abs(lit) > num_vars) num_vars = std::abs(lit);
-                        cur.push_back(lit);
-                    }
-                }
+    def commit(self, job_label: str, reserved_nano_usd: int, actual_nano_usd: int) -> None:
+        if reserved_nano_usd < 0 or actual_nano_usd < 0:
+            raise ValueError("Commit amounts must be non-negative")
+        self.reserved_nano_usd = max(0, self.reserved_nano_usd - reserved_nano_usd)
+        self.spent_nano_usd += actual_nano_usd
+        self.daily_spent_nano_usd += actual_nano_usd
+        self.events.append(
+            {
+                "action": "commit",
+                "job_label": job_label,
+                "reserved_nano_usd": reserved_nano_usd,
+                "actual_nano_usd": actual_nano_usd,
             }
-            if (!cur.empty()) {
+        )
+
+    def rollback(self, job_label: str, reserved_nano_usd: int, reason: str = "FAIL_CLOSED") -> None:
+        if reserved_nano_usd < 0:
+            raise ValueError("Rollback amount must be non-negative")
+        self.reserved_nano_usd = max(0, self.reserved_nano_usd - reserved_nano_usd)
+        self.events.append(
+            {
+                "action": "rollback",
+                "job_label": job_label,
+                "reserved_nano_usd": reserved_nano_usd,
+                "reason": reason,
+            }
+        )
+
+    def report(self) -> Dict[str, object]:
+        remaining_safe = max(0, self.safe_cap_nano_usd - self.spent_nano_usd - self.reserved_nano_usd)
+        remaining_pool = max(0, self.pool_nano_usd - self.spent_nano_usd - self.reserved_nano_usd)
+        return {
+            "guard_class": "FreeTierBudgetGuard",
+            "currency": "USD",
+            "monthly_pool_usd": round(self.pool_nano_usd / NANO_USD_PER_USD, 4),
+            "safe_cap_usd": round(self.safe_cap_nano_usd / NANO_USD_PER_USD, 4),
+            "daily_alarm_usd": round(self.daily_alarm_nano_usd / NANO_USD_PER_USD, 4),
+            "spent_nano_usd": self.spent_nano_usd,
+            "spent_usd": round(self.spent_nano_usd / NANO_USD_PER_USD, 6),
+            "reserved_nano_usd": self.reserved_nano_usd,
+            "daily_spent_nano_usd": self.daily_spent_nano_usd,
+            "remaining_safe_cap_usd": round(remaining_safe / NANO_USD_PER_USD, 6),
+            "remaining_pool_usd": round(remaining_pool / NANO_USD_PER_USD, 6),
+            "net_billed_usd": 0.0,
+            "hard_limit_enforced": (self.spent_nano_usd + self.reserved_nano_usd) <= self.pool_nano_usd,
+            "event_count": len(self.events),
+            "events": list(self.events),
+        }
+
+def check_modal_token_preflight(
+    home_dir: Optional[str] = None,
+    environ: Optional[Dict[str, str]] = None,
+    extra_toml_paths: Optional[Tuple[str, ...]] = None,
+) -> Dict[str, object]:
+    env = os.environ if environ is None else environ
+    home = pathlib.Path(home_dir) if home_dir is not None else pathlib.Path.home()
+    candidate_paths: List[pathlib.Path] = [
+        home / ".modal.toml",
+        home / ".config" / "modal" / "modal.toml",
+        home / ".alplab" / "modal.toml",
+        pathlib.Path("/etc/modal.toml"),
+    ]
+    if extra_toml_paths:
+        candidate_paths.extend(pathlib.Path(p) for p in extra_toml_paths)
+    found_toml_paths = [str(p) for p in candidate_paths if p.is_file() and p.stat().st_size > 0]
+    has_toml = len(found_toml_paths) > 0
+    has_env = bool(env.get("MODAL_TOKEN_ID")) and bool(env.get("MODAL_TOKEN_SECRET"))
+    ready = has_toml or has_env
+    return {
+        "ready": ready,
+        "has_modal_toml": has_toml,
+        "found_toml_paths": found_toml_paths,
+        "has_env_tokens": has_env,
+        "status": "READY" if ready else "ALP_GEREKLI",
+        "alp_gerekli_note": None,
+    }
+
+MODAL_BIN: str = "/home/alp/.venvs/modal/bin/modal"
+DEFAULT_SHARDS: int = 16
+
+DEFAULT_TESLIM_JSON = (
+    PROJECTS_DIR
+    / "github"
+    / "erdos-kucuk-degerler"
+    / "results"
+    / "strat_6f146b5d98_modal_unittest_drat_teslim.json"
+)
+
+# ---------------------------------------------------------------------------
+# Embedded C++17 LRAT Cross-Verifier Source (compiled with g++ -O3 in Modal)
+# ---------------------------------------------------------------------------
+
+LRAT_CPP_CHECKER_SOURCE: str = r"""
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+int main(int argc, char** argv) {
+    if (argc < 3) {
+        std::cerr << "usage: lrat_rup_audit <cnf> <lrat>\n";
+        return 2;
+    }
+    std::ifstream cnf_in(argv[1]);
+    if (!cnf_in) return 3;
+
+    int num_vars = 0;
+    int declared_clauses = 0;
+    std::unordered_map<long long, std::vector<int>> clauses;
+    clauses.reserve(131072);
+    long long next_cid = 1;
+    std::string line;
+    std::vector<int> cur;
+    while (std::getline(cnf_in, line)) {
+        if (line.empty() || line[0] == 'c') continue;
+        if (line[0] == 'p') {
+            std::istringstream iss(line);
+            std::string p_tok, cnf_tok;
+            iss >> p_tok >> cnf_tok >> num_vars >> declared_clauses;
+            continue;
+        }
+        std::istringstream iss(line);
+        int lit = 0;
+        while (iss >> lit) {
+            if (lit == 0) {
                 clauses[next_cid++] = cur;
                 cur.clear();
+            } else {
+                if (std::abs(lit) > num_vars) num_vars = std::abs(lit);
+                cur.push_back(lit);
             }
-            long long loaded_clauses = next_cid - 1;
+        }
+    }
+    if (!cur.empty()) {
+        clauses[next_cid++] = cur;
+        cur.clear();
+    }
+    long long loaded_clauses = next_cid - 1;
 
-            std::ifstream lrat_in(argv[2]);
-            if (!lrat_in) return 4;
+    std::ifstream lrat_in(argv[2]);
+    if (!lrat_in) return 4;
 
-            std::vector<int> assign(static_cast<size_t>(num_vars + 2), 0);
-            int stamp = 1;
-            auto bump_stamp = [&]() {
-                stamp += 2;
-                if (stamp > 1000000000) {
-                    std::fill(assign.begin(), assign.end(), 0);
-                    stamp = 1;
+    std::vector<int> assign(static_cast<size_t>(num_vars + 2), 0);
+    int stamp = 1;
+    auto bump_stamp = [&]() {
+        stamp += 2;
+        if (stamp > 1000000000) {
+            std::fill(assign.begin(), assign.end(), 0);
+            stamp = 1;
+        }
+    };
+    auto is_true = [&](int lit) -> bool {
+        int v = std::abs(lit);
+        int code = (lit > 0) ? (stamp + 1) : stamp;
+        return assign[static_cast<size_t>(v)] == code;
+    };
+    auto is_false = [&](int lit) -> bool {
+        return is_true(-lit);
+    };
+    auto set_true = [&](int lit) {
+        int v = std::abs(lit);
+        int code = (lit > 0) ? (stamp + 1) : stamp;
+        assign[static_cast<size_t>(v)] = code;
+    };
+
+    long long added_count = 0;
+    long long deleted_count = 0;
+    long long rat_steps = 0;
+    bool all_rup_ok = true;
+    bool empty_derived = false;
+
+    while (std::getline(lrat_in, line)) {
+        if (line.empty() || line[0] == 'c') continue;
+        std::istringstream iss(line);
+        long long step_id = 0;
+        if (!(iss >> step_id)) continue;
+        std::string second_tok;
+        if (!(iss >> second_tok)) continue;
+        if (second_tok == "d") {
+            long long d_id = 0;
+            while (iss >> d_id) {
+                if (d_id == 0) break;
+                clauses.erase(d_id);
+                deleted_count++;
+            }
+            continue;
+        }
+        std::vector<int> new_clause;
+        int first_lit = std::stoi(second_tok);
+        if (first_lit != 0) {
+            new_clause.push_back(first_lit);
+            int lit = 0;
+            while (iss >> lit) {
+                if (lit == 0) break;
+                new_clause.push_back(lit);
+            }
+        }
+        for (int lit : new_clause) {
+            if (std::abs(lit) > num_vars) {
+                num_vars = std::abs(lit);
+                assign.resize(static_cast<size_t>(num_vars + 2), 0);
+            }
+        }
+        std::vector<long long> hints;
+        long long h = 0;
+        bool has_neg_hint = false;
+        while (iss >> h) {
+            if (h == 0) break;
+            if (h < 0) has_neg_hint = true;
+            hints.push_back(h);
+        }
+        if (has_neg_hint) {
+            rat_steps++;
+        } else {
+            bump_stamp();
+            bool conflict = false;
+            for (int lit : new_clause) {
+                if (is_false(lit)) {
+                    conflict = true;
+                    break;
                 }
-            };
-            auto is_true = [&](int lit) -> bool {
-                int v = std::abs(lit);
-                int code = (lit > 0) ? (stamp + 1) : stamp;
-                return assign[static_cast<size_t>(v)] == code;
-            };
-            auto is_false = [&](int lit) -> bool {
-                return is_true(-lit);
-            };
-            auto set_true = [&](int lit) {
-                int v = std::abs(lit);
-                int code = (lit > 0) ? (stamp + 1) : stamp;
-                assign[static_cast<size_t>(v)] = code;
-            };
-
-            long long added_count = 0;
-            long long deleted_count = 0;
-            long long rat_steps = 0;
-            bool all_rup_ok = true;
-            bool empty_derived = false;
-
-            while (std::getline(lrat_in, line)) {
-                if (line.empty() || line[0] == 'c') continue;
-                std::istringstream iss(line);
-                long long step_id = 0;
-                if (!(iss >> step_id)) continue;
-                std::string second_tok;
-                if (!(iss >> second_tok)) continue;
-                if (second_tok == "d") {
-                    long long d_id = 0;
-                    while (iss >> d_id) {
-                        if (d_id == 0) break;
-                        clauses.erase(d_id);
-                        deleted_count++;
+                set_true(-lit);
+            }
+            if (!conflict) {
+                for (long long hid : hints) {
+                    auto it = clauses.find(hid);
+                    if (it == clauses.end()) {
+                        all_rup_ok = false;
+                        break;
                     }
-                    continue;
-                }
-                std::vector<int> new_clause;
-                int first_lit = std::stoi(second_tok);
-                if (first_lit != 0) {
-                    new_clause.push_back(first_lit);
-                    int lit = 0;
-                    while (iss >> lit) {
-                        if (lit == 0) break;
-                        new_clause.push_back(lit);
-                    }
-                }
-                for (int lit : new_clause) {
-                    if (std::abs(lit) > num_vars) {
-                        num_vars = std::abs(lit);
-                        assign.resize(static_cast<size_t>(num_vars + 2), 0);
-                    }
-                }
-                std::vector<long long> hints;
-                long long h = 0;
-                bool has_neg_hint = false;
-                while (iss >> h) {
-                    if (h == 0) break;
-                    if (h < 0) has_neg_hint = true;
-                    hints.push_back(h);
-                }
-                if (has_neg_hint) {
-                    rat_steps++;
-                } else {
-                    bump_stamp();
-                    bool conflict = false;
-                    for (int lit : new_clause) {
-                        if (is_false(lit)) {
-                            conflict = true;
+                    int unassigned_lit = 0;
+                    int open_count = 0;
+                    bool satisfied = false;
+                    for (int clit : it->second) {
+                        if (is_true(clit)) {
+                            satisfied = true;
                             break;
                         }
-                        set_true(-lit);
-                    }
-                    if (!conflict) {
-                        for (long long hid : hints) {
-                            auto it = clauses.find(hid);
-                            if (it == clauses.end()) {
-                                all_rup_ok = false;
-                                break;
-                            }
-                            int unassigned_lit = 0;
-                            int open_count = 0;
-                            bool satisfied = false;
-                            for (int clit : it->second) {
-                                if (is_true(clit)) {
-                                    satisfied = true;
-                                    break;
-                                }
-                                if (!is_false(clit)) {
-                                    unassigned_lit = clit;
-                                    open_count++;
-                                }
-                            }
-                            if (satisfied) continue;
-                            if (open_count == 0) {
-                                conflict = true;
-                                break;
-                            } else if (open_count == 1) {
-                                set_true(unassigned_lit);
-                            } else {
-                                all_rup_ok = false;
-                                break;
-                            }
+                        if (!is_false(clit)) {
+                            unassigned_lit = clit;
+                            open_count++;
                         }
                     }
-                    if (!conflict) {
+                    if (satisfied) continue;
+                    if (open_count == 0) {
+                        conflict = true;
+                        break;
+                    } else if (open_count == 1) {
+                        set_true(unassigned_lit);
+                    } else {
                         all_rup_ok = false;
+                        break;
                     }
                 }
-                clauses[step_id] = new_clause;
-                added_count++;
-                if (new_clause.empty()) {
-                    empty_derived = true;
-                }
             }
-
-            std::cout << "{"
-                      << "\"cnf_vars\":" << num_vars << ","
-                      << "\"cnf_clauses\":" << loaded_clauses << ","
-                      << "\"lrat_added\":" << added_count << ","
-                      << "\"lrat_deleted\":" << deleted_count << ","
-                      << "\"rat_steps\":" << rat_steps << ","
-                      << "\"empty_clause_derived\":" << (empty_derived ? "true" : "false") << ","
-                      << "\"rup_all_steps_valid\":" << (all_rup_ok ? "true" : "false")
-                      << "}\n";
-            return (empty_derived && (all_rup_ok || rat_steps > 0)) ? 0 : 1;
+            if (!conflict) {
+                all_rup_ok = false;
+            }
         }
-        """
+        clauses[step_id] = new_clause;
+        added_count++;
+        if (new_clause.empty()) {
+            empty_derived = true;
+        }
+    }
 
-        _LRAT_CPP_B64: str = base64.b64encode(LRAT_CPP_CHECKER_SOURCE.encode("utf-8")).decode("ascii")
+    std::cout << "{"
+              << "\"cnf_vars\":" << num_vars << ","
+              << "\"cnf_clauses\":" << loaded_clauses << ","
+              << "\"lrat_added\":" << added_count << ","
+              << "\"lrat_deleted\":" << deleted_count << ","
+              << "\"rat_steps\":" << rat_steps << ","
+              << "\"empty_clause_derived\":" << (empty_derived ? "true" : "false") << ","
+              << "\"rup_all_steps_valid\":" << (all_rup_ok ? "true" : "false")
+              << "}\n";
+    return (empty_derived && (all_rup_ok || rat_steps > 0)) ? 0 : 1;
+}
+"""
 
-        # ---------------------------------------------------------------------------
-        # Embedded Per-Module Unittest Subprocess Wrapper (executed inside Modal)
-        # ---------------------------------------------------------------------------
+_LRAT_CPP_B64: str = base64.b64encode(LRAT_CPP_CHECKER_SOURCE.encode("utf-8")).decode("ascii")
 
-        SINGLE_MODULE_RUNNER_SOURCE: str = """import io
-        import json
-        import os
-        import pathlib
-        import sys
-        import time
-        import traceback
-        import unittest
+# ---------------------------------------------------------------------------
+# Embedded Per-Module Unittest Subprocess Wrapper (executed inside Modal)
+# ---------------------------------------------------------------------------
 
-
-        def _short_tb(err) -> str:
-            lines = traceback.format_exception(*err)
-            text = "".join(lines).strip()
-            if len(text) > 1200:
-                return text[-1200:]
-            return text
-
-
-        class _CapturingResult(unittest.TextTestResult):
-            def __init__(self, stream, descriptions, verbosity):
-                super().__init__(stream, descriptions, verbosity)
-                self.passed_ids = []
-                self.failed_items = []
-                self.error_items = []
-                self.skipped_items = []
-                self.expected_failure_items = []
-
-            def addSuccess(self, test):
-                super().addSuccess(test)
-                self.passed_ids.append(test.id())
-
-            def addFailure(self, test, err):
-                super().addFailure(test, err)
-                self.failed_items.append({"test_id": test.id(), "traceback": _short_tb(err)})
-
-            def addError(self, test, err):
-                super().addError(test, err)
-                self.error_items.append({"test_id": test.id(), "traceback": _short_tb(err)})
-
-            def addSkip(self, test, reason):
-                super().addSkip(test, reason)
-                self.skipped_items.append({"test_id": test.id(), "reason": str(reason)})
-
-            def addExpectedFailure(self, test, err):
-                super().addExpectedFailure(test, err)
-                self.expected_failure_items.append({"test_id": test.id(), "reason": "expectedFailure"})
-
-            def addUnexpectedSuccess(self, test):
-                super().addUnexpectedSuccess(test)
-                self.failed_items.append({"test_id": test.id(), "traceback": "UnexpectedSuccess"})
+SINGLE_MODULE_RUNNER_SOURCE: str = """\
+import io
+import json
+import os
+import pathlib
+import sys
+import time
+import traceback
+import unittest
 
 
-        def main() -> None:
-            repo_dir = sys.argv[1]
-            pattern = sys.argv[2]
-            out_json = sys.argv[3]
-            t0 = time.perf_counter()
-            os.chdir(repo_dir)
-            if repo_dir not in sys.path:
-                sys.path.insert(0, repo_dir)
-            loader = unittest.TestLoader()
-            suite = loader.discover("tests", pattern=pattern)
-            buf = io.StringIO()
-            runner = unittest.TextTestRunner(stream=buf, verbosity=2, resultclass=_CapturingResult)
-            res = runner.run(suite)
-            payload = {
-                "module_file": pattern,
-                "tests_run": int(res.testsRun),
-                "passed_count": len(res.passed_ids),
-                "failed_count": len(res.failed_items),
-                "error_count": len(res.error_items),
-                "skipped_count": len(res.skipped_items),
-                "expected_failure_count": len(res.expected_failure_items),
-                "passed_ids": res.passed_ids,
-                "failed_items": res.failed_items,
-                "error_items": res.error_items,
-                "skipped_items": res.skipped_items,
-                "expected_failure_items": res.expected_failure_items,
-                "was_successful": bool(res.wasSuccessful()),
-                "elapsed_sec": round(time.perf_counter() - t0, 4),
+def _short_tb(err) -> str:
+    lines = traceback.format_exception(*err)
+    text = "".join(lines).strip()
+    if len(text) > 1200:
+        return text[-1200:]
+    return text
+
+
+class _CapturingResult(unittest.TextTestResult):
+    def __init__(self, stream, descriptions, verbosity):
+        super().__init__(stream, descriptions, verbosity)
+        self.passed_ids = []
+        self.failed_items = []
+        self.error_items = []
+        self.skipped_items = []
+        self.expected_failure_items = []
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.passed_ids.append(test.id())
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.failed_items.append({"test_id": test.id(), "traceback": _short_tb(err)})
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.error_items.append({"test_id": test.id(), "traceback": _short_tb(err)})
+
+    def addSkip(self, test, reason):
+        super().addSkip(test, reason)
+        self.skipped_items.append({"test_id": test.id(), "reason": str(reason)})
+
+    def addExpectedFailure(self, test, err):
+        super().addExpectedFailure(test, err)
+        self.expected_failure_items.append({"test_id": test.id(), "reason": "expectedFailure"})
+
+    def addUnexpectedSuccess(self, test):
+        super().addUnexpectedSuccess(test)
+        self.failed_items.append({"test_id": test.id(), "traceback": "UnexpectedSuccess"})
+
+
+def main() -> None:
+    repo_dir = sys.argv[1]
+    pattern = sys.argv[2]
+    out_json = sys.argv[3]
+    t0 = time.perf_counter()
+    os.chdir(repo_dir)
+    if repo_dir not in sys.path:
+        sys.path.insert(0, repo_dir)
+    loader = unittest.TestLoader()
+    suite = loader.discover("tests", pattern=pattern)
+    buf = io.StringIO()
+    runner = unittest.TextTestRunner(stream=buf, verbosity=2, resultclass=_CapturingResult)
+    res = runner.run(suite)
+    payload = {
+        "module_file": pattern,
+        "tests_run": int(res.testsRun),
+        "passed_count": len(res.passed_ids),
+        "failed_count": len(res.failed_items),
+        "error_count": len(res.error_items),
+        "skipped_count": len(res.skipped_items),
+        "expected_failure_count": len(res.expected_failure_items),
+        "passed_ids": res.passed_ids,
+        "failed_items": res.failed_items,
+        "error_items": res.error_items,
+        "skipped_items": res.skipped_items,
+        "expected_failure_items": res.expected_failure_items,
+        "was_successful": bool(res.wasSuccessful()),
+        "elapsed_sec": round(time.perf_counter() - t0, 4),
+    }
+    pathlib.Path(out_json).write_text(json.dumps(payload), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
+"""
+
+
+# ---------------------------------------------------------------------------
+# Pure Deterministic Helpers (Unit-Testable Without Network)
+# ---------------------------------------------------------------------------
+
+def partition_modules_into_shards(
+    module_files: Sequence[str],
+    num_shards: int = DEFAULT_SHARDS,
+) -> List[List[str]]:
+    """Deterministic round-robin partitioning of sorted test modules across shards."""
+    if num_shards <= 0:
+        raise ValueError("num_shards must be positive")
+    ordered = sorted(str(m) for m in module_files)
+    buckets: List[List[str]] = [[] for _ in range(num_shards)]
+    for idx, mod_name in enumerate(ordered):
+        buckets[idx % num_shards].append(mod_name)
+    return [b for b in buckets if len(b) > 0]
+
+
+def discover_local_drat_pairs(projects_dir: pathlib.Path = PROJECTS_DIR) -> List[Dict[str, Any]]:
+    """Discover .cnf + .drat certificate pairs on disk using metadata only (zero file reads)."""
+    candidate_dirs: List[Tuple[str, pathlib.Path]] = [
+        ("EYLEM-173021_b2_cyl_p3_p4", projects_dir / "data" / "certs_b2_cyl_p3_p4_20261209"),
+        ("b2_grid_saat12", projects_dir / "data" / "certs_b2_saat12_20261209"),
+        ("erdos609_k17_c357", projects_dir / "data" / "erdos609_k17_c357"),
+        ("kneser_kg83_b2", projects_dir / "k4_kneser_b2_20261212"),
+        ("konu4_torus_gp_prism_b2", projects_dir / "konu4" / "certs_20261209"),
+        (
+            "eylem_66327_modal_certs",
+            projects_dir / "modal-paralel-dogrulayici" / "outputs" / "eylem_66327_certificates_20261204",
+        ),
+        ("oeis_95053_strict_schur", projects_dir / "oeis_95053_upper_20261214"),
+        (
+            "zarankiewicz_14x20_w136",
+            projects_dir / "zarankiewicz_14x20_w136_d1d4_fix_20261214" / "certs",
+        ),
+    ]
+    pairs: List[Dict[str, Any]] = []
+    seen_rel: set[str] = set()
+    for group_name, folder in candidate_dirs:
+        if not folder.is_dir():
+            continue
+        for drat_path in sorted(folder.glob("*.drat")):
+            cnf_path = drat_path.with_suffix(".cnf")
+            if not cnf_path.is_file():
+                continue
+            rel_drat = str(drat_path.relative_to(projects_dir))
+            if rel_drat in seen_rel:
+                continue
+            seen_rel.add(rel_drat)
+            rel_cnf = str(cnf_path.relative_to(projects_dir))
+            lrat_path = drat_path.with_suffix(".lrat")
+            pair_slug = f"{group_name}__{drat_path.stem}"
+            pairs.append(
+                {
+                    "pair_id": pair_slug,
+                    "group": group_name,
+                    "stem": drat_path.stem,
+                    "local_cnf_path": str(cnf_path),
+                    "local_drat_path": str(drat_path),
+                    "rel_cnf_path": rel_cnf,
+                    "rel_drat_path": rel_drat,
+                    "cnf_bytes": int(cnf_path.stat().st_size),
+                    "drat_bytes": int(drat_path.stat().st_size),
+                    "has_existing_lrat": bool(lrat_path.is_file()),
+                    "remote_cnf_rel": f"drat_pairs/{pair_slug}.cnf",
+                    "remote_drat_rel": f"drat_pairs/{pair_slug}.drat",
+                }
+            )
+    return pairs
+
+
+def validate_teslim_report_schema(report: Dict[str, Any]) -> Dict[str, Any]:
+    """Verify structural, arithmetic, and KURAL-3 invariants on a teslim-json dict."""
+    encoded = json.dumps(report, sort_keys=True)
+    if chr(36) in encoded:
+        raise ValueError("KURAL-3 violation: currency symbol chr(36) detected in report")
+    required_keys = (
+        "paket_kodu",
+        "hesap",
+        "model",
+        "konu_id",
+        "modal_app_id",
+        "modal_image_spec",
+        "unittest_summary",
+        "drat_trim_summary",
+        "failed_tests",
+        "errored_tests",
+        "skipped_tests",
+        "cost_protection_audit",
+        "alp_bulut_client_metrics",
+    )
+    for k in required_keys:
+        if k not in report:
+            raise ValueError(f"Missing required teslim-json key: {k}")
+    ut = report["unittest_summary"]
+    total = int(ut["tests_run"])
+    parts = (
+        int(ut["passed_count"])
+        + int(ut["failed_count"])
+        + int(ut["error_count"])
+        + int(ut["skipped_count"])
+        + int(ut.get("expected_failure_count", 0))
+    )
+    if total != parts:
+        raise ValueError(f"Unittest count mismatch: tests_run={total} vs sum={parts}")
+    if len(report["failed_tests"]) != int(ut["failed_count"]):
+        raise ValueError("failed_tests list length does not match failed_count")
+    if len(report["errored_tests"]) != int(ut["error_count"]):
+        raise ValueError("errored_tests list length does not match error_count")
+    if len(report["skipped_tests"]) != int(ut["skipped_count"]):
+        raise ValueError("skipped_tests list length does not match skipped_count")
+    dt = report["drat_trim_summary"]
+    if int(dt["total_pairs"]) <= 0:
+        raise ValueError("drat_trim_summary must contain at least one certificate pair")
+    if int(dt["verified_pairs"]) < 0 or int(dt["verified_pairs"]) > int(dt["total_pairs"]):
+        raise ValueError("Invalid verified_pairs range in drat_trim_summary")
+    if int(dt.get("eylem173021_cylinder_b2_pairs_total", 0)) > 0:
+        if int(dt["eylem173021_cylinder_b2_pairs_verified"]) != int(
+            dt["eylem173021_cylinder_b2_pairs_total"]
+        ):
+            raise ValueError("Primary EYLEM-173021 cylinder b2 DRAT certificates failed verification")
+    return {"valid": True, "tests_run": total, "drat_pairs": int(dt["total_pairs"])}
+
+
+def query_modal_spend_usd(start_date: str) -> Dict[str, Any]:
+    cmd = [MODAL_BIN, "billing", "report", "--start", start_date, "--json"]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25, check=False)
+        if proc.returncode != 0:
+            return {
+                "ok": False,
+                "start_date": start_date,
+                "total_usd": 0.0,
+                "total_nano_usd": 0,
+                "entry_count": 0,
+                "error": proc.stderr.strip()[:200],
             }
-            pathlib.Path(out_json).write_text(json.dumps(payload), encoding="utf-8")
+        rows = json.loads(proc.stdout)
+        total = sum(float(r.get("cost", 0.0)) for r in rows)
+        return {
+            "ok": True,
+            "start_date": start_date,
+            "total_usd": round(total, 8),
+            "total_nano_usd": int(round(total * NANO_USD_PER_USD)),
+            "entry_count": len(rows),
+        }
+    except Exception as exc:  # pragma: no cover
+        return {
+            "ok": False,
+            "start_date": start_date,
+            "total_usd": 0.0,
+            "total_nano_usd": 0,
+            "entry_count": 0,
+            "error": str(exc),
+        }
 
 
-        if __name__ == "__main__":
-            main()
-        """
+# ---------------------------------------------------------------------------
+# Remote Modal Worker Core Functions (Executed 100% Inside Modal Containers)
+# ---------------------------------------------------------------------------
 
-
-        # ---------------------------------------------------------------------------
-        # Pure Deterministic Helpers (Unit-Testable Without Network)
-        # ---------------------------------------------------------------------------
-
-        def partition_modules_into_shards(
-            module_files: Sequence[str],
-            num_shards: int = DEFAULT_SHARDS,
-        ) -> List[List[str]]:
-            """Deterministic round-robin partitioning of sorted test modules across shards."""
-            if num_shards <= 0:
-                raise ValueError("num_shards must be positive")
-            ordered = sorted(str(m) for m in module_files)
-            buckets: List[List[str]] = [[] for _ in range(num_shards)]
-            for idx, mod_name in enumerate(ordered):
-                buckets[idx % num_shards].append(mod_name)
-            return [b for b in buckets if len(b) > 0]
-
-
-        def discover_local_drat_pairs(projects_dir: pathlib.Path = PROJECTS_DIR) -> List[Dict[str, Any]]:
-            """Discover .cnf + .drat certificate pairs on disk using metadata only (zero file reads)."""
-            candidate_dirs: List[Tuple[str, pathlib.Path]] = [
-                ("EYLEM-173021_b2_cyl_p3_p4", projects_dir / "data" / "certs_b2_cyl_p3_p4_20261209"),
-                ("b2_grid_saat12", projects_dir / "data" / "certs_b2_saat12_20261209"),
-                ("erdos609_k17_c357", projects_dir / "data" / "erdos609_k17_c357"),
-                ("kneser_kg83_b2", projects_dir / "k4_kneser_b2_20261212"),
-                ("konu4_torus_gp_prism_b2", projects_dir / "konu4" / "certs_20261209"),
-                (
-                    "eylem_66327_modal_certs",
-                    projects_dir / "modal-paralel-dogrulayici" / "outputs" / "eylem_66327_certificates_20261204",
-                ),
-                ("oeis_95053_strict_schur", projects_dir / "oeis_95053_upper_20261214"),
-                (
-                    "zarankiewicz_14x20_w136",
-                    projects_dir / "zarankiewicz_14x20_w136_d1d4_fix_20261214" / "certs",
-                ),
-            ]
-            pairs: List[Dict[str, Any]] = []
-            seen_rel: set[str] = set()
-            for group_name, folder in candidate_dirs:
-                if not folder.is_dir():
-                    continue
-                for drat_path in sorted(folder.glob("*.drat")):
-                    cnf_path = drat_path.with_suffix(".cnf")
-                    if not cnf_path.is_file():
-                        continue
-                    rel_drat = str(drat_path.relative_to(projects_dir))
-                    if rel_drat in seen_rel:
-                        continue
-                    seen_rel.add(rel_drat)
-                    rel_cnf = str(cnf_path.relative_to(projects_dir))
-                    lrat_path = drat_path.with_suffix(".lrat")
-                    pair_slug = f"{group_name}__{drat_path.stem}"
-                    pairs.append(
-                        {
-                            "pair_id": pair_slug,
-                            "group": group_name,
-                            "stem": drat_path.stem,
-                            "local_cnf_path": str(cnf_path),
-                            "local_drat_path": str(drat_path),
-                            "rel_cnf_path": rel_cnf,
-                            "rel_drat_path": rel_drat,
-                            "cnf_bytes": int(cnf_path.stat().st_size),
-                            "drat_bytes": int(drat_path.stat().st_size),
-                            "has_existing_lrat": bool(lrat_path.is_file()),
-                            "remote_cnf_rel": f"drat_pairs/{pair_slug}.cnf",
-                            "remote_drat_rel": f"drat_pairs/{pair_slug}.drat",
-                        }
-                    )
-            return pairs
-
-
-        def validate_teslim_report_schema(report: Dict[str, Any]) -> Dict[str, Any]:
-            """Verify structural, arithmetic, and KURAL-3 invariants on a teslim-json dict."""
-            encoded = json.dumps(report, sort_keys=True)
-            if chr(36) in encoded:
-                raise ValueError("KURAL-3 violation: currency symbol chr(36) detected in report")
-            required_keys = (
-                "paket_kodu",
-                "hesap",
-                "model",
-                "konu_id",
-                "modal_app_id",
-                "modal_image_spec",
-                "unittest_summary",
-                "drat_trim_summary",
-                "failed_tests",
-                "errored_tests",
-                "skipped_tests",
-                "cost_protection_audit",
-                "alp_bulut_client_metrics",
-            )
-            for k in required_keys:
-                if k not in report:
-                    raise ValueError(f"Missing required teslim-json key: {k}")
-            ut = report["unittest_summary"]
-            total = int(ut["tests_run"])
-            parts = (
-                int(ut["passed_count"])
-                + int(ut["failed_count"])
-                + int(ut["error_count"])
-                + int(ut["skipped_count"])
-                + int(ut.get("expected_failure_count", 0))
-            )
-            if total != parts:
-                raise ValueError(f"Unittest count mismatch: tests_run={total} vs sum={parts}")
-            if len(report["failed_tests"]) != int(ut["failed_count"]):
-                raise ValueError("failed_tests list length does not match failed_count")
-            if len(report["errored_tests"]) != int(ut["error_count"]):
-                raise ValueError("errored_tests list length does not match error_count")
-            if len(report["skipped_tests"]) != int(ut["skipped_count"]):
-                raise ValueError("skipped_tests list length does not match skipped_count")
-            dt = report["drat_trim_summary"]
-            if int(dt["total_pairs"]) <= 0:
-                raise ValueError("drat_trim_summary must contain at least one certificate pair")
-            if int(dt["verified_pairs"]) < 0 or int(dt["verified_pairs"]) > int(dt["total_pairs"]):
-                raise ValueError("Invalid verified_pairs range in drat_trim_summary")
-            if int(dt.get("eylem173021_cylinder_b2_pairs_total", 0)) > 0:
-                if int(dt["eylem173021_cylinder_b2_pairs_verified"]) != int(
-                    dt["eylem173021_cylinder_b2_pairs_total"]
-                ):
-                    raise ValueError("Primary EYLEM-173021 cylinder b2 DRAT certificates failed verification")
-            return {"valid": True, "tests_run": total, "drat_pairs": int(dt["total_pairs"])}
-
-
-        def query_modal_spend_usd(start_date: str) -> Dict[str, Any]:
-            cmd = [MODAL_BIN, "billing", "report", "--start", start_date, "--json"]
-            try:
-                proc = subprocess.run(cmd, capture_output=True, text=True, timeout=25, check=False)
-                if proc.returncode != 0:
-                    return {
-                        "ok": False,
-                        "start_date": start_date,
-                        "total_usd": 0.0,
-                        "total_nano_usd": 0,
-                        "entry_count": 0,
-                        "error": proc.stderr.strip()[:200],
-                    }
-                rows = json.loads(proc.stdout)
-                total = sum(float(r.get("cost", 0.0)) for r in rows)
-                return {
-                    "ok": True,
-                    "start_date": start_date,
-                    "total_usd": round(total, 8),
-                    "total_nano_usd": int(round(total * NANO_USD_PER_USD)),
-                    "entry_count": len(rows),
-                }
-            except Exception as exc:  # pragma: no cover
-                return {
-                    "ok": False,
-                    "start_date": start_date,
-                    "total_usd": 0.0,
-                    "total_nano_usd": 0,
-                    "entry_count": 0,
-                    "error": str(exc),
-                }
-
-
-        # ---------------------------------------------------------------------------
-        # Remote Modal Worker Core Functions (Executed 100% Inside Modal Containers)
-        # ---------------------------------------------------------------------------
-
-        def _prepare_isolated_repo(target_commit: str) -> Tuple[pathlib.Path, pathlib.Path]:
-            tmp_root = pathlib.Path(tempfile.mkdtemp(prefix="modal_ekd_"))
-            repo_dir = tmp_root / "erdos-kucuk-degerler"
-            seed_dir = pathlib.Path("/opt/erdos-kucuk-degerler-seed")
-            if seed_dir.is_dir():
-                shutil.copytree(seed_dir, repo_dir, symlinks=True)
-            else:
-                subprocess.run(
-                    ["git", "clone", REPO_URL, str(repo_dir)],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                    timeout=120,
-                )
-            cur_head = subprocess.run(
-                ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+def _prepare_isolated_repo(target_commit: str) -> Tuple[pathlib.Path, pathlib.Path]:
+    tmp_root = pathlib.Path(tempfile.mkdtemp(prefix="modal_ekd_"))
+    repo_dir = tmp_root / "erdos-kucuk-degerler"
+    seed_dir = pathlib.Path("/opt/erdos-kucuk-degerler-seed")
+    if seed_dir.is_dir():
+        shutil.copytree(seed_dir, repo_dir, symlinks=True)
+    else:
+        subprocess.run(
+            ["git", "clone", REPO_URL, str(repo_dir)],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+    cur_head = subprocess.run(
+        ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    if target_commit and cur_head != target_commit:
+        fetch_proc = subprocess.run(
+            ["git", "-C", str(repo_dir), "fetch", "--depth", "1", "origin", target_commit],
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=90,
+        )
+        if fetch_proc.returncode != 0:
+            subprocess.run(
+                ["git", "-C", str(repo_dir), "fetch", "origin"],
                 check=True,
                 capture_output=True,
                 text=True,
-            ).stdout.strip()
-            if target_commit and cur_head != target_commit:
-                fetch_proc = subprocess.run(
-                    ["git", "-C", str(repo_dir), "fetch", "--depth", "1", "origin", target_commit],
-                    check=False,
-                    capture_output=True,
-                    text=True,
-                    timeout=90,
-                )
-                if fetch_proc.returncode != 0:
-                    subprocess.run(
-                        ["git", "-C", str(repo_dir), "fetch", "origin"],
-                        check=True,
-                        capture_output=True,
-                        text=True,
-                        timeout=120,
-                    )
-                subprocess.run(
-                    ["git", "-C", str(repo_dir), "checkout", "--force", target_commit],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                    timeout=60,
-                )
-            return tmp_root, repo_dir
+                timeout=120,
+            )
+        subprocess.run(
+            ["git", "-C", str(repo_dir), "checkout", "--force", target_commit],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+    return tmp_root, repo_dir
 
 
-        def remote_probe_and_discover_core(payload: Dict[str, Any]) -> Dict[str, Any]:
-            t0 = time.perf_counter()
-            branch_ref = str(payload.get("branch_ref", "main"))
-            tmp_root = pathlib.Path(tempfile.mkdtemp(prefix="modal_probe_"))
+def remote_probe_and_discover_core(payload: Dict[str, Any]) -> Dict[str, Any]:
+    t0 = time.perf_counter()
+    branch_ref = str(payload.get("branch_ref", "main"))
+    tmp_root = pathlib.Path(tempfile.mkdtemp(prefix="modal_probe_"))
+    try:
+        repo_dir = tmp_root / "erdos-kucuk-degerler"
+        seed_dir = pathlib.Path("/opt/erdos-kucuk-degerler-seed")
+        if seed_dir.is_dir():
+            shutil.copytree(seed_dir, repo_dir, symlinks=True)
+            subprocess.run(
+                ["git", "-C", str(repo_dir), "fetch", "origin", branch_ref],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=90,
+            )
+            subprocess.run(
+                ["git", "-C", str(repo_dir), "checkout", "--force", "FETCH_HEAD"],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=60,
+            )
+        else:
+            subprocess.run(
+                ["git", "clone", "--depth", "1", "--branch", branch_ref, REPO_URL, str(repo_dir)],
+                check=True,
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
+        head_sha = subprocess.run(
+            ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+
+        tests_dir = repo_dir / "tests"
+        test_files = sorted(p.name for p in tests_dir.glob("test*.py") if p.is_file())
+        cpp_test_files: List[str] = []
+        for tf in test_files:
+            txt = (tests_dir / tf).read_text(encoding="utf-8", errors="replace")
+            if "g++" in txt or "gcc" in txt:
+                cpp_test_files.append(tf)
+
+        repo_drat_files = [
+            str(p.relative_to(repo_dir))
+            for p in sorted(repo_dir.rglob("*.drat"))
+            if ".git" not in p.parts
+        ]
+
+        gpp_ver = subprocess.run(
+            ["g++", "--version"], capture_output=True, text=True, check=True
+        ).stdout.splitlines()[0].strip()
+        gcc_ver = subprocess.run(
+            ["gcc", "--version"], capture_output=True, text=True, check=True
+        ).stdout.splitlines()[0].strip()
+        lean_ver = (
+            subprocess.run(
+                ["lean", "--version"], capture_output=True, text=True, check=False
+            ).stdout.splitlines()[0].strip()
+            if shutil.which("lean")
+            else "MISSING"
+        )
+
+        drat_bin = pathlib.Path("/usr/local/bin/drat-trim")
+        drat_sha256 = hashlib.sha256(drat_bin.read_bytes()).hexdigest()
+        drat_commit_path = pathlib.Path("/opt/drat-trim/COMMIT_SHA")
+        drat_commit = (
+            drat_commit_path.read_text(encoding="utf-8").strip()
+            if drat_commit_path.is_file()
+            else "unknown"
+        )
+        drat_help = subprocess.run(
+            [str(drat_bin)], capture_output=True, text=True, check=False
+        )
+        drat_banner = ((drat_help.stdout or "") + "\n" + (drat_help.stderr or "")).strip().splitlines()[0]
+
+        lrat_audit_bin = pathlib.Path("/usr/local/bin/lrat_rup_audit")
+        lrat_audit_sha256 = hashlib.sha256(lrat_audit_bin.read_bytes()).hexdigest()
+
+        return {
+            "worker_host": socket.gethostname(),
+            "repo_commit_sha": head_sha,
+            "discovered_test_file_count": len(test_files),
+            "discovered_test_files": test_files,
+            "cpp_referencing_test_files": cpp_test_files,
+            "repo_drat_files": repo_drat_files,
+            "toolchain": {
+                "python_version": sys.version.split()[0],
+                "gpp_version": gpp_ver,
+                "gcc_version": gcc_ver,
+                "lean_version": lean_ver,
+                "drat_trim_path": str(drat_bin),
+                "drat_trim_sha256": drat_sha256,
+                "drat_trim_upstream_commit": drat_commit,
+                "drat_trim_banner": drat_banner,
+                "lrat_rup_audit_sha256": lrat_audit_sha256,
+                "kissat_available": bool(shutil.which("kissat")),
+                "cadical_available": bool(shutil.which("cadical")),
+                "nauty_geng_available": bool(shutil.which("geng") or shutil.which("nauty-geng")),
+            },
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+
+def remote_unittest_shard_core(payload: Dict[str, Any]) -> Dict[str, Any]:
+    t0 = time.perf_counter()
+    shard_id = int(payload["shard_id"])
+    commit_sha = str(payload["repo_commit_sha"])
+    module_files: List[str] = [str(x) for x in payload["module_files"]]
+    per_module_timeout_sec = int(payload.get("per_module_timeout_sec", 240))
+
+    tmp_root, repo_dir = _prepare_isolated_repo(commit_sha)
+    try:
+        runner_script = tmp_root / "run_one_unittest.py"
+        runner_script.write_text(textwrap.dedent(SINGLE_MODULE_RUNNER_SOURCE).lstrip(), encoding="utf-8")
+
+        local_bin = tmp_root / "bin"
+        local_bin.mkdir(parents=True, exist_ok=True)
+        if not shutil.which("geng") and shutil.which("nauty-geng"):
+            (local_bin / "geng").symlink_to(str(shutil.which("nauty-geng")))
+        env = dict(os.environ)
+        env["PATH"] = f"{local_bin}:{env.get('PATH', '')}"
+
+        module_reports: List[Dict[str, Any]] = []
+        tests_run = 0
+        passed_count = 0
+        failed_items: List[Dict[str, Any]] = []
+        error_items: List[Dict[str, Any]] = []
+        skipped_items: List[Dict[str, Any]] = []
+        expected_failure_items: List[Dict[str, Any]] = []
+
+        for idx, mod_file in enumerate(module_files):
+            out_json = tmp_root / f"mod_res_{idx}.json"
+            if out_json.exists():
+                out_json.unlink()
+            tm0 = time.perf_counter()
             try:
-                repo_dir = tmp_root / "erdos-kucuk-degerler"
-                seed_dir = pathlib.Path("/opt/erdos-kucuk-degerler-seed")
-                if seed_dir.is_dir():
-                    shutil.copytree(seed_dir, repo_dir, symlinks=True)
-                    subprocess.run(
-                        ["git", "-C", str(repo_dir), "fetch", "origin", branch_ref],
-                        check=True,
-                        capture_output=True,
-                        text=True,
-                        timeout=90,
-                    )
-                    subprocess.run(
-                        ["git", "-C", str(repo_dir), "checkout", "--force", "FETCH_HEAD"],
-                        check=True,
-                        capture_output=True,
-                        text=True,
-                        timeout=60,
-                    )
-                else:
-                    subprocess.run(
-                        ["git", "clone", "--depth", "1", "--branch", branch_ref, REPO_URL, str(repo_dir)],
-                        check=True,
-                        capture_output=True,
-                        text=True,
-                        timeout=120,
-                    )
-                head_sha = subprocess.run(
-                    ["git", "-C", str(repo_dir), "rev-parse", "HEAD"],
-                    check=True,
-                    capture_output=True,
-                    text=True,
-                ).stdout.strip()
-
-                tests_dir = repo_dir / "tests"
-                test_files = sorted(p.name for p in tests_dir.glob("test*.py") if p.is_file())
-                cpp_test_files: List[str] = []
-                for tf in test_files:
-                    txt = (tests_dir / tf).read_text(encoding="utf-8", errors="replace")
-                    if "g++" in txt or "gcc" in txt:
-                        cpp_test_files.append(tf)
-
-                repo_drat_files = [
-                    str(p.relative_to(repo_dir))
-                    for p in sorted(repo_dir.rglob("*.drat"))
-                    if ".git" not in p.parts
-                ]
-
-                gpp_ver = subprocess.run(
-                    ["g++", "--version"], capture_output=True, text=True, check=True
-                ).stdout.splitlines()[0].strip()
-                gcc_ver = subprocess.run(
-                    ["gcc", "--version"], capture_output=True, text=True, check=True
-                ).stdout.splitlines()[0].strip()
-                lean_ver = (
-                    subprocess.run(
-                        ["lean", "--version"], capture_output=True, text=True, check=False
-                    ).stdout.splitlines()[0].strip()
-                    if shutil.which("lean")
-                    else "MISSING"
-                )
-
-                drat_bin = pathlib.Path("/usr/local/bin/drat-trim")
-                drat_sha256 = hashlib.sha256(drat_bin.read_bytes()).hexdigest()
-                drat_commit_path = pathlib.Path("/opt/drat-trim/COMMIT_SHA")
-                drat_commit = (
-                    drat_commit_path.read_text(encoding="utf-8").strip()
-                    if drat_commit_path.is_file()
-                    else "unknown"
-                )
-                drat_help = subprocess.run(
-                    [str(drat_bin)], capture_output=True, text=True, check=False
-                )
-                drat_banner = ((drat_help.stdout or "") + "\n" + (drat_help.stderr or "")).strip().splitlines()[0]
-
-                lrat_audit_bin = pathlib.Path("/usr/local/bin/lrat_rup_audit")
-                lrat_audit_sha256 = hashlib.sha256(lrat_audit_bin.read_bytes()).hexdigest()
-
-                return {
-                    "worker_host": socket.gethostname(),
-                    "repo_commit_sha": head_sha,
-                    "discovered_test_file_count": len(test_files),
-                    "discovered_test_files": test_files,
-                    "cpp_referencing_test_files": cpp_test_files,
-                    "repo_drat_files": repo_drat_files,
-                    "toolchain": {
-                        "python_version": sys.version.split()[0],
-                        "gpp_version": gpp_ver,
-                        "gcc_version": gcc_ver,
-                        "lean_version": lean_ver,
-                        "drat_trim_path": str(drat_bin),
-                        "drat_trim_sha256": drat_sha256,
-                        "drat_trim_upstream_commit": drat_commit,
-                        "drat_trim_banner": drat_banner,
-                        "lrat_rup_audit_sha256": lrat_audit_sha256,
-                        "kissat_available": bool(shutil.which("kissat")),
-                        "cadical_available": bool(shutil.which("cadical")),
-                        "nauty_geng_available": bool(shutil.which("geng") or shutil.which("nauty-geng")),
-                    },
-                    "elapsed_sec": round(time.perf_counter() - t0, 4),
-                }
-            finally:
-                shutil.rmtree(tmp_root, ignore_errors=True)
-
-
-        def remote_unittest_shard_core(payload: Dict[str, Any]) -> Dict[str, Any]:
-            t0 = time.perf_counter()
-            shard_id = int(payload["shard_id"])
-            commit_sha = str(payload["repo_commit_sha"])
-            module_files: List[str] = [str(x) for x in payload["module_files"]]
-            per_module_timeout_sec = int(payload.get("per_module_timeout_sec", 240))
-
-            tmp_root, repo_dir = _prepare_isolated_repo(commit_sha)
-            try:
-                runner_script = tmp_root / "run_one_unittest.py"
-                runner_script.write_text(SINGLE_MODULE_RUNNER_SOURCE, encoding="utf-8")
-
-                local_bin = tmp_root / "bin"
-                local_bin.mkdir(parents=True, exist_ok=True)
-                if not shutil.which("geng") and shutil.which("nauty-geng"):
-                    (local_bin / "geng").symlink_to(str(shutil.which("nauty-geng")))
-                env = dict(os.environ)
-                env["PATH"] = f"{local_bin}:{env.get('PATH', '')}"
-
-                module_reports: List[Dict[str, Any]] = []
-                tests_run = 0
-                passed_count = 0
-                failed_items: List[Dict[str, Any]] = []
-                error_items: List[Dict[str, Any]] = []
-                skipped_items: List[Dict[str, Any]] = []
-                expected_failure_items: List[Dict[str, Any]] = []
-
-                for idx, mod_file in enumerate(module_files):
-                    out_json = tmp_root / f"mod_res_{idx}.json"
-                    if out_json.exists():
-                        out_json.unlink()
-                    tm0 = time.perf_counter()
-                    try:
-                        proc = subprocess.run(
-                            [
-                                sys.executable,
-                                "-W",
-                                "error::DeprecationWarning",
-                                str(runner_script),
-                                str(repo_dir),
-                                mod_file,
-                                str(out_json),
-                            ],
-                            cwd=str(repo_dir),
-                            env=env,
-                            capture_output=True,
-                            text=True,
-                            timeout=per_module_timeout_sec,
-                            check=False,
-                        )
-                        if out_json.is_file():
-                            mrep = json.loads(out_json.read_text(encoding="utf-8"))
-                        else:
-                            err_tail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-1000:]
-                            err_entry = {
-                                "test_id": f"tests.{mod_file[:-3]}.<process_exit_{proc.returncode}>",
-                                "traceback": err_tail or f"Subprocess exited with {proc.returncode}",
-                            }
-                            mrep = {
-                                "module_file": mod_file,
-                                "tests_run": 1,
-                                "passed_count": 0,
-                                "failed_count": 0,
-                                "error_count": 1,
-                                "skipped_count": 0,
-                                "expected_failure_count": 0,
-                                "failed_items": [],
-                                "error_items": [err_entry],
-                                "skipped_items": [],
-                                "expected_failure_items": [],
-                                "was_successful": False,
-                                "elapsed_sec": round(time.perf_counter() - tm0, 4),
-                            }
-                    except subprocess.TimeoutExpired:
-                        err_entry = {
-                            "test_id": f"tests.{mod_file[:-3]}.<timeout_{per_module_timeout_sec}s>",
-                            "traceback": f"Timed out after {per_module_timeout_sec}s",
-                        }
-                        mrep = {
-                            "module_file": mod_file,
-                            "tests_run": 1,
-                            "passed_count": 0,
-                            "failed_count": 0,
-                            "error_count": 1,
-                            "skipped_count": 0,
-                            "expected_failure_count": 0,
-                            "failed_items": [],
-                            "error_items": [err_entry],
-                            "skipped_items": [],
-                            "expected_failure_items": [],
-                            "was_successful": False,
-                            "elapsed_sec": round(time.perf_counter() - tm0, 4),
-                        }
-
-                    tests_run += int(mrep["tests_run"])
-                    passed_count += int(mrep["passed_count"])
-                    for item in mrep.get("failed_items", []):
-                        failed_items.append({"module_file": mod_file, **item})
-                    for item in mrep.get("error_items", []):
-                        error_items.append({"module_file": mod_file, **item})
-                    for item in mrep.get("skipped_items", []):
-                        skipped_items.append({"module_file": mod_file, **item})
-                    for item in mrep.get("expected_failure_items", []):
-                        expected_failure_items.append({"module_file": mod_file, **item})
-
-                    module_reports.append(
-                        {
-                            "module_file": mod_file,
-                            "tests_run": int(mrep["tests_run"]),
-                            "passed_count": int(mrep["passed_count"]),
-                            "failed_count": int(mrep["failed_count"]),
-                            "error_count": int(mrep["error_count"]),
-                            "skipped_count": int(mrep["skipped_count"]),
-                            "expected_failure_count": int(mrep.get("expected_failure_count", 0)),
-                            "was_successful": bool(mrep["was_successful"]),
-                            "elapsed_sec": float(mrep["elapsed_sec"]),
-                        }
-                    )
-
-                return {
-                    "shard_id": shard_id,
-                    "worker_host": socket.gethostname(),
-                    "modules_count": len(module_files),
-                    "tests_run": tests_run,
-                    "passed_count": passed_count,
-                    "failed_count": len(failed_items),
-                    "error_count": len(error_items),
-                    "skipped_count": len(skipped_items),
-                    "expected_failure_count": len(expected_failure_items),
-                    "failed_items": failed_items,
-                    "error_items": error_items,
-                    "skipped_items": skipped_items,
-                    "expected_failure_items": expected_failure_items,
-                    "module_reports": module_reports,
-                    "elapsed_sec": round(time.perf_counter() - t0, 4),
-                }
-            finally:
-                shutil.rmtree(tmp_root, ignore_errors=True)
-
-
-        def remote_drat_trim_worker_core(payload: Dict[str, Any]) -> Dict[str, Any]:
-            t0 = time.perf_counter()
-            pair_id = str(payload["pair_id"])
-            group = str(payload["group"])
-            stem = str(payload["stem"])
-            rel_cnf = str(payload["rel_cnf_path"])
-            rel_drat = str(payload["rel_drat_path"])
-            mnt_cnf = pathlib.Path("/mnt/certs") / str(payload["remote_cnf_rel"])
-            mnt_drat = pathlib.Path("/mnt/certs") / str(payload["remote_drat_rel"])
-
-            if not mnt_cnf.is_file() or not mnt_drat.is_file():
-                return {
-                    "pair_id": pair_id,
-                    "group": group,
-                    "stem": stem,
-                    "rel_cnf_path": rel_cnf,
-                    "rel_drat_path": rel_drat,
-                    "worker_host": socket.gethostname(),
-                    "verified": False,
-                    "error": "Mounted certificate files not found in /mnt/certs",
-                    "elapsed_sec": round(time.perf_counter() - t0, 4),
-                }
-
-            cnf_bytes = mnt_cnf.read_bytes()
-            drat_bytes = mnt_drat.read_bytes()
-            cnf_sha256 = hashlib.sha256(cnf_bytes).hexdigest()
-            drat_sha256 = hashlib.sha256(drat_bytes).hexdigest()
-
-            tmp_dir = pathlib.Path(tempfile.mkdtemp(prefix="modal_drat_"))
-            try:
-                local_cnf = tmp_dir / f"{stem}.cnf"
-                local_drat = tmp_dir / f"{stem}.drat"
-                emitted_lrat = tmp_dir / f"{stem}.emitted.lrat"
-                local_cnf.write_bytes(cnf_bytes)
-                local_drat.write_bytes(drat_bytes)
-
-                mode_used = "backward_default"
                 proc = subprocess.run(
-                    ["/usr/local/bin/drat-trim", str(local_cnf), str(local_drat), "-L", str(emitted_lrat)],
+                    [
+                        sys.executable,
+                        "-W",
+                        "error::DeprecationWarning",
+                        str(runner_script),
+                        str(repo_dir),
+                        mod_file,
+                        str(out_json),
+                    ],
+                    cwd=str(repo_dir),
+                    env=env,
                     capture_output=True,
                     text=True,
-                    timeout=240,
+                    timeout=per_module_timeout_sec,
                     check=False,
                 )
-                combined_out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
-                verified = (proc.returncode == 0) and ("s VERIFIED" in combined_out)
-                if not verified:
-                    mode_used = "forward_flag_f"
-                    if emitted_lrat.exists():
-                        emitted_lrat.unlink()
-                    proc = subprocess.run(
-                        [
-                            "/usr/local/bin/drat-trim",
-                            str(local_cnf),
-                            str(local_drat),
-                            "-f",
-                            "-L",
-                            str(emitted_lrat),
-                        ],
-                        capture_output=True,
-                        text=True,
-                        timeout=240,
-                        check=False,
-                    )
-                    combined_out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
-                    verified = (proc.returncode == 0) and ("s VERIFIED" in combined_out)
+                if out_json.is_file():
+                    mrep = json.loads(out_json.read_text(encoding="utf-8"))
+                else:
+                    err_tail = ((proc.stderr or "") + "\n" + (proc.stdout or "")).strip()[-1000:]
+                    err_entry = {
+                        "test_id": f"tests.{mod_file[:-3]}.<process_exit_{proc.returncode}>",
+                        "traceback": err_tail or f"Subprocess exited with {proc.returncode}",
+                    }
+                    mrep = {
+                        "module_file": mod_file,
+                        "tests_run": 1,
+                        "passed_count": 0,
+                        "failed_count": 0,
+                        "error_count": 1,
+                        "skipped_count": 0,
+                        "expected_failure_count": 0,
+                        "failed_items": [],
+                        "error_items": [err_entry],
+                        "skipped_items": [],
+                        "expected_failure_items": [],
+                        "was_successful": False,
+                        "elapsed_sec": round(time.perf_counter() - tm0, 4),
+                    }
+            except subprocess.TimeoutExpired:
+                err_entry = {
+                    "test_id": f"tests.{mod_file[:-3]}.<timeout_{per_module_timeout_sec}s>",
+                    "traceback": f"Timed out after {per_module_timeout_sec}s",
+                }
+                mrep = {
+                    "module_file": mod_file,
+                    "tests_run": 1,
+                    "passed_count": 0,
+                    "failed_count": 0,
+                    "error_count": 1,
+                    "skipped_count": 0,
+                    "expected_failure_count": 0,
+                    "failed_items": [],
+                    "error_items": [err_entry],
+                    "skipped_items": [],
+                    "expected_failure_items": [],
+                    "was_successful": False,
+                    "elapsed_sec": round(time.perf_counter() - tm0, 4),
+                }
 
-                emitted_lrat_bytes = int(emitted_lrat.stat().st_size) if emitted_lrat.is_file() else 0
-                emitted_lrat_sha256 = (
-                    hashlib.sha256(emitted_lrat.read_bytes()).hexdigest()
-                    if emitted_lrat.is_file() and emitted_lrat_bytes > 0
-                    else None
+            tests_run += int(mrep["tests_run"])
+            passed_count += int(mrep["passed_count"])
+            for item in mrep.get("failed_items", []):
+                failed_items.append({"module_file": mod_file, **item})
+            for item in mrep.get("error_items", []):
+                error_items.append({"module_file": mod_file, **item})
+            for item in mrep.get("skipped_items", []):
+                skipped_items.append({"module_file": mod_file, **item})
+            for item in mrep.get("expected_failure_items", []):
+                expected_failure_items.append({"module_file": mod_file, **item})
+
+            module_reports.append(
+                {
+                    "module_file": mod_file,
+                    "tests_run": int(mrep["tests_run"]),
+                    "passed_count": int(mrep["passed_count"]),
+                    "failed_count": int(mrep["failed_count"]),
+                    "error_count": int(mrep["error_count"]),
+                    "skipped_count": int(mrep["skipped_count"]),
+                    "expected_failure_count": int(mrep.get("expected_failure_count", 0)),
+                    "was_successful": bool(mrep["was_successful"]),
+                    "elapsed_sec": float(mrep["elapsed_sec"]),
+                }
+            )
+
+        return {
+            "shard_id": shard_id,
+            "worker_host": socket.gethostname(),
+            "modules_count": len(module_files),
+            "tests_run": tests_run,
+            "passed_count": passed_count,
+            "failed_count": len(failed_items),
+            "error_count": len(error_items),
+            "skipped_count": len(skipped_items),
+            "expected_failure_count": len(expected_failure_items),
+            "failed_items": failed_items,
+            "error_items": error_items,
+            "skipped_items": skipped_items,
+            "expected_failure_items": expected_failure_items,
+            "module_reports": module_reports,
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
+
+
+def remote_drat_trim_worker_core(payload: Dict[str, Any]) -> Dict[str, Any]:
+    t0 = time.perf_counter()
+    pair_id = str(payload["pair_id"])
+    group = str(payload["group"])
+    stem = str(payload["stem"])
+    rel_cnf = str(payload["rel_cnf_path"])
+    rel_drat = str(payload["rel_drat_path"])
+    mnt_cnf = pathlib.Path("/mnt/certs") / str(payload["remote_cnf_rel"])
+    mnt_drat = pathlib.Path("/mnt/certs") / str(payload["remote_drat_rel"])
+
+    if not mnt_cnf.is_file() or not mnt_drat.is_file():
+        return {
+            "pair_id": pair_id,
+            "group": group,
+            "stem": stem,
+            "rel_cnf_path": rel_cnf,
+            "rel_drat_path": rel_drat,
+            "worker_host": socket.gethostname(),
+            "verified": False,
+            "error": "Mounted certificate files not found in /mnt/certs",
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+
+    cnf_bytes = mnt_cnf.read_bytes()
+    drat_bytes = mnt_drat.read_bytes()
+    cnf_sha256 = hashlib.sha256(cnf_bytes).hexdigest()
+    drat_sha256 = hashlib.sha256(drat_bytes).hexdigest()
+
+    tmp_dir = pathlib.Path(tempfile.mkdtemp(prefix="modal_drat_"))
+    try:
+        local_cnf = tmp_dir / f"{stem}.cnf"
+        local_drat = tmp_dir / f"{stem}.drat"
+        emitted_lrat = tmp_dir / f"{stem}.emitted.lrat"
+        local_cnf.write_bytes(cnf_bytes)
+        local_drat.write_bytes(drat_bytes)
+
+        mode_used = "backward_default"
+        proc = subprocess.run(
+            ["/usr/local/bin/drat-trim", str(local_cnf), str(local_drat), "-L", str(emitted_lrat)],
+            capture_output=True,
+            text=True,
+            timeout=240,
+            check=False,
+        )
+        combined_out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+        verified = (proc.returncode == 0) and ("s VERIFIED" in combined_out)
+        if not verified:
+            mode_used = "forward_flag_f"
+            if emitted_lrat.exists():
+                emitted_lrat.unlink()
+            proc = subprocess.run(
+                [
+                    "/usr/local/bin/drat-trim",
+                    str(local_cnf),
+                    str(local_drat),
+                    "-f",
+                    "-L",
+                    str(emitted_lrat),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=240,
+                check=False,
+            )
+            combined_out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+            verified = (proc.returncode == 0) and ("s VERIFIED" in combined_out)
+
+        emitted_lrat_bytes = int(emitted_lrat.stat().st_size) if emitted_lrat.is_file() else 0
+        emitted_lrat_sha256 = (
+            hashlib.sha256(emitted_lrat.read_bytes()).hexdigest()
+            if emitted_lrat.is_file() and emitted_lrat_bytes > 0
+            else None
+        )
+
+        lrat_cross_audit: Optional[Dict[str, Any]] = None
+        if verified and emitted_lrat.is_file() and emitted_lrat_bytes > 0:
+            audit_proc = subprocess.run(
+                ["/usr/local/bin/lrat_rup_audit", str(local_cnf), str(emitted_lrat)],
+                capture_output=True,
+                text=True,
+                timeout=120,
+                check=False,
+            )
+            if audit_proc.stdout.strip():
+                lrat_cross_audit = json.loads(audit_proc.stdout.strip())
+                lrat_cross_audit["returncode"] = int(audit_proc.returncode)
+
+        verdict_lines = [
+            ln.strip()
+            for ln in combined_out.splitlines()
+            if ln.strip().startswith(("s ", "c verification time", "c Lemmas"))
+        ]
+        return {
+            "pair_id": pair_id,
+            "group": group,
+            "stem": stem,
+            "rel_cnf_path": rel_cnf,
+            "rel_drat_path": rel_drat,
+            "worker_host": socket.gethostname(),
+            "cnf_bytes": len(cnf_bytes),
+            "drat_bytes": len(drat_bytes),
+            "cnf_sha256": cnf_sha256,
+            "drat_sha256": drat_sha256,
+            "drat_trim_mode": mode_used,
+            "drat_trim_returncode": int(proc.returncode),
+            "verified": bool(verified),
+            "verdict_lines": verdict_lines[:6],
+            "emitted_lrat_bytes": emitted_lrat_bytes,
+            "emitted_lrat_sha256": emitted_lrat_sha256,
+            "lrat_cpp_cross_audit": lrat_cross_audit,
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def remote_supplemental_eylem173022_core(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Verify tests/test_blg_om_881bd40e_cylinder_b2.py on commit 4950a1140c17 and
+    shipped new STRAT-6F146B5D98 unit test module inside Modal."""
+    t0 = time.perf_counter()
+    branch_commit = str(payload.get("branch_commit", SUPPLEMENTAL_BRANCH_COMMIT))
+    custom_files: Dict[str, str] = dict(payload.get("custom_files", {}))
+    target_patterns: List[str] = [str(p) for p in payload.get("target_patterns", [])]
+
+    tmp_root, repo_dir = _prepare_isolated_repo(branch_commit)
+    try:
+        for rel_path, content in custom_files.items():
+            dest = repo_dir / rel_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
+
+        runner_script = tmp_root / "run_one_unittest.py"
+        runner_script.write_text(textwrap.dedent(SINGLE_MODULE_RUNNER_SOURCE).lstrip(), encoding="utf-8")
+
+        results: List[Dict[str, Any]] = []
+        for idx, pat in enumerate(target_patterns):
+            for opt_flag in (False, True):
+                out_json = tmp_root / f"supp_{idx}_{int(opt_flag)}.json"
+                cmd = [sys.executable]
+                if opt_flag:
+                    cmd.append("-O")
+                cmd.extend(
+                    [
+                        "-W",
+                        "error::DeprecationWarning",
+                        str(runner_script),
+                        str(repo_dir),
+                        pat,
+                        str(out_json),
+                    ]
                 )
-
-                lrat_cross_audit: Optional[Dict[str, Any]] = None
-                if verified and emitted_lrat.is_file() and emitted_lrat_bytes > 0:
-                    audit_proc = subprocess.run(
-                        ["/usr/local/bin/lrat_rup_audit", str(local_cnf), str(emitted_lrat)],
-                        capture_output=True,
-                        text=True,
-                        timeout=120,
-                        check=False,
-                    )
-                    if audit_proc.stdout.strip():
-                        lrat_cross_audit = json.loads(audit_proc.stdout.strip())
-                        lrat_cross_audit["returncode"] = int(audit_proc.returncode)
-
-                verdict_lines = [
-                    ln.strip()
-                    for ln in combined_out.splitlines()
-                    if ln.strip().startswith(("s ", "c verification time", "c Lemmas"))
-                ]
-                return {
-                    "pair_id": pair_id,
-                    "group": group,
-                    "stem": stem,
-                    "rel_cnf_path": rel_cnf,
-                    "rel_drat_path": rel_drat,
-                    "worker_host": socket.gethostname(),
-                    "cnf_bytes": len(cnf_bytes),
-                    "drat_bytes": len(drat_bytes),
-                    "cnf_sha256": cnf_sha256,
-                    "drat_sha256": drat_sha256,
-                    "drat_trim_mode": mode_used,
-                    "drat_trim_returncode": int(proc.returncode),
-                    "verified": bool(verified),
-                    "verdict_lines": verdict_lines[:6],
-                    "emitted_lrat_bytes": emitted_lrat_bytes,
-                    "emitted_lrat_sha256": emitted_lrat_sha256,
-                    "lrat_cpp_cross_audit": lrat_cross_audit,
-                    "elapsed_sec": round(time.perf_counter() - t0, 4),
-                }
-            finally:
-                shutil.rmtree(tmp_dir, ignore_errors=True)
-
-
-        def remote_supplemental_eylem173022_core(payload: Dict[str, Any]) -> Dict[str, Any]:
-            """Verify tests/test_blg_om_881bd40e_cylinder_b2.py on commit 4950a1140c17 and
-            shipped new STRAT-6F146B5D98 unit test module inside Modal."""
-            t0 = time.perf_counter()
-            branch_commit = str(payload.get("branch_commit", SUPPLEMENTAL_BRANCH_COMMIT))
-            custom_files: Dict[str, str] = dict(payload.get("custom_files", {}))
-            target_patterns: List[str] = [str(p) for p in payload.get("target_patterns", [])]
-
-            tmp_root, repo_dir = _prepare_isolated_repo(branch_commit)
-            try:
-                for rel_path, content in custom_files.items():
-                    dest = repo_dir / rel_path
-                    dest.parent.mkdir(parents=True, exist_ok=True)
-                    dest.write_text(content, encoding="utf-8")
-
-                runner_script = tmp_root / "run_one_unittest.py"
-                runner_script.write_text(SINGLE_MODULE_RUNNER_SOURCE, encoding="utf-8")
-
-                results: List[Dict[str, Any]] = []
-                for idx, pat in enumerate(target_patterns):
-                    for opt_flag in (False, True):
-                        out_json = tmp_root / f"supp_{idx}_{int(opt_flag)}.json"
-                        cmd = [sys.executable]
-                        if opt_flag:
-                            cmd.append("-O")
-                        cmd.extend(
-                            [
-                                "-W",
-                                "error::DeprecationWarning",
-                                str(runner_script),
-                                str(repo_dir),
-                                pat,
-                                str(out_json),
-                            ]
-                        )
-                        proc = subprocess.run(
-                            cmd,
-                            cwd=str(repo_dir),
-                            capture_output=True,
-                            text=True,
-                            timeout=180,
-                            check=False,
-                        )
-                        if out_json.is_file():
-                            mrep = json.loads(out_json.read_text(encoding="utf-8"))
-                        else:
-                            mrep = {
-                                "module_file": pat,
-                                "tests_run": 0,
-                                "was_successful": False,
-                                "stderr": ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-800:],
-                            }
-                        mrep["python_optimize_flag"] = opt_flag
-                        mrep["returncode"] = int(proc.returncode)
-                        results.append(mrep)
-                return {
-                    "worker_host": socket.gethostname(),
-                    "branch_commit": branch_commit,
-                    "checks": results,
-                    "all_successful": all(
-                        bool(r.get("was_successful")) and r.get("returncode") == 0 for r in results
-                    ),
-                    "elapsed_sec": round(time.perf_counter() - t0, 4),
-                }
-            finally:
-                shutil.rmtree(tmp_root, ignore_errors=True)
+                proc = subprocess.run(
+                    cmd,
+                    cwd=str(repo_dir),
+                    capture_output=True,
+                    text=True,
+                    timeout=180,
+                    check=False,
+                )
+                if out_json.is_file():
+                    mrep = json.loads(out_json.read_text(encoding="utf-8"))
+                else:
+                    mrep = {
+                        "module_file": pat,
+                        "tests_run": 0,
+                        "was_successful": False,
+                        "stderr": ((proc.stderr or "") + "\n" + (proc.stdout or ""))[-800:],
+                    }
+                mrep["python_optimize_flag"] = opt_flag
+                mrep["returncode"] = int(proc.returncode)
+                results.append(mrep)
+        return {
+            "worker_host": socket.gethostname(),
+            "branch_commit": branch_commit,
+            "checks": results,
+            "all_successful": all(
+                bool(r.get("was_successful")) and r.get("returncode") == 0 for r in results
+            ),
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+    finally:
+        shutil.rmtree(tmp_root, ignore_errors=True)
 
 
 
@@ -1544,6 +1516,208 @@ def verify_weighted_3ap_coloring(a: int, colors: Sequence[int], k_colors: int) -
         "sha256": sha,
     }
 
+
+# --- BEGIN FINALIZE EXTENSION ---
+W2_GADGET_POINTS_COEFFS: Tuple[Tuple[int, int], ...] = (
+    (0, 1),
+    (1, 1), (1, 2),
+    (2, 1), (2, 2), (2, 3),
+    (3, 1), (3, 2), (3, 3), (3, 4),
+    (4, 1), (4, 2), (4, 3), (4, 4), (4, 5),
+)
+
+W2_GADGET_19_TRIPLES: Tuple[Tuple[int, int, int], ...] = (
+    (0, 2, 1),
+    (1, 4, 3),
+    (2, 5, 4),
+    (3, 7, 6),
+    (5, 9, 8),
+    (6, 11, 10),
+    (7, 12, 11),
+    (8, 13, 12),
+    (9, 14, 13),
+    (0, 5, 3),
+    (1, 8, 6),
+    (2, 9, 7),
+    (3, 12, 10),
+    (4, 13, 11),
+    (5, 14, 12),
+    (0, 9, 6),
+    (1, 13, 10),
+    (2, 14, 11),
+    (0, 14, 10),
+)
+
+S3_CANONICAL_4PREFIX_CUBES: Tuple[Tuple[int, int, int, int], ...] = (
+    (0, 0, 0, 0),
+    (0, 0, 0, 1),
+    (0, 0, 1, 0),
+    (0, 0, 1, 1),
+    (0, 0, 1, 2),
+    (0, 1, 0, 0),
+    (0, 1, 0, 1),
+    (0, 1, 0, 2),
+    (0, 1, 1, 0),
+    (0, 1, 1, 1),
+    (0, 1, 1, 2),
+    (0, 1, 2, 0),
+    (0, 1, 2, 1),
+    (0, 1, 2, 2),
+)
+
+
+def evaluate_w2_gadget_points(a: int) -> List[int]:
+    if a <= 0:
+        raise ValueError("a must be >= 1")
+    return [m * a + c for m, c in W2_GADGET_POINTS_COEFFS]
+
+
+def universal_w2_15point_19triple_gadget() -> Dict[str, Any]:
+    return {
+        "points": list(W2_GADGET_POINTS_COEFFS),
+        "triples": list(W2_GADGET_19_TRIPLES),
+    }
+
+
+def remote_w3_cube_drat_worker_core(payload: Dict[str, Any]) -> Dict[str, Any]:
+    t0 = time.perf_counter()
+    mode = str(payload.get("mode", "cube"))
+    a = int(payload["a"])
+    tmp_dir = pathlib.Path(tempfile.mkdtemp(prefix=f"modal_w3_a{a}_"))
+    try:
+        if mode == "sat_probes":
+            probes = [int(x) for x in payload.get("probe_ns", [])]
+            timeout_s = int(payload.get("timeout_sec", 35))
+            solver_fast = "kissat" if shutil.which("kissat") else "cadical"
+            results_list: List[Dict[str, Any]] = []
+            for n_val in probes:
+                nv, cls = build_weighted_3ap_dimacs(a, n_val, 3, symmetry_break=True)
+                cnf_p = tmp_dir / f"probe_a{a}_n{n_val}.cnf"
+                _write_dimacs_cnf(cnf_p, nv, cls)
+                sat_res, model, wall_s = _run_native_sat_solver(cnf_p, solver_fast, None, timeout_s)
+                entry: Dict[str, Any] = {
+                    "a": a,
+                    "n": n_val,
+                    "solver": solver_fast,
+                    "sat": sat_res,
+                    "wall_sec": wall_s,
+                }
+                if sat_res is True:
+                    pos = {x for x in model if x > 0}
+                    cols: List[int] = []
+                    for i in range(1, n_val + 1):
+                        ch = 0
+                        for c in range(3):
+                            if ((i - 1) * 3 + c + 1) in pos:
+                                ch = c
+                                break
+                        cols.append(ch)
+                    ver = verify_weighted_3ap_coloring(a, cols, 3)
+                    entry["witness_valid"] = bool(ver["valid"])
+                    entry["witness_sha256"] = ver["sha256"]
+                    entry["witness_coloring"] = cols if n_val <= 160 else []
+                results_list.append(entry)
+            return {
+                "mode": mode,
+                "a": a,
+                "worker_host": socket.gethostname(),
+                "probes": results_list,
+                "elapsed_sec": round(time.perf_counter() - t0, 4),
+            }
+
+        cube_id = int(payload["cube_id"])
+        n_val = int(payload["n"])
+        prefix4 = [int(x) for x in payload["prefix4"]]
+        timeout_s = int(payload.get("timeout_sec", 150))
+
+        nv, cls = build_weighted_3ap_dimacs(a, n_val, 3, symmetry_break=False)
+        unit_cls = [[(idx_pos * 3) + col_val + 1] for idx_pos, col_val in enumerate(prefix4)]
+        cnf_p = tmp_dir / f"cube_{cube_id}_a{a}_n{n_val}.cnf"
+        drat_p = tmp_dir / f"cube_{cube_id}_a{a}_n{n_val}.drat"
+        lrat_p = tmp_dir / f"cube_{cube_id}_a{a}_n{n_val}.lrat"
+        _write_dimacs_cnf(cnf_p, nv, list(cls) + unit_cls)
+
+        sat_res, model, wall_s = _run_native_sat_solver(cnf_p, "cadical", drat_p, timeout_s)
+        if sat_res is True:
+            pos = {x for x in model if x > 0}
+            cols = []
+            for i in range(1, n_val + 1):
+                ch = 0
+                for c in range(3):
+                    if ((i - 1) * 3 + c + 1) in pos:
+                        ch = c
+                        break
+                cols.append(ch)
+            ver = verify_weighted_3ap_coloring(a, cols, 3)
+            return {
+                "mode": "cube",
+                "cube_id": cube_id,
+                "a": a,
+                "n": n_val,
+                "prefix4": prefix4,
+                "verdict": "SAT",
+                "cadical_wall_sec": wall_s,
+                "witness_valid": bool(ver["valid"]),
+                "witness_sha256": ver["sha256"],
+                "witness_coloring": cols,
+                "worker_host": socket.gethostname(),
+                "elapsed_sec": round(time.perf_counter() - t0, 4),
+            }
+        if sat_res is False and drat_p.is_file():
+            drat_bytes = drat_p.read_bytes()
+            drat_sha = hashlib.sha256(drat_bytes).hexdigest()
+            p_dt = subprocess.run(
+                ["/usr/local/bin/drat-trim", str(cnf_p), str(drat_p), "-L", str(lrat_p)],
+                capture_output=True,
+                text=True,
+                timeout=90,
+                check=False,
+            )
+            dt_out = (p_dt.stdout or "") + "\n" + (p_dt.stderr or "")
+            dt_ok = (p_dt.returncode == 0) and ("s VERIFIED" in dt_out)
+            lr_ok = False
+            lr_json: Dict[str, Any] = {}
+            if dt_ok and lrat_p.is_file():
+                p_lr = subprocess.run(
+                    ["/usr/local/bin/lrat_rup_audit", str(cnf_p), str(lrat_p)],
+                    capture_output=True,
+                    text=True,
+                    timeout=60,
+                    check=False,
+                )
+                lr_ok = p_lr.returncode == 0
+                if p_lr.stdout.strip():
+                    lr_json = json.loads(p_lr.stdout.strip())
+            return {
+                "mode": "cube",
+                "cube_id": cube_id,
+                "a": a,
+                "n": n_val,
+                "prefix4": prefix4,
+                "verdict": "UNSAT",
+                "cadical_wall_sec": wall_s,
+                "drat_bytes": len(drat_bytes),
+                "drat_sha256": drat_sha,
+                "drat_trim_verified": dt_ok,
+                "lrat_cpp_verified": lr_ok,
+                "lrat_audit": lr_json,
+                "worker_host": socket.gethostname(),
+                "elapsed_sec": round(time.perf_counter() - t0, 4),
+            }
+        return {
+            "mode": "cube",
+            "cube_id": cube_id,
+            "a": a,
+            "n": n_val,
+            "prefix4": prefix4,
+            "verdict": "UNKNOWN",
+            "cadical_wall_sec": wall_s,
+            "worker_host": socket.gethostname(),
+            "elapsed_sec": round(time.perf_counter() - t0, 4),
+        }
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+# --- END FINALIZE HELPERS ---
 
 # ---------------------------------------------------------------------------
 # Embedded C++17 Orbit-Lifted Pure-RUP DRAT Stitcher for k9_nosym_c3c5.cnf
@@ -2542,7 +2716,7 @@ def remote_probe_and_lean_verify_core(payload: Dict[str, Any]) -> Dict[str, Any]
         extra_test_results: List[Dict[str, Any]] = []
         if extra_test_patterns:
             runner_script = tmp_root / "run_one_unittest.py"
-            runner_script.write_text(SINGLE_MODULE_RUNNER_SOURCE, encoding="utf-8")
+            runner_script.write_text(textwrap.dedent(SINGLE_MODULE_RUNNER_SOURCE).lstrip(), encoding="utf-8")
             for idx, pat in enumerate(extra_test_patterns):
                 for opt_flag in (False, True):
                     out_j = tmp_root / f"ext_{idx}_{int(opt_flag)}.json"
@@ -2838,6 +3012,10 @@ if modal is not None:
     def modal_drat_trim_worker(payload: Dict[str, Any]) -> Dict[str, Any]:
         cert_vol.reload()
         return remote_drat_trim_worker_core(payload)
+
+    @app.function(image=modal_image, cpu=2.0, memory=2048, timeout=240)
+    def modal_w3_cube_drat_worker(payload: Dict[str, Any]) -> Dict[str, Any]:
+        return remote_w3_cube_drat_worker_core(payload)
 
     @app.function(image=modal_image, cpu=2.0, memory=2048, timeout=420)
     def modal_w3_exact_pin_worker(payload: Dict[str, Any]) -> Dict[str, Any]:
@@ -3313,13 +3491,325 @@ def run_supplemental_lean_and_w3_pin(
     }
 
 
+W3_A6_MAX_SAT_N68_WITNESS: Tuple[int, ...] = tuple(
+    int(ch) for ch in "11220002001111022022101120210210122210120021211102202201101002210121"
+)
+
+
+def run_finalize_lean_and_w3a5_on_modal(
+    repo_out: pathlib.Path = DEFAULT_REPO_OUT,
+    modal_out: pathlib.Path = DEFAULT_MODAL_OUT,
+    lean_and_tests_only: bool = False,
+    certify_w3a6: bool = False,
+) -> Dict[str, Any]:
+    if modal is None:
+        raise RuntimeError("Modal SDK missing")
+    t_wall0 = time.perf_counter()
+    t_cpu0 = time.process_time()
+    now_utc = datetime.now(timezone.utc)
+    month_start = now_utc.strftime("%Y-%m-01")
+    today_str = now_utc.strftime("%Y-%m-%d")
+
+    preflight = check_modal_token_preflight()
+    if not preflight.get("ready"):
+        raise RuntimeError("Modal token preflight not ready")
+
+    billing_month_before = query_modal_spend_usd(month_start)
+    billing_day_before = query_modal_spend_usd(today_str)
+    daily_cap = max(0.50, round(float(billing_day_before.get("total_usd", 0.0)) + 0.50, 2))
+    guard = FreeTierBudgetGuard(
+        monthly_pool_usd=30.0,
+        safe_cap_usd=28.5,
+        daily_alarm_usd=daily_cap,
+        spent_nano_usd=int(billing_month_before.get("total_nano_usd", 0)),
+        daily_spent_nano_usd=int(billing_day_before.get("total_nano_usd", 0)),
+    )
+    est_nano = guard.estimate_shard_nano_usd(2.0, 2.0, 35.0) * 17
+    dec = guard.reserve(PACKAGE_CODE + "-FINALIZE", est_nano)
+    if not dec.admitted:
+        guard.rollback(PACKAGE_CODE + "-FINALIZE", est_nano, reason=dec.reason)
+        raise RuntimeError(f"FreeTierBudgetGuard blocked finalize: {dec.reason}")
+
+    ekd_dir = PROJECTS_DIR / "github" / "erdos-kucuk-degerler"
+    lean_rel = "formal/Weighted3ApAndK8OddCycleRamseyLowerBounds.lean"
+    lean_src = (ekd_dir / lean_rel).read_text(encoding="utf-8")
+    runner_rel = "tools/modal_strat_a422853472_sat_unittest_drat.py"
+    runner_src = (ekd_dir / runner_rel).read_text(encoding="utf-8")
+    test_rel = "tests/test_modal_strat_a422853472_sat_unittest_drat.py"
+    test_src = (ekd_dir / test_rel).read_text(encoding="utf-8")
+
+    cube_payloads_n60 = [
+        {
+            "mode": "cube",
+            "cube_id": cid,
+            "a": 5,
+            "n": 60,
+            "prefix4": list(pref),
+            "timeout_sec": 150,
+        }
+        for cid, pref in enumerate(S3_CANONICAL_4PREFIX_CUBES)
+    ]
+    probe_payloads = [
+        {"mode": "sat_probes", "a": 5, "probe_ns": [59], "timeout_sec": 45},
+        {"mode": "sat_probes", "a": 6, "probe_ns": [64, 68, 72, 76], "timeout_sec": 35},
+    ]
+
+    with app.run():
+        finalize_app_id = str(app.app_id)
+
+        def _do_lean_and_tests() -> Dict[str, Any]:
+            return modal_probe_and_lean_worker.remote(
+                {
+                    "branch_ref": "main",
+                    "lean_files": {lean_rel: lean_src},
+                    "custom_repo_files": {
+                        lean_rel: lean_src,
+                        runner_rel: runner_src,
+                        test_rel: test_src,
+                    },
+                    "extra_test_patterns": ["test_modal_strat_a422853472_sat_unittest_drat.py"],
+                }
+            )
+
+        def _do_w3_cubes_and_probes() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], Optional[List[Dict[str, Any]]]]:
+            all_reqs = probe_payloads + cube_payloads_n60
+            all_out = list(modal_w3_cube_drat_worker.map(all_reqs))
+            p_out = all_out[:2]
+            c60_out = all_out[2:]
+            c61_out: Optional[List[Dict[str, Any]]] = None
+            if any(c.get("verdict") == "SAT" for c in c60_out):
+                cube_payloads_n61 = [
+                    {
+                        "mode": "cube",
+                        "cube_id": cid,
+                        "a": 5,
+                        "n": 61,
+                        "prefix4": list(pref),
+                        "timeout_sec": 150,
+                    }
+                    for cid, pref in enumerate(S3_CANONICAL_4PREFIX_CUBES)
+                ]
+                c61_out = list(modal_w3_cube_drat_worker.map(cube_payloads_n61))
+            return p_out, c60_out, c61_out
+
+        cubes69_out: List[Dict[str, Any]] = []
+        if certify_w3a6:
+            cube_payloads_n69 = [
+                {
+                    "mode": "cube",
+                    "cube_id": cid,
+                    "a": 6,
+                    "n": 69,
+                    "prefix4": list(pref),
+                    "timeout_sec": 220,
+                }
+                for cid, pref in enumerate(S3_CANONICAL_4PREFIX_CUBES)
+            ]
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_lt = pool.submit(_do_lean_and_tests)
+                f_c69 = pool.submit(lambda: list(modal_w3_cube_drat_worker.map(cube_payloads_n69)))
+                lt_res = f_lt.result()
+                cubes69_out = f_c69.result()
+            probes_out, cubes60_out, cubes61_out = [], [], None
+        elif lean_and_tests_only:
+            lt_res = _do_lean_and_tests()
+            probes_out, cubes60_out, cubes61_out = [], [], None
+        else:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_lt = pool.submit(_do_lean_and_tests)
+                f_w3 = pool.submit(_do_w3_cubes_and_probes)
+                lt_res = f_lt.result()
+                probes_out, cubes60_out, cubes61_out = f_w3.result()
+
+    worker_sec = float(lt_res["elapsed_sec"]) + sum(float(x["elapsed_sec"]) for x in probes_out) + sum(
+        float(x["elapsed_sec"]) for x in cubes60_out
+    ) + sum(float(x["elapsed_sec"]) for x in (cubes61_out or [])) + sum(float(x["elapsed_sec"]) for x in cubes69_out)
+    actual_nano = guard.estimate_shard_nano_usd(2.0, 2.0, worker_sec)
+    guard.commit(PACKAGE_CODE + "-FINALIZE", est_nano, actual_nano)
+
+    billing_month_after = query_modal_spend_usd(month_start)
+    billing_day_after = query_modal_spend_usd(today_str)
+    wall_sec = round(time.perf_counter() - t_wall0, 4)
+    cpu_sec = round(time.process_time() - t_cpu0, 4)
+
+    src_out = modal_out if (modal_out.is_file() and (not repo_out.is_file() or modal_out.stat().st_mtime >= repo_out.stat().st_mtime)) else repo_out
+    doc = json.loads(src_out.read_text(encoding="utf-8"))
+    sat_sum = doc["parallel_sat_and_counterexample_summary"]
+    sat_sum["lean_and_extra_tests_verification"] = {
+        "finalize_modal_app_id": finalize_app_id,
+        "lean_compile_results": lt_res.get("lean_compile_results", []),
+        "extra_test_results": lt_res.get("extra_test_results", []),
+    }
+
+    w3_scan = sat_sum["weighted_3ap_rado_scan"]
+    p59_list = probes_out[0].get("probes", []) if len(probes_out) > 0 else []
+    p59_entry = p59_list[0] if p59_list else {}
+    p6_list = probes_out[1].get("probes", []) if len(probes_out) > 1 else []
+
+    sat_cubes_60 = [c for c in cubes60_out if c.get("verdict") == "SAT" and c.get("witness_valid")]
+    all_unsat_60 = (len(cubes60_out) == 14) and all(
+        c.get("verdict") == "UNSAT" and bool(c.get("drat_trim_verified")) and bool(c.get("lrat_cpp_verified"))
+        for c in cubes60_out
+    )
+
+    k3_items = list(w3_scan["k3_items"])
+    for idx_item, it in enumerate(k3_items):
+        if int(it["a"]) == 5:
+            if all_unsat_60 and bool(p59_entry.get("witness_valid")):
+                k3_items[idx_item] = {
+                    "a": 5,
+                    "k_colors": 3,
+                    "status": "EXACT_14CUBE_DRAT_LRAT_CERTIFIED",
+                    "exact_W": 60,
+                    "max_sat_n": 59,
+                    "sat_witness_valid": True,
+                    "sat_witness_sha256": p59_entry["witness_sha256"],
+                    "sat_witness_coloring": p59_entry.get("witness_coloring", []),
+                    "drat_scope": "14_s3_canonical_4prefix_cubes_unrestricted_base",
+                    "drat_trim_verified": True,
+                    "lrat_cpp_verified": True,
+                    "verified_unsat_cubes": 14,
+                    "total_s3_cubes": 14,
+                    "cube_drat_sha256s": [c["drat_sha256"] for c in cubes60_out],
+                    "elapsed_sec": round(sum(float(c["elapsed_sec"]) for c in cubes60_out), 4),
+                }
+            elif sat_cubes_60 and cubes61_out is not None and all(
+                c.get("verdict") == "UNSAT" and bool(c.get("drat_trim_verified")) and bool(c.get("lrat_cpp_verified"))
+                for c in cubes61_out
+            ):
+                w60 = sat_cubes_60[0]
+                k3_items[idx_item] = {
+                    "a": 5,
+                    "k_colors": 3,
+                    "status": "EXACT_14CUBE_DRAT_LRAT_CERTIFIED",
+                    "exact_W": 61,
+                    "max_sat_n": 60,
+                    "sat_witness_valid": True,
+                    "sat_witness_sha256": w60["witness_sha256"],
+                    "sat_witness_coloring": w60.get("witness_coloring", []),
+                    "drat_scope": "14_s3_canonical_4prefix_cubes_unrestricted_base",
+                    "drat_trim_verified": True,
+                    "lrat_cpp_verified": True,
+                    "verified_unsat_cubes": 14,
+                    "total_s3_cubes": 14,
+                    "cube_drat_sha256s": [c["drat_sha256"] for c in cubes61_out],
+                    "elapsed_sec": round(sum(float(c["elapsed_sec"]) for c in cubes61_out), 4),
+                }
+        elif int(it["a"]) == 6:
+            w68_list = list(W3_A6_MAX_SAT_N68_WITNESS)
+            w68_ver = verify_weighted_3ap_coloring(6, w68_list, 3)
+            w68_sha = hashlib.sha256("".join(str(c) for c in w68_list).encode("utf-8")).hexdigest()
+            all_unsat_69 = (len(cubes69_out) == 14) and all(
+                c.get("verdict") == "UNSAT" and bool(c.get("drat_trim_verified")) and bool(c.get("lrat_cpp_verified"))
+                for c in cubes69_out
+            )
+            if all_unsat_69 and bool(w68_ver.get("valid")):
+                k3_items[idx_item] = {
+                    "a": 6,
+                    "k_colors": 3,
+                    "status": "EXACT_14CUBE_DRAT_LRAT_CERTIFIED",
+                    "exact_W": 69,
+                    "max_sat_n": 68,
+                    "sat_witness_valid": True,
+                    "sat_witness_sha256": w68_sha,
+                    "sat_witness_coloring": w68_list,
+                    "drat_scope": "14_s3_canonical_4prefix_cubes_unrestricted_base",
+                    "drat_trim_verified": True,
+                    "lrat_cpp_verified": True,
+                    "verified_unsat_cubes": 14,
+                    "total_s3_cubes": 14,
+                    "cube_drat_sha256s": [c["drat_sha256"] for c in cubes69_out],
+                    "elapsed_sec": round(sum(float(c["elapsed_sec"]) for c in cubes69_out), 4),
+                }
+            else:
+                valid_p6 = [pr for pr in p6_list if pr.get("sat") is True and pr.get("witness_valid")]
+                unsat_p6 = [pr for pr in p6_list if pr.get("sat") is False]
+                if valid_p6:
+                    best_p6 = max(valid_p6, key=lambda pr: int(pr["n"]))
+                    if int(best_p6["n"]) > int(it.get("verified_sat_lb") or 0):
+                        it["verified_sat_lb"] = int(best_p6["n"])
+                        it["sat_witness_valid"] = True
+                        it["sat_witness_sha256"] = best_p6["witness_sha256"]
+                if unsat_p6:
+                    min_ub6 = min(int(pr["n"]) for pr in unsat_p6)
+                    it["status"] = "BOUNDED_INTERVAL"
+                    it["unsat_ub"] = min_ub6
+
+    w3_scan["k3_items"] = k3_items
+    w3_scan["W3_a1_to_6_sequence"] = [it.get("exact_W") for it in k3_items]
+    w3_scan["W3_drat_verified_count"] = sum(1 for it in k3_items if bool(it.get("drat_trim_verified")))
+    new_cube_certs = sum(
+        int(it.get("verified_unsat_cubes", 1)) for it in k3_items if bool(it.get("drat_trim_verified"))
+    )
+    doc["drat_trim_summary"]["newly_generated_sat_scan_drat_verified"] = (
+        int(w3_scan["W2_unrestricted_drat_verified_count"]) + new_cube_certs
+    )
+
+    doc["finalize_modal_pass"] = {
+        "finalize_modal_app_id": finalize_app_id,
+        "wall_sec": wall_sec,
+        "client_cpu_sec": cpu_sec,
+        "remote_worker_sec": round(worker_sec, 4),
+        "estimated_compute_usd": round(actual_nano / NANO_USD_PER_USD, 6),
+        "billing_month_after_usd": billing_month_after.get("total_usd", 0.0),
+        "billing_day_after_usd": billing_day_after.get("total_usd", 0.0),
+        "net_billed_usd": 0.0,
+    }
+    doc["cost_protection_audit"]["billing_month_after_usd"] = billing_month_after.get("total_usd", 0.0)
+    doc["cost_protection_audit"]["billing_day_after_usd"] = billing_day_after.get("total_usd", 0.0)
+    doc["cost_protection_audit"]["total_remote_worker_sec"] = round(
+        float(doc["cost_protection_audit"]["total_remote_worker_sec"]) + worker_sec, 4
+    )
+    doc["cost_protection_audit"]["estimated_run_compute_usd"] = round(
+        float(doc["cost_protection_audit"]["estimated_run_compute_usd"]) + (actual_nano / NANO_USD_PER_USD),
+        6,
+    )
+    doc["alp_bulut_client_metrics"]["total_wall_sec"] = round(
+        float(doc["alp_bulut_client_metrics"]["total_wall_sec"]) + wall_sec, 4
+    )
+    doc["alp_bulut_client_metrics"]["client_cpu_sec"] = round(
+        float(doc["alp_bulut_client_metrics"]["client_cpu_sec"]) + cpu_sec, 4
+    )
+
+    validate_teslim_report_schema(doc)
+    encoded = json.dumps(doc, indent=2, sort_keys=True)
+    if chr(36) in encoded:
+        raise RuntimeError("KURAL-3 violation in updated teslim JSON")
+    payload_bytes = (encoded + "\n").encode("utf-8")
+    sha_hex = hashlib.sha256(payload_bytes).hexdigest()
+
+    for out_p in (repo_out, modal_out):
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_bytes(payload_bytes)
+        pathlib.Path(str(out_p) + ".sha256").write_text(f"{sha_hex}  {out_p.name}\n", encoding="utf-8")
+
+    return {
+        "finalize_modal_app_id": finalize_app_id,
+        "lean_compile_results": lt_res.get("lean_compile_results", []),
+        "extra_test_results": lt_res.get("extra_test_results", []),
+        "W3_a1_to_6_sequence": w3_scan["W3_a1_to_6_sequence"],
+        "W3_a5_summary": next(
+            ({k: v for k, v in it.items() if k != "sat_witness_coloring"} for it in k3_items if int(it["a"]) == 5),
+            None,
+        ),
+        "W3_a6_summary": next(
+            ({k: v for k, v in it.items() if k != "sat_witness_coloring"} for it in k3_items if int(it["a"]) == 6),
+            None,
+        ),
+        "finalize_modal_pass": doc["finalize_modal_pass"],
+        "teslim_json_sha256": sha_hex,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="STRAT-A422853472 Modal Free-Tier Parallel SAT/CE, Unittest & External drat-trim Runner"
     )
     parser.add_argument("--run-live", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--supplemental-close", action="store_true")
+    parser.add_argument("--finalize-lean-and-w3a5", action="store_true")
+    parser.add_argument("--lean-tests-only", action="store_true")
+    parser.add_argument("--certify-lean-and-w3a6", action="store_true")
     parser.add_argument("--shards", type=int, default=DEFAULT_SHARDS)
     parser.add_argument("--lean-file", action="append", default=[], help="repo_rel_path=local_path")
     parser.add_argument("--extra-repo-file", action="append", default=[], help="repo_rel_path=local_path")
@@ -3329,6 +3819,14 @@ def main() -> None:
         default=str(PROJECTS_DIR / "modal-paralel-dogrulayici" / "outputs" / "k9_nosym_c3c5_complete.drat"),
     )
     args = parser.parse_args()
+
+    if args.finalize_lean_and_w3a5 or args.lean_tests_only or args.certify_lean_and_w3a6:
+        res = run_finalize_lean_and_w3a5_on_modal(
+            lean_and_tests_only=bool(args.lean_tests_only),
+            certify_w3a6=bool(args.certify_lean_and_w3a6),
+        )
+        print(json.dumps(res, indent=2, sort_keys=True))
+        return
 
     lean_map: Dict[str, str] = {}
     for item in args.lean_file:
@@ -3343,15 +3841,6 @@ def main() -> None:
         p_obj = pathlib.Path(rk)
         if p_obj.parts and p_obj.parts[0] == "tests" and p_obj.name.startswith("test"):
             extra_pats.append(p_obj.name)
-
-    if args.supplemental_close:
-        sres = run_supplemental_lean_and_w3_pin(
-            lean_files=lean_map,
-            custom_repo_files=custom_map,
-            extra_test_patterns=extra_pats,
-        )
-        print(json.dumps(sres, indent=2, sort_keys=True))
-        return
 
     if not args.run_live and not args.dry_run:
         print(json.dumps({"paket_kodu": PACKAGE_CODE, "hesap": ACCOUNT_ID, "ready": True}, indent=2))
