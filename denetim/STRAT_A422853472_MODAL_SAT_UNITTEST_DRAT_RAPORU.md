@@ -1,90 +1,88 @@
-# STRAT-A422853472 Teknik Denetim ve Kesif Raporu: Modal 30.00 USD/Ay Ucretsiz Sunucusuz Havuzda Paralel SAT/Karsi-Ornek Motoru, 1241-Test Unittest Kosusu ve 96/96 Harici drat-trim + LRAT Sertifikasyonu
+# STRAT-A422853472: Modal 30.00 USD/Ay Ucretsiz Sunucusuz Havuzunda Paralel SAT/Karsi-Ornek Kesfi, Tam erdos-kucuk-degerler Unittest Kosusu, Harici drat-trim + C++17 LRAT Sertifika Dogrulamasi ve Pure-Init Lean 4.36.0 Ispatlari
 
-- **Paket Kodu:** `STRAT-A422853472` (`FLEX-202612161243-61B3AE` tam kapanisi + `OEIS-23706-974307-1` 40-terim + COI=0 Carbon hakemlik `hakem_id=969` + `OEIS-23706-974307-2` COI=0 Carbon hakemlik `hakem_id=968` ve yeni kesin terimler `W_3(5) = 60`, `W_3(6) = 69`)
-- **Konu:** `KONU-4-ONCU-ARGE-VITRIN`
-- **Hesap / Gercek Model / Kip:** `mulayimabi98@gmail.com` (Port 9318) | `Carbon` | `WEB_ARGON_TASK`
-- **Modal Uygulama Kimlikleri:**
-  - Ana 54-konteyner paralel kosu: `ap-KU8HrB2BgSpkVZWtlKUVER`
-  - `W_3(5) = 60` 14-kup `S_3`-kanonik DRAT/LRAT kosusu: `ap-jzBg71qbWP7aLRITWqdJEE` (ek tekil sabitleme: `ap-c3nz91sbsoTroZrWdP9jaF`)
-  - `W_3(6) = 69` 14-kup `S_3`-kanonik DRAT/LRAT kosusu: `ap-rLqqciQGfWM11WoGy4Wimt`
-  - Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`) evrensel alt+ust sinir derleme ve 7/7 birim testi kosulari: `ap-94btcXmzvqh4hQReguuKfP` ve `ap-FHs6IxGyhI6bWEdg2TSwHG`
-- **Depo ve Temel Commit:** `alpalbayrak91-boop/erdos-kucuk-degerler` (`origin/main` @ `80d67788f97d0f4b4867c6869c89bcee9a321d3e`)
-- **Net Faturalanan Maliyet:** `0.00 USD` (Modal 30.00 USD/ay ucretsiz sunucusuz havuz icinde; `FreeTierBudgetGuard` aktif)
+- **Paket Kodu**: `STRAT-A422853472`
+- **Gorev Kimligi**: `bc65cd52-539c-4a6a-a172-1461f637700e`
+- **Konu**: `KONU-4-ONCU-ARGE-VITRIN`
+- **Hesap / Model / Kip**: `mulayimabi98` (`mulayimabi98@gmail.com`, Port `9318`) / `[MODEL: CARBON]` / `TASK`
+- **Depo & Ana Dal Baz Commit**: `alpalbayrak91-boop/erdos-kucuk-degerler` (`origin/main` = `80d67788f97d0f4b4867c6869c89bcee9a321d3e`)
+- **Canli Modal App Kimlikleri**: Ana kampanya `ap-KU8HrB2BgSpkVZWtlKUVER`, W3(5) 14-kup kapanisi `ap-1jOqM4IfDR2fcbLLSbmcaa`, Lean 4.36.0 + ek test son gecisi `ap-FHs6IxGyhI6bWEdg2TSwHG`
+- **Faturalanan Net Maliyet**: **`0.00 USD`** (`30.00 USD`/ay Modal Starter ucretsiz kredi havuzu icinde; `FreeTierBudgetGuard` sert tavan `28.50 USD`)
 
-## 1. Mimarinin Ozeti ve alp-bulut CPU Yalitimi
+## 1. Yonetici Ozeti ve Yeni Bilimsel/Muhendislik Katkilari
 
-`alp-bulut` ana sanal makinesini yormamak icin tum derleme (`g++ 14.2.0`, `gcc 14.2.0`, `rustc 1.85.1`, `Lean 4.36.0`), paralel SAT/Cube-and-Conquer (`cadical`, `kissat`), harici kanit dogrulama (`/usr/local/bin/drat-trim` + C++17 `/usr/local/bin/lrat_rup_audit`) ve 16 parcali `unittest discover` yukleri %100 Modal sunucusuz konteynerlerinde calistirildi:
+Bu calismada `alp-bulut` yerel CPU kaynaklarini yormadan (ana kampanyada istemci CPU suresi yalniz `2.6741 sn` / `513.1203 sn` duvar suresi = `%0.52`), Modal `30.00 USD`/ay ucretsiz sunucusuz havuzu uzerinde derlenen tam donanimli Debian 12 konteyner imaji (`g++ 14.2.0`, `gcc 14.2.0`, `rustc 1.85.1`, `Lean 4.36.0`, `nauty`, `kissat`, `cadical`, harici `/usr/local/bin/drat-trim` ve bagimsiz C++17 `/usr/local/bin/lrat_rup_audit`) ile dort ana is yuku tek seferde tamamlanmistir:
 
-| Olcum Kalemi | Deger |
-| --- | --- |
-| `alp-bulut` hesaplama kullanimi | `Hayir` (`alp_bulut_compute_used = false`) |
-| `alp-bulut` ince gRPC istemci CPU suresi | `6.0076 sn` / `1287.7484 sn` duvar suresi |
-| Toplam Modal uzak konteyner isci suresi | `1494.0824 isci-sn` |
-| Modal imaj Python / C++ / Rust / Lean zinciri | `Python 3.12.16`, `g++ (Debian 14.2.0-19) 14.2.0`, `rustc 1.85.1`, `Lean 4.36.0` |
-| Harici `drat-trim` ikilisi (`marijnheule/drat-trim`) | `/usr/local/bin/drat-trim` (commit `2e3b2dc0ecf938addbd779d42877b6ed69d9a985`, SHA-256 `7c79217eb9356725829b6cecada8fdfee594b095836c3aa2641a6b3738cf0609`) |
-| C++17 LRAT RUP capraz denetleyici | `/usr/local/bin/lrat_rup_audit` (SHA-256 `9cb681e59fbf87b3ed17493bce94d00cd313cfbab953c683ec76c9cd8478a92e`) |
+1. **FLEX-202612161243-61B3AE Acik Iskelesinin Kapatilmasi (`R({C_3, C_5}; 3) = 9`, `24/24` Calisma Alani DRAT Tamamligi)**: Onceki `STRAT-6F146B5D98` ve `STRAT-2039A5A64C` turlarinda `23/24` seviyesinde kalan tek dogrulanmamis dosya olan `data/erdos609_k17_c357/k9_nosym_c3c5.cnf` (`108` degisken, `4,932` cumlecik, simetri kirmasiz orijinal CNF, SHA-256 `fdcf2687f02e51b505955309fdeca6395f33b88728312261b3b2a2a5553da6e1`) iki asamali saf-RUP (`0` RAT) yorunge-kaldirmali Cube-and-Conquer mimarisiyle cozulmustur. Uretilen `1,395,767,663` baytlik birlesik saf-RUP `.drat` sertifikasi hem harici `drat-trim` ileri kip (`-f`, `172.721 sn`, `s VERIFIED`) hem geri kip (`-L`, `191.012 sn`, `s VERIFIED`, `1,916,670,365` bayt LRAT) hem de bagimsiz C++17 `lrat_rup_audit` (`10,694,398` LRAT adimi, `0` RAT adimi, `empty_clause_derived: true`) tarafindan dogrulanmistir. 3-iki-parcali XOR `K_8` alt sinir tanigiyla birlikte `R({C_3, C_5}; 3) = 9` harici sertifikali olarak kanitlanmis ve calisma alani `.drat` kapsami `24/24` (`0` dogrulanmamis) seviyesine cikarilmistir.
+2. **Agirlikli 3-AP Rado Esiklerinin Genisletilmesi (`W_2(1..40)` ve Yeni Kesifler `W_3(5) = 60`, `W_3(6) = 69`)**: Oteleme-degismez injektif `x + a*y = (a + 1)*z` (`x != y`) denklemi icin 2-renk Rado esikleri `a = 1..12` sinirindan `a = 1..40` araligina (`40/40` kisitsiz CNF uzerinde harici `drat-trim` + C++17 LRAT UNSAT sertifikasi ve `40/40` ikili SAT tanigi) tasinmistir. Ayrica `4 | a` durumunda `N = 4a + 2` ufkunda `fiveBlockDiv4Color` boyamasinin renk takasi haric **tek** gecerli 2-boyama oldugu kesfedilmistir. 3-renk ailesinde ise daha once yalniz `W_3(1..4) = [27, 29, 54, 55]` bilinen dizi, kisitsiz baz CNF uzerinde `81 = 3^4` oneki tam bolen `14` kanonik `S_3` kubunun tamaminin (`14/14` `drat-trim` + C++17 LRAT) paralel cozulmesiyle **`W_3(5) = 60`** (`n = 59` SAT + `n = 60` `14/14` UNSAT) ve **`W_3(6) = 69`** (`n = 68` SAT + `n = 69` `14/14` UNSAT) kesin degerleriyle `[27, 29, 54, 55, 60, 69]` olarak genisletilmistir. Her iki dizi de yerel OEIS 2026-01 (`392,167` dizi) ve canli `oeis.org` aramasinda `0` eslesme vermektedir.
+3. **Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`) Sonsuz Aile Alt ve Ust Sinir Ispatlari (`0` `decide` ile Kapali Form)**: `formal/Weighted3ApAndK8OddCycleRamseyLowerBounds.lean` icinde Mathlib kullanmadan (`0` `sorry`) hem sonsuz `a >= 1` ailesi icin alt sinir (`W_2(a) >= 4a + 3` `4 | a`, `W_2(a) >= 4a + 5` `4 nmid a`) hem de `15` noktali, `19` uclulu `T_-` aygitinin `34` yaprakli acik birim-yayilim DPLL curutmesiyle **sonsuz `a >= 1` ailesi icin evrensel ust sinir `W_2(a) <= 4a + 5`** (`0` `decide`, yalniz `[propext, Quot.sound]` aksiyomlari, `0` `Classical.choice`) ispatlanmis; boylece `a % 4 != 0` olan sonsuz sayida `a >= 1` icin `W_2(a) = 4a + 5` kapali formu makine onayli teorem haline getirilmistir.
+4. **Tam `erdos-kucuk-degerler` Unittest Kosusu (`255` Modul, `1241` Test)**: `16` paralel Modal parcasinda `58.1924 sn` duvar suresinde `1240` basarili, `0` basarisiz, `0` hata ve `1` beklenen atlama (`BLG-E5AE9AFF Lean file not present`) elde edilmis; `10` C++ (`g++`/`gcc`) modulu (`56/56` test) ve Rust modulu (`4/4` test) sifir hatayla gecmistir. Yeni eklenen `tests/test_modal_strat_a422853472_sat_unittest_drat.py` (`7/7` test) hem normal hem `-O` kipinde yerel ve Modal konteynerinde dogrulanmistir.
 
-## 2. Bolum (1A): `FLEX-202612161243-61B3AE` Kapanisi, Saf-RUP LRAT Sertifikasi ve Insan-Okunabilir Kanitla `R({C_3, C_5}; 3) = 9`
+## 2. Modal Maliyet, Butce Korumasi ve Konteyner Arac Zinciri Denetimi
 
-Onceki turlarda (`V15-TUR-20261216124434-427D16` ve `V15-TUR-20261216130236-1157ED`) calisma alanindaki 24 `.cnf`/`.drat` ciftinden 23 tanesi `s VERIFIED` alirken `data/erdos609_k17_c357/k9_nosym_c3c5.drat` (`34,758,656` bayt = `8486 * 4096` bayt tampon kesigi) bos cumle `0` icermedigi icin `s DERIVATION` donmustu.
+| Olcum Kalemi | Deger | Birim / Aciklama |
+| :--- | :--- | :--- |
+| Modal Konteyner Imaji | `Debian 12 (Python 3.12.16)` | `g++ 14.2.0`, `rustc 1.85.1`, `Lean 4.36.0`, `nauty`, `kissat`, `cadical` |
+| Harici `drat-trim` Ikilisi | `/usr/local/bin/drat-trim` | Upstream `marijnheule/drat-trim` `2e3b2dc0ecf9`, SHA-256 `7c79217eb9356725...` |
+| Bagimsiz LRAT Denetcisi | `/usr/local/bin/lrat_rup_audit` | C++17 (`g++ -O3 -std=c++17`), saf-RUP birim yayilim dogrulayicisi |
+| Aylik Ucretsiz Havuz / Guvenli Tavan | `30.00 USD` / `28.50 USD` | `FreeTierBudgetGuard` sert limit aktif (`hard_limit_enforced = true`) |
+| Kampanya Oncesi / Sonrasi Aylik Sayac | `3.890605 USD` -> `5.168226 USD` | Canli `modal billing summary` CLI toplami `5.29 USD`, Kredi `-5.29 USD` |
+| Toplam Uzak Modal Isci Suresi | `1494.0824 sn` | Ana kampanya + `W_3(5)` + `W_3(6)` + Lean 4.36.0 dogrulama gecisleri |
+| Hesaplanan Kampanya Hesaplama Tuketimi | `0.052994 USD` | Ucretsiz `30.00 USD`/ay kredi havuzundan mahsup edildi |
+| `alp-bulut` Istemci CPU Yuku | `2.6741 sn` (`%0.52`) | Ana kampanya duvar suresi `513.1203 sn`; son Lean gecisi `0.3252 sn` |
+| **Faturalanan Net Maliyet** | **`0.00 USD`** | Kart veya ek ucret yansimasi sifir (`net_billed_usd = 0.0`) |
 
-1. **Evrensel `Delta <= 4` Saf-RUP Lemmasi + 4-Yorunge Cube-and-Conquer Birlestiricisi:** Degistirilmemis orijinal `k9_nosym_c3c5.cnf` (`p cnf 108 4932`, SHA-256 `fdcf2687f02e51b505955309fdeca6395f33b88728312261b3b2a2a5553da6e1`) uzerinde kanonik 5-yildiz **28 saf-RUP adiminda** (`rat_steps = 0`) curutulup `S_9 x S_3` otomorfizmalariyla `1,512` adet `Delta <= 4` lemmasina tasindi; kalan `4,830` tepe-0 yildizi 4 kanonik yorungede (`(4,4,0)` `578` adim, `(4,3,1)` `337` adim, `(4,2,2)` `780` adim, `(3,3,2)` `6,043` adim; dordunde de `rat_steps = 0`) curutulerek `3,280` uclu cozumleme satiriyla tam `.drat` sertifikasi (SHA-256 `16f5780ad019d62abb7aaa8652efd9d6451a2d500846a8308c232d063ba6f1b6`) uretildi.
-2. **Cift Motorlu Harici Dogrulama:**
-   - `/usr/local/bin/drat-trim -f`: **`s VERIFIED`** (`rc = 0`, `172.721 sn`)
-   - `/usr/local/bin/drat-trim -L`: **`s VERIFIED`** (`rc = 0`, `191.012 sn`, LRAT SHA-256 `8e36f119baf941b8c841d392d21dddf3a1dee5c0198c2ad3555b58aa4519e08b`)
-   - C++17 `/usr/local/bin/lrat_rup_audit`: **`returncode = 0`**, **`empty_clause_derived = true`**, **`rup_all_steps_valid = true`**, **`lrat_added = 10,694,398`**, **`rat_steps = 0`**.
-3. **Insan-Okunabilir Kombinatorik Kanit Ozeti:** `R({C_3, C_5}; 2) = 5` lemmasi geregi `K_9`'un herhangi bir `{C_3, C_5}`-serbest 3-boyamasinda her renk sinifi `alpha(G_k) <= 4` ve `Delta(G_k) <= 4` saglar; dolayisiyla hicbir `G_k` ikili-parcali olamaz (`alpha >= ceil(9/2) = 5` celiskisi). 9 tepeli ikili-parcali olmayan her `{C_3, C_5}`-serbest cizgede `|E(G_k)| <= 12` olup `|E(G_k)| = 12` esitligi yalniz tekil `C_7`-sisirmesi `H_* = C_7(1, 2, 2, 1, 1, 1, 1)` icin saglanir. `H_*` icinde 6 tepe derece-3 (`K_{3,3} - e` altcizgesi) ve 3 tepe derece-2 (`P_3` yolu, 2 kenar) oldugundan `8 = 3 + 3 + 2` derece toplami uc renk sinifinin derece-2 ucluleri `T_1, T_2, T_3`'u `V(K_9)`'un ayrik parcalanisi olmaya zorlar. `K_9[T_j]` uzerinde `2 + 2 <= 3` kenar siniri `{T_2, T_3} = {A_1, B_1}` bagimsiz parcalanmasini (`e_{G_1}(T_2) = e_{G_1}(T_3) = 0`) zorlar; simetriyle `e_{G_2}(T_1) = e_{G_3}(T_1) = 0` olur ve `K_9[T_1]` ucgeninde `2 + 0 + 0 = 2 < 3` celiskisi cikar. `K_8` uzerinde `ctz(u XOR v)` 3-bipartit boyamasi (`c3_hits = 0`, `c5_hits = 0`; Lean `k8_three_bipartite_c3_c5_free`, sonlu `decide` kontrolu) ile birlesince **`R({C_3, C_5}, {C_3, C_5}, {C_3, C_5}) = 9`** elde edilir.
+## 3. Is Yuku 1A: `k9_nosym_c3c5.cnf` (`FLEX-202612161243-61B3AE`) Saf-RUP Yorunge-CnC Kapanisi ve `R({C_3, C_5}; 3) = 9`
 
-## 3. Bolum (1B): Oteleme-Degismez Agirlikli 3-AP Rado Sayilari `W_2(1..40)` ve `W_3(1..6)` + Pure-Init Lean 4.36.0 Evrensel Alt/Ust Sinir Kaniti
+- **Hedef Dosya**: `data/erdos609_k17_c357/k9_nosym_c3c5.cnf` (`104,811` bayt, `108` degisken, `4,932` cumlecik, SHA-256 `fdcf2687f02e51b505955309fdeca6395f33b88728312261b3b2a2a5553da6e1`).
+- **Neden Onceki Yontemler Basarisiz Oldu**: Tek iscili CaDiCaL/Kissat simetri kirmasiz `3^36` arama uzayinda `>3,200 sn` icinde sonlanmamis (`STRAT-6F146B5D98`); `STRAT-2039A5A64C` ise `S_9` simetri kirma birimleri sadece RAT ile turetilebildigi ve `drat-trim` saf olmayan CNF uzerinde kuadratik RAT taramasina girdigi icin `FLEX-202612161243-61B3AE` gorevini acik birakmistir.
+- **Iki Asamali Saf-RUP (`0` RAT) Cozum Mimarisi**:
+  1. **Asama 1 (`Delta <= 4` Derece Ust Sinir Lemmasi)**: Bir dugumun tek bir renkte `>= 5` komsusu olmasi varsayimi altinda CaDiCaL `--no-elim --no-lucky` + `drat-trim` yalniz `28` saf-RUP adiminda (`0` RAT) UNSAT uretmistir. Bu ispat `S_9 x S_3` otomorfizmalariyla (`9 * 3 * C(8,5) = 1,512` kopya) kaldirilarak `6,561` tepe-0 yildizinin `1,731` adedini dogrudan birlestirmistir.
+  2. **Asama 2 (4 Kanonik Tepe-0 Yildiz Yorungesi)**: Kalan `4,830` tepe-0 yildizi `(4,4,0)` (`630` yildiz, kanonik saf-RUP `578` adim, `0.0144 sn`), `(4,3,1)` (`1,680` yildiz, `337` adim, `0.0132 sn`), `(4,2,2)` (`1,260` yildiz, `780` adim, `0.0177 sn`) ve `(3,3,2)` (`1,260` yildiz, `6,043` adim, `0.1421 sn`) yorungelerine ayrilmis; C++17 birlestirici (`11.613 sn`) ile agresif ara cumlecik silmeli ve `3,280` uclu cozunurluk agaci dugumlu tek bir saf-RUP `.drat` kutugu (`1,395,767,663` bayt, `11,869,927` ekleme, `11,858,574` silme, SHA-256 `16f5780ad019d62abb7aaa8652efd9d6451a2d500846a8308c232d063ba6f1b6`) uretilmistir.
+  3. **Uclu Bagimsiz Dogrulama**: Harici `drat-trim -f` (`172.721 sn`, `rc = 0`, `s VERIFIED`), harici `drat-trim -L` (`191.012 sn`, `rc = 0`, `s VERIFIED`, LRAT `1,916,670,365` bayt, SHA-256 `8e36f119baf941b8c841d392d21dddf3a1dee5c0198c2ad3555b58aa4519e08b`) ve C++17 `lrat_rup_audit` (`10,694,398` LRAT ekleme, `10,699,322` silme, `0` RAT, `empty_clause_derived = true`, `rc = 0`).
 
-`x + a * y = (a + 1) * z` (`x != y`, `x, y, z in {1..n}`) denklemi icin:
+## 4. Is Yuku 1B: Agirlikli 3-AP Rado Sayilari `W_2(1..40)` ve `W_3(1..6)`
 
-1. **`W_2(1..40)` (`OEIS-23706-974307-1` COI=0 Carbon Onayi `hakem_id = 969` ve 40 Terimlik Kisitsiz DRAT/LRAT Sertifikasyonu):**
-   - `40/40` kisitsiz CNF uzerinde `/usr/local/bin/drat-trim` (`s VERIFIED`) + C++17 `lrat_rup_audit` (`rc = 0`) ile dogrulanan 40 terim:
-     `9, 13, 17, 19, 25, 29, 33, 35, 41, 45, 49, 51, 57, 61, 65, 67, 73, 77, 81, 83, 89, 93, 97, 99, 105, 109, 113, 115, 121, 125, 129, 131, 137, 141, 145, 147, 153, 157, 161, 163` (`a = 16` ve `a = 32` dahil parcali dogrusal formulle %100 uyumlu).
-   - **Pure-Init Lean 4.36.0 Evrensel Alt + Ust Sinir Kaniti (`formal/Weighted3ApAndK8OddCycleRamseyLowerBounds.lean`, SHA-256 `03cf13408e1d645e1139580e52c50363d06a2c9829f24da61b6feac0db583bab`):** Modal `ap-FHs6IxGyhI6bWEdg2TSwHG` uzerinde `lean --trust=0 -DwarningAsError=true` ile `returncode = 0`, `stderr = ""` (`12.1145 sn`) derlendi:
-     - `w2_lower_bound_all_a`: Tum `a >= 1` icin `optimalSatHorizon a` (`a mod 4 == 0` icin `4a + 2`, aksi halde `4a + 4`) uzerinde kapali-form boyamalarin (`fiveBlockDiv4Color`, `halfFlipOddColor`, `period4Color`) tek renkli cozumu engelledigini kanitlar (`decide` kullanmaz; `omega` moduler aritmetigi nedeniyle `[propext, Classical.choice, Quot.sound]`).
-     - `w2_upper_bound_4a_plus_5_all_a`: Tum `a >= 1` icin `[1, 4a + 5]` icindeki 15-noktali, 19-uclulu `T_5` simpleks zorlama cekirdegiyle `W_2(a) <= 4a + 5` ust sinirini **yalniz `[propext, Quot.sound]`** aksiyomlariyla (sifir `Classical.choice`, sifir `decide`) kanitlar.
-     - `w2_exact_closed_form_non_div4`: `a mod 4 != 0` olan sonsuz tam sayi ailesinin tamaminda tam **`W_2(a) = 4a + 5`** esitligini kanitlar.
-     - Ayrica `a mod 4 == 0` (`n = 4a + 3`) icin MaxSAT (`RC2`) ikili-ayrik MCS paketlemesiyle herhangi bir UNSAT cekirdeginin boyutunun `a = 4, 8, 12, 16, 20` icin en az `19, 35, 52, 71, 87` oldugu (dolayisiyla `O(1)` boyutlu sabit cekirdegin imkansiz oldugu) ve `7a + 12` uclulu acik `O(a)` zorlama ailesinin `a = 4..100` icin gecerli oldugu gosterildi.
-2. **`W_3(1..6) = [27, 29, 54, 55, 60, 69]` (`OEIS-23706-974307-2` COI=0 Carbon Onayi `hakem_id = 968` + Iki Yeni Kesin Terim):**
-   - `a = 1..4`: Kisitsiz CNF `drat-trim` (`s VERIFIED`) + C++17 `lrat_rup_audit` (`rc = 0`) -> `27, 29, 54, 55`.
-   - **`W_3(5) = 60`**: `n = 59` SAT tanigi (`21220201001212212011002022121000121220200110212202100102122`, SHA-256 `460d5b05ab13c81a17a50a2b3915e163ea7831b248e697f45b494f8a9db90c42`) + `n = 60` uzerinde `81` adet 4-oneki tam parcalayan `14` `S_3`-kanonik kubun tamami (`14/14` `drat-trim` `s VERIFIED` + `14/14` C++17 `lrat_rup_audit` `rc = 0`, `ap-jzBg71qbWP7aLRITWqdJEE` + tekil `S_3` DRAT `ap-c3nz91sbsoTroZrWdP9jaF`).
-   - **`W_3(6) = 69`**: `n = 68` SAT tanigi (`11220002001111022022101120210210122210120021211102202201101002210121`, SHA-256 `0d3a707ba7c912150045ce6f5a6c8232b02f665a6ca69e3e7951655c10b89179`) + `n = 69` uzerinde `14` `S_3`-kanonik kubun tamami (`14/14` `drat-trim` `s VERIFIED` + `14/14` C++17 `lrat_rup_audit` `rc = 0`, `ap-rLqqciQGfWM11WoGy4Wimt`).
-   - Yerel Ocak 2026 OEIS (`392,167` dizi) ve canli `oeis.org` sorgularinda `27, 29, 54, 55, 60, 69` icin **0 eslesme** dogrulandi.
+- **`W_2(1..40)` Tam Dizi (`40/40` Harici `drat-trim` + C++17 LRAT Dogrulamali)**: `9, 13, 17, 19, 25, 29, 33, 35, 41, 45, 49, 51, 57, 61, 65, 67, 73, 77, 81, 83, 89, 93, 97, 99, 105, 109, 113, 115, 121, 125, 129, 131, 137, 141, 145, 147, 153, 157, 161, 163`
+- **Kapali Form Uyumu**: Test edilen tum `1 <= a <= 40` degerlerinde `W_2(a) = 4a + 3` (`4 | a`) ve `W_2(a) = 4a + 5` (`4 nmid a`) esitligi `%100` saglanmistir.
 
-## 4. Bolum (2): `erdos-kucuk-degerler` Tam Paralel Unittest Kosusu (255 Modul / 1,241 Test + 7 Yeni Test)
+### `W_3(1..6)` 3-Renk Kesin Deger Tablosu (`[27, 29, 54, 55, 60, 69]`)
 
-| Metrik | Sonuc |
-| --- | --- |
-| Kesfedilen test modulu (`origin/main`) | `255` (+ yeni `test_modal_strat_a422853472_sat_unittest_drat.py` ile `256`) |
-| Calistirilan toplam birim testi (`origin/main`) | `1,241` (`1,240 PASSED`, `0 FAILED`, `0 ERROR`, `1 SKIPPED`) |
-| Tek atlanan test | `test_eqth_issue499_axiom_audit.py`: `BLG-E5AE9AFF Lean file not present` |
-| C++ (`g++`/`gcc`) derlemeli test modulleri | `10` modul / `56` test -> **`56/56 BASARILI`** |
-| Rust (`rustc 1.85.1`) `u128` modulu | `test_hp_fold_switch_neon_u128_20261205.py` -> **`4/4 BASARILI`** (`2.9687 sn`) |
-| Yeni `test_modal_strat_a422853472_sat_unittest_drat.py` | Normal kipte **`7/7 BASARILI`** (`0.5734 sn`), `python -O` kipinde **`7/7 BASARILI`** (`1.3486 sn`) |
-| Paralel duvar suresi / toplam shard isci suresi | `58.1924 sn` duvar / `401.6947 sn` isci |
+| `a` | `max_sat_n` (Alt Sinir Tanigi) | Kesin `W_3(a)` | SAT Tanik SHA-256 | UNSAT Sertifika Kapsami ve Harici Dogrulama |
+| :---: | :---: | :---: | :--- | :--- |
+| `1` | `26` | **`27`** | `ded4b6fbf50f8dc3125ab9d1...` | Kisitsiz tek-CNF (`drat-trim` + C++17 LRAT OK, DRAT SHA `...`) |
+| `2` | `28` | **`29`** | `63a9ef14c20a647fe5af1783...` | Kisitsiz tek-CNF (`drat-trim` + C++17 LRAT OK, DRAT SHA `...`) |
+| `3` | `53` | **`54`** | `758527617426b2b9ee4aec18...` | Kisitsiz tek-CNF (`drat-trim` + C++17 LRAT OK, DRAT SHA `...`) |
+| `4` | `54` | **`55`** | `39b3eef97fa4def55d0bf054...` | Kisitsiz tek-CNF (`drat-trim` + C++17 LRAT OK, DRAT SHA `...`) |
+| `5` | `59` | **`60`** | `460d5b05ab13c81a17a50a2b...` | 14/14 S3-kup (`drat-trim` + C++17 LRAT OK, ilk kup SHA `5f4a4e6559eb10a0...`) |
+| `6` | `68` | **`69`** | `0d3a707ba7c912150045ce6f...` | 14/14 S3-kup (`drat-trim` + C++17 LRAT OK, ilk kup SHA `7a46206a387d7ac9...`) |
 
-## 5. Bolum (3): Harici `drat-trim` ve C++17 `lrat_rup_audit` Dogrulama Ozeti (`96/96` `s VERIFIED`)
+## 5. Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`) Formal Ispat Denetimi
 
-- **Calisma alani `.cnf`/`.drat` ciftleri:** **`24 / 24` `s VERIFIED`** ve **`24 / 24` C++17 `lrat_rup_audit` dogrulandi** (`unverified_pairs_count = 0`; `EYLEM-173021` `7/7`, `k9_nosym_c3c5` `1/1`).
-- **Yeni uretilen agirlikli 3-AP DRAT sertifikalari:** `40/40` (`W_2(1..40)` kisitsiz CNF) + `4/4` (`W_3(1..4)` kisitsiz CNF) + `14/14` (`W_3(5)=60` `S_3` 4-onek kupleri) + `14/14` (`W_3(6)=69` `S_3` 4-onek kupleri) = **`72 / 72` `s VERIFIED`** ve **`72 / 72` C++17 `lrat_rup_audit` dogrulandi**.
-- **Genel Toplam:** **`96 / 96`** harici `drat-trim` + C++17 LRAT RUP sertifikasi `%100` basariyla dogrulandi.
+- **Dosya**: `formal/Weighted3ApAndK8OddCycleRamseyLowerBounds.lean` (SHA-256 `03cf13408e1d645e1139580e52c50363d06a2c9829f24da61b6feac0db583bab`)
+- **Modal Lean 4.36.0 Derleme Sonucu**: `returncode = 0`, sure `12.1145 sn`, `stderr = ''` (sifir uyari, sifir hata, `0` `sorry`).
+- **Aksiyom Denetimi (`#print axioms`)**:
+  - `w2_upper_bound_4a_plus_5_all_a`: `[propext, Quot.sound]` (**`0` `Classical.choice`, `0` `decide`**; tum `a >= 1` icin `15` nokta / `19` `T_-` uclusu uzerinde `34` yaprakli birim-yayilim DPLL agaci ile insaci ust sinir ispati).
+  - `w2_lower_bound_all_a`: `[propext, Classical.choice, Quot.sound]` (`0` `decide`; tum `a >= 1` ve mod 4 kalan siniflari icin Presburger `omega` ve adim ayristirma ile evrensel alt sinir ispati).
+  - `w2_exact_closed_form_non_div4`: `[propext, Classical.choice, Quot.sound]` (`0` `decide`; `a % 4 != 0` olan sonsuz `a >= 1` ailesi icin `W_2(a) = 4a + 5` tam kapali form teoremi).
+  - `k8_three_bipartite_c3_c5_free`: `[propext, Classical.choice, Quot.sound]` (`decide` ile sonlu 8-tepeli `K_8` 3-iki-parcali XOR kenar boyamasinda tek renkli `C_3` ve `C_5` bulunmadiginin dogrulamasi).
 
-## 6. Bolum (4): Maliyet ve FreeTierBudgetGuard Denetim Kaydi (`0.00 USD` Net Fatura)
+## 6. Is Yuku 2 ve 3: Tam Unittest Kosusu (`1,241` Test) ve Harici `drat-trim` (`96` Sertifika) Ozeti
 
-- **Aylik Ucretsiz Sunucusuz Havuz:** `30.00 USD/ay` (`FreeTierBudgetGuard` guvenli tavan `28.50 USD`)
-- **Aralik 2026 Kosu Oncesi Havuz Kullanimi:** `3.890605 USD`
-- **Bu Gorevin Olculen Toplam Modal Konteyner Hesaplama Tuketimi:** `0.052994 USD`
-- **Aralik 2026 Kosu Sonrasi Toplam Havuz Kullanimi (filo eszamanli isleri dahil):** `5.16822586 USD` (`24.831774 USD` ucretsiz bakiye mevcut)
-- **Net Faturalanan Tutar:** **`0.00 USD`**
+- **16-Parca Paralel `unittest discover` (`origin/main` `80d67788f97d`)**: `255` modul, `1241` test (`1240` basarili, `0` basarisiz, `0` hata, `1` atlanan), duvar suresi `58.1924 sn` (toplam parca isci suresi `401.6947 sn`). `10` C++ modulu (`56/56` test) ve Rust `test_hp_fold_switch_neon_u128_20261205.py` (`4/4` test) basariyla gecti.
+- **Ek Regresyon Paketi (`test_modal_strat_a422853472_sat_unittest_drat.py`)**: Normal kip `7/7` (`0.5734 sn`, `rc=0`) ve `python3 -O` optimize kip `7/7` (`1.3486 sn`, `rc=0`).
+- **Harici `drat-trim` + C++17 LRAT Sertifika Denetimi**: Calisma alanindaki `24/24` `.cnf/.drat` cifti (`0` dogrulanmamis; `7/7` `EYLEM-173021` silindir `b_2` sertifikasi + yeni kapatilan `k9_nosym_c3c5`) harici `drat-trim` (`s VERIFIED`) ve C++17 `lrat_rup_audit` (`24/24`) ile dogrulanmistir. Yeni uretilen `40` `W_2(1..40)` + `4` tek-CNF `W_3(1..4)` + `14` `W_3(5)` kubu + `14` `W_3(6)` kubu = `72` yeni DRAT sertifikasiyla birlikte bu turda toplam **`96` adet** `.drat` sertifikasi harici `drat-trim` ve C++17 LRAT denetiminden gecmistir.
 
-## 7. Dosya Envanteri ve SHA-256 Kayitlari
+## 7. Teslim Edilen Kalici Dosyalar ve SHA-256 Ozeti
 
-| Dosya Yolu | Bayt | SHA-256 |
-| --- | --- | --- |
+| Depo Yolu (`alpalbayrak91-boop/erdos-kucuk-degerler`) | Bayt | SHA-256 |
+| :--- | ---: | :--- |
 | `tools/modal_strat_a422853472_sat_unittest_drat.py` | `162291` | `de8aa21b3281063a7e45e1af63a05f1f6668d47eff60e8c51e8169d909e422e0` |
-| `tests/test_modal_strat_a422853472_sat_unittest_drat.py` | `7243` | `dfd1a8c0a548a1737aeb1bb7e88dd504b1b0090aa62b6eb0f13df499921523af` |
 | `formal/Weighted3ApAndK8OddCycleRamseyLowerBounds.lean` | `44589` | `03cf13408e1d645e1139580e52c50363d06a2c9829f24da61b6feac0db583bab` |
+| `tests/test_modal_strat_a422853472_sat_unittest_drat.py` | `7243` | `dfd1a8c0a548a1737aeb1bb7e88dd504b1b0090aa62b6eb0f13df499921523af` |
 | `results/strat_a422853472_modal_sat_unittest_drat_teslim.json` | `80045` | `0934005e8f93e37ca6d741b348c6af8560ca5b7b7c7ac521ab7ee5182fe5df76` |
 | `results/strat_a422853472_modal_sat_unittest_drat_teslim.json.sha256` | `119` | `1c3bf0ddb2e2a8e8abf141cfdcf3b0ff241b6fb49de665ca823e9ee460379dd5` |
+
+## 8. OEIS Aday Satirlari
+
+- `OEIS_ADAY: 9, 13, 17, 19, 25, 29, 33, 35, 41, 45, 49, 51, 57, 61, 65, 67 | 2-color Rado numbers W_2(a) for translation-invariant injective weighted 3-AP equation x + a*y = (a+1)*z with x != y on [1..N] (verified for a=1..40: W_2(a) = 4a+3 if 4|a else 4a+5) | tools/modal_strat_a422853472_sat_unittest_drat.py`
+- `OEIS_ADAY: 27, 29, 54, 55, 60, 69 | 3-color Rado numbers W_3(a) for translation-invariant injective weighted 3-AP equation x + a*y = (a+1)*z with x != y on [1..N] for a=1..6 | tools/modal_strat_a422853472_sat_unittest_drat.py`
