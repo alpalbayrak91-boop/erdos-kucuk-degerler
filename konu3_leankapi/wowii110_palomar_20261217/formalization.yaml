@@ -1,0 +1,106 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 110: Unique Minimum Counterexample G10, Favaron-Maheo-Sacle Threshold Theory, and Infinite Ring-Octahedron Violation Family"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture110.conjecture110
+    from google-deepmind/formal-conjectures (upstream HEAD a7990fd952c136995473b4196aeb42fbe4eed81b,
+    blob SHA 423a82b16b861b1107022711909823aa6a8e2c74): refutes the Graffiti.pc inequality
+    alpha(G) <= floor((residue(G) + 1) * lamAvg(G) - 1) on simple connected graphs with at least two
+    vertices via the unique 10-vertex, 24-edge minimum-order witness G10 (I?otYxnfo, alpha = 4,
+    residue = 2, lamAvg = 8 / 5, floor(19 / 5) = 3). Also establishes universal structural theorems
+    (general Havel-Hakimi constant-block reduction residueAux_replicate_block, universal lower bound
+    residue(G) <= floor((residue(G) + 1) * lamAvg(G) - 1), Favaron-Maheo-Sacle threshold satisfaction
+    conjecture110_holds_of_indepNum_le_residue, and 2m-vertex split corona satisfaction
+    coronaClique_satisfies_conjecture110), together with the infinite connected ring-octahedron
+    counterexample family RingG10 (28 * m) proving unbounded linear additive divergence (>= 20 * m)
+    and asymptotic multiplicative ratio 560 / 459 > 1. Paired with an exhaustive nauty-geng -c census
+    across all 11,989,763 connected simple graphs on 2 <= n <= 10 vertices proving c_110(2..9) = 0
+    and c_110(10) = 1 (G10 is the unique counterexample on at most 10 vertices).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C07", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 110 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted via the unique 10-vertex minimum-order witness G10 and infinite connected RingG10 family."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a7990fd952c136995473b4196aeb42fbe4eed81b/FormalConjectures/WrittenOnTheWallII/GraphConjecture110.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, blob SHA 423a82b16b861b1107022711909823aa6a8e2c74) of the
+      unproved target statement WrittenOnTheWallII.GraphConjecture110.conjecture110.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture110.conjecture110 in the exact formal-conjectures
+    formulation, together with universal Havel-Hakimi block reduction, Favaron-Maheo-Sacle threshold
+    satisfaction, CoronaClique satisfaction, and unbounded linear/multiplicative violation on
+    RingG10 (28 * m).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture110.conjecture110"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and checked Solution against Challenge with lake comparator across Lean default
+        kernel, NanoDa and con-ron. Independent exhaustive census across all 11,989,763 connected
+        graphs on 2 <= n <= 10 vertices was verified with nauty-geng -c and C++17 / Python.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream HEAD
+    a7990fd952c136995473b4196aeb42fbe4eed81b (blob SHA 423a82b16b861b1107022711909823aa6a8e2c74),
+    importing narrow Mathlib modules and inlining SimpleGraph.indepNeighborsCard, havelHakimiStep,
+    havelHakimiStep_length_cons, residueAux, and residue verbatim from FormalConjecturesForMathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with hub_sandbox_lean, lake build, and 3-kernel lake comparator (Lean default, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture110"
+  statements:
+    - source: "Written on the Wall II Conjecture 110 (FormalConjectures/WrittenOnTheWallII/GraphConjecture110.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture110.conjecture110"
+      module: "Solution"

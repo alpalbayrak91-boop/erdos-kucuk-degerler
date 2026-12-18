@@ -1,0 +1,112 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 22: 12-Vertex Diameter-3 Refutation and Universal Diameter-At-Most-Two Satisfaction Theorem"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture22.conjecture22
+    from google-deepmind/formal-conjectures (upstream HEAD a7990fd952c136995473b4196aeb42fbe4eed81b,
+    blob SHA 21dac435e59557b26b4f8e5a4711f7512d057e97, tagged research solved with a sorry body):
+    refutes ceil(2 * averageDistance(G)) <= ceil(2 * avgB) for connected finite simple graphs G
+    via a new 12-vertex, 32-edge, diameter-3 counterexample G12 = H(3, 7) (graph6 K`Lzrpw]BoN?,
+    B = {0, 2, 3, 4}, avgB = 3 / 2, averageDistance(G12) = 103 / 66, ceil(2 * avgB) = 3 < 4 =
+    ceil(2 * averageDistance(G12)), improving the 42-vertex 80-edge diameter-4 upstream witness
+    by 3.5x in vertex count and reducing the diameter to 3), certifies a 13-vertex, 36-edge
+    strict interior witness G13 = H(3, 8) (2 * avgB = 71 / 24 < 3 < 41 / 13 = 2 * avgV), and
+    proves universally that every finite connected simple graph G with extended diameter at most 2
+    satisfies averageDistance(G) <= avgB and ceil(2 * averageDistance(G)) <= ceil(2 * avgB),
+    establishing 3 as the exact minimum possible diameter of any counterexample.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 22 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted here via the 12-vertex diameter-3 witness G12 and paired with the universal ediam <= 2 truth theorem."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a7990fd952c136995473b4196aeb42fbe4eed81b/FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, file blob SHA 21dac435e59557b26b4f8e5a4711f7512d057e97,
+      commit a7990fd952c136995473b4196aeb42fbe4eed81b) of the unproved target statement
+      WrittenOnTheWallII.GraphConjecture22.conjecture22.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture22.conjecture22 in the exact formal-conjectures
+    formulation via the 12-vertex, 32-edge, diameter-3 graph G12 = H(3, 7), together with the
+    reusable finite distance-matrix certification engine IsCertifiedDist, the 13-vertex strict
+    non-boundary counterexample G13 = H(3, 8), and universal raw-average and ceiling satisfaction
+    theorems (averageDistance_le_avgB_of_ediam_le_two, conjecture22_holds_of_ediam_le_two,
+    three_le_ediam_of_counterexample) proving ediam >= 3 is necessary for any counterexample.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture22.conjecture22"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent discovered the 12-vertex diameter-3 counterexample family H(t, m), wrote the
+        Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib imports, and
+        checked Solution against Challenge with lake comparator across Lean default kernel,
+        NanoDa, and con-ron (--verified), plus hub_sandbox_lean verification.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream blob SHA
+    21dac435e59557b26b4f8e5a4711f7512d057e97 (commit a7990fd952c136995473b4196aeb42fbe4eed81b),
+    importing narrow Mathlib modules and inlining the two FormalConjecturesForMathlib definitions
+    (averageDistance, maxEccentricityVertices) verbatim under namespace SimpleGraph.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with lake build, hub_sandbox_lean, and lake comparator (Lean default kernel, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture22"
+  statements:
+    - source: "Written on the Wall II Conjecture 22 (FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture22.conjecture22"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.

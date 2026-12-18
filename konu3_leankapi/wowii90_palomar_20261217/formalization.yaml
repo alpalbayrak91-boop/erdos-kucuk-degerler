@@ -1,0 +1,100 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 90: 9-Vertex Refutation and Universal Bipartite-Forest Factor-2 Bound"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture90.conjecture90
+    from google-deepmind/formal-conjectures (upstream HEAD a7990fd952c136995473b4196aeb42fbe4eed81b,
+    blob SHA c1a2af7b04b5c6166e472f80c6ca02c03c9edb1f): refutes the inequality
+    b(G) <= largestInducedForestSize(G) * floor(2 ^ lamAvg(G)) / 2 for connected simple graphs on
+    at least two vertices via the 9-vertex, 16-edge witness G9 (b = 6, f = 5, lamAvg = 14 / 9,
+    floor(2 ^ (14 / 9)) = 2 via 2 ^ 14 = 16384 < 19683 = 3 ^ 9), and proves the universal
+    structural bound G.largestInducedBipartiteSubgraphSize <= 2 * G.largestInducedForestSize
+    together with unconditional satisfaction of Conjecture 90 whenever lamAvg(G) >= 2.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C35", "05C69", "05C05"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 90 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted via the 9-vertex, 16-edge connected graph G9 and complemented by universal factor-2 bipartite-forest theory."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a7990fd952c136995473b4196aeb42fbe4eed81b/FormalConjectures/WrittenOnTheWallII/GraphConjecture90.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, blob SHA c1a2af7b04b5c6166e472f80c6ca02c03c9edb1f) of the
+      target statement WrittenOnTheWallII.GraphConjecture90.conjecture90.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture90.conjecture90 in the exact formal-conjectures
+    formulation, together with universal theorems
+    largestInducedBipartiteSubgraphSize_le_two_mul_largestInducedForestSize,
+    b_le_two_mul_largestInducedForestSize, and conjecture90_holds_of_two_le_lamAvg.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture90.conjecture90"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent authored the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and verified Solution against Challenge with lake comparator across Lean default
+        kernel, NanoDa, and con-ron.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically verified by Lean default kernel, nanoda_bin, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream HEAD
+    a7990fd952c136995473b4196aeb42fbe4eed81b (blob SHA c1a2af7b04b5c6166e472f80c6ca02c03c9edb1f),
+    importing narrow Mathlib modules and inlining largestInducedForestSize,
+    largestInducedBipartiteSubgraphSize, b, and indepNeighborsCard verbatim from
+    FormalConjecturesForMathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with hub_sandbox_lean, lake build, and 3-kernel lake comparator (Lean default, nanoda_bin, con-ron).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture90"
+  statements:
+    - source: "Written on the Wall II Conjecture 90 (FormalConjectures/WrittenOnTheWallII/GraphConjecture90.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture90.conjecture90"
+      module: "Solution"

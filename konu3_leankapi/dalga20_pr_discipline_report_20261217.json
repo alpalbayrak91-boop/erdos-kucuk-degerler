@@ -1,0 +1,272 @@
+{
+  "report_id": "DALGA20-KOL10-PR-DISCIPLINE-20261217",
+  "wave": "KOMUTAN-DALGA-20261217-20-fsporkulubu9",
+  "topic": "KONU-3-LEAN4-META-DENETIM",
+  "lane": "KOL-10",
+  "generated_at_utc": "2026-12-17T22:53:00Z",
+  "hygiene_invariants": {
+    "zero_chr36_enforced": true,
+    "zero_ast_assert_enforced": true,
+    "max_open_prs_per_upstream_repo": 1
+  },
+  "dalga20_preflight_tool": {
+    "path": "konu3_leankapi/dalga20_preflight_and_shipment_20261217.py",
+    "bytes": 126178,
+    "lines": 2978,
+    "sha256": "4276d9e1d24cd603f8e2bdb3690e0a9c40e93a5daf7dbff6a0ac945072724770",
+    "chr36_count": 0,
+    "ast_assert_count": 0,
+    "enforced_gates_count": 8,
+    "enforced_gates": [
+      "gate1_challenge_module",
+      "gate2_solution_lexer",
+      "gate3_comparator_json",
+      "gate4_formalization_yaml",
+      "gate5_hygiene",
+      "gate6_identity_and_sha256sums",
+      "gate7_three_kernel_receipt",
+      "gate8_upstream_statement_parity"
+    ],
+    "verification_runs": {
+      "hub_sandbox_python": {
+        "job_id": "dalga20_kol10_self_test_pass_20261217",
+        "tests_ran": 16,
+        "tests_passed": 16,
+        "exit_code": 0,
+        "elapsed_s": 0.656
+      },
+      "host_python3_dash_O": {
+        "command": "python3 -O konu3_leankapi/dalga20_preflight_and_shipment_20261217.py --self-test",
+        "tests_ran": 16,
+        "tests_passed": 16,
+        "exit_code": 0,
+        "elapsed_s": 4.481
+      }
+    },
+    "live_wowii_reference_packages_8gate_audit": {
+      "wowii128_palomar_20261217": {
+        "passed_all_8_gates": true,
+        "theorem": "WrittenOnTheWallII.GraphConjecture128.conjecture128",
+        "upstream_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture128.lean",
+        "upstream_git_blob_sha1": "7ce0aefd3ea5406a4d1929e38de4d337a6149f21",
+        "statement_token_parity": true,
+        "normalized_token_count": 179,
+        "three_kernel_judgement": "accepted",
+        "kernels_verified": ["Lean default", "nanoda", "con-ron"],
+        "con_ron_accepted_declarations": 9781,
+        "registration_identity_sha256": "00962f354a3b013fa630aafcc5d6032589f2e98828eb91604e144da906adeef2",
+        "sha256sums_digest": "2de796bdf963c3159b991651939d6e34181fd66552205ce83d777b5137c5de0f",
+        "total_chr36": 0
+      },
+      "wowii62_palomar_20261217": {
+        "passed_all_8_gates": true,
+        "theorem": "WrittenOnTheWallII.GraphConjecture62.conjecture62",
+        "upstream_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture62.lean",
+        "upstream_git_blob_sha1": "1b2e5d2db14b6e6332b20492da538c3580872cf9",
+        "statement_token_parity": true,
+        "normalized_token_count": 67,
+        "three_kernel_judgement": "accepted",
+        "kernels_verified": ["Lean default", "nanoda", "con-ron"],
+        "con_ron_accepted_declarations": 5888,
+        "registration_identity_sha256": "4e6312053e1aa07bb0eee31d4985ba5948afcfe853580f272838b6b05f90d1a0",
+        "sha256sums_digest": "0dfe4aa09b554fbcf51f1f0a4a04c7bb058a74034560ef0757a80cb5c0e1bf23",
+        "total_chr36": 0
+      },
+      "wowii204_palomar_20261217": {
+        "passed_all_8_gates": true,
+        "theorem": "WrittenOnTheWallII.GraphConjecture204.conjecture204",
+        "upstream_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture204.lean",
+        "upstream_git_blob_sha1": "259dfad2929b5cf4ca0596620501def4e8913198",
+        "statement_token_parity": true,
+        "normalized_token_count": 149,
+        "three_kernel_judgement": "accepted",
+        "kernels_verified": ["Lean default", "nanoda", "con-ron"],
+        "con_ron_accepted_declarations": 11480,
+        "registration_identity_sha256": "f891113a5bb691f4556a205f002e78fc4b97f7a433cd07971ab0c245bc996f89",
+        "sha256sums_digest": "9dc7831e9db103028405a9983f28ca5992041bd677e58f698aa07abc9decc815",
+        "total_chr36": 0
+      },
+      "wowii212_palomar_20261217": {
+        "passed_all_8_gates": true,
+        "theorem": "WrittenOnTheWallII.GraphConjecture212.conjecture212",
+        "upstream_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture212.lean",
+        "upstream_git_blob_sha1": "647d51bbda742eb400a5e5475a57ee212e98b509",
+        "statement_token_parity": true,
+        "normalized_token_count": 184,
+        "three_kernel_judgement": "accepted",
+        "kernels_verified": ["Lean default", "nanoda", "con-ron"],
+        "con_ron_accepted_declarations": 8653,
+        "registration_identity_sha256": "a7f1802e1d01c86acea07f1b55edf43c5fdb1cc2594904d1202d62a8702dfd04",
+        "sha256sums_digest": "5501757999ec91d51bdfa94234772a2eb1d5f0fcf4c894fe0da639b9064f5f42",
+        "total_chr36": 0
+      }
+    }
+  },
+  "erdos_kucuk_degerler_pr_discipline": {
+    "repository": "alpalbayrak91-boop/erdos-kucuk-degerler",
+    "github_open_prs": {
+      "endpoint": "/repos/alpalbayrak91-boop/erdos-kucuk-degerler/pulls?state=open",
+      "http_status": 200,
+      "open_pr_count": 0,
+      "items": [],
+      "ready_for_single_pr_slot": true
+    },
+    "github_main_branch_ci": {
+      "endpoint": "/repos/alpalbayrak91-boop/erdos-kucuk-degerler/actions/runs?branch=main&per_page=3",
+      "http_status": 200,
+      "total_workflow_runs": 440,
+      "latest_3_runs_all_green": true,
+      "latest_3_runs": [
+        {
+          "run_id": 49906639022,
+          "run_number": 1141,
+          "workflow_name": "ProofGate Portfolio CI",
+          "head_branch": "main",
+          "head_sha": "80d67788f97d0f4b4867c6869c89bcee9a321d3e",
+          "display_title": "auto-publish: merge feat/SAAT-hortazork-20261215-PB174 (all gates passed)",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T21:15:10Z",
+          "updated_at": "2026-12-16T21:28:57Z"
+        },
+        {
+          "run_id": 49826739395,
+          "run_number": 1139,
+          "workflow_name": "ProofGate Portfolio CI",
+          "head_branch": "main",
+          "head_sha": "05518c4a690b16a1a50ce630c39ce2732f2b4a1e",
+          "display_title": "auto-publish: merge feat/FLEX-202612121515-2CBE9A (all gates passed)",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T15:00:10Z",
+          "updated_at": "2026-12-16T15:11:05Z"
+        },
+        {
+          "run_id": 49823528872,
+          "run_number": 1138,
+          "workflow_name": "ProofGate Portfolio CI",
+          "head_branch": "main",
+          "head_sha": "c14df865e0f93956ffdb7c53e871aa8b9a1f5766",
+          "display_title": "auto-publish: merge feat/STRAT-CD5CD79EA4 (all gates passed)",
+          "status": "completed",
+          "conclusion": "success",
+          "created_at": "2026-12-16T14:45:10Z",
+          "updated_at": "2026-12-16T15:01:25Z"
+        }
+      ]
+    },
+    "local_working_tree_unittest_run": {
+      "workspace_repo_rel": "workspace/erdos-kucuk-degerler",
+      "local_git_head": "b530a1615bf101176ac0e3bf42aacd51cec2b723",
+      "git_tracking_state": "main...origin/main [ahead 1, behind 49]",
+      "total_test_modules": 246,
+      "passed_test_modules": 245,
+      "total_tests_executed": 1198,
+      "passed_tests_count": 1197,
+      "failed_tests_count": 1,
+      "elapsed_wall_s": 257.043,
+      "stale_checkout_finding": {
+        "module": "tests/test_v110_verification.py",
+        "test_method": "TestErdosV110Verification.test_metadata_and_opsec_cleanliness_case",
+        "diagnosis": "Local checkout is behind origin/main by 49 commits and contains binary SAT certificate adaylar/s3_e585_ayni_koseli_iki_cevrim/calisma/sertifika/n11_m32.cert whose raw bytes trigger a 4-byte ASCII substring false-positive in un-synced v1.1.0 rglob scan; origin/main (80d67788f97d0f4b4867c6869c89bcee9a321d3e) passes ProofGate Portfolio CI Run #1141 100%."
+      }
+    }
+  },
+  "formal_conjectures_upstream_collision_audit": {
+    "repository": "google-deepmind/formal-conjectures",
+    "targets_audited_count": 5,
+    "total_conflicting_open_prs": 0,
+    "total_open_issues": 0,
+    "verdict": "CLEAR_ZERO_OPEN_PR_COLLISION",
+    "targets": {
+      "GraphConjecture22": {
+        "pr_search_query": "repo:google-deepmind/formal-conjectures+is:pull-request+GraphConjecture22",
+        "issue_search_query": "repo:google-deepmind/formal-conjectures+is:issue+GraphConjecture22",
+        "total_pr_hits": 1,
+        "open_pr_hits": 0,
+        "conflicting_open_pr_count": 0,
+        "open_issue_count": 0,
+        "historical_prs": [
+          {
+            "number": 3823,
+            "state": "closed",
+            "merged_at": "2026-04-23T11:56:02Z",
+            "title": "fix(WOWII): Fix conjecture 22",
+            "note": "Renamed misplaced Conjecture 23 implementation to GraphConjecture23.lean; no open PR exists for GraphConjecture22."
+          }
+        ]
+      },
+      "GraphConjecture90": {
+        "pr_search_query": "repo:google-deepmind/formal-conjectures+is:pull-request+GraphConjecture90",
+        "issue_search_query": "repo:google-deepmind/formal-conjectures+is:issue+GraphConjecture90",
+        "total_pr_hits": 1,
+        "open_pr_hits": 0,
+        "conflicting_open_pr_count": 0,
+        "open_issue_count": 0,
+        "historical_prs": [
+          {
+            "number": 10163,
+            "state": "closed",
+            "merged_at": "2026-12-15T03:49:12Z",
+            "title": "feat(WrittenOnTheWallII): add 5 refuted bounds on bipartite and forest numbers",
+            "note": "Added statement file FormalConjectures/WrittenOnTheWallII/GraphConjecture90.lean with sorry stub; zero open PRs."
+          }
+        ]
+      },
+      "GraphConjecture95": {
+        "pr_search_query": "repo:google-deepmind/formal-conjectures+is:pull-request+GraphConjecture95",
+        "issue_search_query": "repo:google-deepmind/formal-conjectures+is:issue+GraphConjecture95",
+        "total_pr_hits": 0,
+        "open_pr_hits": 0,
+        "conflicting_open_pr_count": 0,
+        "open_issue_count": 0,
+        "historical_prs": []
+      },
+      "GraphConjecture110": {
+        "pr_search_query": "repo:google-deepmind/formal-conjectures+is:pull-request+GraphConjecture110",
+        "issue_search_query": "repo:google-deepmind/formal-conjectures+is:issue+GraphConjecture110",
+        "total_pr_hits": 0,
+        "open_pr_hits": 0,
+        "conflicting_open_pr_count": 0,
+        "open_issue_count": 0,
+        "historical_prs": []
+      },
+      "RotaBasisConjecture": {
+        "pr_search_query": "repo:google-deepmind/formal-conjectures+is:pull-request+RotaBasisConjecture",
+        "issue_search_query": "repo:google-deepmind/formal-conjectures+is:issue+RotaBasisConjecture",
+        "total_pr_hits": 3,
+        "open_pr_lexical_mentions": 1,
+        "conflicting_open_pr_count": 0,
+        "open_issue_count": 0,
+        "historical_and_inspected_prs": [
+          {
+            "number": 7924,
+            "state": "closed",
+            "merged_at": "2026-12-12T11:10:01Z",
+            "title": "feat(Wikipedia/RotaBasisConjecture): add Rota's basis conjecture",
+            "touches_target_file": true
+          },
+          {
+            "number": 10681,
+            "state": "closed",
+            "merged_at": "2026-12-17T03:27:04Z",
+            "title": "feat(Palomar): link PALOMAR-2026-12-16-000060 (PGroupAutomorphismsArtinGroupsAndRotaBasisI, 3 theorems)",
+            "touches_target_file": true,
+            "note": "Merged and closed; linked only variants.rank_le_three."
+          },
+          {
+            "number": 10655,
+            "state": "open",
+            "merged_at": null,
+            "title": "feat(Other/EvenOddLatinSquares): add the Alon-Tarsi latin square conjecture",
+            "touches_target_file": false,
+            "changed_files_verified_via_api": [
+              "FormalConjectures/Other/EvenOddLatinSquares.lean"
+            ],
+            "note": "Verified via /repos/google-deepmind/formal-conjectures/pulls/10655/files: only adds EvenOddLatinSquares.lean (+148/-0) with a docstring cross-reference; zero edits or conflict on FormalConjectures/Wikipedia/RotaBasisConjecture.lean."
+          }
+        ]
+      }
+    }
+  }
+}

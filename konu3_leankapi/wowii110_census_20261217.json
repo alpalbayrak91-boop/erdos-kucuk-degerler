@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "date": "2026-12-17",
+    "wave": "KOMUTAN-DALGA-20261217-20-fsporkulubu9",
+    "branch": "KOL-6",
+    "account": "fsporkulubu9@gmail.com",
+    "topic": "KONU-3-LEAN4-META-DENETIM",
+    "target_file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture110.lean",
+    "target_theorem": "WrittenOnTheWallII.GraphConjecture110.conjecture110",
+    "companion_mathlib_files": [
+      "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Residue.lean",
+      "FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean"
+    ],
+    "verdict": "FALSE_COUNTEREXAMPLE_PROVEN",
+    "hygiene": {
+      "chr36_count": 0,
+      "python_ast_assert_count": 0,
+      "verifier_script": "konu3_leankapi/verify_wowii110_palomar_20261217.py",
+      "verifier_bytes": 30585,
+      "verifier_lines": 908,
+      "verifier_sha256": "bc2e0439c1f1c12776cce3306f570b612520361de84bff52b24ca96c3d6c1ee5"
+    }
+  },
+  "n_min": 10,
+  "n10_unique_up_to_isomorphism": true,
+  "c_110_n2_to_n9": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "c_110_n2_to_n10": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "tight_eq_110_n2_to_n10": [
+    1,
+    1,
+    2,
+    4,
+    3,
+    10,
+    24,
+    113,
+    601
+  ],
+  "fms_eq_connected_n1_to_n9": [
+    1,
+    1,
+    2,
+    6,
+    18,
+    78,
+    449,
+    3781,
+    48099
+  ],
+  "fms_eq_connected_n1_to_n10": [
+    1,
+    1,
+    2,
+    6,
+    18,
+    78,
+    449,
+    3781,
+    48099,
+    1032447
+  ],
+  "fms_eq_trees_n2_to_n18": [
+    1,
+    1,
+    2,
+    2,
+    5,
+    5,
+    11,
+    11,
+    19,
+    21,
+    32,
+    36,
+    50,
+    57,
+    75,
+    85,
+    107
+  ],
+  "census_connected_n1_to_n10": {
+    "total_connected_n2_to_n9": 273192,
+    "total_connected_n2_to_n10": 11989763,
+    "total_counterexamples_n2_to_n9": 0,
+    "total_counterexamples_n2_to_n10": 1,
+    "orders": [
+      {
+        "n": 1,
+        "excluded_by_nontrivial": true,
+        "connected": 1,
+        "fms_eq": 1,
+        "note": "K_1 has alpha=1, residue=1, sum_lam=0, floor(2*0 - 1) = -1 < 1; excluded by [Nontrivial alpha] in Lean."
+      },
+      {
+        "n": 2,
+        "connected": 1,
+        "c_110": 0,
+        "tight_eq": 1,
+        "fms_eq": 1,
+        "max_excess": 0,
+        "max_ratio_num": 2,
+        "max_ratio_den": 4,
+        "max_ratio_g6": "A_"
+      },
+      {
+        "n": 3,
+        "connected": 2,
+        "c_110": 0,
+        "tight_eq": 1,
+        "fms_eq": 2,
+        "max_excess": 0,
+        "max_ratio_num": 6,
+        "max_ratio_den": 12,
+        "max_ratio_g6": "BW"
+      },
+      {
+        "n": 4,
+        "connected": 6,
+        "c_110": 0,
+        "tight_eq": 2,
+        "fms_eq": 6,
+        "max_excess": 0,
+        "max_ratio_num": 8,
+        "max_ratio_den": 15,
+        "max_ratio_g6": "CV"
+      },
+      {
+        "n": 5,
+        "connected": 21,
+        "c_110": 0,
+        "tight_eq": 4,
+        "fms_eq": 18,
+        "max_excess": 0,
+        "max_ratio_num": 15,
+        "max_ratio_den": 24,
+        "max_ratio_g6": "DQo"
+      },
+      {
+        "n": 6,
+        "connected": 112,
+        "c_110": 0,
+        "tight_eq": 3,
+        "fms_eq": 78,
+        "max_excess": 0,
+        "max_ratio_num": 24,
+        "max_ratio_den": 40,
+        "max_ratio_g6": "E?qo"
+      },
+      {
+        "n": 7,
+        "connected": 853,
+        "c_110": 0,
+        "tight_eq": 10,
+        "fms_eq": 449,
+        "max_excess": 0,
+        "max_ratio_num": 28,
+        "max_ratio_den": 40,
+        "max_ratio_g6": "F?otW"
+      },
+      {
+        "n": 8,
+        "connected": 11117,
+        "c_110": 0,
+        "tight_eq": 24,
+        "fms_eq": 3781,
+        "max_excess": 0,
+        "max_ratio_num": 40,
+        "max_ratio_den": 52,
+        "max_ratio_g6": "G?BDaW"
+      },
+      {
+        "n": 9,
+        "connected": 261080,
+        "c_110": 0,
+        "tight_eq": 113,
+        "fms_eq": 48099,
+        "max_excess": 0,
+        "max_ratio_num": 45,
+        "max_ratio_den": 56,
+        "max_ratio_g6": "H?B@cXa"
+      },
+      {
+        "n": 10,
+        "connected": 11716571,
+        "c_110": 1,
+        "bipartite_c_110": 0,
+        "split_c_110": 0,
+        "tree_c_110": 0,
+        "tight_eq": 601,
+        "fms_eq": 1032447,
+        "max_excess": 1,
+        "max_ratio_num": 40,
+        "max_ratio_den": 48,
+        "max_ratio_g6": "I?otYxnfo",
+        "unique_witness_g6": "I?otYxnfo"
+      }
+    ]
+  },
+  "census_trees_n2_to_n18": {
+    "generator": "/usr/bin/nauty-gentreeg -q n | /usr/bin/nauty-copyg -g -q",
+    "total_unlabeled_trees_n2_to_n18": 205003,
+    "total_counterexamples_n2_to_n18": 0,
+    "tight_equality_trees_n2_to_n18": {
+      "n2": {
+        "count": 1,
+        "g6": "A_",
+        "graph": "P_2"
+      },
+      "n5": {
+        "count": 1,
+        "g6": "DkC",
+        "graph": "P_5"
+      },
+      "all_other_orders_up_to_18": 0
+    },
+    "orders": [
+      {"n": 2, "trees": 1, "c_110": 0, "tight_eq": 1, "fms_eq": 1, "max_excess": 0, "best_rat": "2/4"},
+      {"n": 3, "trees": 1, "c_110": 0, "tight_eq": 0, "fms_eq": 1, "max_excess": -1, "best_rat": "6/12"},
+      {"n": 4, "trees": 2, "c_110": 0, "tight_eq": 0, "fms_eq": 2, "max_excess": -1, "best_rat": "12/24"},
+      {"n": 5, "trees": 3, "c_110": 0, "tight_eq": 1, "fms_eq": 2, "max_excess": 0, "best_rat": "15/24"},
+      {"n": 6, "trees": 6, "c_110": 0, "tight_eq": 0, "fms_eq": 5, "max_excess": -1, "best_rat": "24/40"},
+      {"n": 7, "trees": 11, "c_110": 0, "tight_eq": 0, "fms_eq": 5, "max_excess": -1, "best_rat": "28/48"},
+      {"n": 8, "trees": 23, "c_110": 0, "tight_eq": 0, "fms_eq": 11, "max_excess": -2, "best_rat": "32/56"},
+      {"n": 9, "trees": 47, "c_110": 0, "tight_eq": 0, "fms_eq": 11, "max_excess": -1, "best_rat": "54/80"},
+      {"n": 10, "trees": 106, "c_110": 0, "tight_eq": 0, "fms_eq": 19, "max_excess": -1, "best_rat": "70/90"},
+      {"n": 11, "trees": 235, "c_110": 0, "tight_eq": 0, "fms_eq": 21, "max_excess": -1, "best_rat": "88/120"},
+      {"n": 12, "trees": 551, "c_110": 0, "tight_eq": 0, "fms_eq": 32, "max_excess": -2, "best_rat": "96/132"},
+      {"n": 13, "trees": 1301, "c_110": 0, "tight_eq": 0, "fms_eq": 36, "max_excess": -1, "best_rat": "117/144"},
+      {"n": 14, "trees": 3159, "c_110": 0, "tight_eq": 0, "fms_eq": 50, "max_excess": -2, "best_rat": "140/182"},
+      {"n": 15, "trees": 7741, "c_110": 0, "tight_eq": 0, "fms_eq": 57, "max_excess": -2, "best_rat": "150/196"},
+      {"n": 16, "trees": 19320, "c_110": 0, "tight_eq": 0, "fms_eq": 75, "max_excess": -2, "best_rat": "192/240"},
+      {"n": 17, "trees": 48629, "c_110": 0, "tight_eq": 0, "fms_eq": 85, "max_excess": -1, "best_rat": "221/256"},
+      {"n": 18, "trees": 123867, "c_110": 0, "tight_eq": 0, "fms_eq": 107, "max_excess": -2, "best_rat": "252/306"}
+    ]
+  },
+  "witnesses": {
+    "n10_unique_minimum_counterexample": {
+      "g6": "I?otYxnfo",
+      "n": 10,
+      "edges": 24,
+      "edge_list": [
+        [0, 4], [0, 6], [0, 9],
+        [1, 4], [1, 7], [1, 8],
+        [2, 5], [2, 6], [2, 8],
+        [3, 5], [3, 7], [3, 9],
+        [4, 6], [4, 7], [4, 8], [4, 9],
+        [5, 6], [5, 7], [5, 8], [5, 9],
+        [6, 8], [6, 9],
+        [7, 8], [7, 9]
+      ],
+      "degree_sequence": [6, 6, 6, 6, 6, 6, 3, 3, 3, 3],
+      "havel_hakimi_trace": [
+        [6, 6, 6, 6, 6, 6, 3, 3, 3, 3],
+        [5, 5, 5, 5, 5, 3, 3, 3, 2],
+        [4, 4, 4, 4, 3, 3, 2, 2],
+        [3, 3, 3, 3, 2, 2, 2],
+        [2, 2, 2, 2, 2, 2],
+        [2, 2, 2, 1, 1],
+        [1, 1, 1, 1],
+        [1, 1, 0],
+        [0, 0]
+      ],
+      "alpha": 4,
+      "residue": 2,
+      "local_indep_sequence": [1, 1, 1, 1, 2, 2, 2, 2, 2, 2],
+      "sum_lam": 16,
+      "lam_avg": "8/5",
+      "rhs_exact": "19/5",
+      "rhs_floor": 3,
+      "excess": 1,
+      "multiplicative_ratio": "5/6",
+      "bipartite": false,
+      "split": false,
+      "geometric_structure": "AffinePlaneGraph G_2 of AG(2, 2): core C = K_{2,2,2} (octahedron on {4..9}, 3 parallel line pairs) + independent set I = {0..3} (4 points of AG(2,2), each adjacent to a K_3 triangle of lines through it).",
+      "automorphism_group_order": 24,
+      "automorphism_group_structure": "AGL(2, 2) isomorphic to S_4",
+      "kirchhoff_spanning_trees": 131072,
+      "kirchhoff_power_of_two": "2^17",
+      "isomorphic_to_upstream_docstring": true,
+      "upstream_to_g6_bijection": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    },
+    "tree_190_explicit_counterexample": {
+      "name": "T_190 = T(0, 7, 2, 12)",
+      "n": 190,
+      "edges": 189,
+      "construction": "Rooted 4-layer tree: root v_0 (deg 7) -> 7 children in L1 (deg 3, 2 children each) -> 14 vertices in L2 (deg 13, 12 leaf children each, mimicking K_14 degree block 13^14) -> 168 leaves in L3 (deg 1).",
+      "degree_multiset": "13^14, 7^1, 3^7, 1^168",
+      "alpha": 175,
+      "residue": 87,
+      "sum_lam": 378,
+      "lam_avg": "189/95",
+      "rhs_exact": "16537/95",
+      "rhs_floor": 174,
+      "excess": 1
+    }
+  },
+  "extremal_theory_U202": {
+    "theorem_1_split_graphs_exact_fms_identity": {
+      "statement": "For every split graph G = (C, I) with descending degree sequence d_1 >= ... >= d_n and Hammer-Simeone index m = max{i : d_i >= i - 1}, residue(G) = alpha(G) = n - m + [d_m == m - 1]. Consequently, every connected split graph on n >= 2 vertices satisfies Conjecture 110.",
+      "complete_split_closed_form": "For K_c + bar(K_s) (c >= 1, s >= 1, n = c + s): alpha = s, residue = s, lam(u) = 1 for u in I, lam(w) = s for w in C, lam_avg = s*(c + 1)/(c + s), RHS = floor(s*(s + 1)*(c + 1)/(c + s) - 1) >= s."
+    },
+    "theorem_2_universal_caro_wei_cauchy_schwarz_envelope": {
+      "fundamental_inequality": "For every connected simple graph G on n >= 2 vertices with maximum independent set I (|I| = alpha), sum_v lam(v) >= sum_{u in I} (deg(u) + 1) and residue(G) >= sum_{v in V} 1/(deg(v) + 1) > sum_{u in I} 1/(deg(u) + 1); by Cauchy-Schwarz, (residue(G) + 1) * sum_v lam(v) > alpha^2, and also (residue(G) + 1) * sum_v lam(v) >= 2*n.",
+      "universal_additive_upper_bound": "alpha(G) - floor((residue(G) + 1)*lam_avg(G) - 1) <= floor(n / 4) + 1 (sharp asymptotic slope <= 1/4).",
+      "universal_multiplicative_upper_bound": "alpha(G) / ((residue(G) + 1)*lam_avg(G)) < min(n / alpha(G), alpha(G) / 2) <= sqrt(n / 2) (sharp asymptotic growth O(sqrt(n)))."
+    },
+    "theorem_3_affine_plane_family_Gq_sharp_quarter_slope": {
+      "construction": "For every prime power q >= 2, G_q has core C = K_{q,...,q} (q+1 parallel classes of q lines in AG(2, q), |C| = q*(q+1)) and independent set I = AG(2, q) points (|I| = q^2), with point-line incidence edges.",
+      "closed_forms": {
+        "n": "2*q^2 + q",
+        "edges": "q^2 * (q + 1) * (q + 2) / 2",
+        "alpha": "q^2",
+        "residue": "q",
+        "lam_on_I": "1",
+        "lam_on_C": "q",
+        "sum_lam": "q^2 * (q + 2)",
+        "lam_avg": "q * (q + 2) / (2*q + 1)",
+        "rhs_floor": "floor((2*q^2 + 5*q - 3) / 4)",
+        "additive_excess": "ceil((2*q^2 - 5*q + 3) / 4)"
+      },
+      "asymptotics": "excess(G_q) / n -> 1/4 (matching the universal Cauchy-Schwarz ceiling 1/4) and Ratio(G_q) = (2*q^2 + q)/(q^2 + 3*q + 2) -> 2. At q = 2, G_2 = I?otYxnfo."
+    },
+    "theorem_4_cocktail_party_clique_pack_Uaa_sharp_sqrt_ratio": {
+      "construction": "For every even integer a >= 4, U_{a, a} has core C = K_{2, 2, ..., 2} on a^2 vertices partitioned into a disjoint cliques S_1, ..., S_a of size a, and independent set I = {u_1, ..., u_a} with N(u_j) = S_j.",
+      "closed_forms": {
+        "n": "a * (a + 1)",
+        "edges": "a^4 / 2",
+        "alpha": "a",
+        "residue": "2 (constant for all even a >= 4)",
+        "lam_on_I": "1",
+        "lam_on_C": "3",
+        "sum_lam": "3*a^2 + a",
+        "lam_avg": "(3*a + 1) / (a + 1)",
+        "rhs_floor": "7 (constant for all even a >= 6; 6 at a = 4)",
+        "additive_excess": "a - 7 (counterexample for all even a >= 8, n >= 72)"
+      },
+      "asymptotics": "Ratio(U_{a, a}) = a*(a + 1) / (3*(3*a + 1)) ~ (1/9) * sqrt(n) -> +infinity, proving sharp Theta(sqrt(n)) multiplicative collapse."
+    },
+    "theorem_5_special_classes_dichotomy": {
+      "cliques_Kn": "True with equality for all n >= 2 (alpha = 1, residue = 1, lam_avg = 1, RHS = 1).",
+      "complete_bipartite_Kab": "True for all 1 <= a <= b (proved unconditionally via Caro-Wei lower bound + Z3 integer arithmetic UNSAT).",
+      "trees_IsTree": "True for all 205,003 trees on 2 <= n <= 18, FALSE for large trees: refuted by T_190 (n = 190, excess = +1) and infinite 4-layer tree family T_m = T(1, 2*m, 2, 2*m) (m >= 5, n = 8*m^2 + 6*m + 2, alpha = 8*m^2 + 2*m + 1, unbounded excess -> +infinity)."
+    }
+  },
+  "oeis_novelty_audit": {
+    "local_catalog": "OEIS 2026-01 (392,167 sequences) via hub_oeis_ara",
+    "fms_eq_connected_n1_to_n9": {
+      "terms": "1,1,2,6,18,78,449,3781,48099",
+      "matches": 0,
+      "status": "NOVEL_ZERO_MATCH_CANDIDATE"
+    },
+    "fms_eq_connected_n1_to_n10": {
+      "terms": "1,1,2,6,18,78,449,3781,48099,1032447",
+      "matches": 0,
+      "status": "NOVEL_ZERO_MATCH_CANDIDATE"
+    },
+    "fms_eq_trees_n2_to_n18": {
+      "terms": "1,1,2,2,5,5,11,11,19,21,32,36,50,57,75,85,107",
+      "matches": 0,
+      "status": "NOVEL_ZERO_MATCH_CANDIDATE"
+    },
+    "tight_eq_110_n2_to_n10": {
+      "terms": "1,1,2,4,3,10,24,113,601",
+      "matches": 0,
+      "status": "NOVEL_ZERO_MATCH_CANDIDATE"
+    },
+    "c_110_n2_to_n10": {
+      "terms": "0,0,0,0,0,0,0,0,1",
+      "matches": 10,
+      "note": "Short 8-zero prefix matches unrelated sequences A000249 (Bessel K_n(5)), A000429 (height-8 rooted trees), A002881 (imperfect squared rectangles), etc.; no sequence in OEIS counts WOWII Conjecture 110 counterexamples."
+    }
+  },
+  "four_engine_verification": {
+    "python3_O": {
+      "command": "python3 -O konu3_leankapi/verify_wowii110_palomar_20261217.py",
+      "tests_passed": "10/10",
+      "exit_code": 0,
+      "code_sha256": "bc2e0439c1f1c12776cce3306f570b612520361de84bff52b24ca96c3d6c1ee5",
+      "output_sha256": "4b6fce48621afe02998aa99b1c4cb9790ed62b4e03248bc9617133c31426648c"
+    },
+    "hub_sandbox_python": {
+      "bootstrap_job_id": "wowii110_bootstrap_20261217_kol6",
+      "full_suite_job_id": "wowii110_palomar_verify_20261217_kol6_fast",
+      "exit_code": 0
+    },
+    "z3": {
+      "version": "5.5.0",
+      "exit_code": 0,
+      "code_sha256": "cecd70b76c8bcd809ba1caec9b537660c90bf05a361ac082b4cc14e7a335302f",
+      "mcp_kod_sha256_16": "cecd70b76c8bcd80",
+      "mcp_cikti_sha256_16": "a956fceb3f0a323c"
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "exit_code": 0,
+      "code_sha256": "f32e9e4da4c821c3df95eb92e3683bedb7bd0f52a0d479345768f5940bbb1341",
+      "mcp_kod_sha256_16": "f32e9e4da4c821c3",
+      "mcp_cikti_sha256_16": "625bedef34896497"
+    },
+    "pari_gp": {
+      "exit_code": 0,
+      "code_sha256": "21d131a50ef32ec5b3e34c7dd35c2edd62a4427f1c44e3996e622be7f6c77d53",
+      "mcp_kod_sha256_16": "21d131a50ef32ec5",
+      "mcp_cikti_sha256_16": "c1d4c1161f5da236"
+    }
+  }
+}

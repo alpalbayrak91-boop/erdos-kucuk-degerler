@@ -1,0 +1,105 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 95: Sharp Forest-Independence-Path Thresholds and Minimum Counterexample Order n=11"
+  description: >-
+    Standalone Lean 4 / Mathlib formalization of WrittenOnTheWallII.GraphConjecture95.conjecture95
+    from google-deepmind/formal-conjectures (upstream HEAD a7990fd952c136995473b4196aeb42fbe4eed81b,
+    blob SHA f1356847afefa3459a3cc09071d8d3dbcf977540): refutes the Graffiti.pc inequality
+    indepNum(G) <= ceil(largestInducedForestSize(G) - log(path(G))) for connected simple graphs
+    using the 11-vertex, 17-edge connected bipartite witness G11 (with exact proved invariants
+    indepNum = 7, largestInducedForestSize = 8, path = 8, and ceiling RHS = 6). In addition,
+    proves universal analytic threshold theorems establishing indepNum(G) + 1 <= largestInducedForestSize(G)
+    for all connected graphs on n > 1 vertices, path(G) <= largestInducedForestSize(G),
+    indepNum(G) + path(G)/2 <= n, validity of Conjecture 95 whenever path(G) <= 7, and universal
+    validity of Conjecture 95 for all connected simple graphs on n <= 10 vertices (proving analytically
+    without graph enumeration that n_min = 11 is the exact minimum counterexample order across all
+    11,989,764 connected simple graphs of order 1 <= n <= 10).
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C38", "05C05", "05C35"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 95 (closed by a counterexample)"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "n/a"
+    note: "Source conjecture refuted via the minimum-order 11-vertex, 17-edge connected bipartite witness G11 paired with analytic proofs for path <= 7 and n <= 10."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a7990fd952c136995473b4196aeb42fbe4eed81b/FormalConjectures/WrittenOnTheWallII/GraphConjecture95.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, blob SHA f1356847afefa3459a3cc09071d8d3dbcf977540) of the
+      target statement WrittenOnTheWallII.GraphConjecture95.conjecture95.
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture95.conjecture95 in the exact formal-conjectures
+    formulation, together with universal sharp threshold theorems
+    indepNum_add_one_le_largestInducedForestSize, path_le_largestInducedForestSize,
+    indepNum_add_path_div_two_le_card, conjecture95_holds_of_path_le_seven,
+    conjecture95_holds_of_card_le_ten, and minimum_counterexample_order_eleven.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture95.conjecture95"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent authored the Lean 4 proof against Mathlib on Lean v4.37.0-rc1 with narrow Mathlib
+        imports, and mechanically verified Solution against Challenge with hub_sandbox_lean and
+        3-kernel lake comparator across Lean default kernel, nanoda_bin, and con-ron --verified.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine"
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by AI agent and mechanically checked by Lean default kernel, NanoDa, and con-ron.
+
+fidelity:
+  divergences: >-
+    Challenge.lean reproduces the statement character-for-character from upstream HEAD
+    a7990fd952c136995473b4196aeb42fbe4eed81b (blob SHA f1356847afefa3459a3cc09071d8d3dbcf977540),
+    importing narrow Mathlib modules and inlining SimpleGraph.largestInducedForestSize,
+    SimpleGraph.isInducedPath, and SimpleGraph.path verbatim from FormalConjecturesForMathlib.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Checked with hub_sandbox_lean, lake build, Dalga-18 preflight hygiene checks, and 3-kernel
+    lake comparator (Lean default, nanoda_bin, con-ron --verified).
+
+alignment:
+  namespaces:
+    - "WrittenOnTheWallII.GraphConjecture95"
+  statements:
+    - source: "Written on the Wall II Conjecture 95 (FormalConjectures/WrittenOnTheWallII/GraphConjecture95.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture95.conjecture95"
+      module: "Solution"

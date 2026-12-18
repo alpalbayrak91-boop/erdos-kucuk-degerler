@@ -1,0 +1,823 @@
+{
+  "task": "KONU-3-LEAN4-META-DENETIM / KOMUTAN-DALGA-20261217-20-fsporkulubu9 / KOL-8",
+  "conjecture": "FormalConjectures/WrittenOnTheWallII/GraphConjecture22.lean",
+  "date": "2026-12-17",
+  "status": "PASS",
+  "tests_run": 12,
+  "python_optimized_flag": 1,
+  "hygiene": {
+    "chr36_count": 0,
+    "ast_assert_count": 0,
+    "verifier_script": "konu3_leankapi/audit_dalga20_wowii_spec_and_22_census_20261217.py",
+    "verifier_script_bytes": 61372,
+    "verifier_script_sha256": "08678e906d9d750a960d5d286f3b5004f9abde01525b1bb3dff5211b2e1eda3f"
+  },
+  "dalga20_four_file_spec_gaming_audit": {
+    "fc_upstream_head": "a7990fd952c136995473b4196aeb42fbe4eed81b",
+    "all_four_faithful": true,
+    "spec_gaming_openings_found": 0,
+    "files": [
+      {
+        "file": "GraphConjecture22.lean",
+        "blob_sha": "21dac435e59557b26b4f8e5a4711f7512d057e97",
+        "commit_sha": "9eb04154600afbb4ba8371cfeab867943c754fcc",
+        "bytes": 2787,
+        "sha256": "e4a961591a5c52afc518407726c4706f4832ce2870aae8f4a93ac81bb6d0a82a",
+        "nontrivial_guard": false,
+        "verdict": "SADIK (KENAR-DURUMU-NOTU: n=1 PB=empty -> 0/0=0 zararsiz)",
+        "spec_gaming_possible": false,
+        "edge_cases": {
+          "n_eq_0_Empty": "BLOCKED by G.Connected (Preconnected and Nonempty alpha); unguarded gives 0 <= 0",
+          "n_eq_1_Unit_K1": "Connected=True; eccent=0, ediam=0, B=univ (|B|=1), PB=empty (PB.card=0), avgB=0/0=0 in Lean Real, averageDistance=0 (if 1 > 1 false), ceil(0)=0 <= 0=ceil(0) holds",
+          "n_eq_2_K2": "Connected forces K_2; B=univ (|B|=2), PB.card=2, avgB=1, averageDistance=1, ceil(2)=2 <= 2=ceil(2) holds",
+          "ediam_eq_top_and_dist_0": "Blocked by G.Connected; for connected finite graphs ediam < top and 0 < G.dist u v iff u != v"
+        },
+        "upstream_witness": {
+          "n": 42,
+          "edges": 75,
+          "diam": 4,
+          "B": [
+            0,
+            1
+          ],
+          "avgB": "84/41",
+          "avgV": "718/287",
+          "ceil_2_avgB": 5,
+          "ceil_2_avgV": 6
+        }
+      },
+      {
+        "file": "GraphConjecture90.lean",
+        "blob_sha": "c1a2af7b04b5c6166e472f80c6ca02c03c9edb1f",
+        "commit_sha": "ebcb445090e32c67a246fec756e5c63f8ea23f40",
+        "bytes": 2311,
+        "sha256": "062f318e12de22219c5a1ada39ee1d492a23863f3f4738b53ecb746ce4847695",
+        "nontrivial_guard": true,
+        "verdict": "SADIK",
+        "spec_gaming_possible": false,
+        "edge_cases": {
+          "n_eq_0_and_1": "BLOCKED by [Nontrivial alpha] (n >= 2); essential because K_1 gives G.b=1, f=1, lamAvg=0, floor(2^0)=1, RHS=1/2, which would falsify 1 <= 1/2",
+          "n_eq_2_K2": "b=2, f=2, lamAvg=1, floor(2^1)=2, RHS=2*2/2=2, 2 <= 2 holds",
+          "lean4_operator_precedence_and_coercion": "Machine-verified in hub_sandbox_lean (job KOL8-EXACT90-RFL, exit_code=0, Iff.rfl & exact90_odd_numerator_is_half): G.b : Real fixes expected type Real on RHS, elaborating to HDiv.hDiv (HMul.hMul (coe f : Real) (coe (Int.floor (2^lamAvg)) : Real)) 2 (true Real division by 2, NOT integer truncation)",
+          "sSup_safety": "Both largestInducedBipartiteSubgraphSize and largestInducedForestSize contain 0 (s = empty) and are bounded above by Fintype.card alpha"
+        },
+        "upstream_witness": {
+          "n": 9,
+          "edges": 16,
+          "b": 6,
+          "f": 5,
+          "lamAvg": "14/9",
+          "floor_2_pow_lamAvg": 2,
+          "RHS": 5
+        }
+      },
+      {
+        "file": "GraphConjecture95.lean",
+        "blob_sha": "f1356847afefa3459a3cc09071d8d3dbcf977540",
+        "commit_sha": "9eb04154600afbb4ba8371cfeab867943c754fcc",
+        "bytes": 2166,
+        "sha256": "d050152c208e9d2d2851af281973c0b118207dd8fb1b732994f2a41957e97e8d",
+        "nontrivial_guard": false,
+        "verdict": "SADIK (KENAR-DURUMU-NOTU: n=1 Real.log 1 = 0 ile 1 <= 1 zararsiz)",
+        "spec_gaming_possible": false,
+        "edge_cases": {
+          "n_eq_0_Empty": "BLOCKED by G.Connected; unguarded G.path=0 hits Real.log 0 = 0 giving 0 <= 0",
+          "n_eq_1_Unit_K1": "Connected=True; indepNum=1, f=1, G.path=1 ([u] isInducedPath), Real.log 1 = 0, ceil(1 - 0) = 1 >= 1 holds",
+          "n_eq_2_K2": "indepNum=1, f=2, G.path=2, ceil(2 - ln 2) = 2 >= 1 holds",
+          "real_subtraction_and_log": "Subtraction occurs in Real (zero Nat underflow); G.path >= 1 for all n >= 1 avoids Real.log 0"
+        },
+        "upstream_witness": {
+          "n": 11,
+          "edges": 17,
+          "alpha": 7,
+          "f": 8,
+          "path": 8,
+          "RHS_ceil": 6
+        }
+      },
+      {
+        "file": "GraphConjecture110.lean",
+        "blob_sha": "423a82b16b861b1107022711909823aa6a8e2c74",
+        "commit_sha": "9eb04154600afbb4ba8371cfeab867943c754fcc",
+        "bytes": 2559,
+        "sha256": "cc4dbdb990d4ad9fb5685422c4b5503274a6e575b7bf6983e5010d7af8148061",
+        "nontrivial_guard": true,
+        "verdict": "SADIK",
+        "spec_gaming_possible": false,
+        "edge_cases": {
+          "n_eq_0_and_1": "BLOCKED by [Nontrivial alpha] (n >= 2); essential because K_1 gives alpha=1, residue=1, lamAvg=0, RHS=-1 (1 <= -1 false)",
+          "n_eq_2_K2": "alpha=1, residue([1,1])=1, lamAvg=1, floor(2*1 - 1) = 1 >= 1 holds",
+          "havel_hakimi_residue_semantics": "Multiset.sort (>=) and mergeSort (>=) preserve descending order so head 0 implies all remaining entries are 0; Havel-Hakimi graphic invariance guarantees d <= rest.length and all decremented entries >= 1 (zero Nat 0 - 1 truncation)"
+        },
+        "upstream_witness": {
+          "n": 10,
+          "edges": 24,
+          "alpha": 4,
+          "residue": 2,
+          "lamAvg": "8/5",
+          "RHS_floor": 3
+        }
+      }
+    ]
+  },
+  "wowii22_connected_census_n1_to_10": {
+    "n1_to_9_total_connected": 273193,
+    "n10_total_connected": 11716571,
+    "n1_to_10_total_connected": 11989764,
+    "c_22_n1_to_10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "w_22_n1_to_10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      11
+    ],
+    "eq_22_n1_to_10": [
+      1,
+      1,
+      1,
+      2,
+      5,
+      28,
+      223,
+      3151,
+      79674,
+      3853895
+    ],
+    "eq_self_centered_A324264_n1_to_10": [
+      1,
+      1,
+      1,
+      2,
+      5,
+      28,
+      223,
+      3151,
+      79673,
+      3853870
+    ],
+    "eq_non_self_centered_n1_to_10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      25
+    ],
+    "lt_22_n1_to_10": [
+      0,
+      0,
+      1,
+      4,
+      16,
+      84,
+      630,
+      7966,
+      181406,
+      7862665
+    ],
+    "n_min_w22_connected": 10,
+    "unique_n9_non_self_centered_tie": {
+      "graph6": "H?qbEou",
+      "n": 9,
+      "edges": 14,
+      "diam": 3,
+      "rad": 2,
+      "b_card": 8,
+      "avgV": "7/4",
+      "avgB": "7/4"
+    },
+    "all_11_n10_w22_witnesses": [
+      {
+        "graph6": "I????B}~o",
+        "edges": 15,
+        "diam": 3,
+        "b_card": 2,
+        "avgV": "76/45",
+        "avgB": "5/3",
+        "diff": "1/45",
+        "ratio": "76/75",
+        "note": "Unique diff & ratio maximizer at n=10; bipartite K_{2,7} + pendant leaf (G_{2,7})"
+      },
+      {
+        "graph6": "I???EA}^o",
+        "edges": 15,
+        "diam": 3,
+        "b_card": 2,
+        "avgV": "76/45",
+        "avgB": "5/3",
+        "diff": "1/45",
+        "ratio": "76/75"
+      },
+      {
+        "graph6": "I???FA^^_",
+        "edges": 15,
+        "diam": 3,
+        "b_card": 2,
+        "avgV": "76/45",
+        "avgB": "5/3",
+        "diff": "1/45",
+        "ratio": "76/75"
+      },
+      {
+        "graph6": "I???FaN^_",
+        "edges": 15,
+        "diam": 3,
+        "b_card": 2,
+        "avgV": "76/45",
+        "avgB": "5/3",
+        "diff": "1/45",
+        "ratio": "76/75"
+      },
+      {
+        "graph6": "I??CEA}^O",
+        "edges": 15,
+        "diam": 3,
+        "b_card": 4,
+        "avgV": "26/15",
+        "avgB": "31/18",
+        "diff": "1/90",
+        "ratio": "156/155"
+      },
+      {
+        "graph6": "I???Fz}~O",
+        "edges": 20,
+        "diam": 3,
+        "b_card": 3,
+        "avgV": "8/5",
+        "avgB": "43/27",
+        "diff": "1/135",
+        "ratio": "216/215"
+      },
+      {
+        "graph6": "I?BDBB[Mo",
+        "edges": 16,
+        "diam": 3,
+        "b_card": 8,
+        "avgV": "79/45",
+        "avgB": "7/4",
+        "diff": "1/180",
+        "ratio": "316/315"
+      },
+      {
+        "graph6": "I?`alRImO",
+        "edges": 18,
+        "diam": 3,
+        "b_card": 9,
+        "avgV": "26/15",
+        "avgB": "140/81",
+        "diff": "2/405",
+        "ratio": "351/350"
+      },
+      {
+        "graph6": "I?BDIqY]O",
+        "edges": 17,
+        "diam": 3,
+        "b_card": 9,
+        "avgV": "79/45",
+        "avgB": "142/81",
+        "diff": "1/405",
+        "ratio": "711/710"
+      },
+      {
+        "graph6": "I?b@bEiv?",
+        "edges": 17,
+        "diam": 3,
+        "b_card": 9,
+        "avgV": "79/45",
+        "avgB": "142/81",
+        "diff": "1/405",
+        "ratio": "711/710"
+      },
+      {
+        "graph6": "I?`eTPseo",
+        "edges": 18,
+        "diam": 3,
+        "b_card": 9,
+        "avgV": "79/45",
+        "avgB": "142/81",
+        "diff": "1/405",
+        "ratio": "711/710"
+      }
+    ],
+    "rows_n1_to_10": [
+      {
+        "n": 1,
+        "total": 1,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 1,
+        "eq_sc": 1,
+        "eq_non_sc": 0,
+        "lt": 0,
+        "best_non_sc_diff": "0/1",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 2,
+        "total": 1,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 1,
+        "eq_sc": 1,
+        "eq_non_sc": 0,
+        "lt": 0,
+        "best_non_sc_diff": "0/1",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 3,
+        "total": 2,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 1,
+        "eq_sc": 1,
+        "eq_non_sc": 0,
+        "lt": 1,
+        "best_non_sc_diff": "-1/6",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 4,
+        "total": 6,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 2,
+        "eq_sc": 2,
+        "eq_non_sc": 0,
+        "lt": 4,
+        "best_non_sc_diff": "-1/9",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 5,
+        "total": 21,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 5,
+        "eq_sc": 5,
+        "eq_non_sc": 0,
+        "lt": 16,
+        "best_non_sc_diff": "-1/20",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 6,
+        "total": 112,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 28,
+        "eq_sc": 28,
+        "eq_non_sc": 0,
+        "lt": 84,
+        "best_non_sc_diff": "-1/25",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 7,
+        "total": 853,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 223,
+        "eq_sc": 223,
+        "eq_non_sc": 0,
+        "lt": 630,
+        "best_non_sc_diff": "-1/42",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 8,
+        "total": 11117,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 3151,
+        "eq_sc": 3151,
+        "eq_non_sc": 0,
+        "lt": 7966,
+        "best_non_sc_diff": "-1/49",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 9,
+        "total": 261080,
+        "c_22": 0,
+        "w_22": 0,
+        "eq": 79674,
+        "eq_sc": 79673,
+        "eq_non_sc": 1,
+        "lt": 181406,
+        "best_non_sc_diff": "0/1",
+        "best_ratio": "1/1"
+      },
+      {
+        "n": 10,
+        "total": 11716571,
+        "c_22": 0,
+        "w_22": 11,
+        "eq": 3853895,
+        "eq_sc": 3853870,
+        "eq_non_sc": 25,
+        "lt": 7862665,
+        "best_non_sc_diff": "1/45",
+        "best_ratio": "76/75"
+      }
+    ]
+  },
+  "wowii22_tree_census_n1_to_21": {
+    "n1_to_16_total_trees": 32508,
+    "n1_to_21_total_trees": 3490728,
+    "surprise_theorem_verdict": "FALSE FOR GENERAL TREES (holds for all 32,508 trees on 1 <= n <= 16, then breaks at n_min_tree(w_22) = 17 on unique broom tree Broom(7, 10), and even WOWII ceiling Conjecture 22 breaks on trees at n_min_tree(c_22) = 19!)",
+    "A000055_trees_n1_to_21": [
+      1,
+      1,
+      1,
+      2,
+      3,
+      6,
+      11,
+      23,
+      47,
+      106,
+      235,
+      551,
+      1301,
+      3159,
+      7741,
+      19320,
+      48629,
+      123867,
+      317955,
+      823065,
+      2144505
+    ],
+    "w_22_tree_n1_to_16": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "w_22_tree_n1_to_21": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      6,
+      30,
+      74,
+      174
+    ],
+    "c_22_tree_n1_to_21": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      13
+    ],
+    "n_min_w22_tree": 17,
+    "unique_n17_w22_tree": {
+      "parent_array_1based": "0 1 2 3 4 4 4 4 4 4 4 4 4 4 1 15 16",
+      "structure": "Broom(7, 10): path of 7 vertices with 10 leaves attached to one endpoint",
+      "n": 17,
+      "edges": 16,
+      "diam": 7,
+      "b_card": 11,
+      "avgV": "213/68",
+      "avgB": "551/176",
+      "diff": "5/2992",
+      "ratio": "9372/9367",
+      "ceil_2_avgV": 7,
+      "ceil_2_avgB": 7
+    },
+    "n_min_c22_tree": 19,
+    "unique_n19_c22_tree": {
+      "parent_array_1based": "0 1 2 3 3 3 3 3 3 3 3 3 3 3 1 15 16 15 15",
+      "structure": "6-spine broom with 11 peripheral leaves at one end, 1 peripheral leaf at the far end, and 2 non-peripheral leaves at distance 2 from the far end",
+      "n": 19,
+      "edges": 18,
+      "diam": 6,
+      "b_card": 12,
+      "avgV": "518/171",
+      "avgB": "3",
+      "two_avgV": "1036/171",
+      "two_avgB": "6",
+      "ceil_2_avgV": 7,
+      "ceil_2_avgB": 6
+    }
+  },
+  "c22_minimum_order_and_stratified_theorems": {
+    "n_min_c22_lower_bound": 11,
+    "n_min_c22_lower_bound_proof": "Exhaustive nauty-geng -cq census across all 11,989,764 connected simple graphs on 1 <= n <= 10 (plus exhaustive 0-hit geodesic enumeration across all 17,461,958 candidates with diam in {5..10} at n = 11)",
+    "n_min_c22_upper_bound": 12,
+    "improvement_over_upstream_42": "Reduced from n = 42 (upstream docstring) to n = 12 (30 fewer vertices, 3.5x reduction), achieved simultaneously for diam = 3 and diam = 4",
+    "diam_le_2_impossibility": "UNIVERSALLY IMPOSSIBLE (avgB(G) >= avgV(G) for all connected G with diam(G) <= 2, equality iff rad(G) = diam(G)): for diam = 2, S(u) = 2*(n - 1) - deg(u) gives S(u) = n - 1 for u in V \\ B (deg = n - 1) and S(b) >= n for b in B (deg <= n - 2)",
+    "single_periphery_B1_impossibility": "UNIVERSALLY IMPOSSIBLE for all n >= 2 (Z3 UNSAT): metric symmetry dist(b, b') = dist(b', b) = D >= 1 forces b' in B, so |B(G)| >= 2 for all connected G on n >= 2",
+    "double_periphery_B2_diam3_c22_impossibility": "UNIVERSALLY IMPOSSIBLE for c_22 across ALL n >= 4 (Z3 UNSAT): when diam(G) = 3 and |B| = 2, {b_0, b_1} is the unique distance-3 pair in G, forcing 2*avgB = (3*n + a_2)/(n - 1) > 3 and 2*avgV = (4*n*(n - 1) + 4 - 4*|E|)/(n*(n - 1)) <= 4 - 4*(n - 2)/(n*(n - 1)) < 4, trapping ceil(2*avgV) = 4 = ceil(2*avgB) for all n >= 4 (whereas raw w_22 holds for k >= 7 in G_{2,k}, starting at n = 10)",
+    "double_periphery_B2_higher_diam_upper_bounds": {
+      "diam_4_B2_upper": 42,
+      "diam_4_B2_witness": "Spindle_4(k=1, m=5, M=30) == upstream 42-vertex witness (2*avgV = 1436/287 -> 6 > 5 <- 168/41 = 2*avgB)",
+      "diam_5_B2_upper": 31,
+      "diam_5_B2_witness": "Spindle_5(k=1, m=4, M=17) on n = 31 (2*avgV = 2792/465 -> 7 > 6 <- 31/6 = 2*avgB)",
+      "diam_6_B2_upper": 31,
+      "diam_6_B2_witness": "Spindle_6(k=1, s=3, m=4, M=13) on n = 31 (2*avgV = 6524/930 -> 8 > 7 <- 31/5 = 2*avgB)",
+      "diam_7_B2_upper": 30,
+      "diam_7_B2_witness": "Spindle_7(k=1, s=3, m=4, M=8) on n = 30 (2*avgV = 1166/145 -> 9 > 8 <- 210/29 = 2*avgB)"
+    },
+    "explicit_n12_diam3_witness": {
+      "n": 12,
+      "edges": 40,
+      "diam": 3,
+      "b_card": 9,
+      "construction": "Clique K_9 on {0..8} plus handle 1-11-9-3 and pendant leaf 9-10",
+      "avgV": "50/33",
+      "avgB": "148/99",
+      "two_avgV": "100/33",
+      "two_avgB": "296/99",
+      "ceil_2_avgV": 4,
+      "ceil_2_avgB": 3
+    },
+    "explicit_n12_diam4_witness": {
+      "n": 12,
+      "edges": 29,
+      "diam": 4,
+      "b_card": 8,
+      "edge_list": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "avgV": "133/66",
+      "avgB": "2",
+      "two_avgV": "133/33",
+      "two_avgB": "4",
+      "ceil_2_avgV": 5,
+      "ceil_2_avgB": 4
+    }
+  },
+  "asymptotic_supremum_theory": {
+    "universal_finite_n_ratio_bound": "For every connected simple graph G on n >= 2 vertices: avgV(G) / avgB(G) <= 2*(n - 1)/n < 2 (proved via triangle inequality dist(u, v) <= dist(b_*, u) + dist(b_*, v) summed over u != v at b_* = argmin_{b in B} S(b))",
+    "fixed_diameter_ratio_supremum": {
+      "D_in_1_2": "1",
+      "D_ge_3": "2 (constant 2 for EVERY fixed diameter D >= 3, including D = 3, and as D -> oo)",
+      "attaining_family": "Bipartite H_D(k, M) (B_0 = I_k complete to W = I_M, plus p_1 complete to W and tail p_1-...-p_{D-1}; n = k + M + D - 1, |B| = k + 1): as M -> oo then k -> oo, avgB -> 1 and avgV -> 2"
+    },
+    "fixed_diameter_additive_supremum": {
+      "D_in_1_2": "0",
+      "D_odd_ge_3": "(D - 1) / 2  (D = 3 -> 1, D = 5 -> 2, D = 7 -> 3, D = 9 -> 4)",
+      "D_even_ge_4": "(2*D - 3) / 4  (D = 4 -> 5/4, D = 6 -> 9/4, D = 8 -> 13/4, D = 10 -> 17/4)",
+      "limit_as_D_to_infinity": "+infinity (grows linearly as D / 2 + O(1))",
+      "upper_bound_proof": "Layer decomposition U_i = {v in V \\ B : dist(b_*, v) = i} (1 <= i <= D - 1) with beta = |B|/n: for beta >= 1/2 bounded by beta*(1 - beta)*(D - 2) <= (D - 2)/4 < Delta*(D); for 0 < beta <= 1/2 affine convex combination reduces to simplex QP max_q (q^T M q - c^T q) where M_{i,j} = min(i+j, D-1), certified by pointwise nonnegativity K_{i,j} = |(i+j)/2 - r| >= 0 (odd D = 2r+1) and exact copositive SOS (1/4)*sum_{t=1}^r (q_t - q_{2r+1-t})^2 + ... >= 0 (even D = 2r+2)",
+      "attaining_family": "Spindle_D(k, m, M) (left pole I_k, right pole z, m parallel length-D arms with layer-(D-1) clique K_m, blowing up layer r for odd D and layers {r, r+1} equally for even D)"
+    }
+  },
+  "oeis_queries_392167_mirror": {
+    "w_22_connected_1_to_10": {
+      "query": "0,0,0,0,0,0,0,0,0,11",
+      "total_matches": 10,
+      "graph_theory_matches": 0,
+      "note": "Only generic 0^9,11 prefixes in unrelated number-theory/triangle sequences (e.g. A113043 prime-subset splitting -> 0,0,0,0,0,255; A048015; A055963); novel graph invariant sequence"
+    },
+    "w_22_tree_17_to_21": {
+      "query": "1,6,30,74,174",
+      "total_matches": 0,
+      "subquery_1_6_30_74_matches": 0,
+      "note": "0 matches in 392,167 OEIS sequences; novel tree Periphery-Wiener Paradox sequence"
+    },
+    "eq_22_connected_1_to_10": {
+      "query": "1,1,1,2,5,28,223,3151,79674,3853895",
+      "total_matches": 0,
+      "note": "0 matches in 392,167 OEIS sequences (differs from A324264 starting at n = 9 by eq_non_sc = [0,...,0,1,25])"
+    },
+    "eq_self_centered_1_to_10": {
+      "query": "1,1,1,2,5,28,223,3151,79673,3853870",
+      "total_matches": 1,
+      "matched_id": "A324264",
+      "note": "Exact 10-term match with A324264 (connected graphs with diameter equal to radius), cross-validating the n = 1..10 BFS eccentricity engine"
+    },
+    "lt_22_connected_1_to_10": {
+      "query": "0,0,1,4,16,84,630,7966,181406,7862665",
+      "total_matches": 0,
+      "note": "0 matches in 392,167 OEIS sequences"
+    }
+  },
+  "four_engine_verification": {
+    "hub_sandbox_lean_coercion_check": {
+      "job_id": "KOL8-EXACT90-RFL",
+      "exit_code": 0,
+      "verified": "exact90_is_real_division (Iff.rfl) and exact90_odd_numerator_is_half"
+    },
+    "python3_minus_O": {
+      "available": true,
+      "exit_code": 0,
+      "optimize_flag": 1,
+      "tests_run": 12,
+      "script_sha256": "08678e906d9d750a960d5d286f3b5004f9abde01525b1bb3dff5211b2e1eda3f"
+    },
+    "z3": {
+      "available": true,
+      "version": "5.4.1",
+      "output": {
+        "b1_unsat": "unsat",
+        "b2_diam3_c22_unsat": "unsat",
+        "diam2_unsat": "unsat",
+        "triangle_ratio_lt2_unsat": "unsat",
+        "version": "5.4.1"
+      },
+      "output_sha256": "c83c58fd7b472abc1703cf8138b1268e25c178c5594233b16f723b5d80100644"
+    },
+    "sympy": {
+      "available": true,
+      "version": "1.14.0",
+      "output": {
+        "H_D_ratio_limit": "2",
+        "even_D_sos_residuals_r1_to_4": 0,
+        "version": "1.14.0"
+      },
+      "output_sha256": "5c52551a1a3ccfeba23129835dd933e0f70e4c379e55115d1b93b941a94dc389"
+    },
+    "pari_gp": {
+      "available": true,
+      "output": "PARI_GP_KOL8_OK 1",
+      "output_sha256": "e693486314fe6cc57672b59005bda288417a27c73adc23454d02a8159fe28e40"
+    },
+    "hub_sandbox_python": {
+      "job_id": "KOL8-WOWII22-SANDBOX-FAST",
+      "exit_code": 0,
+      "tests_run": 3,
+      "output_sha256": "4727ddbfc96e6cd2d28814beea0f37425bc2052fd4b6760b895651baf666c317"
+    }
+  }
+}

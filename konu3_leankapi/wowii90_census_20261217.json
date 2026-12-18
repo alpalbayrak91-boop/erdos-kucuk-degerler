@@ -1,0 +1,872 @@
+{
+  "conjecture": "FormalConjectures/WrittenOnTheWallII/GraphConjecture90.lean",
+  "date": "2026-12-17",
+  "package": "KOMUTAN-DALGA-20261217-20-fsporkulubu9",
+  "branch": "KOL-2",
+  "status": "PASS",
+  "tests_run": 10,
+  "python_optimized_flag": 1,
+  "verdict": "FALSE (closed by counterexample; exact minimum connected counterexample order n_min = 9 with unique isomorphism class HCdbCr\\, vertex-identical to upstream docstring witness; also unique at n = 10 via ICdbCqXvW == G_{2,6})",
+  "exact_lean_semantics": {
+    "domain": "Connected simple graphs G on Fintype alpha with Nontrivial alpha (n >= 2)",
+    "b_type": "Real (coercion of largestInducedBipartiteSubgraphSize : Nat)",
+    "f_type": "Nat (coerced to Real in G.largestInducedForestSize * floor(2 ^ lamAvg) / 2)",
+    "division_by_2": "Real division (/ 2 in R); inequality is 2 * b(G) <= f(G) * floor(2 ^ lam_avg(G)); equality is 2 * b(G) == f(G) * floor(2 ^ lam_avg(G))",
+    "zero_float_floor_test": "floor(2 ^ (S / n)) == k iff k^n <= 2^S < (k + 1)^n in exact arbitrary-precision integer arithmetic"
+  },
+  "minimum_orders": {
+    "n_min_connected": 9,
+    "c_90_at_n9": 1,
+    "unique_n9_witness_graph6": "HCdbCr\\",
+    "unique_n9_geng_index_1based": 239315,
+    "unique_n9_profile": {
+      "n": 9,
+      "edges": 16,
+      "b": 6,
+      "f": 5,
+      "sum_lam": 14,
+      "lam_avg": "14/9",
+      "pow2_vs_pow3_sandwich": "2^9 = 512 <= 2^14 = 16384 < 19683 = 3^9",
+      "floor_pow2": 2,
+      "rhs": 5,
+      "slack_2x": -2,
+      "additive_violation": 1,
+      "ratio_b_over_rhs": "6/5",
+      "automorphism_group_order": 48,
+      "bipartite": false,
+      "triangle_free": false,
+      "degree_sequence": [
+        2,
+        2,
+        3,
+        3,
+        4,
+        4,
+        4,
+        4,
+        6
+      ],
+      "lam_sequence": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "upstream_docstring_identity_map": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "edges_list": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    "c_90_at_n10": 1,
+    "unique_n10_witness_graph6": "ICdbCqXvW",
+    "unique_n10_profile": {
+      "n": 10,
+      "edges": 21,
+      "b": 6,
+      "f": 5,
+      "sum_lam": 15,
+      "lam_avg": "15/10 = 3/2",
+      "pow2_vs_pow3_sandwich": "2^10 = 1024 <= 2^15 = 32768 < 59049 = 3^10",
+      "floor_pow2": 2,
+      "rhs": 5,
+      "automorphism_group_order": 240,
+      "family_identification": "G_{2, 6} (C_4 + K_6 joined at one edge to one vertex)"
+    },
+    "n_min_triangle_free_connected": null,
+    "n_min_bipartite_connected": null,
+    "n_min_disconnected_unrestricted": 2,
+    "n_min_disconnected_delta_ge_1": 7,
+    "disconnected_delta_ge_1_n7_witness": "C_4 + K_3 (n=7, edges=7, delta=2, b=6, f=5, sum_lam=11, 2^11=2048 < 2187=3^7, floor_pow2=2, RHS=5)"
+  },
+  "sequences": {
+    "A001349_connected_n2_to_n9": [
+      1,
+      2,
+      6,
+      21,
+      112,
+      853,
+      11117,
+      261080
+    ],
+    "A001349_connected_n10": 11716571,
+    "total_connected_n2_to_n9": 273192,
+    "c_90_n2_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "c_90_n2_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "eq_90_n2_to_n9": [
+      1,
+      2,
+      5,
+      7,
+      26,
+      117,
+      238,
+      1360
+    ],
+    "eq_90_n2_to_n10": [
+      1,
+      2,
+      5,
+      7,
+      26,
+      117,
+      238,
+      1360,
+      2616
+    ],
+    "floor_pow2_eq_2_n2_to_n9": [
+      1,
+      2,
+      5,
+      7,
+      26,
+      117,
+      238,
+      1361
+    ],
+    "floor_pow2_eq_2_n10": 2617,
+    "floor_pow2_eq_3_n2_to_n9": [
+      0,
+      0,
+      0,
+      9,
+      42,
+      259,
+      2377,
+      20578
+    ],
+    "floor_pow2_eq_3_n10": 210068,
+    "b_gt_f_connected_n2_to_n9": [
+      0,
+      0,
+      1,
+      4,
+      30,
+      263,
+      4063,
+      111883
+    ],
+    "min_slack_2x_n2_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      -2
+    ]
+  },
+  "extremal_theory_U202": {
+    "T1_universal_bipartite_forest_sandwich": "For every simple graph G with at least one edge (hence every connected G with n >= 2): f(G) <= b(G) <= 2 * f(G) - 2 (tight on K_{s,s} where b = 2s, f = s + 1).",
+    "T2_universal_sharp_ratio_ceiling_and_lam_avg_2_cutoff": "For every connected simple graph G on n >= 2 vertices: deg(v) >= 1 implies lam(v) >= 1, lam_avg(G) >= 1, floor(2 ^ lam_avg(G)) >= 2, and RHS(G) >= f(G); combined with b(G) <= 2*f(G) - 2 this proves b(G) <= 2*RHS(G) - 2 and universal strict ceiling b(G) / RHS(G) <= 2 - 2/f(G) < 2. Moreover, whenever lam_avg(G) >= 2 (floor(2 ^ lam_avg(G)) >= 4), RHS(G) >= 2*f(G) >= b(G) + 2 > b(G) (zero counterexamples and zero equalities).",
+    "T3_triangle_free_and_bipartite_truth": "For every connected triangle-free simple graph G on n >= 2 vertices (including all connected bipartite graphs), lam(v) = deg(v) so lam_avg(G) = 2*edges(G)/n; trees satisfy b = f = n <= RHS (with equality iff n in {2, 3, 4}), and non-trees have edges(G) >= n so lam_avg >= 2 and RHS >= 2*f >= b + 2 > b.",
+    "T4_linear_unbounded_additive_family_Gm": {
+      "construction": "m disjoint C_4 blocks Q_1..Q_m + clique K_{5m}, with m distinct clique vertices x_i joined to one edge (a_i, b_i) of Q_i (G_1 == HCdbCr\\ at n=9)",
+      "formula_n": "9 * m",
+      "formula_edges": "6 * m + 5 * m * (5 * m - 1) / 2",
+      "formula_b": "4 * m + 2",
+      "formula_f": "3 * m + 2",
+      "formula_sum_lam": "14 * m",
+      "formula_lam_avg": "14 / 9 (constant < log_2(3) since 2^14 = 16384 < 19683 = 3^9)",
+      "formula_floor_pow2": 2,
+      "formula_rhs": "3 * m + 2",
+      "additive_violation": "m = n / 9 (diverges linearly to +infinity)",
+      "asymptotic_ratio_limit": "4/3",
+      "sample_rows_m1_to_m7": [
+        {
+          "m": 1,
+          "n": 9,
+          "edges": 16,
+          "b": 6,
+          "f": 5,
+          "sum_lam": 14,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 5,
+          "additive_violation": 1,
+          "ratio_str": "6/5",
+          "ratio_float": 1.2
+        },
+        {
+          "m": 2,
+          "n": 18,
+          "edges": 57,
+          "b": 10,
+          "f": 8,
+          "sum_lam": 28,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 8,
+          "additive_violation": 2,
+          "ratio_str": "10/8",
+          "ratio_float": 1.25
+        },
+        {
+          "m": 3,
+          "n": 27,
+          "edges": 123,
+          "b": 14,
+          "f": 11,
+          "sum_lam": 42,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 11,
+          "additive_violation": 3,
+          "ratio_str": "14/11",
+          "ratio_float": 1.272727
+        },
+        {
+          "m": 4,
+          "n": 36,
+          "edges": 214,
+          "b": 18,
+          "f": 14,
+          "sum_lam": 56,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 14,
+          "additive_violation": 4,
+          "ratio_str": "18/14",
+          "ratio_float": 1.285714
+        },
+        {
+          "m": 5,
+          "n": 45,
+          "edges": 330,
+          "b": 22,
+          "f": 17,
+          "sum_lam": 70,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 17,
+          "additive_violation": 5,
+          "ratio_str": "22/17",
+          "ratio_float": 1.294118
+        },
+        {
+          "m": 6,
+          "n": 54,
+          "edges": 471,
+          "b": 26,
+          "f": 20,
+          "sum_lam": 84,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 20,
+          "additive_violation": 6,
+          "ratio_str": "26/20",
+          "ratio_float": 1.3
+        },
+        {
+          "m": 7,
+          "n": 63,
+          "edges": 637,
+          "b": 30,
+          "f": 23,
+          "sum_lam": 98,
+          "lam_avg": "14/9",
+          "floor_pow2": 2,
+          "rhs": 23,
+          "additive_violation": 7,
+          "ratio_str": "30/23",
+          "ratio_float": 1.304348
+        }
+      ]
+    },
+    "T5_exact_supremum_ratio_2_family_Gsr": {
+      "exact_supremum_b_over_rhs": "2 (unattained on finite connected graphs since b(G)/RHS(G) <= 2 - 2/f(G) < 2)",
+      "construction": "Induced K_{s, s} (2s vertices) + disjoint clique K_r (r vertices) with a single vertex x in K_r joined to one edge (u_0, v_0) of K_{s, s} (G_{2,5} == HCdbCr\\ at n=9; G_{2,6} == ICdbCqXvW at n=10)",
+      "formula_n": "2 * s + r",
+      "formula_edges": "s^2 + r * (r - 1) / 2 + 2",
+      "formula_b": "2 * s + 2",
+      "formula_f": "s + 3",
+      "formula_sum_lam": "2 * s^2 + r + 1",
+      "threshold_r0": "min r >= 3 with 2^(2*s^2 + r + 1) < 3^(2*s + r); r_0(2..9) = [5, 17, 35, 61, 93, 132, 178, 231]",
+      "formula_rhs_at_r0": "s + 3",
+      "additive_violation_at_r0": "s - 1 (diverges to +infinity)",
+      "ratio_b_over_rhs_at_r0": "(2 * s + 2) / (s + 3) = 2 - 4 / (s + 3) -> 2 as s -> +infinity",
+      "sample_rows_s2_to_s9": [
+        {
+          "s": 2,
+          "r_min": 5,
+          "n": 9,
+          "edges": 16,
+          "b": 6,
+          "f": 5,
+          "sum_lam": 14,
+          "floor_pow2": 2,
+          "rhs": 5,
+          "additive_violation": 1,
+          "ratio_str": "6/5",
+          "ratio_float": 1.2
+        },
+        {
+          "s": 3,
+          "r_min": 17,
+          "n": 23,
+          "edges": 147,
+          "b": 8,
+          "f": 6,
+          "sum_lam": 36,
+          "floor_pow2": 2,
+          "rhs": 6,
+          "additive_violation": 2,
+          "ratio_str": "8/6",
+          "ratio_float": 1.333333
+        },
+        {
+          "s": 4,
+          "r_min": 35,
+          "n": 43,
+          "edges": 613,
+          "b": 10,
+          "f": 7,
+          "sum_lam": 68,
+          "floor_pow2": 2,
+          "rhs": 7,
+          "additive_violation": 3,
+          "ratio_str": "10/7",
+          "ratio_float": 1.428571
+        },
+        {
+          "s": 5,
+          "r_min": 61,
+          "n": 71,
+          "edges": 1857,
+          "b": 12,
+          "f": 8,
+          "sum_lam": 112,
+          "floor_pow2": 2,
+          "rhs": 8,
+          "additive_violation": 4,
+          "ratio_str": "12/8",
+          "ratio_float": 1.5
+        },
+        {
+          "s": 6,
+          "r_min": 93,
+          "n": 105,
+          "edges": 4316,
+          "b": 14,
+          "f": 9,
+          "sum_lam": 166,
+          "floor_pow2": 2,
+          "rhs": 9,
+          "additive_violation": 5,
+          "ratio_str": "14/9",
+          "ratio_float": 1.555556
+        },
+        {
+          "s": 7,
+          "r_min": 132,
+          "n": 146,
+          "edges": 8697,
+          "b": 16,
+          "f": 10,
+          "sum_lam": 231,
+          "floor_pow2": 2,
+          "rhs": 10,
+          "additive_violation": 6,
+          "ratio_str": "16/10",
+          "ratio_float": 1.6
+        },
+        {
+          "s": 8,
+          "r_min": 178,
+          "n": 194,
+          "edges": 15819,
+          "b": 18,
+          "f": 11,
+          "sum_lam": 307,
+          "floor_pow2": 2,
+          "rhs": 11,
+          "additive_violation": 7,
+          "ratio_str": "18/11",
+          "ratio_float": 1.636364
+        },
+        {
+          "s": 9,
+          "r_min": 230,
+          "n": 248,
+          "edges": 26418,
+          "b": 20,
+          "f": 12,
+          "sum_lam": 393,
+          "floor_pow2": 2,
+          "rhs": 12,
+          "additive_violation": 8,
+          "ratio_str": "20/12",
+          "ratio_float": 1.666667
+        }
+      ]
+    }
+  },
+  "oeis_novelty": {
+    "mirror": "OEIS 2026-01 (392,167 sequences via hub_oeis_ara)",
+    "live_oeis_json_status": "HTTP 403 Cloudflare challenge on live oeis.org endpoint; verified offline against full 392,167-sequence local OEIS mirror",
+    "queries": [
+      {
+        "name": "eq_90(2..9)",
+        "terms": [
+          1,
+          2,
+          5,
+          7,
+          26,
+          117,
+          238,
+          1360
+        ],
+        "matches": 0,
+        "novel_candidate": true,
+        "description": "Number of connected simple graphs G on n >= 2 vertices achieving equality 2*b(G) = f(G)*floor(2^lam_avg(G)) in WOWII Conjecture 90 (extends at n=10 to 2616, also 0 matches)."
+      },
+      {
+        "name": "eq_90(2..10)",
+        "terms": [
+          1,
+          2,
+          5,
+          7,
+          26,
+          117,
+          238,
+          1360,
+          2616
+        ],
+        "matches": 0,
+        "novel_candidate": true,
+        "description": "9-term extension n=2..10 of WOWII Conjecture 90 equality counts; 0 matches in 392,167 OEIS sequences."
+      },
+      {
+        "name": "floor2_90(2..9)",
+        "terms": [
+          1,
+          2,
+          5,
+          7,
+          26,
+          117,
+          238,
+          1361
+        ],
+        "matches": 0,
+        "novel_candidate": true,
+        "description": "Number of connected simple graphs G on n >= 2 vertices with lam_avg(G) < log_2(3), equivalently floor(2^lam_avg(G)) = 2 (extends at n=10 to 2617, also 0 matches)."
+      },
+      {
+        "name": "floor3_90(2..10)",
+        "terms": [
+          0,
+          0,
+          0,
+          9,
+          42,
+          259,
+          2377,
+          20578,
+          210068
+        ],
+        "matches": 0,
+        "novel_candidate": true,
+        "description": "Number of connected simple graphs G on n = 2..10 vertices with log_2(3) <= lam_avg(G) < 2, equivalently floor(2^lam_avg(G)) = 3; 0 matches in 392,167 OEIS sequences."
+      },
+      {
+        "name": "b_gt_f_connected(2..9)",
+        "terms": [
+          0,
+          0,
+          1,
+          4,
+          30,
+          263,
+          4063,
+          111883
+        ],
+        "matches": 0,
+        "novel_candidate": true,
+        "description": "Number of connected simple graphs G on n = 2..9 vertices whose maximum induced bipartite subgraph strictly exceeds their maximum induced forest (b(G) > f(G)); 0 matches in 392,167 OEIS sequences."
+      },
+      {
+        "name": "c_90(2..9) and c_90(2..10)",
+        "terms": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "matches": 10,
+        "novel_candidate": false,
+        "description": "Short 0^7,1 and 0^7,1,1 prefixes collide with generic binary m-sequences and polyhedra sequences (A000249, A006926, A007035); none count WOWII-90 counterexamples."
+      }
+    ]
+  },
+  "four_engine_verification": {
+    "python3_minus_O": {
+      "available": true,
+      "exit_code": 0,
+      "optimize_flag": 1,
+      "code_sha256": "ddabb7cd498868acee1eac5f59b4ea0d3783d9eff9913308d9e931ba83eb2ea9"
+    },
+    "z3": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "5b4ff3135284301d34b16b53a9e1ff33424a75d4341c08b498489fe91123969c",
+      "output_sha256": "aa44d17cd8bad60550568c25a81451e5ed7fa7bd55ade91ba97fd90879162ad7",
+      "output": {
+        "ceil_ge_2": "unsat",
+        "g9_b6": "sat",
+        "g9_b7": "unsat",
+        "g9_f5": "sat",
+        "g9_f6": "unsat",
+        "k_ge_4_eq_or_viol": "unsat",
+        "v": "5.4.1"
+      }
+    },
+    "sympy": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "a53a8091a5cb1e84cbcaa033ca4e9b2fdfde3d648ebed9b46abbb3bc07c5c3f0",
+      "output_sha256": "63fa93f413c89b5af8ced8bf69100fff757cbacce9009e336db4ef0dcf6ad5a0",
+      "output": {
+        "Gm_gap": "m",
+        "Gm_gap_lim": "oo",
+        "Gm_lam_avg": "14/9",
+        "Gm_ratio_lim": "4/3",
+        "Gs_deficit_from_2": "4/(s + 3)",
+        "Gs_gap": "s - 1",
+        "Gs_gap_lim": "oo",
+        "Gs_ratio_lim": "2",
+        "star_identity_residual": "0",
+        "v": "1.14.0"
+      }
+    },
+    "pari_gp": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "6692e6da6879c7ae0a46a67a1ae62565b678f9870fcc6bbc228cda86fac1f33e",
+      "output_sha256": "8e228e768a1697b088ad88396d9ef975f3bb3db41381ef7475dd35417d4db31e",
+      "output": "PARI_GP_WOWII90_OK r0(2..7)=[5, 17, 35, 61, 93, 132] G1=(9,16,6,5,14,5) sup_ratio=2"
+    }
+  },
+  "nauty_geng_census": {
+    "geng_binary": "/usr/bin/nauty-geng",
+    "elapsed_seconds": 28.2082,
+    "n2_to_n9_total_connected_graphs": 273192,
+    "n2_to_n8_total_connected_graphs": 12112,
+    "c_90_n2_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "eq_90_n2_to_n9": [
+      1,
+      2,
+      5,
+      7,
+      26,
+      117,
+      238,
+      1360
+    ],
+    "floor2_n2_to_n9": [
+      1,
+      2,
+      5,
+      7,
+      26,
+      117,
+      238,
+      1361
+    ],
+    "floor3_n2_to_n9": [
+      0,
+      0,
+      0,
+      9,
+      42,
+      259,
+      2377,
+      20578
+    ],
+    "n_min": 9,
+    "n_min_witness_count": 1,
+    "n_min_witnesses": [
+      {
+        "geng_index_1based": 239315,
+        "graph6": "HCdbCr\\",
+        "edges": 16,
+        "b": 6,
+        "f": 5,
+        "sum_lam": 14,
+        "lam_avg_str": "14/9",
+        "floor_pow2": 2,
+        "rhs": 5,
+        "two_b": 12,
+        "f_times_floor_pow2": 10,
+        "slack_2x": -2,
+        "ratio_b_over_rhs": "6/5",
+        "bipartite": false,
+        "degree_sequence": [
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          6
+        ],
+        "lam_sequence": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "rows_n2_to_n9": [
+      {
+        "n": 2,
+        "connected_total_A001349": 1,
+        "floor_pow2_eq_2": 1,
+        "floor_pow2_eq_3": 0,
+        "b_gt_f_count": 0,
+        "c_90": 0,
+        "eq_90": 1,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 3,
+        "connected_total_A001349": 2,
+        "floor_pow2_eq_2": 2,
+        "floor_pow2_eq_3": 0,
+        "b_gt_f_count": 0,
+        "c_90": 0,
+        "eq_90": 2,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 4,
+        "connected_total_A001349": 6,
+        "floor_pow2_eq_2": 5,
+        "floor_pow2_eq_3": 0,
+        "b_gt_f_count": 1,
+        "c_90": 0,
+        "eq_90": 5,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 5,
+        "connected_total_A001349": 21,
+        "floor_pow2_eq_2": 7,
+        "floor_pow2_eq_3": 9,
+        "b_gt_f_count": 4,
+        "c_90": 0,
+        "eq_90": 7,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 6,
+        "connected_total_A001349": 112,
+        "floor_pow2_eq_2": 26,
+        "floor_pow2_eq_3": 42,
+        "b_gt_f_count": 30,
+        "c_90": 0,
+        "eq_90": 26,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 7,
+        "connected_total_A001349": 853,
+        "floor_pow2_eq_2": 117,
+        "floor_pow2_eq_3": 259,
+        "b_gt_f_count": 263,
+        "c_90": 0,
+        "eq_90": 117,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 8,
+        "connected_total_A001349": 11117,
+        "floor_pow2_eq_2": 238,
+        "floor_pow2_eq_3": 2377,
+        "b_gt_f_count": 4063,
+        "c_90": 0,
+        "eq_90": 238,
+        "min_slack_2x": 0,
+        "counterexamples": []
+      },
+      {
+        "n": 9,
+        "connected_total_A001349": 261080,
+        "floor_pow2_eq_2": 1361,
+        "floor_pow2_eq_3": 20578,
+        "b_gt_f_count": 111883,
+        "c_90": 1,
+        "eq_90": 1360,
+        "min_slack_2x": -2,
+        "counterexamples": [
+          {
+            "geng_index_1based": 239315,
+            "graph6": "HCdbCr\\",
+            "edges": 16,
+            "b": 6,
+            "f": 5,
+            "sum_lam": 14,
+            "lam_avg_str": "14/9",
+            "floor_pow2": 2,
+            "rhs": 5,
+            "two_b": 12,
+            "f_times_floor_pow2": 10,
+            "slack_2x": -2,
+            "ratio_b_over_rhs": "6/5",
+            "bipartite": false,
+            "degree_sequence": [
+              2,
+              2,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              6
+            ],
+            "lam_sequence": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1590 @@
+{
+  "conjecture": "FormalConjectures/WrittenOnTheWallII/GraphConjecture95.lean",
+  "date": "2026-12-17",
+  "status": "PASS",
+  "tests_run": 10,
+  "python_optimized_flag": 1,
+  "verdict": "FALSE (closed by counterexample; exact minimum counterexample order n_min = 11 across all connected and disconnected simple graphs, with exactly c_95(11) = 42 non-isomorphic counterexamples spanning 16 <= m <= 19 edges, m_min(11) = 16 with 5 edge-minimal witnesses beating the 17-edge upstream docstring witness J?@?GHbMsu?, and unbounded Theta(ln n) bipartite violation M_95(n) = floor(ln(floor((2n+3)/3))) - 1)",
+  "minimum_orders": {
+    "n_min_connected": 11,
+    "n_min_any_simple_graph": 11,
+    "n_min_disconnected": 12,
+    "c_95_at_n11": 42,
+    "c_95_bipartite_at_n11": 16,
+    "c_95_nonbipartite_at_n11": 26,
+    "forced_n11_invariant_triple": {
+      "alpha": 7,
+      "f": 8,
+      "path": 8,
+      "rhs": 6,
+      "violation": 1
+    },
+    "m_min_n11": 16,
+    "m_max_n11": 19,
+    "n11_edge_distribution": {
+      "16": 5,
+      "17": 24,
+      "18": 10,
+      "19": 3
+    },
+    "n11_bipartite_edge_distribution": {
+      "16": 2,
+      "17": 9,
+      "18": 4,
+      "19": 1
+    },
+    "n11_nonbipartite_edge_distribution": {
+      "16": 3,
+      "17": 15,
+      "18": 6,
+      "19": 2
+    },
+    "minimal_16_edge_witnesses_graph6": [
+      "J???gClUVI?",
+      "J??DIhK?xo_",
+      "J????lMMdM?",
+      "J???AKZJdk?",
+      "J???A[YHlk?"
+    ],
+    "upstream_docstring_witness": {
+      "raw_graph6": "J??EF@wV?F_",
+      "canonical_graph6": "J?@?GHbMsu?",
+      "edges": 17,
+      "bipartite": true,
+      "automorphism_group_order": 4,
+      "degree_sequence": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        5,
+        5
+      ],
+      "isomorphism_perm_to_canonical": [
+        1,
+        6,
+        2,
+        3,
+        4,
+        0,
+        5,
+        8,
+        9,
+        10,
+        7
+      ],
+      "is_edge_minimal": false,
+      "excess_edges_over_m_min": 1
+    }
+  },
+  "sequences": {
+    "A001349_connected_n1_to_n9": [
+      1,
+      1,
+      2,
+      6,
+      21,
+      112,
+      853,
+      11117,
+      261080
+    ],
+    "A001349_connected_n10": 11716571,
+    "c_95_n1_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "c_95_n1_to_n11": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      42
+    ],
+    "gap1_95_n1_to_n9": [
+      0,
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402
+    ],
+    "gap1_95_n2_to_n9": [
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402
+    ],
+    "gap1_95_n10": 351139,
+    "gap1_95_n2_to_n10": [
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402,
+      351139
+    ],
+    "eq_95_n1_to_n9": [
+      1,
+      0,
+      1,
+      4,
+      12,
+      46,
+      218,
+      1530,
+      17401
+    ],
+    "eq_95_n10": 351221,
+    "eq_95_n1_to_n10": [
+      1,
+      0,
+      1,
+      4,
+      12,
+      46,
+      218,
+      1530,
+      17401,
+      351221
+    ],
+    "path_ge_8_n1_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      135,
+      29070
+    ],
+    "min_slack_n1_to_n10": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "n10_extension_summary": {
+    "connected_total": 11716571,
+    "c_95_n10": 0,
+    "gap1_95_n10": 351139,
+    "eq_95_n10": 351221,
+    "eq_95_gap2_split_at_n10": 83,
+    "path_ge_8_n10": 29070,
+    "min_slack_n10": 0
+  },
+  "n11_complete_classification": {
+    "dual_method_cross_check": {
+      "method_A_P8_plus_W_candidates": 1430,
+      "method_A_raw_hits": 80,
+      "method_A_canonical_classes": 42,
+      "method_B_I7_B4_candidates": 7441920,
+      "method_B_raw_hits": 924,
+      "method_B_canonical_classes": 42,
+      "exact_canonical_set_equality": true
+    },
+    "all_42_canonical_counterexamples": [
+      {
+        "graph6": "J???gClUVI?",
+        "edges": 16,
+        "bipartite": true,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J??DIhK?xo_",
+        "edges": 16,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "graph6": "J????lMMdM?",
+        "edges": 16,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???AKZJdk?",
+        "edges": 16,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???A[YHlk?",
+        "edges": 16,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J????|UJfK?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J????}MXbk?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@[]pbk?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???BSuFe[?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???CsuRb[?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5
+        ]
+      },
+      {
+        "graph6": "J???gDXjRY?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@?GGrerU?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@?GHbMsu?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@?GIbMqu?",
+        "edges": 17,
+        "bipartite": true,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????[mTtk?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????\\FNdk?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????\\MLtk?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????kN\\d[?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????lMNdM?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????suRt[?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????tFNd[?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????tUJt[?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????|UJdK_",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@KZZc{?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@LMFtk?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@\\EFlk?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@teFc[_",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 1,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???AmML`[_",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???CLeFp{?",
+        "edges": 17,
+        "bipartite": false,
+        "automorphism_group_order": 4,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@GGGrerU?",
+        "edges": 18,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@GGHbepu?",
+        "edges": 18,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?@GGIbUpu?",
+        "edges": 18,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?C?ORFLrM?",
+        "edges": 18,
+        "bipartite": true,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J??_GHZFtU?",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J??_GHZMs]?",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J??oGIjEqU_",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?A?GHjFpu?",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?A_GGzEqU_",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J?A_GHZEpU_",
+        "edges": 18,
+        "bipartite": false,
+        "automorphism_group_order": 2,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???A]mV`{?",
+        "edges": 19,
+        "bipartite": true,
+        "automorphism_group_order": 6,
+        "degree_sequence": [
+          1,
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J????{}Rt[?",
+        "edges": 19,
+        "bipartite": false,
+        "automorphism_group_order": 6,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      {
+        "graph6": "J???@[^Zc{?",
+        "edges": 19,
+        "bipartite": false,
+        "automorphism_group_order": 12,
+        "degree_sequence": [
+          1,
+          1,
+          2,
+          2,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ]
+      }
+    ]
+  },
+  "unbounded_logarithmic_theory_U202": {
+    "U1_universal_star_forest_bound": "For every simple graph G with at least 1 edge (and every connected G with n >= 2): f(G) >= alpha(G) + 1",
+    "U2_universal_path_independence_bound": "For every simple graph G: f(G) >= path(G) and alpha(G) <= n - floor(path(G) / 2), hence n >= path(G) + floor(path(G) / 2) - (f(G) - alpha(G))",
+    "U3_exact_violation_criterion": "With d = f(G) - alpha(G) >= 1 and p = path(G) >= 2, alpha(G) - ceil(f(G) - ln(p)) = floor(ln(p)) - d; violation occurs iff p >= ceil(exp(d + 1)) (p >= 8 for d = 1, p >= 21 for d = 2)",
+    "U4_universal_sharp_upper_envelope": "For every connected simple graph G on n >= 2 vertices: alpha(G) - ceil(f(G) - ln(path(G))) <= floor(ln(floor((2n + 3) / 3))) - 1 = ln(n) - (1 + ln(3/2)) + O(1)",
+    "U5_impossibility_of_unbounded_path_penalty": "For every c > 0, alpha(G) <= ceil(f(G) - c * ln(path(G))) fails on G_r once 2r >= exp(2 / c); no unbounded subtraction g(path(G)) -> +oo can hold universally",
+    "family_G_r_bipartite_spine_twin": {
+      "domain": "r >= 3 (counterexample for all r >= 4; G_4 == J???A]mV`{? at n = 11)",
+      "formula_n": "3 * r - 1",
+      "formula_edges": "r^2 + r - 1",
+      "formula_alpha": "2 * r - 1",
+      "formula_f": "2 * r",
+      "formula_path": "2 * r",
+      "formula_rhs": "2 * r - floor(ln(2 * r))",
+      "additive_violation": "floor(ln(2 * r)) - 1 (diverges as Theta(ln n))",
+      "sample_rows": [
+        {
+          "r": 3,
+          "n": 8,
+          "edges": 11,
+          "bipartite": true,
+          "alpha": 5,
+          "f": 6,
+          "path": 6,
+          "rhs": 5,
+          "additive_violation": 0
+        },
+        {
+          "r": 4,
+          "n": 11,
+          "edges": 19,
+          "bipartite": true,
+          "alpha": 7,
+          "f": 8,
+          "path": 8,
+          "rhs": 6,
+          "additive_violation": 1
+        },
+        {
+          "r": 5,
+          "n": 14,
+          "edges": 29,
+          "bipartite": true,
+          "alpha": 9,
+          "f": 10,
+          "path": 10,
+          "rhs": 8,
+          "additive_violation": 1
+        },
+        {
+          "r": 6,
+          "n": 17,
+          "edges": 41,
+          "bipartite": true,
+          "alpha": 11,
+          "f": 12,
+          "path": 12,
+          "rhs": 10,
+          "additive_violation": 1
+        },
+        {
+          "r": 10,
+          "n": 29,
+          "edges": 109,
+          "bipartite": true,
+          "alpha": 19,
+          "f": 20,
+          "path": 20,
+          "rhs": 18,
+          "additive_violation": 1
+        },
+        {
+          "r": 11,
+          "n": 32,
+          "edges": 131,
+          "bipartite": true,
+          "alpha": 21,
+          "f": 22,
+          "path": 22,
+          "rhs": 19,
+          "additive_violation": 2
+        },
+        {
+          "r": 27,
+          "n": 80,
+          "edges": 755,
+          "bipartite": true,
+          "alpha": 53,
+          "f": 54,
+          "path": 54,
+          "rhs": 51,
+          "additive_violation": 2
+        },
+        {
+          "r": 28,
+          "n": 83,
+          "edges": 811,
+          "bipartite": true,
+          "alpha": 55,
+          "f": 56,
+          "path": 56,
+          "rhs": 52,
+          "additive_violation": 3
+        },
+        {
+          "r": 74,
+          "n": 221,
+          "edges": 5549,
+          "bipartite": true,
+          "alpha": 147,
+          "f": 148,
+          "path": 148,
+          "rhs": 144,
+          "additive_violation": 3
+        },
+        {
+          "r": 75,
+          "n": 224,
+          "edges": 5699,
+          "bipartite": true,
+          "alpha": 149,
+          "f": 150,
+          "path": 150,
+          "rhs": 145,
+          "additive_violation": 4
+        },
+        {
+          "r": 201,
+          "n": 602,
+          "edges": 40601,
+          "bipartite": true,
+          "alpha": 401,
+          "f": 402,
+          "path": 402,
+          "rhs": 397,
+          "additive_violation": 4
+        },
+        {
+          "r": 202,
+          "n": 605,
+          "edges": 41005,
+          "bipartite": true,
+          "alpha": 403,
+          "f": 404,
+          "path": 404,
+          "rhs": 398,
+          "additive_violation": 5
+        }
+      ]
+    },
+    "family_H_n_all_order_extremal_bipartite": {
+      "domain": "all n >= 8 (counterexample for every integer n >= 11)",
+      "formula_path": "p_max(n) = floor((2 * n + 3) / 3)",
+      "formula_alpha": "n - floor(p_max(n) / 2)",
+      "formula_f": "alpha(H_n) + 1",
+      "additive_violation": "floor(ln(floor((2 * n + 3) / 3))) - 1 (attains universal upper envelope U4 for every n >= 8)",
+      "exact_violation_jump_orders_k1_to_5": [
+        11,
+        30,
+        81,
+        222,
+        605
+      ],
+      "sample_rows": [
+        {
+          "n": 8,
+          "edges": 11,
+          "bipartite": true,
+          "alpha": 5,
+          "f": 6,
+          "path": 6,
+          "rhs": 5,
+          "additive_violation": 0
+        },
+        {
+          "n": 9,
+          "edges": 12,
+          "bipartite": true,
+          "alpha": 6,
+          "f": 7,
+          "path": 7,
+          "rhs": 6,
+          "additive_violation": 0
+        },
+        {
+          "n": 10,
+          "edges": 15,
+          "bipartite": true,
+          "alpha": 7,
+          "f": 8,
+          "path": 7,
+          "rhs": 7,
+          "additive_violation": 0
+        },
+        {
+          "n": 11,
+          "edges": 19,
+          "bipartite": true,
+          "alpha": 7,
+          "f": 8,
+          "path": 8,
+          "rhs": 6,
+          "additive_violation": 1
+        },
+        {
+          "n": 12,
+          "edges": 20,
+          "bipartite": true,
+          "alpha": 8,
+          "f": 9,
+          "path": 9,
+          "rhs": 7,
+          "additive_violation": 1
+        },
+        {
+          "n": 13,
+          "edges": 24,
+          "bipartite": true,
+          "alpha": 9,
+          "f": 10,
+          "path": 9,
+          "rhs": 8,
+          "additive_violation": 1
+        },
+        {
+          "n": 29,
+          "edges": 109,
+          "bipartite": true,
+          "alpha": 19,
+          "f": 20,
+          "path": 20,
+          "rhs": 18,
+          "additive_violation": 1
+        },
+        {
+          "n": 30,
+          "edges": 110,
+          "bipartite": true,
+          "alpha": 20,
+          "f": 21,
+          "path": 21,
+          "rhs": 18,
+          "additive_violation": 2
+        },
+        {
+          "n": 80,
+          "edges": 755,
+          "bipartite": true,
+          "alpha": 53,
+          "f": 54,
+          "path": 54,
+          "rhs": 51,
+          "additive_violation": 2
+        },
+        {
+          "n": 81,
+          "edges": 756,
+          "bipartite": true,
+          "alpha": 54,
+          "f": 55,
+          "path": 55,
+          "rhs": 51,
+          "additive_violation": 3
+        },
+        {
+          "n": 221,
+          "edges": 5549,
+          "bipartite": true,
+          "alpha": 147,
+          "f": 148,
+          "path": 148,
+          "rhs": 144,
+          "additive_violation": 3
+        },
+        {
+          "n": 222,
+          "edges": 5550,
+          "bipartite": true,
+          "alpha": 148,
+          "f": 149,
+          "path": 149,
+          "rhs": 144,
+          "additive_violation": 4
+        },
+        {
+          "n": 604,
+          "edges": 40803,
+          "bipartite": true,
+          "alpha": 403,
+          "f": 404,
+          "path": 403,
+          "rhs": 399,
+          "additive_violation": 4
+        },
+        {
+          "n": 605,
+          "edges": 41005,
+          "bipartite": true,
+          "alpha": 403,
+          "f": 404,
+          "path": 404,
+          "rhs": 398,
+          "additive_violation": 5
+        }
+      ]
+    }
+  },
+  "oeis_novelty": {
+    "gap1_95_n2_to_n9": [
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402
+    ],
+    "gap1_95_n2_to_n10": [
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402,
+      351139
+    ],
+    "hub_oeis_ara_gap1_n2_to_n9_matches": 0,
+    "hub_oeis_ara_gap1_n2_to_n10_matches": 0,
+    "eq_95_n1_to_n10": [
+      1,
+      0,
+      1,
+      4,
+      12,
+      46,
+      218,
+      1530,
+      17401,
+      351221
+    ],
+    "hub_oeis_ara_eq95_n1_to_n10_matches": 0,
+    "path_ge_8_n1_to_n10": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      135,
+      29070
+    ],
+    "hub_oeis_ara_path_ge_8_matches": 0,
+    "c_95_n1_to_n11": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      42
+    ],
+    "hub_oeis_ara_c95_n1_to_n11_note": "6 generic 0^10,42 matches in unrelated sequences (e.g., A088626 42*binom(n,10)); 0 graph-theoretic WOWII-95 sequences in 392,167-sequence OEIS 2026-01 mirror"
+  },
+  "four_engine_verification": {
+    "python3_minus_O": {
+      "available": true,
+      "exit_code": 0,
+      "optimize_flag": 1,
+      "code_sha256": "13f82164a4632f5612a024203426bc5eba4b1435b0705c0493b4cc81d59dcb01"
+    },
+    "z3": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "8d43a7d3fdf0740d8aadf02f16ec749937cdac074bc2a6b7fb859b7dc91f7bdc",
+      "output_sha256": "eb2b58c8b5b74e637ec51cccbf825496076db372dc182861819481f9c033831e",
+      "output": {
+        "e_gt_19": "unsat",
+        "e_lt_16": "unsat",
+        "n11_not_788": "unsat",
+        "n_le_10": "unsat",
+        "v": "5.4.1",
+        "w16_f8": "sat",
+        "w16_f9": "unsat",
+        "w16_i7": "sat",
+        "w16_i8": "unsat"
+      }
+    },
+    "sympy": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "9b387192dfb59a4db4b349d695d180a8c98e131c0e2dc1c748a5c7fec7e7320e",
+      "output_sha256": "a4c93626bf8c1abc87f229998c71765ad09f95b3c99e0222bd892b0af0e8e66f",
+      "output": {
+        "cont_excess": "log(2*r) - 1",
+        "e_r": "r**2 + r - 1",
+        "f_minus_alpha": "1",
+        "lim_div": "oo",
+        "lim_ratio_ln_n": "1",
+        "n_thresholds": [
+          11,
+          30,
+          81,
+          222,
+          605
+        ],
+        "p_thresholds": [
+          8,
+          21,
+          55,
+          149,
+          404
+        ],
+        "v": "1.14.0"
+      }
+    },
+    "pari_gp": {
+      "available": true,
+      "exit_code": 0,
+      "code_sha256": "ca6ccc1e944f50bfa51c777552aafec748943e3bb89b2c8303621302b4044221",
+      "output_sha256": "6d056143c3b9d099a8e2c44c8c439d6e17196a99422e9cf562d9bf8a6f2058bb",
+      "output": "realprecision = 57 significant digits (50 digits displayed)\nPARI_GP_WOWII95_OK G4=(11,19,7,8,8,6) thresh=[11,30,81,222,605] law=floor(ln(floor((2n+3)/3)))-1"
+    }
+  },
+  "nauty_geng_census": {
+    "geng_binary": "/usr/bin/nauty-geng",
+    "elapsed_seconds": 2.5789,
+    "n1_to_n8_total_connected_graphs": 12113,
+    "n1_to_n9_total_connected_graphs": 273193,
+    "c_95_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gap1_95_n1_to_n9": [
+      0,
+      1,
+      2,
+      5,
+      13,
+      47,
+      219,
+      1531,
+      17402
+    ],
+    "eq_95_n1_to_n9": [
+      1,
+      0,
+      1,
+      4,
+      12,
+      46,
+      218,
+      1530,
+      17401
+    ],
+    "path_ge_8_n1_to_n9": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      135
+    ],
+    "rows_n1_to_n9": [
+      {
+        "n": 1,
+        "connected_total_A001349": 1,
+        "c_95": 0,
+        "gap1_95": 0,
+        "eq_95": 1,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 2,
+        "connected_total_A001349": 1,
+        "c_95": 0,
+        "gap1_95": 1,
+        "eq_95": 0,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 1
+      },
+      {
+        "n": 3,
+        "connected_total_A001349": 2,
+        "c_95": 0,
+        "gap1_95": 2,
+        "eq_95": 1,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 4,
+        "connected_total_A001349": 6,
+        "c_95": 0,
+        "gap1_95": 5,
+        "eq_95": 4,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 5,
+        "connected_total_A001349": 21,
+        "c_95": 0,
+        "gap1_95": 13,
+        "eq_95": 12,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 6,
+        "connected_total_A001349": 112,
+        "c_95": 0,
+        "gap1_95": 47,
+        "eq_95": 46,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 7,
+        "connected_total_A001349": 853,
+        "c_95": 0,
+        "gap1_95": 219,
+        "eq_95": 218,
+        "path_ge_8_count": 0,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 8,
+        "connected_total_A001349": 11117,
+        "c_95": 0,
+        "gap1_95": 1531,
+        "eq_95": 1530,
+        "path_ge_8_count": 1,
+        "min_slack_rhs_minus_alpha": 0
+      },
+      {
+        "n": 9,
+        "connected_total_A001349": 261080,
+        "c_95": 0,
+        "gap1_95": 17402,
+        "eq_95": 17401,
+        "path_ge_8_count": 135,
+        "min_slack_rhs_minus_alpha": 0
+      }
+    ]
+  }
+}
