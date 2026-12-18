@@ -1,0 +1,39 @@
+{
+  "paket_kodu": "STRAT-5C8A487F8E",
+  "tarih_utc": "2026-12-18",
+  "version": "v39_veira8897",
+  "hesap": "veira8897",
+  "policy": "EXPLICIT_ERROR_LOG_NO_RAPORDA_KALDI",
+  "total_error_records": 3,
+  "records": [
+    {
+      "component": "shannon_c7_5_global_target",
+      "error_type": "TARGET_NOT_REACHED",
+      "target": 368,
+      "best_found": 367,
+      "seed": 2026121839,
+      "reason": "368-codeword witness was not found within the bounded Colab v39 CP-SAT/LNS/ILS run; verified best remains 367."
+    },
+    {
+      "component": "ramsey_stage2_cegar",
+      "label": "cegar_6v_rank1_6_deg4_9",
+      "error_type": "TIMEOUT_CEGAR",
+      "status": "TIMEOUT",
+      "rounds": 33,
+      "total_hard_cuts": 9620,
+      "best_i10_seen": 20,
+      "time_limit_s": 8.0,
+      "wall_s": 8.001,
+      "reason": "CEGAR cegar_6v_rank1_6_deg4_9 reached TIMEOUT after 33 rounds in 8.001s."
+    },
+    {
+      "component": "ramsey_r3_10_40_global_target",
+      "error_type": "TARGET_NOT_REACHED",
+      "target": "n=40 triangle-free with I_10=0",
+      "best_deg9_I10": 20,
+      "best_unrestricted_I10": 17,
+      "seed": 2026121839,
+      "reason": "No 40-vertex R(3,10) witness (I_10=0) was found within the bounded Colab v39 CP-SAT/Tabu run."
+    }
+  ]
+}
