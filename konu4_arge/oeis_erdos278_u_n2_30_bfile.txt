@@ -1,0 +1,32 @@
+# OEIS b-file for OEIS-63828-C4EE61-1 (remediated offset %O 2,2)
+# Minimum uncovered residues u(n) in [0, L_n) over moduli {2, 3, ..., n}, L_n = lcm(2..n).
+# For all n >= 12, u(n) = 0 by Hough-Erdos covering system {0(2), 0(3), 1(4), 5(6), 7(12)}.
+2 1
+3 2
+4 2
+5 8
+6 4
+7 24
+8 24
+9 48
+10 36
+11 360
+12 0
+13 0
+14 0
+15 0
+16 0
+17 0
+18 0
+19 0
+20 0
+21 0
+22 0
+23 0
+24 0
+25 0
+26 0
+27 0
+28 0
+29 0
+30 0
