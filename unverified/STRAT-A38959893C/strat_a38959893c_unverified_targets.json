@@ -1,0 +1,31 @@
+{
+  "account": "fsporkulubu9@gmail.com",
+  "modal_run_id": "ap-DQRBIZ5Pv5l85lZmNyDc77",
+  "model": "Gemini 4 Carbon (Karbon)",
+  "note": "Separated unverified global targets per bitti_sarti (do not mix open global targets with verified lower/upper bounds).",
+  "open_global_targets": {
+    "Ramsey_R3_10_40_I10_eq_0": {
+      "best_verified_deg9_I10": 20,
+      "best_verified_unrestricted_I10": 17,
+      "status": "UNVERIFIED_ACIK"
+    },
+    "Shannon_C7_5_ge_368": {
+      "best_verified_lower_bound": 367,
+      "certified_alpha_c7_3": 34,
+      "global_t3_double_counting_upper_bound": 404,
+      "remaining_open_quotient_subgroups_in_v16": [
+        "B5_D5_pure_pent_no_neg_order10_t3_c5",
+        "B5_A4_pure_on0123_no_neg_order12_t3_c5",
+        "B5_Z5_cyclic_neg_order10_t3_c5",
+        "B5_D4_pure_on0123_no_neg_order8",
+        "B5_S3_x_S2_pure_no_neg_order12",
+        "B5_F20_pure_affine_no_neg_order20_t3",
+        "Z7_paley12056_x_Z2_revneg_order14"
+      ],
+      "status": "UNVERIFIED_ACIK"
+    }
+  },
+  "package_code": "STRAT-A38959893C",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "verified_campaign_sha256": "7beb46e45ce51cba3744ada66b5c609a7cb627786cad7b06b6ff94c04906dfe6"
+}

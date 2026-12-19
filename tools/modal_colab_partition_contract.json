@@ -1,0 +1,61 @@
+{
+  "contract_id": "ALPLAB-MODAL-COLAB-PARTITION-V16-STRAT-A38959893C",
+  "package_code": "STRAT-A38959893C",
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "owner_account": "fsporkulubu9@gmail.com",
+  "colab_partner_account": "gugilokan7@gmail.com",
+  "currency": "USD",
+  "net_external_spend_cap_usd": 0.0,
+  "pools": {
+    "MODAL_FREE_30_SERVERLESS": {
+      "monthly_free_pool_usd": 30.0,
+      "monthly_hard_safe_cap_usd": 28.5,
+      "daily_alarm_cap_usd": 0.9,
+      "net_billed_usd": 0.0,
+      "max_per_shard_wall_sec": 180,
+      "max_per_shard_ram_gib": 16,
+      "gpu_allowed": false,
+      "owned_workload_classes": [
+        "sat_cdcl_cube_and_conquer",
+        "drat_lrat_rup_verification",
+        "cpsat_bounded_quotient_and_tube_cuts",
+        "cpsat_polynomial_and_cross_basin_cavities",
+        "exact_k_vertex_bitset_bnb_frontier",
+        "bounded_hybrid_tabu_cpsat_polish",
+        "python_counterexample_prefilter",
+        "lean4_trust0_isolated_compile",
+        "eylem_177598_sharded_unittest_ci"
+      ]
+    },
+    "COLAB_GUGILOKAN7_GPU_HIGHRAM": {
+      "pool_account": "gugilokan7@gmail.com",
+      "monthly_compute_units_pool": 1800.0,
+      "net_billed_usd": 0.0,
+      "gpu_allowed": true,
+      "min_continuous_wall_sec_for_cpu_offload": 181,
+      "min_ram_gib_for_highram_offload": 17,
+      "owned_workload_classes": [
+        "gpu_cuda_l4_tensor_bitboard_sweep",
+        "long_horizon_openmp_cpp_ils_tabu_basin_harvest",
+        "high_ram_spectral_sdp_dense_matrix",
+        "deep_neural_guided_graph_generation"
+      ]
+    },
+    "ALP_BULUT_HOST_ORCHESTRATOR_ONLY": {
+      "max_client_cpu_percent": 3.0,
+      "max_normalized_1m_load_for_local_smoke": 0.7,
+      "heavy_solver_execution_allowed": false,
+      "owned_workload_classes": [
+        "lightweight_cli_orchestration",
+        "sha256_manifest_and_ledger_commit",
+        "git_notion_pg17_sync"
+      ]
+    }
+  },
+  "non_collision_rules": [
+    "Rule-MC-1: Every workload requiring GPU/CUDA/L4 or >16 GiB RAM or >180s continuous single-node evolution routes exclusively to COLAB_GUGILOKAN7_GPU_HIGHRAM.",
+    "Rule-MC-2: Every CPU-parallel CDCL SAT/DRAT job, <=180s exact CP-SAT quotient/tube/cavity slice, exact k-vertex bitset frontier shard, isolated Lean 4 --trust=0 build, and EYLEM-177598 sharded unittest suite routes exclusively to MODAL_FREE_30_SERVERLESS.",
+    "Rule-MC-3: alp-bulut host never runs heavy SAT/CP-SAT/Tabu/unittest-discover workloads; it acts strictly as a <3 percent CPU orchestrator and ledger verifier.",
+    "Rule-MC-4: Every workload carries a deterministic SHA-256 deduplication key over (problem_id, seed_sha256, subspace_selector, solver_family) so no subspace already closed on Colab v31..v40 or Modal v1..v15 is re-opened."
+  ]
+}

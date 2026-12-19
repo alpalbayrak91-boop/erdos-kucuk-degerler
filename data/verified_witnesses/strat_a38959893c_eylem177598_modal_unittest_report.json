@@ -1,0 +1,733 @@
+{
+  "account": "fsporkulubu9@gmail.com",
+  "alp_bulut_client_metrics": {
+    "alp_bulut_heavy_compute_used": false,
+    "client_cpu_percent": 1.51,
+    "client_cpu_s": 1.5651,
+    "client_wall_s": 103.862,
+    "total_remote_containers": 33,
+    "total_remote_worker_s": 757.952
+  },
+  "completed_utc": "2026-12-19T00:31:26Z",
+  "cost_protection_audit": {
+    "billing_before": {
+      "day_query": {
+        "entry_count": 0,
+        "error": null,
+        "ok": true,
+        "source": "modal_billing_report_json",
+        "total_nano_usd": 0,
+        "total_usd": 0.0
+      },
+      "live_sync_ok": true,
+      "month_query": {
+        "entry_count": 137,
+        "error": null,
+        "ok": true,
+        "source": "modal_billing_report_json",
+        "total_nano_usd": 10148919330,
+        "total_usd": 10.14891933
+      }
+    },
+    "billing_day_after": {
+      "entry_count": 0,
+      "error": null,
+      "ok": true,
+      "source": "modal_billing_report_json",
+      "total_nano_usd": 0,
+      "total_usd": 0.0
+    },
+    "billing_month_after": {
+      "entry_count": 138,
+      "error": null,
+      "ok": true,
+      "source": "modal_billing_report_json",
+      "total_nano_usd": 10267593430,
+      "total_usd": 10.26759343
+    },
+    "budget_guard_report": {
+      "currency": "USD",
+      "daily_alarm_usd": 0.9,
+      "daily_spent_nano_usd": 23223649,
+      "effective_daily_nano_usd": 23223649,
+      "effective_monthly_nano_usd": 10172142979,
+      "event_count": 2,
+      "events": [
+        {
+          "action": "reserve",
+          "admitted": true,
+          "estimated_nano_usd": 45500400,
+          "job_label": "STRAT-A38959893C-EYLEM-177598",
+          "reason": "ADMITTED_FREE_TIER"
+        },
+        {
+          "action": "commit",
+          "actual_nano_usd": 23223649,
+          "job_label": "STRAT-A38959893C-EYLEM-177598",
+          "reserved_nano_usd": 45500400
+        }
+      ],
+      "guard_class": "LiveModalBillingHardStopGuard",
+      "hard_limit_enforced": true,
+      "ledger_daily_nano_usd": 0,
+      "ledger_monthly_nano_usd": 0,
+      "live_billing_ok": true,
+      "live_daily_nano_usd": 0,
+      "live_monthly_nano_usd": 10148919330,
+      "live_monthly_usd": 10.148919,
+      "monthly_pool_usd": 30.0,
+      "net_billed_usd": 0.0,
+      "remaining_pool_usd": 19.827857,
+      "remaining_safe_cap_usd": 18.327857,
+      "reserved_nano_usd": 0,
+      "safe_cap_usd": 28.5,
+      "spent_nano_usd": 10172142979,
+      "spent_usd": 10.172143
+    },
+    "currency": "USD",
+    "daily_alarm_usd": 0.9,
+    "guard_class": "LiveModalBillingHardStopGuard",
+    "monthly_free_pool_usd": 30.0,
+    "net_external_billed_usd": 0.0,
+    "safe_cap_usd": 28.5
+  },
+  "currency": "USD",
+  "estimated_free_tier_compute_usd": 0.023224,
+  "eylem_id": 177598,
+  "github_erdos_kucuk_degerler_working_tree_suite": {
+    "all_passed_or_skipped": true,
+    "base_commit_sha": "ed345a5d90a086e89ca4e9bc67e5a0efdf50f93f",
+    "discovered_modules": 266,
+    "error_count": 0,
+    "errored_tests": [],
+    "expected_failure_count": 0,
+    "failed_count": 0,
+    "failed_tests": [],
+    "max_shard_wall_sec": 71.9304,
+    "min_shard_wall_sec": 12.7692,
+    "modules_all_ok_count": 266,
+    "modules_failed_or_errored_count": 0,
+    "parallel_shards": 16,
+    "passed_count": 1302,
+    "per_shard_summary": [
+      {
+        "elapsed_sec": 19.6787,
+        "error_count": 0,
+        "estimated_weight_sec": 32.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 3,
+        "shard_id": 0,
+        "skipped_count": 0,
+        "tests_run": 3,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 12.7692,
+        "error_count": 0,
+        "estimated_weight_sec": 28.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 4,
+        "shard_id": 1,
+        "skipped_count": 0,
+        "tests_run": 4,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 23.4357,
+        "error_count": 0,
+        "estimated_weight_sec": 25.1956,
+        "failed_count": 0,
+        "modules_count": 13,
+        "passed_count": 52,
+        "shard_id": 2,
+        "skipped_count": 0,
+        "tests_run": 52,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 22.642,
+        "error_count": 0,
+        "estimated_weight_sec": 24.4943,
+        "failed_count": 0,
+        "modules_count": 14,
+        "passed_count": 57,
+        "shard_id": 3,
+        "skipped_count": 0,
+        "tests_run": 57,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 21.0064,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7958,
+        "failed_count": 0,
+        "modules_count": 16,
+        "passed_count": 71,
+        "shard_id": 4,
+        "skipped_count": 0,
+        "tests_run": 71,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 14.6955,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7896,
+        "failed_count": 0,
+        "modules_count": 16,
+        "passed_count": 66,
+        "shard_id": 5,
+        "skipped_count": 0,
+        "tests_run": 66,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 20.4942,
+        "error_count": 0,
+        "estimated_weight_sec": 24.1839,
+        "failed_count": 0,
+        "modules_count": 17,
+        "passed_count": 83,
+        "shard_id": 6,
+        "skipped_count": 0,
+        "tests_run": 83,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 14.5135,
+        "error_count": 0,
+        "estimated_weight_sec": 24.4032,
+        "failed_count": 0,
+        "modules_count": 20,
+        "passed_count": 112,
+        "shard_id": 7,
+        "skipped_count": 0,
+        "tests_run": 112,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 18.388,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7952,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 122,
+        "shard_id": 8,
+        "skipped_count": 0,
+        "tests_run": 122,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 32.618,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7666,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 94,
+        "shard_id": 9,
+        "skipped_count": 0,
+        "tests_run": 94,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 49.2562,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7659,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 105,
+        "shard_id": 10,
+        "skipped_count": 0,
+        "tests_run": 105,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 25.3534,
+        "error_count": 0,
+        "estimated_weight_sec": 24.764,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 100,
+        "shard_id": 11,
+        "skipped_count": 0,
+        "tests_run": 100,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 45.9831,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7687,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 100,
+        "shard_id": 12,
+        "skipped_count": 1,
+        "tests_run": 101,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 22.6686,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7687,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 110,
+        "shard_id": 13,
+        "skipped_count": 0,
+        "tests_run": 110,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 19.3849,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7123,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 122,
+        "shard_id": 14,
+        "skipped_count": 0,
+        "tests_run": 122,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 71.9304,
+        "error_count": 0,
+        "estimated_weight_sec": 24.7119,
+        "failed_count": 0,
+        "modules_count": 21,
+        "passed_count": 101,
+        "shard_id": 15,
+        "skipped_count": 0,
+        "tests_run": 101,
+        "worker_host": "modal"
+      }
+    ],
+    "rapor_parcali_20_hub_failures_present": 6,
+    "rapor_parcali_20_now_passing_modules": [
+      "test_carbon_naples_05056_bivariate.py",
+      "test_e20911_cadical_n17.py",
+      "test_erdos272_bosluk123_modal_sat_runner.py",
+      "test_erdos810_m12_cpsat_nauty_bound.py",
+      "test_k10_geodetic_chord_absorbing_n26.py",
+      "test_zarankiewicz_k33_frontier_v2.py"
+    ],
+    "rapor_parcali_20_now_passing_on_modal_count": 6,
+    "rapor_parcali_20_remaining_repo_defects": [],
+    "skipped_count": 1,
+    "skipped_tests": [
+      {
+        "module_file": "test_eqth_issue499_axiom_audit.py",
+        "reason": "BLG-E5AE9AFF Lean file not present",
+        "test_id": "test_eqth_issue499_axiom_audit.TestEqthIssue499AxiomAudit.test_choice_free_completeness_lean_file_clean"
+      }
+    ],
+    "sum_sequential_worker_sec": 434.8178,
+    "tests_run": 1303,
+    "working_tree_delta_meta": {
+      "compressed_bytes": 82435,
+      "packed_files": 10,
+      "raw_bytes": 419023,
+      "skipped_large_files": []
+    }
+  },
+  "hub_sandbox_python_bypass_mechanism": {
+    "lpt_sharding_active": true,
+    "modal_parallel_map_wall_sec": 82.8611,
+    "root_cause_bypassed": "hub_sandbox_python single-process 24-120s DEADLINE_EXCEEDED on 319.21s sequential suite, missing gcc/g++/ortools/python-sat/scipy/numpy/lean, and Errno 30 Read-only /workspace",
+    "single_upload_ephemeral_dict_overlay": true,
+    "writable_tmp_worktree_active": true
+  },
+  "modal_app_name": "alplab-eylem-177598-modal-lpt-unittest-bypass",
+  "modal_run_id": "ap-MMxVPzvXU6TJmJmDgiGUZC",
+  "model": "Gemini 4 Carbon (Karbon)",
+  "net_billed_usd": 0.0,
+  "package_code": "STRAT-A38959893C",
+  "started_utc": "2026-12-19T00:29:37Z",
+  "status": "OK_MODAL_LIVE",
+  "toolchain_and_lean_trust0_audit": {
+    "elapsed_sec": 13.4295,
+    "lean_compile_results": [
+      {
+        "elapsed_sec": 2.274,
+        "path": "formal/StratA38959893cModalTube33AndShardedSuiteSoundness.lean",
+        "returncode": 0,
+        "sha256": "1d5eb17ef52c0019a8efc9053d43ecc490649617388d84873777189e9ef1eb72",
+        "stderr": "",
+        "stdout": ""
+      }
+    ],
+    "optimize_flag_checks": [
+      {
+        "elapsed_sec": 1.201,
+        "error_count": 0,
+        "error_items": [],
+        "expected_failure_count": 0,
+        "expected_failure_items": [],
+        "failed_count": 0,
+        "failed_items": [],
+        "module_file": "test_strat_a38959893c_modal_v16_and_eylem177598.py",
+        "passed_count": 7,
+        "python_optimize_flag": false,
+        "returncode": 0,
+        "runner_mode": "unittest",
+        "skipped_count": 0,
+        "skipped_items": [],
+        "tests_run": 7,
+        "was_successful": true
+      },
+      {
+        "elapsed_sec": 2.0547,
+        "error_count": 0,
+        "error_items": [],
+        "expected_failure_count": 0,
+        "expected_failure_items": [],
+        "failed_count": 0,
+        "failed_items": [],
+        "module_file": "test_strat_a38959893c_modal_v16_and_eylem177598.py",
+        "passed_count": 7,
+        "python_optimize_flag": true,
+        "returncode": 0,
+        "runner_mode": "unittest",
+        "skipped_count": 0,
+        "skipped_items": [],
+        "tests_run": 7,
+        "was_successful": true
+      }
+    ],
+    "toolchain": {
+      "cadical_available": true,
+      "drat_trim_available": true,
+      "gcc_version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "gpp_version": "g++ (Debian 14.2.0-19) 14.2.0",
+      "kissat_available": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "nauty_geng_available": true,
+      "python_version": "3.12.16",
+      "rustc_version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+      "writable_tmp_worktree": true
+    },
+    "worker_host": "modal"
+  },
+  "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
+  "workspace_erdos_kucuk_degerler_rapor_parcali_suite": {
+    "all_passed_or_skipped": false,
+    "base_commit_sha": "ed345a5d90a086e89ca4e9bc67e5a0efdf50f93f",
+    "discovered_modules": 172,
+    "error_count": 3,
+    "errored_tests": [
+      {
+        "module_file": "test_oeis_70931_3a544a_1_neon_veira8897.py",
+        "test_id": "test_oeis_70931_3a544a_1_neon_veira8897.TestOeis70931NeonVerifier.test_exact_terms_and_closed_form",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_5th93efo/erdos-kucuk-degerler/tests/test_oeis_70931_3a544a_1_neon_veira8897.py\", line 22, in test_exact_terms_and_closed_form\n    mod = _load_verifier()\n          ^^^^^^^^^^^^^^^^\n  File \"/tmp/modal_eylem177598_5th93efo/erdos-kucuk-degerler/tests/test_oeis_70931_3a544a_1_neon_veira8897.py\", line 17, in _load_verifier\n    raise FileNotFoundError(\"verify_oeis_70931_3a544a_1_neon_veira8897.py not found\")\nFileNotFoundError: verify_oeis_70931_3a544a_1_neon_veira8897.py not found"
+      },
+      {
+        "module_file": "test_konu12_cn3_transfer_pareto_sla.py",
+        "test_id": "unittest.loader._FailedTest.test_konu12_cn3_transfer_pareto_sla",
+        "traceback": "r/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 33, in testFailure\n    raise self._exception\nImportError: Failed to import test module: test_konu12_cn3_transfer_pareto_sla\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 396, in _find_test_path\n    module = self._get_module_from_name(name)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/unittest/loader.py\", line 339, in _get_module_from_name\n    __import__(name)\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tests/test_konu12_cn3_transfer_pareto_sla.py\", line 8, in <module>\n    from tools.konu12_cn3_transfer_pareto_sla import (\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tools/konu12_cn3_transfer_pareto_sla.py\", line 21, in <module>\n    from tools.konu12_weavingpyr_paretohawkes_stein_phantom_v1 import (\nModuleNotFoundError: No module named 'tools.konu12_weavingpyr_paretohawkes_stein_phantom_v1'"
+      },
+      {
+        "module_file": "test_zar14x20_w135_open19_closure_20261207.py",
+        "test_id": "setUpClass (test_zar14x20_w135_open19_closure_20261207.TestZarankiewicz14x20W135Open19Closure)",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/suite.py\", line 166, in _handleClassSetUp\n    setUpClass()\n  File \"/tmp/modal_eylem177598_782k50h2/erdos-kucuk-degerler/tests/test_zar14x20_w135_open19_closure_20261207.py\", line 23, in setUpClass\n    cls.summary = zv.load_and_verify_open19_bundle()\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/modal_eylem177598_782k50h2/erdos-kucuk-degerler/tools/zar14x20_w135_open19_closure_verifier_20261207.py\", line 928, in load_and_verify_open19_bundle\n    require(set(profiles.keys()) == expected_keys, \"Bundle profile keys do not match exact 1,031 KST profiles\")\n  File \"/tmp/modal_eylem177598_782k50h2/erdos-kucuk-degerler/tools/zar14x20_w135_open19_closure_verifier_20261207.py\", line 80, in require\n    raise VerificationError(msg)\nzar14x20_w135_open19_closure_verifier_20261207.VerificationError: Bundle profile keys do not match exact 1,031 KST profiles"
+      }
+    ],
+    "expected_failure_count": 0,
+    "failed_count": 10,
+    "failed_tests": [
+      {
+        "module_file": "test_konu3_lean4checker_replay_audit.py",
+        "test_id": "test_konu3_lean4checker_replay_audit.TestKonu3Lean4CheckerReplayAudit.test_probe_lean4checker_in_path_and_sha256",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_5th93efo/erdos-kucuk-degerler/tests/test_konu3_lean4checker_replay_audit.py\", line 20, in test_probe_lean4checker_in_path_and_sha256\n    self.assertTrue(info[\"available\"], \"lean4checker PATH icinde bulunamadi\")\nAssertionError: False is not true : lean4checker PATH icinde bulunamadi"
+      },
+      {
+        "module_file": "test_strat_023f0a0f33_n8_g_tri_closed_form.py",
+        "test_id": "test_strat_023f0a0f33_n8_g_tri_closed_form.TestStrat023f0a0f33N8GTriClosedForm.test_manifest_sha256_integrity",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tests/test_strat_023f0a0f33_n8_g_tri_closed_form.py\", line 37, in test_manifest_sha256_integrity\n    self.assertEqual(p.stat().st_size, meta[\"bytes\"], f\"Size mismatch: {rel}\")\nAssertionError: 258 != 150 : Size mismatch: lakefile.toml"
+      },
+      {
+        "module_file": "test_carbon_naples_05056_bivariate.py",
+        "test_id": "test_carbon_naples_05056_bivariate.TestCarbonNaples05056Bivariate.test_conservation_and_candidate_05056_terms",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tests/test_carbon_naples_05056_bivariate.py\", line 17, in test_conservation_and_candidate_05056_terms\n    bf = verifier.engine1_bruteforce_census(max_n=6)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tools/carbon_naples_05056_bivariate_verifier.py\", line 177, in engine1_bruteforce_census\n    raise AssertionError(\nAssertionError: Unique avalanche witness mismatch at n=2: [(1, 1), (1, 2), (2, 1)]"
+      },
+      {
+        "module_file": "test_carbon_naples_05056_bivariate.py",
+        "test_id": "test_carbon_naples_05056_bivariate.TestCarbonNaples05056Bivariate.test_four_engine_agreement_and_theorems",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tests/test_carbon_naples_05056_bivariate.py\", line 24, in test_four_engine_agreement_and_theorems\n    res = verifier.run_full_verification(dp_max_n=11, egf_max_n=20)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tools/carbon_naples_05056_bivariate_verifier.py\", line 321, in run_full_verification\n    bf = engine1_bruteforce_census(max_n=7)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/modal_eylem177598_gpu5sslu/erdos-kucuk-degerler/tools/carbon_naples_05056_bivariate_verifier.py\", line 177, in engine1_bruteforce_census\n    raise AssertionError(\nAssertionError: Unique avalanche witness mismatch at n=2: [(1, 1), (1, 2), (2, 1)]"
+      },
+      {
+        "module_file": "test_e272_colab_build_strat_ca6a88a757.py",
+        "test_id": "test_e272_colab_build_strat_ca6a88a757.TestErdos272ColabBuildStratCa6a88a757.test_notebook_fixes_root_directory_staging",
+        "traceback": "lines() if \"depends on axioms\" in ln]\\n    has_sorry = \"sorryAx\" in combined\\n    SUMMARY[\"hedefler\"][name] = {\\n        \"file\": src_path.name,\\n        \"staged_rel_path\": str(rel_path),\\n        \"rc\": rc_t,\\n        \"sec\": dt_t,\\n        \"source_sha256\": sha256_file(staged_path),\\n        \"olean_size\": out_olean.stat().st_size if out_olean.exists() else None,\\n        \"olean_sha256\": sha256_file(out_olean) if out_olean.exists() else None,\\n        \"axioms\": axioms,\\n        \"has_sorryAx\": has_sorry,\\n    }\\n    if rc_t != 0 or not out_olean.exists() or has_sorry:\\n        SUMMARY[\"bosluk_e1_hatalar\"].append({\"target\": name, \"code\": \"BOSLUK-E1\", \"rc\": rc_t, \"error\": combined[-1500:]})\\n    print(f\"{name}: rc={rc_t} sec={dt_t} olean_sha256={SUMMARY[\\'hedefler\\'][name][\\'olean_sha256\\']} sorryAx={has_sorry}\")\\n\\n# 4) Write summary JSON\\nSUMMARY[\"end_utc\"] = time.strftime(\"%Y-%m-%dT%H:%M:%SZ\", time.gmtime())\\nSUMMARY[\"durum\"] = \"BASARILI\" if not SUMMARY[\"bosluk_e1_hatalar\"] else \"BOSLUK-E1\"\\nout_json = OUT_DIR / \"colab_e272_summary.json\"\\nout_json.write_text(json.dumps(SUMMARY, indent=2, ensure_ascii=False), encoding=\"utf-8\")\\nprint(\"Saved:\", out_json, \"| durum:\", SUMMARY[\"durum\"])\\n'"
+      },
+      {
+        "module_file": "test_e716_e1076_5_3_n18_n20_eylem188483.py",
+        "test_id": "test_e716_e1076_5_3_n18_n20_eylem188483.TestE716E1076Family53Wave1.test_n18_m58_three_non_isomorphic_classes",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_sl0dmkem/erdos-kucuk-degerler/tests/test_e716_e1076_5_3_n18_n20_eylem188483.py\", line 59, in test_n18_m58_three_non_isomorphic_classes\n    self.assertTrue(os.path.exists(path), f\"Missing {path}\")\nAssertionError: False is not true : Missing /workspace/dalga/e716_e1076/tanik/5_3_n18_v58_keremp309.json"
+      },
+      {
+        "module_file": "test_e716_e1076_5_3_n18_n20_eylem188483.py",
+        "test_id": "test_e716_e1076_5_3_n18_n20_eylem188483.TestE716E1076Family53Wave1.test_n19_m64_witness",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_sl0dmkem/erdos-kucuk-degerler/tests/test_e716_e1076_5_3_n18_n20_eylem188483.py\", line 71, in test_n19_m64_witness\n    self.assertTrue(os.path.exists(path))\nAssertionError: False is not true"
+      },
+      {
+        "module_file": "test_e716_e1076_5_3_n18_n20_eylem188483.py",
+        "test_id": "test_e716_e1076_5_3_n18_n20_eylem188483.TestE716E1076Family53Wave1.test_n20_m72_witness_and_exact_upper_bound",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_sl0dmkem/erdos-kucuk-degerler/tests/test_e716_e1076_5_3_n18_n20_eylem188483.py\", line 81, in test_n20_m72_witness_and_exact_upper_bound\n    self.assertTrue(os.path.exists(path))\nAssertionError: False is not true"
+      },
+      {
+        "module_file": "test_erdos272_eylem64949_12040350_h4_complete.py",
+        "test_id": "test_erdos272_eylem64949_12040350_h4_complete.TestErdos272Eylem64949Complete.test_lean_file_exists_and_pure_algebraic",
+        "traceback": "a = 2` with `|B(C) \\\\ K*_C| + |K_Q \\\\ K*_Q| >= 1` (single-component `c >= 5` or\\n    two-component `c >= 6`), we have `|G| + 3 <= C(N, 2)`. -/\\ntheorem bosluk_h4_1_sharp_dichotomy\\n    (chooseN2 gCard delta bC_unc kQ_unc sumDeltaD : Nat)\\n    (hMaster : gCard + (delta + bC_unc + kQ_unc + sumDeltaD) \u2264 chooseN2)\\n    (hRegime : 3 \u2264 delta \u2228 (delta = 1 \u2227 2 \u2264 bC_unc + kQ_unc) \u2228 (delta = 2 \u2227 1 \u2264 bC_unc + kQ_unc)) :\\n    gCard + 3 \u2264 chooseN2 := by\\n  rcases hRegime with h3 | \u27e8h1, hb2\u27e9 | \u27e8h2, hb1\u27e9\\n  \u00b7 omega\\n  \u00b7 omega\\n  \u00b7 omega\\n\\n#print axioms Erdos272BoslukH41.master_deficit_delta_ge_3\\n#print axioms Erdos272BoslukH41.primitive_ap_mandatory_containment\\n#print axioms Erdos272BoslukH41.delta1_p1_not_in_Pd\\n#print axioms Erdos272BoslukH41.delta1_p2_not_in_Pd\\n#print axioms Erdos272BoslukH41.delta1_p1_p2_vertex_disjoint\\n#print axioms Erdos272BoslukH41.delta1_general_c_ge_5_deficit_ge_3\\n#print axioms Erdos272BoslukH41.single_comp_delta2_4a_impossible\\n#print axioms Erdos272BoslukH41.single_comp_delta2_4b_interior_hole_not_in_Pd\\n#print axioms Erdos272BoslukH41.c5_n25_counterexample_scaled_aminQ_is_AP\\n#print axioms Erdos272BoslukH41.bosluk_h4_1_sharp_dichotomy\\n\\nend Erdos272BoslukH41\\n\""
+      },
+      {
+        "module_file": "test_erdos272_eylem64949_12040350_h4_complete.py",
+        "test_id": "test_erdos272_eylem64949_12040350_h4_complete.TestErdos272Eylem64949Complete.test_milp_certificate_integrity",
+        "traceback": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 58, in testPartExecutor\n    yield\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 634, in run\n    self._callTestMethod(testMethod)\n  File \"/usr/local/lib/python3.12/unittest/case.py\", line 589, in _callTestMethod\n    if method() is not None:\n       ^^^^^^^^\n  File \"/tmp/modal_eylem177598_25240x86/erdos-kucuk-degerler/tests/test_erdos272_eylem64949_12040350_h4_complete.py\", line 33, in test_milp_certificate_integrity\n    self.assertTrue(CERT_PATH.exists())\nAssertionError: False is not true"
+      }
+    ],
+    "max_shard_wall_sec": 35.0734,
+    "min_shard_wall_sec": 11.1127,
+    "modules_all_ok_count": 163,
+    "modules_failed_or_errored_count": 9,
+    "parallel_shards": 16,
+    "passed_count": 676,
+    "per_shard_summary": [
+      {
+        "elapsed_sec": 17.0306,
+        "error_count": 0,
+        "estimated_weight_sec": 32.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 3,
+        "shard_id": 0,
+        "skipped_count": 0,
+        "tests_run": 3,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 14.9904,
+        "error_count": 0,
+        "estimated_weight_sec": 28.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 4,
+        "shard_id": 1,
+        "skipped_count": 0,
+        "tests_run": 4,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 35.0734,
+        "error_count": 0,
+        "estimated_weight_sec": 25.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 5,
+        "shard_id": 2,
+        "skipped_count": 0,
+        "tests_run": 5,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 21.7386,
+        "error_count": 0,
+        "estimated_weight_sec": 25.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 5,
+        "shard_id": 3,
+        "skipped_count": 0,
+        "tests_run": 5,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 13.0899,
+        "error_count": 0,
+        "estimated_weight_sec": 24.0,
+        "failed_count": 0,
+        "modules_count": 1,
+        "passed_count": 6,
+        "shard_id": 4,
+        "skipped_count": 0,
+        "tests_run": 6,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 26.0725,
+        "error_count": 0,
+        "estimated_weight_sec": 21.648,
+        "failed_count": 0,
+        "modules_count": 8,
+        "passed_count": 27,
+        "shard_id": 5,
+        "skipped_count": 0,
+        "tests_run": 27,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 18.2685,
+        "error_count": 0,
+        "estimated_weight_sec": 21.9065,
+        "failed_count": 0,
+        "modules_count": 10,
+        "passed_count": 45,
+        "shard_id": 6,
+        "skipped_count": 0,
+        "tests_run": 45,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 13.1518,
+        "error_count": 1,
+        "estimated_weight_sec": 22.1408,
+        "failed_count": 1,
+        "modules_count": 12,
+        "passed_count": 41,
+        "shard_id": 7,
+        "skipped_count": 1,
+        "tests_run": 44,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 20.6434,
+        "error_count": 0,
+        "estimated_weight_sec": 21.4408,
+        "failed_count": 0,
+        "modules_count": 13,
+        "passed_count": 52,
+        "shard_id": 8,
+        "skipped_count": 0,
+        "tests_run": 52,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 19.9046,
+        "error_count": 0,
+        "estimated_weight_sec": 22.4709,
+        "failed_count": 0,
+        "modules_count": 14,
+        "passed_count": 51,
+        "shard_id": 9,
+        "skipped_count": 0,
+        "tests_run": 51,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 11.1127,
+        "error_count": 1,
+        "estimated_weight_sec": 21.7963,
+        "failed_count": 3,
+        "modules_count": 15,
+        "passed_count": 57,
+        "shard_id": 10,
+        "skipped_count": 0,
+        "tests_run": 61,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 24.9029,
+        "error_count": 0,
+        "estimated_weight_sec": 21.9684,
+        "failed_count": 1,
+        "modules_count": 19,
+        "passed_count": 75,
+        "shard_id": 11,
+        "skipped_count": 0,
+        "tests_run": 76,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 27.8545,
+        "error_count": 0,
+        "estimated_weight_sec": 21.9715,
+        "failed_count": 3,
+        "modules_count": 19,
+        "passed_count": 73,
+        "shard_id": 12,
+        "skipped_count": 0,
+        "tests_run": 76,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 17.9559,
+        "error_count": 1,
+        "estimated_weight_sec": 21.9693,
+        "failed_count": 0,
+        "modules_count": 19,
+        "passed_count": 81,
+        "shard_id": 13,
+        "skipped_count": 0,
+        "tests_run": 81,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 12.6383,
+        "error_count": 0,
+        "estimated_weight_sec": 21.9724,
+        "failed_count": 0,
+        "modules_count": 19,
+        "passed_count": 81,
+        "shard_id": 14,
+        "skipped_count": 0,
+        "tests_run": 81,
+        "worker_host": "modal"
+      },
+      {
+        "elapsed_sec": 15.2767,
+        "error_count": 0,
+        "estimated_weight_sec": 21.9602,
+        "failed_count": 2,
+        "modules_count": 19,
+        "passed_count": 70,
+        "shard_id": 15,
+        "skipped_count": 0,
+        "tests_run": 72,
+        "worker_host": "modal"
+      }
+    ],
+    "rapor_parcali_20_hub_failures_present": 20,
+    "rapor_parcali_20_now_passing_modules": [
+      "test_bitemporal_sheaf_morse_and_procrustes.py",
+      "test_e20911_cadical_n17.py",
+      "test_erdos272_bosluk123_modal_sat_runner.py",
+      "test_erdos810_m12_cpsat_nauty_bound.py",
+      "test_erdos_1073_cpsat_tabu_verifier.py",
+      "test_erdos_oeis10_p805_20261209.py",
+      "test_gp_n2_optimal_pebbling_strat_cd167f42ee.py",
+      "test_k10_geodetic_chord_absorbing_n26.py",
+      "test_k10_geodetic_chord_carbon_coi0_n21.py",
+      "test_k10_xor_prime_hamiltonian_carbon_coi0.py",
+      "test_konu10_hypermem_sos_toulouse.py",
+      "test_konu12_cn7_w1753_exact_crt_spectrum.py",
+      "test_zarankiewicz_14x20_w132_asym_cube_lrat.py",
+      "test_zarankiewicz_k33_frontier_v2.py"
+    ],
+    "rapor_parcali_20_now_passing_on_modal_count": 14,
+    "rapor_parcali_20_remaining_repo_defects": [
+      "test_carbon_naples_05056_bivariate.py",
+      "test_e272_colab_build_strat_ca6a88a757.py",
+      "test_erdos272_eylem64949_12040350_h4_complete.py",
+      "test_konu12_cn3_transfer_pareto_sla.py",
+      "test_konu3_lean4checker_replay_audit.py",
+      "test_zar14x20_w135_open19_closure_20261207.py"
+    ],
+    "skipped_count": 1,
+    "skipped_tests": [
+      {
+        "module_file": "test_konu3_lean4checker_replay_audit.py",
+        "reason": "Lean4MetaAudit.olean bu konakta mevcut degil",
+        "test_id": "test_konu3_lean4checker_replay_audit.TestKonu3Lean4CheckerReplayAudit.test_live_replay_lean4_meta_audit_if_present"
+      }
+    ],
+    "sum_sequential_worker_sec": 309.7047,
+    "tar_bundle_meta": {
+      "compressed_bytes": 3942508,
+      "deleted_from_origin_main_count": 1910,
+      "packed_files": 621,
+      "raw_bytes": 11565131,
+      "skipped_large_files": []
+    },
+    "tests_run": 689
+  }
+}
