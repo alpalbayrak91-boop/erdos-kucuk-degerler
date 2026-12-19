@@ -1,0 +1,403 @@
+{
+  "paket_kodu": "FLEX-OM-DERIN-3B8A606E",
+  "public_repo": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar",
+  "head_commit": "ccd7af57d21af2d2f0128bc097c64eb4c8d4891a",
+  "git_tags": {
+    "v0.4.0": "ccd7af57d21af2d2f0128bc097c64eb4c8d4891a",
+    "v0.1.0-palomar": "e230260a66ed520e3b2f9571ada4fe6c08ed3194"
+  },
+  "palomar_identity_sha256": "9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7",
+  "clean_ci_runs": {
+    "palomar_preflight_head": {
+      "run_id": 50490796218,
+      "conclusion": "success",
+      "checked_at": "2026-12-19T13:09:59Z",
+      "status": "pass",
+      "tool_digests": {
+        "bwrap": "2ad9c9bb829c4f90daf0901766c5f1ee097d3f9616851b1cdd62b25ffb5d74b6",
+        "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+        "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+        "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+        "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+        "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+        "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+      },
+      "kernel_attempts": [
+        {
+          "argv": [
+            "/home/runner/work/_temp/palomar/trusted-checker-update/con-ron",
+            "--jobs=2",
+            "--verified"
+          ],
+          "budget_seconds": 3600,
+          "detail": "con-ron: accepted 22842 declarations (--verified)",
+          "exit_code": 0,
+          "name": "con-ron",
+          "reason": "complete",
+          "status": "accepted"
+        },
+        {
+          "argv": [
+            "/home/runner/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+          ],
+          "budget_seconds": 1800,
+          "detail": "",
+          "exit_code": 0,
+          "name": "nanoda",
+          "reason": "complete",
+          "status": "accepted"
+        }
+      ]
+    },
+    "ci_head": {
+      "run_id": 50490784611,
+      "conclusion": "success",
+      "jobs_passed": "4/4"
+    },
+    "palomar_preflight_e230260": {
+      "run_id": 50489802886,
+      "conclusion": "success"
+    },
+    "ci_e230260": {
+      "run_id": 50489757980,
+      "conclusion": "success",
+      "jobs_passed": "4/4"
+    }
+  },
+  "arms": {
+    "arm1_encapsulated_rfl": {
+      "project_name": "Erdos827NFourLePalomar",
+      "digests": {
+        "challenge_sha256": "b8618698cde631a83564c0398227eedad7530e6c282bba3cf1cf81b77901b64b",
+        "solution_sha256": "c6bc5d62a8c220702ab702951f533683eececd57868da11d12b7ac48bd07d537",
+        "comparator_clean_sha256": "dced49ed57c935d40c9bc7ba1e3108954045e6037a8360b7cc64cf9eb326f69f",
+        "lakefile_sha256": "f26c24035bebbb01442ca47bcc4769aff0a2006f388bf384cbd7a2c34a3a3855",
+        "manifest_sha256": "b90d8e7aa40d219b6d75bd4084b8d282eb6bc58173747546a29849ade5a1250a"
+      },
+      "comparator_3kernel": {
+        "returncode": 0,
+        "wall_s": 159.798,
+        "rusage": {
+          "user_s": 22.303,
+          "sys_s": 1.526,
+          "cpu_total_s": 23.829,
+          "wait4_max_rss_kb": 383280,
+          "polled_tree_peak_rss_kb": 3176908,
+          "max_rss_kb": 3176908,
+          "max_rss_mib": 3102.45,
+          "minor_faults": 10763,
+          "major_faults": 0
+        },
+        "judgement": "accepted"
+      },
+      "stages": {
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 12.436,
+          "rusage": {
+            "user_s": 8.454,
+            "sys_s": 2.905,
+            "cpu_total_s": 11.359,
+            "wait4_max_rss_kb": 1294836,
+            "polled_tree_peak_rss_kb": 2042920,
+            "max_rss_kb": 2042920,
+            "max_rss_mib": 1995.04,
+            "minor_faults": 72115,
+            "major_faults": 0
+          }
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 26.68,
+          "rusage": {
+            "user_s": 29.119,
+            "sys_s": 2.377,
+            "cpu_total_s": 31.496,
+            "wait4_max_rss_kb": 1603608,
+            "polled_tree_peak_rss_kb": 2339920,
+            "max_rss_kb": 2339920,
+            "max_rss_mib": 2285.08,
+            "minor_faults": 88309,
+            "major_faults": 0
+          }
+        },
+        "lean_trust0_axioms": {
+          "returncode": 0,
+          "wall_s": 3.743,
+          "rusage": {
+            "user_s": 2.151,
+            "sys_s": 1.305,
+            "cpu_total_s": 3.456,
+            "wait4_max_rss_kb": 2295972,
+            "polled_tree_peak_rss_kb": 2946412,
+            "max_rss_kb": 2946412,
+            "max_rss_mib": 2877.36,
+            "minor_faults": 76294,
+            "major_faults": 0
+          }
+        },
+        "leanexport_solution": {
+          "returncode": 0,
+          "wall_s": 19.034,
+          "rusage": {
+            "user_s": 15.169,
+            "sys_s": 2.12,
+            "cpu_total_s": 17.289,
+            "wait4_max_rss_kb": 3059140,
+            "polled_tree_peak_rss_kb": 3732192,
+            "max_rss_kb": 3732192,
+            "max_rss_mib": 3644.72,
+            "minor_faults": 89632,
+            "major_faults": 0
+          },
+          "export_bytes": 123349623,
+          "export_ndjson_lines": 2315429,
+          "export_sha256": "02714b0d18ea210666db232785288d1b9d800d302032fd7d53a6ed55f30df9f4"
+        },
+        "con_ron_verified_j4": {
+          "returncode": 0,
+          "wall_s": 9.469,
+          "rusage": {
+            "user_s": 17.394,
+            "sys_s": 0.337,
+            "cpu_total_s": 17.731,
+            "wait4_max_rss_kb": 431460,
+            "polled_tree_peak_rss_kb": 431460,
+            "max_rss_kb": 431460,
+            "max_rss_mib": 421.35,
+            "minor_faults": 11483,
+            "major_faults": 0
+          }
+        }
+      }
+    },
+    "arm2_batch21_verbatim": {
+      "project_name": "Erdos827NFourLeModule",
+      "digests": {
+        "challenge_sha256": "b8618698cde631a83564c0398227eedad7530e6c282bba3cf1cf81b77901b64b",
+        "solution_sha256": "12252d15865a251896385fce815dea7470f974cb82c04b67ab861ace7c686fe3",
+        "comparator_clean_sha256": "dced49ed57c935d40c9bc7ba1e3108954045e6037a8360b7cc64cf9eb326f69f",
+        "lakefile_sha256": "b111ea057e236a8e79cd8d09a21c27e709ad86e4c2b931e70170dfb082abd7d9",
+        "manifest_sha256": "795d283ea5ac9381f011a0ce3edab43ff305b97c1fc04668c5797c907a0119a8"
+      },
+      "comparator_3kernel": {
+        "returncode": 0,
+        "wall_s": 127.877,
+        "rusage": {
+          "user_s": 20.885,
+          "sys_s": 1.657,
+          "cpu_total_s": 22.542,
+          "wait4_max_rss_kb": 383312,
+          "polled_tree_peak_rss_kb": 3176940,
+          "max_rss_kb": 3176940,
+          "max_rss_mib": 3102.48,
+          "minor_faults": 11094,
+          "major_faults": 1
+        },
+        "judgement": "accepted"
+      },
+      "stages": {
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 31.471,
+          "rusage": {
+            "user_s": 9.701,
+            "sys_s": 2.832,
+            "cpu_total_s": 12.533,
+            "wait4_max_rss_kb": 1294780,
+            "polled_tree_peak_rss_kb": 2039304,
+            "max_rss_kb": 2039304,
+            "max_rss_mib": 1991.51,
+            "minor_faults": 74332,
+            "major_faults": 0
+          }
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 32.951,
+          "rusage": {
+            "user_s": 31.095,
+            "sys_s": 2.486,
+            "cpu_total_s": 33.581,
+            "wait4_max_rss_kb": 1620228,
+            "polled_tree_peak_rss_kb": 2362672,
+            "max_rss_kb": 2362672,
+            "max_rss_mib": 2307.3,
+            "minor_faults": 97502,
+            "major_faults": 0
+          }
+        },
+        "lean_trust0_axioms": {
+          "returncode": 0,
+          "wall_s": 6.379,
+          "rusage": {
+            "user_s": 2.442,
+            "sys_s": 1.435,
+            "cpu_total_s": 3.877,
+            "wait4_max_rss_kb": 2290404,
+            "polled_tree_peak_rss_kb": 2955596,
+            "max_rss_kb": 2955596,
+            "max_rss_mib": 2886.32,
+            "minor_faults": 76113,
+            "major_faults": 0
+          }
+        },
+        "leanexport_solution": {
+          "returncode": 0,
+          "wall_s": 22.722,
+          "rusage": {
+            "user_s": 15.693,
+            "sys_s": 2.157,
+            "cpu_total_s": 17.85,
+            "wait4_max_rss_kb": 3059700,
+            "polled_tree_peak_rss_kb": 3732512,
+            "max_rss_kb": 3732512,
+            "max_rss_mib": 3645.03,
+            "minor_faults": 89338,
+            "major_faults": 0
+          },
+          "export_bytes": 123350585,
+          "export_ndjson_lines": 2315449,
+          "export_sha256": "591691a31a7e3d1f06d1545d6b1cbf18bc4ed05e77e70db26848561395d20a42"
+        },
+        "con_ron_verified_j4": {
+          "returncode": 0,
+          "wall_s": 11.322,
+          "rusage": {
+            "user_s": 17.421,
+            "sys_s": 0.5,
+            "cpu_total_s": 17.921,
+            "wait4_max_rss_kb": 435480,
+            "polled_tree_peak_rss_kb": 433368,
+            "max_rss_kb": 435480,
+            "max_rss_mib": 425.27,
+            "minor_faults": 16047,
+            "major_faults": 0
+          }
+        }
+      }
+    },
+    "arm3_monolithic_mathlib": {
+      "project_name": "Erdos827NFourLeMonolithic",
+      "digests": {
+        "challenge_sha256": "b8618698cde631a83564c0398227eedad7530e6c282bba3cf1cf81b77901b64b",
+        "solution_sha256": "628a424e6073f95d916e15899120d8db1a403a89e138769d97aa0ef8ea2cc22e",
+        "comparator_clean_sha256": "dced49ed57c935d40c9bc7ba1e3108954045e6037a8360b7cc64cf9eb326f69f",
+        "lakefile_sha256": "799fc45a2b65dcd56d258c5e306b16e5a380f05b129098245f96e4ef9ed9f093",
+        "manifest_sha256": "422c819ad1daa6ab02b5405edfccd51bd40eb513aa3941b94db0b1a700b7eebc"
+      },
+      "comparator_3kernel": {
+        "returncode": 0,
+        "wall_s": 124.953,
+        "rusage": {
+          "user_s": 20.063,
+          "sys_s": 1.446,
+          "cpu_total_s": 21.509,
+          "wait4_max_rss_kb": 380996,
+          "polled_tree_peak_rss_kb": 7012564,
+          "max_rss_kb": 7012564,
+          "max_rss_mib": 6848.21,
+          "minor_faults": 10741,
+          "major_faults": 1
+        },
+        "judgement": "accepted"
+      },
+      "stages": {
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 10.707,
+          "rusage": {
+            "user_s": 8.624,
+            "sys_s": 2.94,
+            "cpu_total_s": 11.564,
+            "wait4_max_rss_kb": 1303336,
+            "polled_tree_peak_rss_kb": 2062496,
+            "max_rss_kb": 2062496,
+            "max_rss_mib": 2014.16,
+            "minor_faults": 72878,
+            "major_faults": 0
+          }
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 87.981,
+          "rusage": {
+            "user_s": 43.615,
+            "sys_s": 7.718,
+            "cpu_total_s": 51.333,
+            "wait4_max_rss_kb": 2794104,
+            "polled_tree_peak_rss_kb": 3658336,
+            "max_rss_kb": 3658336,
+            "max_rss_mib": 3572.59,
+            "minor_faults": 126977,
+            "major_faults": 4261
+          }
+        },
+        "lean_trust0_axioms": {
+          "returncode": 0,
+          "wall_s": 81.226,
+          "rusage": {
+            "user_s": 4.569,
+            "sys_s": 3.826,
+            "cpu_total_s": 8.395,
+            "wait4_max_rss_kb": 4537752,
+            "polled_tree_peak_rss_kb": 5187392,
+            "max_rss_kb": 5187392,
+            "max_rss_mib": 5065.81,
+            "minor_faults": 137649,
+            "major_faults": 3586
+          }
+        },
+        "leanexport_solution": {
+          "returncode": 0,
+          "wall_s": 69.968,
+          "rusage": {
+            "user_s": 19.172,
+            "sys_s": 4.392,
+            "cpu_total_s": 23.564,
+            "wait4_max_rss_kb": 6879160,
+            "polled_tree_peak_rss_kb": 7552144,
+            "max_rss_kb": 7552144,
+            "max_rss_mib": 7375.14,
+            "minor_faults": 174106,
+            "major_faults": 5831
+          },
+          "export_bytes": 123350585,
+          "export_ndjson_lines": 2315449,
+          "export_sha256": "591691a31a7e3d1f06d1545d6b1cbf18bc4ed05e77e70db26848561395d20a42"
+        },
+        "con_ron_verified_j4": {
+          "returncode": 0,
+          "wall_s": 6.282,
+          "rusage": {
+            "user_s": 15.574,
+            "sys_s": 0.392,
+            "cpu_total_s": 15.966,
+            "wait4_max_rss_kb": 449872,
+            "polled_tree_peak_rss_kb": 443960,
+            "max_rss_kb": 449872,
+            "max_rss_mib": 439.33,
+            "minor_faults": 9784,
+            "major_faults": 0
+          }
+        }
+      }
+    }
+  },
+  "comparative_ratios_monolithic_over_targeted": {
+    "arm3_vs_arm1_build_solution_cpu_x": 1.6298,
+    "arm3_vs_arm2_build_solution_cpu_x": 1.5286,
+    "arm3_vs_arm1_build_solution_wall_x": 3.2976,
+    "arm3_vs_arm2_build_solution_wall_x": 2.6701,
+    "arm3_vs_arm1_build_solution_rss_x": 1.5634,
+    "arm3_vs_arm2_build_solution_rss_x": 1.5484,
+    "arm3_vs_arm1_leanexport_cpu_x": 1.3629,
+    "arm3_vs_arm2_leanexport_cpu_x": 1.3201,
+    "arm3_vs_arm1_leanexport_rss_x": 2.0235,
+    "arm3_vs_arm1_export_bytes_x": 1.0,
+    "arm3_vs_arm1_con_ron_cpu_x": 0.9005,
+    "arm3_vs_arm1_comparator_cpu_x": 0.9026,
+    "arm3_vs_arm1_comparator_wall_x": 0.7819,
+    "arm3_vs_arm1_comparator_rss_x": 2.2074
+  }
+}
