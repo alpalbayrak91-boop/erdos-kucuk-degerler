@@ -1,0 +1,22 @@
+{
+  "account": "mulayimabi98@gmail.com",
+  "completed_utc": "2026-12-19T14:21:16Z",
+  "currency": "USD",
+  "modal_run_id": "ap-ThSPtfwjhQD9FqSYKxL9dB",
+  "model": "Gemini 4 Carbon (Carbon, TASK kipi)",
+  "open_global_targets": {
+    "Ramsey_R3_10_40_I10_eq_0": {
+      "best_verified_deg9_I10": 20,
+      "best_verified_unrestricted_I10": 17,
+      "status": "UNVERIFIED_ACIK"
+    },
+    "Shannon_C7_5_ge_368": {
+      "best_verified_lower_bound": 367,
+      "certified_exact_alpha_c7_3": 33,
+      "full_3x7_slab_width3_ax0_r0_60s_status": "UNKNOWN",
+      "status": "UNVERIFIED_ACIK"
+    }
+  },
+  "package_code": "STRAT-73CA0129DA",
+  "version": "v17_mulayimabi98"
+}
