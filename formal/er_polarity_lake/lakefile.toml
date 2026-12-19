@@ -1,0 +1,29 @@
+name = "er_polarity_lake"
+version = "0.1.0"
+defaultTargets = [
+  "ErPolarityGf4C4Free",
+  "ErPolarityGf8C4Free",
+  "ErPolarityGf9C4Free",
+  "Er11Pgl3SymmetryBreaking",
+  "Fc765Fc159PolarityBridge"
+]
+
+[[lean_lib]]
+name = "ErPolarityGf4C4Free"
+srcDir = ".."
+
+[[lean_lib]]
+name = "ErPolarityGf8C4Free"
+srcDir = ".."
+
+[[lean_lib]]
+name = "ErPolarityGf9C4Free"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Er11Pgl3SymmetryBreaking"
+srcDir = ".."
+
+[[lean_lib]]
+name = "Fc765Fc159PolarityBridge"
+srcDir = ".."
