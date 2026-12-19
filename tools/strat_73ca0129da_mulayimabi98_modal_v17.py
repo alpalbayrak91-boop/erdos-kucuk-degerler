@@ -52,23 +52,22 @@ for _p in (str(THIS_DIR), str(MODAL_DIR)):
 
 try:
     modal = importlib.import_module("modal")
-except ImportError:  # pragma: no cover
+except (ImportError, AttributeError):  # pragma: no cover
     modal = None
 
 try:
-    from budget_guard import (
-        LiveModalBillingHardStopGuard,
-        MODAL_CPU_NANO_USD_PER_CORE_SEC,
-        MODAL_RAM_NANO_USD_PER_GIB_SEC,
-        MODAL_STARTER_POOL_NANO_USD,
-        MODAL_STARTER_SAFE_CAP_NANO_USD,
-        ModalStarterBudgetGuard,
-        NANO_USD_PER_USD,
-        check_modal_token_preflight,
-        decimal_usd_to_nano_usd,
-        resolve_modal_cli_binary,
-    )
-except ImportError:  # pragma: no cover - inside remote Modal container
+    _bg = importlib.import_module("budget_guard")
+    LiveModalBillingHardStopGuard = _bg.LiveModalBillingHardStopGuard
+    MODAL_CPU_NANO_USD_PER_CORE_SEC = _bg.MODAL_CPU_NANO_USD_PER_CORE_SEC
+    MODAL_RAM_NANO_USD_PER_GIB_SEC = _bg.MODAL_RAM_NANO_USD_PER_GIB_SEC
+    MODAL_STARTER_POOL_NANO_USD = _bg.MODAL_STARTER_POOL_NANO_USD
+    MODAL_STARTER_SAFE_CAP_NANO_USD = _bg.MODAL_STARTER_SAFE_CAP_NANO_USD
+    ModalStarterBudgetGuard = _bg.ModalStarterBudgetGuard
+    NANO_USD_PER_USD = _bg.NANO_USD_PER_USD
+    check_modal_token_preflight = _bg.check_modal_token_preflight
+    decimal_usd_to_nano_usd = _bg.decimal_usd_to_nano_usd
+    resolve_modal_cli_binary = _bg.resolve_modal_cli_binary
+except (ImportError, AttributeError):  # pragma: no cover
     LiveModalBillingHardStopGuard = None  # type: ignore
     ModalStarterBudgetGuard = None  # type: ignore
     NANO_USD_PER_USD = 1_000_000_000
@@ -81,24 +80,22 @@ except ImportError:  # pragma: no cover - inside remote Modal container
     resolve_modal_cli_binary = None  # type: ignore
 
 try:
-    from modal_colab_partition import (
-        POOL_MODAL_FREE_30,
-        WorkloadDescriptor,
-        load_partition_contract_json,
-        verify_batch_non_collision,
-    )
-except ImportError:  # pragma: no cover
+    _mcp_mod = importlib.import_module("modal_colab_partition")
+    POOL_MODAL_FREE_30 = _mcp_mod.POOL_MODAL_FREE_30
+    WorkloadDescriptor = _mcp_mod.WorkloadDescriptor
+    load_partition_contract_json = _mcp_mod.load_partition_contract_json
+    verify_batch_non_collision = _mcp_mod.verify_batch_non_collision
+except (ImportError, AttributeError):  # pragma: no cover
     POOL_MODAL_FREE_30 = "MODAL_FREE_30_SERVERLESS"
     WorkloadDescriptor = None  # type: ignore
     load_partition_contract_json = None  # type: ignore
     verify_batch_non_collision = None  # type: ignore
 
 try:
-    from sat_ce_modal_dispatcher import (
-        PersistentModalSpendLedger,
-        evaluate_host_cpu_guard,
-    )
-except ImportError:  # pragma: no cover
+    _scd_mod = importlib.import_module("sat_ce_modal_dispatcher")
+    PersistentModalSpendLedger = _scd_mod.PersistentModalSpendLedger
+    evaluate_host_cpu_guard = _scd_mod.evaluate_host_cpu_guard
+except (ImportError, AttributeError):  # pragma: no cover
     PersistentModalSpendLedger = None  # type: ignore
     evaluate_host_cpu_guard = None  # type: ignore
 
@@ -615,7 +612,7 @@ def solve_single_3slab_cpsat_and_dualsat(
     cpsat_time_s: float = 8.5,
     num_workers: int = 4,
 ) -> Dict[str, Any]:
-    from ortools.sat.python import cp_model  # type: ignore
+    cp_model = importlib.import_module("ortools.sat.python.cp_model")  # type: ignore
     _pysat_card = importlib.import_module("pysat.card")
     CardEnc, EncType = _pysat_card.CardEnc, _pysat_card.EncType
     Solver = importlib.import_module("pysat.solvers").Solver
@@ -1316,7 +1313,7 @@ def solve_monolithic_3vertex_60s_cpsat_core(
     time_limit_sec: float = 60.0,
     num_workers: int = 4,
 ) -> Dict[str, Any]:
-    from ortools.sat.python import cp_model  # type: ignore
+    cp_model = importlib.import_module("ortools.sat.python.cp_model")  # type: ignore
 
     t0 = time.perf_counter()
     verts, m_sub, deg_sub, seed_e = extract_induced_complement_triple(masks, triple)
@@ -1679,7 +1676,7 @@ def solve_e136_n11_k10_zero_p4_spectrum_targets(
     p3_targets: Sequence[int],
     per_target_sec: float = 18.0,
 ) -> Dict[str, Any]:
-    from ortools.sat.python import cp_model  # type: ignore
+    cp_model = importlib.import_module("ortools.sat.python.cp_model")  # type: ignore
     _pysat_card = importlib.import_module("pysat.card")
     CardEnc, EncType = _pysat_card.CardEnc, _pysat_card.EncType
     Solver = importlib.import_module("pysat.solvers").Solver

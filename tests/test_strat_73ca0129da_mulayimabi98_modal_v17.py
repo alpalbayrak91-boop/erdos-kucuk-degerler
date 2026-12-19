@@ -22,14 +22,20 @@ for _cand in (
     REPO_ROOT.parent / "modal-paralel-dogrulayici",
     REPO_ROOT.parent.parent / "modal-paralel-dogrulayici",
 ):
-    if _cand.is_dir() and str(_cand) not in sys.path:
+    if _cand.is_dir():
+        if str(_cand) in sys.path:
+            sys.path.remove(str(_cand))
         sys.path.insert(0, str(_cand))
 
-import strat_73ca0129da_mulayimabi98_modal_v17 as v17
+import importlib
 try:
-    from budget_guard import LiveModalBillingHardStopGuard
-    from sat_ce_modal_dispatcher import PersistentModalSpendLedger
-except ImportError:  # pragma: no cover
+    from tools import strat_73ca0129da_mulayimabi98_modal_v17 as v17
+except (ImportError, AttributeError):  # pragma: no cover
+    v17 = importlib.import_module("strat_73ca0129da_mulayimabi98_modal_v17")
+try:
+    LiveModalBillingHardStopGuard = importlib.import_module("budget_guard").LiveModalBillingHardStopGuard
+    PersistentModalSpendLedger = importlib.import_module("sat_ce_modal_dispatcher").PersistentModalSpendLedger
+except (ImportError, AttributeError):  # pragma: no cover
     LiveModalBillingHardStopGuard = None  # type: ignore
     PersistentModalSpendLedger = None  # type: ignore
 
