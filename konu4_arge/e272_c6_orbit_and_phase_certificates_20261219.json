@@ -1,0 +1,210 @@
+{
+  "module_a_dyadic_blocks_and_p6_partitions": {
+    "c6_double_occupancy_min_phi": 3,
+    "connected_blocks_checked": 861,
+    "cost1_typeII_count": 2,
+    "cost1_typeI_count": 36,
+    "p6_count": 11,
+    "partitions": [
+      {
+        "closed_directly_by_r_blk_ge_3": false,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          6
+        ],
+        "r_odd": 1
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": false,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          5,
+          1
+        ],
+        "r_odd": 2
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": false,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          4,
+          2
+        ],
+        "r_odd": 2
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          4,
+          1,
+          1
+        ],
+        "r_odd": 3
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": false,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          3,
+          3
+        ],
+        "r_odd": 2
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          3,
+          2,
+          1
+        ],
+        "r_odd": 3
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 4,
+        "partition": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "r_odd": 4
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 3,
+        "partition": [
+          2,
+          2,
+          2
+        ],
+        "r_odd": 3
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 4,
+        "partition": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "r_odd": 4
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 5,
+        "partition": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "r_odd": 5
+      },
+      {
+        "closed_directly_by_r_blk_ge_3": true,
+        "dyadic_block_universal_lb": 6,
+        "partition": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "r_odd": 6
+      }
+    ],
+    "r_odd_ge_3_count": 7
+  },
+  "module_b_subgroup_interval_and_scaling": {
+    "counterexamples": 0,
+    "nonempty_ap_hits": 1939,
+    "scaling_g_verified_max": 12,
+    "subgroup_interval_trials": 5000
+  },
+  "module_c_r_blk_1_single_kink": {
+    "opposite_sign_1step_survivors": 0,
+    "same_sign_d9_t3_x8_1step_counterexample_confirmed": true,
+    "single_kink_configs_verified": 125,
+    "zero_kink_d0_max_verified": 15
+  },
+  "module_d_r_blk_2_two_blocks": {
+    "checked_33_cross_orbit_configs": 1112,
+    "checked_33_same_orbit_configs": 4,
+    "checked_42_configs": 1324,
+    "checked_51_configs": 928,
+    "sporadic_33_pair_2_12_survivors": [
+      4,
+      6
+    ],
+    "sporadic_33_pair_m4_3_survivors": []
+  },
+  "module_e_phase_transitions_and_n33_induction": {
+    "n33_z34_sets": [
+      [1, 9, 17, 25],
+      [1, 9, 17, 25, 33],
+      [5, 11, 17, 23],
+      [5, 11, 17, 23, 29],
+      [9, 11, 13, 15, 17],
+      [9, 11, 13, 15, 17, 19],
+      [9, 11, 13, 15, 17, 19, 21],
+      [9, 11, 13, 15, 17, 19, 21, 23],
+      [9, 11, 13, 15, 17, 19, 21, 23, 25],
+      [9, 13, 17, 21],
+      [9, 13, 17, 21, 25],
+      [9, 17, 25, 33],
+      [11, 13, 15, 17],
+      [11, 13, 15, 17, 19],
+      [11, 13, 15, 17, 19, 21],
+      [11, 13, 15, 17, 19, 21, 23],
+      [11, 13, 15, 17, 19, 21, 23, 25],
+      [11, 14, 17, 20],
+      [11, 14, 17, 20, 23],
+      [11, 17, 23, 29],
+      [13, 15, 17, 19],
+      [13, 15, 17, 19, 21],
+      [13, 15, 17, 19, 21, 23],
+      [13, 15, 17, 19, 21, 23, 25],
+      [13, 17, 21, 25],
+      [14, 17, 20, 23],
+      [15, 16, 17, 18],
+      [15, 16, 17, 18, 19],
+      [15, 17, 19, 21],
+      [15, 17, 19, 21, 23],
+      [15, 17, 19, 21, 23, 25],
+      [16, 17, 18, 19],
+      [17, 19, 21, 23],
+      [17, 19, 21, 23, 25]
+    ],
+    "n34_to_n36_step_extensions": [
+      {"N": 34, "choose2_N": 561, "delta": 3, "g_card": 558, "pairwise_ap_checks": 155403},
+      {"N": 35, "choose2_N": 595, "delta": 3, "g_card": 592, "pairwise_ap_checks": 174936},
+      {"N": 36, "choose2_N": 630, "delta": 3, "g_card": 627, "pairwise_ap_checks": 196251}
+    ],
+    "n7_n8_exact": {
+      "N7_exact_Delta6": 21,
+      "N7_exact_M6": 0,
+      "N8_exact_Delta6_including_crooked": 12,
+      "N8_exact_M6_including_crooked": 16,
+      "N8_maximizer_zq": [3, 5],
+      "N8_ordered_zq_pairs_checked": 56
+    },
+    "phase_seeds": [
+      {"N0": 8, "c_abs": [1, 2, 4, 6, 7, 8], "c_rel": [-2, -1, 1, 3, 4, 5], "choose2_N0": 28, "delta_upper_bound": 12, "g_card": 16, "pairwise_ap_checks": 120, "x_card": 1, "y_card": 3, "z": 3, "z_card": 12},
+      {"N0": 9, "c_abs": [1, 2, 4, 6, 8, 9], "c_rel": [-4, -3, -1, 1, 3, 4], "choose2_N0": 36, "delta_upper_bound": 7, "g_card": 29, "pairwise_ap_checks": 406, "x_card": 2, "y_card": 5, "z": 5, "z_card": 22},
+      {"N0": 13, "c_abs": [3, 4, 6, 8, 10, 11], "c_rel": [-4, -3, -1, 1, 3, 4], "choose2_N0": 78, "delta_upper_bound": 6, "g_card": 72, "pairwise_ap_checks": 2556, "x_card": 6, "y_card": 41, "z": 7, "z_card": 25},
+      {"N0": 17, "c_abs": [5, 6, 8, 10, 12, 13], "c_rel": [-4, -3, -1, 1, 3, 4], "choose2_N0": 136, "delta_upper_bound": 5, "g_card": 131, "pairwise_ap_checks": 8515, "x_card": 10, "y_card": 93, "z": 9, "z_card": 28},
+      {"N0": 25, "c_abs": [5, 7, 11, 15, 19, 21], "c_rel": [-8, -6, -2, 2, 6, 8], "choose2_N0": 300, "delta_upper_bound": 4, "g_card": 296, "pairwise_ap_checks": 43660, "x_card": 18, "y_card": 247, "z": 13, "z_card": 31},
+      {"N0": 33, "c_abs": [9, 11, 15, 19, 23, 25], "c_rel": [-8, -6, -2, 2, 6, 8], "choose2_N0": 528, "delta_upper_bound": 3, "g_card": 525, "pairwise_ap_checks": 137550, "x_card": 26, "y_card": 465, "z": 17, "z_card": 34}
+    ]
+  },
+  "packet": "FLEX-OM-DERIN-00DECD55",
+  "problem": "Erdos Problem #272 - c = 6 Analytical Orbit-Block Lower Bounds & Universal N >= 33 Induction",
+  "status": "ALL_CHECKS_PASSED",
+  "topic": "KONU-4-ONCU-ARGE-VITRIN"
+}
