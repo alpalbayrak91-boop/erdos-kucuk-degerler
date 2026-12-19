@@ -1,0 +1,110 @@
+{
+  "version": "0.1.0",
+  "sandboxed": true,
+  "report": {
+    "resolve_dependencies": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "kernel_reports": {
+      "nanoda": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "con-ron": {
+        "output": {
+          "proc": {
+            "stdout": "con-ron: accepted 11430 declarations (--verified)\n",
+            "stderr": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\n"
+          }
+        },
+        "judgement": "success"
+      },
+      "Lean default": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      }
+    },
+    "export_solution": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "export_challenge": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "config": {
+      "theorem_names": [
+        "WrittenOnTheWallII.GraphConjecture16.conjecture16"
+      ],
+      "solution_module": "Solution",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "definition_names": null,
+      "challenge_module": "Challenge"
+    },
+    "compare_statements": {
+      "output": {
+        "str": {
+          "string": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "check_axioms": {
+      "output": {
+        "str": {
+          "string": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "build_solution": {
+      "output": {
+        "proc": {
+          "stdout": "Built Solution (21s)\ninfo: Solution.lean:1139:0: 'WrittenOnTheWallII.GraphConjecture16.conjecture16' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (2597 jobs).\n",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "build_challenge": {
+      "output": {
+        "proc": {
+          "stdout": "Built Challenge (5.4s)\nwarning: Challenge.lean:33:8: declaration uses `sorry`\nBuild completed successfully (2597 jobs).\n",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    }
+  },
+  "judgement": "accepted"
+}

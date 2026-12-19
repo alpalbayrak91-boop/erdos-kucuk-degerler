@@ -1,0 +1,122 @@
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 16: Induced Bipartite Lower Bound via Neighborhood Contraction and Geodesic Parity"
+  description: >-
+    Standalone Lean 4 and Mathlib formalization proving WrittenOnTheWallII.GraphConjecture16.conjecture16
+    from google-deepmind/formal-conjectures: for every finite nontrivial connected simple graph G,
+    the maximum order b(G) of an induced bipartite subgraph satisfies
+    2 * (r - 1) + maxL <= b(G), where r = G.radius.toNat is the graph radius and
+    maxL is the maximum over vertices v of the independence number of the open neighborhood
+    subgraph G[N(v)]. The proof establishes the auxiliary pointed theorem bipartite_ge_two_rad
+    (every vertex u in a finite connected graph with r >= 1 belongs to an induced bipartite
+    subgraph of order at least 2 * r) by strong induction on |V(G)|, combining closed-neighborhood
+    contraction G / N[u] when N(u) is non-complete with simplicial vertex deletion and a
+    two-geodesic parity coloring when N(u) is a clique, then contracts N[v] at a vertex v
+    achieving maxL.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C12"
+    - "05C69"
+    - "05C35"
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "other"
+    location: "Conjecture 16 (Graffiti.pc #19)"
+    relationship: "independently-proves"
+    license: "unknown"
+    author_endorsement: "not-contacted"
+    note: >-
+      Source conjecture stating b(G) >= 2 * (rad(G) - 1) + max_v alpha(G[N(v)]) for every
+      connected nontrivial finite simple graph G, proved constructively here by closed-neighborhood
+      contraction, simplicial deletion, and two-geodesic parity coloring.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/4489be7ac2d63a9b10b40960ded56f3191755336/FormalConjectures/WrittenOnTheWallII/GraphConjecture16.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0, git blob SHA 67b8c486893e9125c3f3ebc07ac2aec2423b2fe4) of the
+      target statement WrittenOnTheWallII.GraphConjecture16.conjecture16, together with verbatim
+      definitions SimpleGraph.largestInducedBipartiteSubgraphSize, SimpleGraph.b (from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Induced.lean, blob SHA
+      26fffacd966e29d73c79c9679976542edc71b6b7), and SimpleGraph.indepNeighborsCard (from
+      FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Independence.lean, blob SHA
+      16487ed2e4648c2375a6177134fdaed61d5744ed).
+
+status:
+  scope: >-
+    Proved: WrittenOnTheWallII.GraphConjecture16.conjecture16 in the exact formal-conjectures
+    statement for all finite nontrivial connected simple graphs. Equality-case characterization
+    and infinite-graph analogues are outside the scope of Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google)"
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI agent wrote the Lean 4 proof against Mathlib (rev 6ebcce37335bcb6bca64596e5d57bb3035648030)
+        on Lean v4.37.0-rc1 using narrow Mathlib imports and verified Solution against Challenge
+        with sandboxed lake comparator across Lean default kernel, NanoDa, and con-ron
+        (11430 verified declarations).
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "0 USD (subscription-based usage)"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author directed the agent to formalize solved statements in
+        google-deepmind/formal-conjectures and package them in the Palomar v0.4 layout.
+  spend_usd: "0 USD (subscription-based usage)"
+  notes: >-
+    Produced by an AI agent and mechanically checked by Lean default kernel, NanoDa, and con-ron.
+    The human author directed the work and is responsible for the repository, without a
+    line-by-line human mathematical review.
+
+fidelity:
+  divergences: >-
+    None in definitions or theorem signature: Challenge.lean reproduces
+    SimpleGraph.largestInducedBipartiteSubgraphSize, SimpleGraph.b, SimpleGraph.indepNeighborsCard,
+    and WrittenOnTheWallII.GraphConjecture16.conjecture16 character-for-character from
+    google-deepmind/formal-conjectures commit 4489be7ac2d63a9b10b40960ded56f3191755336, importing
+    the four required Mathlib modules directly instead of FormalConjecturesUtil.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Independently audited for token-by-token upstream parity against
+    FormalConjectures/WrittenOnTheWallII/GraphConjecture16.lean and verified by sandboxed
+    3-kernel lake comparator (Lean default kernel, nanoda_bin, and con-ron --verified with
+    11430 accepted declarations) using only standard axioms propext, Quot.sound, Classical.choice.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture16"
+  statements:
+    - source: "Written on the Wall II Conjecture 16 (FormalConjectures/WrittenOnTheWallII/GraphConjecture16.lean)"
+      lean: "WrittenOnTheWallII.GraphConjecture16.conjecture16"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña (Written on the Wall II / Graffiti.pc); google-deepmind/formal-conjectures.
