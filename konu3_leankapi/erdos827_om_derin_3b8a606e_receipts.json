@@ -1,0 +1,2612 @@
+{
+  "package_code": "FLEX-OM-DERIN-3B8A606E",
+  "target_finding": "BLG-OM-3B8A606E",
+  "target_episode": "V15-TUR-20261214093105-19EBA9",
+  "public_archive": {
+    "repository": "alpalbayrak91-boop/erdos827-n-four-le-palomar",
+    "repository_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar",
+    "commit_sha": "ccd7af57d21af2d2f0128bc097c64eb4c8d4891a",
+    "release_tag": "v0.4.0",
+    "release_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar/releases/tag/v0.4.0",
+    "clean_ci_run_id": 50490784611,
+    "clean_ci_run_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar/actions/runs/50490784611",
+    "palomar_preflight_run_id": 50490796218,
+    "palomar_preflight_run_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar/actions/runs/50490796218",
+    "palomar_registration_identity_sha256": "9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7"
+  },
+  "upstream_formal_conjectures": {
+    "commit": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+    "path": "FormalConjectures/ErdosProblems/827.lean",
+    "git_blob_sha1": "9c47d558079630eaef0761d87c22bc16f34fc1c4",
+    "raw_b64": "Ly0KQ29weXJpZ2h0IDIwMjYgVGhlIEZvcm1hbCBDb25qZWN0dXJlcyBBdXRob3JzLgoKTGljZW5zZWQgdW5kZXIgdGhlIEFwYWNoZSBMaWNlbnNlLCBWZXJzaW9uIDIuMCAodGhlICJMaWNlbnNlIik7CnlvdSBtYXkgbm90IHVzZSB0aGlzIGZpbGUgZXhjZXB0IGluIGNvbXBsaWFuY2Ugd2l0aCB0aGUgTGljZW5zZS4KWW91IG1heSBvYnRhaW4gYSBjb3B5IG9mIHRoZSBMaWNlbnNlIGF0CgogICAgaHR0cHM6Ly93d3cuYXBhY2hlLm9yZy9saWNlbnNlcy9MSUNFTlNFLTIuMAoKVW5sZXNzIHJlcXVpcmVkIGJ5IGFwcGxpY2FibGUgbGF3IG9yIGFncmVlZCB0byBpbiB3cml0aW5nLCBzb2Z0d2FyZQpkaXN0cmlidXRlZCB1bmRlciB0aGUgTGljZW5zZSBpcyBkaXN0cmlidXRlZCBvbiBhbiAiQVMgSVMiIEJBU0lTLApXSVRIT1VUIFdBUlJBTlRJRVMgT1IgQ09ORElUSU9OUyBPRiBBTlkgS0lORCwgZWl0aGVyIGV4cHJlc3Mgb3IgaW1wbGllZC4KU2VlIHRoZSBMaWNlbnNlIGZvciB0aGUgc3BlY2lmaWMgbGFuZ3VhZ2UgZ292ZXJuaW5nIHBlcm1pc3Npb25zIGFuZApsaW1pdGF0aW9ucyB1bmRlciB0aGUgTGljZW5zZS4KLS8KbW9kdWxlCgpwdWJsaWMgaW1wb3J0IEZvcm1hbENvbmplY3R1cmVzVXRpbAoKLy0hCiMgRXJkxZFzIFByb2JsZW0gODI3CgoqUmVmZXJlbmNlczoqCi0gW2VyZG9zcHJvYmxlbXMuY29tLzgyN10oaHR0cHM6Ly93d3cuZXJkb3Nwcm9ibGVtcy5jb20vODI3KQotIFtFcjc1aF0gRXJkxZFzLCBQLiwgKlNvbWUgcHJvYmxlbXMgb24gZWxlbWVudGFyeSBnZW9tZXRyeSouIEF1c3RyYWwuIE1hdGguIFNvYy4gR2F6LiAyICgxOTc1KSwKICAyLTMuCi0gW0VyNzhjXSBFcmTFkXMsIFAuLCAqU29tZSBtb3JlIHByb2JsZW1zIG9uIGVsZW1lbnRhcnkgZ2VvbWV0cnkqLiBBdXN0cmFsLiBNYXRoLiBTb2MuIEdhei4gNQogICgxOTc4KSwgNTItNTQuCi0gW01hUm8xNV0gTWFydMOtbmV6LCBMLiBhbmQgUm9sZMOhbi1QZW5zYWRvLCBFLiwgKlBvaW50cyBkZWZpbmluZyB0cmlhbmdsZXMgd2l0aCBkaXN0aW5jdAogIGNpcmN1bXJhZGlpKi4gQWN0YSBNYXRoLiBIdW5nYXIuIDE0NSAoMjAxNSksIDEzNi0xNDEuCiAgW2FyWGl2OjE0MDIuNjI3Nl0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzE0MDIuNjI3NikKLSBbTVJSMTVdIE1hcnTDrW5lei1TYW5kb3ZhbCwgTC4sIFJhZ2dpLCBNLiwgYW5kIFJvbGTDoW4tUGVuc2FkbywgRS4sICpBIHN1bmZsb3dlciBhbnRpLVJhbXNleQogIHRoZW9yZW0gYW5kIGl0cyBhcHBsaWNhdGlvbnMqLiBbYXJYaXY6MTUwNS4wNTE3MF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzE1MDUuMDUxNzApICgyMDE1KS4KLS8KCkBbZXhwb3NlXSBwdWJsaWMgc2VjdGlvbgoKb3BlbiBGaWx0ZXIgQXN5bXB0b3RpY3MgRXVjbGlkZWFuR2VvbWV0cnkKCm5hbWVzcGFjZSBFcmRvczgyNwoKLy0tIFRoZSBwb2ludHMgb2YgYFNgIGxpZSBvbiBhIGNpcmNsZSBvZiByYWRpdXMgYHJgLiAtLwpkZWYgT25DaXJjbGVPZlJhZGl1cyAoUyA6IEZpbnNldCDihJ3CsikgKHIgOiDihJ0pIDogUHJvcCA6PQogIOKIgyBjIDog4oSdwrIsIOKIgCBwIOKIiCBTLCBkaXN0IHAgYyA9IHIKCi8tLSBEaXN0aW5jdCB0cmlwbGVzIG9mIHBvaW50cyBvZiBgU2AgbmV2ZXIgbGllIG9uIGNpcmNsZXMgb2YgdGhlIHNhbWUgcmFkaXVzLiBGb3IgYSBzZXQgd2l0aCBubwp0aHJlZSBjb2xsaW5lYXIgcG9pbnRzLCBldmVyeSB0cmlwbGUgbGllcyBvbiBleGFjdGx5IG9uZSBjaXJjbGUsIHNvIHRoaXMgc2F5cyB0aGF0IHRoZQokXGJpbm9te3xTfH17M30kIGNpcmN1bXJhZGlpIGFyZSBwYWlyd2lzZSBkaWZmZXJlbnQuIC0vCmRlZiBIYXNEaXN0aW5jdENpcmN1bXJhZGlpIChTIDogRmluc2V0IOKEncKyKSA6IFByb3AgOj0KICDiiIAgVCDiioYgUywg4oiAIFQnIOKKhiBTLCBULmNhcmQgPSAzIOKGkiBUJy5jYXJkID0gMyDihpIgVCDiiaAgVCcg4oaSCiAgICDiiIAgciA6IOKEnSwgT25DaXJjbGVPZlJhZGl1cyBUIHIg4oaSIMKsIE9uQ2lyY2xlT2ZSYWRpdXMgVCcgcgoKLy0tICRuX2skOiB0aGUgbGVhc3QgJG0kIHN1Y2ggdGhhdCBldmVyeSBzZXQgb2YgJG0kIHBvaW50cyBvZiAkXG1hdGhiYntSfV4yJCBpbiBnZW5lcmFsIHBvc2l0aW9uCihubyB0aHJlZSBjb2xsaW5lYXIsIG5vIGZvdXIgY29uY3ljbGljKSBjb250YWlucyAkayQgcG9pbnRzIHdob3NlICRcYmlub217a317M30kIHRyaXBsZXMKZGV0ZXJtaW5lIGNpcmNsZXMgb2YgcGFpcndpc2UgZGlmZmVyZW50IHJhZGlpLiBCeSBbTWFSbzE1XSBzdWNoIGFuICRtJCBleGlzdHMgZm9yIGV2ZXJ5ICRrJCwgc28KYHNJbmZgIGlzIGEgdHJ1ZSBtaW5pbXVtLiAtLwpub25jb21wdXRhYmxlIGRlZiBuIChrIDog4oSVKSA6IOKElSA6PQogIHNJbmYge20gOiDihJUgfCDiiIAgWCA6IEZpbnNldCDihJ3CsiwgWC5jYXJkID0gbSDihpIgSW5HZW5lcmFsUG9zaXRpb24gKFggOiBTZXQg4oSdwrIpIOKGkgogICAg4oiDIFkg4oqGIFgsIFkuY2FyZCA9IGsg4oinIEhhc0Rpc3RpbmN0Q2lyY3VtcmFkaWkgWX0KCi8tLSBJZiBldmVyeSBzZXQgb2YgYG1gIHBvaW50cyBpbiBnZW5lcmFsIHBvc2l0aW9uIGNvbnRhaW5zIGBrYCBwb2ludHMgd2l0aCBwYWlyd2lzZSBkaWZmZXJlbnQKY2lyY3VtcmFkaWksIHRoZW4gJG5fayBcbGVxIG0kLiAtLwpAW2NhdGVnb3J5IEFQSSwgQU1TIDUyXQp0aGVvcmVtIG5fbGUge2sgbSA6IOKElX0KICAgIChoIDog4oiAIFggOiBGaW5zZXQg4oSdwrIsIFguY2FyZCA9IG0g4oaSIEluR2VuZXJhbFBvc2l0aW9uIChYIDogU2V0IOKEncKyKSDihpIKICAgICAg4oiDIFkg4oqGIFgsIFkuY2FyZCA9IGsg4oinIEhhc0Rpc3RpbmN0Q2lyY3VtcmFkaWkgWSkgOgogICAgbiBrIOKJpCBtIDo9CiAgTmF0LnNJbmZfbGUgaAoKZGVmIGVyZG9zXzgyNy5hbnN3ZXIgOiDihJUg4oaSIOKElSA6PSBzb3JyeQoKLy0tCkxldCAkbl9rJCBiZSBtaW5pbWFsIHN1Y2ggdGhhdCBpZiAkbl9rJCBwb2ludHMgaW4gJFxtYXRoYmJ7Un1eMiQgYXJlIGluIGdlbmVyYWwgcG9zaXRpb24gdGhlbgp0aGVyZSBleGlzdHMgYSBzdWJzZXQgb2YgJGskIHBvaW50cyBzdWNoIHRoYXQgYWxsICRcYmlub217a317M30kIHRyaXBsZXMgZGV0ZXJtaW5lIGNpcmNsZXMgb2YKZGlmZmVyZW50IHJhZGlpLgoKRGV0ZXJtaW5lICRuX2skLgoKR2VuZXJhbCBwb3NpdGlvbiBtZWFucyB0aGF0IG5vIHRocmVlIHBvaW50cyBhcmUgY29sbGluZWFyIGFuZCBubyBmb3VyIGFyZSBjb25jeWNsaWMsIGFzIGluCltFcjc1aF0gKHF1b3RlZCBpbiBbTWFSbzE1XSkuCi0vCkBbY2F0ZWdvcnkgcmVzZWFyY2ggb3BlbiwgcXVlc3Rpb24gdmFsdWUsIEFNUyA1Ml0KdGhlb3JlbSBlcmRvc184MjcgOiBuID0gZXJkb3NfODI3LmFuc3dlciA6PSBieQogIHNvcnJ5CgovLS0KSW4gW0VyNzhjXSBFcmTFkXMgZ2F2ZSBhbiBhcmd1bWVudCBmb3IgJG5fayBcbGVxIGsrMlxiaW5vbXtrLTF9ezJ9XGJpbm9te2stMX17M30kLCBidXQgdGhpcwphcmd1bWVudCBpcyBpbmNvcnJlY3QsIGFzIGV4cGxhaW5lZCBieSBNYXJ0w61uZXogYW5kIFJvbGTDoW4tUGVuc2FkbyBbTWFSbzE1XSwgd2hvIGdpdmUgYSBjb3JyZWN0ZWQKYXJndW1lbnQgdGhhdCBwcm92ZXMgJG5fa1xsbCBrXjkkLiBNYXJ0w61uZXotU2FuZG92YWwsIFJhZ2dpLCBhbmQgUm9sZMOhbi1QZW5zYWRvCltNUlIxNSwgQ29yb2xsYXJ5IDEoMSldIHN1YnNlcXVlbnRseSBpbXByb3ZlZCB0aGlzIHRvICRuX2sgXGxsIGteNSAvIFxsb2cgayQuCgpbTWFSbzE1LCBUaGVvcmVtIDEuMV0gYXNzdW1lcyBvbmx5IHRoYXQgbm8gZm91ciBwb2ludHMgbGllIG9uIGEgbGluZSBvciBhIGNpcmNsZS4gVGhhdCBjbGFzcwpjb250YWlucyB0aGUgc2V0cyBpbiBnZW5lcmFsIHBvc2l0aW9uLCBzbyB0aGUgYm91bmQgaG9sZHMgZm9yICRuX2skIGFzIGRlZmluZWQgaGVyZS4KLS8KQFtjYXRlZ29yeSByZXNlYXJjaCBzb2x2ZWQsIEFNUyA1Ml0KdGhlb3JlbSBlcmRvc184MjcudmFyaWFudHMubWFydGluZXpfcm9sZGFuX3BlbnNhZG8gOgogICAgKGZ1biBrIDog4oSVIOKGpiAobiBrIDog4oSdKSkgPU9bYXRUb3BdIGZ1biBrIDog4oSVIOKGpiAoayA6IOKEnSkgXiA5IDo9IGJ5CiAgc29ycnkKCi8tLQpNYXJ0w61uZXogYW5kIFJvbGTDoW4tUGVuc2FkbyBbTWFSbzE1LCBUaGVvcmVtIDEuMl0gc2hvdyB0aGF0ICRuXzQgXGxlcSA5JC4gVW5kZXIgdGhlIGdlbmVyYWwKcG9zaXRpb24gY29udmVudGlvbiB1c2VkIGhlcmUgKG5vIHRocmVlIGNvbGxpbmVhciwgbm8gZm91ciBjb25jeWNsaWMpLCB0aGUgZXhhY3QgdmFsdWUgJG5fNCA9IDckCndhcyBsYXRlciBlc3RhYmxpc2hlZCBjb21wdXRhdGlvbmFsbHkgYW5kIGluZGVwZW5kZW50bHkgbWFjaGluZS1jaGVja2VkIGluIExlYW4gNCAoc2VlCltlcmRvc3Byb2JsZW1zLmNvbS9mb3J1bS90aHJlYWQvODI3XShodHRwczovL3d3dy5lcmRvc3Byb2JsZW1zLmNvbS9mb3J1bS90aHJlYWQvODI3KSBhbmQKW0tpaWNoaSdzIExlYW4gNCB3cml0ZS11cF0oaHR0cHM6Ly9jb21wdXRvZXJnb3N1bS5jb20vZW4vcHJpbmNpcGlhL2VyZG9zLTgyNy1uNC5odG1sKSkuCi0vCkBbY2F0ZWdvcnkgcmVzZWFyY2ggc29sdmVkLCBBTVMgNTJdCnRoZW9yZW0gZXJkb3NfODI3LnZhcmlhbnRzLm5fZm91cl9sZSA6IG4gNCDiiaQgOSA6PSBieQogIHNvcnJ5CgovLS0KTWFydMOtbmV6IGFuZCBSb2xkw6FuLVBlbnNhZG8gW01hUm8xNSwgVGhlb3JlbSAxLjJdIHNob3cgdGhhdCAkbl81IFxsZXEgMzckLgotLwpAW2NhdGVnb3J5IHJlc2VhcmNoIHNvbHZlZCwgQU1TIDUyXQp0aGVvcmVtIGVyZG9zXzgyNy52YXJpYW50cy5uX2ZpdmVfbGUgOiBuIDUg4omkIDM3IDo9IGJ5CiAgc29ycnkKCi8tLQpGb3IgcG9pbnRzIGluIGdlbmVyYWwgcG9zaXRpb24gb24gdGhlIHJlY3Rhbmd1bGFyIGh5cGVyYm9sYSAkeHk9MSQsIHRoZSBsZWFzdCBzaXplCmd1YXJhbnRlZWluZyBmaXZlIHBvaW50cyB3aXRoIHRlbiBwYWlyd2lzZSBkaXN0aW5jdCB0cmlhbmdsZSBjaXJjdW1yYWRpaSBpcyAkMTMkLgoKZXZzdGtpIFthbm5vdW5jZWQgdGhlIHNhbWUgYm91bmRdKGh0dHBzOi8vbGVmdHRvc29sdmUuY29tL2FwaS9kZXNrL2JvYXJkP3Byb2JsZW09RXJkb3M4MjcuZXJkb3NfODI3LnZhcmlhbnRzLm5fZml2ZV9sZSZzaW5jZT0xMDE5OTM0KQpiZWZvcmUgdGhlIGluZGVwZW5kZW50IExlYW4gcHJvb2YgbGlua2VkIGJlbG93LiBUaGUgdW5yZXN0cmljdGVkIHBsYW5hciBjYXNlIHJlbWFpbnMgb3Blbi4KLS8KQFtjYXRlZ29yeSByZXNlYXJjaCBzb2x2ZWQsIEFNUyA1MiwgZm9ybWFsX3Byb29mIHVzaW5nIGxlYW40IGF0CiAgImh0dHBzOi8vcGFsb21hci1yZWdpc3RyeS5vcmcvZW50cnkuaHRtbD9pZD1QQUxPTUFSLTIwMjYtMTItMDQtMDAwMDAzJnZlcnNpb249MSJdCnRoZW9yZW0gZXJkb3NfODI3LnZhcmlhbnRzLnJlY3Rhbmd1bGFyX2h5cGVyYm9sYV9zaGFycCA6CiAgICBJc0xlYXN0CiAgICAgIHttIDog4oSVIHwg4oiAIFMgOiBGaW5zZXQg4oSdwrIsIFMuY2FyZCA9IG0g4oaSIEluR2VuZXJhbFBvc2l0aW9uIChTIDogU2V0IOKEncKyKSDihpIKICAgICAgICAo4oiAIHAg4oiIIFMsIHAgMCAqIHAgMSA9IDEpIOKGkiDiiIMgVCDiioYgUywgVC5jYXJkID0gNSDiiKcgSGFzRGlzdGluY3RDaXJjdW1yYWRpaSBUfSAxMyA6PSBieQogIHNvcnJ5CgplbmQgRXJkb3M4MjcK"
+  },
+  "slsa_v1_dsse": {
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEASmmp2bZsmJ23ccyLl3GhVI6xAazn63utqcblu0+8Qcc=\n-----END PUBLIC KEY-----\n",
+    "envelope": {
+      "payload": "eyJfdHlwZSI6Imh0dHBzOi8vaW4tdG90by5pby9TdGF0ZW1lbnQvdjEiLCJwcmVkaWNhdGUiOnsiYnVpbGREZWZpbml0aW9uIjp7ImJ1aWxkVHlwZSI6Imh0dHBzOi8vcGFsb21hci1yZWdpc3RyeS5vcmcvc2xzYS1idWlsZC10eXBlcy9sZWFuNC1jb21wYXJhdG9yL3YxIiwiZXh0ZXJuYWxQYXJhbWV0ZXJzIjp7ImNvbXBhbmlvbl90aGVvcmVtcyI6WyJFcmRvczgyNy5uX2ZvdXJfZ2Vfc2V2ZW4iLCJFcmRvczgyNy5zZXZlbl9sZV9uX2ZvdXJfYW5kX25fZm91cl9sZV9uaW5lIl0sImxlYW5fdG9vbGNoYWluIjoibGVhbnByb3Zlci9sZWFuNDp2NC4zNy4wLXJjMSIsInBlcm1pdHRlZF9heGlvbXMiOlsicHJvcGV4dCIsIlF1b3Quc291bmQiLCJDbGFzc2ljYWwuY2hvaWNlIl0sInRoZW9yZW1fbmFtZXMiOlsiRXJkb3M4MjcuZXJkb3NfODI3LnZhcmlhbnRzLm5fZm91cl9sZSJdfSwiaW50ZXJuYWxQYXJhbWV0ZXJzIjp7InByaW50X2F4aW9tc19vdXRwdXQiOiI9PT0gUkFXICNwcmludCBheGlvbXMgT1VUUFVUID09PVxuJ0VyZG9zODI3LmVyZG9zXzgyNy52YXJpYW50cy5uX2ZvdXJfbGUnIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF1cbidFcmRvczgyNy5uX2ZvdXJfZ2Vfc2V2ZW4nIGRlcGVuZHMgb24gYXhpb21zOiBbcHJvcGV4dCwgQ2xhc3NpY2FsLmNob2ljZSwgUXVvdC5zb3VuZF1cbidFcmRvczgyNy5zZXZlbl9sZV9uX2ZvdXJfYW5kX25fZm91cl9sZV9uaW5lJyBkZXBlbmRzIG9uIGF4aW9tczogW3Byb3BleHQsIENsYXNzaWNhbC5jaG9pY2UsIFF1b3Quc291bmRdXG49PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PVxuQVhJT01fQ0hFQ0tfT0s6IGFsbCAzIHRoZW9yZW1zIGRlcGVuZCBzdHJpY3RseSBvbiBbJ0NsYXNzaWNhbC5jaG9pY2UnLCAnUXVvdC5zb3VuZCcsICdwcm9wZXh0J10iLCJ0b29sY2hhaW5fYmluYXJ5X2RpZ2VzdHMiOnsiYndyYXBfc2hhMjU2IjoiODU1ODBkZDUyZWQzNjZlY2U4ODQ0ZTkwZmE3NWFjN2M0ZGU4ODAyOTYzMDcxMzQ0ZTEyMzIyMWZiOWY2ZjExZSIsImNvbi1yb25fc2hhMjU2IjoiZTMyNDFkM2JiMTU0ZDQwZWU5MjY3MTQ0MDQ5N2QxYTUxNTY0ZGQ2ZjY1NGFhN2QwMWU4ODEyZWUwNGQ3M2NlOSIsImxha2Vfc2hhMjU2IjoiMjI0MmE5YzM0MGY2M2FmMmFhYjhiODQ3NTAzMGUyZmNmZmFhM2YyNGE0NmNlNjg1MTc0N2E3OTdlOWU2YjQyOSIsImxlYW5fc2hhMjU2IjoiZDQyYmRiZTUwNjUwOWU4OGVjYWRmZWYxODNjMGRmNmY1NWRkYjRkZDBjN2E5OTMzY2IyMjQwMDBjMDY4ODQ5MCIsImxlYW5jaGVja2VyX3NoYTI1NiI6IjQzN2M1MmJlNDUzYjBiZDc2OWYyYzlmODUyZjRhOGYxNjY4ODg4YThlN2M1MGIwNjM3MjJlNTM0YzU5OTNkZDAiLCJsZWFuZXhwb3J0X3NoYTI1NiI6IjRmNTIyNjY4MGExNTgxMTQ0NDI3Mzk3NTI4NGZjYjc4Y2Y3ZjhlNmFmN2FmYTYzMTJhYjQxYTViOTQ1Yjg1NDIiLCJuYW5vZGFfYmluX3NoYTI1NiI6IjVjMzRkNjEyNGIxOWRmZDIzYzdkMDM3N2I1MjA4OTNjZjhhZGVjNWMyM2ZhMGM4MDlkZGU5ZTM4ZWIyMDFmZmUifX0sInJlc29sdmVkRGVwZW5kZW5jaWVzIjpbeyJkaWdlc3QiOnsic2hhMjU2IjoiMWQwNDIwMGMyZWNlMWQ0ZDc1YTJhNmY4ZTExZWJjZTdkODZhMmFlMjhiMzRiYjJjOWNiYjNlZTlmNDk1M2U3NSJ9LCJuYW1lIjoiZGViaWFuOmJvb2t3b3JtLWNsZWFuLXJvb20tY29udGFpbmVyIiwidXJpIjoicGtnOm9jaS9kZWJpYW5Ac2hhMjU2OjFkMDQyMDBjMmVjZTFkNGQ3NWEyYTZmOGUxMWViY2U3ZDg2YTJhZTI4YjM0YmIyYzljYmIzZWU5ZjQ5NTNlNzUifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI1ZTJiZGIxYjBkNTQyZDUwMzljZmZiODE4MWM2NTkzMDA5Mzk0OTE5NGE2NWMzNjVkZmIxYjBmZTEzYTRmYTViIn0sIm5hbWUiOiJweXRob246My4xMi1zbGltLWFnZW50LWh1Yi1zYW5kYm94LWNvbnRhaW5lciIsInVyaSI6InBrZzpvY2kvcHl0aG9uQHNoYTI1Njo1ZTJiZGIxYjBkNTQyZDUwMzljZmZiODE4MWM2NTkzMDA5Mzk0OTE5NGE2NWMzNjVkZmIxYjBmZTEzYTRmYTViIn0seyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiZTU0YWNjZDRkMjc1M2JkZGViYzdhNDg1Y2FkNmY2Y2E3M2VjNmRmNSJ9LCJuYW1lIjoiUGFsb21hclN1Ym1pc3Npb24td29ya2Zsb3ciLCJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL1BhbG9tYXJSZWdpc3RyeS9QYWxvbWFyU3VibWlzc2lvbkBlNTRhY2NkNGQyNzUzYmRkZWJjN2E0ODVjYWQ2ZjZjYTczZWM2ZGY1In0seyJkaWdlc3QiOnsiZ2l0QmxvYlNoYTEiOiI5YzQ3ZDU1ODA3OTYzMGVhZWYwNzYxZDg3YzIyYmMxNmYzNGZjMWM0IiwiZ2l0Q29tbWl0IjoiZWEwODVlZTA0NzVkMDNhM2Q2OWYyZGQwMDdhMGZiMWZjYjFjZTYwYSJ9LCJuYW1lIjoiRm9ybWFsQ29uamVjdHVyZXMvRXJkb3NQcm9ibGVtcy84MjcubGVhbiIsInVyaSI6ImdpdCtodHRwczovL2dpdGh1Yi5jb20vZ29vZ2xlLWRlZXBtaW5kL2Zvcm1hbC1jb25qZWN0dXJlc0BlYTA4NWVlMDQ3NWQwM2EzZDY5ZjJkZDAwN2EwZmIxZmNiMWNlNjBhI0Zvcm1hbENvbmplY3R1cmVzL0VyZG9zUHJvYmxlbXMvODI3LmxlYW4ifSx7ImRpZ2VzdCI6eyJnaXRDb21taXQiOiI2ZWJjY2UzNzMzNWJjYjZiY2E2NDU5NmU1ZDU3YmIzMDM1NjQ4MDMwIn0sIm5hbWUiOiJtYXRobGliIiwidXJpIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS9sZWFucHJvdmVyLWNvbW11bml0eS9tYXRobGliNEA2ZWJjY2UzNzMzNWJjYjZiY2E2NDU5NmU1ZDU3YmIzMDM1NjQ4MDMwIn0seyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiMGQ4NjMzZWZjMTA1ZDZiMTViNTlhODEwMzYxNGFlMDI5MWVlODgyNyJ9LCJuYW1lIjoicGxhdXNpYmxlIiwidXJpIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS9sZWFucHJvdmVyLWNvbW11bml0eS9wbGF1c2libGVAMGQ4NjMzZWZjMTA1ZDZiMTViNTlhODEwMzYxNGFlMDI5MWVlODgyNyJ9LHsiZGlnZXN0Ijp7ImdpdENvbW1pdCI6IjE0NjIwMGUxZWNiZjczOTdlMzYxNDc1YjVjMDkwNWFkYzVmZTA2NzAifSwibmFtZSI6IkxlYW5TZWFyY2hDbGllbnQiLCJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2xlYW5wcm92ZXItY29tbXVuaXR5L0xlYW5TZWFyY2hDbGllbnRAMTQ2MjAwZTFlY2JmNzM5N2UzNjE0NzViNWMwOTA1YWRjNWZlMDY3MCJ9LHsiZGlnZXN0Ijp7ImdpdENvbW1pdCI6ImNmOTQ3NTA0NTI5YjhlMmVlMTE0ZTg1MjEzM2QxM2U0YWM5MjNlOWIifSwibmFtZSI6ImltcG9ydEdyYXBoIiwidXJpIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS9sZWFucHJvdmVyLWNvbW11bml0eS9pbXBvcnQtZ3JhcGhAY2Y5NDc1MDQ1MjliOGUyZWUxMTRlODUyMTMzZDEzZTRhYzkyM2U5YiJ9LHsiZGlnZXN0Ijp7ImdpdENvbW1pdCI6IjE5N2I4YmRmZDhiYmZlYTZkZmY2YWMwNDE3MGE3MTBiMjMxYzNhYWEifSwibmFtZSI6InByb29md2lkZ2V0cyIsInVyaSI6ImdpdCtodHRwczovL2dpdGh1Yi5jb20vbGVhbnByb3Zlci1jb21tdW5pdHkvUHJvb2ZXaWRnZXRzNEAxOTdiOGJkZmQ4YmJmZWE2ZGZmNmFjMDQxNzBhNzEwYjIzMWMzYWFhIn0seyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiNjM3ZmRiYjg2ODlhMzM4N2E4MjU2OGIwNzM1NTIzMWY4OTIxNDRkNyJ9LCJuYW1lIjoiYWVzb3AiLCJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2xlYW5wcm92ZXItY29tbXVuaXR5L2Flc29wQDYzN2ZkYmI4Njg5YTMzODdhODI1NjhiMDczNTUyMzFmODkyMTQ0ZDcifSx7ImRpZ2VzdCI6eyJnaXRDb21taXQiOiJhZDBjOWY4N2NmZTdiNDFiOTM0NDY0NzIwMDQ3MjRhMTY0NmEyMmY0In0sIm5hbWUiOiJRcSIsInVyaSI6ImdpdCtodHRwczovL2dpdGh1Yi5jb20vbGVhbnByb3Zlci1jb21tdW5pdHkvcXVvdGU0QGFkMGM5Zjg3Y2ZlN2I0MWI5MzQ0NjQ3MjAwNDcyNGExNjQ2YTIyZjQifSx7ImRpZ2VzdCI6eyJnaXRDb21taXQiOiIxODA0YzhhMDJlNjRmZGQ1NWIyNGRiNmRlNTczOGZmYTEyOGQxZWMxIn0sIm5hbWUiOiJiYXR0ZXJpZXMiLCJ1cmkiOiJnaXQraHR0cHM6Ly9naXRodWIuY29tL2xlYW5wcm92ZXItY29tbXVuaXR5L2JhdHRlcmllc0AxODA0YzhhMDJlNjRmZGQ1NWIyNGRiNmRlNTczOGZmYTEyOGQxZWMxIn0seyJkaWdlc3QiOnsiZ2l0Q29tbWl0IjoiYzgzMGRlMzliNjdkNWQ0NDdkODU0YTRlMzkwZmZmOWJiMGE5Yzg5NyJ9LCJuYW1lIjoiQ2xpIiwidXJpIjoiZ2l0K2h0dHBzOi8vZ2l0aHViLmNvbS9sZWFucHJvdmVyL2xlYW40LWNsaUBjODMwZGUzOWI2N2Q1ZDQ0N2Q4NTRhNGUzOTBmZmY5YmIwYTljODk3In1dfSwicnVuRGV0YWlscyI6eyJidWlsZGVyIjp7ImlkIjoiaHR0cHM6Ly9naXRodWIuY29tL2FscGFsYmF5cmFrOTEtYm9vcC9lcmRvczgyNy1uLWZvdXItbGUtcGFsb21hci8uZ2l0aHViL3dvcmtmbG93cy9jaS55bWwiLCJ2ZXJzaW9uIjp7ImxlYW4iOiJsZWFucHJvdmVyL2xlYW40OnY0LjM3LjAtcmMxIiwicGFsb21hcl9zY2hlbWEiOiJ2MC40In19LCJieXByb2R1Y3RzIjpbeyJjb250ZW50X3N1bW1hcnkiOnsiTGVhbl9kZWZhdWx0Ijoic3VjY2VzcyIsImNoZWNrX2F4aW9tcyI6InN1Y2Nlc3MiLCJjb21wYXJlX3N0YXRlbWVudHMiOiJzdWNjZXNzIiwiY29uX3JvbiI6InN1Y2Nlc3MiLCJjb25fcm9uX3N0ZG91dCI6ImNvbi1yb246IGFjY2VwdGVkIDIyODQyIGRlY2xhcmF0aW9ucyAoLS12ZXJpZmllZCkiLCJqdWRnZW1lbnQiOiJhY2NlcHRlZCIsIm5hbm9kYSI6InN1Y2Nlc3MiLCJyZXBvcnRfc2hhMjU2IjoiZDdjNTMwMGVjYzY4MjA4Yzk3N2Q5MmI0MzYxNGVjM2ExYWJkNTE5OTJlYWFiMmJmZjRhMDJjOTQ5ZWFhOGMzOCIsInNhbmRib3hlZCI6dHJ1ZX0sIm5hbWUiOiJsYWtlX2NvbXBhcmF0b3JfM2tlcm5lbF92ZXJkaWN0In1dLCJtZXRhZGF0YSI6eyJmaW5pc2hlZE9uIjoiMjAyNi0xMi0xOVQxMzowNDowM1oiLCJpbnZvY2F0aW9uSWQiOiJGTEVYLU9NLURFUklOLTNCOEE2MDZFIn19fSwicHJlZGljYXRlVHlwZSI6Imh0dHBzOi8vc2xzYS5kZXYvcHJvdmVuYW5jZS92MSIsInN1YmplY3QiOlt7ImRpZ2VzdCI6eyJzaGEyNTYiOiJjZTRkMjAwMDJjNDI4MmIwYmExMGQxY2VmMWIxNWI4MGM5MmU3OTU4Mzg1M2IzYzIyZDI2ZjBmYWVlYzU1ODM0In0sIm5hbWUiOiJDaGFsbGVuZ2UubGVhbiJ9LHsiZGlnZXN0Ijp7InNoYTI1NiI6IjZiZDQyYmQzYTRlOGIyNzc0YTU1ZTI2Yjg0NTg3OGRhNDQ4ZTRjYmViMjkxOWZmNTBhMWJiOWIxMTEwYjdhMWUifSwibmFtZSI6IlNvbHV0aW9uLmxlYW4ifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI4YjFkODUzNGFhN2ViN2NjN2I2MzgzNDg2YWY0ZWU3ZmUzNjgzNTE4NTA5MDFmN2FkMjRhZjE5M2YzYWY2OGEzIn0sIm5hbWUiOiJsYWtlZmlsZS50b21sIn0seyJkaWdlc3QiOnsic2hhMjU2IjoiZjExNzM5YzI1ZDE2NDBlMmIzZmRhOGE5OGFmNmQ2NGU5N2Q3YjJiMWM5OTg0MDUzNTU4N2E5MDc5YjNhZmVlNyJ9LCJuYW1lIjoibGVhbi10b29sY2hhaW4ifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI4NWYzYjUxZDc1ZDIyMjM4NzU4ZjBhYTI3NTY3N2M5ZDcyOGM2ZDMzODI3YTgxZjdjZDU4MWMyNjI2MzZhZTQ1In0sIm5hbWUiOiJsYWtlLW1hbmlmZXN0Lmpzb24ifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiJkY2VkNDllZDU3YzkzNWQ0MGM5YmM3YmExZTMxMDg5NTQwNDVlNjAzN2E4MzYwYjdjYzY0Y2Y5ZWIzMjZmNjlmIn0sIm5hbWUiOiJjb21wYXJhdG9yLmpzb24ifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI4MGZhOGFjODc4ZDE1YmQ1ZjQwNWExNTU0NDAzZjhhZDNkM2IyOGMyMThkMjAwZTM5ZjM3MDk4M2Y2ZTExODYwIn0sIm5hbWUiOiJmb3JtYWxpemF0aW9uLnlhbWwifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI1NGQ4MzVjZmJlMmMxMTE4ZjM0MDFjZWE5ODhmNGNkZTA0ZGI0ZmU5NDE2NWM1ZTUzMGQ2NzNjNzU5ZmZiODk5In0sIm5hbWUiOiJSRUFETUUubWQifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiJjNzFkMjM5ZGY5MTcyNmZjNTE5YzZlYjcyZDMxOGVjNjU4MjA2MjcyMzJiMmY3OTYyMTllODdkY2YzNWQwYWI0In0sIm5hbWUiOiJMSUNFTlNFIn0seyJkaWdlc3QiOnsic2hhMjU2IjoiNjkxOTkxMWY5OTA1ZmNjOWYwMWNhYzk2ZThjOThhMzQ4YTE5MmE1NTUwYTEwZDEyN2IwYjNjZWQyZDc0YmM1YSJ9LCJuYW1lIjoic2NyaXB0cy9jaGVjay1sZWFuLXNvdXJjZXMucHkifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiI0N2VlYjczZmViZjQ4YTJlMjMwMzZlNjdmMzIyM2VhMDU2MjYwNDEzOWE3ZTk3NzIzYzcwY2M0ZDVjMjY5NzgyIn0sIm5hbWUiOiJzY3JpcHRzL3ZhbGlkYXRlLWZvcm1hbGl6YXRpb24ucmIifSx7ImRpZ2VzdCI6eyJzaGEyNTYiOiIxNWU0MjAyZGUyNTdhMTVkYmYxYzM2NWZjZDE0MDk3N2E4YzM0MzJmYmZjYTgwNjQ2YzdhYTRjMzI1NDM1ZmM0In0sIm5hbWUiOiJzY3JpcHRzL3ZlcmlmeS1jb21wYXJhdG9yLnNoIn0seyJkaWdlc3QiOnsic2hhMjU2IjoiY2IyZjA0OTg3Njk4NzI4NzZiZTlkZTNmY2Y5MzI3M2NlMDg5ODE0MmZkNWIxMDk2OTExZDczM2IwNzA1YTc5YiJ9LCJuYW1lIjoic2NyaXB0cy92ZXJpZnktcHJpbnQtYXhpb21zLnNoIn0seyJkaWdlc3QiOnsic2hhMjU2IjoiMWM3ZmUwZGFiNGJhOGQwNDRkZTQxNGUyOTQ1MGFlOTRlNDZhMjNlMzMxMGE5MzAwNjQyZmNhYWJhMmJiMTFmMCJ9LCJuYW1lIjoiRG9ja2VyZmlsZSJ9LHsiZGlnZXN0Ijp7InNoYTI1NiI6IjQ2Y2MzOWRiYzMxYzEzM2ZiMmMyZDQ3NjNmMTJmNDQ2MWM2Y2IzODQ0NWU2YzQ3NTgzYTc1NDA3MjU4YjJhMTcifSwibmFtZSI6Ii5naXRodWIvd29ya2Zsb3dzL2NpLnltbCJ9LHsiZGlnZXN0Ijp7InNoYTI1NiI6IjY2YzVhMmVlNWU1NWE1YWYxNjIxZGM0MjM0YTRkYzg5YTFkMTk5NzhmZjdlYjJjMGVlZmQzMWFkNmQ4NWVlMDUifSwibmFtZSI6Ii5naXRodWIvd29ya2Zsb3dzL3BhbG9tYXItcHJlZmxpZ2h0LnltbCJ9XX0=",
+      "payloadType": "application/vnd.in-toto+json",
+      "signatures": [
+        {
+          "keyid": "d67246d28b3fcbaf5f4301a5edeed251b16aea30471c5ce467ca964491faccfb",
+          "sig": "2RCikN8RbKOsy0np1hxLECRT0+F5/EXYeVDg4rW4HtlgdwrCXDe5/YATn+CP2LGkohRlgeLQbxQghYOenlytBQ=="
+        }
+      ]
+    }
+  },
+  "stage1_replay": {
+    "repository": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar",
+    "commit_sha": "ccd7af57d21af2d2f0128bc097c64eb4c8d4891a",
+    "tag": "v0.4.0",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "mathlib_rev": "6ebcce37335bcb6bca64596e5d57bb3035648030",
+    "formal_conjectures_commit": "ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a",
+    "formal_conjectures_827_blob_sha1": "9c47d558079630eaef0761d87c22bc16f34fc1c4",
+    "container_digests": {
+      "debian_bookworm": "sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75",
+      "python_312_slim": "sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+    },
+    "local_build_sec": 296.892,
+    "local_comparator_sec": 647.991,
+    "print_axioms_raw": "=== RAW #print axioms OUTPUT ===\n'Erdos827.erdos_827.variants.n_four_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos827.n_four_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos827.seven_le_n_four_and_n_four_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n================================\nAXIOM_CHECK_OK: all 3 theorems depend strictly on ['Classical.choice', 'Quot.sound', 'propext']",
+    "palomar_report": {
+      "version": "0.1.0",
+      "sandboxed": true,
+      "report": {
+        "resolve_dependencies": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "kernel_reports": {
+          "nanoda": {
+            "output": {
+              "proc": {
+                "stdout": "",
+                "stderr": ""
+              }
+            },
+            "judgement": "success"
+          },
+          "con-ron": {
+            "output": {
+              "proc": {
+                "stdout": "con-ron: accepted 22842 declarations (--verified)\n",
+                "stderr": ""
+              }
+            },
+            "judgement": "success"
+          },
+          "Lean default": {
+            "output": {
+              "proc": {
+                "stdout": "",
+                "stderr": ""
+              }
+            },
+            "judgement": "success"
+          }
+        },
+        "export_solution": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "export_challenge": {
+          "output": {
+            "proc": {
+              "stdout": "",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "config": {
+          "theorem_names": [
+            "Erdos827.erdos_827.variants.n_four_le"
+          ],
+          "solution_module": "Solution",
+          "permitted_axioms": [
+            "propext",
+            "Quot.sound",
+            "Classical.choice"
+          ],
+          "external_kernels": {
+            "nanoda": [
+              "<elan_toolchain_bin>/nanoda_bin"
+            ],
+            "con-ron": [
+              "<elan_toolchain_bin>/con-ron"
+            ]
+          },
+          "definition_names": null,
+          "challenge_module": "Challenge"
+        },
+        "compare_statements": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "check_axioms": {
+          "output": {
+            "str": {
+              "string": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "build_solution": {
+          "output": {
+            "proc": {
+              "stdout": "Build completed successfully (5083 jobs).\n",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        },
+        "build_challenge": {
+          "output": {
+            "proc": {
+              "stdout": "\u26a0 [5073/5075] Replayed Challenge\nwarning: Challenge.lean:71:8: declaration uses `sorry`\nBuild completed successfully (5075 jobs).\n",
+              "stderr": ""
+            }
+          },
+          "judgement": "success"
+        }
+      },
+      "judgement": "accepted"
+    },
+    "tracked_file_sha256": {
+      ".github/workflows/ci.yml": "46cc39dbc31c133fb2c2d4763f12f4461c6cb38445e6c47583a75407258b2a17",
+      ".github/workflows/palomar-preflight.yml": "66c5a2ee5e55a5af1621dc4234a4dc89a1d19978ff7eb2c0eefd31ad6d85ee05",
+      ".gitignore": "b422b30f9d6493195ccd35d8da90f704c3798380f92e5212446530278ce45957",
+      "Challenge.lean": "ce4d20002c4282b0ba10d1cef1b15b80c92e79583853b3c22d26f0faeec55834",
+      "Dockerfile": "1c7fe0dab4ba8d044de414e29450ae94e46a23e3310a9300642fcaaba2bb11f0",
+      "Gemfile": "c0197db488ffa8e154edea20a26fa7a1c1c3e89675dfce43e72c16831966dd9b",
+      "Gemfile.lock": "d93caad3b41ab81138c1770dcde1415ac9aa47e8e469ea25b3f876a9f3d2cdff",
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "README.md": "54d835cfbe2c1118f3401cea988f4cde04db4fe94165c5e530d673c759ffb899",
+      "Solution.lean": "6bd42bd3a4e8b2774a55e26b845878da448e4cbeb2919ff50a1bb9b1110b7a1e",
+      "attestations/slsa_ed25519_pub.pem": "9db841c24e4f00fff70633a0abec9ea65096e9fe13fa50c43bb7800b905a615d",
+      "attestations/slsa_provenance_v1.intoto.jsonl": "5928c1298c6a1cac252b02b57ab99781104962ac0d71ae0da2cc2acaffbb798c",
+      "comparator.json": "dced49ed57c935d40c9bc7ba1e3108954045e6037a8360b7cc64cf9eb326f69f",
+      "formalization.yaml": "80fa8ac878d15bd5f405a1554403f8ad3d3b28c218d200e39f370983f6e11860",
+      "lake-manifest.json": "85f3b51d75d22238758f0aa275677c9d728c6d33827a81f7cd581c262636ae45",
+      "lakefile.toml": "8b1d8534aa7eb7cc7b6383486af4ee7fe368351850901f7ad24af193f3af68a3",
+      "lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+      "scripts/check-lean-sources.py": "6919911f9905fcc9f01cac96e8c98a348a192a5550a10d127b0b3ced2d74bc5a",
+      "scripts/validate-formalization.rb": "47eeb73febf48a2e23036e67f3223ea0562604139a7e97723c70cc4d5c269782",
+      "scripts/verify-comparator.sh": "15e4202de257a15dbf1c365fcd140977a8c3432fbfca80646c7aa4c325435fc4",
+      "scripts/verify-print-axioms.sh": "cb2f0498769872876be9de3fcf93273ce0898142fd5b1096911d733b0705a79b",
+      "scripts/verify-slsa-provenance.py": "75d76ac63e841e6e2ac2c43f545329efb04b8e8293af93860418d26596b28323",
+      "test/validate_formalization_test.rb": "18801495c735d5ef93848b7ca045d44e71f11081e14a6ebed21159154d9177f8"
+    },
+    "total_elapsed_sec": 1008.772
+  },
+  "official_clean_ci_palomar_mechanical_report": {
+    "build_log_tail": "\u2714 [5081/5083] Built Solution (7.3s)\nBuild completed successfully (5083 jobs).",
+    "bwrap_source_tag": "v0.12.0",
+    "challenge": {
+      "bytes": 2362,
+      "canonical_olean_sha256": "03bd7c77c374f967518f5aa41c46dbcede97ef333e3652b81a479f896eb8ab97",
+      "dependencies": [
+        {
+          "provenance": "allowlisted",
+          "repository": "leanprover-community/mathlib4"
+        }
+      ],
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Geometry.Euclidean.Sphere.Basic",
+        "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+      ],
+      "lines": 74,
+      "module": "Challenge",
+      "path": "Challenge.lean",
+      "sha256": "ce4d20002c4282b0ba10d1cef1b15b80c92e79583853b3c22d26f0faeec55834",
+      "transitive_source_count": 5,
+      "trust_level": "high",
+      "untrusted_sources": []
+    },
+    "checked_at": "2026-12-19T13:09:59Z",
+    "classification": {
+      "arxiv": [
+        {
+          "code": "math.MG",
+          "name": "Metric Geometry"
+        },
+        {
+          "code": "math.CO",
+          "name": "Combinatorics"
+        }
+      ],
+      "msc2020": [
+        {
+          "code": "52C10",
+          "name": "Erd\u0151s problems and related topics of discrete geometry"
+        },
+        {
+          "code": "05D10",
+          "name": "Ramsey theory"
+        }
+      ]
+    },
+    "comparator": {
+      "challenge_module": "Challenge",
+      "definition_names": [],
+      "path": "comparator.json",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "sha256": "dced49ed57c935d40c9bc7ba1e3108954045e6037a8360b7cc64cf9eb326f69f",
+      "solution_module": "Solution",
+      "theorem_names": [
+        "Erdos827.erdos_827.variants.n_four_le"
+      ]
+    },
+    "comparator_log_tail": "Running Lean default kernel on solution\nLean default kernel accepts the solution\nYour solution is okay!",
+    "con_leche_checker": {
+      "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+      "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst",
+      "binary_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "executable_sha256": "4f427da707e247bb9fc63e67ec92fdde3dd73a172d3945af84bec56485324f06",
+      "kind": "maintainer-pinned-release",
+      "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "release_tag": "v4.37.0-rc2",
+      "source_toolchain": "leanprover/lean4:v4.37.0-rc1"
+    },
+    "con_ron_checker": {
+      "archive_sha256": "21f6c1950765a2fcfd34d9925904fe0032f85ca0601df147037b38b3fe0a1ce6",
+      "archive_url": "https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux.tar.zst",
+      "binary_sha256": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "kind": "maintainer-pinned-release",
+      "release_commit": "97c12b4b3a30da846df0acb6ea9bedffa21428ea",
+      "release_tag": "v4.37.0-rc2",
+      "source_toolchain": "leanprover/lean4:v4.37.0-rc1"
+    },
+    "errors": [],
+    "existing_id": null,
+    "formalization": {
+      "automation_method_count": 1,
+      "path": "formalization.yaml",
+      "project_name": "Erdos Problem 827: Circumradii Upper Bound n_4 <= 9 and Antipodal Hyperbola Lower Bound 7 <= n_4",
+      "review_status": "agent-reviewed",
+      "sha256": "80fa8ac878d15bd5f405a1554403f8ad3d3b28c218d200e39f370983f6e11860",
+      "source_count": 2
+    },
+    "kernel_attempts": [
+      {
+        "argv": [
+          "<gh_runner_home>/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "budget_seconds": 3600,
+        "detail": "con-ron: accepted 22842 declarations (--verified)",
+        "exit_code": 0,
+        "name": "con-ron",
+        "reason": "complete",
+        "status": "accepted"
+      },
+      {
+        "argv": [
+          "<gh_runner_home>/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+        ],
+        "budget_seconds": 1800,
+        "detail": "",
+        "exit_code": 0,
+        "name": "nanoda",
+        "reason": "complete",
+        "status": "accepted"
+      }
+    ],
+    "kernels": [
+      {
+        "argv": [
+          "<gh_runner_home>/work/_temp/palomar/trusted-checker-update/con-ron",
+          "--jobs=2",
+          "--verified"
+        ],
+        "name": "con-ron"
+      },
+      {
+        "argv": [
+          "<gh_runner_home>/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+        ],
+        "name": "nanoda"
+      }
+    ],
+    "lake_manifest": {
+      "path": "lake-manifest.json",
+      "sha256": "85f3b51d75d22238758f0aa275677c9d728c6d33827a81f7cd581c262636ae45"
+    },
+    "lakefile": {
+      "format": "toml",
+      "path": "lakefile.toml",
+      "sha256": "8b1d8534aa7eb7cc7b6383486af4ee7fe368351850901f7ad24af193f3af68a3"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "lean_toolchain_path": "lean-toolchain",
+    "license": {
+      "declared_identifier": "Apache-2.0",
+      "detected_identifier": "Apache-2.0",
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "mathlib_cache": {
+      "available": true,
+      "required": true
+    },
+    "mathlib_toolchain": [
+      {
+        "revision": "6ebcce37335bcb6bca64596e5d57bb3035648030",
+        "toolchain": "leanprover/lean4:v4.37.0-rc1"
+      }
+    ],
+    "orcid_validation": {
+      "checked_at": "2026-12-19T13:04:52Z",
+      "records": [],
+      "registry": "https://orcid.org",
+      "schema_version": 1
+    },
+    "phase": "verification",
+    "project_dependencies": [
+      {
+        "name": "mathlib",
+        "repository": "leanprover-community/mathlib4",
+        "revision": "6ebcce37335bcb6bca64596e5d57bb3035648030",
+        "url": "https://github.com/leanprover-community/mathlib4"
+      },
+      {
+        "name": "plausible",
+        "repository": "leanprover-community/plausible",
+        "revision": "0d8633efc105d6b15b59a8103614ae0291ee8827",
+        "url": "https://github.com/leanprover-community/plausible"
+      },
+      {
+        "name": "LeanSearchClient",
+        "repository": "leanprover-community/LeanSearchClient",
+        "revision": "146200e1ecbf7397e361475b5c0905adc5fe0670",
+        "url": "https://github.com/leanprover-community/LeanSearchClient"
+      },
+      {
+        "name": "importGraph",
+        "repository": "leanprover-community/import-graph",
+        "revision": "cf947504529b8e2ee114e852133d13e4ac923e9b",
+        "url": "https://github.com/leanprover-community/import-graph"
+      },
+      {
+        "name": "proofwidgets",
+        "repository": "leanprover-community/ProofWidgets4",
+        "revision": "197b8bdfd8bbfea6dff6ac04170a710b231c3aaa",
+        "url": "https://github.com/leanprover-community/ProofWidgets4"
+      },
+      {
+        "name": "aesop",
+        "repository": "leanprover-community/aesop",
+        "revision": "637fdbb8689a3387a82568b07355231f892144d7",
+        "url": "https://github.com/leanprover-community/aesop"
+      },
+      {
+        "name": "Qq",
+        "repository": "leanprover-community/quote4",
+        "revision": "ad0c9f87cfe7b41b93446472004724a1646a22f4",
+        "url": "https://github.com/leanprover-community/quote4"
+      },
+      {
+        "name": "batteries",
+        "repository": "leanprover-community/batteries",
+        "revision": "1804c8a02e64fdd55b24db6de5738ffa128d1ec1",
+        "url": "https://github.com/leanprover-community/batteries"
+      },
+      {
+        "name": "Cli",
+        "repository": "leanprover/lean4-cli",
+        "revision": "c830de39b67d5d447d854a4e390fff9bb0a9c897",
+        "url": "https://github.com/leanprover/lean4-cli"
+      }
+    ],
+    "protected_config": "{\n  \"challenge_module\": \"PalomarCanonical0d63782a4f836a09b62226eb.Challenge\",\n  \"definition_names\": [],\n  \"external_kernels\": {},\n  \"permitted_axioms\": [\n    \"propext\",\n    \"Quot.sound\",\n    \"Classical.choice\"\n  ],\n  \"solution_module\": \"Solution\",\n  \"theorem_names\": [\n    \"Erdos827.erdos_827.variants.n_four_le\"\n  ]\n}\n",
+    "protected_config_sha256": "eb988e49d4bcfcd9baefc03a45ed6c6aa8047787838c7187ea32f1fe5b5d829a",
+    "provenance": {
+      "mathematical_sources": [
+        {
+          "author_endorsement": "not-contacted",
+          "authors": [
+            {
+              "name": "Leonardo Martinez"
+            },
+            {
+              "name": "Edgardo Roldan-Pensado"
+            }
+          ],
+          "identifier": "https://doi.org/10.1007/s10474-014-0443-z",
+          "license": "unknown",
+          "location": "Acta Mathematica Hungarica 145 (2015), no. 1, 136-141 (arXiv:1402.6276)",
+          "note": "Theorem 1.2 establishes n_4 <= 9. Solution.lean formalizes n 4 <= 9 via an algebraic coordinate proof that three non-collinear points determine a unique circumradius, at most two circles of fixed radius pass through two distinct points, and C(9, 4) = 126 > 3 * C(9, 2) = 108 forces an edge fiber of size at least 4 whose two-element complements in a 7-point set must overlap.",
+          "relationship": "independently-proves",
+          "title": "Points defining triangles with distinct circumradii",
+          "type": "paper"
+        },
+        {
+          "author_endorsement": "n/a",
+          "authors": [],
+          "contributors": [
+            {
+              "name": "Thomas Bloom",
+              "role": "maintainer of erdosproblems.com"
+            }
+          ],
+          "identifier": "https://www.erdosproblems.com/827",
+          "license": "unknown",
+          "note": "Problem statement, general-position convention (no three collinear, no four concyclic), and summary of known bounds for k = 4 and general k.",
+          "relationship": "background",
+          "title": "Erdos Problem 827",
+          "type": "other"
+        }
+      ],
+      "related_formalizations": [
+        {
+          "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/ea085ee0475d03a3d69f2dd007a0fb1fcb1ce60a/FormalConjectures/ErdosProblems/827.lean",
+          "note": "Verbatim source (Apache-2.0, blob SHA 9c47d558079630eaef0761d87c22bc16f34fc1c4) of Erdos827.OnCircleOfRadius, Erdos827.HasDistinctCircumradii, Erdos827.n, and the target statement Erdos827.erdos_827.variants.n_four_le, together with Set.Triplewise, EuclideanGeometry.NonTrilinear, EuclideanGeometry.NoFourConcyclic, and EuclideanGeometry.InGeneralPosition from FormalConjecturesForMathlib.",
+          "relationship": "builds-on"
+        }
+      ],
+      "repository_role": "substantive-development",
+      "responsible_maintainers": [
+        {
+          "name": "Alp Albayrak"
+        }
+      ],
+      "result_origin": "source-based"
+    },
+    "resource_usage": [
+      {
+        "elapsed_seconds": 0.009,
+        "max_rss_kib": 13312,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 0,
+        "system_cpu_seconds": 0.011,
+        "user_cpu_seconds": 0.021,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 35767000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 8982528,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13492,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 0,
+        "system_cpu_seconds": 0.01,
+        "user_cpu_seconds": 0.035,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 49394000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13139968,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.008,
+        "max_rss_kib": 13488,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 1,
+        "system_cpu_seconds": 0.012,
+        "user_cpu_seconds": 0.019,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 35266000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 8990720,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13488,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 0,
+        "system_cpu_seconds": 0.013,
+        "user_cpu_seconds": 0.031,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 48595000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13426688,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.025,
+        "max_rss_kib": 13304,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 1,
+        "system_cpu_seconds": 0.017,
+        "user_cpu_seconds": 0.029,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 50280000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13430784,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13316,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 1,
+        "system_cpu_seconds": 0.015,
+        "user_cpu_seconds": 0.03,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 50172000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13414400,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.021,
+        "max_rss_kib": 13300,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-initial",
+        "returncode": 1,
+        "system_cpu_seconds": 0.013,
+        "user_cpu_seconds": 0.03,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 47377000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 12890112,
+        "phase": "confinement-initial:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.039,
+        "max_rss_kib": 24108,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "source-requirements",
+        "returncode": 0,
+        "system_cpu_seconds": 0.017,
+        "user_cpu_seconds": 0.045,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 67322000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 24948736,
+        "phase": "source-requirements:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.117,
+        "max_rss_kib": 62232,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.053,
+        "user_cpu_seconds": 0.088,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 147270000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 63741952,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.351,
+        "max_rss_kib": 340296,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.161,
+        "user_cpu_seconds": 0.214,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 380523000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 348725248,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.114,
+        "max_rss_kib": 62236,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.058,
+        "user_cpu_seconds": 0.08,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 143321000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 63991808,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.345,
+        "max_rss_kib": 340300,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.156,
+        "user_cpu_seconds": 0.212,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 373294000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 348729344,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.12,
+        "max_rss_kib": 62496,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.053,
+        "user_cpu_seconds": 0.091,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 149486000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 64258048,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.352,
+        "max_rss_kib": 340520,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.157,
+        "user_cpu_seconds": 0.218,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 380018000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 348954624,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.114,
+        "max_rss_kib": 62232,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.039,
+        "user_cpu_seconds": 0.099,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 143392000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 63987712,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.346,
+        "max_rss_kib": 340572,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.152,
+        "user_cpu_seconds": 0.216,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 374321000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 349007872,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.188,
+        "max_rss_kib": 54776,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.022,
+        "user_cpu_seconds": 0.187,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 214771000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 56107008,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.096,
+        "max_rss_kib": 32576,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 1,
+        "system_cpu_seconds": 0.014,
+        "user_cpu_seconds": 0.103,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 122559000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 33619968,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.193,
+        "max_rss_kib": 54776,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 1,
+        "system_cpu_seconds": 0.033,
+        "user_cpu_seconds": 0.182,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 221407000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 56352768,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.094,
+        "max_rss_kib": 32536,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 1,
+        "system_cpu_seconds": 0.021,
+        "user_cpu_seconds": 0.095,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 121116000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 33579008,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.158,
+        "max_rss_kib": 68728,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.017,
+        "user_cpu_seconds": 0.247,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 269161000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 70639616,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.089,
+        "max_rss_kib": 32112,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.011,
+        "user_cpu_seconds": 0.166,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 181684000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 33144832,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.021,
+        "max_rss_kib": 13696,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 0,
+        "system_cpu_seconds": 0.011,
+        "user_cpu_seconds": 0.054,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 68380000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 11235328,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.04,
+        "max_rss_kib": 46204,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 1,
+        "system_cpu_seconds": 0.015,
+        "user_cpu_seconds": 0.049,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 67987000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 47575040,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.021,
+        "max_rss_kib": 29804,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 1,
+        "system_cpu_seconds": 0.012,
+        "user_cpu_seconds": 0.034,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 51248000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 30535680,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.022,
+        "max_rss_kib": 13652,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "comparator-preflight",
+        "returncode": 101,
+        "system_cpu_seconds": 0.012,
+        "user_cpu_seconds": 0.049,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 65671000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "101",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 11247616,
+        "phase": "comparator-preflight:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 1.277,
+        "max_rss_kib": 115968,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "module-resolution",
+        "returncode": 0,
+        "system_cpu_seconds": 0.224,
+        "user_cpu_seconds": 1.104,
+        "workspace_disk_peak_bytes": 802816
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 1334380000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 119013376,
+        "phase": "module-resolution:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.05,
+        "max_rss_kib": 23600,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "module-resolution",
+        "returncode": 0,
+        "system_cpu_seconds": 0.019,
+        "user_cpu_seconds": 0.054,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 76797000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 24428544,
+        "phase": "module-resolution:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 37.802,
+        "max_rss_kib": 8894484,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "trusted-cache",
+        "returncode": 0,
+        "system_cpu_seconds": 19.155,
+        "user_cpu_seconds": 71.068,
+        "workspace_disk_peak_bytes": 8280072192
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 90228459000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 9108213760,
+        "phase": "trusted-cache:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 3.479,
+        "max_rss_kib": 251220,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "trusted-cache",
+        "returncode": 0,
+        "system_cpu_seconds": 1.359,
+        "user_cpu_seconds": 4.334,
+        "workspace_disk_peak_bytes": 1601536
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 5698711000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 257511424,
+        "phase": "trusted-cache:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 1.617,
+        "max_rss_kib": 116188,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "trusted-cache",
+        "returncode": 0,
+        "system_cpu_seconds": 0.275,
+        "user_cpu_seconds": 1.292,
+        "workspace_disk_peak_bytes": 8192
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 1572818000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 119238656,
+        "phase": "trusted-cache:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.644,
+        "max_rss_kib": 181020,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "canonical-challenge",
+        "returncode": 0,
+        "system_cpu_seconds": 0.196,
+        "user_cpu_seconds": 0.521,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 722455000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 185380864,
+        "phase": "canonical-challenge:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.042,
+        "max_rss_kib": 24088,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "canonical-challenge",
+        "returncode": 0,
+        "system_cpu_seconds": 0.017,
+        "user_cpu_seconds": 0.046,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 68540000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 24928256,
+        "phase": "canonical-challenge:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.04,
+        "max_rss_kib": 23848,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "canonical-challenge",
+        "returncode": 0,
+        "system_cpu_seconds": 0.017,
+        "user_cpu_seconds": 0.046,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 66480000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 24682496,
+        "phase": "canonical-challenge:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.007,
+        "max_rss_kib": 13492,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 0,
+        "system_cpu_seconds": 0.009,
+        "user_cpu_seconds": 0.021,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 34345000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 9035776,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.022,
+        "max_rss_kib": 13288,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 0,
+        "system_cpu_seconds": 0.011,
+        "user_cpu_seconds": 0.035,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 50210000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13189120,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.007,
+        "max_rss_kib": 13488,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 1,
+        "system_cpu_seconds": 0.008,
+        "user_cpu_seconds": 0.022,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 34249000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 9023488,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13488,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 0,
+        "system_cpu_seconds": 0.005,
+        "user_cpu_seconds": 0.041,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 50682000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13185024,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13460,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 0,
+        "system_cpu_seconds": 0.01,
+        "user_cpu_seconds": 0.035,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 49542000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13713408,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.022,
+        "max_rss_kib": 13488,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 1,
+        "system_cpu_seconds": 0.011,
+        "user_cpu_seconds": 0.033,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 48853000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13447168,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.023,
+        "max_rss_kib": 13316,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 1,
+        "system_cpu_seconds": 0.01,
+        "user_cpu_seconds": 0.035,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 49058000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 13701120,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.021,
+        "max_rss_kib": 13484,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "confinement-final",
+        "returncode": 1,
+        "system_cpu_seconds": 0.014,
+        "user_cpu_seconds": 0.029,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 47800000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "1",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 12640256,
+        "phase": "confinement-final:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "failed",
+        "systemd_result": "exit-code"
+      },
+      {
+        "elapsed_seconds": 0.806,
+        "max_rss_kib": 79852,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "candidate-configuration",
+        "returncode": 0,
+        "system_cpu_seconds": 0.242,
+        "user_cpu_seconds": 0.605,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 853602000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 82030592,
+        "phase": "candidate-configuration:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 0.796,
+        "max_rss_kib": 79788,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 1,
+        "phase": "candidate-configuration",
+        "returncode": 0,
+        "system_cpu_seconds": 0.24,
+        "user_cpu_seconds": 0.594,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 840214000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 81965056,
+        "phase": "candidate-configuration:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 3.779,
+        "max_rss_kib": 585920,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "challenge-export",
+        "returncode": 0,
+        "system_cpu_seconds": 0.395,
+        "user_cpu_seconds": 3.407,
+        "workspace_disk_peak_bytes": 72847360
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 3807649000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 599998464,
+        "phase": "challenge-export:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 8.707,
+        "max_rss_kib": 680956,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "solution-build",
+        "returncode": 0,
+        "system_cpu_seconds": 0.764,
+        "user_cpu_seconds": 13.594,
+        "workspace_disk_peak_bytes": 1388544
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 14363784000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 697561088,
+        "phase": "solution-build:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 4.849,
+        "max_rss_kib": 647024,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "solution-export",
+        "returncode": 0,
+        "system_cpu_seconds": 0.447,
+        "user_cpu_seconds": 4.424,
+        "workspace_disk_peak_bytes": 103866368
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 4877214000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 662568960,
+        "phase": "solution-export:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 17.022,
+        "max_rss_kib": 489576,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "comparator",
+        "returncode": 0,
+        "system_cpu_seconds": 0.152,
+        "user_cpu_seconds": 16.897,
+        "workspace_disk_peak_bytes": 4096
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 17054510000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 501587968,
+        "phase": "comparator:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 2.637,
+        "max_rss_kib": 248304,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "second-kernel",
+        "returncode": 0,
+        "system_cpu_seconds": 0.061,
+        "user_cpu_seconds": 4.592,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 4658204000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 254525440,
+        "phase": "second-kernel:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      },
+      {
+        "elapsed_seconds": 2.977,
+        "max_rss_kib": 213108,
+        "memory_source": "cgroup",
+        "peak_tasks_observed": 3,
+        "phase": "nanoda",
+        "returncode": 0,
+        "system_cpu_seconds": 0.115,
+        "user_cpu_seconds": 8.397,
+        "workspace_disk_peak_bytes": 0
+      },
+      {
+        "cpu_max_applied": false,
+        "cpu_usage_nanoseconds": 8517195000,
+        "deadline_fired": false,
+        "exec_main_code": "1",
+        "exec_main_status": "0",
+        "memory_events": {
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "memory_peak_bytes": 218484736,
+        "phase": "nanoda:cgroup",
+        "pids_events_max": 0,
+        "rlimits_applied": {
+          "FSIZE": 1099511627776,
+          "NOFILE": 65536
+        },
+        "supervisor": "cgroup",
+        "supervisor_timeout": false,
+        "systemd_active_state": "inactive",
+        "systemd_result": "success"
+      }
+    ],
+    "schema_version": 2,
+    "solution": {
+      "module": "Solution",
+      "path": "Solution.lean",
+      "sha256": "6bd42bd3a4e8b2774a55e26b845878da448e4cbeb2919ff50a1bb9b1110b7a1e"
+    },
+    "source": {
+      "bytes": 129759,
+      "commit": "ccd7af57d21af2d2f0128bc097c64eb4c8d4891a",
+      "repository": "alpalbayrak91-boop/erdos827-n-four-le-palomar",
+      "repository_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar",
+      "tree_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar/tree/ccd7af57d21af2d2f0128bc097c64eb4c8d4891a"
+    },
+    "source_requirements": {
+      "files_checked": 2,
+      "header_parser": "lean --deps-json",
+      "maximum_lines": 10000,
+      "module_required": true,
+      "schema_version": 1
+    },
+    "stage": "complete",
+    "status": "pass",
+    "submission": {
+      "authorization": {
+        "relationship": "maintainer"
+      },
+      "requested_paths": {
+        "comparator_config_path": "comparator.json",
+        "formalization_metadata_path": "",
+        "project_path": ""
+      },
+      "submission_id": "preflight827"
+    },
+    "tool_digests": {
+      "bwrap": "2ad9c9bb829c4f90daf0901766c5f1ee097d3f9616851b1cdd62b25ffb5d74b6",
+      "con-ron": "ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de",
+      "lake": "2242a9c340f63af2aab8b8475030e2fcffaa3f24a46ce6851747a797e9e6b429",
+      "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+      "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+      "nanoda_bin": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe"
+    },
+    "toolchain_commit": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "verification_profile": {
+      "id": "palomar-standard-v1",
+      "limits": {
+        "execution_budget_seconds": 19800,
+        "file_size_max_bytes": 1099511627776,
+        "job_timeout_minutes": 350,
+        "memory_high_percent": 95,
+        "memory_max_percent": 98,
+        "minimum_host_memory_bytes": 15032385536,
+        "minimum_workspace_free_bytes": 21474836480,
+        "open_files_max": 1048576,
+        "tasks_max": 32768
+      },
+      "observed_host": {
+        "architecture": "x86_64",
+        "effective_cpus": 4.0,
+        "memory_bytes": 16464273408,
+        "memory_high_bytes": 15641059737,
+        "memory_max_bytes": 16134987939,
+        "workspace_free_bytes": 119601573888
+      },
+      "runner": {
+        "architecture": "x86_64",
+        "label": "ubuntu-24.04",
+        "provider": "github-hosted"
+      },
+      "sha256": "94fcd7906a1b6c076c0036d742e1c5add8625e49bb474818ec8924576dbf0caa",
+      "trusted_tools": {
+        "bwrap_source_tag": "v0.12.0",
+        "toolchain_floor": "v4.35.0-rc2"
+      }
+    },
+    "warnings": [],
+    "workflow_url": "https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar/actions/runs/50490796218",
+    "run_repository": "alpalbayrak91-boop/erdos827-n-four-le-palomar",
+    "pipeline_commit": "e54accd4d2753bddebc7a485cad6f6ca73ec6df5",
+    "execution_profile": "palomar-standard-v1"
+  },
+  "benchmark_4regime_speedup": {
+    "benchmark": "Erdos 827 4-Regime Import & Module Encapsulation Speedup Experiment",
+    "lean_toolchain": "leanprover/lean4:v4.37.0-rc1",
+    "mathlib_rev": "6ebcce37335bcb6bca64596e5d57bb3035648030",
+    "regimes": {
+      "A_v04_encapsulated_targeted": {
+        "regime_id": "A_v04_encapsulated_targeted",
+        "challenge_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+        ],
+        "solution_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+          "import Mathlib.Combinatorics.Pigeonhole",
+          "import Mathlib.Data.Finset.Powerset",
+          "import Mathlib.Tactic.FieldSimp",
+          "import Mathlib.Tactic.FinCases",
+          "import Mathlib.Tactic.Linarith",
+          "import Mathlib.Tactic.Positivity",
+          "import Mathlib.Tactic.Ring"
+        ],
+        "challenge_jobs": 5075,
+        "solution_jobs": 5083,
+        "olean_bytes": {
+          "challenge_public": 70360,
+          "challenge_private": 90096,
+          "solution_public": 98848,
+          "solution_private": 7145248,
+          "solution_private_to_public_ratio": 72.29
+        },
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 18.8067,
+          "cpu_user_s": 7.09,
+          "cpu_sys_s": 3.4967,
+          "cpu_total_s": 10.5867,
+          "max_rss_mib": 1266.61
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 28.761,
+          "cpu_user_s": 37.9137,
+          "cpu_sys_s": 3.035,
+          "cpu_total_s": 40.9487,
+          "max_rss_mib": 1655.13
+        },
+        "export_challenge": {
+          "returncode": 0,
+          "wall_s": 19.535,
+          "cpu_user_s": 12.0902,
+          "cpu_sys_s": 2.2227,
+          "cpu_total_s": 14.3128,
+          "max_rss_mib": 2955.26,
+          "ndjson_bytes": 89778278,
+          "ndjson_lines": 1685373
+        },
+        "export_solution": {
+          "returncode": 0,
+          "wall_s": 18.4802,
+          "cpu_user_s": 14.5389,
+          "cpu_sys_s": 2.3103,
+          "cpu_total_s": 16.8492,
+          "max_rss_mib": 2991.91,
+          "ndjson_bytes": 123349842,
+          "ndjson_lines": 2315431
+        },
+        "con_ron": {
+          "returncode": 0,
+          "wall_s": 8.711,
+          "cpu_user_s": 13.893,
+          "cpu_sys_s": 0.3663,
+          "cpu_total_s": 14.2593,
+          "max_rss_mib": 397.59,
+          "accepted_declarations": 22838,
+          "stdout": "con-ron: accepted 22838 declarations (--verified)"
+        },
+        "nanoda": {
+          "returncode": 0,
+          "wall_s": 10.952,
+          "cpu_user_s": 17.7163,
+          "cpu_sys_s": 0.1437,
+          "cpu_total_s": 17.86,
+          "max_rss_mib": 181.84
+        },
+        "aggregates": {
+          "build_total_wall_s": 47.5677,
+          "build_total_cpu_s": 51.5354,
+          "leanexport_total_wall_s": 38.0152,
+          "leanexport_total_cpu_s": 31.162,
+          "external_kernels_wall_s": 19.663,
+          "external_kernels_cpu_s": 32.1193,
+          "pipeline_total_wall_s": 105.2459,
+          "pipeline_total_cpu_s": 114.8167,
+          "peak_rss_mib_across_stages": 2991.91
+        }
+      },
+      "B_batch21_unencapsulated_targeted": {
+        "regime_id": "B_batch21_unencapsulated_targeted",
+        "challenge_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+        ],
+        "solution_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+          "public import Mathlib.Combinatorics.Pigeonhole",
+          "public import Mathlib.Data.Finset.Powerset",
+          "public import Mathlib.Tactic.FieldSimp",
+          "public import Mathlib.Tactic.FinCases",
+          "public import Mathlib.Tactic.Linarith",
+          "public import Mathlib.Tactic.Positivity",
+          "public import Mathlib.Tactic.Ring"
+        ],
+        "challenge_jobs": 5075,
+        "solution_jobs": 5083,
+        "olean_bytes": {
+          "challenge_public": 70360,
+          "challenge_private": 90096,
+          "solution_public": 98848,
+          "solution_private": 7145296,
+          "solution_private_to_public_ratio": 72.29
+        },
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 8.6882,
+          "cpu_user_s": 6.5976,
+          "cpu_sys_s": 2.0394,
+          "cpu_total_s": 8.637,
+          "max_rss_mib": 1266.57
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 28.8949,
+          "cpu_user_s": 37.9252,
+          "cpu_sys_s": 3.3116,
+          "cpu_total_s": 41.2368,
+          "max_rss_mib": 1645.79
+        },
+        "export_challenge": {
+          "returncode": 0,
+          "wall_s": 25.4047,
+          "cpu_user_s": 10.9699,
+          "cpu_sys_s": 2.3645,
+          "cpu_total_s": 13.3343,
+          "max_rss_mib": 2947.57,
+          "ndjson_bytes": 89778278,
+          "ndjson_lines": 1685373
+        },
+        "export_solution": {
+          "returncode": 0,
+          "wall_s": 27.7893,
+          "cpu_user_s": 13.626,
+          "cpu_sys_s": 2.8429,
+          "cpu_total_s": 16.469,
+          "max_rss_mib": 2983.97,
+          "ndjson_bytes": 123349842,
+          "ndjson_lines": 2315431
+        },
+        "con_ron": {
+          "returncode": 0,
+          "wall_s": 8.9549,
+          "cpu_user_s": 14.5111,
+          "cpu_sys_s": 0.3786,
+          "cpu_total_s": 14.8898,
+          "max_rss_mib": 401.8,
+          "accepted_declarations": 22838,
+          "stdout": "con-ron: accepted 22838 declarations (--verified)"
+        },
+        "nanoda": {
+          "returncode": 0,
+          "wall_s": 13.4633,
+          "cpu_user_s": 21.4931,
+          "cpu_sys_s": 0.2325,
+          "cpu_total_s": 21.7256,
+          "max_rss_mib": 181.23
+        },
+        "aggregates": {
+          "build_total_wall_s": 37.5831,
+          "build_total_cpu_s": 49.8738,
+          "leanexport_total_wall_s": 53.194,
+          "leanexport_total_cpu_s": 29.8033,
+          "external_kernels_wall_s": 22.4182,
+          "external_kernels_cpu_s": 36.6154,
+          "pipeline_total_wall_s": 113.1953,
+          "pipeline_total_cpu_s": 116.2925,
+          "peak_rss_mib_across_stages": 2983.97
+        }
+      },
+      "C_encapsulated_private_mathlib": {
+        "regime_id": "C_encapsulated_private_mathlib",
+        "challenge_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional"
+        ],
+        "solution_imports": [
+          "public import Mathlib.Analysis.InnerProductSpace.PiL2",
+          "public import Mathlib.Data.Set.Card",
+          "public import Mathlib.Geometry.Euclidean.Sphere.Basic",
+          "public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+          "import Mathlib"
+        ],
+        "challenge_jobs": 5075,
+        "solution_jobs": 18297,
+        "olean_bytes": {
+          "challenge_public": 70360,
+          "challenge_private": 90096,
+          "solution_public": 97960,
+          "solution_private": 7147040,
+          "solution_private_to_public_ratio": 72.96
+        },
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 12.8245,
+          "cpu_user_s": 6.9507,
+          "cpu_sys_s": 2.3344,
+          "cpu_total_s": 9.285,
+          "max_rss_mib": 1266.96
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 70.1303,
+          "cpu_user_s": 59.7084,
+          "cpu_sys_s": 13.4627,
+          "cpu_total_s": 73.1711,
+          "max_rss_mib": 2758.91
+        },
+        "export_challenge": {
+          "returncode": 0,
+          "wall_s": 53.3085,
+          "cpu_user_s": 11.7283,
+          "cpu_sys_s": 4.2071,
+          "cpu_total_s": 15.9354,
+          "max_rss_mib": 2927.13,
+          "ndjson_bytes": 89778278,
+          "ndjson_lines": 1685373
+        },
+        "export_solution": {
+          "returncode": 0,
+          "wall_s": 50.2154,
+          "cpu_user_s": 18.9703,
+          "cpu_sys_s": 7.279,
+          "cpu_total_s": 26.2493,
+          "max_rss_mib": 6705.12,
+          "ndjson_bytes": 123349842,
+          "ndjson_lines": 2315431
+        },
+        "con_ron": {
+          "returncode": 0,
+          "wall_s": 10.3998,
+          "cpu_user_s": 15.4037,
+          "cpu_sys_s": 1.6613,
+          "cpu_total_s": 17.065,
+          "max_rss_mib": 341.59,
+          "accepted_declarations": 22838,
+          "stdout": "con-ron: accepted 22838 declarations (--verified)"
+        },
+        "nanoda": {
+          "returncode": 0,
+          "wall_s": 12.2367,
+          "cpu_user_s": 19.6233,
+          "cpu_sys_s": 0.221,
+          "cpu_total_s": 19.8444,
+          "max_rss_mib": 182.18
+        },
+        "aggregates": {
+          "build_total_wall_s": 82.9548,
+          "build_total_cpu_s": 82.4561,
+          "leanexport_total_wall_s": 103.5239,
+          "leanexport_total_cpu_s": 42.1847,
+          "external_kernels_wall_s": 22.6365,
+          "external_kernels_cpu_s": 36.9094,
+          "pipeline_total_wall_s": 209.1152,
+          "pipeline_total_cpu_s": 161.5502,
+          "peak_rss_mib_across_stages": 6705.12
+        }
+      },
+      "D_monolithic_public_mathlib": {
+        "regime_id": "D_monolithic_public_mathlib",
+        "challenge_imports": [
+          "public import Mathlib"
+        ],
+        "solution_imports": [
+          "public import Mathlib"
+        ],
+        "challenge_jobs": 18297,
+        "solution_jobs": 18297,
+        "olean_bytes": {
+          "challenge_public": 69440,
+          "challenge_private": 90336,
+          "solution_public": 97008,
+          "solution_private": 7147352,
+          "solution_private_to_public_ratio": 73.68
+        },
+        "build_challenge": {
+          "returncode": 0,
+          "wall_s": 28.2905,
+          "cpu_user_s": 22.7666,
+          "cpu_sys_s": 5.9658,
+          "cpu_total_s": 28.7324,
+          "max_rss_mib": 2446.63
+        },
+        "build_solution": {
+          "returncode": 0,
+          "wall_s": 46.7657,
+          "cpu_user_s": 54.3026,
+          "cpu_sys_s": 10.5867,
+          "cpu_total_s": 64.8893,
+          "max_rss_mib": 2808.32
+        },
+        "export_challenge": {
+          "returncode": 0,
+          "wall_s": 68.2958,
+          "cpu_user_s": 13.3503,
+          "cpu_sys_s": 5.2351,
+          "cpu_total_s": 18.5854,
+          "max_rss_mib": 6649.17,
+          "ndjson_bytes": 89778278,
+          "ndjson_lines": 1685373
+        },
+        "export_solution": {
+          "returncode": 0,
+          "wall_s": 119.5239,
+          "cpu_user_s": 17.335,
+          "cpu_sys_s": 6.4375,
+          "cpu_total_s": 23.7725,
+          "max_rss_mib": 6662.68,
+          "ndjson_bytes": 123349842,
+          "ndjson_lines": 2315431
+        },
+        "con_ron": {
+          "returncode": 0,
+          "wall_s": 11.398,
+          "cpu_user_s": 15.9445,
+          "cpu_sys_s": 2.173,
+          "cpu_total_s": 18.1175,
+          "max_rss_mib": 306.71,
+          "accepted_declarations": 22838,
+          "stdout": "con-ron: accepted 22838 declarations (--verified)"
+        },
+        "nanoda": {
+          "returncode": 0,
+          "wall_s": 13.2857,
+          "cpu_user_s": 20.7775,
+          "cpu_sys_s": 0.2934,
+          "cpu_total_s": 21.0709,
+          "max_rss_mib": 181.02
+        },
+        "aggregates": {
+          "build_total_wall_s": 75.0562,
+          "build_total_cpu_s": 93.6217,
+          "leanexport_total_wall_s": 187.8197,
+          "leanexport_total_cpu_s": 42.3579,
+          "external_kernels_wall_s": 24.6837,
+          "external_kernels_cpu_s": 39.1884,
+          "pipeline_total_wall_s": 287.5596,
+          "pipeline_total_cpu_s": 175.168,
+          "peak_rss_mib_across_stages": 6662.68
+        }
+      }
+    },
+    "ratios_D_monolithic_vs_A_targeted": {
+      "D_vs_A_build_cpu_ratio": 1.817,
+      "D_vs_A_build_wall_ratio": 1.578,
+      "D_vs_A_leanexport_cpu_ratio": 1.359,
+      "D_vs_A_leanexport_wall_ratio": 4.941,
+      "D_vs_A_kernels_cpu_ratio": 1.22,
+      "D_vs_A_pipeline_cpu_ratio": 1.526,
+      "D_vs_A_pipeline_wall_ratio": 2.732,
+      "D_vs_A_peak_rss_ratio": 2.227,
+      "C_vs_A_leanexport_solution_cpu_ratio": 1.558,
+      "D_vs_A_solution_public_olean_bytes_ratio": 0.981
+    },
+    "total_experiment_sec": 718.24
+  },
+  "oeis_candidate_zero_match": {
+    "name": "Twice the common squared circumradius 2*R^2 of all 8 transversal triangles in consecutive 6-point antipodal Cassini-Fibonacci general-position configurations {+-Q_m, +-Q_{m+1}, +-Q_{m+2}} on x^2 + x*y - y^2 = 1",
+    "formula": "a(m) = 5 * F_{4m+1} * F_{4m+3} * F_{4m+5} / 2 for m >= 0 (where Q_0 = (1,0) and Q_m = (F_{2m-1}, F_{2m}) for m >= 1)",
+    "offset": "0, 1",
+    "terms_m0_to_9": [
+      25,
+      5525,
+      1762645,
+      567454025,
+      182717664805,
+      58834515345125,
+      18944531187357625,
+      6100080207566323445,
+      1964206882303472492725,
+      632468516021498949728105
+    ],
+    "local_oeis_392167_matches": 0
+  }
+}
