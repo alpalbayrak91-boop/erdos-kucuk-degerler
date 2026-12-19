@@ -1,0 +1,759 @@
+{
+  "problem": "Erdos Problem 805 (m=9, k=3) Conjugate McKay Catalog Dual(3,4)(1..15) Extinction & S_11 TF_8(11)/Asym_{8,9}(11) 165-Bin 3-Transversal Census",
+  "package": "FLEX-202612140009-39C03B",
+  "author": "Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477",
+  "date_utc": "2026-12-19",
+  "dual34_1_to_15": [
+    1,
+    2,
+    4,
+    10,
+    28,
+    114,
+    627,
+    5409,
+    67268,
+    913019,
+    6349662,
+    9173196,
+    599049,
+    162,
+    0
+  ],
+  "sub3_1_to_15": [
+    1,
+    2,
+    4,
+    9,
+    24,
+    84,
+    362,
+    2076,
+    14621,
+    100479,
+    450428,
+    581204,
+    38571,
+    10,
+    0
+  ],
+  "dual34_alpha4_diff_4_to_15": [
+    1,
+    4,
+    30,
+    265,
+    3333,
+    52647,
+    812540,
+    5899234,
+    8591992,
+    560478,
+    152,
+    0
+  ],
+  "dual34_14_alpha_split": {
+    "3": 10,
+    "4": 152
+  },
+  "dual34_14_edge_histogram": {
+    "45": 2,
+    "46": 20,
+    "47": 62,
+    "48": 60,
+    "49": 18
+  },
+  "dual34_14_min_deg_histogram": {
+    "4": 4,
+    "5": 24,
+    "6": 116,
+    "7": 18
+  },
+  "dual34_14_max_deg_histogram": {
+    "7": 162
+  },
+  "dual34_14_graph6_witnesses": [
+    "M?DjdTlldpy\\vS~_?",
+    "M?DjdhjmLuXrt[~_?",
+    "M?LKsyt[ji|Xzc|g?",
+    "M?LR\\YY\\LnZgyL{s?",
+    "M?LSrmuZlwXd{Uyp?",
+    "M?LTJeu^dyXdqt}W?",
+    "M?LTbeuZ\\YXxuM~_?",
+    "M?LcifJrLMnJnW~_?",
+    "M?MJIur^D{YVzW|S?",
+    "M?MZTXpkrhxruw|g?",
+    "M?Mi{yr[rh{IvByh?",
+    "M?Mi|hr\\LexKvDyb?",
+    "M?MtRl]Y\\dyBrp~@?",
+    "M?NDAlYLud|[nQzK?",
+    "M?Su\\^CiJlnMtWmc_",
+    "M?TlSm}nRcmLuaxP_",
+    "M?UTZmo^lwMLqjzW?",
+    "M?^C|ihwi`ejTyZb?",
+    "M?dTZ|olBtvcply[?",
+    "M?dil\\o]\\ku[qj~G?",
+    "M?iRIu~krsMhzDvE?",
+    "M@DMTLmeMYmZl[~_?",
+    "M@FMStiXp{zcxYk\\?",
+    "M@LKlPsVt\\[]uY|o?",
+    "M@LSTinZrlYYyBv__",
+    "M@LSZQt\\s}[duwyd?",
+    "M@LS\\amZq}[Xu[|H?",
+    "M@LS\\anZq}[PuT|H?",
+    "M@L\\ALqq{nRJxHyo_",
+    "M@NCaVawZktlVwfs?",
+    "M@OeYinNfWZisumY?",
+    "M@OmIqkNvMZUtwmY?",
+    "M@OmI}[e~L\\C\\dmR?",
+    "M@PKtHv]twVwyitU?",
+    "M@QGh^Ryu{\\c\\dmY?",
+    "M@QKyjBZHv{inW}`?",
+    "M@QMB]]M}o{h\\hna?",
+    "M@QMCtVNvS|g\\Jng?",
+    "M@QMCt^NvK|G\\Jn`?",
+    "M@RBSdfjH{zMvQno?",
+    "M@RItVAj[xEv]Y|o?",
+    "M@TSsmmjZknKyaxP_",
+    "M@TdSmmfZknKuaxP_",
+    "M@UDMipqjLbuZR^o?",
+    "M@UEnEpxHYhuFZ^a?",
+    "M@XT[}ceJlnMxWuc_",
+    "M@YQeEpTjRpznozg?",
+    "M@Y[zYdVJduIsxyb?",
+    "M@Y[zYkTZduIsxyb?",
+    "M@Y\\BLYji}Rk{b{[?",
+    "M@]KmJIkZEimJy\\b?",
+    "M@`YrETndvNgyhx[?",
+    "M@`Y{hbnJrV[yaxS_",
+    "M@`Y{tb]TtUkzKxF?",
+    "M@`[qtb]TzUszDxk?",
+    "M@`[rPnnRdUwuRxe?",
+    "M@`[yxbnJtU[yQxD_",
+    "M@aZ\\@jUryvEtX|o?",
+    "M@aZ\\PT^RvU[u`xK_",
+    "M@aizPVmZqUkubxe?",
+    "M@aizTUmZqUwuJxM?",
+    "M@aizTUmZsUkuRxM?",
+    "M@ai|PhUrxuesx|o?",
+    "M@ajQ|Tmj{UWuJxL?",
+    "M@ajYiV]duNguLw]?",
+    "M@bArY]V`z|Awxlp?",
+    "M@bETXRZ`}Zd][lk?",
+    "M@bJQp^ZdUYJlUlh?",
+    "M@dik|[jbbuUyHwq_",
+    "M@dlIu]ZTem[oN~?_",
+    "M@hZA}Y[\\lVWplzE?",
+    "M@h[rHjd|qmsor~?_",
+    "M@rBIpie|MfdtXno?",
+    "M@rBItic|YfdtLno?",
+    "M@rJCeTXxyfsupyi?",
+    "M@rKskBYjJFf]i\\[?",
+    "M@rLSkBUjJFf]i\\[?",
+    "MAMeCmitJFlhNsVh?",
+    "MAMeNAtsp]hwMlVJ?",
+    "MB@L\\G|YuRz`tkmp?",
+    "MBCkt\\bXm[wkmJvD?",
+    "MBHCq}fjUXlslDua_",
+    "MBHK[XVM}TSj}Q|`?",
+    "MBIAk|eqLVlkvDnc?",
+    "MBIAk~Gi}\\Lh\\Lng?",
+    "MBIHYyUqeMu\\^Ky[?",
+    "MBIIhubqM]xk\\Lnc?",
+    "MBIKijHqj]tk\\dmw?",
+    "MBOaxzFi}YTptImD_",
+    "MBOhKe^iuTyp^SzP?",
+    "MBQIPm^itDmpvQzD?",
+    "MB_iXMbrYuvHth~G?",
+    "MB`IHu^YtDupvQzD?",
+    "MBaIYs|glMn`tkyT?",
+    "MBrLTK[CyselYlX]?",
+    "MCa^fTUJXrJQZJ\\F?",
+    "MCfDlWlVItMhYu[l?",
+    "MCnTE[YHyVNB\\M\\h?",
+    "MCvTdKSJYVmT]kZX?",
+    "MDXCTLmljqIzfY~_?",
+    "MDYId`lYtlpyTx~_?",
+    "MDYIlLjZDhiZe\\~_?",
+    "MDhkIphXrlU]emvo?",
+    "MDimUKKKytim]h\\Y?",
+    "MEut^?X@yid\\\\LYm?",
+    "MGFEmYXihYmeNb[y?",
+    "MJA@W~LeB\\vis{zc?",
+    "MJAAW}leB\\vis{zc?",
+    "MJOc[ovfuJLbejzo?",
+    "MJXaqgnFtQsreYdh_",
+    "MKaLlpNTXkj`YV]h?",
+    "MKaLthTMiwjsXVYy?",
+    "ML@HS\\be]\\fetp~_?",
+    "ML@H}RKMKyq}Xuyw?",
+    "MLA@xzKT[txhZdyw?",
+    "MLQ?xNMqrJrM^Pna?",
+    "MLQ?xNMqsrlh\\[n`?",
+    "MLaAWvDZjZExuhnS?",
+    "MQCmCpdiynX{na^c?",
+    "MR@GuZMiqfs{NF~_?",
+    "M_ChefgelMhj\\h^W?",
+    "M_Cjayt\\s|VoyFyw?",
+    "M_CjbfEhUqvUV[ji?",
+    "M_Cjc|[\\ljVoyFyw?",
+    "M_Ckbdf{DqxtVkjs?",
+    "M_Clcml]J]notT}g?",
+    "M_Clcml]Z[notR}g?",
+    "M_CzTamZtrNWtFtw?",
+    "M_G]b`rivIJyfMji?",
+    "M_K|b`ThzuVSrTri?",
+    "M_LltAJ]YzUhTl|o?",
+    "M_MaeBmvcyLXLTKy_",
+    "M`GXC\\Vqj[yxm[~_?",
+    "M`_WhXfpuVNRms~G?",
+    "M`_XQlefjZWymb}W?",
+    "MdnURHcIxn@\\SlFT_",
+    "MffCXk{IpVKuSNRU_",
+    "MffCXwuIpVLeSNPu_",
+    "MoFLn?^IigdjUr[]?",
+    "MoQe^_^KqQfdNMTf?",
+    "MrCXQLYL]ZTqpxiu?",
+    "MtiXOhhTjem[RtRy?",
+    "MtjMf@V]_}KjIyFL_",
+    "Mtj]v?ZRXimKIfPj_",
+    "Mtj]v?xRWmi[IfXJ_",
+    "MtvTV?^ErSEjX]Pn?",
+    "MtvTV@NYOuelLkPf_",
+    "MtvfE`NKyiDXFfJN?",
+    "Mumu^?VYWymKPfIj_",
+    "Mumu^?tQwyi[XFIj_",
+    "Mumu^?xQwmikJFWj_",
+    "MunLn@bBwnL`KVUL_",
+    "Mun`PPRSrMemRlFy?",
+    "Mvqkv@rIo^JaDvXN?",
+    "MwUULgMF`Jf[Q}[N?",
+    "M|emU_vDpUhlUkXF_",
+    "M|q\\U_vDpUhlUkXF_",
+    "M|q\\U`ZMaYc{DvXN?",
+    "M|q]dPNIpjA}UeXF_",
+    "M}emT_zIqwg{DvXN?",
+    "M}jLe@VJwucxFX]B_",
+    "M}muMPRQpNDuDVMM_"
+  ],
+  "w14_clique5_asym89_e50_adj": [
+    510,
+    2461,
+    4731,
+    3415,
+    15375,
+    8133,
+    9005,
+    8483,
+    12523,
+    12388,
+    12344,
+    12346,
+    12084,
+    8144
+  ],
+  "g12_c5_duality_break_e31_adj": [
+    3858,
+    3845,
+    3850,
+    3860,
+    3849,
+    0,
+    0,
+    0,
+    3615,
+    3359,
+    2847,
+    1823
+  ],
+  "tf8_1_to_11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    410,
+    28827,
+    2976669,
+    456564505
+  ],
+  "tf8_labeled_8_to_11": [
+    "4682270",
+    "6096437464",
+    "8375673910430",
+    "16041219054110910"
+  ],
+  "asym89_1_to_11": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11936,
+    243944,
+    8689917,
+    477646509
+  ],
+  "asym89_vacuous_1_to_11": [
+    1,
+    2,
+    4,
+    11,
+    34,
+    156,
+    1044,
+    11936,
+    243944,
+    8689917,
+    477646509
+  ],
+  "asym89_labeled_8_to_11": [
+    "263753186",
+    "62376691157",
+    "26001444959632",
+    "17183958948989568"
+  ],
+  "s11_tf8_165bin_pos_count": 64,
+  "s11_tf8_165bin_zero_count": 101,
+  "s11_tf8_165bin_zero_intervals": [
+    [
+      38,
+      38
+    ],
+    [
+      42,
+      42
+    ],
+    [
+      44,
+      44
+    ],
+    [
+      57,
+      59
+    ],
+    [
+      64,
+      66
+    ],
+    [
+      68,
+      72
+    ],
+    [
+      74,
+      80
+    ],
+    [
+      83,
+      87
+    ],
+    [
+      89,
+      108
+    ],
+    [
+      110,
+      164
+    ]
+  ],
+  "s11_tf8_165bins": [
+    "4012619553067620",
+    "2655597202630680",
+    "2098973595072200",
+    "1391151931843080",
+    "890661208647672",
+    "775626121728150",
+    "440047160705460",
+    "281041508438460",
+    "381690727748880",
+    "301239308027658",
+    "311275525087890",
+    "345196231962120",
+    "246625445751300",
+    "181696109106600",
+    "146268197764920",
+    "86325674755320",
+    "87386934546450",
+    "149443160536230",
+    "101315452627620",
+    "105694719447240",
+    "83320251433650",
+    "72979187727600",
+    "51129717103080",
+    "84228540751080",
+    "57758848421175",
+    "68725909707840",
+    "66220122784970",
+    "59007800289900",
+    "40906591775280",
+    "21568998666600",
+    "14623701800400",
+    "14271129957150",
+    "37558503647280",
+    "40136394915540",
+    "31358304192600",
+    "13791056617800",
+    "18949009325400",
+    "0",
+    "6205027227300",
+    "25363918710900",
+    "14793245684910",
+    "0",
+    "5058872695800",
+    "0",
+    "12184533886140",
+    "29891048068530",
+    "7939271524800",
+    "27380494324260",
+    "6319142911620",
+    "4160966283936",
+    "2021068665000",
+    "12994280643960",
+    "3041805195495",
+    "6230382847920",
+    "8823872465100",
+    "9074577370320",
+    "0",
+    "0",
+    "0",
+    "2416282280280",
+    "13730681189610",
+    "7076007310680",
+    "10634026044180",
+    "0",
+    "0",
+    "0",
+    "19283051569320",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "7471979756010",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "733678252615",
+    "4088993467020",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "14920679691720",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "10772951132625",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "2198376297964"
+  ],
+  "s11_56_conjugacy_classes": [
+    {
+      "part": "[11]",
+      "fix": "11"
+    },
+    {
+      "part": "[10,1]",
+      "fix": "28"
+    },
+    {
+      "part": "[9,2]",
+      "fix": "32"
+    },
+    {
+      "part": "[9,1,1]",
+      "fix": "48"
+    },
+    {
+      "part": "[8,3]",
+      "fix": "34"
+    },
+    {
+      "part": "[8,2,1]",
+      "fix": "262"
+    },
+    {
+      "part": "[8,1,1,1]",
+      "fix": "526"
+    },
+    {
+      "part": "[7,4]",
+      "fix": "29"
+    },
+    {
+      "part": "[7,3,1]",
+      "fix": "58"
+    },
+    {
+      "part": "[7,2,2]",
+      "fix": "247"
+    },
+    {
+      "part": "[7,2,1,1]",
+      "fix": "491"
+    },
+    {
+      "part": "[7,1,1,1,1]",
+      "fix": "4027"
+    },
+    {
+      "part": "[6,5]",
+      "fix": "31"
+    },
+    {
+      "part": "[6,4,1]",
+      "fix": "252"
+    },
+    {
+      "part": "[6,3,2]",
+      "fix": "993"
+    },
+    {
+      "part": "[6,3,1,1]",
+      "fix": "1657"
+    },
+    {
+      "part": "[6,2,2,1]",
+      "fix": "8152"
+    },
+    {
+      "part": "[6,2,1,1,1]",
+      "fix": "15894"
+    },
+    {
+      "part": "[6,1,1,1,1,1]",
+      "fix": "125596"
+    },
+    {
+      "part": "[5,5,1]",
+      "fix": "840"
+    },
+    {
+      "part": "[5,4,2]",
+      "fix": "251"
+    },
+    {
+      "part": "[5,4,1,1]",
+      "fix": "497"
+    },
+    {
+      "part": "[5,3,3]",
+      "fix": "253"
+    },
+    {
+      "part": "[5,3,2,1]",
+      "fix": "512"
+    },
+    {
+      "part": "[5,3,1,1,1]",
+      "fix": "4114"
+    },
+    {
+      "part": "[5,2,2,2]",
+      "fix": "8143"
+    },
+    {
+      "part": "[5,2,2,1,1]",
+      "fix": "17313"
+    },
+    {
+      "part": "[5,2,1,1,1,1]",
+      "fix": "140747"
+    },
+    {
+      "part": "[5,1,1,1,1,1,1]",
+      "fix": "4680325"
+    },
+    {
+      "part": "[4,4,3]",
+      "fix": "1012"
+    },
+    {
+      "part": "[4,4,2,1]",
+      "fix": "31058"
+    },
+    {
+      "part": "[4,4,1,1,1]",
+      "fix": "64354"
+    },
+    {
+      "part": "[4,3,3,1]",
+      "fix": "1942"
+    },
+    {
+      "part": "[4,3,2,2]",
+      "fix": "8000"
+    },
+    {
+      "part": "[4,3,2,1,1]",
+      "fix": "15828"
+    },
+    {
+      "part": "[4,3,1,1,1,1]",
+      "fix": "127360"
+    },
+    {
+      "part": "[4,2,2,2,1]",
+      "fix": "1027104"
+    },
+    {
+      "part": "[4,2,2,1,1,1]",
+      "fix": "2021156"
+    },
+    {
+      "part": "[4,2,1,1,1,1,1]",
+      "fix": "16091196"
+    },
+    {
+      "part": "[4,1,1,1,1,1,1,1]",
+      "fix": "508595872"
+    },
+    {
+      "part": "[3,3,3,2]",
+      "fix": "27833"
+    },
+    {
+      "part": "[3,3,3,1,1]",
+      "fix": "217593"
+    },
+    {
+      "part": "[3,3,2,2,1]",
+      "fix": "62130"
+    },
+    {
+      "part": "[3,3,2,1,1,1]",
+      "fix": "499400"
+    },
+    {
+      "part": "[3,3,1,1,1,1,1]",
+      "fix": "16110198"
+    },
+    {
+      "part": "[3,2,2,2,2]",
+      "fix": "1024104"
+    },
+    {
+      "part": "[3,2,2,2,1,1]",
+      "fix": "2041708"
+    },
+    {
+      "part": "[3,2,2,1,1,1,1]",
+      "fix": "16580880"
+    },
+    {
+      "part": "[3,2,1,1,1,1,1,1]",
+      "fix": "535288772"
+    },
+    {
+      "part": "[3,1,1,1,1,1,1,1,1]",
+      "fix": "68323826664"
+    },
+    {
+      "part": "[2,2,2,2,2,1]",
+      "fix": "500286238"
+    },
+    {
+      "part": "[2,2,2,2,1,1,1]",
+      "fix": "974611782"
+    },
+    {
+      "part": "[2,2,2,1,1,1,1,1]",
+      "fix": "7998103858"
+    },
+    {
+      "part": "[2,2,1,1,1,1,1,1,1]",
+      "fix": "260564880858"
+    },
+    {
+      "part": "[2,1,1,1,1,1,1,1,1,1]",
+      "fix": "33018334300022"
+    },
+    {
+      "part": "[1,1,1,1,1,1,1,1,1,1,1]",
+      "fix": "16041219054110910"
+    }
+  ],
+  "d18_2x9_bicirculants_scanned": 131072,
+  "d18_2x9_bicirculant_hits": 0,
+  "d18_2x9_bicirculant_min_violations": 18
+}
