@@ -13,10 +13,10 @@ import unittest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 KONU3_DIR = REPO_ROOT / "konu3_leankapi"
-if str(KONU3_DIR) not in sys.path:
-    sys.path.insert(0, str(KONU3_DIR))
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-import verify_wowii16_palomar_publish_and_census_20261219 as v16  # noqa: E402
+from konu3_leankapi import verify_wowii16_palomar_publish_and_census_20261219 as v16  # noqa: E402
 
 
 class TestKonu3Wowii16PalomarPublish20261219(unittest.TestCase):
