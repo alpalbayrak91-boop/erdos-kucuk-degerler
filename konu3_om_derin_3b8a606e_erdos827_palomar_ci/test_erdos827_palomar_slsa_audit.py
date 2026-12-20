@@ -133,10 +133,10 @@ class TestErdos827PalomarSlsaAudit(unittest.TestCase):
             "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
             "external_kernels": {
                 "nanoda": [
-                    "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+                    "/home/ci-example/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
                 ],
                 "con-ron": [
-                    "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron"
+                    "/home/ci-example/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron"
                 ],
             },
         }
