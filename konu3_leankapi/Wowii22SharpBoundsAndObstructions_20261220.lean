@@ -1103,7 +1103,7 @@ open scoped Classical in
 theorem G12_29_refutes_conjecture22 :
     let B := Finset.univ.filter fun v : Fin 12 => v ∈ G12_29.maxEccentricityVertices
     let PB := (B ×ˢ Finset.univ).filter fun p => 0 < G12_29.dist p.1 p.2
-    let avgB := (∑ p ∈ PB, (G.dist p.1 p.2 : ℝ)) / PB.card
+    let avgB := (∑ p ∈ PB, (G12_29.dist p.1 p.2 : ℝ)) / PB.card
     ¬ (⌈2 * G12_29.averageDistance⌉ ≤ ⌈2 * avgB⌉) := by
   dsimp only
   rw [G12_29_averageDistance_eq, G12_29_avgB_eq]
