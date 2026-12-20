@@ -64,5 +64,15 @@ class TestKonu3Erdos827PalomarCiAndHyperbola20261219(unittest.TestCase):
         self.assertEqual(len(assert_nodes), 0)
 
 
+    def test_06_pure_init_companion_lean_module_hygiene(self) -> None:
+        pure_p = REPO_ROOT / "formal" / "Erdos827UniversalHyperbolaPureInit_20261220.lean"
+        self.assertTrue(pure_p.is_file())
+        raw = pure_p.read_bytes()
+        self.assertEqual(raw.count(36), 0)
+        txt = raw.decode("utf-8")
+        self.assertIn("theorem two_r2_numerator_always_even", txt)
+        self.assertIn("theorem cassiniTwoR2_first_ten_doubled", txt)
+        self.assertNotIn("import Mathlib", txt)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -95,10 +95,20 @@ def verify_palomar_release_candidate() -> Dict[str, Any]:
     )
 
     with tempfile.TemporaryDirectory() as tmp:
-        up_path = pathlib.Path(tmp) / "827.lean"
+        tmp_p = pathlib.Path(tmp)
+        up_path = tmp_p / "827.lean"
         up_path.write_bytes(raw_up)
+        staged_rc = tmp_p / "rc"
+        shutil.copytree(
+            rc_dir,
+            staged_rc,
+            ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        )
+        pal_stub = staged_rc / "Challenge.lean.palomar"
+        if pal_stub.is_file():
+            pal_stub.rename(staged_rc / "Challenge.lean")
         report = d20.check_palomar_package(
-            pkg_dir=rc_dir,
+            pkg_dir=staged_rc,
             repository="alpalbayrak91-boop/erdos827-n-four-le-palomar",
             project_path="",
             comparator_path="comparator.json",
@@ -106,35 +116,34 @@ def verify_palomar_release_candidate() -> Dict[str, Any]:
             require_three_kernel_receipt=True,
             require_upstream_parity=True,
         )
+        require(report["passed"] is True, f"Dalga-20 8-gate check failed: {report['violations']}")
+        require(report["violations"] == [], f"Non-empty violations: {report['violations']}")
+        for gname, gval in report["gates"].items():
+            require(gval is True, f"Gate {gname} failed")
 
-    require(report["passed"] is True, f"Dalga-20 8-gate check failed: {report['violations']}")
-    require(report["violations"] == [], f"Non-empty violations: {report['violations']}")
-    for gname, gval in report["gates"].items():
-        require(gval is True, f"Gate {gname} failed")
+        require(
+            report["registration_identity"]["identity_sha256"]
+            == "9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7",
+            "Unexpected Palomar registration identity SHA-256",
+        )
+        require(
+            report["three_kernel_receipt"]["con_ron_accepted_declarations"] == 22842,
+            "Unexpected con-ron declaration count in 3-kernel receipt",
+        )
 
-    require(
-        report["registration_identity"]["identity_sha256"]
-        == "9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7",
-        "Unexpected Palomar registration identity SHA-256",
-    )
-    require(
-        report["three_kernel_receipt"]["con_ron_accepted_declarations"] == 22842,
-        "Unexpected con-ron declaration count in 3-kernel receipt",
-    )
+        cls_script = staged_rc / "scripts" / "check-lean-sources.py"
+        proc = subprocess.run(
+            [sys.executable, str(cls_script)],
+            cwd=str(staged_rc),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        require(proc.returncode == 0, f"check-lean-sources.py failed: {proc.stdout} {proc.stderr}")
 
-    cls_script = rc_dir / "scripts" / "check-lean-sources.py"
-    proc = subprocess.run(
-        [sys.executable, str(cls_script)],
-        cwd=str(rc_dir),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    require(proc.returncode == 0, f"check-lean-sources.py failed: {proc.stdout} {proc.stderr}")
+        rc_files = [(r, f.read_bytes()) for r, f in d20.iter_package_files(staged_rc, include_sha256sums=True)]
 
-    rc_files = d20.iter_package_files(rc_dir, include_sha256sums=True)
-    for rel, fpath in rc_files:
-        raw = fpath.read_bytes()
+    for rel, raw in rc_files:
         require(raw.count(ASCII_DOLLAR_BYTE) == 0, f"Forbidden chr(36) in {rel}")
         require(HOST_HOME_PREFIX not in raw.decode("utf-8"), f"Host path leak in {rel}")
 
