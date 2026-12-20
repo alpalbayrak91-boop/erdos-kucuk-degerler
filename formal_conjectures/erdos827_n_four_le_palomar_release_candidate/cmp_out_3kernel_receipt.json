@@ -1,0 +1,118 @@
+{
+  "version": "0.1.0",
+  "sandboxed": true,
+  "report": {
+    "resolve_dependencies": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "kernel_reports": {
+      "nanoda": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "con-ron": {
+        "output": {
+          "proc": {
+            "stdout": "con-ron: accepted 22842 declarations (--verified)\n",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      },
+      "Lean default": {
+        "output": {
+          "proc": {
+            "stdout": "",
+            "stderr": ""
+          }
+        },
+        "judgement": "success"
+      }
+    },
+    "export_solution": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "export_challenge": {
+      "output": {
+        "proc": {
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "config": {
+      "theorem_names": [
+        "Erdos827.erdos_827.variants.n_four_le"
+      ],
+      "solution_module": "Solution",
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "external_kernels": {
+        "nanoda": [
+          "nanoda_bin"
+        ],
+        "con-ron": [
+          "con-ron"
+        ]
+      },
+      "definition_names": null,
+      "challenge_module": "Challenge"
+    },
+    "compare_statements": {
+      "output": {
+        "str": {
+          "string": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "check_axioms": {
+      "output": {
+        "str": {
+          "string": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "build_solution": {
+      "output": {
+        "proc": {
+          "stdout": "Build completed successfully (5083 jobs).\n",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    },
+    "build_challenge": {
+      "output": {
+        "proc": {
+          "stdout": "\u26a0 [5073/5075] Replayed Challenge\nwarning: Challenge.lean:71:8: declaration uses `sorry`\nBuild completed successfully (5075 jobs).\n",
+          "stderr": ""
+        }
+      },
+      "judgement": "success"
+    }
+  },
+  "judgement": "accepted"
+}
