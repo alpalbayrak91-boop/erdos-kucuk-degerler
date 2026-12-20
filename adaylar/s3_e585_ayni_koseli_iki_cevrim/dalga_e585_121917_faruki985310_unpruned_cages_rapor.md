@@ -1,10 +1,140 @@
 # DALGA-E585-121917-mulayimabi — Erdős Problem #585 İki Dalgalı Keşif, Üçlü Çözücü Doğrulaması ve Lean 4 Engel Teorisi Raporu
 
-Erdős Problem #585 (`IS-E585-ARAMA-01`, hesap: `faruki985310@gmail.com`, model: `Gemini Carbon`) kapsamında iki dalgada yürütülen alt ajan aramaları ve merkezi yeniden doğrulama sonucunda, `n = 41..47` aralığında canlı `e585/tanik_tablosu.txt` eşiklerini `+1` ile `+11` kenar arasında aşan **42 adet ikili eş-yapılı olmayan (pairwise non-isomorphic)** yeni iyi çizge üretilmiştir. Bu tanıklar arasında `e585/README_kisa.md` Açık Soru (3)'ü doğrudan yanıtlayan **hiç budanmamış tam 3-düzenli Tutte-Coxeter `(3,8)`-kafesi** (`47:191`, `girth(B)=8`) ve **Coxeter çizgesi** (`45:184`, `46:190`, `girth(B)=7`) üzerindeki Kip-I üçlü sistemleri, `min_deg(B)=3, max_deg(B)=4, girth(B)=5` koşulunu sağlayan 4 hakiki `3-4` dereceli Kip-I çizgesi (`43:173, 44:179, 46:188, 47:192`), `n = 41..47` aralığının tamamını örten 7 basamaklı `girth(B)=8` Kip-I Tutte-Coxeter merdiveni ve `47:201 (+11)`, `46:197 (+11)`, `43:182 (+10)` yüksek kenarlı Kip-II rekorları yer almaktadır. Tüm 42 çizge merkezi olarak değiştirilmemiş `e585/dort_duzenli.py` (`=0`), sıkılaştırılmış `tight_HiGHS` (`x_e <= y_u, x_e <= y_v, sum y_v >= 5`, `=0`) ve `OR-Tools SCIP` (`=0`) ile bizzat doğrulanmış; üçlü sistemlerdeki 4-düzenli alt çizge engelleri ile açık-derece (deficit) tavanları `Erdos585KipIObstructions20261220.lean` dosyasında Pure-Init Lean 4 ile kanıtlanmıştır. Sıradaki adım, `47:201` ve `46:197` tanıklarının kuran `Loupekine #1` ve `Nauru` taban ailelerini `n = 48..54` aralığına taşıyarak canlı tablodaki `n >= 48` boşluklarını sınamaktır.
+Erdős Problem #585 (`IS-E585-ARAMA-01`, hesap: `faruki985310@gmail.com`, model: `Gemini Carbon`) kapsamında iki dalgada yürütülen alt ajan aramaları ve merkezi yeniden doğrulama sonucunda, `n = 41..47` aralığında canlı `e585/tanik_tablosu.txt` eşiklerini `+1` ile `+11` kenar arasında aşan **42 adet ikili eş-yapılı olmayan (pairwise non-isomorphic)** yeni iyi çizge üretilmiştir. Bu tanıklar arasında `e585/README_kisa.md` Açık Soru (3)'ü doğrudan yanıtlayan **hiç budanmamış tam 3-düzenli Tutte-Coxeter `(3,8)`-kafesi** (`47:191`, `girth(B)=8`) ve **Coxeter çizgesi** (`45:184`, `46:190`, `girth(B)=7`) üzerindeki Kip-I üçlü sistemleri, `min_deg(B)=3, max_deg(B)=4, girth(B)=5` koşulunu sağlayan 4 hakiki `3-4` dereceli Kip-I çizgesi (`43:173, 44:179, 46:188, 47:192`), `n = 41..47` aralığının tamamını örten 7 basamaklı `girth(B)=8` Kip-I Tutte-Coxeter merdiveni ve `47:201 (+11)`, `46:197 (+11)`, `43:182 (+10)` yüksek kenarlı Kip-II rekorları yer almaktadır. Tüm 42 çizge merkezi olarak değiştirilmemiş `e585/dort_duzenli.py` (`=0`), sıkılaştırılmış `tight_HiGHS` (`x_e <= y_u, x_e <= y_v, sum y_v >= 5`, `=0`) ve `OR-Tools SCIP` (`=0`) ile bizzat doğrulanmış; üçlü sistemlerdeki 4-düzenli alt çizge engelleri ile açık-derece (deficit) tavanları `e585/Erdos585KipIObstructions20261220.lean` dosyasında Pure-Init Lean 4 ile kanıtlanmıştır. Sıradaki adım, `47:201` ve `46:197` tanıklarının kuran `Loupekine #1` ve `Nauru` taban ailelerini `n = 48..54` aralığına taşıyarak canlı tablodaki `n >= 48` boşluklarını sınamaktır.
 
 ## 1. Kanıt ve Ölçülen Doğrulama Sonuçları
 
-- `D~{` (`K_5`, `5:10`) -> `four_regular_subgraph=1`; `D~w` (`K_5 - e`, `5:9`) -> `four_regular_subgraph=0`; canlı `tanik_tablosu.txt` içindeki `89/89` satırın tamamı `0` olarak doğrulandı.
-- Değiştirilmemiş `dort_duzenli.py` içindeki `c = 0` ve `x_e <= y_v` bağsız SciPy HiGHS ön-çözücüsünün `TC_p24_sub_d4` (`43:182`) üzerinde yanlış `0` döndürdüğü, buna karşılık `tight_HiGHS` (`0.42 s`) ve `OR-Tools SCIP` (`1.40 s`) çözücülerinin gerçek `35..38` köşeli 4-düzenli alt çizgeyi yakaladığı doğrulandı (`ETK-1F4696226A56`).
-- Teslim edilen **42/42** çizgenin tamamı merkezi ortamda `dort_duzenli.py = 0`, `tight_HiGHS = 0` ve `OR-Tools SCIP = 0` ile bizzat üçlü doğrulandı; canlı `tanik_tablosu.txt` (`89`) ve önceki `121917` tanıklarına (`41`) karşı `0` çakışma (`in_prior = False`) ve kendi içinde `42/42` ikili eş-yapısızlık (`40` ayrık `(n, m, WL6)` sınıfı + `41:172` üzerinde dihedral `D_{19}` kanonik üçlüleriyle ayrılan 3'lü 1-WL eşdeğer küme) sağlandı.
-- `python -B -O -W error -m unittest -v test_dalga_e585_121917_unpruned_cages.py` (`hub_sandbox_python` `exit_code = 0`, `0.354 s`, `4/4` test `OK`) ve `Erdos585KipIObstructions20261220.lean` (`hub_sandbox_lean` `exit_code = 0`, boş `stderr`, `decide` kullanılmadan 10 teorem) doğrulandı.
+### Ölçülen Hesaplama Bulguları
+- **ADIM 1 Sağlamlık Denetimi**:
+  - `D~{` (`K_5`, `5:10`) -> `four_regular_subgraph=1` (`S=[0,1,2,3,4]`); `D~w` (`K_5 - e`, `5:9`) -> `four_regular_subgraph=0`.
+  - Canlı `e585/tanik_tablosu.txt` içindeki `89/89` satırın tamamı doğrulandı (`n = 12..48` aralığındaki `55` satır değiştirilmemiş `dort_duzenli.py` ile `524.51 s` içinde `0`; `n = 49..80` aralığındaki `34` satır `tight_HiGHS` ve 4-çekirdek soyma + tek-köşe silme monotonluğu ile `0`).
+  - **Çözücü Güvenlik Yakalaması (`ETK-1F4696226A56`)**: Değiştirilmemiş `dort_duzenli.py` içindeki `c = 0` ve `x_e <= y_v` bağsız SciPy HiGHS ön-çözücüsünün `TC_p24_sub_d4` (`43:182`) üzerinde yanlış `INFEASIBLE (0)` döndürdüğü, buna karşılık `tight_HiGHS` (`0.42 s`) ve `OR-Tools SCIP` (`1.40 s`) çözücülerinin gerçek `35..38` köşeli 4-düzenli alt çizgeyi yakaladığı doğrulandı. Bu nedenle teslim edilen 42 tanığın tamamında üç çözücünün birden `0` dönmesi zorunlu tutuldu.
+- **Merkezi Üçlü Çözücü Doğrulaması (42/42 Tanık)**:
+  - Dalga 1 (`20` tanık) ve Dalga 2 (`22` tanık) olmak üzere toplam **42** çizgenin tamamı merkezi ortamda bizzat yeniden sınandı:
+    - `tight_HiGHS = 0`: `42/42` (Dalga 2'deki 22 çizge toplam `54.29 s`, çizge başına `1.47 s – 3.36 s`).
+    - `OR-Tools SCIP = 0`: `42/42` (Dalga 2'deki 22 çizge toplam `46.83 s`, çizge başına `0.95 s – 4.43 s`).
+    - Değiştirilmemiş `e585/dort_duzenli.py = 0`: `42/42` (Dalga 2'deki `5 + 17 = 22` çizge toplam `278.85 s`, çizge başına `2.91 s – 29.22 s`).
+- **Tekillik ve Eş-Yapılılık Denetimi**:
+  - Canlı `e585/tanik_tablosu.txt` (`89` çizge) ve önceki `121917` oturum dosyalarındaki (`12 + 29 = 41` çizge) toplam `130` tanığa karşı `0` çakışma (`in_prior = False`).
+  - Teslim edilen `42` çizge kendi içinde `40` ayrık `(n, m, WL6)` sınıfına ayrılır; tek çoklu sınıf olan `41:172` (`WL6 = 43165b1f812fa5ab`) içindeki 3 çizgenin (`Robertson B = C_5 + C_5 + C_9`, asimetrik budanmış `Robertson B = C_{19}` ve devirli `Z_{19} {0,1,5} B = C_{19}`) dihedral `D_{19}` kanonik üçlü yörüngeleri hesaplanarak üçünün de ikili eş-yapılı olmadığı kanıtlandı.
+- **Birim Test ve Lean 4 Derleme Kanıtı**:
+  - `hub_sandbox_python` (`python -B -O -W error -m unittest -v e585/test_dalga_e585_121917_unpruned_cages.py`) -> `Ran 4 tests in 0.354s`, `OK` (`exit_code = 0`).
+  - `hub_sandbox_lean` (`e585/Erdos585KipIObstructions20261220.lean`, `job_id = e585_kipi_lean_20261220_v4`) -> `exit_code = 0`, boş `stdout` ve boş `stderr` (hiçbir teoremde `decide` taktiği kullanılmamıştır; tamamı yapısal durum analizi ve `omega` doğrusal tam sayı aritmetiği ile kanıtlanmıştır).
+
+### Analitik Teoremler (`e585/Erdos585KipIObstructions20261220.lean`)
+1. **`degA_ge4_has_K44_four_regular`**: Herhangi bir `(U, A, B)` üçlü sisteminde bir `b in B` köşesinin `deg_A(b) >= 4` olması `8` köşeli `K_{4,4}` 4-düzenli alt çizgesini zorunlu kılar.
+2. **`kipI_degA_ge3_has_K43_2K2_four_regular`**: Kip-I (`u_1 ~ w` ve `u_2 ~ b`) yapısında herhangi bir `b in B` köşesinin `deg_A(b) >= 3` olması `7` köşeli `K_{4,3} U 2K_2` 4-düzenli alt çizgesini zorunlu kılar (`deg_A(b) <= 2` sınırı keskindir).
+3. **`two_disjoint_AA_edges_four_regular`**: `A` içinde ayrık iki kenar (`a_1 ~ a_2, a_3 ~ a_4`) bulunması, `E(U)` ve `E(B)`'den bağımsız olarak `7` köşeli `K_{3,4} U 2K_2` 4-düzenli alt çizgesini oluşturur.
+4. **`triple_system_deficit_identity` & `pure_triple_system_aH_and_deficit_ceiling`**: Doğrudan `U-B` tepe kenarları (`e_{UB}`) dahil her 4-düzenli alt çizge kesiti `4|A_H| + 2e(U_H) + 2e(B_H) + 2e(U_H, B_H) = 4|U_H| + 4|B_H| + 2e(A_H)` özdeşliğini sağlar; `e(A_H) = 0` iken `|A_H| <= 12` ve `4|B_H| - 2e(B_H) <= 36` (`e(U_H) >= 1` için `<= 30`, `e(U_H) >= 2` için `<= 24`).
+5. **`single_AA_edge_deficit_le_42`**: `A` içine tek bir kenar (`e(A_H) = 1`) eklendiğinde bu iki köşe `U`'dan hiç kenar almadan `B_H` içine `3 + 3 = 6` kenar gönderebildiğinden açık-derece kapasitesi `36`'dan `42`'ye sıçrar (Lean 4 `omega` denetimi, sezgisel `38` tahminini çürüterek gerçek keskin sınırın `42` olduğunu ortaya çıkarmıştır).
+6. **`cubic_base_expansion_bound`**: Tam 3-düzenli (budanmamış kübik) bir `B` kafesinde `2e(G[B_H]) + c_cut = 3|B_H|` olduğundan her 4-düzenli alt çizge `|B_H| + c_cut + 2e(U_H, B_H) <= 36` (her iki Kip-I `U` kenarı aktifken `<= 24`) sınırına çarpar; yüksek genişlemeli `Tutte-Coxeter (3,8)` ve `Coxeter (3,7)` kafeslerinin budanmadan çalışmasının mekanizması budur.
+
+## 2. `n = 41..47` Yeni Alt Sınır Özeti
+
+| `n` | Canlı `tanik_tablosu.txt` | Bu Teslimdeki En İyi Kenar | Artış | Teslimdeki Tekil Tanık Sayısı | Öne Çıkan Taban Çizgesi `B` Aileleri |
+| --- | --- | --- | --- | --- | --- |
+| 41 | 166 | **172** | `+6` | 8 | `Robertson (4,5)` + `Z_19` (3'lü 1-WL eşdeğer eş-yapısız küme), `Desargues`, `J_5`, `TC-7v (g=8)` |
+| 42 | 169 | **176** | `+7` | 4 | `Desargues + kiriş (g=6)`, `Desargues`, `J_5`, `TC-6v (g=8)` |
+| 43 | 172 | **182** | `+10` | 8 | `Z_10 x Z_2 (g=13 & g=20)`, `J_5 + kiriş (g=13)`, `Brinkmann`, `TC-5v (g=8)`, `3-4 deg (g=5, 43:173)` |
+| 44 | 178 | **186** | `+8` | 3 | `Brinkmann (44:186)`, `TC-4v (g=8, 44:180)`, `3-4 deg (g=5, 44:179)` |
+| 45 | 183 | **191** | `+8` | 7 | `Z_21 (g=14)` & `Loupekine #1 (g=7)` (`45:191`), `Brinkmann (45:190)`, **Budanmamış Coxeter (`g=7, 45:184`)**, `TC-3v (g=8)` |
+| 46 | 186 | **197** | `+11` | 6 | `Loupekine #1 (46:197)`, `Nauru (g=10, 46:195)`, **Budanmamış Coxeter (`g=7, 46:190`)**, `TC-3v (g=8)`, `3-4 deg (g=5, 46:188)` |
+| 47 | 190 | **201** | `+11` | 6 | `Loupekine #1 (47:201)`, `Nauru (g=10, 47:200)`, `TC-2v (g=8, 47:194)`, `3-4 deg (g=5, 47:192)`, **Budanmamış Tutte-Coxeter (`g=8, 47:191`)** |
+
+## 3. Alt Ajan Dalga Tablosu (Dalga 1 + Dalga 2)
+
+`ALT_AJAN: acilan=10 tamamlanan=6 engellenen=4 (Dalga 2 send_message turu: 6/6 tamamlanan, toplam 12 tamamlanan kosu)`
+
+| Ajan | Alt Hedef | Yaklaşım | Sonuç | Senin Sınaman | Süre |
+| --- | --- | --- | --- | --- | --- |
+| `c_5c649f64738b4108` (D1) | `n=41` Robertson `(4,5)`-kafesi (19v) | `yerel_arama` | `41:172` (x2, 1-WL eşdeğer çift), `41:171`, `41:169` (4 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `742 s` |
+| `c_092203e814db88a2` (D1) | `n=41..43` Flower Snark `J_5` & Desargues `GP(10,3)` | `tavlama` | `41:168, 41:169, 42:174, 42:175, 43:180 x2` (6 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `688 s` |
+| `c_cbcee6e5e4391b05` (D1) | `n=43..45` Brinkmann `(4,5)`-çizgesi (21v) | `cebirsel_insa` | `43:180, 44:186, 45:190` (3 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `654 s` |
+| `c_41727fac3c0f1eac` (D1) | `n=45..47` Loupekine Snark #1 & Nauru (21–22v) | `genetik_evrim` | `45:189 x2, 46:191, 47:197` (4 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `812 s` |
+| `c_3ee4d6e42b4d4ae8` (D1) | `n=42..47` Tam Kübik Coxeter `(3,7)` & Tutte-Coxeter `(3,8)` | `sat_ilp` | `42:172`, **Budanmamış Coxeter** `45:184, 46:190`, **Budanmamış TC** `47:191` (4 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `915 s` |
+| `c_72c4b4c62ef6a9e3` (D1) | `n=33..40` Kip-II tek `A-A` kenarı ve derece-5 genişletme | `sat_ilp` | `BULUNAMADI` (`n=33..40` tek `A-A` kenarı ve `38:159` 34/34 aday `1`) | Merkezi doğrulandı (`OLUMSUZ_BULGU`) | `640 s` |
+| `c_4eaf807719677ea8` (D1) | `n=33..36` Blanusa / Petersen budamaları | `yerel_arama` | `ENGELLENDI` (6 eşzamanlı yuva tavanı: `"Görev Sınırı Aşıldı"`) | D2'de `c_72c4b4c62ef6a9e3` devraldı | `0 s` |
+| `c_df9a9471f70c09de` (D1) | `n=43..47` `3-4` dereceli `girth=5` tabanlar | `tavlama` | `ENGELLENDI` (`"Görev Sınırı Aşıldı"`) | D2'de `c_cbcee6e5e4391b05` devraldı ve çözdü | `0 s` |
+| `c_0061a7492e586bb7` (D1) | `n=41..45` 2-yörüngeli cebirsel üçlü sistemler | `cebirsel_insa` | `ENGELLENDI` (`"Görev Sınırı Aşıldı"`) | D2'de `c_5c649f64738b4108` devraldı ve çözdü | `0 s` |
+| `c_ab6d38a128c018f7` (D1) | `n=41..47` `girth=8` Tutte-Coxeter merdiveni | `sat_ilp` | `ENGELLENDI` (`"Görev Sınırı Aşıldı"`) | D2'de `c_3ee4d6e42b4d4ae8` devraldı ve çözdü | `0 s` |
+| `c_5c649f64738b4108` (D2) | `n=41..45` `Z_10 x Z_2`, `Z_21`, `Z_19` devirli inşa | `cebirsel_insa` | `43:182 (+10)`, `43:181 (+9, g=20)`, `45:191 (+8, g=14)`, `41:172 (+6)` (4 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `1311.8 s` |
+| `c_092203e814db88a2` (D2) | `n=42..43` Desargues & `J_5` kiriş tırmanışı | `yerel_arama` | `42:176 (+7, g=6)`, `43:181 (+9, g=13)` (2 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `647.9 s` |
+| `c_cbcee6e5e4391b05` (D2) | `n=43..47` Hakiki `min_deg(B)=3, max_deg(B)=4, girth=5` Kip-I | `tavlama` | `43:173 (+1)`, `44:179 (+1)`, `46:188 (+2)`, `47:192 (+2)` (`102.28M` adım, 4 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `1860.0 s` |
+| `c_41727fac3c0f1eac` (D2) | `n=45..47` Loupekine #1 & Nauru C++ evrimsel eleme | `genetik_evrim` | `47:201 (+11)`, `47:200 (+10, g=10)`, `46:197 (+11)`, `46:195 (+9, g=10)`, `45:191 (+8)` (5 tanık) | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `2035.0 s` |
+| `c_3ee4d6e42b4d4ae8` (D2) | `n=41..47` Tam `girth(B)=8` Tutte-Coxeter Kip-I merdiveni | `sat_ilp` | `41:168, 43:176, 44:180, 45:184, 46:190, 47:194` (6 tanık) + 2 `EXACT_INFEASIBLE` | `dort_duzenli=0, tight_HiGHS=0, SCIP=0, in_prior=False` | `1408.8 s` |
+| `c_72c4b4c62ef6a9e3` (D2) | `n=33..38` `5n-31` (`33:134, 34:139, 35:144, 36:149, 38:159`) | `yerel_arama + sat_ilp` | `BULUNAMADI` (`K_{4,4}` elendi, `33:134` üzerinde `17/17` aday `min |S|=11`) | Merkezi doğrulandı (`OLUMSUZ_BULGU`) | `1515.6 s` |
+
+## 4. Tüm 42 Doğrulanmış Tablo-Üstü Tanık (`n kenar graph6`)
+
+```text
+41 168 hevUEB@pEEW?oHoCW?e??o?b?@U?@E??BG?Go_?U??A]?CAwGOAwgG?]?_GFAAC?wcA?B`CC?F?SC?F?Ca?Be?O??y?o??F_?W??[A_A??wG?K??yA?O??\??P??FA`????x??I???
+41 168 hurEEB?oE?W?o?o?Y@M_KqGBGPEOCEGgBCG?o_OEDG?WGO?oY??oS??]?@?f_?COy??SBg??HFH??_FGAO?Ba?OA?w_?o?FAH???[CC?_?wE_???wCCG??[@__??F?CGC??w?OGO??
+41 169 hevMMB@oE?w@o@s?W?E??o_B@?E@?e??R?GCo@GE?Ca[EC?{A?OxO?O\A?@FAI??yGA?B_CE?FC?GOFGA?_B_QG??woC??FOCC??[C?I??{?K???w?gG??]??D??F??g_??w_O_???
+41 169 hfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??EP??y?_GsACAoC?WWC?cEC?Ogo_OGB@?Q?EOAO?E?aG?J?gA??oQ?COEG@O?@W__OGOqC_?K?s?H?ACWOo??`EAD??C?p?COA?C
+41 171 hfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??E@G?wAI@sA?Go_HAWCH?EO@_?oBG?B@I?CEW?OCE??B_J??FAOtC??OEC?a??YGG?@?og?_?Pq?__ACWI?CC@EGC?__?o@B??AC
+41 172 hfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??E?BOWc?HsC?EpO@?W?cOECC_GoAAGB?Y??E_OA?Ew???B?c?a?oGCCPE?CEA@WGE??OoCB??PqO?CI?WO?cC_EOAC?c?o`O?AO?
+41 172 hfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??E_?Gz??Or??Qp_?GWW?AEb???qK??BCW??ECW?OEAK??J?b?A_oCW?Ce?P_G?W?b?G?o?b?CAo?P_A@W?CWGGE??b@O?o?AL@??
+41 172 hfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??E_A?w`A?oC__oGKAXA?HEO?CgoCGHBAc??EBO?CEGGACBR???OoOE?@EOCOA?WO?E?Os?B??Po@P?AGW?S_C_EGAC??_oA?W?AC
+42 172 iurEEB?oE?W?o?o?W?E_Hs?rGGeOAEH?BCI?p@?ED@?WQO?oWO?oT??WH??Fi???{??Gbi??@FO?OOFG_?@Ba@?_?wO?E?F@O?A?[C@_??wCGO??wAS???[?_g??F?GCG??w?c?G?B_?_Q???
+42 174 ierUeB@oUAW?oHoCW?e??o?B?@U?@E??BG?Ho_?UG?C[_CG{C?O{AC?[?O`FCOO?{GG?B_CP?FOE??FD??OB_`G??wBO??F??L??\GC???wC?I??wD?C??[_@A??FC?c???w?_c??Bk?C????
+42 175 ievMEF@oM?W@o@s?W?E??o_B??e??e?_R?HCo?Ge?C_\C?Cw?[?w_OA]?D?F?a?_x??SBcS??FG?K?F?CI?Bg?_G?waC??F??Oo?[GOC??wG__??wGB???\G_???Fc_????{O?_??B_?P_???
+42 176 ievMEF@oM?W@s@s?W?E??o_B??e??e?_R?HCo?Ge?C_\C?Cw?[?w_OA]?D?F?a?_x??SBcS??FG?K?F?CI?Bg?_G?waC??F??Oo?[GOC??wG__??wGB???\G_???Fc_????{O?_??B_?P_???
+43 173 jvzfFB_wF?[?w?w?[?E_?o?BGGMG_ECCR?W?o?_E@O?WS?Cq??As@?Gw?_?EO__?p??EF@_@?eA@CCECACABC????o?`??E???cGW?C?_Co?WA?Co?Co??W?@?AKE?AG_?Gs??@G_B@CO??aE??@@?_?
+43 176 jurEEB?oE?W?o?o?W?E??s@FOAe_AEP?bGO_qA?EGa?W`O?ogO?ob??WKO?EAg??|O??Bo??HFOC??fO??BBc?AO?w__G?FA?__?[E??_?wIG???wCA?_?[?__O?F?GE???w?WO??B_@?CO?F??OP???
+43 180 jerEeBGpUEW?oHo@W?E??o?F??U?@E??BG?Ho?@EG?E[GGG{GO?w@@A[G@AF?_D?zA??BwC??FC?_OFCA@?B_GI??w@C_?F?@A_?]?CC??wO_A??wGCO??\A?_??FH?O???x?_C??BaO_???F?SG????
+43 180 jevMMB@oE?w@o?s?X?E??o_B@?e@?E??R?@?o@?e?Ca[cA?wSC?w?IG]C_?FAOO?w_W?Bg??WF_OA?FO?S?BdC???w?@a?FOK???[?Aa??w_?g??{?`???[a?C??FCC?_??wAOA??B_`@???F?`A????
+43 180 jfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??E?C@WG?SocG@o?E_W?KGMa??_oC?GFB_?Ge?WO?EOGGCBCG?X?s?D@?ECCC?_W_A?@?u?O??_p?_O?OWC_G?CE?a??@_q?A??EJ?__O?EE?OG?GG?
+43 181 jerEeBGpUEW?oHo@W?E??o?F??U?@E??BG?Hs?@EG?E[GGG{GO?w@@A[G@AF?_D?zA??BwC??FC?_OFCA@?B_GI??w@C_?F?@A_?]?CC??wO_A??wGCO??\A?_??FH?O???x?_C??BaO_???F?SG????
+43 181 jfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???YG?CrA??pC?AWWO?EQG??oKG?BAP??E?WO?E@G_GB?BA?AoAP@AE?@`@?W?QGO_o?BAg?o?HCOGX??WGGE_?Q?_?o_?KA?FC?AOOGE`??OK??
+43 182 jfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???YC?Aq??ctA??YO?CEIC??pG?AJ@O_?EQO?GE?gO?BAQ?@?o@O_CE@H???W?IC?PoAQ?H?o?DB?CW?QO@GEO?IA?Oo?HGcOBA?@OCCE??QS@??
+44 179 kvzfFB_wF?[?w?w?[?F??o?V??E_?MC?B?AOqO?E?O?W???oOGAo_DCW_COEC??Gq???JC?CAE??@CE?W?AB?D?W?o@?w?EB???aXA@@A?oG?DG?oC???OW?OH@@E?`A???oAa@??FO@??K?U_?@?@AEH?O?CA?
+44 180 kurEEB?oE?W?o?o?W?E??sAFOCe_EEP?bG?_qCOEI?_W_O?pD??ooG?WSO?ECo??oH??Bw???V__?GFO??PBcG??_w`?G?FB??_?[I@???wI??_?w?c?C?[?Og??F?B?O??w?T???B_?`A??F??O_O?F??@GO??
+44 186 kfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???W?A`p?o@qG?CWC_OEAAA@q?@?FEO??M?@@ge?OPCRP??`?sC?@GECGAC?W_AA??oA?a@?o?B_??WOB??CE?k??@AoA_O?CJ?__??CEA@?O?AUoA???CG
+45 184 lurEEB?oE?W?o?o?W?E??o?BOCM_Ce_BBG_GqCCEOP?W@O?pOC?pGO?W`_?EE@??og_?BAS??F_O?AF_??OJgC?C?y???KFK??_?[O?_O?wS??O?wOO_??[D??O?F@?CO??wCG?G?B_@G?G?F?@_?G?F??`G??B_?GOO??
+45 184 lurEEJGoE?W?ocoGW_EC?oAJO@E?_E?@BAG?q@?eA?GW?O@p??_sB??WCAGE?A@Cq?A@BOO@?EAG_?F_??`Bo???QyS???FOS???[s????x@_???wO?OO?[A?@G?F?Q?G??w@??a?B_?oO??F??H?C?F??AK??B_??g_??
+45 189 lfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???WOGGqK??oGg?X?@AEQG?AoA?BZS?_?EC?_?E??POf?_?c?oO?o?E?@K?@W@_A?UsOC??Ap?_G??WAH??@M_?G?C?o?OA??B?GDA??E??C_?AuCK????ZCOO?_OG
+45 189 lfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???oAD?t??Ox?c?M?CP@p?G@B?cO?EoA??M??AoB?I@??s??a?EGA?_?WH_???oOOG_?oC?HO?WY??CAEC?c?_OoG?D?DB?Og??GECCG?CIE??[?A?BG_?G?`O
+45 190 lfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???oO?Bq?a?wD?AMc?@?oBC?FA?ACE?E?OM??E_R?oO??s?AC?eO?_O?WAK?@?oE@?@?o@G@??WGO_?KEW@??@_o@AO?AB??E_?KEM????GU@?B??EBS@??@@?
+45 191 lfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???WAI?p??JoK??W?s?EA?EAo_@GRG??Qe?S_?EWA??f?_`C?oO?G?E?OW??W?__?So`?A?Uo?OEO?Y_O??@Ma??_C?u?C???B??IA??UC@O??AU?_A???Z?gA?_OG
+45 191 lfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???s?@Aq??`Y_?GMS?@CpO?CBA_?GEA_?KE`O??RGS??@pA_?_ECI?A?WGS?E?oGS???oCI???W@A_?_E?GS??co?`O??r?@A_@@E?@A_K?E??`OOOB??GS?__
+46 188 mvzfFB_wF?[?w?w?[?F??w?BOGECAM@?B???o@_E??cW?C?o?_?o_?GxG?EE?I??oQ??F?CB?EO_??]@@G_B?G?c?o?A??eS???_WC??S?oC@@O?oO???QW_??G?M?_??@?t??A?EB??gGGCE?AQ??@e?Ca?__BC??S???s?C?_?CG
+46 190 murEEB?oE?W?o?o?W?E??sAFOCe_EEP?bG?_qCOEA?_WA_?pOG?pG_?Wb??EEA??oh??BAG??Fs???F_??_Rg??@Ox@?O?FC?A@?[K?_??wS?G??wGA@??[A@?O?F?T????wA@C??B_D??C?F?C?W??F?A@A??B_?_?g??w?C_@???
+46 190 murEEJGoE?W?ocoGW_EC?oAJO@E?_E?@BAG?q@?eA?GW?O@p??_sB??WCAGE?A@Cq?A@BOO@?EAG_?Fo?_?Bp?G??y?_?_FK??A?[_G?@?wW?G??wK??O?[A??@OF?AS???w?GE??B_?OGC?F??I_??F??H@??B_?AC_??w???`_??
+46 191 mfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???sGA?pc??wOCCE?GD?p??DJ?I?IE?@gAeCG?OB@???Go?G`_EOAO??W?Y??AoB?C?Ao?@W?GY@A?C?EH?G??GoCAC?OB@_?G??E?AAI??EOC???@ZH?A????sC?OCA@?
+46 195 mfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???oB??p@C?W?CAM_?S@oI@?F??ECEW_??M_OA?B?O?W@qW???MA?@O?W_G@??q_?C_?o?OoO?WAK???E?K?G_Oo_?HA@B??p?CIEDC??CAEACO?ACB??K_?`?s?C??CI?
+46 197 mfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???oB??q?GAwOAOE?@OGq?P?JC?Gae?CA_uAo??BC??CHo?_`_E`?G??W?GK?AooA??EoD_??AWA?@C?E@@?_?Hog?O?OB?@AO??E??hA??UoG???@JT?????QoACACA@?
+47 191 nurEEB?oE?W?o?o?W?E??o?B??E_CM_ARO?oqC@EOOOX?a?pG@?pAG?W_g?ED?O?ocG?BAE??EB?_?EAa??B@I???{_???N__?C?\_???OyG??G?x_?C??[G??o?F?o@???w@?A?OB_C??I?F?C_O??F?C?AA?B_@?O?_?w?D?G??F??IG????
+47 192 nvzfFB_wF?[?w?w?[?F??w?B@?e?_E@?BAGCoG?E?ICWCOOo??OoCACW???Mc???s@?@B??T@EG???U??A?B???c@o?CI?E??O?CwG_??Ct?@?_?oO??C?X?OA??MW???a?oA??A?R?@G??EE?E???OuC??P?@B?W?AOC?q?G?g_?E?@c_??G?
+47 194 nurEEB?oE?W?o?o?W?E??o?BOCM_Ce_BBG_GqCCEOP?Wg@?pCO?pA_?WGA?E@A??ooG?BAa??ECg??F__?GBo??__yO_??FOAG??[__O??x?@?C?wa?C??[K?A??F@?AA??wA?G_?B_C_C??F?D??C?F?A?OG?B_?P?C??w?C?S??F??CS????
+47 197 nfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???w???oGOOW?AcEAC?_oE?@B??_IUOOCAeCCO@ROOO??s?O?_EE?@??X?_?_?pG@??AoB?A?IWA?B?Au?H@???s?_O??b??@S?_EK?C???EGB?@??BG?CA??SoOA_??AU@?o??GC?
+47 200 nfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???w???pO_?Y?GOM?CAOo??kF?C_AEaO??M?CG_F??OK@tG???MD?A??WA`???o`?_??o?CSO?X?D?C?E?OGC_?o?T?A@BH@???AES??O?AE?_@CADB??Gc?@OoI?@??IEG`???Og?
+47 201 nfzfFB_wF?[?w?w?[?F??w?B_?F??F??B_??w??F???[???w???oGo?X?S?E??gOs@A?BA?CCEG?CEu?oA@Z?C_C?p??Q?Ma??a?WO?AO?oWG???rC???AX?B??Au?G@__?s??@_?f?PA??_E@?B???E??PP??J@I????SoA@_??AeCA_?O?C?
+```
+
+## 5. Dosyalar, Yapılmayanlar, Olumsuz Bulgular ve Devir
+
+### Dosyalar
+- `adaylar/s3_e585_ayni_koseli_iki_cevrim/dalga_e585_121917_faruki985310_unpruned_cages_rekorlar.g6`: Dalga 1 ve Dalga 2 sonunda birleştirilmiş, tamamı merkezi üçlü-çözücü onaylı 42 ikili eş-yapısız iyi çizge.
+- `adaylar/s3_e585_ayni_koseli_iki_cevrim/test_dalga_e585_121917_unpruned_cages.py`: 42 tanığın `graph6` kodlama-çözme, üçlü sistem değişmezleri, 4-çekirdek boşluğu, 1-WL / dihedral `D_{19}` eş-yapısızlık ve `TC_p24_sub_d4` sahte-0 regresyon testlerini çalıştıran bağımsız `unittest` betiği.
+- `adaylar/s3_e585_ayni_koseli_iki_cevrim/Erdos585KipIObstructions20261220.lean`: Kip-I/Kip-II derece engellerini (`K_{4,4}`, `K_{4,3} U 2K_2`, `K_{3,4} U 2K_2`, `C_4`), `36 -> 42` tek `A-A` kenarı kapasite sıçramasını ve budanmamış kübik kafes genişleme eşitsizliğini kanıtlayan Pure-Init Lean 4 dosyası.
+- `adaylar/s3_e585_ayni_koseli_iki_cevrim/dalga_e585_121917_faruki985310_unpruned_cages_rapor.md`: İki dalgalı çalışma, çözücü süreleri, olumsuz bulgular ve devir planını içeren tam teknik rapor.
+
+### YAPILMAYAN
+- `n = 33..40` alt aralığında canlı `e585/tanik_tablosu.txt` eşiklerini (`33:133, 34:138, 35:143, 36:148, 37:154, 38:158, 39:163, 40:168`) aşan yeni bir çizge bu oturumun kübik/kafes ve Kip-II genişletme kulvarlarında üretilemedi; nedeni `5n - 31` sınırında `e(B) + |A| - 2|B| > 0` bölgesinin 11–38 köşeli 4-düzenli alt çizgeler doğurmasıdır.
+- Dalga 1'de platformun 6 eşzamanlı aktif alt ajan sınırı nedeniyle `"Görev Sınırı Aşıldı"` uyarısı alan 4 alt ajan yuvası (`c_4eaf807719677ea8`, `c_df9a9471f70c09de`, `c_0061a7492e586bb7`, `c_ab6d38a128c018f7`) yeniden `invoke_subagent` ile açılmak yerine, tamamlanan 6 alt ajana Dalga 2'de `send_message` gönderilerek eksiksiz koşturulmuştur.
+
+### OLUMSUZ_BULGU
+- **Kip-II Tek `A-A` Kenarı Engeli (`n = 33..40`)**: Mevcut Kip-II rekorlarına tek bir `A-A` kenarı ekleyen tüm varyantlar `0.18 s – 4.77 s` içinde 4-düzenli alt çizge verdi (`tight_HiGHS = 1`); Lean 4 `single_AA_edge_deficit_le_42` teoremi bu eklemenin `B_H` açık-derece kapasitesini `36`'dan `42`'ye yükselttiğini göstermektedir.
+- **`37:154 -> 38:159` Derece-5 Genişletmesi**: `37:154` tanığının tüm `34` adet `girth >= 5` derece-5 tek-köşe genişletmesi (`Z_{17}` altında 2 dönel yörünge) `tight_HiGHS = 1` verdi.
+- **`3-4` Dereceli Kip-I Faz Sınırı (`e(B) + |A| - 2|B| > 0`)**: Brinkmann, Loupekine+1c ve Nauru+1c/2c üzerinde `e(B) + |A| - 2|B| > 0` bölgesindeki `31/31` aday `|S| = 32..39` boyutunda neredeyse-örten 4-düzenli alt çizge içerdi; buna karşılık `e(B) + |A| - 2|B| <= 0` bölgesinde `43:173, 44:179, 46:188, 47:192` başarıyla bulundu.
+- **Kesin CP-SAT Olurluk-Dışı Sertifikalar**: Budanmış Tutte-Coxeter üzerinde `TC_p8_KipI_A16` (`41:171`, `0.4 s`) ve `TC_p7_KipI_A16` (`42:174`, `0.5 s`) modelleri CP-SAT tarafından kesin `INFEASIBLE` kanıtlandı; `33:134` (`5n - 31`) kulvarında `K_{4,4}` engeli tamamen elendikten sonra kalan `17/17` sert adayın tamamında `min |S| = 11` boyutunda 4-düzenli alt çizge bulundu.
+
+### YAPTIGIM ADIMLAR
+1. `e585/README_kisa.md`, `e585/tanik_tablosu.txt` (`89` satır) ve `e585/dort_duzenli.py` okunarak `K_5`, `K_5 - e` ve tablodaki tüm `89` tanık doğrulandı; `dort_duzenli.py` içindeki `c = 0` bağsız SciPy HiGHS ön-çözücü sahte-0 hatası `TC_p24_sub_d4` üzerinde saptanıp üçlü çözücü kapısı kuruldu.
+2. İki dalgada (`10` açılış + `6` Dalga 2 `send_message` devam koşusu, her aktif kulvarda `640 s – 2035 s` gerçek hesaplama) Robertson, Desargues, Flower Snark `J_5`, Brinkmann, Loupekine #1, Nauru, devirli `Z_{10} x Z_2 / Z_{21} / Z_{19}`, hakiki `3-4` dereceli `girth=5` çizgeler ve budanmamış Coxeter / Tutte-Coxeter kafesleri tarandı.
+3. Alt ajanlardan dönen adayların tamamı merkezi ortamda `dort_duzenli.py = 0`, `tight_HiGHS = 0` ve `OR-Tools SCIP = 0` ile bizzat yeniden doğrulandı; önceki `130` tanığa karşı sıfır çakışmalı **42** tekil iyi çizge elde edildi.
+4. Bağımsız `python -B -O -W error -m unittest` doğrulama paketi (`exit_code = 0`) ve 10 teoremlik Pure-Init Lean 4 engel/açık-derece formalizasyonu (`hub_sandbox_lean` `exit_code = 0`) yazılıp çalıştırıldı.
+
+### DEVRETTIGIM ADIMLAR
+- `faruki985310 / siradaki E585 dalgasi | 2026-12-21 | IS-E585-ARAMA-02`: Bu oturumda `46:197 (+11)` ve `47:201 (+11)` rekorlarını üreten `Loupekine #1` (`girth=7..8`) ile `Nauru` (`girth=10`) Kip-II ailelerini `24..30` köşeli McGee ve Tutte-Coxeter budamalarıyla `n = 48..56` aralığına taşıyarak canlı tablodaki orta-ölçek alt sınırları yükseltmek.
+- `faruki985310 / E585 cozuculer | 2026-12-21 | IS-E585-COZUCU-01`: `e585/dort_duzenli.py` referans betiğine `x_e <= y_u, x_e <= y_v, sum y_v >= 5` sıkılaştırmasını ekleyerek `TC_p24_sub_d4` (`43:182`) üzerindeki SciPy HiGHS ön-çözücü sahte-0 hatasını ana dalda kalıcı olarak kapatmak.
