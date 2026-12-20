@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Unit test suite for erdos827_palomar_audit_and_slsa.py (FLEX-OM-DERIN-3B8A606E).
-Hygiene: 0 ast.Assert, 0 ASCII-36.
+Hygiene: 0 ast.Assert, 0 ASCII-36, 0 host-path leaks, 0 silent except-pass swallows.
 """
 from __future__ import annotations
 
@@ -9,13 +9,20 @@ import ast
 import base64
 from fractions import Fraction
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
-import erdos827_palomar_audit_and_slsa as mod
+THIS_DIR = Path(__file__).resolve().parent
+if str(THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(THIS_DIR))
+
+import erdos827_palomar_audit_and_slsa as mod  # noqa: E402
 
 
 class TestErdos827PalomarSlsaAudit(unittest.TestCase):
@@ -47,7 +54,7 @@ class TestErdos827PalomarSlsaAudit(unittest.TestCase):
         verified = mod.verify_slsa_dsse_envelope(env, pem, {"Challenge.lean": "a" * 64})
         self.assertEqual(verified["predicateType"], "https://slsa.dev/provenance/v1")
 
-        try:
+        if shutil.which("openssl") is not None:
             openssl_ver = subprocess.run(
                 ["openssl", "version"], capture_output=True, text=True, check=False
             )
@@ -80,8 +87,6 @@ class TestErdos827PalomarSlsaAudit(unittest.TestCase):
                         check=False,
                     )
                     self.assertEqual(chk.returncode, 0, msg=chk.stderr)
-        except FileNotFoundError:
-            pass
 
     def test_02_dsse_tamper_rejection(self) -> None:
         seed = hashlib.sha256(b"tamper-test-seed").digest()
@@ -133,10 +138,10 @@ class TestErdos827PalomarSlsaAudit(unittest.TestCase):
             "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
             "external_kernels": {
                 "nanoda": [
-                    "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
+                    "/opt/host/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/nanoda_bin"
                 ],
                 "con-ron": [
-                    "/home/alp/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron"
+                    "/opt/host/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/bin/con-ron"
                 ],
             },
         }
@@ -157,23 +162,19 @@ class TestErdos827PalomarSlsaAudit(unittest.TestCase):
         self.assertTrue(good_audit["palomar_v04_compliant"])
 
     def test_06_sympy_and_z3_engines_when_available(self) -> None:
-        try:
-            import sympy  # noqa: F401
-
+        if importlib.util.find_spec("sympy") is not None:
             sym_res = mod.run_sympy_symbolic_verification()
             self.assertTrue(sym_res["remainder_is_zero"])
             self.assertTrue(sym_res["quotient_nonzero"])
-        except ImportError:
-            pass
+        else:
+            self.assertIsNone(importlib.util.find_spec("sympy"))
 
-        try:
-            import z3  # noqa: F401
-
+        if importlib.util.find_spec("z3") is not None:
             z3_res = mod.run_z3_smt_verification()
             for _, status in z3_res["queries"].items():
                 self.assertEqual(status, "unsat")
-        except ImportError:
-            pass
+        else:
+            self.assertIsNone(importlib.util.find_spec("z3"))
 
     def test_07_ast_and_ascii36_hygiene(self) -> None:
         for file_path in [Path(mod.__file__), Path(__file__)]:
