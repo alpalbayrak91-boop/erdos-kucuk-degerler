@@ -4,10 +4,10 @@ import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "tools") not in sys.path:
-    sys.path.insert(0, str(ROOT / "tools"))
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-from bootstrap_burning_coi0_referee_and_tree_lag_20261221 import (  # noqa: E402
+from tools.bootstrap_burning_coi0_referee_and_tree_lag_20261221 import (  # noqa: E402
     A000055_N1_20,
     CIRC_15_EXPECTED_N11_30,
     CIRC_23_EXPECTED_N7_30,
