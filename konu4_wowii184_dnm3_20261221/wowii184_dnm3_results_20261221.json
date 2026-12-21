@@ -1,0 +1,95 @@
+{
+  "task_id": "K4-WOWII184-DNM3-20261219",
+  "package_id": "FLEX-202612142208-ACFBC1",
+  "solver": "PySAT Cadical195 + Witness-Generalized CEGAR",
+  "oeis_A001349_exact": {
+    "n13": 50335907869219,
+    "n14": 29003487462848061,
+    "cumulative_n2_to_n14": 29053988449238084
+  },
+  "total_cells_closed": 4,
+  "total_hits": 0,
+  "total_iters": 6034,
+  "total_sec": 21.5657,
+  "cells": [
+    {
+      "cell": "n=13, D_2=3, Delta_2=10",
+      "n": 13,
+      "D_2": 3,
+      "Delta_2": 10,
+      "k_out": 2,
+      "method": "CaDiCaL195_SAT_WitnessCEGAR",
+      "status": "UNSAT_CLOSED",
+      "total_iters": 656,
+      "hits": 0,
+      "best_gap": "-23/12",
+      "sec": 1.6661,
+      "subcases": [
+        {"d1": 2, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0105},
+        {"d1": 3, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0887},
+        {"d1": 4, "iters": 443, "hits": 0, "best_gap": "-35/18", "sec": 1.0573},
+        {"d1": 5, "iters": 184, "hits": 0, "best_gap": "-23/12", "sec": 0.4359},
+        {"d1": 6, "iters": 29, "hits": 0, "best_gap": "-23/12", "sec": 0.0691},
+        {"d1": 7, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0035},
+        {"d1": 8, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.001}
+      ]
+    },
+    {
+      "cell": "n=13, D_2=4, Delta_2=9",
+      "n": 13,
+      "D_2": 4,
+      "Delta_2": 9,
+      "k_out": 3,
+      "method": "CaDiCaL195_SAT_WitnessCEGAR",
+      "status": "UNSAT_CLOSED",
+      "total_iters": 2,
+      "hits": 0,
+      "best_gap": "-23/12",
+      "sec": 0.0098,
+      "subcases": [
+        {"v0": 3, "z_out": [0, 6, 7], "iters": 2, "hits": 0, "best_gap": "-23/12", "sec": 0.0088},
+        {"v0": 8, "z_out": [0, 6, 7], "iters": 0, "hits": 0, "best_gap": null, "sec": 0.001}
+      ]
+    },
+    {
+      "cell": "n=14, D_2=3, Delta_2=11",
+      "n": 14,
+      "D_2": 3,
+      "Delta_2": 11,
+      "k_out": 2,
+      "method": "CaDiCaL195_SAT_WitnessCEGAR",
+      "status": "UNSAT_CLOSED",
+      "total_iters": 5164,
+      "hits": 0,
+      "best_gap": "-25/13",
+      "sec": 18.6076,
+      "subcases": [
+        {"d1": 2, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0155},
+        {"d1": 3, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.1343},
+        {"d1": 4, "iters": 2508, "hits": 0, "best_gap": "-77/39", "sec": 8.186},
+        {"d1": 5, "iters": 2154, "hits": 0, "best_gap": "-126/65", "sec": 8.3845},
+        {"d1": 6, "iters": 447, "hits": 0, "best_gap": "-25/13", "sec": 1.7022},
+        {"d1": 7, "iters": 55, "hits": 0, "best_gap": "-25/13", "sec": 0.1795},
+        {"d1": 8, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0043},
+        {"d1": 9, "iters": 0, "hits": 0, "best_gap": null, "sec": 0.0012}
+      ]
+    },
+    {
+      "cell": "n=14, D_2=4, Delta_2=10",
+      "n": 14,
+      "D_2": 4,
+      "Delta_2": 10,
+      "k_out": 3,
+      "method": "CaDiCaL195_SAT_WitnessCEGAR",
+      "status": "UNSAT_CLOSED",
+      "total_iters": 212,
+      "hits": 0,
+      "best_gap": "-16/13",
+      "sec": 1.272,
+      "subcases": [
+        {"v0": 3, "z_out": [0, 6, 7], "iters": 141, "hits": 0, "best_gap": "-16/13", "sec": 0.8848},
+        {"v0": 8, "z_out": [0, 6, 7], "iters": 71, "hits": 0, "best_gap": "-2", "sec": 0.3872}
+      ]
+    }
+  ]
+}
