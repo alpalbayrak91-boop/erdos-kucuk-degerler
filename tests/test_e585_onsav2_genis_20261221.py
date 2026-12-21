@@ -4,22 +4,30 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 import pathlib
-import sys
 import unittest
 
 _HERE = pathlib.Path(__file__).resolve().parent
+_MOD_PATH = None
 for _cand in (
-    _HERE,
-    _HERE.parent / "e585",
-    _HERE.parent / "tools",
-    _HERE.parent.parent / "e585",
+    _HERE / "e585_onsav2_genis_20261221.py",
+    _HERE.parent / "e585" / "e585_onsav2_genis_20261221.py",
+    _HERE.parent / "tools" / "e585_onsav2_genis_20261221.py",
+    _HERE.parent.parent / "e585" / "e585_onsav2_genis_20261221.py",
 ):
-    if (_cand / "e585_onsav2_genis_20261221.py").is_file():
-        sys.path.insert(0, str(_cand))
+    if _cand.is_file():
+        _MOD_PATH = _cand
         break
 
-import e585_onsav2_genis_20261221 as mod  # noqa: E402
+if _MOD_PATH is None:
+    raise FileNotFoundError("e585_onsav2_genis_20261221.py not found")
+
+_SPEC = importlib.util.spec_from_file_location("e585_onsav2_genis_20261221", _MOD_PATH)
+if _SPEC is None or _SPEC.loader is None:
+    raise ImportError("Failed to load spec for e585_onsav2_genis_20261221")
+mod = importlib.util.module_from_spec(_SPEC)
+_SPEC.loader.exec_module(mod)
 
 
 class TestOnsav1ConverseAndCensus(unittest.TestCase):
