@@ -9,13 +9,10 @@ import sys
 import unittest
 
 _REPO_ROOT = Path(__file__).resolve().parents[1]
-_TOOLS_DIR = _REPO_ROOT / "tools"
-if _TOOLS_DIR.is_dir() and str(_TOOLS_DIR) not in sys.path:
-    sys.path.insert(0, str(_TOOLS_DIR))
-if str(Path(__file__).resolve().parent) not in sys.path:
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
 
-import k10_erdos572_c6_c8_symmetry_phase_solver as mod
+from tools import k10_erdos572_c6_c8_symmetry_phase_solver as mod
 
 
 class TestKonu10Erdos572SymmetryAndPhaseTransition(unittest.TestCase):
