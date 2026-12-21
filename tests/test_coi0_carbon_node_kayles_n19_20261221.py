@@ -6,15 +6,18 @@ Package: FLEX-202612150616-C9B1C1
 
 from __future__ import annotations
 
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
 
-TOOLS_DIR = Path(__file__).resolve().parents[1] / "tools"
-if str(TOOLS_DIR) not in sys.path:
-    sys.path.insert(0, str(TOOLS_DIR))
-
-import coi0_carbon_node_kayles_n19_verifier_20261221 as nk  # noqa: E402
+VERIFIER_PATH = Path(__file__).resolve().parents[1] / "tools" / "coi0_carbon_node_kayles_n19_verifier_20261221.py"
+_SPEC = importlib.util.spec_from_file_location("coi0_carbon_node_kayles_n19_verifier_20261221", VERIFIER_PATH)
+if _SPEC is None or _SPEC.loader is None:
+    raise RuntimeError(f"Cannot load verifier from {VERIFIER_PATH}")
+nk = importlib.util.module_from_spec(_SPEC)
+sys.modules[_SPEC.name] = nk
+_SPEC.loader.exec_module(nk)
 
 
 class TestCoi0CarbonNodeKaylesN19(unittest.TestCase):
