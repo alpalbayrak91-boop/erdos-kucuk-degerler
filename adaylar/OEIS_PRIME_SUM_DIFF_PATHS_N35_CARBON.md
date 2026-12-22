@@ -34,7 +34,7 @@
   - `n = 9`: `vertex6_unique_neighbor_G9` combined with `even_vertex_two_distinct_neighbors_in_odd_simple_walk` (even leaf `6` cannot lie in the interior of an odd-order simple alternating walk).
 - **Non-Monotonic Bottleneck Drops (`n = 13, 19, 29, 31, 34, 35`)**:
   - `n = 18 -> 19` (`4821 -> 337`): `vertex19_unique_neighbor_G21` proves `N(19) = {12}` across `n = 19..21`.
-  - `n = 28 -> 29` (`47869631 -> 13278704`): four odd vertices `{11, 19, 23, 29}` simultaneously have degree `3` with compressed even neighborhoods `N(19) U N(29) = {12, 18, 22, 24}` and `N(11) U N(23) = {2, 6, 18, 20}`.
+  - `n = 28 -> 29` (`47869631 -> 13278704`): four odd vertices `{11, 19, 23, 29}` simultaneously have degree `3` with compressed even neighborhoods `N(19) U N(29) = {12, 18, 22, 24}` and `N(11) U N(23) = {6, 8, 18, 20}`.
   - `n = 30 -> 31` (`488201863 -> 169941986`): `vertex31_only_12_or_28_G35` proves `N(31) subseteq {12, 28}` across `n = 31..35`.
   - `n = 33 -> 34` (`11944675193 -> 3307900056`, first even-index drop): `vertex34_only_3_or_27_G36` proves even vertex `34` enters with `N(34) subseteq {3, 27}` across `n = 34..36`.
   - `n = 34 -> 35` (`3307900056 -> 2262109166`): `even_deg2_forced_both_neighbors_in_odd_simple_walk` combined with `vertex34_only_3_or_27_G36` proves that at odd `n = 35`, even vertex `34` cannot serve as an endpoint and forces the contiguous 3-vertex chain `3 - 34 - 27` in every Hamiltonian path.
@@ -74,3 +74,8 @@
 %O A000000 1,10
 %A A000000 _Alp Albayrak_, Dec 22 2026
 ```
+
+## Extension to n = 36 and 20-Theorem Zero-Choice Pure-Init Lean 4 Upgrade
+- `a(36) = 123805710764` (`P_dir(36) = 247611421528`, 66-subproblem general degree-<=3 bipartite chain-contraction decomposition via `tools/k4_prime_sum_diff_elim_n36.cpp`), calibrated at `n = 36` against `C(36) = 424452210 = OEIS A227050(18)`.
+- Corrected `G_29` neighborhood union typo (`N(11) = {6, 8, 18}`, `N(23) = {6, 18, 20}`, so `N(11) U N(23) = {6, 8, 18, 20}`).
+- Upgraded `formal/Konu4PrimeSumDiffPathParityAndObstructions.lean` from 16 to 20 Zero-Choice Pure-Init Lean 4 theorems (`vertex19_neighbors_G38`, `vertex31_neighbors_G38`, `vertex34_neighbors_G38`, `even_deg3_forced_pair_in_odd_simple_walk`), verified clean on both Lean 4.36.0 and Lean 4.37.1 (`[propext]` only).
