@@ -1,17 +1,48 @@
-# Erdős problemleri — küçük değerler (AlpLab)
+# Erdős Small Values (AlpLab)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24457110.svg)](https://doi.org/10.5281/zenodo.24457110)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Live Verification Node](https://img.shields.io/badge/Live_Verification_Node-erdos--small--values.enzonic.dev-0284c7)](https://erdos-small-values.enzonic.dev) [![Powered by Enzonic](https://img.shields.io/badge/Powered_by-Enzonic-2563eb)](https://enzonic.com/r/3MZ4LSPP)
+
+Open-source repository of exact small values, explicit combinatorial witnesses, independent solver scripts (Python, C, OR-Tools CP-SAT, Z3), and Lean 4 kernel-checked finite verifications for open and classical problems from [erdosproblems.com](https://www.erdosproblems.com), aligned with the formal statements in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
+
+**Live Open Verification Node:** [https://erdos-small-values.enzonic.dev](https://erdos-small-values.enzonic.dev) — *Powered by [Enzonic](https://enzonic.com/r/3MZ4LSPP) Community Grant (4 vCPU, 8 GiB RAM, Europe).*
+
+### Quick reproduction
+
+Fast deterministic smoke check (Erdős #642 core reduction, ~4 s, zero external services):
+
+```bash
+python3 -W error::DeprecationWarning -W error::SyntaxWarning -m unittest tests/test_e642_core_reduction.py -v
+```
+
+Full CI verification suite (runs in GitHub Actions `ProofGate Portfolio CI` alongside Lean 4 kernel checks):
+
+```bash
+python3 -W error::DeprecationWarning -W error::SyntaxWarning -m unittest discover -s tests -v
+```
+
+### Verified external outputs (checked 22 December 2026)
+
+- **Zenodo archive:** [doi:10.5281/zenodo.24457110](https://doi.org/10.5281/zenodo.24457110) (this repository) and [AlpLab Zenodo community](https://zenodo.org/communities/alp-albayrak) (22 DOI-backed records: 20 preprints and 2 software/data archives, including Erdős #272 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and [doi:10.5281/zenodo.24894954](https://doi.org/10.5281/zenodo.24894954)).
+- **Upstream pull requests:** **12 merged** and **10 open** PRs in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop), plus **2 merged** PRs in [teorth/erdosproblems](https://github.com/teorth/erdosproblems/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop) ([PR #560](https://github.com/teorth/erdosproblems/pull/560), [PR #629](https://github.com/teorth/erdosproblems/pull/629)).
+- **OEIS entries:** four approved sequences contributed from this work ([A400028](https://oeis.org/A400028), [A400041](https://oeis.org/A400041), [A402994](https://oeis.org/A402994), [A403585](https://oeis.org/A403585)) and two approved extensions `a(13) = 82`, `a(15) = 109` in [A401861](https://oeis.org/A401861). ([A400042](https://oeis.org/A400042) remains marked `unreviewed` on OEIS and is not counted as approved.)
+
+### Scope, limitations, and AI disclosure
+
+- **Small-n scope only:** Exact small values, finite witnesses, and bounded searches in this repository **do not resolve general or asymptotic Erdős conjectures**. Known classical bounds formalized or tabulated here (such as #934 and even-cycle-free graphs `A032766`) are explicitly labelled as known results.
+- **AI-assisted workflow:** Computations, solver scripts, Lean proofs, and documentation were produced with AI assistance (Claude and Gemini) under the direction and verification of Alp Albayrak (ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)). Automated tests and Lean kernel checks verify only the stated finite or formal assertions and are not a substitute for independent human peer review.
+- **License:** [MIT License](LICENSE).
+
+---
+
+## Türkçe özet (`v1.1.0`)
 
 Bu depo, [erdosproblems.com](https://www.erdosproblems.com) problemlerinin
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
 deposundaki Lean tanımlarına göre hesapladığımız küçük değerleri, açık tanık grafları/kümeleri ve
 doğrulama betiklerini yayımlar (`v1.1.0`). Betikler `betikler/`, `e600/`, `e642/`, `e983/`,
 `e151_audit/` ve `formal/` altındadır.
-
-**Canlı Doğrulama Düğümü / Live Open Verification Node:** [https://erdos-small-values.enzonic.dev](https://erdos-small-values.enzonic.dev) — *Powered by [Enzonic](https://enzonic.com/r/3MZ4LSPP) Community Grant (4 vCPU, 8 GiB RAM, Europe).*
-
-*English summary below.*
 
 ## Sonuçlar (`v1.1.0`)
 
@@ -87,7 +118,7 @@ Hazırlayan: AlpLab (Alp Albayrak) — hesaplar Claude ve Gemini ajanlarıyla, b
 - n = 10..13: CP-SAT (OR-tools) proved optimality (`e600/cpsat_T.py`); every witness graph is re-checked (its triangles are exactly the chosen triples).
 - n = 14: CP-SAT found a witness with 12 triangles; optimality follows from the elementary bound T(n) ≤ ⌊n·⌊(n+3)/2⌋/9⌋ (proof in `e600/THEORY.md`), which equals 12 at n = 14.
 - n = 3..10 agree with the independent table in the [Erdős Problem a Day report #600](https://erdosproblemaday.com/report/600) (July 2026). n = 11..14 are new here.
-- OEIS: draft [A400028](https://oeis.org/draft/A400028), status: submitted for editor review. No match for T(n), 3T(n) or e(n,2) on oeis.org when searched on 22 Nov 2026.
+- OEIS: approved and published as [A400028](https://oeis.org/A400028) (30 November 2026). No match for T(n), 3T(n) or e(n,2) on oeis.org when searched on 22 Nov 2026.
 
 **Method and AI disclosure.** The computations, scripts and texts were produced with the help of AI agents (Claude, Gemini, Grok Bot); Alp Albayrak is responsible for the content.
 
