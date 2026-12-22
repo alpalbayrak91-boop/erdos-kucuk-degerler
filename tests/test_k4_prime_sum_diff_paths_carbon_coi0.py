@@ -18,10 +18,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-try:
-    import tools.k4_prime_sum_diff_paths_carbon_coi0 as psd
-except ImportError:
-    import k4_prime_sum_diff_paths_carbon_coi0 as psd  # type: ignore[no-redef]
+import tools.k4_prime_sum_diff_paths_carbon_coi0 as psd
 
 
 class TestK4PrimeSumDiffPathsCarbonCoi0(unittest.TestCase):
