@@ -1,0 +1,167 @@
+{
+  "task_id": "FLEX-202612152246-C21F8D",
+  "problem": "Erdos Problem #272 — H4 Case III (c = 5) Sharp Central Threshold & Universal Infinite Lower Bound",
+  "date": "2026-12-21",
+  "universal_template": {
+    "base_N": 25,
+    "base_z": 13,
+    "shifts_from_z": [-8, -6, -2, 4, 6],
+    "formula": "C(z) = z + 2 * [-4, -3, -1, +2, +3]",
+    "support_offsets": [-12, -8, -6, -4, -3, -2, 0, 2, 3, 4, 6, 8, 12],
+    "valid_range": "All N >= 25 and all z with 13 <= z <= N - 12",
+    "star_size_G": "C(N, 2) - 2",
+    "family_size_F": "C(N, 2) - 1",
+    "z_core_count": 28,
+    "z_crooked_count": 0,
+    "killed_nonap_triples": 15
+  },
+  "exhaustive_central_threshold_scans": [
+    {
+      "N": 23,
+      "z": 12,
+      "choose2_N": 253,
+      "total_subsets": 26334,
+      "symmetry_classes_solved": 13167,
+      "max_G": 250,
+      "max_F": 251,
+      "diff_from_choose2": -2,
+      "max_class_count": 2,
+      "max_representatives": [
+        [4, 6, 10, 16, 18],
+        [8, 9, 11, 14, 15]
+      ]
+    },
+    {
+      "N": 24,
+      "z": 12,
+      "choose2_N": 276,
+      "total_subsets": 33649,
+      "symmetry_classes_solved": 33649,
+      "note": "z=12 and z=13 are reflection images on [1..24]",
+      "max_G": 273,
+      "max_F": 274,
+      "diff_from_choose2": -2,
+      "max_subset_count": 4,
+      "max_representatives": [
+        [4, 6, 10, 16, 18],
+        [6, 8, 14, 18, 20],
+        [8, 9, 11, 14, 15],
+        [9, 10, 13, 15, 16]
+      ]
+    },
+    {
+      "N": 25,
+      "z": 13,
+      "choose2_N": 300,
+      "total_subsets": 42504,
+      "symmetry_classes_solved": 21252,
+      "max_G": 298,
+      "max_F": 299,
+      "diff_from_choose2": -1,
+      "max_class_count": 1,
+      "unique_max_representative": [5, 7, 11, 17, 19]
+    }
+  ],
+  "brute_force_verified_instances": [
+    {
+      "N": 25,
+      "z": 13,
+      "shift_k": 0,
+      "len_Q": 19,
+      "len_X": 19,
+      "len_Y_surv": 251,
+      "len_Z28": 28,
+      "len_G": 298,
+      "len_F": 299,
+      "choose2_N": 300,
+      "diff_from_choose2": -1,
+      "verified_pairs": 44551
+    },
+    {
+      "N": 26,
+      "z": 13,
+      "shift_k": 0,
+      "len_Q": 20,
+      "len_X": 20,
+      "len_Y_surv": 275,
+      "len_Z28": 28,
+      "len_G": 323,
+      "len_F": 324,
+      "choose2_N": 325,
+      "diff_from_choose2": -1,
+      "verified_pairs": 52326
+    },
+    {
+      "N": 26,
+      "z": 14,
+      "shift_k": 1,
+      "len_Q": 20,
+      "len_X": 20,
+      "len_Y_surv": 275,
+      "len_Z28": 28,
+      "len_G": 323,
+      "len_F": 324,
+      "choose2_N": 325,
+      "diff_from_choose2": -1,
+      "verified_pairs": 52326
+    },
+    {
+      "N": 27,
+      "z": 14,
+      "shift_k": 1,
+      "len_Q": 21,
+      "len_X": 21,
+      "len_Y_surv": 300,
+      "len_Z28": 28,
+      "len_G": 349,
+      "len_F": 350,
+      "choose2_N": 351,
+      "diff_from_choose2": -1,
+      "verified_pairs": 61075
+    },
+    {
+      "N": 33,
+      "z": 17,
+      "shift_k": 4,
+      "len_Q": 27,
+      "len_X": 27,
+      "len_Y_surv": 471,
+      "len_Z28": 28,
+      "len_G": 526,
+      "len_F": 527,
+      "choose2_N": 528,
+      "diff_from_choose2": -1,
+      "verified_pairs": 138601
+    },
+    {
+      "N": 35,
+      "z": 18,
+      "shift_k": 5,
+      "len_Q": 29,
+      "len_X": 29,
+      "len_Y_surv": 536,
+      "len_Z28": 28,
+      "len_G": 593,
+      "len_F": 594,
+      "choose2_N": 595,
+      "diff_from_choose2": -1,
+      "verified_pairs": 176121
+    }
+  ],
+  "negative_c6_extension_at_N25_z13": {
+    "base_c5": [5, 7, 11, 17, 19],
+    "extensions_tested": 19,
+    "best_c6": [5, 7, 11, 14, 17, 19],
+    "best_G": 295,
+    "best_F": 296,
+    "diff_from_choose2": -4
+  },
+  "independent_N33_z17_cross_verification": {
+    "total_subsets": 201376,
+    "symmetry_classes": 100688,
+    "exact_histogram_match_with_repo_json": true,
+    "max_G": 526,
+    "max_F": 527,
+    "unique_max_class": [9, 11, 15, 21, 23]
+  }
+}
