@@ -717,8 +717,14 @@ def verify_profile_record(p: dict[int, int], rec: dict) -> str:
         require(d1 <= d2, "Expected sorted pair [d1, d2]")
         require(p.get(d1, 0) >= (2 if d1 == d2 else 1) and p.get(d2, 0) >= 1, "Pair not in profile")
         lo = max(0, d1 + d2 - 14)
-        hi = min(d1, d2, 6)
+        hi = min(d1, d2)
         ov_certs = rec["ov_certs"]
+        require(isinstance(ov_certs, dict), "ov_certs must be a dict")
+        expected_keys = {str(ov) for ov in range(lo, hi + 1)}
+        require(
+            set(ov_certs.keys()) == expected_keys,
+            f"ov_certs keys mismatch on pair ({d1},{d2}): got {sorted(ov_certs.keys())}, expected {sorted(expected_keys)}",
+        )
         for ov in range(lo, hi + 1):
             sk = str(ov)
             require(sk in ov_certs, f"Missing ov_cert for ov={ov} on pair ({d1},{d2})")
