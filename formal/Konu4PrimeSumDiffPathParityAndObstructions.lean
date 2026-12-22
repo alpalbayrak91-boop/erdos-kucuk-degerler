@@ -698,6 +698,173 @@ theorem vertex34_only_3_or_27_G36 : ∀ (b : Nat), 1 ≤ b → b ≤ 36 → AdjP
   | 36, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
   | b + 37, _, hb36, _ => False.elim (Nat.not_le_of_gt (Nat.le_add_left 37 b) hb36)
 
+
+/-- Theorem 17 (Constructive n = 24..38 Persistent Degree-3 Certificate for Vertex 19):
+    Across {1..38}, odd vertex 19 has neighbors strictly inside {12, 22, 24}, proving
+    deg_{G_n}(19) <= 3 for all n <= 38 and justifying root-disjoint degree-3 vertex elimination. -/
+theorem vertex19_neighbors_G38 : ∀ (b : Nat), 1 ≤ b → b ≤ 38 → AdjPM 19 b → b = 12 ∨ b = 22 ∨ b = 24
+  | 0, hb1, _, _ => nomatch hb1
+  | 1, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 2, _, _, hadj => False.elim (not_isPrime_factor 21 3 7 three_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 3, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 4, _, _, hadj => False.elim (not_isPrime_factor 15 3 5 three_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 5, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 6, _, _, hadj => False.elim (not_isPrime_factor 25 5 5 five_ne_one five_ne_one rfl hadj.2.2.2.1)
+  | 7, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 8, _, _, hadj => False.elim (not_isPrime_factor 27 3 9 three_ne_one nine_ne_one rfl hadj.2.2.2.1)
+  | 9, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 10, _, _, hadj => False.elim (not_isPrime_factor 9 3 3 three_ne_one three_ne_one rfl hadj.2.2.2.2)
+  | 11, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 12, _, _, _ => Or.inl rfl
+  | 13, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 14, _, _, hadj => False.elim (not_isPrime_factor 33 3 11 three_ne_one eleven_ne_one rfl hadj.2.2.2.1)
+  | 15, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 16, _, _, hadj => False.elim (not_isPrime_factor 35 5 7 five_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 17, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 18, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 19, _, _, hadj => False.elim (hadj.2.2.1 rfl)
+  | 20, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 21, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 22, _, _, _ => Or.inr (Or.inl rfl)
+  | 23, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 24, _, _, _ => Or.inr (Or.inr rfl)
+  | 25, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 26, _, _, hadj => False.elim (not_isPrime_factor 45 3 15 three_ne_one fifteen_ne_one rfl hadj.2.2.2.1)
+  | 27, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 28, _, _, hadj => False.elim (not_isPrime_factor 9 3 3 three_ne_one three_ne_one rfl hadj.2.2.2.2)
+  | 29, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 30, _, _, hadj => False.elim (not_isPrime_factor 49 7 7 seven_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 31, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 32, _, _, hadj => False.elim (not_isPrime_factor 51 3 17 three_ne_one seventeen_ne_one rfl hadj.2.2.2.1)
+  | 33, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 34, _, _, hadj => False.elim (not_isPrime_factor 15 3 5 three_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 35, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 36, _, _, hadj => False.elim (not_isPrime_factor 55 5 11 five_ne_one eleven_ne_one rfl hadj.2.2.2.1)
+  | 37, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 38, _, _, hadj => False.elim (not_isPrime_factor 57 3 19 three_ne_one nineteen_ne_one rfl hadj.2.2.2.1)
+  | b + 39, _, hb38, _ => False.elim (Nat.not_le_of_gt (Nat.le_add_left 39 b) hb38)
+
+/-- Theorem 18 (Constructive n = 36..38 Degree-3 Certificate for Vertex 31):
+    Across {1..38}, odd vertex 31 has neighbors strictly inside {12, 28, 36}. -/
+theorem vertex31_neighbors_G38 : ∀ (b : Nat), 1 ≤ b → b ≤ 38 → AdjPM 31 b → b = 12 ∨ b = 28 ∨ b = 36
+  | 0, hb1, _, _ => nomatch hb1
+  | 1, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 2, _, _, hadj => False.elim (not_isPrime_factor 33 3 11 three_ne_one eleven_ne_one rfl hadj.2.2.2.1)
+  | 3, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 4, _, _, hadj => False.elim (not_isPrime_factor 35 5 7 five_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 5, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 6, _, _, hadj => False.elim (not_isPrime_factor 25 5 5 five_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 7, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 8, _, _, hadj => False.elim (not_isPrime_factor 39 3 13 three_ne_one thirteen_ne_one rfl hadj.2.2.2.1)
+  | 9, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 10, _, _, hadj => False.elim (not_isPrime_factor 21 3 7 three_ne_one seven_ne_one rfl hadj.2.2.2.2)
+  | 11, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 12, _, _, _ => Or.inl rfl
+  | 13, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 14, _, _, hadj => False.elim (not_isPrime_factor 45 3 15 three_ne_one fifteen_ne_one rfl hadj.2.2.2.1)
+  | 15, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 16, _, _, hadj => False.elim (not_isPrime_factor 15 3 5 three_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 17, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 18, _, _, hadj => False.elim (not_isPrime_factor 49 7 7 seven_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 19, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 20, _, _, hadj => False.elim (not_isPrime_factor 51 3 17 three_ne_one seventeen_ne_one rfl hadj.2.2.2.1)
+  | 21, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 22, _, _, hadj => False.elim (not_isPrime_factor 9 3 3 three_ne_one three_ne_one rfl hadj.2.2.2.2)
+  | 23, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 24, _, _, hadj => False.elim (not_isPrime_factor 55 5 11 five_ne_one eleven_ne_one rfl hadj.2.2.2.1)
+  | 25, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 26, _, _, hadj => False.elim (not_isPrime_factor 57 3 19 three_ne_one nineteen_ne_one rfl hadj.2.2.2.1)
+  | 27, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 28, _, _, _ => Or.inr (Or.inl rfl)
+  | 29, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 30, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 31, _, _, hadj => False.elim (hadj.2.2.1 rfl)
+  | 32, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 33, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 34, _, _, hadj => False.elim (not_isPrime_factor 65 5 13 five_ne_one thirteen_ne_one rfl hadj.2.2.2.1)
+  | 35, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 36, _, _, _ => Or.inr (Or.inr rfl)
+  | 37, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 38, _, _, hadj => False.elim (not_isPrime_factor 69 3 23 three_ne_one twentythree_ne_one rfl hadj.2.2.2.1)
+  | b + 39, _, hb38, _ => False.elim (Nat.not_le_of_gt (Nat.le_add_left 39 b) hb38)
+
+/-- Theorem 19 (Constructive n = 37..38 Even Degree-3 Certificate for Vertex 34):
+    Across {1..38}, even vertex 34 has neighbors strictly inside {3, 27, 37}. -/
+theorem vertex34_neighbors_G38 : ∀ (b : Nat), 1 ≤ b → b ≤ 38 → AdjPM 34 b → b = 3 ∨ b = 27 ∨ b = 37
+  | 0, hb1, _, _ => nomatch hb1
+  | 1, _, _, hadj => False.elim (not_isPrime_factor 35 5 7 five_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 2, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 3, _, _, _ => Or.inl rfl
+  | 4, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 5, _, _, hadj => False.elim (not_isPrime_factor 39 3 13 three_ne_one thirteen_ne_one rfl hadj.2.2.2.1)
+  | 6, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 7, _, _, hadj => False.elim (not_isPrime_factor 27 3 9 three_ne_one nine_ne_one rfl hadj.2.2.2.2)
+  | 8, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 9, _, _, hadj => False.elim (not_isPrime_factor 25 5 5 five_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 10, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 11, _, _, hadj => False.elim (not_isPrime_factor 45 3 15 three_ne_one fifteen_ne_one rfl hadj.2.2.2.1)
+  | 12, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 13, _, _, hadj => False.elim (not_isPrime_factor 21 3 7 three_ne_one seven_ne_one rfl hadj.2.2.2.2)
+  | 14, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 15, _, _, hadj => False.elim (not_isPrime_factor 49 7 7 seven_ne_one seven_ne_one rfl hadj.2.2.2.1)
+  | 16, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 17, _, _, hadj => False.elim (not_isPrime_factor 51 3 17 three_ne_one seventeen_ne_one rfl hadj.2.2.2.1)
+  | 18, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 19, _, _, hadj => False.elim (not_isPrime_factor 15 3 5 three_ne_one five_ne_one rfl hadj.2.2.2.2)
+  | 20, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 21, _, _, hadj => False.elim (not_isPrime_factor 55 5 11 five_ne_one eleven_ne_one rfl hadj.2.2.2.1)
+  | 22, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 23, _, _, hadj => False.elim (not_isPrime_factor 57 3 19 three_ne_one nineteen_ne_one rfl hadj.2.2.2.1)
+  | 24, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 25, _, _, hadj => False.elim (not_isPrime_factor 9 3 3 three_ne_one three_ne_one rfl hadj.2.2.2.2)
+  | 26, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 27, _, _, _ => Or.inr (Or.inl rfl)
+  | 28, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 29, _, _, hadj => False.elim (not_isPrime_factor 63 3 21 three_ne_one twentyone_ne_one rfl hadj.2.2.2.1)
+  | 30, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 31, _, _, hadj => False.elim (not_isPrime_factor 65 5 13 five_ne_one thirteen_ne_one rfl hadj.2.2.2.1)
+  | 32, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 33, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 34, _, _, hadj => False.elim (hadj.2.2.1 rfl)
+  | 35, _, _, hadj => False.elim (not_isPrime_one hadj.2.2.2.2)
+  | 36, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | 37, _, _, _ => Or.inr (Or.inr rfl)
+  | 38, _, _, hadj => Bool.noConfusion ((adjPM_both_odd_primes_and_min_bounds hadj).1)
+  | b + 39, _, hb38, _ => False.elim (Nat.not_le_of_gt (Nat.le_add_left 39 b) hb38)
+
+/-- Theorem 20 (Degree-3 Even Vertex 3-Pair Interior Decomposition Theorem on Odd n = 2k + 1):
+    If a visited even vertex e in an odd-order simple walk has neighbors strictly inside {a, b, c},
+    then e cannot be an endpoint and MUST traverse one of the 3 unordered pairs {a, b}, {a, c}, or {b, c}.
+    Together with Theorem 19, this formally justifies the exact 3-branch interior contraction of
+    even vertex 34 ({3, 27}, {3, 37}, {27, 37}) on G_37^{+-}. -/
+theorem even_deg3_forced_pair_in_odd_simple_walk
+    (k : Nat) {u w : Nat} (pw : PMWalk (2 * k) u w)
+    (hu : isOdd u = true) (hnd : NodupList (walkVertices pw))
+    (e a b c : Nat) (hmem : InList e (walkVertices pw)) (he : isOdd e = false)
+    (hdeg3 : ∀ y : Nat, AdjPM y e → y = a ∨ y = b ∨ y = c) :
+    (a ≠ b ∧ AdjPM a e ∧ AdjPM b e) ∨
+    (a ≠ c ∧ AdjPM a e ∧ AdjPM c e) ∨
+    (b ≠ c ∧ AdjPM b e ∧ AdjPM c e) :=
+  match even_vertex_two_distinct_neighbors_in_odd_simple_walk k pw hu hnd e hmem he with
+  | ⟨u1, u2, hne12, hu1e, heu2⟩ =>
+    let hu2e : AdjPM u2 e := adjPM_symm heu2
+    match hdeg3 u1 hu1e, hdeg3 u2 hu2e with
+    | Or.inl h1a, Or.inl h2a => False.elim (hne12 (Eq.trans h1a h2a.symm))
+    | Or.inr (Or.inl h1b), Or.inr (Or.inl h2b) => False.elim (hne12 (Eq.trans h1b h2b.symm))
+    | Or.inr (Or.inr h1c), Or.inr (Or.inr h2c) => False.elim (hne12 (Eq.trans h1c h2c.symm))
+    | Or.inl h1a, Or.inr (Or.inl h2b) =>
+      Or.inl ⟨fun hab => hne12 (Eq.trans h1a (Eq.trans hab h2b.symm)), h1a ▸ hu1e, h2b ▸ hu2e⟩
+    | Or.inr (Or.inl h1b), Or.inl h2a =>
+      Or.inl ⟨fun hab => hne12 (Eq.trans h1b (Eq.trans hab.symm h2a.symm)), h2a ▸ hu2e, h1b ▸ hu1e⟩
+    | Or.inl h1a, Or.inr (Or.inr h2c) =>
+      Or.inr (Or.inl ⟨fun hac => hne12 (Eq.trans h1a (Eq.trans hac h2c.symm)), h1a ▸ hu1e, h2c ▸ hu2e⟩)
+    | Or.inr (Or.inr h1c), Or.inl h2a =>
+      Or.inr (Or.inl ⟨fun hac => hne12 (Eq.trans h1c (Eq.trans hac.symm h2a.symm)), h2a ▸ hu2e, h1c ▸ hu1e⟩)
+    | Or.inr (Or.inl h1b), Or.inr (Or.inr h2c) =>
+      Or.inr (Or.inr ⟨fun hbc => hne12 (Eq.trans h1b (Eq.trans hbc h2c.symm)), h1b ▸ hu1e, h2c ▸ hu2e⟩)
+    | Or.inr (Or.inr h1c), Or.inr (Or.inl h2b) =>
+      Or.inr (Or.inr ⟨fun hbc => hne12 (Eq.trans h1c (Eq.trans hbc.symm h2b.symm)), h2b ▸ hu2e, h1c ▸ hu1e⟩)
+
 end AlpLab.Konu4PrimeSumDiffZeroChoice
 
 #print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.prime_sum_opposite_parity
@@ -716,3 +883,8 @@ end AlpLab.Konu4PrimeSumDiffZeroChoice
 #print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex19_unique_neighbor_G21
 #print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex31_only_12_or_28_G35
 #print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex34_only_3_or_27_G36
+
+#print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex19_neighbors_G38
+#print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex31_neighbors_G38
+#print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.vertex34_neighbors_G38
+#print axioms AlpLab.Konu4PrimeSumDiffZeroChoice.even_deg3_forced_pair_in_odd_simple_walk

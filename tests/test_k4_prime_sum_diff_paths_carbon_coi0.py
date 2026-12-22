@@ -130,7 +130,7 @@ class TestK4PrimeSumDiffPathsCarbonCoi0(unittest.TestCase):
                 self.assertNotIn("Quot.sound", proc.stdout)
                 self.assertNotIn("ofReduceBool", proc.stdout)
                 print_lines = [ln for ln in proc.stdout.splitlines() if "depends on axioms" in ln or "does not depend on any axioms" in ln]
-                self.assertEqual(len(print_lines), 16)
+                self.assertEqual(len(print_lines), 20)
                 break
 
 
