@@ -9,7 +9,7 @@ Zarankiewicz `14 x 20` (`K_{3,3}`-free, `w = 134`) Complete `7:16,6:3,4:1` Closu
 via Lifted Lazy Support-Driven `k=3 -> k=4` Pair-Degree-24 Venn-MIR Pure-Integer Farkas
 Soundness Module.
 
-Pure-Init Lean 4, zero custom axioms, zero `native_decide`.
+Pure-Init Lean 4, zero custom axioms, kernel-checked tactics only.
 
 ================================================================================
 EXPLICIT FORMAL VERIFICATION SCOPE STATEMENT
