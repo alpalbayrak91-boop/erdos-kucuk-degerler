@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
 """`-O`-safe unittest suite for OM-DEGER-chat-9a7698c0a9 (Erdos Problem 301)."""
 
+import importlib.util
 import os
-import sys
 import unittest
 from fractions import Fraction
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, _HERE)
-sys.path.insert(0, os.path.join(_HERE, "..", "tools"))
-import verify_om_deger_chat_9a7698c0a9 as mod
+
+def _load_verifier():
+    here = os.path.dirname(os.path.abspath(__file__))
+    candidates = [
+        os.path.join(here, "verify_om_deger_chat_9a7698c0a9.py"),
+        os.path.join(here, "..", "tools", "verify_om_deger_chat_9a7698c0a9.py"),
+    ]
+    for path in candidates:
+        if os.path.isfile(path):
+            spec = importlib.util.spec_from_file_location("verify_om_deger_chat_9a7698c0a9", path)
+            if spec is not None and spec.loader is not None:
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                return module
+    raise FileNotFoundError("verify_om_deger_chat_9a7698c0a9.py not found")
+
+
+mod = _load_verifier()
 
 
 class TestOM73Erdos301Audit(unittest.TestCase):
