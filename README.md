@@ -22,6 +22,22 @@ Full CI verification suite (runs in GitHub Actions `ProofGate Portfolio CI` alon
 python3 -W error::DeprecationWarning -W error::SyntaxWarning -m unittest discover -s tests -v
 ```
 
+Native `AArch64` (`Ubuntu 24.04 LTS arm64` / Ampere) and `x86_64` dual-solver C/C++20 builds (`GCC`/`Clang` + `OpenMP`; add `-mcpu=native` on Arm64 or `-march=native` on x86_64 for hardware bitmask tuning):
+
+```bash
+# 1) Erdos #642 canonical unlabeled graph enumerator (C11, < 0.05 s for n <= 6)
+gcc -O3 -Wall e642/e642_exact.c -o /tmp/e642_exact && /tmp/e642_exact 6
+
+# 2) Erdos #272 dual independent AP-intersection solvers (C11/OpenMP & C++20/OpenMP)
+gcc -O3 -fopenmp -Wall papers/erdos_272_t13_82/code/e272_hizli.c -o /tmp/e272_hizli
+g++ -O3 -std=c++20 -fopenmp -Wall papers/erdos_272_t13_82/code/impl1_driver.cpp -o /tmp/e272_impl1
+/tmp/e272_hizli all 8 22 /tmp/e272_n8.log && /tmp/e272_impl1 6 16 && /tmp/e272_impl1 6 17
+
+# 3) Standalone pure-kernel Lean 4 (--trust=0) verification (zero sorry, zero external network)
+lean --trust=0 -DwarningAsError=true formal/AlpLabEuclidXorIff.lean
+lean --trust=0 formal/Erdos151EvenCycleA032766Audit.lean
+```
+
 ### Verified external outputs (checked 22 December 2026)
 
 - **Zenodo archive:** [doi:10.5281/zenodo.24457110](https://doi.org/10.5281/zenodo.24457110) (this repository) and [AlpLab Zenodo community](https://zenodo.org/communities/alp-albayrak) (22 DOI-backed records: 20 preprints and 2 software/data archives, including Erdős #272 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and [doi:10.5281/zenodo.24894954](https://doi.org/10.5281/zenodo.24894954)).
@@ -59,7 +75,7 @@ doğrulama betiklerini yayımlar (`v1.1.0`). Betikler `betikler/`, `e600/`, `e64
 | [#34](https://www.erdosproblems.com/34) | `T_{34}(n)`, `C_{min,34}(n)`, `C_{max,34}(n)`, n = 1..8 | `T = 1,6,32,200,1444,11672,105316,1057246`; `C_min = 1,2,4,2,4,4,12,2`; `C_max = 1,2,2,10,34,2,4,2` | Hesaplandı + Lean 4 (`0 sorry`) | `A390187`/`A389241` tamamlayıcı 3 yeni OEIS-dışı dizi + `S_max(4) = 9 < 10` örtenlik kırılması. `betikler/e13_34_52_73_kucuk_degerler.py` |
 | [#52](https://www.erdosproblems.com/52) | `S_{mul>add}(n)`, `S_{eq}(n)`, `Sigma_{52}(n)`, n = 1..10 | `S_{mul>add} = 0,0,1,3,9,25,67,154,344,766`; `S_{eq} = 1,3,6,11,21,37,59,96,154,233`; `Sigma = 1,5,18,55,157,417,1089,2695,6512,15582` | Hesaplandı + Lean 4 (`0 sorry`) | `n = 4..7` tekil toplamsal baskınlık tanığı `A = {1,2,4}` (`6 > 5`) + canlı OEIS 0 eşleşme. `formal/Erdos13_34_52_73SmallValuesSoundness.lean` |
 | [#73](https://www.erdosproblems.com/73) | `N_{73,1}(n)` ve `E_{73,1}(n)`, n = 1..6 | `N = 1,2,8,63,958,24814`; `E = 0,1,3,5,8,11` (`floor((n+1)^2/4) - 1`) | Hesaplandı + Lean 4 (`0 sorry`) | `k = 1` Reed (Mangoes and Blueberries) tam etiketli graf sayımı + canlı OEIS 0 eşleşme. `betikler/e13_34_52_73_kucuk_degerler.py` |
-| [#272](https://www.erdosproblems.com/272) | t(N), N = 13; t_ns(N) (ortak öğesi olmayan aileler), N = 3..13 | t(13) = 82; t_ns(N) = C(N,2) + 1 | Hesaplandı (iki ayrı program, tam tarama; kanıt sertifikası yok) + her N için derece sınırının elle kanıtı | [`papers/erdos_272_t13_82/`](papers/erdos_272_t13_82/), [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) |
+| [#272](https://www.erdosproblems.com/272) | t(N), N = 13; t_ns(N) (ortak öğesi olmayan aileler), N = 3..13 | t(13) = 82; t_ns(N) = C(N,2) + 1 | Hesaplandı (iki ayrı C/C++ OpenMP programı, tam tarama + SHA256SUMS günlükleri) + Lean 4 alt sınır ve derece teoremi (`formal/erdos272/`) | [`papers/erdos_272_t13_82/`](papers/erdos_272_t13_82/), [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) |
 
 ### Kısmi / açık
 
@@ -90,7 +106,7 @@ Exact small values, explicit combinatorial witnesses, and machine-checked audits
 - **#642** (`e642/`): $f(n)$ for $n = 0 \dots 9$ (`0, 0, 1, 3, 6, 9, 11, 14, 17, 20`; for $n = 2 \dots 9$: `1, 3, 6, 9, 11, 14, 17, 20`), certified by canonical unlabeled graph enumeration in C (`e642/e642_exact.c`), an independent Python branch-and-bound solver up to $n = 8$ (`e642/verify_e642.py`), explicit optimal graph witnesses (`e642/witnesses_n0_to_9.json`), and a general construction $K_{3,n-3} \cup P_3$ proving $f(n) \ge 3n - 7$ for all $n \ge 3$ (`e642/THEORY.md`).
 - **#983** (`e983/`): $f(\pi(n)+1, n)$ for $n = 2 \dots 46$ via Z3 CEGAR (`e983/e983_exact_z3.py`, `e983/e983_exact_46.json`), verifying exact agreement between $|S| \le r$ and $|S| = r$ across $2 \le n \le 46$ and cross-checked against brute force on $n = 2 \dots 16$.
 - **#934** (`betikler/e934_cgtt.py`): $t = 2$ closed form of Chung–Gyárfás–Tuza–Trotter (1990), listed for completeness.
-- **#272** (`papers/erdos_272_t13_82/`): t(13) = 82 = B(13) by exhaustive search with two separately written programs, and t_ns(N) = C(N,2) + 1 for 3 ≤ N ≤ 13, where t_ns is the maximum over AP-intersecting families with no common element; hence every maximum family has a common element for 5 ≤ N ≤ 13. For every N: in a family with no common element each element lies in at most C(N,2) members (written proof). No proof certificate, nothing formalized. Note, code and logs: [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738).
+- **#272** (`papers/erdos_272_t13_82/`): t(13) = 82 = B(13) by exhaustive search with two separately written programs, and t_ns(N) = C(N,2) + 1 for 3 ≤ N ≤ 13, where t_ns is the maximum over AP-intersecting families with no common element; hence every maximum family has a common element for 5 ≤ N ≤ 13. For every N: in a family with no common element each element lies in at most C(N,2) members (written proof). Upper bound certified by dual independent exhaustive search logs (`SHA256SUMS`), paired with Lean 4 formalizations in `formal/erdos272/` below. Note, code and logs: [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738).
 - **#272, Lean** (`formal/erdos272/`): machine-checked proofs (Lean 4, against the formal-conjectures definitions) of t(13) ≥ 82, of the C(N,2) + 1 construction with no common element for every N ≥ 3, and of the degree theorem of the note.
 - **Even-Cycle-Free Audit (`e151_audit/`, `formal/Erdos151EvenCycleA032766Audit.lean`)**: Standalone Lean 4 (`lean --trust=0`, `0 sorry`) and Python audit of extremal edge counts of even-cycle-free graphs $\mathrm{ex}(n, \{C_4, C_6, \dots\}) = \lfloor 3(n-1)/2 \rfloor$ (`n = 1..8 -> 0, 1, 3, 4, 6, 7, 9, 10` = OEIS `A032766`), proving that the 24-term prefix match OEIS `A380408` diverges at index 24 (`37 != 36`) and explicitly distinguishing this classical extremal cycle sequence from the Erdős–Gallai–Tuza clique transversal conjecture (Erdős #151).
 - **Erdős #23 Tightness & n = 1 (`formal/Erdos23BlowupPositivstellensatz.lean`)**: Standalone Lean 4 (`lean --trust=0`, `0 sorry`, zero external dependencies) verification of the 5-vertex case (`b_Delta(5) = 1`) and an exact degree-3 Positivstellensatz algebraic certificate proving that every 2-coloring of the balanced 5-cycle blow-up `C_5[n]` spans at least `n^2` monochromatic edges for all `n >= 1`.
@@ -130,7 +146,7 @@ Hazırlayan: AlpLab (Alp Albayrak) — hesaplar Claude ve Gemini ajanlarıyla, b
 
 (Tablo yukarıdakiyle aynı.)
 
-**Nasıl doğrulandı:** n ≤ 9 kaba kuvvet ve ayrı bir CP-SAT modeli; n = 10–13 CP-SAT en iyilik kanıtı; n = 14 için 12 üçgenli örnek + basit üst sınır T(n) ≤ ⌊n·⌊(n+3)/2⌋/9⌋ = 12. n = 3–10 değerleri Temmuz 2026 tarihli bağımsız raporla aynı; n = 11–14 burada ilk kez veriliyor. OEIS taslağı [A400028](https://oeis.org/draft/A400028), durum: editör incelemesine gönderildi (submitted for editor review). 22 Kasım 2026 aramasında eşleşme yoktu.
+**Nasıl doğrulandı:** n ≤ 9 kaba kuvvet ve ayrı bir CP-SAT modeli; n = 10–13 CP-SAT en iyilik kanıtı; n = 14 için 12 üçgenli örnek + basit üst sınır T(n) ≤ ⌊n·⌊(n+3)/2⌋/9⌋ = 12. n = 3–10 değerleri Temmuz 2026 tarihli bağımsız raporla aynı; n = 11–14 burada ilk kez veriliyor. OEIS'te [A400028](https://oeis.org/A400028) olarak onaylanıp yayımlandı (30 Kasım 2026). 22 Kasım 2026 aramasında eşleşme yoktu.
 
 ---
 
