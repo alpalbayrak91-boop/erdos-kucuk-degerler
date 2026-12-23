@@ -81,6 +81,18 @@ class TestErdos643G312Package(unittest.TestCase):
             self.assertGreater(r["drat_gz_b"], 0)
             self.assertGreater(r["lrat_gz_b"], 0)
 
+    def test_drat_vs_lrat_100leaf_summary(self) -> None:
+        d13_lines = [l for l in (PKG / "bench_dvl_d13.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        self.assertEqual(len(d13_lines), 50)
+        for l in d13_lines:
+            r = json.loads(l)
+            self.assertEqual(r["sat_rc"], 20)
+            self.assertTrue(r["drat_ok"])
+            self.assertTrue(r["lrat_ok"])
+        summary = json.loads((PKG / "bench_drat_vs_lrat_100.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["results"]["delta_14"]["ok"], 50)
+        self.assertEqual(summary["results"]["delta_13"]["ok"], 50)
+
     def test_gdd_f2_summary(self) -> None:
         gdd = json.loads((PKG / "gdd_f2_summary.json").read_text(encoding="utf-8"))
         new = gdd["new_coupled_search_turn4"]

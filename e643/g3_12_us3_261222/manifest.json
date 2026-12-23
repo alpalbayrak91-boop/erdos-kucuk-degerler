@@ -596,23 +596,49 @@
     "lrat_queue_d12": {}
   },
   "drat_vs_lrat_benchmark_100": {
-    "delta_14_50leaf": {
-      "ok": 50,
-      "sample_n": 50,
-      "remaining_leaves": 192787,
-      "mean_sat_s": 26.266,
-      "mean_drat_ver_s": 19.711,
-      "mean_lrat_ver_s": 24.053,
-      "mean_cnf_gz_b": 122895,
-      "mean_drat_gz_b": 904076,
-      "mean_lrat_gz_b": 1378932,
-      "size_ratio_lrat_gz_over_drat_gz": 1.53,
-      "proj_drat_gz_only_gb": 174.29,
-      "proj_drat_gz_plus_cnf_gz_gb": 197.99,
-      "proj_lrat_gz_only_gb": 265.84,
-      "proj_drat_wall_hours_8w": 307.77
-    },
-    "note": "delta_13 50-leaf sample still running in background at seal time"
+    "elapsed_s": 2507.96,
+    "results": {
+      "delta_14": {
+        "sample_n": 50,
+        "ok": 50,
+        "remaining_leaves": 192787,
+        "mean_sat_s": 26.266,
+        "mean_drat_ver_s": 19.711,
+        "mean_lrat_ver_s": 24.053,
+        "mean_cnf_gz_b": 122895,
+        "mean_drat_raw_b": 1972999,
+        "mean_drat_gz_b": 904076,
+        "mean_lrat_raw_b": 5035356,
+        "mean_lrat_gz_b": 1378932,
+        "size_ratio_lrat_gz_over_drat_gz": 1.53,
+        "proj_drat_gz_plus_cnf_gz_gb": 197.99,
+        "proj_drat_gz_only_gb": 174.29,
+        "proj_lrat_gz_only_gb": 265.84,
+        "proj_drat_cpu_hours": 2462.2,
+        "proj_lrat_cpu_hours": 2694.71,
+        "proj_drat_wall_hours_8w": 307.77
+      },
+      "delta_13": {
+        "sample_n": 50,
+        "ok": 50,
+        "remaining_leaves": 75414,
+        "mean_sat_s": 58.977,
+        "mean_drat_ver_s": 36.234,
+        "mean_lrat_ver_s": 36.408,
+        "mean_cnf_gz_b": 123779,
+        "mean_drat_raw_b": 2361790,
+        "mean_drat_gz_b": 1059065,
+        "mean_lrat_raw_b": 6280017,
+        "mean_lrat_gz_b": 1716767,
+        "size_ratio_lrat_gz_over_drat_gz": 1.62,
+        "proj_drat_gz_plus_cnf_gz_gb": 89.2,
+        "proj_drat_gz_only_gb": 79.87,
+        "proj_lrat_gz_only_gb": 129.47,
+        "proj_drat_cpu_hours": 1994.51,
+        "proj_lrat_cpu_hours": 1998.15,
+        "proj_drat_wall_hours_8w": 249.31
+      }
+    }
   },
   "gdd_f2_track": {
     "problem": "5-GDD(2^15) / A(30,8,5)=42 via 2-(15,5,4) BIBD F2-lifting",
