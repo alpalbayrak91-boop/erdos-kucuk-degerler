@@ -14,6 +14,7 @@ CPU discipline: Zero heavy search on alp-bulut CPU (0.0000 s alp-bulut search CP
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import itertools
 import json
@@ -33,6 +34,16 @@ try:
     from ortools.sat.python import cp_model  # type: ignore[import-untyped]
 except ImportError:
     cp_model = None
+
+try:
+    import sentry_sdk as _default_sentry_sdk  # type: ignore[import-not-found]
+except ImportError:
+    _default_sentry_sdk = None
+
+try:
+    from sentry_sdk import crons as _default_sentry_crons  # type: ignore[import-not-found]
+except ImportError:
+    _default_sentry_crons = None
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent if HERE.name == "tools" else HERE
@@ -330,106 +341,368 @@ else:
     modal_sat_bosluk_3 = None
 
 
+_TRUTHY_FLAGS = frozenset({"1", "true", "yes", "on"})
+
+
+@contextlib.contextmanager
+def _fail_open_sdk_cm(factory: Any):
+    """Enter an optional SDK context manager without ever breaking or masking caller logic."""
+    try:
+        cm_obj = factory()
+    except Exception:
+        cm_obj = None
+    if cm_obj is None:
+        yield None
+        return
+    body_started = False
+    body_done = False
+    body_exc: Optional[BaseException] = None
+    try:
+        with cm_obj as val:
+            body_started = True
+            try:
+                yield val
+                body_done = True
+            except BaseException as exc:
+                body_exc = exc
+                raise
+    except BaseException:
+        if not body_started:
+            yield None
+            return
+        if body_exc is not None:
+            raise body_exc
+        if body_done:
+            return
+        raise
+    if body_exc is not None:
+        raise body_exc
+
+
+def _make_span_cm(sdk: Any, op: str, label: str) -> Any:
+    start_span = getattr(sdk, "start_span", None)
+    if not callable(start_span):
+        return None
+    try:
+        return start_span(op=op, name=label)
+    except TypeError:
+        return start_span(op=op, description=label)
+
+
+def _make_root_tx_cm(sdk: Any, label: str) -> Any:
+    start_tx = getattr(sdk, "start_transaction", None)
+    if callable(start_tx):
+        try:
+            return start_tx(op="verification.controller", name=label)
+        except Exception:
+            pass
+    return _make_span_cm(sdk, "verification.controller", label)
+
+
+class OptionalSentryObserver:
+    """Default-off, fail-open, zero-mandatory-dependency Sentry observability wrapper.
+
+    Activates only when explicitly enabled (enable_sentry=True or ALPLAB_ENABLE_SENTRY=1)
+    AND a non-empty http(s) SENTRY_DSN is present in environ. Never stores or echoes
+    the DSN value, never alters scientific verification outputs, never masks scientific
+    exceptions, and degrades to a complete no-op when disabled, unconfigured, or when
+    sentry-sdk is not installed.
+    """
+
+    def __init__(
+        self,
+        *,
+        enabled: bool,
+        active: bool,
+        reason: str,
+        sdk: Optional[Any] = None,
+        crons_mod: Optional[Any] = None,
+        monitor_slug: Optional[str] = None,
+    ) -> None:
+        self.enabled = enabled
+        self.active = active
+        self.reason = reason
+        self._sdk = sdk
+        self._crons = crons_mod
+        self._monitor_slug = monitor_slug
+        self._active_scope: Optional[Any] = None
+
+    @classmethod
+    def from_runtime(
+        cls,
+        enable_sentry: bool = False,
+        environ: Optional[Dict[str, str]] = None,
+        sdk_module: Optional[Any] = None,
+        crons_module: Optional[Any] = None,
+    ) -> "OptionalSentryObserver":
+        env = os.environ if environ is None else environ
+        env_flag = (env.get("ALPLAB_ENABLE_SENTRY") or "").strip().lower() in _TRUTHY_FLAGS
+        if not (bool(enable_sentry) or env_flag):
+            return cls(enabled=False, active=False, reason="disabled_by_default")
+
+        raw_dsn = (env.get("SENTRY_DSN") or "").strip()
+        if not raw_dsn:
+            return cls(enabled=True, active=False, reason="missing_dsn")
+        if not raw_dsn.startswith(("https://", "http://")) or "@" not in raw_dsn:
+            raw_dsn = ""
+            return cls(enabled=True, active=False, reason="invalid_dsn_format")
+
+        if sdk_module is False:
+            raw_dsn = ""
+            return cls(enabled=True, active=False, reason="sentry_sdk_not_installed")
+        sdk = _default_sentry_sdk if sdk_module is None else sdk_module
+        if sdk is None:
+            raw_dsn = ""
+            return cls(enabled=True, active=False, reason="sentry_sdk_not_installed")
+
+        resolved_crons = crons_module
+        if resolved_crons is None:
+            resolved_crons = getattr(sdk, "crons", None)
+        if resolved_crons is None and sdk is _default_sentry_sdk:
+            resolved_crons = _default_sentry_crons
+
+        raw_rate = (env.get("ALPLAB_SENTRY_TRACES_SAMPLE_RATE") or "1.0").strip()
+        try:
+            parsed_rate = float(raw_rate)
+            if not math.isfinite(parsed_rate):
+                sample_rate = 1.0
+            else:
+                sample_rate = max(0.0, min(1.0, parsed_rate))
+        except ValueError:
+            sample_rate = 1.0
+        environment = (env.get("SENTRY_ENVIRONMENT") or "verification").strip() or "verification"
+        monitor_slug = (env.get("SENTRY_MONITOR_SLUG") or "").strip() or None
+
+        try:
+            sdk.init(
+                dsn=raw_dsn,
+                traces_sample_rate=sample_rate,
+                environment=environment,
+                send_default_pii=False,
+            )
+        except Exception:
+            return cls(enabled=True, active=False, reason="sdk_init_failed")
+        finally:
+            raw_dsn = ""
+
+        return cls(
+            enabled=True,
+            active=True,
+            reason="initialized",
+            sdk=sdk,
+            crons_mod=resolved_crons,
+            monitor_slug=monitor_slug,
+        )
+
+    def _safe_set_tag(self, key: str, value: str) -> None:
+        if not self.active or self._sdk is None:
+            return
+        scope_setter = getattr(self._active_scope, "set_tag", None) if self._active_scope is not None else None
+        setter = scope_setter if callable(scope_setter) else getattr(self._sdk, "set_tag", None)
+        if callable(setter):
+            try:
+                setter(key, value)
+            except Exception:
+                pass
+
+    def _capture_checkin(self, status: str, check_in_id: Optional[str] = None) -> Optional[str]:
+        if not self.active or self._sdk is None or not self._monitor_slug:
+            return check_in_id
+        crons_mod = self._crons if self._crons is not None else getattr(self._sdk, "crons", None)
+        capture_fn = getattr(crons_mod, "capture_checkin", None) if crons_mod is not None else None
+        if not callable(capture_fn):
+            return check_in_id
+        kwargs: Dict[str, Any] = {"monitor_slug": self._monitor_slug, "status": status}
+        if check_in_id is not None:
+            kwargs["check_in_id"] = check_in_id
+        try:
+            res = capture_fn(**kwargs)
+            return str(res) if res is not None else check_in_id
+        except Exception:
+            return check_in_id
+
+    @contextlib.contextmanager
+    def controller_run(self, name: str, mode: str):
+        if not self.active or self._sdk is None:
+            yield self
+            return
+
+        sdk = self._sdk
+        scope_fn = getattr(sdk, "isolation_scope", None) or getattr(sdk, "new_scope", None)
+        check_in_id = self._capture_checkin("in_progress")
+        try:
+            with _fail_open_sdk_cm(scope_fn if callable(scope_fn) else lambda: None) as scope_obj:
+                prev_scope = self._active_scope
+                self._active_scope = scope_obj
+                try:
+                    self._safe_set_tag("verification.mode", mode)
+                    self._safe_set_tag("verification.package", "STRAT-A8CB688B9C")
+                    with _fail_open_sdk_cm(lambda: _make_root_tx_cm(sdk, name)):
+                        yield self
+                    self._capture_checkin("ok", check_in_id=check_in_id)
+                finally:
+                    self._active_scope = prev_scope
+        except BaseException as exc:
+            if isinstance(exc, Exception):
+                capture_exc = getattr(sdk, "capture_exception", None)
+                if callable(capture_exc):
+                    try:
+                        capture_exc(exc)
+                    except Exception:
+                        pass
+            self._capture_checkin("error", check_in_id=check_in_id)
+            raise
+        finally:
+            flush_fn = getattr(sdk, "flush", None)
+            if callable(flush_fn):
+                try:
+                    flush_fn(timeout=2.0)
+                except Exception:
+                    pass
+
+    @contextlib.contextmanager
+    def shard_span(self, shard_name: str):
+        if not self.active or self._sdk is None:
+            yield None
+            return
+        with _fail_open_sdk_cm(lambda: _make_span_cm(self._sdk, "verification.shard", shard_name)) as span:
+            yield span
+
+    def record_summary(self, status: str, backend: str, results_sha256: Optional[str] = None) -> None:
+        if not self.active or self._sdk is None:
+            return
+        self._safe_set_tag("verification.status", status)
+        self._safe_set_tag("verification.backend", backend)
+        if results_sha256:
+            self._safe_set_tag("verification.results_sha12", results_sha256[:12])
+
+
 def dispatch_bosluk123_modal_sat(
     mode: str = "auto",
     spent_nano_usd: int = 0,
     json_path: pathlib.Path = DEFAULT_RESULTS_JSON,
+    enable_sentry: bool = False,
+    environ: Optional[Dict[str, str]] = None,
+    sentry_sdk_module: Optional[Any] = None,
+    sentry_crons_module: Optional[Any] = None,
 ) -> Dict[str, Any]:
     """Coordinate the 3 separate Modal SAT functions with 0.00 USD budget guard."""
-    preflight = check_modal_token_preflight()
-    budget = evaluate_modal_budget(num_functions=3, spent_nano_usd=spent_nano_usd)
-    if not budget.admitted:
-        return {
-            "status": "BLOCKED_BUDGET",
-            "paket_kodu": "STRAT-A8CB688B9C",
-            "preflight": preflight,
-            "budget": budget.__dict__,
-        }
+    observer = OptionalSentryObserver.from_runtime(
+        enable_sentry=enable_sentry,
+        environ=environ,
+        sdk_module=sentry_sdk_module,
+        crons_module=sentry_crons_module,
+    )
+    with observer.controller_run(name="erdos272.dispatch_bosluk123", mode=mode):
+        preflight = check_modal_token_preflight(environ=environ)
+        budget = evaluate_modal_budget(num_functions=3, spent_nano_usd=spent_nano_usd)
+        if not budget.admitted:
+            observer.record_summary(status="BLOCKED_BUDGET", backend="budget_guard")
+            return {
+                "status": "BLOCKED_BUDGET",
+                "paket_kodu": "STRAT-A8CB688B9C",
+                "preflight": preflight,
+                "budget": budget.__dict__,
+            }
 
-    if mode == "modal" and not preflight["ready"]:
+        if mode == "modal" and not preflight["ready"]:
+            observer.record_summary(status="ALP_GEREKLI", backend="blocked_missing_modal_token")
+            return {
+                "status": "ALP_GEREKLI",
+                "paket_kodu": "STRAT-A8CB688B9C",
+                "execution_backend": "blocked_missing_modal_token",
+                "modal_kullanim_usd": 0.0,
+                "modal_harcanan_nano_usd": 0,
+                "alp_bulut_cpu_arama_saniye": 0.0,
+                "preflight": preflight,
+                "budget": budget.__dict__,
+                "modal_functions": [
+                    {"name": "modal_sat_bosluk_1", "n_araligi": BOSLUK_N_RANGES["BOSLUK_1"]},
+                    {"name": "modal_sat_bosluk_2", "n_araligi": BOSLUK_N_RANGES["BOSLUK_2"]},
+                    {"name": "modal_sat_bosluk_3", "n_araligi": BOSLUK_N_RANGES["BOSLUK_3"]},
+                ],
+            }
+
+        use_modal = (
+            mode in ("auto", "modal")
+            and bool(preflight["ready"])
+            and modal is not None
+            and modal_sat_bosluk_1 is not None
+            and modal_sat_bosluk_2 is not None
+            and modal_sat_bosluk_3 is not None
+        )
+
+        if use_modal:
+            with app.run():  # type: ignore[union-attr]
+                h1 = modal_sat_bosluk_1.spawn(4, 36)  # type: ignore[union-attr]
+                h2 = modal_sat_bosluk_2.spawn(5, 20)  # type: ignore[union-attr]
+                h3 = modal_sat_bosluk_3.spawn(5, 16, 4, 14)  # type: ignore[union-attr]
+                with observer.shard_span("BOSLUK_1"):
+                    r1 = h1.get()
+                with observer.shard_span("BOSLUK_2"):
+                    r2 = h2.get()
+                with observer.shard_span("BOSLUK_3"):
+                    r3 = h3.get()
+            backend = "modal_cloud_free_tier_3_parallel_functions"
+        else:
+            with observer.shard_span("BOSLUK_1"):
+                r1 = run_sat_bosluk_1(4, 36, json_path=json_path)
+            with observer.shard_span("BOSLUK_2"):
+                r2 = run_sat_bosluk_2(5, 20, json_path=json_path)
+            with observer.shard_span("BOSLUK_3"):
+                r3 = run_sat_bosluk_3(5, 16, 4, 14, json_path=json_path)
+            backend = "disk_witness_verifier_zero_alp_bulut_search_cpu"
+
+        raw_bytes = json_path.read_bytes()
+        results_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+        observer.record_summary(status="OK", backend=backend, results_sha256=results_sha256)
         return {
-            "status": "ALP_GEREKLI",
+            "status": "OK",
             "paket_kodu": "STRAT-A8CB688B9C",
-            "execution_backend": "blocked_missing_modal_token",
+            "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
+            "hesap": "parska97",
+            "para_birimi": "USD",
+            "execution_backend": backend,
             "modal_kullanim_usd": 0.0,
-            "modal_harcanan_nano_usd": 0,
             "alp_bulut_cpu_arama_saniye": 0.0,
             "preflight": preflight,
             "budget": budget.__dict__,
-            "modal_functions": [
-                {"name": "modal_sat_bosluk_1", "n_araligi": BOSLUK_N_RANGES["BOSLUK_1"]},
-                {"name": "modal_sat_bosluk_2", "n_araligi": BOSLUK_N_RANGES["BOSLUK_2"]},
-                {"name": "modal_sat_bosluk_3", "n_araligi": BOSLUK_N_RANGES["BOSLUK_3"]},
-            ],
+            "results_json_path": str(json_path.name),
+            "results_json_bytes": len(raw_bytes),
+            "results_json_sha256": results_sha256,
+            "bosluk_sonuclari": {
+                "BOSLUK_1": {
+                    "modal_fonksiyonu": r1["modal_fonksiyonu"],
+                    "n_araligi": r1["n_araligi"],
+                    "ana_hedef_sinir": r1["ana_hedef_sinir"],
+                    "naif_alt_lemma_karsi_ornek_durum": r1["naif_alt_lemma_karsi_ornek"]["durum"],
+                },
+                "BOSLUK_2": {
+                    "modal_fonksiyonu": r2["modal_fonksiyonu"],
+                    "n_araligi": r2["n_araligi"],
+                    "ana_hedef_sinir": r2["ana_hedef_sinir"],
+                    "naif_alt_lemma_karsi_ornek_durum": r2["naif_alt_lemma_karsi_ornek"]["durum"],
+                },
+                "BOSLUK_3": {
+                    "modal_fonksiyonu": r3["modal_fonksiyonu"],
+                    "n_araligi": r3["n_araligi"],
+                    "ana_hedef_sinir": r3["ana_hedef_sinir"],
+                    "naif_alt_lemma_karsi_ornek_durum": r3["naif_alt_lemma_karsi_ornek"]["durum"],
+                },
+            },
         }
-
-    use_modal = (
-        mode in ("auto", "modal")
-        and bool(preflight["ready"])
-        and modal is not None
-        and modal_sat_bosluk_1 is not None
-        and modal_sat_bosluk_2 is not None
-        and modal_sat_bosluk_3 is not None
-    )
-
-    if use_modal:
-        with app.run():  # type: ignore[union-attr]
-            h1 = modal_sat_bosluk_1.spawn(4, 36)  # type: ignore[union-attr]
-            h2 = modal_sat_bosluk_2.spawn(5, 20)  # type: ignore[union-attr]
-            h3 = modal_sat_bosluk_3.spawn(5, 16, 4, 14)  # type: ignore[union-attr]
-            r1 = h1.get()
-            r2 = h2.get()
-            r3 = h3.get()
-        backend = "modal_cloud_free_tier_3_parallel_functions"
-    else:
-        r1 = run_sat_bosluk_1(4, 36, json_path=json_path)
-        r2 = run_sat_bosluk_2(5, 20, json_path=json_path)
-        r3 = run_sat_bosluk_3(5, 16, 4, 14, json_path=json_path)
-        backend = "disk_witness_verifier_zero_alp_bulut_search_cpu"
-
-    raw_bytes = json_path.read_bytes()
-    return {
-        "status": "OK",
-        "paket_kodu": "STRAT-A8CB688B9C",
-        "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
-        "hesap": "parska97",
-        "para_birimi": "USD",
-        "execution_backend": backend,
-        "modal_kullanim_usd": 0.0,
-        "alp_bulut_cpu_arama_saniye": 0.0,
-        "preflight": preflight,
-        "budget": budget.__dict__,
-        "results_json_path": str(json_path.name),
-        "results_json_bytes": len(raw_bytes),
-        "results_json_sha256": hashlib.sha256(raw_bytes).hexdigest(),
-        "bosluk_sonuclari": {
-            "BOSLUK_1": {
-                "modal_fonksiyonu": r1["modal_fonksiyonu"],
-                "n_araligi": r1["n_araligi"],
-                "ana_hedef_sinir": r1["ana_hedef_sinir"],
-                "naif_alt_lemma_karsi_ornek_durum": r1["naif_alt_lemma_karsi_ornek"]["durum"],
-            },
-            "BOSLUK_2": {
-                "modal_fonksiyonu": r2["modal_fonksiyonu"],
-                "n_araligi": r2["n_araligi"],
-                "ana_hedef_sinir": r2["ana_hedef_sinir"],
-                "naif_alt_lemma_karsi_ornek_durum": r2["naif_alt_lemma_karsi_ornek"]["durum"],
-            },
-            "BOSLUK_3": {
-                "modal_fonksiyonu": r3["modal_fonksiyonu"],
-                "n_araligi": r3["n_araligi"],
-                "ana_hedef_sinir": r3["ana_hedef_sinir"],
-                "naif_alt_lemma_karsi_ornek_durum": r3["naif_alt_lemma_karsi_ornek"]["durum"],
-            },
-        },
-    }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Erdos #272 BOSLUK 1/2/3 Modal Parallel SAT Runner")
     parser.add_argument("--mode", choices=["auto", "verify-disk", "modal"], default="auto")
+    parser.add_argument(
+        "--enable-sentry",
+        action="store_true",
+        help="Enable optional Sentry observability when SENTRY_DSN is set (default: disabled)",
+    )
     args = parser.parse_args()
-    rep = dispatch_bosluk123_modal_sat(mode=args.mode)
+    rep = dispatch_bosluk123_modal_sat(mode=args.mode, enable_sentry=args.enable_sentry)
     print(json.dumps(rep, indent=2, ensure_ascii=False))
 
 
