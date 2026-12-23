@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Head-to-head 100-leaf (50 delta=14 + 50 delta=13) benchmark: DRAT-only vs LRAT (time & compressed size)."""
-import gzip, hashlib, itertools, json, os, pathlib, statistics, subprocess, time
+import gzip, hashlib, itertools, json, os, pathlib, shutil, statistics, subprocess, tempfile, time
 from multiprocessing import Pool
 
 BASE = pathlib.Path(__file__).resolve().parent
-WORK = pathlib.Path('/tmp/e643_us3/bench_dvl')
-GENG = '/home/alp/.local/bin/geng'
-CADICAL = '/usr/bin/cadical'
-DRAT_TRIM = '/home/alp/.local/bin/drat-trim'
+WORK = pathlib.Path(tempfile.gettempdir()) / 'e643_bench_dvl'
+GENG = shutil.which('geng') or 'geng'
+CADICAL = shutil.which('cadical') or 'cadical'
+DRAT_TRIM = shutil.which('drat-trim') or 'drat-trim'
 SKIP = {14: {'J????B?wF}_'}, 13: {'J????A?{N\\?'}}
 
 def decode_g6(s):
