@@ -1,0 +1,749 @@
+{
+  "problem": "ERDOS-643",
+  "claim": "g_3(12) = 58 (|F| >= 59 UNSAT)",
+  "status": "BNB_COMPLETE_PARTIAL_LRAT",
+  "full_lrat_coverage": false,
+  "certificate_scope_note": "All 296,463 canonical leaves are closed UNSAT (0 SAT, 0 ABORT), with 14 leaves DRAT/LRAT-certified (including 7/10 of the hardest delta=12 Pass-4 leaves and J?ABB?WEF??) and 296,449 leaves closed by C++ MCQ-BnB only (no per-leaf LRAT yet). Not a full-leaf DRAT/LRAT certificate.",
+  "updated_utc": "2026-12-23T12:13:49Z",
+  "reduction": {
+    "base_input": "g_3(11) = 48 with unique extremal S(11) (U204, EP-20261222-d90557d546e4)",
+    "degree_sum": "sum_{v=0..11} d(v) = 3 * 59 = 177 => delta = min d(v) <= floor(177/12) = 14",
+    "hereditary_lower_bound": "|F_prime| = 59 - delta <= g_3(11) = 48 => delta >= 11",
+    "exhaustive_slices": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "exact_iff": "F admissible <=> F_prime satisfies C1 (6-sets) and C2 (5-sets w.r.t. link L_0)"
+  },
+  "lower_bound_witness": {
+    "name": "S(12) star + 3 disjoint triples",
+    "edges": 58,
+    "admissible_all_924_6sets": true,
+    "positive_control_deg11_target47": {
+      "g6": "J_??????F~_",
+      "cadical_rc": 10,
+      "sat_time_s": 0.281
+    },
+    "triples": [
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        11
+      ],
+      [
+        0,
+        2,
+        11
+      ],
+      [
+        0,
+        3,
+        11
+      ],
+      [
+        0,
+        4,
+        11
+      ],
+      [
+        0,
+        5,
+        11
+      ],
+      [
+        0,
+        6,
+        11
+      ],
+      [
+        0,
+        7,
+        11
+      ],
+      [
+        0,
+        8,
+        11
+      ],
+      [
+        0,
+        9,
+        11
+      ],
+      [
+        0,
+        10,
+        11
+      ],
+      [
+        1,
+        2,
+        11
+      ],
+      [
+        1,
+        3,
+        11
+      ],
+      [
+        1,
+        4,
+        11
+      ],
+      [
+        1,
+        5,
+        11
+      ],
+      [
+        1,
+        6,
+        11
+      ],
+      [
+        1,
+        7,
+        11
+      ],
+      [
+        1,
+        8,
+        11
+      ],
+      [
+        1,
+        9,
+        11
+      ],
+      [
+        1,
+        10,
+        11
+      ],
+      [
+        2,
+        3,
+        11
+      ],
+      [
+        2,
+        4,
+        11
+      ],
+      [
+        2,
+        5,
+        11
+      ],
+      [
+        2,
+        6,
+        11
+      ],
+      [
+        2,
+        7,
+        11
+      ],
+      [
+        2,
+        8,
+        11
+      ],
+      [
+        2,
+        9,
+        11
+      ],
+      [
+        2,
+        10,
+        11
+      ],
+      [
+        3,
+        4,
+        5
+      ],
+      [
+        3,
+        4,
+        11
+      ],
+      [
+        3,
+        5,
+        11
+      ],
+      [
+        3,
+        6,
+        11
+      ],
+      [
+        3,
+        7,
+        11
+      ],
+      [
+        3,
+        8,
+        11
+      ],
+      [
+        3,
+        9,
+        11
+      ],
+      [
+        3,
+        10,
+        11
+      ],
+      [
+        4,
+        5,
+        11
+      ],
+      [
+        4,
+        6,
+        11
+      ],
+      [
+        4,
+        7,
+        11
+      ],
+      [
+        4,
+        8,
+        11
+      ],
+      [
+        4,
+        9,
+        11
+      ],
+      [
+        4,
+        10,
+        11
+      ],
+      [
+        5,
+        6,
+        11
+      ],
+      [
+        5,
+        7,
+        11
+      ],
+      [
+        5,
+        8,
+        11
+      ],
+      [
+        5,
+        9,
+        11
+      ],
+      [
+        5,
+        10,
+        11
+      ],
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        6,
+        7,
+        11
+      ],
+      [
+        6,
+        8,
+        11
+      ],
+      [
+        6,
+        9,
+        11
+      ],
+      [
+        6,
+        10,
+        11
+      ],
+      [
+        7,
+        8,
+        11
+      ],
+      [
+        7,
+        9,
+        11
+      ],
+      [
+        7,
+        10,
+        11
+      ],
+      [
+        8,
+        9,
+        11
+      ],
+      [
+        8,
+        10,
+        11
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "slices": {
+    "delta_11": {
+      "target": 48,
+      "canonical_total": 1,
+      "closed_unsat": 1,
+      "lrat_verified": 1,
+      "bnb_only": 0,
+      "sample_cross_validated": 0,
+      "unresolved": 0,
+      "sat": 0,
+      "method": "S(11) uniqueness + CaDiCaL/drat-trim LRAT (s11_ext_ge11.lrat)"
+    },
+    "delta_12": {
+      "target": 47,
+      "canonical_total": 28259,
+      "closed_unsat": 28259,
+      "lrat_verified": 11,
+      "bnb_only": 28248,
+      "sample_cross_validated": 10,
+      "unresolved": 0,
+      "sat": 0,
+      "integrity_equation": "28259 = 27357 (Pass1 BnB cap=200k) + 838 (Pass2 BnB cap=5M) + 53 (Pass3 BnB cap=25M) + 1 (Pass4 LRAT-only J?ABB?WEF??) + 10 (Pass4 hardest 10, 7/10 LRAT-verified)",
+      "pass1_bnb_cap200k": 27357,
+      "pass2_bnb_cap5m": 838,
+      "pass3_bnb_cap25m": 53,
+      "pass4_lrat_only": 1,
+      "pass4_hardest10_total": 10,
+      "pass4_hardest10_lrat_verified": 7
+    },
+    "delta_13": {
+      "target": 46,
+      "canonical_total": 75415,
+      "closed_unsat": 75415,
+      "lrat_verified": 1,
+      "bnb_only": 75414,
+      "sample_cross_validated": 1,
+      "pass1_bnb_cap200k": 75356,
+      "pass2_bnb_unlimited": 59,
+      "unresolved": 0,
+      "sat": 0
+    },
+    "delta_14": {
+      "target": 45,
+      "canonical_total": 192788,
+      "closed_unsat": 192788,
+      "lrat_verified": 1,
+      "bnb_only": 192787,
+      "sample_cross_validated": 1,
+      "unresolved": 0,
+      "sat": 0
+    }
+  },
+  "last10_audit": [
+    {
+      "idx": 0,
+      "g6": "J?AAD@OM?[?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_00.lrat",
+      "bytes": 67947580
+    },
+    {
+      "idx": 1,
+      "g6": "J??EE?oB@w?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_01.lrat",
+      "bytes": 28545201
+    },
+    {
+      "idx": 2,
+      "g6": "J?AAD?W[?[?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_02.lrat",
+      "bytes": 81130215
+    },
+    {
+      "idx": 3,
+      "g6": "J?AAD?cU?s?",
+      "status": "BNB_ONLY_NO_LRAT",
+      "lrat_file": null,
+      "bytes": 0
+    },
+    {
+      "idx": 4,
+      "g6": "J??E@_KiAg?",
+      "status": "BNB_ONLY_NO_LRAT",
+      "lrat_file": null,
+      "bytes": 0
+    },
+    {
+      "idx": 5,
+      "g6": "J?ACJ@_EAo?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_05.lrat",
+      "bytes": 14638407
+    },
+    {
+      "idx": 6,
+      "g6": "J?AACHAM@o?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_06.lrat",
+      "bytes": 47814890
+    },
+    {
+      "idx": 7,
+      "g6": "J?AACHAMDG?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_07.lrat",
+      "bytes": 56688530
+    },
+    {
+      "idx": 8,
+      "g6": "J?AEB?oECW?",
+      "status": "LRAT_VERIFIED",
+      "lrat_file": "lrat_d12_10/d12_last10_08.lrat",
+      "bytes": 105590549
+    },
+    {
+      "idx": 9,
+      "g6": "J?AA@_obAS?",
+      "status": "BNB_ONLY_NO_LRAT",
+      "lrat_file": null,
+      "bytes": 0
+    }
+  ],
+  "excluded_corrupted_or_truncated_lrat": [
+    {
+      "file": "lrat_d12_64/d12_38.lrat.truncated_excluded",
+      "g6": "J?ACJ@_EB_?",
+      "slice": "delta_12",
+      "bytes": 10870784,
+      "finding": "Truncated mid-line at clause 124084 without empty-clause derivation; caught by independent audit and excluded from lrat_verified (still closed in Pass-3 BnB cap=25M)."
+    }
+  ],
+  "uncertified_leaves_summary": {
+    "delta_11_bnb_only": 0,
+    "delta_12_bnb_only": 28248,
+    "delta_12_last10_missing_lrat": [
+      "J?AAD?cU?s?",
+      "J??E@_KiAg?",
+      "J?AA@_obAS?"
+    ],
+    "delta_13_bnb_only": 75414,
+    "delta_14_bnb_only": 192787,
+    "reason": "Remaining BnB-only leaves were closed by C++ MCQ-BnB (solve_g3_12_v2) without emitting DRAT/LRAT proofs; per-leaf SAT+drat-trim across all 296,462 graphs requires distributed/batched cluster compute or a formally verified/proof-logging BnB checker."
+  },
+  "totals": {
+    "canonical_leaves_all": 296463,
+    "canonical_graphs_d12_14": 296462,
+    "closed_all": 296463,
+    "lrat_verified_total": 14,
+    "bnb_only_total": 296449,
+    "sample_cross_validated_total": 12,
+    "lrat_coverage_pct": 0.004722,
+    "unresolved_all": 0,
+    "sat_found": 0,
+    "lrat_files_count": 14,
+    "lrat_total_bytes": 452560124
+  },
+  "lrat_inventory": [
+    {
+      "file": "d12_hardest.lrat",
+      "slice": "delta_12",
+      "g6": "J??????oF~_",
+      "dual_bnb_cross_validated": true,
+      "bytes": 13521345,
+      "sha256": "64e89380fc2c3b97d4b5c0f1b671922747ca7cfdad1e50c0594f5f0e53172815"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_00.lrat",
+      "slice": "delta_12",
+      "g6": "J?AAD@OM?[?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 67947580,
+      "sha256": "b0baaa2f112c014a08f9924d02dda00605032718f70e5c6ad0292862d4495138"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_01.lrat",
+      "slice": "delta_12",
+      "g6": "J??EE?oB@w?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 28545201,
+      "sha256": "55eb18a69f8954d3c8d18ece6c242f059c259a0a0205e78ac7c22dad3ee70276"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_02.lrat",
+      "slice": "delta_12",
+      "g6": "J?AAD?W[?[?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 81130215,
+      "sha256": "9ff4f941da85974f22006f1b438b36a9a64de6855eee031c8ef087554aa374b4"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_05.lrat",
+      "slice": "delta_12",
+      "g6": "J?ACJ@_EAo?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 14638407,
+      "sha256": "d1ee9b7c28f551776f456e2611c849e61a1cd75dcb87f0b5072d764363b40225"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_06.lrat",
+      "slice": "delta_12",
+      "g6": "J?AACHAM@o?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 47814890,
+      "sha256": "229c0b9ee8c85be4f4cdd29663b22a26892e033ea07d3201e2cf12984f80c772"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_07.lrat",
+      "slice": "delta_12",
+      "g6": "J?AACHAMDG?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 56688530,
+      "sha256": "c1c7c46af78bd89289c7d2da4b7dda429cff4adf21f90f4ad94fd2a7c5dbefa1"
+    },
+    {
+      "file": "lrat_d12_10/d12_last10_08.lrat",
+      "slice": "delta_12",
+      "g6": "J?AEB?oECW?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 105590549,
+      "sha256": "d167f7ed3fda678c3a0e0fd6b644ff54d5cb05a8baee0f010aaec929d0bc6388"
+    },
+    {
+      "file": "lrat_d12_64/d12_18.lrat",
+      "slice": "delta_12",
+      "g6": "J?ABB?WEF??",
+      "dual_bnb_cross_validated": false,
+      "bytes": 10896526,
+      "sha256": "b26235d5fe9c0e89c8b3ee02c44aa2a47955883aaea7f4fa516bf3858075aa9d"
+    },
+    {
+      "file": "lrat_d12_64/d12_38.lrat",
+      "slice": "delta_12",
+      "g6": "J?ACJ@_EB_?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 14150510,
+      "sha256": "de6aa77aa1f214bd445ebc507129d02cf84125fd096778bc5430651375cc0dd2"
+    },
+    {
+      "file": "lrat_d12_64/d12_46.lrat",
+      "slice": "delta_12",
+      "g6": "J?ABBAOE?w?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 6716424,
+      "sha256": "98d19305351f3b9e3082544ea5bc11bf27f977b1e6843a7ac594c4e053691fc2"
+    },
+    {
+      "file": "s11_ext_ge11.lrat",
+      "slice": "delta_11",
+      "g6": "S(11)_unique",
+      "dual_bnb_cross_validated": false,
+      "bytes": 60284,
+      "sha256": "da09db0bcb5b76f2e803d193f407e5b4530f39cc970b7d40fe3af99d631ae58c"
+    },
+    {
+      "file": "xval_d13_sample.lrat",
+      "slice": "delta_13",
+      "g6": "J????A?{N\\?",
+      "dual_bnb_cross_validated": true,
+      "bytes": 4027706,
+      "sha256": "3e81476a981ea577748b1d1ac8e59dea6687bcdecd38c654f891aa6d860f94f7"
+    },
+    {
+      "file": "xval_d14_sample.lrat",
+      "slice": "delta_14",
+      "g6": "J????B?wF}_",
+      "dual_bnb_cross_validated": true,
+      "bytes": 831957,
+      "sha256": "2ab483939c06d5555f8e21e4fb0703517d19218fe7fa31f5bf48c89d64d75ee6"
+    }
+  ],
+  "production_queues": {
+    "lrat_queue_d13_d14": {},
+    "lrat_queue_d12": {}
+  },
+  "drat_vs_lrat_benchmark_100": {
+    "elapsed_s": 2507.96,
+    "results": {
+      "delta_14": {
+        "sample_n": 50,
+        "ok": 50,
+        "remaining_leaves": 192787,
+        "mean_sat_s": 26.266,
+        "mean_drat_ver_s": 19.711,
+        "mean_lrat_ver_s": 24.053,
+        "mean_cnf_gz_b": 122895,
+        "mean_drat_raw_b": 1972999,
+        "mean_drat_gz_b": 904076,
+        "mean_lrat_raw_b": 5035356,
+        "mean_lrat_gz_b": 1378932,
+        "size_ratio_lrat_gz_over_drat_gz": 1.53,
+        "proj_drat_gz_plus_cnf_gz_gb": 197.99,
+        "proj_drat_gz_only_gb": 174.29,
+        "proj_lrat_gz_only_gb": 265.84,
+        "proj_drat_cpu_hours": 2462.2,
+        "proj_lrat_cpu_hours": 2694.71,
+        "proj_drat_wall_hours_8w": 307.77
+      },
+      "delta_13": {
+        "sample_n": 50,
+        "ok": 50,
+        "remaining_leaves": 75414,
+        "mean_sat_s": 58.977,
+        "mean_drat_ver_s": 36.234,
+        "mean_lrat_ver_s": 36.408,
+        "mean_cnf_gz_b": 123779,
+        "mean_drat_raw_b": 2361790,
+        "mean_drat_gz_b": 1059065,
+        "mean_lrat_raw_b": 6280017,
+        "mean_lrat_gz_b": 1716767,
+        "size_ratio_lrat_gz_over_drat_gz": 1.62,
+        "proj_drat_gz_plus_cnf_gz_gb": 89.2,
+        "proj_drat_gz_only_gb": 79.87,
+        "proj_lrat_gz_only_gb": 129.47,
+        "proj_drat_cpu_hours": 1994.51,
+        "proj_lrat_cpu_hours": 1998.15,
+        "proj_drat_wall_hours_8w": 249.31
+      }
+    }
+  },
+  "gdd_f2_track": {
+    "problem": "5-GDD(2^15) / A(30,8,5)=42 via 2-(15,5,4) BIBD F2-lifting",
+    "updated_utc": "2026-12-23T11:40:00Z",
+    "status": "OPEN_EXPANDED_Z14_AND_Z7_EXHAUSTIVELY_CLOSED",
+    "symmetry_correction": "True symmetry is 15 independent group flips (210 - 15 = 195 free bits), not 42 block flips; constraint is exact 4-distinct-pairs {(0,0),(0,1),(1,0),(1,1)} per pair {u,v}.",
+    "algebraic_pruning_rules": {
+      "A_5_4": "Block multiplicity <= 2",
+      "A_4_3": "No 3 blocks may share a common 4-subset (|B_i cap B_j cap B_k| <= 3); verified exhaustively over C(16,3)",
+      "signed_incidence": "z^T z = 14 I_15, z^T M = 0; 8 feasible block row-sum profiles (n1,n3,n5)"
+    },
+    "positive_controls": [
+      {
+        "instance": "3-GDD(2^3)",
+        "cadical_rc": 10,
+        "time_s": 0.0021,
+        "verified": true
+      },
+      {
+        "instance": "3-GDD(2^4)",
+        "cadical_rc": 10,
+        "time_s": 0.0015,
+        "verified": true
+      }
+    ],
+    "legacy_397_audit": {
+      "Z_15": {
+        "count": 0,
+        "scope": "exhaustive_arithmetic_impossible",
+        "lrat": "N/A"
+      },
+      "Z_14_plus_inf_ClassA": {
+        "count": 82,
+        "scope": "exhaustive",
+        "lrat": 82
+      },
+      "Z_14_plus_inf_ClassB": {
+        "count": 3,
+        "scope": "exhaustive",
+        "lrat": 3,
+        "lrat_total_bytes_AB": 4738021
+      },
+      "Z_7_legacy": {
+        "count": 250,
+        "scope": "sampling_script_missing",
+        "lrat": 0
+      },
+      "Z_5_legacy": {
+        "count": 36,
+        "scope": "sampling_script_missing",
+        "lrat": 0
+      },
+      "Z_3_legacy": {
+        "count": 9,
+        "scope": "sampling_script_missing",
+        "lrat": 0
+      },
+      "asymmetric_legacy": {
+        "count": 17,
+        "scope": "sampling_script_missing",
+        "lrat": 0
+      }
+    },
+    "new_coupled_search_turn4": {
+      "Z_7_plus_Z_7_plus_inf_P1": {
+        "scope": "exhaustive",
+        "nodes": 1122855,
+        "early_checks": 1106145,
+        "early_pruned": 1106145,
+        "prune_pct": 100.0,
+        "bibds_found": 0,
+        "sat": 0,
+        "unsat": 0,
+        "time_s": 207.87
+      },
+      "Z_7_plus_Z_7_plus_inf_P2": {
+        "scope": "exhaustive",
+        "nodes": 1346806,
+        "early_checks": 1214755,
+        "early_pruned": 1185701,
+        "prune_pct": 97.608,
+        "a43_pruned": 98,
+        "bibds_found": 9055,
+        "sat": 0,
+        "unsat": 9055,
+        "cadical_xval_200_unsat": 200,
+        "time_s": 361.36
+      },
+      "Z_5_3xZ5_9profiles": {
+        "scope": "sampling_200_per_profile",
+        "bibds_found": 1800,
+        "sat": 0,
+        "unsat": 1800,
+        "time_s": 28.9
+      },
+      "Z_3_5xZ3": {
+        "scope": "sampling",
+        "bibds_found": 50,
+        "sat": 0,
+        "unsat": 50,
+        "time_s": 9.5
+      },
+      "new_total_bibds": 10905,
+      "new_sat": 0,
+      "new_unsat": 10905
+    }
+  }
+}
