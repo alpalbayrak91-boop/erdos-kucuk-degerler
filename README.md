@@ -1,12 +1,12 @@
 # Erdős Small Values (AlpLab)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24457110.svg)](https://doi.org/10.5281/zenodo.24457110)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24729216.svg)](https://doi.org/10.5281/zenodo.24729216)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Live Verification Node](https://img.shields.io/badge/Live_Verification_Node-erdos--small--values.enzonic.dev-0284c7)](https://erdos-small-values.enzonic.dev) [![Powered by Enzonic](https://img.shields.io/badge/Powered_by-Enzonic-2563eb)](https://enzonic.com/r/3MZ4LSPP)
+[![Certificate Index](https://img.shields.io/badge/Certificate_Index-erdos--small--values.enzonic.dev-0284c7)](https://erdos-small-values.enzonic.dev)
 
 Open-source repository of exact small values, explicit combinatorial witnesses, independent solver scripts (Python, C, OR-Tools CP-SAT, Z3), and Lean 4 kernel-checked finite verifications for open and classical problems from [erdosproblems.com](https://www.erdosproblems.com), aligned with the formal statements in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures).
 
-**Live Open Verification Node:** [https://erdos-small-values.enzonic.dev](https://erdos-small-values.enzonic.dev) — *Powered by [Enzonic](https://enzonic.com/r/3MZ4LSPP) Community Grant (4 vCPU, 8 GiB RAM, Europe).*
+**Public Certificate & Verification Index (Static Mirror):** [https://erdos-small-values.enzonic.dev](https://erdos-small-values.enzonic.dev) — *Hosted via [Enzonic](https://enzonic.com) Community Grant.*
 
 ### Quick reproduction
 
@@ -38,11 +38,11 @@ lean --trust=0 -DwarningAsError=true formal/AlpLabEuclidXorIff.lean
 lean --trust=0 formal/Erdos151EvenCycleA032766Audit.lean
 ```
 
-### Verified external outputs (checked 22 December 2026)
+### Verified external outputs (checked 23 December 2026)
 
-- **Zenodo archive:** [doi:10.5281/zenodo.24457110](https://doi.org/10.5281/zenodo.24457110) (this repository) and [AlpLab Zenodo community](https://zenodo.org/communities/alp-albayrak) (22 DOI-backed records: 20 preprints and 2 software/data archives, including Erdős #272 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738) and [doi:10.5281/zenodo.24894954](https://doi.org/10.5281/zenodo.24894954)).
-- **Upstream pull requests:** **12 merged** and **10 open** PRs in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop), plus **2 merged** PRs in [teorth/erdosproblems](https://github.com/teorth/erdosproblems/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop) ([PR #560](https://github.com/teorth/erdosproblems/pull/560), [PR #629](https://github.com/teorth/erdosproblems/pull/629)).
-- **OEIS entries:** four approved sequences contributed from this work ([A400028](https://oeis.org/A400028), [A400041](https://oeis.org/A400041), [A402994](https://oeis.org/A402994), [A403585](https://oeis.org/A403585)) and two approved extensions `a(13) = 82`, `a(15) = 109` in [A401861](https://oeis.org/A401861). ([A400042](https://oeis.org/A400042) remains marked `unreviewed` on OEIS and is not counted as approved.)
+- **Zenodo archive:** [doi:10.5281/zenodo.24729216](https://doi.org/10.5281/zenodo.24729216) (`v1.1.0`; concept DOI resolving to latest version: [10.5281/zenodo.24457109](https://doi.org/10.5281/zenodo.24457109), initial `v1.0.0`: [10.5281/zenodo.24457110](https://doi.org/10.5281/zenodo.24457110)) and [AlpLab Zenodo community](https://zenodo.org/communities/alp-albayrak) (23 DOI-backed records: 20 preprints and 3 software/data archives, including Erdős #272 [doi:10.5281/zenodo.24780738](https://doi.org/10.5281/zenodo.24780738), [doi:10.5281/zenodo.24894954](https://doi.org/10.5281/zenodo.24894954), and endpoint dichotomy v5 [doi:10.5281/zenodo.25345599](https://doi.org/10.5281/zenodo.25345599), as well as Mod-4 cycle-free graphs v3.2 [doi:10.5281/zenodo.25422221](https://doi.org/10.5281/zenodo.25422221)).
+- **Upstream pull requests:** **12 merged** and **10 open** PRs in [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop), plus **2 merged** PRs authored by Alp Albayrak in [teorth/erdosproblems](https://github.com/teorth/erdosproblems/pulls?q=is%3Apr+author%3Aalpalbayrak91-boop) ([PR #560](https://github.com/teorth/erdosproblems/pull/560), [PR #629](https://github.com/teorth/erdosproblems/pull/629)); independently, third-party [PR #727](https://github.com/teorth/erdosproblems/pull/727) (submitted by `@Deldor14`) linked sequence [A402994](https://oeis.org/A402994) to Erdős #585 crediting the values computed in [issue #563](https://github.com/teorth/erdosproblems/issues/563).
+- **OEIS entries:** five approved authored sequences ([A400028](https://oeis.org/A400028), [A400041](https://oeis.org/A400041), [A402994](https://oeis.org/A402994), [A403585](https://oeis.org/A403585), [A403586](https://oeis.org/A403586)) and two published extensions `a(13) = 82` (4 Dec 2026) and `a(15) = 109` (6 Dec 2026) in [A401861](https://oeis.org/A401861) (sequence initiated by Seiichi Manyama; `a(14) = 95` computed independently by Joshua Bie). ([A400042](https://oeis.org/A400042) remains marked `unreviewed` on OEIS and is not counted as approved.)
 
 ### Scope, limitations, and AI disclosure
 
