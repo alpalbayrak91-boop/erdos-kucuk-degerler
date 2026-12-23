@@ -1,0 +1,33 @@
+{
+  "problem": "5-GDD(2^15) / A(30,8,5)=42 via 2-(15,5,4) BIBD F2-lifting",
+  "updated_utc": "2026-12-23T11:40:00Z",
+  "status": "OPEN_EXPANDED_Z14_AND_Z7_EXHAUSTIVELY_CLOSED",
+  "symmetry_correction": "True symmetry is 15 independent group flips (210 - 15 = 195 free bits), not 42 block flips; constraint is exact 4-distinct-pairs {(0,0),(0,1),(1,0),(1,1)} per pair {u,v}.",
+  "algebraic_pruning_rules": {
+    "A_5_4": "Block multiplicity <= 2",
+    "A_4_3": "No 3 blocks may share a common 4-subset (|B_i cap B_j cap B_k| <= 3); verified exhaustively over C(16,3)",
+    "signed_incidence": "z^T z = 14 I_15, z^T M = 0; 8 feasible block row-sum profiles (n1,n3,n5)"
+  },
+  "positive_controls": [
+    {"instance": "3-GDD(2^3)", "cadical_rc": 10, "time_s": 0.0021, "verified": true},
+    {"instance": "3-GDD(2^4)", "cadical_rc": 10, "time_s": 0.0015, "verified": true}
+  ],
+  "legacy_397_audit": {
+    "Z_15": {"count": 0, "scope": "exhaustive_arithmetic_impossible", "lrat": "N/A"},
+    "Z_14_plus_inf_ClassA": {"count": 82, "scope": "exhaustive", "lrat": 82},
+    "Z_14_plus_inf_ClassB": {"count": 3, "scope": "exhaustive", "lrat": 3, "lrat_total_bytes_AB": 4738021},
+    "Z_7_legacy": {"count": 250, "scope": "sampling_script_missing", "lrat": 0},
+    "Z_5_legacy": {"count": 36, "scope": "sampling_script_missing", "lrat": 0},
+    "Z_3_legacy": {"count": 9, "scope": "sampling_script_missing", "lrat": 0},
+    "asymmetric_legacy": {"count": 17, "scope": "sampling_script_missing", "lrat": 0}
+  },
+  "new_coupled_search_turn4": {
+    "Z_7_plus_Z_7_plus_inf_P1": {"scope": "exhaustive", "nodes": 1122855, "early_checks": 1106145, "early_pruned": 1106145, "prune_pct": 100.0, "bibds_found": 0, "sat": 0, "unsat": 0, "time_s": 207.87},
+    "Z_7_plus_Z_7_plus_inf_P2": {"scope": "exhaustive", "nodes": 1346806, "early_checks": 1214755, "early_pruned": 1185701, "prune_pct": 97.608, "a43_pruned": 98, "bibds_found": 9055, "sat": 0, "unsat": 9055, "cadical_xval_200_unsat": 200, "time_s": 361.36},
+    "Z_5_3xZ5_9profiles": {"scope": "sampling_200_per_profile", "bibds_found": 1800, "sat": 0, "unsat": 1800, "time_s": 28.9},
+    "Z_3_5xZ3": {"scope": "sampling", "bibds_found": 50, "sat": 0, "unsat": 50, "time_s": 9.5},
+    "new_total_bibds": 10905,
+    "new_sat": 0,
+    "new_unsat": 10905
+  }
+}
