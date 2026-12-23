@@ -353,6 +353,92 @@ def modal_lean436_verify(payload: Dict[str, Any]) -> Dict[str, Any]:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
+
+def audit_s3_cover_and_cnf_invariance(a: int = 7, n: int = 97) -> Dict[str, Any]:
+    """Deterministic local audit of:
+      (1) Exact 81/81 disjoint S_3 orbit partition of {0,1,2}^4 by S3_CANONICAL_4PREFIX_CUBES,
+      (2) Exact S_3 color-permutation invariance of the unrestricted (symmetry_break=False) DIMACS CNF,
+      (3) Consistency of CNF var/clause counts (+4 unit clauses) against recorded cube LRAT audits.
+    """
+    import itertools
+
+    perms = list(itertools.permutations((0, 1, 2)))
+    orbit_map: Dict[str, Dict[str, Any]] = {}
+    per_cube_orbits: List[Dict[str, Any]] = []
+    disjoint = True
+    overlap_examples: List[List[int]] = []
+
+    for cid, pref in enumerate(S3_CANONICAL_4PREFIX_CUBES):
+        orbit_members = sorted({tuple(perm[c] for c in pref) for perm in perms})
+        per_cube_orbits.append({
+            "cube_id": cid,
+            "prefix4": list(pref),
+            "orbit_size": len(orbit_members),
+        })
+        for member in orbit_members:
+            key = "".join(str(x) for x in member)
+            if key in orbit_map:
+                disjoint = False
+                overlap_examples.append(list(member))
+            else:
+                # Record the first permutation mapping canonical pref -> member
+                witness_perm = next(list(perm) for perm in perms if tuple(perm[c] for c in pref) == member)
+                orbit_map[key] = {"cube_id": cid, "perm": witness_perm}
+
+    all_81 = {
+        "".join(str(x) for x in tup)
+        for tup in itertools.product((0, 1, 2), repeat=4)
+    }
+    missing = sorted(all_81 - set(orbit_map.keys()))
+    extra = sorted(set(orbit_map.keys()) - all_81)
+    orbit_sum = sum(x["orbit_size"] for x in per_cube_orbits)
+
+    # Verify exact S_3 invariance of unrestricted DIMACS CNF
+    nv, cls = _build_dimacs(a, n, 3, symmetry_break=False)
+    canon_base = sorted(tuple(sorted(c)) for c in cls)
+    base_sha = hashlib.sha256(json.dumps(canon_base).encode("utf-8")).hexdigest()
+
+    def _perm_lit(lit: int, perm: Sequence[int]) -> int:
+        sign = 1 if lit > 0 else -1
+        v = abs(lit) - 1
+        elem, col = divmod(v, 3)
+        return sign * (elem * 3 + perm[col] + 1)
+
+    invariance_checks = []
+    all_invariant = True
+    for perm in perms:
+        permuted = sorted(tuple(sorted(_perm_lit(l, perm) for l in c)) for c in cls)
+        ok = (permuted == canon_base)
+        if not ok:
+            all_invariant = False
+        invariance_checks.append({"perm": list(perm), "cnf_identical": ok})
+
+    orbit_map_sha = hashlib.sha256(
+        json.dumps(orbit_map, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+
+    return {
+        "a": a,
+        "n": n,
+        "num_cubes": len(S3_CANONICAL_4PREFIX_CUBES),
+        "total_4prefixes": len(all_81),
+        "covered_4prefixes": len(orbit_map),
+        "orbit_size_sum": orbit_sum,
+        "disjoint_orbits": disjoint,
+        "overlap_count": len(overlap_examples),
+        "missing_prefixes": missing,
+        "extra_prefixes": extra,
+        "per_cube_orbits": per_cube_orbits,
+        "orbit_map_sha256": orbit_map_sha,
+        "unrestricted_cnf_vars": nv,
+        "unrestricted_cnf_clauses": len(cls),
+        "cube_cnf_clauses_with_4units": len(cls) + 4,
+        "unrestricted_cnf_sha256": base_sha,
+        "s3_cnf_invariant_all_6_perms": all_invariant,
+        "s3_invariance_checks": invariance_checks,
+    }
+
+
 def _live_modal_month_usd() -> float:
     p = subprocess.run(
         ["/home/alp/.venvs/modal/bin/modal", "billing", "report", "--start", "2026-12-01", "--json"],
@@ -470,3 +556,24 @@ def main(
     state["last_billing_usd"] = {"before_usd": before_usd, "after_usd": after_usd}
     state_path.write_text(json.dumps(state, indent=2), encoding="utf-8")
     print(json.dumps({"event": "billing_after", "month_usd": after_usd, "state_file": str(state_path)}))
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser(description="Local zero-cost S3 4-prefix cover & CNF invariance audit")
+    ap.add_argument("--a", type=int, default=7)
+    ap.add_argument("--n", type=int, default=97)
+    ap.add_argument("--state-file", default="/home/alp/workspace/agent-hub/projects/erdos-kucuk-degerler/results/w3_a7_cert_state.json")
+    args = ap.parse_args()
+    audit = audit_s3_cover_and_cnf_invariance(args.a, args.n)
+    sp = pathlib.Path(args.state_file)
+    st = json.loads(sp.read_text(encoding="utf-8")) if sp.is_file() else {}
+    # Cross-check against recorded cube LRAT counts if present
+    cubes = st.get("cubes_by_n", {}).get(str(args.n), {})
+    if cubes:
+        cube_vars_match = all(cubes[str(i)].get("lrat_audit", {}).get("cnf_vars") == audit["unrestricted_cnf_vars"] for i in range(14) if str(i) in cubes)
+        cube_cls_match = all(cubes[str(i)].get("lrat_audit", {}).get("cnf_clauses") == audit["cube_cnf_clauses_with_4units"] for i in range(14) if str(i) in cubes)
+        audit["matches_all_14_cube_lrat_dims"] = bool(len(cubes) == 14 and cube_vars_match and cube_cls_match)
+    st["s3_4prefix_cover_audit"] = audit
+    sp.write_text(json.dumps(st, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in audit.items() if k != "per_cube_orbits"}, indent=2))

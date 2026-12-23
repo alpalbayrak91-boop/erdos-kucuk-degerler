@@ -807,5 +807,216 @@
   "last_billing_usd": {
     "before_usd": 24.976393,
     "after_usd": 24.976393
+  },
+  "s3_4prefix_cover_audit": {
+    "a": 7,
+    "n": 97,
+    "num_cubes": 14,
+    "total_4prefixes": 81,
+    "covered_4prefixes": 81,
+    "orbit_size_sum": 81,
+    "disjoint_orbits": true,
+    "overlap_count": 0,
+    "missing_prefixes": [],
+    "extra_prefixes": [],
+    "per_cube_orbits": [
+      {
+        "cube_id": 0,
+        "prefix4": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "orbit_size": 3
+      },
+      {
+        "cube_id": 1,
+        "prefix4": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 2,
+        "prefix4": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 3,
+        "prefix4": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 4,
+        "prefix4": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 5,
+        "prefix4": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 6,
+        "prefix4": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 7,
+        "prefix4": [
+          0,
+          1,
+          0,
+          2
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 8,
+        "prefix4": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 9,
+        "prefix4": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 10,
+        "prefix4": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 11,
+        "prefix4": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 12,
+        "prefix4": [
+          0,
+          1,
+          2,
+          1
+        ],
+        "orbit_size": 6
+      },
+      {
+        "cube_id": 13,
+        "prefix4": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "orbit_size": 6
+      }
+    ],
+    "orbit_map_sha256": "9a04e6831eb8bdb218d25e5947160b63f974e0f36873bfc2510f534085c8a3a9",
+    "unrestricted_cnf_vars": 291,
+    "unrestricted_cnf_clauses": 3628,
+    "cube_cnf_clauses_with_4units": 3632,
+    "unrestricted_cnf_sha256": "bc4362270a4333fb95210cc24313c76c09c7422dadacf244a6f5b8197944b966",
+    "s3_cnf_invariant_all_6_perms": true,
+    "s3_invariance_checks": [
+      {
+        "perm": [
+          0,
+          1,
+          2
+        ],
+        "cnf_identical": true
+      },
+      {
+        "perm": [
+          0,
+          2,
+          1
+        ],
+        "cnf_identical": true
+      },
+      {
+        "perm": [
+          1,
+          0,
+          2
+        ],
+        "cnf_identical": true
+      },
+      {
+        "perm": [
+          1,
+          2,
+          0
+        ],
+        "cnf_identical": true
+      },
+      {
+        "perm": [
+          2,
+          0,
+          1
+        ],
+        "cnf_identical": true
+      },
+      {
+        "perm": [
+          2,
+          1,
+          0
+        ],
+        "cnf_identical": true
+      }
+    ],
+    "matches_all_14_cube_lrat_dims": true
   }
 }
