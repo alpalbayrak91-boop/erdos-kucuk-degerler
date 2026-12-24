@@ -692,7 +692,7 @@ def build_verification_harness_module(
         hb_header
         + submitted_module_text.rstrip()
         + "\n\n-- === WP3 SEALED VERIFIER POST-CHECK (NON-EDITABLE) ===\n"
-        + f"theorem __wp3_sig_check_{thm} :\n    {expected_ty} :=\n  @{thm}\n\n"
+        + f"theorem __wp1_sig_check_{thm} :\n    {expected_ty} :=\n  @{thm}\n\n"
         + f"{sanity_code.strip()}\n\n"
         + f"#print axioms {thm}\n"
     )
@@ -1747,7 +1747,7 @@ def evaluate_single_run(
         except ValueError:
             hdr_sha_ok = False
 
-        sig_check_name = f"__wp3_sig_check_{lemma_entry['target_theorem_name']}"
+        sig_check_name = f"__wp1_sig_check_{lemma_entry['target_theorem_name']}"
         stdout_text = str(effective_receipt.get("stdout", "")) + "\n" + str(effective_receipt.get("stderr", ""))
         kernel_sig_failed = sig_check_name in stdout_text and "error:" in stdout_text
 
@@ -1781,7 +1781,7 @@ def evaluate_single_run(
             last_excerpt = last_diag.strip() if isinstance(last_diag, str) else ""
             if not last_excerpt or not combined_out.strip():
                 audit_errors.append(f"{rid}: derlenmeyen kosuda derleyici hata izi eksiksiz saklanmalidir")
-            if "__wp3_sanity_" in combined_out:
+            if "__wp1_sanity_" in combined_out:
                 outcome = "SANITY_WITNESS_FAILURE"
             elif any(marker.lower() in combined_out.lower() for marker in TERMINATION_OR_INVARIANT_MARKERS):
                 outcome = "INVARIANT_OR_TERMINATION_DEAD_END"

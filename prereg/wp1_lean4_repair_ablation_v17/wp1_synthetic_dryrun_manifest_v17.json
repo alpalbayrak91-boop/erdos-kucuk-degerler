@@ -138,7 +138,7 @@
         "Nat.le_trans"
       ],
       "initial_context_sha256": "8c6d240b460383bf57952417d771048c699f81a4922a8753b7ca9b5f9da8e36a",
-      "sanity_witness_code": "theorem __wp3_sanity_erdos719_monotone_saving : c3Kn 6 3 ≤ 20 := by\n  exact erdos719_monotone_saving (comb3 6) 3 20 (by decide)",
+      "sanity_witness_code": "theorem __wp1_sanity_erdos719_monotone_saving : c3Kn 6 3 ≤ 20 := by\n  exact erdos719_monotone_saving (comb3 6) 3 20 (by decide)",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -170,7 +170,7 @@
         "dpForest_leaves"
       ],
       "initial_context_sha256": "6a3255f66e98636595a21f7ef2c2c480d7c1e8798b6f392b45d9859a18463f46",
-      "sanity_witness_code": "theorem __wp3_sanity_doubleStar_closed_form :\n    (dpNode (doubleStar 1 1)).1 = 11 := by\n  simpa using doubleStar_closed_form 0 0",
+      "sanity_witness_code": "theorem __wp1_sanity_doubleStar_closed_form :\n    (dpNode (doubleStar 1 1)).1 = 11 := by\n  simpa using doubleStar_closed_form 0 0",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -229,7 +229,7 @@
         "Nat.mul_le_mul"
       ],
       "initial_context_sha256": "248c710b147cb133de22da9cb1c612741e732b4924f84d35ae47681c6063fa70",
-      "sanity_witness_code": "theorem __wp3_sanity_fc_oeis245211_semiprime_eq21 :\n    (1 + 2 * 3 + 2 * 7 = 3 * 7 ↔ 3 * 7 = 21) :=\n  fc_oeis245211_semiprime_eq21\n    ⟨by decide, fun d hd1 hd2 => by rcases (by omega : d = 2) with rfl; decide⟩\n    ⟨by decide, fun d hd1 hd2 => by\n      rcases (by omega : d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6) with rfl | rfl | rfl | rfl | rfl <;> decide⟩\n    (by decide)",
+      "sanity_witness_code": "theorem __wp1_sanity_fc_oeis245211_semiprime_eq21 :\n    (1 + 2 * 3 + 2 * 7 = 3 * 7 ↔ 3 * 7 = 21) :=\n  fc_oeis245211_semiprime_eq21\n    ⟨by decide, fun d hd1 hd2 => by rcases (by omega : d = 2) with rfl; decide⟩\n    ⟨by decide, fun d hd1 hd2 => by\n      rcases (by omega : d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6) with rfl | rfl | rfl | rfl | rfl <;> decide⟩\n    (by decide)",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -258,7 +258,7 @@
         "Nat.sub_eq_zero_of_le"
       ],
       "initial_context_sha256": "4fa6349f202878073ca318ef38d96f0cd8b1d4e4c1c556ad8ad5e43a7c0c99e8",
-      "sanity_witness_code": "theorem __wp3_sanity_fc_erdos619_diam3_step_budget :\n    2 + (if 10 - 3 = 0 then 0 else (10 - 3) - 1) ≤ 10 - 1 :=\n  fc_erdos619_diam3_step_budget 10 2 3 (by decide) (by decide) (by decide)",
+      "sanity_witness_code": "theorem __wp1_sanity_fc_erdos619_diam3_step_budget :\n    2 + (if 10 - 3 = 0 then 0 else (10 - 3) - 1) ≤ 10 - 1 :=\n  fc_erdos619_diam3_step_budget 10 2 3 (by decide) (by decide) (by decide)",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -344,7 +344,7 @@
       "broken_error_excerpt": "error: Type mismatch",
       "repaired_exit_code": 0,
       "verified_axioms": [],
-      "repaired_harness_sha256": "c3f54c23c2a2b6b2d158d75e8e638f94488bdac0855f6c032f247c4015c0fb5f"
+      "repaired_harness_sha256": "c43df57642ea33f0d5fc6e0aed6169e58be386a968ddf021212269511e4782a1"
     },
     {
       "lemma_id": "L02_tree_doublestar_closed_form",
@@ -356,7 +356,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "repaired_harness_sha256": "651301406d83e1df1f8ac194f680ad9dea3a62adc5ebe68d20f2457b5f95e2f3"
+      "repaired_harness_sha256": "397e605a0f02d7adaeee246d2d10b06c28ef790d6dc422d42fd15150fe53f61e"
     },
     {
       "lemma_id": "L05_sidon_five_diffs_parity_wall",
@@ -380,7 +380,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "repaired_harness_sha256": "1a05840285fd3d289f4b9602c820f28db5327cd21df9c1614bca2ef537a4aef3"
+      "repaired_harness_sha256": "a941f101845d26b31707c8f5632c144e9d539926530424d05f2570da08ad0978"
     },
     {
       "lemma_id": "L07_fc_erdos619_diam3_step_budget",
@@ -392,7 +392,7 @@
         "Classical.choice",
         "Quot.sound"
       ],
-      "repaired_harness_sha256": "479655c18e6e8756438eac14b410f05447d07a30b8c61afc4e315bc5ff6138ca"
+      "repaired_harness_sha256": "997388d51dff68de1ab8dc7b5fef10adef98d827f89a5a5f806c16e6c83e5c31"
     },
     {
       "lemma_id": "L08_fc_erdos642_chord_deficit_step",
@@ -419,5 +419,5 @@
       "repaired_harness_sha256": "73f58f094d1471a51af6234029b6a34aa0bb0cd8e7ff4edfced1dd9fd73c1d58"
     }
   ],
-  "corpus_manifest_sha256": "0f94d28767b76ccfc9f6a1487dff143d7ea3f569c19b4be15df72e92183f2bac"
+  "corpus_manifest_sha256": "cf9405b34cd1370d6519bcc282028daf98b66223618b3c54bdcdb5f1a771a15e"
 }
