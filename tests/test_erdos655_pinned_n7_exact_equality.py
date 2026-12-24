@@ -35,11 +35,11 @@ class TestErdos655PinnedN7ExactEquality(unittest.TestCase):
         self.assertEqual(res["lower_bound_reverification"]["remaining_valid_N4_cap_A2_M3"], 0)
         self.assertEqual(
             res["lower_bound_reverification"]["lower_bound_receipt_sha256"],
-            "3486fbadf0e58aa7a38fb305ab8b37469bc652f820c855c3e67d434350cc34e2",
+            "61737034116b6058ae13c0e4d7e238909db71308f336eba670d60d6ed91e5e14",
         )
         self.assertEqual(
             res["receipt_sha256"],
-            "402c624d145826dbf55942ca7268f0dd7910803745babe02c0a6cdd6e5311a3a",
+            "cde41f125fee132f8ffc1a6e606324ebab5b13957bff8bf2d4ab4c2456a785c0",
         )
 
     def test_lean_file_hygiene(self) -> None:

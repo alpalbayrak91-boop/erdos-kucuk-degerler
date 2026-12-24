@@ -10,7 +10,7 @@ proofs were not changed. The author keeps every original file under the digest i
   with a DOI were not touched and still carry the "before" values.
 - Reason for every row: internal contact details removed.
 
-## Changed files (568)
+## Changed files (569)
 
 | File | SHA-256 before | SHA-256 after |
 | --- | --- | --- |
@@ -36,18 +36,18 @@ proofs were not changed. The author keeps every original file under the digest i
 | `audits/neon_erdos673_s3_a227993_referee_20261206.md` | `25c3b4263d44bf3c803b2f46a68c5d10325a1e63dc8ab5dd176b8c88fffa3f15` | `111bc08cea2bf02f773bc16e0c25c07e0b46a457f1b1417d5bcff80c2e29e548` |
 | `betikler/s1_s2_bagimsiz_kesin_sayim.py` | `edbacaab4ca3b4433fe8fdb91b87b6749ffcb8c20ef11f3ac7232e6cd86121d3` | `abb861b5ea0792469b72d8f9f7a0af3b87e7ebe198663009af499dca5782bb7d` |
 | `bootstrap_burning/cubic_odd_parity_defect_report_20261212.md` | `97afcf75dedc2cbc38e5b3182be19e1cadc43f3309cb10c8aafff6082b871efe` | `f081fc1908f08faae8881f0e3895fea6eeabaaec43cbb41049e1b9f9c543715f` |
-| `colab-tanik-20261218-v37-agent-a.json` | `8df0a07dce7f552b44f9a73bb900db6941127a7ebf2702dd841f483911cb9db4` | `6006453496763c2bd812d266b166b79e015e4b15a4c5fe80c4b30e5a5c09b9ea` |
 | `colab-tanik-20261218-v37-agent-a.json.sha256` | `8e810b3db187ea49ef1cf631cbcf659a5abf26e170d331672b62537dd00d20e4` | `577694b046904171ce7a1c829bf3513a53dc5a8fdbe44f42681011e116f3dbfd` |
-| `colab-tanik-20261219-v44-agent-a.json` | `914d9a8b2fc17a133c019608f79738e3524adbf32011f6bbadb89113150c8df5` | `b0b4ac7f214171bc1db8afe023bcaf85bb19d34dd611ce31d4224e73e0935ce7` |
+| `colab-tanik-20261218-v37-agent-a.json` | `8df0a07dce7f552b44f9a73bb900db6941127a7ebf2702dd841f483911cb9db4` | `6006453496763c2bd812d266b166b79e015e4b15a4c5fe80c4b30e5a5c09b9ea` |
 | `colab-tanik-20261219-v44-agent-a.json.sha256` | `3b4961bc0e35c3e0177af94cafa3f1bf4f434c632ea84ec3efca59002ead95fb` | `4fe7e6f42399c01dc995e6527b17bb8a87c096013041857e5104246c13cdb2cb` |
-| `colab-tanik-20261219-v44-agent-c.json` | `b79286c6de7fae34ab5460380b7cfb1a8c06a705f2518fb066d235b52e201023` | `119cc3bc5baab2a5998d963a8d70ff852bc281b2ab56edc95aefc5386be3d92a` |
+| `colab-tanik-20261219-v44-agent-a.json` | `914d9a8b2fc17a133c019608f79738e3524adbf32011f6bbadb89113150c8df5` | `b0b4ac7f214171bc1db8afe023bcaf85bb19d34dd611ce31d4224e73e0935ce7` |
 | `colab-tanik-20261219-v44-agent-c.json.sha256` | `3e9a9f52df26445eb5266f302bc9d72f455f07c50f0fa154a772b019ebab88e1` | `f3e9acca4c12480fab3d2e1d54f836fccd9341c2a2b5b8cf9ef96c20049d4d19` |
-| `colab-tanik-20261220-v45-agent-a.json` | `15abf2c833dd4890941ba0dde266b79c80ebabef0ec3641fdf4455c34d56c091` | `297afeee897a24742442447b0187f4533c5d8a787d808de9e6785068928af26d` |
+| `colab-tanik-20261219-v44-agent-c.json` | `b79286c6de7fae34ab5460380b7cfb1a8c06a705f2518fb066d235b52e201023` | `119cc3bc5baab2a5998d963a8d70ff852bc281b2ab56edc95aefc5386be3d92a` |
 | `colab-tanik-20261220-v45-agent-a.json.sha256` | `86fb86df57e70a1275054a75c7adacf01d6e46e0fb33b0a7102108d305266cb0` | `d47cd5d50ae3b54425f77bc7f89fd051276512ce5efb660df229ab76a4fd0d11` |
-| `colab-tanik-20261220-v46-agent-a.json` | `7d0656be8069d034037beaaa5337634cdeac6827ecfc25d8e721d1eef3732cd2` | `59547f7be57102d31f41307ce6991fd20e0bbb0093678e5a416637870e2bf959` |
+| `colab-tanik-20261220-v45-agent-a.json` | `15abf2c833dd4890941ba0dde266b79c80ebabef0ec3641fdf4455c34d56c091` | `297afeee897a24742442447b0187f4533c5d8a787d808de9e6785068928af26d` |
 | `colab-tanik-20261220-v46-agent-a.json.sha256` | `a45d3b52600eee5f347b14e4f5c458e10af38aee29662504139449c7b066440e` | `41060dd03420e1f64746aee6e53d9cf86e5d619181749a37966919f6132d3237` |
-| `colab-tanik-20261221-v47-agent-a.json` | `f586b38643d27d5cfc6eeebf7462d7f531d679099a18b381be2a0addaffd969d` | `1c9b175b621ea0456b49eb1250cce351c1fb6b072f60ac0dfa11939be9663b0f` |
+| `colab-tanik-20261220-v46-agent-a.json` | `7d0656be8069d034037beaaa5337634cdeac6827ecfc25d8e721d1eef3732cd2` | `59547f7be57102d31f41307ce6991fd20e0bbb0093678e5a416637870e2bf959` |
 | `colab-tanik-20261221-v47-agent-a.json.sha256` | `c28d4a94318ab01cd2dbc8ac5df029193c73ede991033033bedb0092cff341ba` | `bf1f7c75b7931982fd723a95ac36d9d7a5e5af0778002881c35a8d6c7a1dd148` |
+| `colab-tanik-20261221-v47-agent-a.json` | `f586b38643d27d5cfc6eeebf7462d7f531d679099a18b381be2a0addaffd969d` | `1c9b175b621ea0456b49eb1250cce351c1fb6b072f60ac0dfa11939be9663b0f` |
 | `dalga/e136/Erdos136_P28_1_Bijection_And_S11_20261216.lean` | `9a00a43ac0d91d026bd04d810e14743a049f88d398053cfcef1eb0ca0576afdb` | `986eeb43e6cfb03246ba39d9e818323f08413a89e58727d650380729a37fcce6` |
 | `dalga/e136/dogrula_s11_p14_p15_p28_1_20261216.py` | `1a82d319c38124ea1872f335a55ff79a5f7d92a0de9bf99cc41bad7f8747b716` | `3fb4329fe7e49c93cc34a521c16f3d9864da05ceb3a65e9cd4a10c63060496c9` |
 | `dalga/e136/e136_p28_conservation_agent_a_20261216.lean` | `ebc046872e7e81abb75e68f924449690826cef44ff48031da564241fd308c279` | `unchanged (renamed only)` |
@@ -91,46 +91,46 @@ proofs were not changed. The author keeps every original file under the digest i
 | `data/verified_witnesses/strat_055999213f_v14_z2sym363_and_multiorbit_ramsey_cert.json` | `f261b1ce0ea2fc9fb158b2cf09642684ceae4ff0fb5e7a18fb739a4c19cf0531` | `9f48297edd3b8245ec7fd2ae62aa10cb82bb1dc9f30c853114cbeb2fc2a90d56` |
 | `data/verified_witnesses/strat_17f1ea1d9f_verified_witnesses.json` | `d38702bbb860efb180cfd4584c01102e4d2180d15f8f3589b57f9ae6767cfe2b` | `4306e65ff90fbfa78c7f3f62b12677f9cad63cd7ea8c166fc73fd98ccc8ae252` |
 | `data/verified_witnesses/strat_2386188c2d_modal_e714_e272_lean_ce_witnesses.json` | `71b6e81aaef5d2009215a2fa9f1b28427168c2729e024f0080ccd74e4cbda624` | `d0bd2a7f68fdb47888650d48d95c6fdd56ebc3102c5a3a32ea9ccabe75cdb014` |
-| `data/verified_witnesses/strat_2386188c2d_witnesses.json` | `ace16bbfff8ba88413e05d723c2f25989b0391e29d09366319e14cd8f0b888dd` | `4b6022f362f1c9a0139d809eb888099d8082dd8f88ccdcfbd4eb7777497d8238` |
 | `data/verified_witnesses/strat_2386188c2d_witnesses.json.sha256` | `79295d1073d81f08e4f6b935a0883821a2fa146d8f8d09786b4496b81246528c` | `223b74f99396423e7bc19731fda48d3de645f97ac7d8e75133df64481aa5131f` |
+| `data/verified_witnesses/strat_2386188c2d_witnesses.json` | `ace16bbfff8ba88413e05d723c2f25989b0391e29d09366319e14cd8f0b888dd` | `4b6022f362f1c9a0139d809eb888099d8082dd8f88ccdcfbd4eb7777497d8238` |
 | `data/verified_witnesses/strat_2d9f9a31e7_ramsey_r3_10_n40_search_results.json` | `49b135b604a49f04bc8ed7f4e5cfefe4c233f93fa092c7ad4e1ab448f87a6ba1` | `063919d4df6c3bc6c7a98c6328ee4b32572707fd3719388e4eb940ab4794ab66` |
 | `data/verified_witnesses/strat_2d9f9a31e7_shannon_c7_5_cpsat_results.json` | `718e22fbcb6376ddf0aba1e2ea700ea74ec5d4329c46c5c0890b5b78ce708709` | `abe47754d1be607acbd31db0b273a2ec773ff15848e32c8364e3f9f5325ffe5d` |
-| `data/verified_witnesses/strat_33b266eb86_ramsey_r3_10_v44_agent_c_colab_live.json` | `aa1cc53d30924611ee2e9343a37818480e49e0780fdb5e6c95e72ab8652da52b` | `a10c71c59529b380b251c9645bfa765b3811090f929819338ddf025083d0828d` |
 | `data/verified_witnesses/strat_33b266eb86_ramsey_r3_10_v44_agent_c_colab_live.json.sha256` | `363738d35fdb58a85fef4ef6a440bdac74560982a024e13c67a2f9744b549243` | `3bd26bdb749741e94c661b66976f5c1eaa7ce95afc7935720ce5ad9516644709` |
-| `data/verified_witnesses/strat_33b266eb86_shannon_c7_5_v44_agent_c_colab_live.json` | `12cf194a27d0ad72d2f2958a1c76b3ed1e7e39b5588e70f618caaa6ba0cf89c8` | `e5e3b9664bfe7f0c969b445eebc055aa47ea0f9e110a762e17c9689c212d0f5e` |
+| `data/verified_witnesses/strat_33b266eb86_ramsey_r3_10_v44_agent_c_colab_live.json` | `aa1cc53d30924611ee2e9343a37818480e49e0780fdb5e6c95e72ab8652da52b` | `a10c71c59529b380b251c9645bfa765b3811090f929819338ddf025083d0828d` |
 | `data/verified_witnesses/strat_33b266eb86_shannon_c7_5_v44_agent_c_colab_live.json.sha256` | `744ed9cd18296c982becc720e6db67263db4f6eeb1924074079ca37ee337deef` | `6f92890d591637bd2f79ed099cb9eb86063b75132ece49d1dac1599993abc641` |
-| `data/verified_witnesses/strat_357d6c218c_ramsey_r3_10_v47_agent_a_colab_live.json` | `996e4513bb10c00090ab9f83e64038558d01a8bdf6e722d1a85098ef3fd1215e` | `1ac6039fac0078225e3a8f84fd830246e4bc71a10ea6b5a8b75346f89ea9106c` |
+| `data/verified_witnesses/strat_33b266eb86_shannon_c7_5_v44_agent_c_colab_live.json` | `12cf194a27d0ad72d2f2958a1c76b3ed1e7e39b5588e70f618caaa6ba0cf89c8` | `e5e3b9664bfe7f0c969b445eebc055aa47ea0f9e110a762e17c9689c212d0f5e` |
 | `data/verified_witnesses/strat_357d6c218c_ramsey_r3_10_v47_agent_a_colab_live.json.sha256` | `414ec609972a079b9e071969270ae0bad6039dfddb08cdfa8b8edb03b52e3ffe` | `06f1d43b144dd8f596d3d7634e1be48f85d134aa0e6845d254f2e70b8fabce01` |
-| `data/verified_witnesses/strat_357d6c218c_shannon_c7_5_v47_agent_a_colab_live.json` | `a2b7bd9cfb9b313e47366a8854baa4ceb5d204029c72eba71cac599e9dc42cbe` | `1be7acbd4871986ec02aecad18dcca034e6d984a16d0cbcd771a956fc5d86b60` |
+| `data/verified_witnesses/strat_357d6c218c_ramsey_r3_10_v47_agent_a_colab_live.json` | `996e4513bb10c00090ab9f83e64038558d01a8bdf6e722d1a85098ef3fd1215e` | `1ac6039fac0078225e3a8f84fd830246e4bc71a10ea6b5a8b75346f89ea9106c` |
 | `data/verified_witnesses/strat_357d6c218c_shannon_c7_5_v47_agent_a_colab_live.json.sha256` | `0e65bd3ba8c2105ffe385c0c9a2c738ff8306ae63087901ac9461985f7eb27c9` | `746e7a9d9c936134c90bdb21ed6c2891b90be371a6b987eedc345984ba7a5a5e` |
+| `data/verified_witnesses/strat_357d6c218c_shannon_c7_5_v47_agent_a_colab_live.json` | `a2b7bd9cfb9b313e47366a8854baa4ceb5d204029c72eba71cac599e9dc42cbe` | `1be7acbd4871986ec02aecad18dcca034e6d984a16d0cbcd771a956fc5d86b60` |
 | `data/verified_witnesses/strat_362b657e4d_v12_non_ps_mod_codes_and_d10x2_cert.json` | `746500e7d30f4aa309bf457b07306bf2d85d6b8aea8b726c280a85a05381a1bd` | `136fff4bf4d42a1fa9405aa6a01addbae21ed85d30a5dd9c7ed52d46335f436c` |
 | `data/verified_witnesses/strat_3eca3601cf_verified_witnesses.json` | `6802c00630710b4654db1cb044302883114fdf390ce7f1d72fc6f3b69f9ce961` | `f3242feb1aeb90ab61b709403a0af6c32ba1bec1a081ad23849801a407fbdc9f` |
 | `data/verified_witnesses/strat_579767b764_v10_verified_witnesses_and_bicirculant_cert.json` | `9517683b1493ba72b465417342ac09f8ca1128a9c3620a903e83cdfed906d49e` | `c4ef7eec585b26bcf29001ea40fcb7f6a39187f472fa88dc23371f12a6041f32` |
-| `data/verified_witnesses/strat_5ff621be75_modal_shannon_ramsey_v7.json` | `f9b1dc939c4dfdf9fc62733c158c759d9af4b1c20690b573cf19ea485ddac123` | `a4d71e60a5b02e3ab78757db5a7c48f13ceb814bfdc6b31cfe26dee5842a3d96` |
 | `data/verified_witnesses/strat_5ff621be75_modal_shannon_ramsey_v7.json.sha256` | `b8b3b53f378c97d305d6840b880ddfc7582bc88de582e2910d0e62d3757a641c` | `fe0bea1cad84cd076161ca93c5d48fe64f34b128f49123cc11272181ae738ef9` |
-| `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v10.json` | `82d580ea7094924948cb1c30acc627f1a541b67d86d36c24b646365d87ef1b9d` | `095d5725d38e593127d3ff3ea40d5430d600bc9d4cbc2a24cbede5ca9be42876` |
+| `data/verified_witnesses/strat_5ff621be75_modal_shannon_ramsey_v7.json` | `f9b1dc939c4dfdf9fc62733c158c759d9af4b1c20690b573cf19ea485ddac123` | `a4d71e60a5b02e3ab78757db5a7c48f13ceb814bfdc6b31cfe26dee5842a3d96` |
 | `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v10.json.sha256` | `2227a4fa1db0fb32d84d03a10018e43505681d93f14ae1df824bc98e74ebda11` | `6dbde6a8d2ae0a3bc10de22ae056bb13bbbdad43df7bc97fa10ce7f7733b6d38` |
-| `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v9.json` | `e478a78f2c53825e9c8d73b03b257b2fecb3702985fc1742ea5e39edac035bfb` | `809cebda19e694d1415db644e21ae45ee17509728b4ec3cf7095a74a0605a3f0` |
+| `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v10.json` | `82d580ea7094924948cb1c30acc627f1a541b67d86d36c24b646365d87ef1b9d` | `095d5725d38e593127d3ff3ea40d5430d600bc9d4cbc2a24cbede5ca9be42876` |
 | `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v9.json.sha256` | `35e202bb9b1911608c8414f86c89f1ed34603ab437965dc56c035903239eb371` | `6cab3c03033dbdc158457a409b28c37e2e69488755abd7461cdbdf5d3fb8945c` |
-| `data/verified_witnesses/strat_6eec6badf9_ramsey_r3_10_v37_agent_a_colab_live.json` | `a78e3e9ba16cacb137d9887309df4d918eddb7605350fc0bf19b696e188078fb` | `a4653594b9ac551b2249efb9446840b030d11bf472695309883b102646e4ac85` |
+| `data/verified_witnesses/strat_6eec6badf9_agent_a_modal_shannon_ramsey_v9.json` | `e478a78f2c53825e9c8d73b03b257b2fecb3702985fc1742ea5e39edac035bfb` | `809cebda19e694d1415db644e21ae45ee17509728b4ec3cf7095a74a0605a3f0` |
 | `data/verified_witnesses/strat_6eec6badf9_ramsey_r3_10_v37_agent_a_colab_live.json.sha256` | `e0e1c7cdd8de98bfcd3afcc161862019a7bc64cd9879f0131572af5bd0cd51a5` | `95d555927c740f2b833945b0589da3dfe7940fa0271bda666b85d983ffd4583c` |
-| `data/verified_witnesses/strat_6eec6badf9_shannon_c7_5_v37_agent_a_colab_live.json` | `377b6a0333209a9381e776d1975a7b8c2f0dc0189678cc027bdca089f614e4e4` | `bc5ada21fb76b28d9ed28da955ff8628f63d633e518f3bd226b3dd14d4ea9062` |
+| `data/verified_witnesses/strat_6eec6badf9_ramsey_r3_10_v37_agent_a_colab_live.json` | `a78e3e9ba16cacb137d9887309df4d918eddb7605350fc0bf19b696e188078fb` | `a4653594b9ac551b2249efb9446840b030d11bf472695309883b102646e4ac85` |
 | `data/verified_witnesses/strat_6eec6badf9_shannon_c7_5_v37_agent_a_colab_live.json.sha256` | `826066891073a9e5eaea0c89e9040af6b578deb3a1b4219b17cccdbe4514498b` | `a95de2c35cc0426563ad64bb6baa1538497e28e55385a4daa3992cac9cac1298` |
+| `data/verified_witnesses/strat_6eec6badf9_shannon_c7_5_v37_agent_a_colab_live.json` | `377b6a0333209a9381e776d1975a7b8c2f0dc0189678cc027bdca089f614e4e4` | `bc5ada21fb76b28d9ed28da955ff8628f63d633e518f3bd226b3dd14d4ea9062` |
 | `data/verified_witnesses/strat_710c784d6e_shannon_ramsey_v9_witnesses.json` | `ffecd2c1e9ebc0ab127366e33af9b338cfc9cf695026ad89ccd812687e4c9e44` | `014f7245c2589c50fa276b6e54dfa1160387349e849be13b056f61890c47997f` |
 | `data/verified_witnesses/strat_710c784d6e_verification_log.json` | `db77b5d54e36d8a933f3f7683e3a46f1bb64a96faf75543deaa6dcffa9abf307` | `88cec25e48cb8e82e63b3b74985605f076cf5e73cd6194b8740631829b36a65d` |
 | `data/verified_witnesses/strat_849f905c97_v15_nonps365_and_ramsey_z5_cert.json` | `6b83a334befdaa57b777b842e4073f0187fca0f9cefba8b0201df18538208d45` | `bbbfd9674004791f52925dd8554c5528a4121909915571cfd43df0c878242e5e` |
-| `data/verified_witnesses/strat_977085326b_ramsey_r3_10_v46_agent_a_colab_live.json` | `9db740fca928933c17558a3b3b947761999434d293de7af736fe8d53dd28c30f` | `98312bbd647479e3db3819bf1ec09669f34e1fda480460254aa179400f817af3` |
 | `data/verified_witnesses/strat_977085326b_ramsey_r3_10_v46_agent_a_colab_live.json.sha256` | `d8db30debea011b2112444ca584e61374220d6fc31ba30d7bea79cb0a43a1232` | `da6a30c6a76b46d82eda63b4b85cdf1dfea0076981b55f2c9335e686dc5f71db` |
-| `data/verified_witnesses/strat_977085326b_shannon_c7_5_v46_agent_a_colab_live.json` | `204a6930aaea6f52bdf054ddcd0d9b8257f7c4e89a586e951be3b59d385304fe` | `e90c3652bb38d4684d2f71f1046065360a15100902662a9defd8707ebc684938` |
+| `data/verified_witnesses/strat_977085326b_ramsey_r3_10_v46_agent_a_colab_live.json` | `9db740fca928933c17558a3b3b947761999434d293de7af736fe8d53dd28c30f` | `98312bbd647479e3db3819bf1ec09669f34e1fda480460254aa179400f817af3` |
 | `data/verified_witnesses/strat_977085326b_shannon_c7_5_v46_agent_a_colab_live.json.sha256` | `1c8f263e42548aa3cd663a15ab6ef78eeae5079a3a70cc602783dfa447069d9a` | `967a1722d2d3748e3b5275b9048cbe8482206dd27aeb6c9391b7dda697cc70eb` |
+| `data/verified_witnesses/strat_977085326b_shannon_c7_5_v46_agent_a_colab_live.json` | `204a6930aaea6f52bdf054ddcd0d9b8257f7c4e89a586e951be3b59d385304fe` | `e90c3652bb38d4684d2f71f1046065360a15100902662a9defd8707ebc684938` |
 | `data/verified_witnesses/strat_97d56d3b84_v11_plateau_closure_and_bicirculant_deg7_cert.json` | `4822fe4f43e44c4d4a289df6cde9494298598882f2a6aa54173a8b346ac63c6f` | `03a429933d5a4622df8f194cbed924a69fc4b624d630a9798e3ab986a539e9a1` |
-| `data/verified_witnesses/strat_b6161e2c3a_ramsey_r3_10_v45_agent_a_colab_live.json` | `f1f0d48f0e558275c6cdbd431a75c75fa68308c6aa31cd0ad998569938a6c611` | `ed3208e87a3d84adf413a0c2078436031c3b5a22c68e098dcfe677eaf74b9672` |
 | `data/verified_witnesses/strat_b6161e2c3a_ramsey_r3_10_v45_agent_a_colab_live.json.sha256` | `7446ad08dcd5834a21ca36953add3070616b35425ef5599730f6d9a66818808b` | `0a173dc00fbe63282a204f3c1929bd721db1ad573278fefae2401dd1e7496026` |
-| `data/verified_witnesses/strat_b6161e2c3a_shannon_c7_5_v45_agent_a_colab_live.json` | `18b778f3aa5af94e2eb16c4ec1966f740e22bfe788330f079258401b512e299f` | `16ccb5d7428c4a5eb84abc74701e6d8c121c9ee5a78d462c43c265da42c44115` |
+| `data/verified_witnesses/strat_b6161e2c3a_ramsey_r3_10_v45_agent_a_colab_live.json` | `f1f0d48f0e558275c6cdbd431a75c75fa68308c6aa31cd0ad998569938a6c611` | `ed3208e87a3d84adf413a0c2078436031c3b5a22c68e098dcfe677eaf74b9672` |
 | `data/verified_witnesses/strat_b6161e2c3a_shannon_c7_5_v45_agent_a_colab_live.json.sha256` | `64bb990265da5f80092a27263a1bf9558feec1fb489c4c8e77f60ee5c7377251` | `58498f3e3086eeb2698c3ef233f31fb8cc85374aa78cc25acba71d8b5935b83c` |
+| `data/verified_witnesses/strat_b6161e2c3a_shannon_c7_5_v45_agent_a_colab_live.json` | `18b778f3aa5af94e2eb16c4ec1966f740e22bfe788330f079258401b512e299f` | `16ccb5d7428c4a5eb84abc74701e6d8c121c9ee5a78d462c43c265da42c44115` |
 | `data/verified_witnesses/strat_b6fc650390_v16_colab_live_bundle.json` | `3569bed2950854b1fc418ff41ad0af0ba4450eb7ebef4f84980dfcead0820ce6` | `414def702b16df4a25c247f407125988463388a4ae6cc3f822b6a1aa447202ff` |
-| `data/verified_witnesses/strat_f7ff9775a8_shannon_r6_ramsey_n40_witnesses.json` | `fddb985e873778423d3b93fdaaf99c00569734908bb3a6c4a238128154d44a42` | `5f04c23a870139a1e6d657a5c82d3a2c10753993d1c9a737976f55e7a6d604c6` |
 | `data/verified_witnesses/strat_f7ff9775a8_shannon_r6_ramsey_n40_witnesses.json.sha256` | `34eadffeb237d031fe56aaff380535dc2487028fe3c402ada53dc725a9d5f436` | `0bd008087351e95442c7c8a4d880ee5b75f7b79991f9d1f520b6a77940a5aab0` |
+| `data/verified_witnesses/strat_f7ff9775a8_shannon_r6_ramsey_n40_witnesses.json` | `fddb985e873778423d3b93fdaaf99c00569734908bb3a6c4a238128154d44a42` | `5f04c23a870139a1e6d657a5c82d3a2c10753993d1c9a737976f55e7a6d604c6` |
 | `data/wang3x3_classes_240_241_399_cpsat_cross_audit.json` | `b98d2a645ad04f015afadf4b5e3f9931bfc7ca0009bd21d696f46d2a6e02befb` | `18978fbd05e2e7ce387b7d851539cfc9225ab35219d1da9428c2c4f182729512` |
 | `denetim/hakem_5_3_n9_n14_certs_agent_a_20261212.json` | `2ffb7ed8c3ac34cbe8f1b189ab3edbd759bd52479d77313d084d9a157aa7ed42` | `84958130801e68f0c53d902557790c7042bc61e57db23a6301d3df9e34467716` |
 | `denetim/hakem_5_3_n9_n14_farkas_agent_a_20261212.py` | `bb291e01a3ecd573de8ede72ce06b52da6f1465cb5ac25cb05a64f9257ca0635` | `bbb3766185aecad16c2bd739c60a3251f481c2d1dc071101895d1373d1ddaec8` |
@@ -325,29 +325,29 @@ proofs were not changed. The author keeps every original file under the digest i
 | `modal-paralel-dogrulayici/outputs/smoke_STRAT-2386188C2D.json` | `d9ad285f11b19b0a0efa4003016fb08c76a45999778ff41e37061c6ce6b9ce1e` | `cf7e6079da235bd9c2eb42820c245b609fcad75f692160337f67ec0dc9e5cbae` |
 | `notebooks/colab_erdos770_q1mod8_sieve_STRAT-BD5047C3C9.ipynb` | `cdb784f9d6fefad04e0b6423a433f6c40659da7f596dc7caa72df05da279acf3` | `9721fc90bbe552cdef53cd22b353306ba009670038fc480e2ae90aa3071a6c30` |
 | `notebooks/colab_erdos_1073_parametric_witness_scan.ipynb` | `cbf057ebd74ed7322a5efa1eeac36287d62446d479c87854daef78b6f94bdb4f` | `2fd217ab7d888a75f8b9ceb37ac815e7cd2a3bda1d4e4bcbaf6ac78a51a7505a` |
-| `notebooks/colab_parallel_shannon_c7_5_ramsey_r3_10_v47_agent_a_strat_357d6c218c.ipynb` | `e0f05bf2f5b5a85a823a1bb38e1076ca80f3243a02f1ae5c878ea8baf7fad6fd` | `5cb070507e303158c9ce50f5f0a309a730e52754c4fce1cae9c022ed6365036e` |
 | `notebooks/colab_parallel_shannon_c7_5_ramsey_r3_10_v47_agent_a_strat_357d6c218c.ipynb.sha256` | `0dbf0d97cd118bff733dec85bc4a0a02dd209f36333baaefcafe315d5653d265` | `526b47efbfa388cfe9916fde662590c644d3335435456059a8f323f532dc2c4a` |
-| `notebooks/colab_ramsey_r3_10_v44_agent_a_strat_0d913d7ddf.ipynb` | `1b0ead0108cafe3486c25127e366e711458b4400af1b5d4221975743d6c73410` | `c95255e3dfbff714b7f502299dafb211f8db7cfa5ec7c7ac2543a9c151bd0039` |
+| `notebooks/colab_parallel_shannon_c7_5_ramsey_r3_10_v47_agent_a_strat_357d6c218c.ipynb` | `e0f05bf2f5b5a85a823a1bb38e1076ca80f3243a02f1ae5c878ea8baf7fad6fd` | `5cb070507e303158c9ce50f5f0a309a730e52754c4fce1cae9c022ed6365036e` |
 | `notebooks/colab_ramsey_r3_10_v44_agent_a_strat_0d913d7ddf.ipynb.sha256` | `5c253047c67a86bbec09f377ed72d4abc9b4a68d010a3f1bf22b42cd6986f792` | `e6231bc2e7f434ae1d7d9e2408708e1408eb1f8d97d11e3f2238df8dc2398708` |
-| `notebooks/colab_ramsey_r3_10_v44_agent_c_strat_33b266eb86.ipynb` | `e3218c21bc181810613698c675ce56f8216bb4b673ffcb13975dad765df12f95` | `7845f411e61d38f1ce006b0082496408f03190e201b7e7e0db7a5440205913c7` |
+| `notebooks/colab_ramsey_r3_10_v44_agent_a_strat_0d913d7ddf.ipynb` | `1b0ead0108cafe3486c25127e366e711458b4400af1b5d4221975743d6c73410` | `c95255e3dfbff714b7f502299dafb211f8db7cfa5ec7c7ac2543a9c151bd0039` |
 | `notebooks/colab_ramsey_r3_10_v44_agent_c_strat_33b266eb86.ipynb.sha256` | `857710a4efbab33ab291d9067c3408a25e28848ba332fa886d59dc664f13cc87` | `8ef5138ec64948ca1f727a5b498729b750d3c5a64b7ce377a8d46f674e300b9f` |
-| `notebooks/colab_ramsey_r3_10_v45_agent_a_strat_b6161e2c3a.ipynb` | `4212f0b94688f043d990ebca2a1e777c651cf104ab6cec0abef6d49060778413` | `285920d1a885c8e4e400dbb6aeff4bfe3df4bc0a8440c0fa6cdd727fbd27827d` |
+| `notebooks/colab_ramsey_r3_10_v44_agent_c_strat_33b266eb86.ipynb` | `e3218c21bc181810613698c675ce56f8216bb4b673ffcb13975dad765df12f95` | `7845f411e61d38f1ce006b0082496408f03190e201b7e7e0db7a5440205913c7` |
 | `notebooks/colab_ramsey_r3_10_v45_agent_a_strat_b6161e2c3a.ipynb.sha256` | `41bfbef7cb56d886dd3e95de5f3bdfc6a6fe0a4d5c105e34368615b80c8afd7f` | `0ffa2af8d3421216395b3c9a0bedaee86f8b0d56b01d1670651ea7ce25036d0b` |
-| `notebooks/colab_ramsey_r3_10_v46_agent_a_strat_977085326b.ipynb` | `465243517fc1ab8062df771aa99c73f54c06bcace11a6d58d6e6a9da039bef95` | `52d50d819bbc448c902f3a07d37a460bb6069456eef1ed523647f4a0ed0ec59e` |
+| `notebooks/colab_ramsey_r3_10_v45_agent_a_strat_b6161e2c3a.ipynb` | `4212f0b94688f043d990ebca2a1e777c651cf104ab6cec0abef6d49060778413` | `285920d1a885c8e4e400dbb6aeff4bfe3df4bc0a8440c0fa6cdd727fbd27827d` |
 | `notebooks/colab_ramsey_r3_10_v46_agent_a_strat_977085326b.ipynb.sha256` | `4ed3f3ff5de40021e810275e5fc3840acb8a344675f8a2437814a8f3f7e2f4c3` | `3f6a99ba4843d4b06e4d7149a5b7338c96e082c624a82241c86ef3ad8b7e12b6` |
+| `notebooks/colab_ramsey_r3_10_v46_agent_a_strat_977085326b.ipynb` | `465243517fc1ab8062df771aa99c73f54c06bcace11a6d58d6e6a9da039bef95` | `52d50d819bbc448c902f3a07d37a460bb6069456eef1ed523647f4a0ed0ec59e` |
 | `notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_40_v5.ipynb` | `6170b7c682c3169722e57a6e87482e703ef1824b04ae9ce1dcd25661fd7456d6` | `a08936360a28af08090bf36373712598b79a264849d83101d71d4281d6e0baf4` |
 | `notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_v10.ipynb` | `e057ba5489ddf2e0fbe863f9d36391b92e04c8f583a9c3fcc1af99cc92abd4ca` | `2e33715baf6cd66baa9f01256f1d964d4a1f35251906ff51e006c7f53c514407` |
 | `notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_v15.ipynb` | `ad2f6135ad4873fa39f6dd990e86ba00c3cbbb3114b58fd63c46f619d92c95f4` | `e50e7311205053b1a0f9b69ba2b3cbf85d9138ad8d06ec5f4fa353383704af9a` |
 | `notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_v16.ipynb` | `0c54be216a34431ec48c1364a8e969bf854be2d929ffe73319c9c87146440649` | `67f69f6facacccf7c273f081a36abaf434d1faeac88a10dcbf311b58bb93615f` |
 | `notebooks/colab_shannon_c7_5_368_and_ramsey_r3_10_v24_strat_826d061142.ipynb` | `d71710c4063688411e0e30b0185c96a487932b5ef97ec2c5d5fb145e340b8f1e` | `0d0f071480dc266d63fd40295320d68536c17e4e1e65e6df46faac70710febda` |
-| `notebooks/colab_shannon_c7_5_v44_agent_a_strat_0d913d7ddf.ipynb` | `e5f381cf2a2dd97e718bf272760e6b42c8959d4740e0f32fb4ee0ed3aedef24e` | `fb887c1237faddbfd285641c9df2c8787e81c508c109c9d2ab51ec88a10bbebb` |
 | `notebooks/colab_shannon_c7_5_v44_agent_a_strat_0d913d7ddf.ipynb.sha256` | `993374fbddbcf5ce62291d1951794c4c87da1369b1436a24ad4e6daf71502148` | `99432335b8a69de29a480d6dfd0c474d3a4b2fd8cebab79c11eebf5c4422c0d3` |
-| `notebooks/colab_shannon_c7_5_v44_agent_c_strat_33b266eb86.ipynb` | `11bacab28d974daf4c1807cd2bc277a528f90db709f8e4f31f6293ef8a80e00b` | `c65a373dec850b26fb535df5e3f867702f8a7066aad1191cfacf1d13785cf6e1` |
+| `notebooks/colab_shannon_c7_5_v44_agent_a_strat_0d913d7ddf.ipynb` | `e5f381cf2a2dd97e718bf272760e6b42c8959d4740e0f32fb4ee0ed3aedef24e` | `fb887c1237faddbfd285641c9df2c8787e81c508c109c9d2ab51ec88a10bbebb` |
 | `notebooks/colab_shannon_c7_5_v44_agent_c_strat_33b266eb86.ipynb.sha256` | `8a6e6c833b97e4847b8d8717929a523bbb282684259052bf3a1e3e42e2b879ae` | `451ee1084e927a98d15f749d4c566bfe8e6da1ebc4e68593ecf96bac4bca53a0` |
-| `notebooks/colab_shannon_c7_5_v45_agent_a_strat_b6161e2c3a.ipynb` | `7d13f003960cc71e980c052582010ee19710058bd01588890a247da18c472058` | `68648c2552b03195a726f2ca11d6d6fa789b118494cbf92c97aae0c5de4f55cd` |
+| `notebooks/colab_shannon_c7_5_v44_agent_c_strat_33b266eb86.ipynb` | `11bacab28d974daf4c1807cd2bc277a528f90db709f8e4f31f6293ef8a80e00b` | `c65a373dec850b26fb535df5e3f867702f8a7066aad1191cfacf1d13785cf6e1` |
 | `notebooks/colab_shannon_c7_5_v45_agent_a_strat_b6161e2c3a.ipynb.sha256` | `4c7f27f4324ce84754166299a29ed5f58efb815b1611875d03b951c6a4948040` | `6c613eeff43ff01639e8a10e91e1d94177bbe0ca589a43c08d97b689b9e0fbb2` |
-| `notebooks/colab_shannon_c7_5_v46_agent_a_strat_977085326b.ipynb` | `f8fddd1cbe70eaf1aa8d9fe3fd432c7aac0d58d5bcb78e103d7eb245b45f54f1` | `250a888ae412e6c886c5ff86c8201e0c7c57989b3f68a37a765746f3505e5268` |
+| `notebooks/colab_shannon_c7_5_v45_agent_a_strat_b6161e2c3a.ipynb` | `7d13f003960cc71e980c052582010ee19710058bd01588890a247da18c472058` | `68648c2552b03195a726f2ca11d6d6fa789b118494cbf92c97aae0c5de4f55cd` |
 | `notebooks/colab_shannon_c7_5_v46_agent_a_strat_977085326b.ipynb.sha256` | `910b19990870088a509bf355ceda806caf158d731b1956ac57cb46b1dec79af9` | `cff702fcbc3901e17b42d9b899b73a71be8667ea1a4431ae45efb552a56bb886` |
+| `notebooks/colab_shannon_c7_5_v46_agent_a_strat_977085326b.ipynb` | `f8fddd1cbe70eaf1aa8d9fe3fd432c7aac0d58d5bcb78e103d7eb245b45f54f1` | `250a888ae412e6c886c5ff86c8201e0c7c57989b3f68a37a765746f3505e5268` |
 | `notebooks/colab_zarankiewicz_k33_cpsat_tabu_lns_v1.ipynb` | `d5e7705295d78d1a02f5b77ac82a37fa784efa7b97807f5e27a409db71400889` | `31ec938bc13f1e4dce540b0767bf5fd1bdef54f0d1f03c4e078c57f999dcfc15` |
 | `notebooks/colab_zarankiewicz_k33_cpsat_tabu_lns_v2.ipynb` | `3744d70874fcb88551af5f314311434dbd1428af66794209676c2fb108fd0181` | `3d330b87379909215a03ecd102f229d6b617325116acbb0032f99c5a87b92e2c` |
 | `oeis_hakem/CirculantS5B2RefN11To50AgentA.lean` | `0e2f8fc87b96e59ad300a424ba6eee8a12157503d9a6801f96438c25a6393cdd` | `c01282535c4d864bb78b1c903cd9a29d7b0b5a50de2bce9c3f7d39b79aa4c012` |
@@ -392,7 +392,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `reports/strat_eb38622969_shannon_ramsey_v22_colab_report.md` | `bf3c23a75c73fd4b3c96394da7d837f4102a5f4b4837aced6bf8e19d29ca42cc` | `e35a6b3e5f0caa134b3c109a3165dec07c8d8e19b3d2b5a1f933f6802be0aa20` |
 | `results/apollonian_b2_b3_universal_strat_4124fa3321.json` | `24893523e1ea5f134a1b95d4ff3440d948be02f4803b5959d5b9692f0a52904b` | `d479065fa46e205ad03fd713c35e8fa6883a3908f72f4a49d83e733ed00d8585` |
 | `results/b2_grid_1to6_lrat_certificates_20261205.json` | `cec843057f10f9d3924543ccb3d30bf285011af472e4bb0e2c5824ec2f5dfe29` | `983ca9a3641f65c48aa1c3fdbe2cbe291d1d8cfa125e869d6b4f8f669334160d` |
-| `results/b2_kneser_twin_cubic_20261208.json` | `5f582282010c1487697ee6c4461c8ea1acfcb4b322a553b9ccfe65ee40638e80` | `d71d0a2eb26e444c71ac42ce079f4569f030f2e0946df98ab85cc3235fdfbc8e` |
+| `results/b2_kneser_twin_cubic_20261208.json` | `5f582282010c1487697ee6c4461c8ea1acfcb4b322a553b9ccfe65ee40638e80` | `24236e52b235e684b463262dc9745841d715557fb6a107d7ab791f0623064a74` |
 | `results/b2_p5x5_dual_formulation_and_n7_20261205.json` | `57882df6f200201b57e0548da46199e439ca8c9e0dc835187350f7af388623c5` | `e42789d0953ec5c53899d78bf5eec770a7fc37c2552de56bc69727c072444abd` |
 | `results/erdos709_cpsat/README.md` | `d06e1681e31f1be1dd6758423ac3b68a8efbedb2f950c6b9829609ce29c2bba6` | `6b8a1b771a00bb8d45eb0af2717f61127962d57b256082d0f09c638f40783918` |
 | `results/hp_fold_switch_coi0_L4_18_20261205.json` | `bdcac02976086dce3bbb19b1b3eb9dd14c611ad74435d8d952fa07611515a5aa` | `bb683e42fc72b06993d716022beaa59d92b4b38219f73df221dd8530e0d850a2` |
@@ -423,6 +423,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `tests/test_e643_dalga_121417_kn2_and_pg24.py` | `86a4ab18f658ceae4b4d6666789023dae0e33d62ababdcba6bcc48a2a4cc92aa` | `c386473689a5fabed642bbe6f6deb8aef360158c68f02b7c600aa1ebb114289e` |
 | `tests/test_erdos1056_bridge_and_allean_agent_a.py` | `993337720039a91167326240d4ac29710dabfc628eaad4525e1b0f2430771f54` | `unchanged (renamed only)` |
 | `tests/test_erdos614_k4_and_openalex_assert_repair.py` | `da20682b7b5cf5cfbcb9beab1a6e46d3c6c6ebfaf05fe5835817b9ad25d09d04` | `fe23772d64e45cd794e1448d1b48ad11db7f8db901c4a4f2c025217739761548` |
+| `tests/test_erdos655_pinned_n7_exact_equality.py` | `f4eb5dd73497d715a18f3e025476919a59444549bb7e2053d58d96b0a6aac591` | `c5adce17c635dfcafed2e6845e41a8b159e21cabd37dddf56cce1865e2700091` |
 | `tests/test_hp_fold_switch_neon_u128_20261205.py` | `9c9df87b9fafffdd774a936903266b4ace4ca42c19673b21be3094c5138ad0a5` | `4645599b73ac886d7b66df4bf5d4e01157908d7aa9054a1e27e9bc03ffe35508` |
 | `tests/test_k10_dimer_braess_carbon_verify_n16.py` | `ff3c8b04140ced58ed70b9dd7a615ad0726d45462ce342553868209ba0b2ff18` | `b8c2ab18363537c712a2d02a9e428d5cf772f4812b40dd3f3f6aed7062d1b1db` |
 | `tests/test_k10_exact_ctrl_carbon_agent_a.py` | `697e21396873eca493b5f2871ac91c1cdf3fc6be1f6848c2c4b77ae461960e6d` | `cc9a727e92531a812d12753594032eeb8429974ce33a46fe8305feafa0cb9b97` |
@@ -569,26 +570,29 @@ proofs were not changed. The author keeps every original file under the digest i
 | `tools/verify_shannon_ramsey_v47_agent_a_strat_357d6c218c.py` | `7a4a3724e1381dbdeebdfeb9f17a60cad26dcf824547c9b187af43dfc0dd2e2c` | `a8f4390f68b5680a6aa62d41f4e5475aec80ac7d4ffdb682c4f0a8b616808016` |
 | `tools/zarankiewicz_k33_cpsat_tabu_lns.py` | `fcc8a671fc9e43b27c1fbda03f8751e9e931c0c6b1b4450bba7a7fdb3e4a5a5b` | `440100ae5809b730e4d5c8ad53987e1ecbdb6de03d07a822cb2f58ef92263e85` |
 | `tools/zarankiewicz_k33_gls_multicore.py` | `b98d5cb630b50b0cc1761dc272501d22fdecdaed22af834e8e58a962404160c7` | `b5bb0000e76be190ff398562733af6a4f20ea896f2b74535f012042155bb8873` |
-| `unverified/STRAT-33B266EB86/strat_33b266eb86_kanit_tamamlanmadi_feasible.json` | `2047e12611860571883002ad5b12300e27c61b955a2714a4e300a898b480d9ea` | `eb430c0eccb921a85e7fe78842244761b32af93f7ca5f5047b99faf57e49d3da` |
 | `unverified/STRAT-33B266EB86/strat_33b266eb86_kanit_tamamlanmadi_feasible.json.sha256` | `fee4b491c214bcaf7d2d84962f215ecdce1c1af97f30dbc842faa43ea9943158` | `c025e1bb03518040593c6bc5bd0329021aa9c7b463233f60173db208fdd4b78b` |
-| `unverified/STRAT-357D6C218C/strat_357d6c218c_oneri_unverified.json` | `19fee9147f3d17d852a09b9f1a65aa3a7560d257248a2378ce898d05462cfb56` | `6ea209c42e4c506c85700998933de28ed737f96b1dd759550075dcd1605a0c8b` |
+| `unverified/STRAT-33B266EB86/strat_33b266eb86_kanit_tamamlanmadi_feasible.json` | `2047e12611860571883002ad5b12300e27c61b955a2714a4e300a898b480d9ea` | `eb430c0eccb921a85e7fe78842244761b32af93f7ca5f5047b99faf57e49d3da` |
 | `unverified/STRAT-357D6C218C/strat_357d6c218c_oneri_unverified.json.sha256` | `27acf9e2727a94472d73438395f1970d2e733e4bd029fc28888777689ea9df8f` | `819c0797fa8a0f60a275b7df4c975740d94b0fe3e17042ace3ab7507bcde5f7e` |
+| `unverified/STRAT-357D6C218C/strat_357d6c218c_oneri_unverified.json` | `19fee9147f3d17d852a09b9f1a65aa3a7560d257248a2378ce898d05462cfb56` | `6ea209c42e4c506c85700998933de28ed737f96b1dd759550075dcd1605a0c8b` |
 | `unverified/STRAT-3ECA3601CF/unverified_search_log.json` | `ab962fba9a0011f7703098f4fa2ae54e061fb9f6a19826d865d4f76759efadc5` | `71dda9265f0859115da5fe34e5210658632cdaceb733ff7262f3853ea3bb9973` |
-| `unverified/STRAT-977085326B/strat_977085326b_acik_unverified.json` | `00cbddec9b69e45431982fc3a1e340b5b330ab0ca953f09ebc9bca123ea17192` | `167ba158bf025fb2ab4b53de652d47f4f5ae5af367ad3a6e46b6c8798f840f55` |
 | `unverified/STRAT-977085326B/strat_977085326b_acik_unverified.json.sha256` | `1fc505c735020a90f2bb43b49bb020c87599e132fb2e51dd55643e50e91624d6` | `f5ee4eb5bf2922cc49df67a97f90032c068c411568cb1abe2ff2f04345eb6584` |
-| `unverified/STRAT-B6161E2C3A/strat_b6161e2c3a_acik_unverified.json` | `3454ddb9a483c5b709fd24ad3a294d80bd4207e044adf670864b144c0ea00c2f` | `7175c6f6592ab89b73513805ac1e461d52dcd0005218dfa1610556e7f1b456f1` |
+| `unverified/STRAT-977085326B/strat_977085326b_acik_unverified.json` | `00cbddec9b69e45431982fc3a1e340b5b330ab0ca953f09ebc9bca123ea17192` | `167ba158bf025fb2ab4b53de652d47f4f5ae5af367ad3a6e46b6c8798f840f55` |
 | `unverified/STRAT-B6161E2C3A/strat_b6161e2c3a_acik_unverified.json.sha256` | `0f504d3c0faa4d1960f15801fbef4115ed144fae01a54f510f423cbff44a5054` | `d770f4b1cd2c19b42d1f867a7e27b171e27545c6117de3d50079cb857e5cce22` |
+| `unverified/STRAT-B6161E2C3A/strat_b6161e2c3a_acik_unverified.json` | `3454ddb9a483c5b709fd24ad3a294d80bd4207e044adf670864b144c0ea00c2f` | `7175c6f6592ab89b73513805ac1e461d52dcd0005218dfa1610556e7f1b456f1` |
 | `verifiers/carbon_verify_OEIS_50631_1F9722_1_20261214.py` | `453dd85d2ad3eb628ef5392427dd57138e321d0c80607231fff208354477d12f` | `e4eaff8d8a04743ec5c2bdbd7bb4a3bf5eb9efdf339c77119ceb58c10c4297e3` |
 | `zarankiewicz/ZAR14X20_W134_N8EQ3_P1P2_MONOGRAFI_20261214.md` | `eb3251e3184acad0d6653bb878b526af87e85c87c45cb202d8de462630689763` | `1a29feeb4de26b5689dafee44dbd1ce1506dd2217b47d0c343c0bf73e1f47e1b` |
 | `zarankiewicz/ZAR14X20_W134_N8EQ3_P2_ORB3_MONOGRAFI_20261215.md` | `fce7679761bcffbbf50950b133bd300a431586527332545ab798b76ab8a9ccbc` | `a1e49105c58a89e6272a380198c0c8317f2130e4cc06c9c372acbf7091e424c5` |
 | `zarankiewicz/ZAR14X20_W134_P2_CLOSURE_AND_CMAX7_MONOGRAFI_20261215.md` | `5d23865ada0fa0112c8f61e600e97516db7da6494cc3ea19384bc32e3a601a15` | `86e62445701f8f8008195c6a41a9534911f84a3b8b87864750efc45b8c7b731d` |
 
-## Digests of a JSON object inside a file (2)
+## Digests of a JSON object inside a file or a script's output (5)
 
 | File | SHA-256 before | SHA-256 after |
 | --- | --- | --- |
 | `data/mod4_c89_n26_cpsat_tabu_and_polya.json` | `5b0a3d9320293c53433b4129342a3e90bbd1f6c2dcd2690af4a96b338d0a3deb` | `83fd72c31559b9f8d03a3426ab3c8853bb13a30ee4fd0aa8aca7d40b5abfb567` |
 | `data/verified_witnesses/erdos_1073_eylem59914_witnesses.json` | `3a508919985139b45bb05ae0b0ee534bc9c05e5912bef4109ec63cca63fd4af7` | `308abf3132796489691413ab27da55123dfb66215323afdc77c9ef14190c6cbc` |
+| `results/b2_kneser_twin_cubic_20261208.json` | `92dcdd0ead52f91a851c42744db9ca4adf3e53d2265de1626cb54ff5614ecb91` | `d3f200f87707496daf2e392426b5f34efdb99a560ad3a7d4ff038a8f5190a11a` |
+| output of `tools/erdos655_pinned_n7_exact_equality_verifier.py` | `402c624d145826dbf55942ca7268f0dd7910803745babe02c0a6cdd6e5311a3a` | `cde41f125fee132f8ffc1a6e606324ebab5b13957bff8bf2d4ab4c2456a785c0` |
+| output of `tools/erdos655_pinned_n7_exact_lower_bound.py` | `3486fbadf0e58aa7a38fb305ab8b37469bc652f820c855c3e67d434350cc34e2` | `61737034116b6058ae13c0e4d7e238909db71308f336eba670d60d6ed91e5e14` |
 
 ## Internal records moved out (29)
 
