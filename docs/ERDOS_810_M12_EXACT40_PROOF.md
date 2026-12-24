@@ -1,7 +1,7 @@
 # Erdős Problem #810: Exact Determination of M(12) = 40 via Hereditary nauty-geng Cascade and Sharded CP-SAT
 
 **Package:** `STRAT-3181EF3BC9` (merges `EYLEM-59799` & `Erdos #810 M(12) upper-bound closing`)  
-**Topic:** `KONU-4-ONCU-ARGE-VITRIN` | **Account:** `parska97` | **Cost:** `0.0000 USD`  
+**Topic:** `KONU-4-ONCU-ARGE-VITRIN` | **Account:** `agent A` | **Cost:** `0.0000 USD`  
 **Primary References:** Burr, Erdős, Graham & Sós (1989), *J. Graph Theory* 13(3):263–282 (`https://doi.org/10.1002/jgt.3190130302`); Thomas F. Bloom, [Erdős Problem #810](https://www.erdosproblems.com/810); [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 ## 1. Problem Definition & Main Theorem

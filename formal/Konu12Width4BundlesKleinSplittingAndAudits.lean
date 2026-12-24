@@ -1,7 +1,7 @@
 /-!
 # KONU-12 Dalga-7: Genislik-4 (C_4 / P_4) Yuzeylerde Torus-Klein Yonelimsizlik Kirilmasi,
 # Bes Duz C_4-Demeti Tam Kapali Formlari (Aritmetik Orta Nokta + Kiral Cift-Eslesme),
-# P_4 Mobius Parite Tersinmesi ve 3x COI=0 Denetim Onarimlari (pro-8 RNA, pro-11 Juri, mulayimabi98 Kuramoto)
+# P_4 Mobius Parite Tersinmesi ve 3x COI=0 Denetim Onarimlari (pro-8 RNA, pro-11 Juri, agent A Kuramoto)
 
 Yazar: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
 Tarih: 2026-12-06
@@ -358,7 +358,7 @@ theorem general_width_empty_pair_immune (w extH vertIn : Nat)
     extH + vertIn < 2 := by
   omega
 
-/-! ## Bolum II: 3x COI=0 Filo Denetimi ve Tam Onarim Teoremleri (pro-8 RNA, pro-11 Juri, mulayimabi98 Kuramoto) -/
+/-! ## Bolum II: 3x COI=0 Filo Denetimi ve Tam Onarim Teoremleri (pro-8 RNA, pro-11 Juri, agent A Kuramoto) -/
 
 structure RnaPair where
   i : Nat
@@ -515,14 +515,14 @@ theorem jury_critical_reliance_iff_zero_choice (S p w : Int) :
   rw [h1, h2, hc1, hc2]
   constructor <;> intro h <;> omega
 
-/-- Teorem 18 (COI=0 mulayimabi98 IS-KESIF-01 Faz-Ici Yerel Katilik Kazanci):
+/-- Teorem 18 (COI=0 agent A IS-KESIF-01 Faz-Ici Yerel Katilik Kazanci):
     Faz-gecikmeli Sakaguchi-Kuramoto ikinci-harmonik kuplajinda dtheta = 0 etrafindaki
     geri-cagirma katiligi S_0 = K1 * cos_alpha + 2 * K2 her K2 > 0 icin kesin artar. -/
 theorem kuramoto_inphase_stiffness_strict_gain (k1Cos k2 : Int) (hk2 : 0 < k2) :
     k1Cos < k1Cos + 2 * k2 := by
   omega
 
-/-- Teorem 19 (COI=0 mulayimabi98 IS-KESIF-01 Pi-Antifaz Goldilocks Penceresi Gerek-Yeter Yasasi):
+/-- Teorem 19 (COI=0 agent A IS-KESIF-01 Pi-Antifaz Goldilocks Penceresi Gerek-Yeter Yasasi):
     dtheta = pi 2-kumeli parazitik durumun ozdeger katiligi S_pi = -K1 * cos_alpha + 2 * K2
     ANCAK VE ANCAK 2 * K2 < K1 * cos_alpha iken kararsizdir (S_pi < 0, global senkron korunur);
     K1 * cos_alpha < 2 * K2 oldugunda S_pi > 0 olur ve rastgele tohumlari r1 -> 0 ikili kumeye hapseder! -/
@@ -530,7 +530,7 @@ theorem kuramoto_antiphase_instability_goldilocks_iff (k1Cos k2 : Int) :
     -k1Cos + 2 * k2 < 0 ↔ 2 * k2 < k1Cos := by
   constructor <;> intro h <;> omega
 
-/-- Teorem 20 (COI=0 mulayimabi98 IS-KESIF-01 Parametre Noktasinin Kesin Taylor Sertifikasi):
+/-- Teorem 20 (COI=0 agent A IS-KESIF-01 Parametre Noktasinin Kesin Taylor Sertifikasi):
     alpha = 7/20 = 0.35 rad icin Taylor alt-ust sinirlari 1 - x^2/2 < cos(0.35) < 1 - x^2/2 + x^4/24
     uzerinden (24 * 20^4 = 3840000 olceginde): K1 = 1.4, K2 = 0.6 noktasi kesin olarak Goldilocks
     bolgesi icindedir (2*0.6 = 1.2 < 1.4*cos(0.35)), K2 = 1.0 noktasi ise kesin olarak bistabil tuzaktadir! -/

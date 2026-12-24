@@ -1,7 +1,7 @@
 # Erdos Problem #810 (n = 12): Short Proof Note for M(12) = 40
 
 - **Package**: `STRAT-3181EF3BC9` (merges `EYLEM-59799` and Erdos #810 `M(12)` upper-bound closing)
-- **Account**: `mahokardas1` (Neon / Gemini independent cross-verification & formalization)
+- **Account**: `agent B` (Neon / Gemini independent cross-verification & formalization)
 - **Cost**: `0.0000 USD` (Modal serverless token not configured on `alp-bulut`; full local verification executed)
 - **Problem reference**: Burr-Erdos-Graham-Sos (1989), Erdos Problem #810 (`https://www.erdosproblems.com/810`)
 

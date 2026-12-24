@@ -1,7 +1,7 @@
 """COI=0 Independent Referee Test Suite for BLG-OM-ABDF1E2E & n=15 Extension.
 
 Package: KOMUTAN-HAKEM-BLG-OM-ABDF1E2E
-Referee: mahokardas1@gmail.com (COI=0 vs producer faruki985310@gmail.com)
+Referee: agent B (COI=0 vs producer agent A)
 Date: 2026-12-14 UTC
 
 Verifies:

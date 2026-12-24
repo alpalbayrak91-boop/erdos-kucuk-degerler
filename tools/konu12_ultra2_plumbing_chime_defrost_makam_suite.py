@@ -26,7 +26,7 @@ Covers four independent COI=0 audits (#61..#64) and original closed-form discove
        defrost avalanche, peak 739.2 kW < 900 kW) vs Above-Freezing Sticky-Melt Bifurcation Wedge (0, 7 C).
      - Invents Haar-Uniform Full-Cycle [0, T_f + T_d) Kronecker-Golden Desynchronization, eliminating
        the 26.9% uncovered phase gap, cutting peak load to 733.4-745.0 kW and shaving cold-load pickup by 8.5%.
-  4. Pillar IV  (#64 - BLG-4EE8D8C8 / FLEX-202612060035-812B26, mulayimabi98 53-TET SymbTr CEMD):
+  4. Pillar IV  (#64 - BLG-4EE8D8C8 / FLEX-202612060035-812B26, agent A 53-TET SymbTr CEMD):
      - Reproduces Erol Bingol 6-piece table to 1e-5, exposes untransposed karar-tonic confound (26-comma tritone),
        and benchmarks 48 authentic MTG/SymbTr scores across 8 makams: 3-Act Seyir-Trajectory RWTS-53 reaches
        83.33% (40/48) LOO-1NN accuracy vs 68.75% (33/48) in 12-TET and 45.83% (22/48) flat 12-TET CEMD.

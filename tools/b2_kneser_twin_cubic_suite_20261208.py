@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""AlpLab KONU-4 | SAAT-fsporkulubu9-202612082120 | Pure-Stdlib Verifier & Solver Suite.
+"""AlpLab KONU-4 | SAAT-agent-a-202612082120 | Pure-Stdlib Verifier & Solver Suite.
 
 Covers three independently verifiable results on 2-neighbor bootstrap burning b_2(G):
 1. COI=0 clean-room re-verification of V15-TUR-20261208212321-4F91E1 (44/44 exact values on
@@ -482,7 +482,7 @@ def run_full_suite() -> dict[str, object]:
     iso_ok = verify_antiprism_isomorphism(15)
 
     payload: dict[str, object] = {
-        "suite": "SAAT-fsporkulubu9-202612082120",
+        "suite": "SAAT-agent-a-202612082120",
         "status": "ALL_CHECKS_PASSED",
         "cost_usd": 0.0,
         "coi0_sentez_V15_TUR_20261208212321_4F91E1": {

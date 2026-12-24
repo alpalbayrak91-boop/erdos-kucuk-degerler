@@ -4,7 +4,7 @@ IS-KESIF-01 (KONU-12-NE-YAPABILIRIZ):
 Exact Classification of Connected Threshold Graphs with Cyclic Critical (Sandpile) Group.
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: SAAT-mulayimabi98-202612081920
+Package: SAAT-agent-a-202612081920
 
 Main Theorem (All n >= 2):
   A connected threshold graph G on n >= 2 vertices has a cyclic critical (sandpile)

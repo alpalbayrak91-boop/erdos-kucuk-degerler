@@ -1,7 +1,7 @@
 // Exact C++17 Zero-Private-Kill (ZPK) solver for Erdos #272 dyadic zigzag c=3..8
 // Closes c=6 (N=65, 2^64, max|G|=2073), c=7 (N=129, 2^128, max|G|=8245),
 // and c=8 (N=257, 2^256, max|G|=32880).
-// Account: veira8897 | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
+// Account: agent A | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
 // Compile: g++ -O3 -std=c++17 -Wall -Wextra e272_h4_dyadic_c6_c7_c8_zpk_20261222.cpp -o e272_zpk
 // Run: ./e272_zpk 8
 

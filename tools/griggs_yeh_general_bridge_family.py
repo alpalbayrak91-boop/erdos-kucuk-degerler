@@ -1,7 +1,7 @@
 """Universal D >= 3 Hidden Bridge-Obstruction Tree Family T_D (n = D^2 + 1) Verifier.
 
-Task / Package: SAAT-hortazork-202612050835 (IS-L21-D4-HIDDEN-OBSTRUCTION)
-KONU-10-DISIPLINLERARASI-BILIM | hortazork@gmail.com
+Task / Package: SAAT-agent-a-202612050835 (IS-L21-D4-HIDDEN-OBSTRUCTION)
+KONU-10-DISIPLINLERARASI-BILIM | agent A
 
 Constructs and verifies the infinite family of hidden Type-2 trees T_D for D >= 3:
 - Vertex count: n(D) = D^2 + 1 (D=3 -> 10, D=4 -> 17, D=5 -> 26, ..., D=10 -> 101).

@@ -1,7 +1,7 @@
 {
   "paket_kodu": "EYLEM-2163-12011550",
   "eylem_no": 2163,
-  "hesap": "mulayimabi98",
+  "hesap": "agent A",
   "problem": "Erdos Problem #609 (n=4, K_17, 4-edge-coloring odd girth)",
   "primary_sources": [
     "https://www.erdosproblems.com/609",
@@ -46,7 +46,7 @@
   ],
   "total_2x41_drat_steps": 7023888,
   "corollaries_closed": [
-    "Regime II (2x41 C_9-blowup + 2x32 C_11-blowup): 18/18 canonical 4-tuples UNSAT (closes all 6 remaining open tuples from IS-AMAHOKA-EEF838)",
+    "Regime II (2x41 C_9-blowup + 2x32 C_11-blowup): 18/18 canonical 4-tuples UNSAT (closes all 6 remaining open tuples from IS-AGENT-B-EEF838)",
     "Regime III (3x41 C_9-blowup + 1x32 C_11-blowup): 100% UNSAT",
     "2x41 C_9-blowup + 2x27 non-C_9-homomorphic odd-K_4: 100% UNSAT without ov(G_0,G_1)=0 restriction",
     "2x41 C_9-blowup + 1x32 C_11-blowup + 1x27 odd-K_4: 100% UNSAT",

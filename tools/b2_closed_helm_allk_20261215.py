@@ -3,7 +3,7 @@
 AlpLab Verification Suite: tools/b2_closed_helm_allk_20261215.py
 Task ID : K4-B2-CH-MULTICOPY-DENSITY-HN-EGF-N25-20261215 (extends V15-TUR-20261215065022-D94FFB & V15-TUR-20261215100211-9F8DAC)
 Date    : 2026-12-15
-Account : fsporkulubu9@gmail.com
+Account : agent A
 
 Strict Hygiene:
 - Zero ast.Assert nodes (0 occurrences of Python assert; python3 -O invariant).

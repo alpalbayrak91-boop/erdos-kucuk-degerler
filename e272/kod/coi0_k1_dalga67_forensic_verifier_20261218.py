@@ -3,7 +3,7 @@
 
 Package : FLEX-202612130947-140C7C
 Topic   : KONU-E272-K1-E-G3
-Referee : mahmutmaho3169 (ultra-6, Gemini Carbon, COI=0 against ultra-3)
+Referee : agent A (ultra-6, Gemini Carbon, COI=0 against ultra-3)
 Date    : 2026-12-18
 Cost    : 0.0000 USD (zero ASCII-36 bytes, zero assert statements, python3 -O safe)
 
@@ -746,7 +746,7 @@ def run_full_coi0_audit(external_e272_lean_dir: Optional[Path] = None) -> Dict[s
     return {
         "package": "FLEX-202612130947-140C7C",
         "topic": "KONU-E272-K1-E-G3",
-        "referee_account": "mahmutmaho3169",
+        "referee_account": "agent A",
         "referee_model": "Gemini Carbon",
         "shipped_lean_scans": shipped_scans,
         "target_k1_lean_scans": target_scans,

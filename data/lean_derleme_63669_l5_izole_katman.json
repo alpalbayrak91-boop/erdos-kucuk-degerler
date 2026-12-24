@@ -2,7 +2,7 @@
   "paket_kodu": "PAKET-E63669-L5-FOUR-AVOIDERS-20261206",
   "ust_paket": "PAKET-E63669-L4L6-ISO-BUILD-20261205",
   "eylem_id": "EYLEM-63669",
-  "hesap": "alpeinstein2018",
+  "hesap": "agent A",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
   "cost_usd": "0.0000 USD",
   "toolchain": "leanprover/lean4:v4.33.1",

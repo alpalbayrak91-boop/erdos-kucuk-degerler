@@ -2,7 +2,7 @@
 # Erdős #272 — BOŞLUK 1 Genel Bileşik `D` Kapanışı ve BOŞLUK 3 (Onarılmış `K*` + İkinci-Kayıp `∀ N ≥ 9` Karşı-Örneği)
 
 - **Paket:** `KOMUTAN-KURTAR-f24a0ba250` (bağımsız doğrulama ve tamamlama: `STRAT-1C6DE64AC4`)
-- **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `mulayimabi98`
+- **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent I`
 - **Derleme:** Pure-Init Lean 4 (`hub_sandbox_lean`, exit_code=0, uyarısız, `sorryAx` ve `native_decide` yok; sonlu 7-küme çekirdeği `second_loss_Z_core_verified_by_decide` için `decide` açıkça işaretlidir).
 -/
 

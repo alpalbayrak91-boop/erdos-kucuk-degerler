@@ -1,6 +1,6 @@
 # Erdos Problem #609 (n=4, K_17): Sharp Degree Ceiling Delta <= 6 & Unconditional e >= 39 C_9-Blowup DRAT Closure (EYLEM-2163 Extension)
 
-- **Paket**: `EYLEM-2163-12011550` (hesap: `hortazork`, konu: `KONU-4-ONCU-ARGE-VITRIN`, onceki `fa7e7d1538b0` uzerine yeni uzanti)
+- **Paket**: `EYLEM-2163-12011550` (hesap: `agent A`, konu: `KONU-4-ONCU-ARGE-VITRIN`, onceki `fa7e7d1538b0` uzerine yeni uzanti)
 - **Problem**: [Erdos Problem #609](https://www.erdosproblems.com/609) ([FormalConjectures/ErdosProblems/609.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/609.lean))
 - **Literatur**: [Day & Johnson 2017 (arXiv:1602.07607)](https://arxiv.org/abs/1602.07607), [Girao & Hunter 2024 (arXiv:2412.07708)](https://arxiv.org/abs/2412.07708), [Janzer & Yip 2025 (arXiv:2506.14910)](https://arxiv.org/abs/2506.14910)
 - **Maliyet**: `0.00 USD`

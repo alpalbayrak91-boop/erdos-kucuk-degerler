@@ -9,7 +9,7 @@ Unifies three primary-source-grounded R&D and COI=0 audit tracks:
        explained by sub-octave parity locks (6/5, 4/3, 8/5 vs 5/4, 3/2);
      - Seyir-dependent microtonal pitch bifurcation in Saba (260,786 ms at AE+8 splitting
        into 172,957 ms at +7 and 87,829 ms at +8; +11.90% Order-2 Vendi VS_2 jump).
-  2. Track B — Cinematic Folded-Time Percolation Dichotomy (COI=0 Audit & Extension of keremp309):
+  2. Track B — Cinematic Folded-Time Percolation Dichotomy (COI=0 Audit & Extension of agent A):
      - Exact graph isomorphism between Bela Tarr's Satantango (1994) 2m-chapter Folded Tango
        Arch F_m and the Cartesian Ladder P_m x P_2 (b_2(F_6) = 4, c_2(F_6) = 24 vs
        Christopher Nolan's Memento Hairpin H_m with b_2(H_m) = 2, c_2(H_m) = 8m - 10);

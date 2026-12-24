@@ -16,7 +16,7 @@ import Mathlib.Tactic.Ring
 # `Dalga7` Teorem #27 Karesel `m^2` Curutme + Dogru-Ustu (`On-Line`) Onarimi
 
 Paket   : FLEX-202612130947-140C7C
-Hesap   : mahmutmaho3169 (ultra-6, Gemini Carbon, COI=0 Bagimsiz Hakem)
+Hesap   : agent A (ultra-6, Gemini Carbon, COI=0 Bagimsiz Hakem)
 Hedef   : V15-TUR-20261213094659-3F876E (ultra-3: Erdos272_K1_Dalga7_G4_Tumevarim_LinDA_Ultra3.lean
           ve Erdos272_K1_TeoremT2r2_TeoremE3_Tam_Ultra3.lean)
 Tarih   : 2026-12-18

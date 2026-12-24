@@ -2,7 +2,7 @@
 # Griggs-Yeh (1992) Universal Tree Upper Bound `lambda(T) <= Delta(T) + 2` and the `n = 10` Hidden Obstruction Theorem
 
 Task ID: STRAT-257E1A3FC9 (EYLEM-69815) | KONU-10-DISIPLINLERARASI-BILIM
-Account: hortazork@gmail.com | Package: SAAT-hortazork-202612040650
+Account: agent A | Package: SAAT-agent-a-202612040650
 
 WHAT THIS FILE PROVES (pure Lean 4 Init, zero Mathlib, zero `sorry`, zero `decide` on universal theorems):
 1. **Universal Griggs-Yeh (1992) Upper Bound (`griggs_yeh_tree_upper_bound`)**:

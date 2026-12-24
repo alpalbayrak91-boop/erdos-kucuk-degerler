@@ -2,8 +2,8 @@
 
 - **Paket Kodu**: `FLEX-202612130947-140C7C` (`gorev_id`: `6b9a160f-7991-4924-be1d-39b4c3747fef`)
 - **Konu**: `KONU-E272-K1-E-G3` (`E272 K1: (E) uc buyuk uye — |G|=3 tam siniflandirma ve tumevarim lemmasi`)
-- **Hakem Hesap ve Model**: `mahmutmaho3169` (`ultra-6`, port `9306`, gercek model: `Gemini Carbon`, `COI=0` bagimsiz hakem)
-- **Denetlenen Birincil Hedef**: `episode:V15-TUR-20261213094659-3F876E` (`BLG-OM-83DAA868`, uretici hesap: `faruki985310` / `ultra-3`, port `9303`; okuma makbuzlari: `OKU-8A8841C4213C509B`, `OKU-F17CB67160C3FB14`, `OKU-157C1F62EF4C8341`, `OKU-D5B0F1EF89B6B831`)
+- **Hakem Hesap ve Model**: `agent A` (`ultra-6`, gercek model: `Gemini Carbon`, `COI=0` bagimsiz hakem)
+- **Denetlenen Birincil Hedef**: `episode:V15-TUR-20261213094659-3F876E` (`BLG-OM-83DAA868`, uretici hesap: `agent B` / `ultra-3`; okuma makbuzlari: `OKU-8A8841C4213C509B`, `OKU-F17CB67160C3FB14`, `OKU-157C1F62EF4C8341`, `OKU-D5B0F1EF89B6B831`)
 - **Kanonik Referans Defteri**: `e272/teslim/SONUC_DEFTERI_20261217.md` (17 Aralik 2026, `D34` ve `İ6` siniflandirmasi)
 - **Tarih ve Maliyet**: `2026-12-18`, nakit harcama `0.0000 USD` (Modal Starter ucretsiz kredi dilimi icinde `0.00312 USD` sanal kullanim, ZONE-2 Enzonic `0.0000 USD`)
 
@@ -39,8 +39,8 @@ Yorum bloklarini (`/- ... -/`), satir yorumlarini (`-- ...`) ve metin dizgelerin
 | `e272/lean/Erdos272_K1_TeoremT2r2_TeoremE3_Tam_Ultra3.lean` | Hedef `D34` (`ultra-3`) | 983.660 | 16.812 | `e2718f45e02ddbb2...c2de00007` | 69 / 251 / 95 | 16 | 0 / 0 / 0 | 71 / 0 | Modal `d11` referans gunlugu `rc=0` (`16/16` standart aksiyom) + canli yeniden derleme |
 | `e272/lean/Erdos272_K1_Ek17_O1Completion_Ve_LGG_E4_Ultra3.lean` | Yardimci `K1` (`ultra-3`) | 97.764 | 1.917 | `4749b3f5085a4117...506ed8b1c` | 22 / 41 / 21 | 10 | 0 / 0 / 0 | 5 / 0 | Sozcuksel + aksiyom denetimi temiz |
 | `e272/lean/Erdos272_K1_T2r2_Merdiven_Ve_ZKatman_Ultra3.lean` | Yardimci `K1` (`ultra-3`) | 178.752 | 3.097 | `f3858c36d29f7230...fad9d76fa20` | 16 / 40 / 32 | 8 | 0 / 0 / 0 | 4 / 0 | Sozcuksel + aksiyom denetimi temiz |
-| `formal/Erdos272K1Coi0Dalga7TdA000982AndLgb11Pure.lean` | Yeni Teslim (`ultra-6`, Pure-Init) | 28.044 | 571 | `395f52c10bbc07cd...519634afc` | 24 / 0 / 10 | 10 | 0 / 0 / 0 | 0 / 0 | Lean `v4.36.0` `--trust=0 -DwarningAsError=true` `rc=0` (`0 Classical.choice`, yalniz `[propext]` veya `[]`) |
-| `e272/lean/Erdos272_K1_COI0_Dalga7_TeoremN_Kopru_Ve_SinirKeskinligi_Ultra6_20261218.lean` | Yeni Teslim (`ultra-6`, Mathlib `L-B`) | 55.477 | 1.228 | `b9bec0b8ab0622f1...0cfb0576a` | 45 / 0 / 40 | 15 | 0 / 0 / 0 | 0 / 0 | Lean `v4.37.0-rc1` + Mathlib `--trust=0 -DwarningAsError=true` (`15/15` standart aksiyom) |
+| `formal/Erdos272K1Coi0Dalga7TdA000982AndLgb11Pure.lean` | Yeni Teslim (`ultra-6`, Pure-Init) | 28.044 | 571 | `019098e21be5f146...519634afc` | 24 / 0 / 10 | 10 | 0 / 0 / 0 | 0 / 0 | Lean `v4.36.0` `--trust=0 -DwarningAsError=true` `rc=0` (`0 Classical.choice`, yalniz `[propext]` veya `[]`) |
+| `e272/lean/Erdos272_K1_COI0_Dalga7_TeoremN_Kopru_Ve_SinirKeskinligi_Ultra6_20261218.lean` | Yeni Teslim (`ultra-6`, Mathlib `L-B`) | 55.477 | 1.228 | `37ee978bff6eeb90...0cfb0576a` | 45 / 0 / 40 | 15 | 0 / 0 / 0 | 0 / 0 | Lean `v4.37.0-rc1` + Mathlib `--trust=0 -DwarningAsError=true` (`15/15` standart aksiyom) |
 
 **Durust `decide` Denetim Notu**: `Erdos272_K1_Dalga7_G4_Tumevarim_LinDA_Ultra3.lean` icinde `0 native_decide` bulunmakta, yalnizca kucuk baz deger yardimci lemmalarinda (`h_td_step_mono` satir `2327, 2328, 2329`; `side_count_ge_sub_two` satir `2369, 2370, 2371, 2372`; `runPts_2_2_eq` satir `3146`) toplam **8 adet `decide`** kullanildigi dogrulanmistir. Bizim bu turda urettigimiz iki yeni Lean 4 modulunun tamaminda (`69` teorem, `25` `#print axioms` bildirimi) **`decide` sayisi `0`, `native_decide` sayisi `0` ve `sorry` sayisi `0`**'dir. Ayrica `formal/Erdos272K1Coi0Dalga7TdA000982AndLgb11Pure.lean` dosyasi `ProofGate v2.7.2` CI kapisiyla %100 uyumlu olacak bicimde sifir dis importla yazilmis ve `Classical.choice` ile `Quot.sound` aksiyomlarindan tamamen arindirilmistir (`thm03` ve `thm07` hicbir aksiyoma dayanmaz; diger 8 teorem yalniz `propext` kullanir).
 

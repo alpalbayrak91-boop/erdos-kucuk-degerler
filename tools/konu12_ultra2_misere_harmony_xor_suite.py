@@ -6,7 +6,7 @@ Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008
 
 Pure Python 3 standard library (zero external dependencies, zero chr(36)):
 1. Grundy-Smith-Conway Universal Misere Canonical Game DAG for Tree Node-Kayles:
-   - Exact verification of n=1..14 against raw forest recursion (mulayimabi98 COI=0 audit)
+   - Exact verification of n=1..14 against raw forest recursion (agent A COI=0 audit)
    - Extension to n=1..15 in pure Python (and n=1..18 certified via companion C++17 solver)
    - Sub-octic Nim-collapse (n<=7 -> 4 canonical games {0, *1, *2, *3}), octic wildness onset
      (wild(8..11) = [3, 9, 27, 81]), n=10 firm-zero fortress, and n=11 cross-corridor
@@ -16,7 +16,7 @@ Pure Python 3 standard library (zero external dependencies, zero chr(36)):
      on Kilic (2000) and Malkoc (2011) Turkish formant datasets
    - Universal 12-flip articulatory minimum on Q_3, exact 24 Q_3 cube automorphisms, and
      rank #1/2 Pareto uniqueness of Natural Turkish under Q_3 realizability + Kaun {o, oe} ban.
-3. AGL(k, F_2) Meet-in-the-Middle Solver & Mod-3 Distance-Balanced Tree DP (faruki985310 COI=0 audit):
+3. AGL(k, F_2) Meet-in-the-Middle Solver & Mod-3 Distance-Balanced Tree DP (agent B COI=0 audit):
    - Exact verification of a(1..14), c(1..14), z(1..14) confirming c(13)=c(14)=0
      plus AGL(k, F_2) 4-orbit law a(2^k-r) == z(2^k-r) for r in {1,2,3,5} vs r=4 break at n=12.
    - Exact O(n) postorder DP verification of a_mod3(1..16) and b_mod3(1..16) + n=17,18 values.

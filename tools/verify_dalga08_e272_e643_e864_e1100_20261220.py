@@ -1,4 +1,4 @@
-"""Standalone deterministic verifier for KOMUTAN-DALGA-20261220-08-alchengtang7.
+"""Standalone deterministic verifier for KOMUTAN-DALGA-20261220-08-agent-a.
 
 Covers:
 1. Erdos Problem #272 G_0 two-rail dyadic-odd infinite ladder isomorphism,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone verification suite for DALGA-E585-121917-mulayimabi (42 triple-verified witnesses).
+"""Standalone verification suite for DALGA-E585-121917-agent-a (42 triple-verified witnesses).
 
 Runs under both standard Python 3 and optimized `python3 -B -O -W error -m unittest`
 using unittest assertions (no bare `assert` statements). Zero third-party dependencies
@@ -17,7 +17,7 @@ LIVE_THRESHOLDS = {
     43: 172, 44: 178, 45: 183, 46: 186, 47: 190,
 }
 
-G6_FILENAME = "dalga_e585_121917_faruki985310_unpruned_cages_rekorlar.g6"
+G6_FILENAME = "dalga_e585_121917_agent_b_unpruned_cages_rekorlar.g6"
 
 
 def dec_g6(s: str):

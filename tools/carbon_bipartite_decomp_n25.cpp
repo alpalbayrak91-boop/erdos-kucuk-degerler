@@ -1,5 +1,5 @@
 // COI=0 Carbon clean-room C++17 verifier & n=1..25 extension for OEIS-72530-288789-1
-// Account: mahmutmaho3169@gmail.com (Carbon, COI=0)
+// Account: agent C (Carbon, COI=0)
 // Cross-verifies n=1..9 brute force, n=1..15 unpruned Held-Karp, n=1..23 frontier Held-Karp
 // (and n=24..25 with --full-hk), and n=1..25 Bipartite Alternating + Single Even-Even Defect Decomposition.
 

@@ -1,4 +1,4 @@
-# OEIS-81036-BCB46C-1 extended b-file: M_aff(n) for n = 1..30 (COI=0 Gemini 4 Carbon, mulayimabi98)
+# OEIS-81036-BCB46C-1 extended b-file: M_aff(n) for n = 1..30 (COI=0 Gemini 4 Carbon, agent A)
 1 1
 2 6
 3 12

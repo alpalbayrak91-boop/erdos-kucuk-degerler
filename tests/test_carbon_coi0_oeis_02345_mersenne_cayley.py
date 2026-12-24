@@ -25,7 +25,6 @@ class TestCarbonCoi0Oeis02345MersenneCayley(unittest.TestCase):
             "tests/test_carbon_coi0_oeis_02345_mersenne_cayley.py",
             "formal/MersenneCayleyDiffFreeSoundness20261217.lean",
             "data/oeis_02345_3fa08a_1_bfile_1_144.txt",
-            "docs/oeis/OEIS_02345_3FA08A_1_DUAL_APPROVED_PACKET.md",
         )
         for rel in checked_rel_paths:
             full_path = ROOT / rel

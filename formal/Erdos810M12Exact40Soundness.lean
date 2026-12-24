@@ -3,7 +3,7 @@ Erdos Problem #810 (n=12): Pure-Init Lean 4 Certificate for M(12) >= 40
 and Handshaking Cascade Arithmetic Lemmas for M(12) <= 40.
 
 Package: STRAT-3181EF3BC9 (EYLEM-59799)
-Account: mahokardas1 | Pure-Init (no Mathlib, no sorry).
+Account: agent B | Pure-Init (no Mathlib, no sorry).
 Note: Finite witness checks on CERT_12_M40 use `decide`;
 all universal handshaking bounds use `omega`.
 -/

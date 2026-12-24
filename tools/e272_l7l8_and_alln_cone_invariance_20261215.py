@@ -4,7 +4,7 @@
 UltraMath #22 (chat-434ebcb54d) All-N >= 17 Cone Invariance & DVR-4BF3A786953D Refutation,
 and BLG-OM-B39E1595 Socratic Resolution Verifier.
 
-Package : KOMUTAN-DALGA-20261215-10-fsporkulubu9 (KONU-4-ONCU-ARGE-VITRIN)
+Package : KOMUTAN-DALGA-20261215-10-agent-a (KONU-4-ONCU-ARGE-VITRIN)
 Targets :
   (A) BLG-OM-B39E1595 Socratic Resolution on Q_17 (107 APs, Y_111 trace split, 17 pure APs, 2^17 scan)
   (B) DVR-4BF3A786953D Refutation & All-N >= 17 Pure-AP C(N,2)-4 + Two-Plateau kc <= 1 Cone Invariance
@@ -876,9 +876,9 @@ def main() -> int:
     part_c = verify_part_c_sub17_barrier()
 
     report = {
-        "package": "KOMUTAN-DALGA-20261215-10-fsporkulubu9",
+        "package": "KOMUTAN-DALGA-20261215-10-agent-a",
         "topic": "KONU-4-ONCU-ARGE-VITRIN",
-        "owner": "fsporkulubu9@gmail.com",
+        "owner": "agent A",
         "cost_usd": "0.0000 USD",
         "status": "ALL_THREE_TARGETS_VERIFIED_PASS",
         "self_audit": audit,

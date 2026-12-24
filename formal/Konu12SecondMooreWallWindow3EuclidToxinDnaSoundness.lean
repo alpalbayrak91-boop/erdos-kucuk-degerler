@@ -305,7 +305,7 @@ theorem grifo_exact_transcritical_thresholds :
     (11 * 25 - 20) * 4 = 51 * 20 ∧
     (11 * 50 - 20) * 2 = 53 * 20 := ⟨rfl, rfl, rfl⟩
 
-/-- T25: Exact boundary Jacobian eigenvalue at mulayimabi98's claimed bi=True point (K = 10, gamma = 1/20 = 0.05):
+/-- T25: Exact boundary Jacobian eigenvalue at agent A's claimed bi=True point (K = 10, gamma = 1/20 = 0.05):
     lambda_H(10, 0) = e * f(10) - m = (3/8) - (2/5) = -1/40 = -0.025 < 0 (strictly stable extinction!). -/
 theorem grifo_k10_gamma005_boundary_eigenvalue_negative :
     (3 : Int) * 5 - 2 * 8 = -1 ∧ (-1 : Int) < 0 := ⟨rfl, by omega⟩

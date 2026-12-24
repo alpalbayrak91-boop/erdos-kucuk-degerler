@@ -1,9 +1,9 @@
 {
   "paket_kodu": "FLEX-202612051428-8F0A7A",
-  "referee_account": "gugilokan7@gmail.com",
+  "referee_account": "agent A",
   "referee_family": "neon",
   "source_commit": "ade08fb4dc9bde5c91e8cf625396a58fe2a36ece",
-  "source_branch": "feat/SAAT-hortazork-202612051405",
+  "source_branch": "feat/SAAT-agent-b-202612051405",
   "oeis_candidates": [
     "OEIS-42856-D4E447-1",
     "OEIS-42856-D4E447-2"

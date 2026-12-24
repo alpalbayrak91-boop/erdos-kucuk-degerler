@@ -41,6 +41,6 @@
     ],
     "license": "cc-by-4.0",
     "language": "eng",
-    "notes": "DRAFT PACKAGE ONLY (not yet deposited on Zenodo). AI-assisted verification and drafting disclosure: computational verification and Lean 4 formalization were audited by independent automated referee pipelines (COI=0, Neon/gugilokan7). External deposit requires human maintainer approval and Carbon + Neon dual sign-off for companion OEIS submissions."
+    "notes": "DRAFT PACKAGE ONLY (not yet deposited on Zenodo). AI-assisted verification and drafting disclosure: computational verification and Lean 4 formalization were audited by independent automated referee pipelines (COI=0, Neon/agent-a). External deposit requires human maintainer approval and Carbon + Neon dual sign-off for companion OEIS submissions."
   }
 }

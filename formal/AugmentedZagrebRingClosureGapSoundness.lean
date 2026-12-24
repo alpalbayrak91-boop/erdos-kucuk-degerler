@@ -1,7 +1,7 @@
 /-!
 # Augmented Zagreb Index (AZI) Universal Ring-Closure Strict Monotonicity & Sharp 137/64 Gap
 
-Author: hortazork@gmail.com (KONU-10-DISIPLINLERARASI-BILIM)
+Author: agent A (KONU-10-DISIPLINLERARASI-BILIM)
 Date: 2026-12-05
 Cost: 0.0000 USD (zero chr(36))
 Reference: Furtula, Graovac, Vukicevic, J. Math. Chem. 48(2):370-380 (2010), doi:10.1007/s10910-010-9677-3

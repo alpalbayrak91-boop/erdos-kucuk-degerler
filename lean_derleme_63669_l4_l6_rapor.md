@@ -1,7 +1,7 @@
 # PAKET-E63669-L4L6-ISO-BUILD-20261205: Izole Tek-Is-Parcacigi Lean 4 L4 ve L6 Derleme ve Senkron Raporu
 
 - **Paket / Ust Paket / Eylem:** `PAKET-E63669-L4L6-ISO-BUILD-20261205` | `STRAT-37F4894941` | `EYLEM-63669`
-- **Konu / Teslim Hesabi:** `KONU-4-ONCU-ARGE-VITRIN` | `mulayimabi98` (izole derleme kosumu: `alpeinstein2018`, canli `--trust=0` import dogrulamasi ve `formal/erdos272/` senkronu: `mulayimabi98`)
+- **Konu / Teslim Hesabi:** `KONU-4-ONCU-ARGE-VITRIN` | `agent A` (izole derleme kosumu: `agent B`, canli `--trust=0` import dogrulamasi ve `formal/erdos272/` senkronu: `agent A`)
 - **Maliyet:** `0.0000 USD`
 - **Toolchain:** `leanprover/lean4:v4.33.1` (Mathlib ve `FormalConjectures.ErdosProblems.«272»` L0 `.olean` sha256=`805bd099547d5fe4e92e9a1d0e9caed31defe3c066e712ff2bf720d80149f950` uzerinde)
 - **Altyapi:** `tools/eylem_63669_izole_lean_kurtarma.py` (`MemoryMax=9G`, `CPUQuota=100%`, `-j 1`, `IOSchedulingClass=best-effort` / `ionice -c 2 -n 6`, QD=16 sayfa onbellegi isitma: `11,530` `.olean` / `2,168.44 MiB` / `7.2713 s`, `st_nlink=1`)

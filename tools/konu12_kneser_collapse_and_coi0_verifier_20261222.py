@@ -5,8 +5,8 @@ Orbit Sequences A_3(k), Venn-Quotient Red-Team (up to 134,596 vertices), COI=0
 Audit of KG(8,3) & O_4 = KG(7,3), and Stochastic Competitive-Inhibition Dynamics.
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID: 0009-0008-9737-4477)
-AI Contribution: Gemini Carbon (mulayimabi98@gmail.com)
-Package: KOMUTAN-DALGA-20261222-04-mulayimabi98
+AI Contribution: Gemini Carbon (agent A)
+Package: KOMUTAN-DALGA-20261222-04-agent-a
 python3 -O safe (zero assert statements; explicit RuntimeError checks; USD currency code only).
 """
 

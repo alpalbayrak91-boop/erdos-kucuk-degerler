@@ -1,8 +1,8 @@
 /-
   File: e643/dalga_121417_v2/Erdos643AffinePg24JammingAndKn2Obstruction20261214.lean
   Date: 2026-12-14 UTC
-  Wave: AlpLab DALGA-E643-121417-fsporkulub — DALGA 1, AJAN W1-10
-  Account: fsporkulubu9@gmail.com
+  Wave: AlpLab DALGA-E643-121417-agent-a — DALGA 1, AJAN W1-10
+  Account: agent A
 
   Pure-Init Lean 4.36.0 Formalization (Zero Mathlib imports, Zero unproved holes,
   Zero decidable-reflection tactics, Zero warnings, Zero ASCII-36 symbols):

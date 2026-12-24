@@ -1,9 +1,9 @@
 """Carbon COI=0 Independent Verifier for Dimer Adsorption Braess Paradox (n = 3..16).
 
 Package: FLEX-202612051224-549DE9 | Task: K10-DIMER-BRAESS-CIFT-HAKEM-N16
-Referee: mahokardas1@gmail.com (COI=0 != hortazork@gmail.com)
+Referee: agent B (COI=0 != agent A)
 Target: Independent verification of B_dimer(3..15), I_dimer(3..15), C_chords(3..15)
-        from SAAT-hortazork-202612051205 (commit 39cbb4753c63 / main bdf5c19276)
+        from SAAT-agent-a-202612051205 (commit 39cbb4753c63 / main bdf5c19276)
         and exhaustive n = 16 (19,320 unlabeled trees) census.
 
 Algorithmic independence from tools/k10_dimer_adsorption_braess_trees.py:

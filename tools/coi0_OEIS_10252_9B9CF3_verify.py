@@ -10,7 +10,7 @@ Candidates:
 
 Clean-room COI=0 compliance:
 Written from scratch from mathematical definitions without reading producer
-(faruki985310) or prior validator (mulayimabi98) source code.
+(agent A) or prior validator (agent B) source code.
 """
 from __future__ import annotations
 

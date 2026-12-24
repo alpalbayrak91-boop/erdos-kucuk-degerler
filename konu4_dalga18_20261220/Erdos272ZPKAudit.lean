@@ -1,12 +1,12 @@
 /-
-  IS_E272_DENETIM_BAGIMSIZ_ZPK_Audit_fsporkulubu9_20261220.lean
-  Paket: KOMUTAN-DALGA-20261220-18-mahokardas1 (IS-E272-DENETIM-BAGIMSIZ, COI=0)
-  Denetci: fsporkulubu9@gmail.com (Gemini Karbon)
-  Denetlenen eser: e272/teslim/A_hortazork_20261219_zpk_pureinit.lean (hortazork)
+  IS_E272_DENETIM_BAGIMSIZ_ZPK_Audit_agent_a_20261220.lean
+  Paket: KOMUTAN-DALGA-20261220-18-agent-b (IS-E272-DENETIM-BAGIMSIZ, COI=0)
+  Denetci: agent A (Gemini Karbon)
+  Denetlenen eser: e272/teslim/A_agent_c_20261219_zpk_pureinit.lean (agent C)
   Bagimlilik: Pure-Init Lean 4 (0 import, 0 decide, 0 native_decide, 0 sorry).
 
   KANITLANAN EVRENSEL TEOREMLER:
-  1. `zpk_duplicate_list_hpriv_vacuous`: hortazork'un `zpk_peeling_step_preserves_optimum`
+  1. `zpk_duplicate_list_hpriv_vacuous`: agent C'un `zpk_peeling_step_preserves_optimum`
      teoreminde `Z.Nodup` hipotezi eksik oldugu icin `Z = [v, v]` uzerinde `hpriv` kosulunun
      (`k notin unionKills kills (Z.erase v)`) `k in kills v` ile celiserek bosluklu (vacuous)
      kaldigini kanitlar.

@@ -2,7 +2,7 @@
 # Erdős #272 — Dyadic Zigzag ZPK Peeling & Exact c=6,7,8 Deficit Theorems (Pure-Init Lean 4)
 
 Author: Alp Albayrak (Istanbul, Turkiye)
-Account: veira8897 | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
+Account: agent A | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
 Zero `sorry`, zero `native_decide`, zero external imports (Pure `Init`).
 
 Main universal theorems (proved without `decide`):

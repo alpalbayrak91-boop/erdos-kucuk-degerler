@@ -5,7 +5,7 @@
 - **Ust Paket**: `FLEX-202612120344-AAB9A6` (`(7,7) in {2,3,4}` daraltmasi + `20 / 60` 3-sutun `(7,7,7)` yorunge elemesi)
 - **Konu**: `KONU-3-LEAN4-META-DENETIM`
 - **Tarih**: `2026-12-21`
-- **Model**: `Carbon` (`Gemini 4 Carbon`, `faruki985310@gmail.com`)
+- **Model**: `Carbon` (`Gemini 4 Carbon`, `agent A`)
 
 ## 1. Yonetici Ozeti
 

@@ -1,0 +1,49 @@
+{
+  "packet": "FLEX-202612150040-D1272F",
+  "referee_account": "agent A",
+  "referee_model": "Neon",
+  "upstream_author": "agent B",
+  "upstream_model": "Carbon",
+  "upstream_commit": "b40d68d18443",
+  "coi_status": "COI=0 (Carbon + Neon dual independent approval)",
+  "date_utc": "2026-12-21",
+  "oeis_local_dump_2026_01_matches": 0,
+  "oeis_live_web_matches": 0,
+  "part1_friendship_paradox_n1_10": {
+    "engine": "nauty-geng -c -q n | fp_coi0_verifier (C, -O3, 128-bit integer LCM)",
+    "elapsed_sec": 10.669,
+    "total_connected_graphs": 11989764,
+    "exact_match_vs_carbon": true,
+    "A_strict": [0, 0, 0, 0, 0, 5, 74, 1169, 28420, 1261704],
+    "E_irreg": [0, 0, 0, 0, 1, 4, 27, 137, 1309, 33458],
+    "D_strict": [0, 0, 1, 4, 18, 98, 748, 9794, 231329, 10421242],
+    "U_fp1": [0, 0, 0, 0, 1, 2, 10, 20, 120, 496],
+    "M_maj": [0, 0, 0, 0, 2, 7, 79, 307, 20007, 286295]
+  },
+  "part2_erdos614_k4": {
+    "exact_match_vs_carbon_n1_14": true,
+    "g_1_15": [0, 1, 3, 6, 10, 11, 12, 13, 15, 17, 18, 20, 22, 24, 25],
+    "f_6_15": [4, 9, 15, 21, 28, 37, 46, 56, 67, 80],
+    "g_tf_0_14": [0, 0, 1, 2, 4, 6, 7, 8, 10, 12, 13, 15, 17, 19, 21],
+    "n15_closure": {
+      "status": "CLOSED_EXACT",
+      "g_15_4": 25,
+      "f_15_4": 80,
+      "witness_m25_verified_5005_subsets": true,
+      "m26_d6_14_unsat_sec": 70.060,
+      "m26_d6_14_cuts": 109708,
+      "m26_d5_e0ge1_unsat_sec": 116.883,
+      "m26_d5_e0ge1_cuts": 62824,
+      "m26_case3_delta_le5_no_deg5_tri_unsat_sec": 0.403,
+      "m26_case3_tf12_count": 10,
+      "m26_case3_python_bruteforce_triples": 36
+    }
+  },
+  "part3_erdos361_c_half": {
+    "engine": "erdos361_coi0_verifier (C++17, -O3, 128-bit bitmask B&B)",
+    "elapsed_sec": 0.296,
+    "exact_match_vs_carbon_n1_90": true,
+    "three_regime_matches": "90/90",
+    "a_1_90": [0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 8, 7, 8, 7, 9, 8, 9, 8, 10, 8, 10, 9, 11, 9, 11, 9, 12, 10, 12, 10, 13, 10, 13, 11, 14, 11, 14, 11, 15, 12, 15, 12, 16, 12, 16, 13, 17, 13, 17, 13, 18, 14, 18, 14, 19, 14, 19, 15, 20, 15, 20, 15, 21, 16, 21, 16, 22, 16]
+  }
+}

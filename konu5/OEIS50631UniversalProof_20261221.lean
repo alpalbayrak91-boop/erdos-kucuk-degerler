@@ -1,6 +1,6 @@
 /-
   OEIS-50631-1F9722-1 (BLG-92A807BE) — Universal Lean 4 Formalization (Pure-Init)
-  Author: Alp Albayrak (Istanbul, Turkiye) / AlpLab Bulut v15 (Carbon, veira8897)
+  Author: Alp Albayrak (Istanbul, Turkiye) / AlpLab Bulut v15 (Carbon, agent A)
   Date: 2026-12-21
 
   Sequence:

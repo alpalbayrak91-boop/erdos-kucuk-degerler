@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 KONU-4-ONCU-ARGE-VITRIN :: IS-HATA-AV-01 Pure-Stdlib + Optional SymPy/Z3 Verifier
-Date: 2026-12-13 UTC | Account: fsporkulubu9@gmail.com
+Date: 2026-12-13 UTC | Account: agent A
 Target: google-deepmind/formal-conjectures
   FormalConjecturesForMathlib/NumberTheory/PracticalNumbers.lean (L43-L44: Nat.IsPractical)
 

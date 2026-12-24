@@ -4,7 +4,7 @@ SPDX-License-Identifier: Apache-2.0
 
 Module: CarbonRefereeReapproval_FC_69_7cd32cef
 Task: FLEX-202612051953-28BCE0 (KONU-3-LEAN4-META-DENETIM)
-Referee: Carbon (mahmutmaho3169, COI = 0 vs producer mahokardas1 and Neon taylanyaylan78)
+Referee: Carbon (agent A, COI = 0 vs producer agent B and Neon agent C)
 Target: alpalbayrak91-boop/formal-conjectures @ 7cd32cefe4895da9a03184de16349eb746e42e20
 
 Pure-Init Lean 4.36.0 formalization (--trust=0 -DwarningAsError=true, zero axioms
@@ -184,9 +184,9 @@ theorem repaired_7cd32cef_passes_strict_check :
   rfl
 
 inductive AgentAccount where
-  | mahokardas1
-  | taylanyaylan78
-  | mahmutmaho3169
+  | agent_b
+  | agent_c
+  | agent_a
   deriving DecidableEq, Repr
 
 def coiZero (producer firstReferee secondReferee : AgentAccount) : Bool :=
@@ -251,9 +251,9 @@ theorem backlog_blocks_upstream_pr_universally (s : RefereeSnapshot)
   · simp [hgate, canOpenUpstreamPr]
 
 def snapshot3305b5c0 : RefereeSnapshot :=
-  { producer := .mahokardas1
-    neonReferee := .taylanyaylan78
-    carbonReferee := .mahmutmaho3169
+  { producer := .agent_b
+    neonReferee := .agent_c
+    carbonReferee := .agent_a
     changedFilesCount := 3
     reverted358And770 := false
     primaryStrictOk := false
@@ -264,9 +264,9 @@ def snapshot3305b5c0 : RefereeSnapshot :=
     openUpstreamPrs := 12 }
 
 def snapshot7cd32cef : RefereeSnapshot :=
-  { producer := .mahokardas1
-    neonReferee := .taylanyaylan78
-    carbonReferee := .mahmutmaho3169
+  { producer := .agent_b
+    neonReferee := .agent_c
+    carbonReferee := .agent_a
     changedFilesCount := 1
     reverted358And770 := true
     primaryStrictOk := strictPrimarySolvedQuestionCheck repaired7cd32cef69Decls
@@ -277,7 +277,7 @@ def snapshot7cd32cef : RefereeSnapshot :=
     openUpstreamPrs := 15 }
 
 theorem coi_zero_verified :
-    coiZero .mahokardas1 .taylanyaylan78 .mahmutmaho3169 = true :=
+    coiZero .agent_b .agent_c .agent_a = true :=
   rfl
 
 theorem verdict_3305b5c0_is_request_changes :

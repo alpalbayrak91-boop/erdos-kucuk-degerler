@@ -1,6 +1,6 @@
 # Erdős #709 — n = 12..16 3-Blok Fark Sistemleri CP-SAT Hadamard Sınırı Taraması (`EYLEM-3920-12010950`)
 
-- **Paket / Eylem**: `EYLEM-3920-12010950` (Hesap: `mulayimabi98`, Konu: `KONU-4-ONCU-ARGE-VITRIN`)
+- **Paket / Eylem**: `EYLEM-3920-12010950` (Hesap: `agent A`, Konu: `KONU-4-ONCU-ARGE-VITRIN`)
 - **Birincil Kaynaklar**: [Erdős Problem #709](https://www.erdosproblems.com/709), [FormalConjectures/ErdosProblems/709.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/709.lean), [van Doorn (2026), arXiv:2601.16972](https://arxiv.org/abs/2601.16972)
 - **Çözücü Ortamı**: İzole sandbox VM (Python 3.11.2, 2 vCPU, OR-Tools CP-SAT `9.14.6206`), maliyet `0.0000 USD` (`alp-bulut` CPU kullanımı `0.0s`).
 - **Yeniden Üretilebilir Kod & Test**: `tools/erdos709_cpsat_hadamard_scan.py`, `tests/test_erdos709_cpsat_hadamard_scan.py`

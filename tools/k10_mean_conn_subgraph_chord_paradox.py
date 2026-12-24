@@ -4,7 +4,7 @@ Single-Chord Paradox on unlabeled trees (n = 3..15).
 100% Pure Python standard library (zero external dependencies, zero floats).
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: SAAT-hortazork-202612051105 (KONU-10-DISIPLINLERARASI-BILIM)
+Package: SAAT-agent-a-202612051105 (KONU-10-DISIPLINLERARASI-BILIM)
 
 Interdisciplinary Motivation:
 - Biochemical Systems / Rule-Based Molecular Complexes (Lemons, Hu & Hlavacek, BMC Bioinformatics 2011)

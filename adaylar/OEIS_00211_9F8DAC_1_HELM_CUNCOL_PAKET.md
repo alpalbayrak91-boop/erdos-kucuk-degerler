@@ -2,8 +2,8 @@
 
 - **Paket Kodu:** `FLEX-202612151002-F11FD2`
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN`
-- **Bagimsiz Dogrulayan Hesap (COI=0):** `hortazork@gmail.com` (`Gemini`; uretici `fsporkulubu9@gmail.com`)
-- **Dayanak:** `V15-TUR-20261215100211-9F8DAC`, `openmath_hasat/chat-e827eb2fc8.md` (`OM-ULTRAMATH #23`, `BITTI`, 788 kayit) ve `K4-COI0-BHUNIA54-HELMQ-OEIS-20261216` (`keremp309@gmail.com`)
+- **Bagimsiz Dogrulayan Hesap (COI=0):** `agent A` (`Gemini`; uretici `agent B`)
+- **Dayanak:** `V15-TUR-20261215100211-9F8DAC`, `openmath_hasat/chat-e827eb2fc8.md` (`OM-ULTRAMATH #23`, `BITTI`, 788 kayit) ve `K4-COI0-BHUNIA54-HELMQ-OEIS-20261216` (`agent C`)
 - **Yazar:** Alp Albayrak (Istanbul, Turkiye)
 - **Durum:** **INSAN GONDERIMINE HAZIR (YZ ile OEIS'e dogrudan gonderim yapilmaz; Carbon ve Neon bagimsiz oy kapisi bekleniyor)**
 
@@ -18,7 +18,7 @@
 %C A000000 Verified independently for n = 3..12 by exact memoized simulation DP in C++17 (plus assumption-free brute force for n = 3, 4 and direct permutation enumeration for v* = x_0 at n = 3..7) and for n = 3..14 by PARI/GP expansion of E'''(x).
 %F A000000 For n >= 7: a(n) = n*(n-3)!*(n^4 - 5*n^3 + 4*n^2 + 30*n - 70).
 %F A000000 E.g.f. third derivative: E'''(x) = 2*(18 + 72*x^2 - 36*x^3 + 13*x^4 - 42*x^5 + 87*x^6 - 82*x^7 + 36*x^8 - 6*x^9)/(1 - x)^6, where [x^{n-3}] E'''(x) = a(n)/(n-3)!.
-%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/verify_cuncol_hn_dual_hortazork.cpp">C++17 and PARI/GP independent verifiers</a>, GitHub (2026).
+%H A000000 Alp Albayrak, <a href="https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/main/tools/verify_cuncol_hn_dual_agent_a.cpp">C++17 and PARI/GP independent verifiers</a>, GitHub (2026).
 %H A000000 C. B. Jacobs, M. E. Messinger, and A. N. Trenk, <a href="https://arxiv.org/abs/2411.02050">The 2-burning number of a graph</a>, arXiv:2411.02050 [math.CO], 2024.
 %K A000000 nonn,easy
 %O A000000 3,1

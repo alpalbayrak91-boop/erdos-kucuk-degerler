@@ -1,6 +1,6 @@
 # STRAT-031983D9F1 — n >= 26 Icin 2-Baglantili c in {8, 9} (0 mod 4)-Serbest Altkubik Graflar: Polya/Otter Ureteci (n <= 75), OR-Tools CP-SAT, 2-Kenar-Degisimli Tabu Arama, Colab Defteri ve Lean 4 Kopru Alt Sinirlari
 
-- **Paket Kodu:** `STRAT-031983D9F1` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `hortazork` | **Maliyet:** `0.0000 USD`
+- **Paket Kodu:** `STRAT-031983D9F1` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A` | **Maliyet:** `0.0000 USD`
 - **Onceki Calisma ve Tekrar Onleme:** `STRAT-234E94B0E9` (`feat/STRAT-234E94B0E9 @ d9c156dda3ef`) cebirsel tersleme (`n = 5c - 7mu`) ve kanonik agac sayimiyla `n <= 35` degerlerini hesaplamis ancak CP-SAT/Tabu arama motoru, Colab defteri (`.ipynb`), `n > 35` genisletmesi ve tam depo `unittest` kosusu uretmemisti. Bu paket `STRAT-234E94B0E9`'u tekrar etmeden 5 yeni, bagimsiz katki ekler.
 - **Birincil Kaynak:** Alp Albayrak (2026), *Graphs without cycles of length divisible by four are far from cubic*, v1.3 (`mod4/density_mod4_v1_3_taslak.tex`; v1.1 DOI: `10.5281/zenodo.24748198`).
 

@@ -4,7 +4,7 @@
   "eylem_id": "EYLEM-59914",
   "problem": "Erdos #1073 (FormalConjectures/ErdosProblems/1073.lean)",
   "oeis_reference": "A256519",
-  "account": "alchengtang7",
+  "account": "agent A",
   "currency": "USD",
   "spent_usd": 0.0,
   "python_version": "3.11.2",
@@ -621,5 +621,5 @@
       "A(x) asimptotik egilim yorumlari (ispat degildir, yalniz sayisal gozlemdir)"
     ]
   },
-  "sha256": "3a508919985139b45bb05ae0b0ee534bc9c05e5912bef4109ec63cca63fd4af7"
+  "sha256": "308abf3132796489691413ab27da55123dfb66215323afdc77c9ef14190c6cbc"
 }

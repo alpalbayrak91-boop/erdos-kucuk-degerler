@@ -408,7 +408,7 @@ def enumerate_gc_balanced_homopolymer(max_run: int, length: int) -> Tuple[int, i
     else:
         s_val, _, _ = enumerate_gc_balanced_homopolymer(max_run, half)
     u_val = (c_val - s_val) // 2 + s_val  # wait: unlabeled pairs! Let us match convention:
-    # Note: in mulayimabi98 convention, U_r(2m) = (C_r(2m) - S_r(2m)) // 2 (strictly asymmetric RC pairs)
+    # Note: in agent A convention, U_r(2m) = (C_r(2m) - S_r(2m)) // 2 (strictly asymmetric RC pairs)
     # Check T31: dnaC1(1)=8, dnaS1(1)=0, dnaU1(1)=4 -> C = S + 2*U! dnaC1(2)=56, dnaS1(2)=8, dnaU1(2)=24 -> 56 = 8 + 2*24!
     u_asymmetric_pairs = (c_val - s_val) // 2
     return c_val, s_val, u_asymmetric_pairs

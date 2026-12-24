@@ -7,7 +7,7 @@
   ],
   "eylem_kodu": "EYLEM-63669",
   "konu": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "hortazork",
+  "hesap": "agent A",
   "dogrulama_zamani_utc": "2026-12-03T21:38:37Z",
   "maliyet_usd": 0.0,
   "durum_etiketi": "KANITLI",
@@ -53,7 +53,7 @@
     "L1": {
       "durum": "DERLENDI",
       "kaynak_epizot": "V15-TUR-20261203182455-E4266D",
-      "dosya": "projects/e272/teslim/L1_mahokardas1_20261203-2120.lean",
+      "dosya": "projects/e272/teslim/L1_agent_c_20261203-2120.lean",
       "boyut_bayt": 8145,
       "sha256": "13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3",
       "exit_code": 0,
@@ -67,7 +67,7 @@
     "L2": {
       "durum": "DERLENDI",
       "kaynak_epizot": "V15-TUR-20261203182455-E4266D",
-      "dosya": "projects/e272/teslim/L2_mahokardas1_20261203-2120.lean",
+      "dosya": "projects/e272/teslim/L2_agent_c_20261203-2120.lean",
       "boyut_bayt": 13221,
       "sha256": "3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db",
       "exit_code": 0,
@@ -84,8 +84,8 @@
       "paket_kodu": "STRAT-EA97A3D694",
       "ortam": "izole_sandbox_vm",
       "dosya": "formal/E272_L3_DegreeTheorem.lean",
-      "hub_dosya": "e272/teslim/L3_hortazork_20261203-2138.lean",
-      "komut": "lake env lean --trust=0 -o L3_hortazork_20261203.olean L3_fix.lean",
+      "hub_dosya": "e272/teslim/L3_agent_a_20261203-2138.lean",
+      "komut": "lake env lean --trust=0 -o L3_agent_a_20261203.olean L3_fix.lean",
       "sure_sn": 149.93,
       "boyut_bayt": 117361,
       "sha256": "794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5",
@@ -126,7 +126,7 @@
       "musait_ram_gib": 32.0,
       "esik_alti_mi": false,
       "baskin_surecler": [
-        "chrome renderer (01-alpalbayrak91, 19-hortazork, 06-mahmutmaho3169, 13-selmanbey72)",
+        "chrome renderer (01-agent-f, 19-agent-a, 06-agent-g, 13-agent-h)",
         "nsmax 10 3 0 1",
         "worker_dalga2_fast.py",
         "docker alplab-lean (v4.37.0-rc1)"

@@ -2,7 +2,7 @@
 """COI=0 Neon blind referee verifier for Erdos Problem 673:
   - OEIS-93043-1F2AED-1: W(n) = sum_{i=0}^{tau(n)-2} d_i * d_{tau(n)-2-i} = n * G(n), n=1..60
   - OEIS-93043-1F2AED-2: S_3 = {1 <= n <= 10^8 : G(n) in Z} (44 terms, 10 new terms > 10^7)
-Written from scratch (stdlib only) without reading producer mahmutmaho3169 Carbon code.
+Written from scratch (stdlib only) without reading producer agent A Carbon code.
 """
 from fractions import Fraction
 import hashlib

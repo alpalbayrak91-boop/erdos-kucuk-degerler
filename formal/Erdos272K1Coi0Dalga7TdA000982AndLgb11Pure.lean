@@ -2,7 +2,7 @@
   AlpLab Formalization : Erdos272K1Coi0Dalga7TdA000982AndLgb11Pure.lean
   Package              : FLEX-202612130947-140C7C
   Topic                : KONU-E272-K1-E-G3 (Erdos Problem 272 — Step E / K1 Dalga 6-7 COI=0 Audit)
-  Account / Model      : mahmutmaho3169 (ultra-6, Gemini Carbon, COI=0 Referee against ultra-3)
+  Account / Model      : agent A (ultra-6, Gemini Carbon, COI=0 Referee against ultra-3)
   Date                 : 2026-12-18
   Cost                 : 0.0000 USD (zero ASCII-36 bytes)
   Toolchain            : Pure-Init Lean 4.36.0 / 4.37.0-rc1 (--trust=0 -DwarningAsError=true)

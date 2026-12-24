@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent Python verification of Erdos #272 dyadic zigzag c=3..6 exact ZPK closure,
 1-private-kill co-optimal extension counts (OEIS A054567(c-2)), and Z_zigzag(c) for c=3..10.
-Account: veira8897 | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
+Account: agent A | Packet: FLEX-202612152246-BC8A61 | Date: 2026-12-22
 """
 import itertools
 import time

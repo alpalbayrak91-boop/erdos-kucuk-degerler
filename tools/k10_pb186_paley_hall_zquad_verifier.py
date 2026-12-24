@@ -1,6 +1,6 @@
 """6p-EDO Homometry Spectral Lifting Verifier and Affine Free-Action Refutation.
 
-Package: KOMUTAN-DALGA-20261213-08-hortazork | Topic: KONU-10-DISIPLINLERARASI-BILIM
+Package: KOMUTAN-DALGA-20261213-08-agent-a | Topic: KONU-10-DISIPLINLERARASI-BILIM
 Python -O compliant: zero ast.Assert nodes, zero chr(36) symbols.
 """
 

@@ -7,7 +7,7 @@ for Erdos Problem #272 General Two-Star Regime (|F| <= C(N,2) + 1) Open Gaps:
 
 Package: STRAT-A8CB688B9C
 Topic: KONU-4-ONCU-ARGE-VITRIN
-Account: parska97
+Account: agent A
 Currency rule: USD only (zero ASCII 36 currency symbols).
 CPU discipline: Zero heavy search on alp-bulut CPU (0.0000 s alp-bulut search CPU).
 """
@@ -660,7 +660,7 @@ def dispatch_bosluk123_modal_sat(
             "status": "OK",
             "paket_kodu": "STRAT-A8CB688B9C",
             "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
-            "hesap": "parska97",
+            "hesap": "agent A",
             "para_birimi": "USD",
             "execution_backend": backend,
             "modal_kullanim_usd": 0.0,

@@ -12,7 +12,7 @@ Bu Pure-Init Lean 4.36.0 modulu, uc disiplinlerarasi ArGe ve COI=0 denetim hatti
    ve `beta >= 2 * sqrt(2)` Mutlak Dongu Sonumleme Duvari (`pro-11` COI=0 uzatimi).
 3. Grup C (T13..T18): TasteTwin TT011 & Grup Film Gecesi (`WatchNight`) Olcek Degismezligi
    Denetimi, Kalai-Smorodinsky Onarimi, Cift-Film Crescendo Siralamasi ve Reed Siniri
-   (`faruki985310` ve `mulayimabi98` COI=0 denetimleri).
+   (`agent A` ve `agent B` COI=0 denetimleri).
 -/
 
 namespace Konu12MontageSuspenseMurrayWatchNight
@@ -511,7 +511,7 @@ theorem T17_double_feature_crescendo_dominates_anticlimax :
 
 #print axioms T17_double_feature_crescendo_dominates_anticlimax
 
-/-- T18: Reed (1998) `omega-Delta-chi` Tavan Bolme Denkligi (`mulayimabi98` IS-YF-REED-ODC COI=0 muhru). -/
+/-- T18: Reed (1998) `omega-Delta-chi` Tavan Bolme Denkligi (`agent B` IS-YF-REED-ODC COI=0 muhru). -/
 theorem T18_reed_omega_delta_chi_ceil_soundness :
     ∀ (chi omega delta : Nat),
       (2 * chi ≤ omega + delta + 2 ↔ chi ≤ (omega + delta + 2) / 2) ∧

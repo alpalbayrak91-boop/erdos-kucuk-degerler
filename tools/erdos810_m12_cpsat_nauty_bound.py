@@ -4,7 +4,7 @@
 & Exhaustive nauty-geng Hereditary Cascade.
 
 Package: STRAT-3181EF3BC9 (merges EYLEM-59799 & Erdos #810 M(12) upper bound closing)
-Topic: KONU-4-ONCU-ARGE-VITRIN | Account: parska97 | Cost: 0.0000 USD | KURAL-3: 0 chr(36).
+Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A | Cost: 0.0000 USD | KURAL-3: 0 chr(36).
 
 Summary of what this script & Modal 1.7.0 runner verify deterministically:
   1. Lower bound M(12) >= 40: explicit 40-edge 12-edge-coloring certificate CERT_12_M40

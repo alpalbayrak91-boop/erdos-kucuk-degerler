@@ -2,19 +2,19 @@
   "sema_versiyonu": "alplab.dogrulanmis_kaynak_linkleri.v2",
   "paket_kodu": "STRAT-D490AF5DB5",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap_id": "fsporkulubu9",
+  "hesap_id": "agent D",
   "birlestirilen_eylemler": {
     "EYLEM-21404": {
       "durum": "KANITLI",
       "sahip": "gpt",
       "dogrudan_kayit_sayisi": 11,
-      "aciklama": "IS-PG-02 (FLEX-202611210132-9EE89E) ve hortazork/759b47ec29217b1f kaynak linkleri birlestirildi ve yeniden acilmamak uzere kanonik deftere baglandi."
+      "aciklama": "IS-PG-02 (FLEX-202611210132-9EE89E) ve agent-a/759b47ec29217b1f kaynak linkleri birlestirildi ve yeniden acilmamak uzere kanonik deftere baglandi."
     },
     "EYLEM-16071": {
       "durum": "YINELENEN",
       "kanonik_eylem_id": 21404,
       "dogrudan_kayit_sayisi": 3,
-      "aciklama": "SAAT-taylanyaylan-202611300420-54baf854c829.md Erdos #655 kaynak linkleri EYLEM-21404 altinda tek defterde toplandi."
+      "aciklama": "SAAT-agent-j-202611300420-54baf854c829.md Erdos #655 kaynak linkleri EYLEM-21404 altinda tek defterde toplandi."
     }
   },
   "olusturulma_zamani_utc": "2026-12-04T21:15:00Z",

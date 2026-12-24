@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: MIT
 /-
   Strat2386188c2dModalParallelSoundness.lean
-  Package: STRAT-2386188C2D (EYLEM-148145) | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9
+  Package: STRAT-2386188C2D (EYLEM-148145) | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A
 
   Pure-Init Lean 4.36.0 module (0 external imports, 0 sorry, 0 custom axioms, 0 native_decide, 0 currency symbols).
   Explicit Theorem Classification (per honest-verification rule):

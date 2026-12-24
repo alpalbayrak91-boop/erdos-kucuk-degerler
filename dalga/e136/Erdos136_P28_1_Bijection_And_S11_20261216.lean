@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: MIT
--- Erdos Problem 136: Pure-Init Lean 4 Formalization (IS-E136-P28-SAT-02, keremp309)
+-- Erdos Problem 136: Pure-Init Lean 4 Formalization (IS-E136-P28-SAT-02, agent A)
 -- Zero Mathlib imports, 0 sorry, universal (decide-free) structural theorems
 
 namespace Erdos136P28S11Part2

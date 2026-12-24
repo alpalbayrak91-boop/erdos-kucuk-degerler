@@ -1,7 +1,7 @@
 # ZAR14X20-N8EQ3-CEPHESI-01: Zarankiewicz z(14, 20; 3, 3) (w = 134) P2 (8:3,7:10,6:5,5:2) Tam Kapanisi (ORB3[3] 7-Sutun Cift-MBF + 7-Cekirdek + 8-Klik Elemesi) ve c_max = 7 (4 Profil) Venn-MIR/MBF Tanilamasi
 
 - **Yazar:** Alp Albayrak, Bagimsiz arastirmaci, Istanbul, Turkiye (ORCID: `0009-0008-9737-4477`)
-- **Tarih / Paket / Hesap:** `2026-12-15` | `FLEX-202612120344-AAB9A6` | `KONU-3-LEAN4-META-DENETIM` | `veira8897` | Maliyet: `0.0000 USD`
+- **Tarih / Paket / Hesap:** `2026-12-15` | `FLEX-202612120344-AAB9A6` | `KONU-3-LEAN4-META-DENETIM` | `agent A` | Maliyet: `0.0000 USD`
 - **Ust Temel:** `BLG-OM-9EB3A866` (`V15-TUR-20261212034410-C4B6FE`, kosulsuz `n_8 <= 3`), `ZAR14X20-ZINCIR-BIRLESTIR-01` (`1,827 / 1,857` birlesik zincir), `ZAR14X20_W134_N8EQ3_P1P2_MONOGRAFI_20261214.md` (`P1` tam kapanisi + `P2 ORB3[16]` kapanisi).
 
 ## 1. Yonetici Ozeti ve Sayisal Ilerleme

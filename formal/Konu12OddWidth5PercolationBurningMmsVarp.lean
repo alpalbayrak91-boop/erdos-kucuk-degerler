@@ -715,13 +715,13 @@ theorem grid_bootstrap_burning_universal_lower_bound_n (n rounds : Nat) (p : Nat
 /-- Theorem 12: Corner-Augmented `n = 4k + 1` Cross-Bridge Theorem:
     For every `k : Nat`, appending the quadrant corners during post-seed spread
     completes burning of `P_{4k+1} x P_{4k+1}` in `6k + 2 = ceil(3*(4k + 1) / 2)` rounds,
-    strictly improving `mulayimabi98`'s `6k + 3` bound by 1 round! -/
-theorem corner_augmented_4k1_strictly_improves_mulayim (k : Nat) :
+    strictly improving `agent A`'s `6k + 3` bound by 1 round! -/
+theorem corner_augmented_4k1_strictly_improves_agent_a (k : Nat) :
     let n := 4 * k + 1
     let tCorner := 6 * k + 2
-    let tMulayim := 6 * k + 3
+    let tAgentA := 6 * k + 3
     let ceil3nHalf := (3 * n + 1) / 2
-    tCorner = ceil3nHalf ∧ tCorner < tMulayim := by
+    tCorner = ceil3nHalf ∧ tCorner < tAgentA := by
   dsimp only
   omega
 

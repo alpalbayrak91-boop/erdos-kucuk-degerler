@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent Carbon blind-referee verifier for OEIS-52301-0AC254-1 (S_STRIP_7).
 
-Account: veira8897 (COI=0; producer account is alchengtang7@gmail.com; producer code NOT read).
+Account: agent A (COI=0; producer account is agent B; producer code NOT read).
 Candidate: 14-regular C_n^7 strip transfer operator terminal path counts S_STRIP_7 (offset=1).
 Claimed terms: [1, 7, 63, 551, 3953, 22439, 106111, 559801, 2665447, 13123952].
 

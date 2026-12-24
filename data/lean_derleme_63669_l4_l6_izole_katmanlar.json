@@ -2,7 +2,7 @@
   "paket_kodu": "PAKET-E63669-L4L6-ISO-BUILD-20261205",
   "ust_paket": "STRAT-37F4894941",
   "eylem_id": "EYLEM-63669",
-  "hesap": "mulayimabi98",
+  "hesap": "agent A",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
   "cost_usd": "0.0000 USD",
   "toolchain": "leanprover/lean4:v4.33.1",
@@ -194,8 +194,8 @@
       "utc_completed": "2026-12-04T19:42:18Z"
     }
   ],
-  "teslim_hesap": "mulayimabi98",
-  "derleme_hesap": "alpeinstein2018",
+  "teslim_hesap": "agent A",
+  "derleme_hesap": "agent B",
   "trust0_import_probe": {
     "probe_id": "L4_L6_import_trust0",
     "exit_code": 0,

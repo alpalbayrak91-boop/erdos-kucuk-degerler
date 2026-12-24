@@ -1,7 +1,7 @@
 {
   "paket_kodu": "STRAT-37F4894941",
   "eylem_id": "EYLEM-63669",
-  "hesap": "alpeinstein2018",
+  "hesap": "agent A",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
   "cost_usd": "0.0000 USD",
   "toolchain": "leanprover/lean4:v4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
@@ -629,7 +629,7 @@
   "paket_l4_l6_sync": {
     "paket_kodu": "PAKET-E63669-L4L6-ISO-BUILD-20261205",
     "ust_paket": "STRAT-37F4894941",
-    "hesap": "alpeinstein2018",
+    "hesap": "agent A",
     "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
     "cost_usd": "0.0000 USD",
     "qd16_prefetch": {

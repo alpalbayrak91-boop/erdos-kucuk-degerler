@@ -2,7 +2,7 @@
 formal/Konu12HeilbronnAndFibDiffSoundness.lean
 
 WHAT THIS FILE PROVES (Pure-Init Lean 4, --trust=0, zero sorry, zero decide,
-zero Classical.choice — repaired under ALLEAN-DZ-KOTA-K3-alpess758-202612090005
+zero Classical.choice — repaired under ALLEAN-DZ-KOTA-K3-agent-a-202612090005
 / IS-MASA4-KOSULLU-DUZELTME-20261209 by removing `omega` from Theorems 1-3):
 1. Heilbronn Pigeonhole Triangulation Core (`heilbronn_pigeonhole_min_bound`):
    for all n >= 3, A, m : Nat, if (n - 2) * m <= A, then m <= A / (n - 2).

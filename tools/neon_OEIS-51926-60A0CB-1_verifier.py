@@ -3,7 +3,7 @@
 
 Sequence: Terminal walk sequence s_m^{(7)} of the 14-regular circulant corridor
 C_n^7 strip transfer operator (offset 1).
-Account: veira8897 (COI=0; producer code never read or copied).
+Account: agent A (COI=0; producer code never read or copied).
 
 Dual-engine independent verification:
   - Engine A: Exact sparse strip transfer operator constructed from first principles

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """KONU-10 Independent Exact Enumerator for:
-- IS-AFARUKI-C9B524 (S1): Labeled induced C4-free (equiv. 2K2-free) graphs, n=1..7
-- IS-AFARUKI-BF432F (S2): Labeled 2-colorings of 3-subsets avoiding monochromatic K4^(3), m=1..6
+- IS-AGENT-A-C9B524 (S1): Labeled induced C4-free (equiv. 2K2-free) graphs, n=1..7
+- IS-AGENT-A-BF432F (S2): Labeled 2-colorings of 3-subsets avoiding monochromatic K4^(3), m=1..6
 Zero chr(36) policy enforced.
 """
 from __future__ import annotations

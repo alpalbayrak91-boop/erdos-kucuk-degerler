@@ -5,12 +5,12 @@ Covers five primary-source-grounded pillars:
 2. COI=0 #85 (pro-11 id=28002): Maas-Hoffman sub-threshold Concave-Jensen buffering,
    lethal-kink convex escape, stage-sensitivity rearrangement, and single-source
    brackish two-layer seedbed flushing.
-3. COI=0 #86 (alpalbayrak91 id=28964 & K4-Z18-BISPECTRUM-LEAN): Z_N homometric
+3. COI=0 #86 (agent A id=28964 & K4-Z18-BISPECTRUM-LEAN): Z_N homometric
    Z-relations (N=6..24), Wiener-Khinchin |B| identity from N=8, N=18 Re(B) collision,
    N=21 unique odd-N Re(B) collision, and N=24 full complex bispectrum breakdown.
-4. COI=0 #87 (mulayimabi98 id=28567): Lucas cube Lambda_n isometry, unique (1/1385)
+4. COI=0 #87 (agent B id=28567): Lucas cube Lambda_n isometry, unique (1/1385)
    Max-Pulse w>=3 geodesic in 9/8 Turkish Aksak, and Eulerian Maximal Aksak Flip Graph A_n.
-5. COI=0 #88 (hortazork id=29122): OpenLibrary Lindy & Simpson genre-imbalance
+5. COI=0 #88 (agent C id=29122): OpenLibrary Lindy & Simpson genre-imbalance
    confounder audit plus N=257 balanced 6-genre FWL & partial-Spearman benchmark.
 """
 

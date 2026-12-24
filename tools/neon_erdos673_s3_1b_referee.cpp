@@ -1,5 +1,5 @@
 // Clean-room Neon C++17 lossless-pruned exact exhaustive scanner for Erdos #673 / A227993
-// Package: PAKET-K4-ERDOS673-NEON-S3-20261205 | Account: keremp309
+// Package: PAKET-K4-ERDOS673-NEON-S3-20261205 | Account: agent A
 //
 // Formally proven lossless pruning rules (see formal/Erdos673GeneralHeightAndSmoothness.lean):
 //   (R1) n = 1: G(1) = 0 in Z.

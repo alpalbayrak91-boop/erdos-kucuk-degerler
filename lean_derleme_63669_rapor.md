@@ -1,6 +1,6 @@
 # EYLEM-63669 Izole Tek-Is-Parcacigi Lean 4 Kurtarma ve Katman Raporu
 
-- **Paket / Eylem / Hesap:** `STRAT-37F4894941` | `EYLEM-63669` (tekrar=2) | `alpeinstein2018`
+- **Paket / Eylem / Hesap:** `STRAT-37F4894941` | `EYLEM-63669` (tekrar=2) | `agent A`
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN`
 - **Maliyet:** `0.0000 USD` (ek ucretli API veya bulut harcamasi yapilmadi)
 - **Toolchain:** `leanprover/lean4:v4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)` + Pure-Init `leanprover/lean4:v4.36.0`
@@ -103,7 +103,7 @@ Paylasimli `.lake` agacina yazma yapmadan ve `cp -al` hardlink olusturmadan `~/d
 
 ## 5. PAKET-E63669-L4L6-ISO-BUILD-20261205: L4 ve L6 Izole Derlemesi ve formal/erdos272/ Senkronizasyonu
 
-- **Paket / Ust Paket / Maliyet:** `PAKET-E63669-L4L6-ISO-BUILD-20261205` (`STRAT-37F4894941`) | `KONU-4-ONCU-ARGE-VITRIN` | `alpeinstein2018` | `0.0000 USD`.
+- **Paket / Ust Paket / Maliyet:** `PAKET-E63669-L4L6-ISO-BUILD-20261205` (`STRAT-37F4894941`) | `KONU-4-ONCU-ARGE-VITRIN` | `agent A` | `0.0000 USD`.
 - **Canli Kabul Kapisi ve QD=16 Onbellek Isitma:** Derleme baslangicinda `37952.6 MiB` kullanilabilir RAM, `18.18` 1-dk konak yuku ve `active_hardlink_pids = []` ile `ADMITTED_SINGLE_WORKER_ZERO_SWAP_SPILL` onayi alindi; `11,530` adet `.olean` dosyasi (`2,168.44 MiB`) `QD=16` ile `7.2713` saniyede OS sayfa onbellegine isitildi.
 - **`L6` (`formal/Erdos272L6Witness17Card134.lean`, Kaynak `sha256=b4d406b6c1cb74df457f1345df3b5e8142e5d4ef400306d42fdad4f7f33b81b1`, `14,631` B):** `lean -j 1 -DwarningAsError=true` altinda `EXIT=0`, `46.962` sn, `7146.24 MiB` tepe RSS ile derlendi; `.olean` `sha256=975e6ea4201b338c81cc48982e356790383a95c547f3cd216b26165a6e6bbaf7` (`959,008` B, `nlink=1`). Bagimsiz Python denetimi (`verify_erdos272_l6_witness_source`) `134 = C(17,2) - 2` alt kumenin tamaminda `z = 9`, `Q` ile bos olmayan AP kesisimi ve `C(134,2) = 8,911` ikili AP kesisimini (`|S|=2: 12`, `|S|=3: 111`, `|S|=4: 8`, `|S|=5: 3`) dogruladi.
 - **`L4` (`formal/Erdos272L4SharpDegreeTheorem.lean`, Kaynak `sha256=147dddb096d70b2f745e53edee414683e318fcb07ccfebf362ced9ca6c3e0ec7`, `139,399` B):** `lean -j 1 -DwarningAsError=true` altinda `EXIT=0`, `349.2` sn, `7444.42 MiB` tepe RSS ile derlendi; `.olean` `sha256=42800a302447bb8aeb9d4940db5f30e3031a984c4ee6053601d09c5e2537f719` (`10,403,240` B, `nlink=1`). Bagimsiz kucuk-N tam taramasi (`verify_erdos272_l4_sharp_small_n(6)`) `N = 3..6` uzerindeki `298` `(z, Q)` ciftinin tamaminda `max |G| <= C(N,2) - 1` (`N=3: 2`, `N=4: 5`, `N=5: 9`, `N=6: 14`, `74` keskin esitlik tanigi) sinirini dogruladi.

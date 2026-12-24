@@ -1,13 +1,13 @@
 /-!
 Independent COI=0 Cross-Family Second Referee Universal Proofs
 Task: IS-GUNDEM01-E878-IKINCI-HAKEM (source: FLEX-202612121001-6AB6E4)
-Referee Account: veira8897 (COI=0 vs fsporkulubu9, hortazork, gugilokan7)
+Referee Account: agent A (COI=0 vs agent B, agent C, agent D)
 Pure Lean 4 (no Mathlib import, no sorry).
 Universal theorems proved via algebraic rewriting and `omega`; finite
 arithmetic witness checks explicitly marked as `decide`.
 -/
 
-namespace ErdosSecondRefereeVeira8897
+namespace ErdosSecondRefereeAgentA
 
 /-- Chen & Ning (arXiv:2609.15330) join-construction edge count at parameter a. -/
 def joinEdges (k n a : Nat) : Nat :=
@@ -90,4 +90,4 @@ theorem erdos878_gain_witnesses_979_and_1963 :
 #print axioms erdos703_ff_10_2_eq_271
 #print axioms erdos878_gain_witnesses_979_and_1963
 
-end ErdosSecondRefereeVeira8897
+end ErdosSecondRefereeAgentA

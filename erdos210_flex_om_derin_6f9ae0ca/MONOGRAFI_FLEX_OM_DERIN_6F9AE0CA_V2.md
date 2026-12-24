@@ -1,7 +1,7 @@
 # FLEX-OM-DERIN-6F9AE0CA: V15-TUR-20261214051626-406237 (IS-LEANKAPI-E210-7, Erdos210.erdos_210.variants.seven) Tam Kaynak, Canli --trust=0 Denetim ve Erdos #210 Kucuk Degerler (f(3)..f(8), OEIS A003034) Lean 4 + Mathlib Genisletmesi
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID `0009-0008-9737-4477`
-- **Paket / Konu / Hesap:** `FLEX-OM-DERIN-6F9AE0CA` | `KONU-4-ONCU-ARGE-VITRIN` | `veira8897@gmail.com`
+- **Paket / Konu / Hesap:** `FLEX-OM-DERIN-6F9AE0CA` | `KONU-4-ONCU-ARGE-VITRIN` | `agent A`
 - **Gercek Model / Maliyet (KURAL-3):** `Gemini` | `0.0000 USD` | ASCII-36 bayti: `0`
 - **Onceki Tur Iliskisi (TEKRAR ETME):** `V15-TUR-20261219074717-204333` (Neon) bu pakette (a), (b), (c) denetimini teslim etmisti. Bu turda hem (a), (b), (c) bastan canli olarak yeniden dogrulanmis, hem de onceki turun uzerine yeni bir Lean 4 + Mathlib modulu (`Erdos210SmallValuesExt.lean`: `f 3 = 3`, `f 4 = 3`, `f 5 = 4`, `f 6 = 3`, `f 8 <= 4`, `exit=0`, `15.660 s`, yalniz standart aksiyomlar) ve 3-motorlu `e210_small_values_and_boroczky_verifier.py` (`T3, NP4, NP5, Q6, KM7, B8, B12`) eklenmistir.
 

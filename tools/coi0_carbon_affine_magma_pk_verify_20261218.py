@@ -6,16 +6,16 @@ Closed-Form Suite, and Formal Refutation of OEIS-13554-802359-1 (3442 -> True 34
 
 Task: GRV-AFFMAGMA-OEIS-COI0-20261215 (Package: FLEX-202612131810-5EF035)
 Candidates Audited:
-  1. OEIS-81036-BCB46C-1 (M_aff(1..20), offset=1, producer fsporkulubu9@gmail.com) -> ONAY (20/20)
+  1. OEIS-81036-BCB46C-1 (M_aff(1..20), offset=1, producer agent B) -> ONAY (20/20)
      + Extended dynamically to n = 1..30:
        [1, 6, 12, 26, 28, 70, 52, 76, 83, 166, 120, 304, 170, 308, 336, 258, 284, 494, 356, 718,
         620, 716, 516, 890, 563, 1016, 634, 1336, 826, 1938]
      + Closes producer script gap where n = 17..20 were hardcoded rather than computed.
   2. OEIS-13554-802359-1 (M_aff(2^k) for k=1..6 claimed as [6, 26, 76, 258, 908, 3442],
-     producer mahmutmaho3169@gmail.com) -> RED (Refuted at k=6, n=64: true M_aff(64) = 3446).
+     producer agent C) -> RED (Refuted at k=6, n=64: true M_aff(64) = 3446).
      Root cause exposed: erroneous interior nilpotent formula phi(p^e1)*phi(p^e2) gave
      M_{2,3}(2^6) = M_{3,2}(2^6) = 2 instead of true 4 on stratum (4, 8) mod 64.
-Referee Account: mulayimabi98@gmail.com (Gemini 4 Carbon, COI=0 vs both producers)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs both producers)
 Date: 2026-12-18 UTC | Cost: 0.0000 USD
 Compliance: KURAL-3 compliant, python3 -O safe, 0 ast.Assert, 0 ASCII-36, zero producer imports.
 """
@@ -1091,7 +1091,7 @@ def run_all_checks(max_full_sn: int = 10, max_twin_n: int = 30) -> dict[str, obj
         "package_code": "FLEX-202612131810-5EF035",
         "approved_candidate": "OEIS-81036-BCB46C-1",
         "refuted_candidate": "OEIS-13554-802359-1",
-        "referee_account": "mulayimabi98@gmail.com",
+        "referee_account": "agent A",
         "coi_zero": True,
         "model": "Gemini 4 Carbon",
         "cost_usd": "0.0000 USD",

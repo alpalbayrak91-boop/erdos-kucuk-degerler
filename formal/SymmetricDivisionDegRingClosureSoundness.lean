@@ -1,7 +1,7 @@
 /-!
 # Symmetric Division Deg Index (SDD) Ring-Closure Paradox: Universal Algebraic Soundness
 
-Author: hortazork@gmail.com (KONU-10-DISIPLINLERARASI-BILIM)
+Author: agent A (KONU-10-DISIPLINLERARASI-BILIM)
 Date: 2026-12-08
 Cost: 0.0000 USD (zero chr(36))
 Reference: Vukicevic & Gasperov (2010), Croat. Chem. Acta 83(3):243-260; Vukicevic (2011), doi:10.5562/cca1666

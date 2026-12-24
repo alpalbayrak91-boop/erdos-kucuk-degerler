@@ -1,6 +1,6 @@
 # STRAT-EB38622969 (v22): Shannon C_7^5 & Ramsey R(3,10;40) Canli Colab Standart CPU Deneyleri
 
-- **Paket:** `STRAT-EB38622969` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `gugilokan7` | **Dis Harcama:** `0.0000 USD`
+- **Paket:** `STRAT-EB38622969` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A` | **Dis Harcama:** `0.0000 USD`
 - **Tarih (UTC):** `2026-12-08`
 - **Colab Bakiye & Tuketim:** Baslangic `1748.30 CU`, Shannon sonrasi `1748.30 CU` (net `0.00 CU`), Ramsey sonrasi `1747.90 CU` (hesap geneli `0.40 CU` delta; 4 paralel baska ajan oturumu dahil, 2-vCPU Standart CPU katmaninda tahmini pay `~0.007 CU`). Kalan havuz: `1747.90 / 1800.00 CU` (`%97.11` atil). Her iki oturum `topla --kapat` ile kapatildi.
 

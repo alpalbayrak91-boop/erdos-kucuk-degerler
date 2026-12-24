@@ -3,7 +3,7 @@
 
 Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`, 0 `sorryAx`, 0 `Classical.choice`).
 Proves universal (`forall`) arithmetic and structural edge-conservation laws governing the
-`DALGA-E585-120401-gugilokan7` constructions that beat all 8 consecutive live-table records
+`DALGA-E585-120401-agent-a` constructions that beat all 8 consecutive live-table records
 for `n = 31..38` (+8 cumulative edges):
 
 1. Universal `forall` theorems (`tip2_edge_identity`, `downward_deg5_deletion_edges`,

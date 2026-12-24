@@ -2,7 +2,7 @@
 """Clean-room independent Neon verifier for Erdos Problem #673 and OEIS A227993.
 
 Package: PAKET-K4-ERDOS673-NEON-S3-20261205
-Account: keremp309 (Neon COI=0 referee vs mahmutmaho3169 Carbon FLEX-202612022147-7A3958)
+Account: agent A (Neon COI=0 referee vs agent B Carbon FLEX-202612022147-7A3958)
 Dependencies: Python 3 stdlib only (no third-party packages, no floating point).
 """
 
@@ -276,7 +276,7 @@ def verify_all(exhaustive_limit: int = 50000, prime_limit: int = 53) -> Dict[str
     return {
         "status": "PASS",
         "package": "PAKET-K4-ERDOS673-NEON-S3-20261205",
-        "account": "keremp309",
+        "account": "agent A",
         "referee_family": "neon",
         "exhaustive_fraction_limit": exhaustive_limit,
         "exhaustive_hits_count": len(ex_hits),

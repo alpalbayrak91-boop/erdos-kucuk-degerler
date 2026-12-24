@@ -2,7 +2,7 @@
 """Independent Carbon COI=0 clean-room verifier for Gem-induced-minor-free graphs (n=1..10)
 and closed-form 2-connected / 3-connected cograph & Gem-IM-free sequences.
 
-Written independently for PAKET-K12-GEM-IMINOR-N10-CARBON-COI0-20261206 (gugilokan7).
+Written independently for PAKET-K12-GEM-IMINOR-N10-CARBON-COI0-20261206 (agent A).
 Cross-checks:
   1. Direct nauty-geng enumeration of all connected unlabeled graphs for n = 1..10
      (11,716,571 connected graphs at n=10) via an independent C11/POSIX clean-room solver:

@@ -1,7 +1,7 @@
 /-!
 # KONU-12 Dalga-6: Tek-Uzunluklu 3-Katmanli Prizma (C_{2m+1} x P_3) 7. Derece OGF Yasasi,
 # 4-Yuzey Topolojik Perkolasyon Siniflandirmasi (Torus vs Klein Sisesi Yonelimsizlik Degismezligi)
-# ve 3x COI=0 Denetim / Onarim Teoremleri (pro-11 Tur-1/Tur-2, keremp309 AG3 Buchbinder-Naor)
+# ve 3x COI=0 Denetim / Onarim Teoremleri (pro-11 Tur-1/Tur-2, agent A AG3 Buchbinder-Naor)
 
 Yazar: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
 Tarih: 2026-12-06
@@ -460,7 +460,7 @@ theorem four_surface_recurrence_degree_ladder :
     (2 + 5 = 7) ∧ (1 + 4 = 5) ∧ (1 + 3 = 4) ∧ (0 + 3 = 3) ∧ (2 + 0 = 2) ∧ (1 + 0 = 1) := by
   refine ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-! ## Bolum III: 3x COI=0 Filo Denetimi ve Tam Onarim Teoremleri (pro-11 Tur-1/Tur-2, keremp309 AG3) -/
+/-! ## Bolum III: 3x COI=0 Filo Denetimi ve Tam Onarim Teoremleri (pro-11 Tur-1/Tur-2, agent A AG3) -/
 
 /-- 4-odali terk-etmesiz homojen serginin S^3 olceginde (a0 = S^3) tam verim hesaplayicisi -/
 def museumReward4S3 (S alpha rho : Nat) (b0 b1 b2 b3 : Bool) : Nat :=
@@ -540,12 +540,12 @@ theorem candia_discriminant_nonneg_zero_decide (p q r s : Int) (hr : 0 ≤ r) (h
   have hrs : 0 ≤ r * s := Int.mul_nonneg hr hs
   omega
 
-/-- keremp309 Konu5Ag3EmpiricalLhCalibrationSoundness.lean bnShadowStep semasinin birebir kopyasi (COI=0) -/
+/-- agent A Konu5Ag3EmpiricalLhCalibrationSoundness.lean bnShadowStep semasinin birebir kopyasi (COI=0) -/
 def auditBnShadowStep (lStar ratioBps : Nat) : Nat → Nat
   | 0 => lStar
   | k + 1 => (auditBnShadowStep lStar ratioBps k * ratioBps) / 10000
 
-/-- Teorem 18 (COI=0 keremp309 AG3 Buchbinder-Naor Kuantum-Alti Donma Tanigi):
+/-- Teorem 18 (COI=0 agent A AG3 Buchbinder-Naor Kuantum-Alti Donma Tanigi):
     T10 teoremindeki 10000 <= ratioBps kosulu tek basina kesin ilerleme uretmez:
     lStar = 9999 ve ratioBps = 10001 (> 10000) iken tamsayi taban bolmesi yuzunden
     auditBnShadowStep 9999 10001 k = 9999 her k in Nat icin sonsuza dek donar! -/
@@ -572,7 +572,7 @@ private theorem div_10000_step_helper (cur ratioBps : Nat)
   rw [Nat.mul_div_cancel (cur + 1) hpos] at hdiv
   exact hdiv
 
-/-- Teorem 19 (COI=0 keremp309 AG3 Kesin Ilerleme ve Donmama Koprusu):
+/-- Teorem 19 (COI=0 agent A AG3 Kesin Ilerleme ve Donmama Koprusu):
     T2'nin garanti ettigi 10000 <= lStar (ozellikle 1000000 <= lStarMicro) alt siniri
     10001 <= ratioBps ile birlestirildiginde her adim k -> k + 1 en az +1 kesin artis uretir! -/
 theorem ag3_bn_shadow_strict_progress (lStar ratioBps k : Nat)
@@ -589,7 +589,7 @@ theorem ag3_bn_shadow_strict_progress (lStar ratioBps k : Nat)
     refine ⟨hge_next, ?_⟩
     exact div_10000_step_helper (auditBnShadowStep lStar ratioBps (n + 1)) ratioBps hge_next hr
 
-/-- Teorem 20 (COI=0 keremp309 AG3 Her H* Tavanina Sonlu Adimda Erisilebilirlik):
+/-- Teorem 20 (COI=0 agent A AG3 Her H* Tavanina Sonlu Adimda Erisilebilirlik):
     10000 <= lStar ve 10001 <= ratioBps altinda her k in Nat icin lStar + k <= bnShadowStep(k) olup,
     herhangi bir kalibre edilmis H* tavani k = H* - lStar adimda kesin olarak yakalanir veya asilir. -/
 theorem ag3_bn_shadow_reaches_any_ceiling (lStar ratioBps hStar : Nat)

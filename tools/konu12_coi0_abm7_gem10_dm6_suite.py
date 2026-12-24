@@ -2,7 +2,7 @@
 """
 KONU-12 COI=0Referee & Exact Extension Suite (`konu12_coi0_abm7_gem10_dm6_suite.py`).
 
-Covers three independent open KONU-12 jobs (COI=0, authored by Neon / mulayimabi98):
+Covers three independent open KONU-12 jobs (COI=0, authored by Neon / agent A):
   1. IS-BLG-2181035D (Boros, Erdos, Turan, arXiv:2612.03877v1, 2026-12-02):
      - Independent pure-stdlib 2-bit slice signature-compression + S_k-orbit verifier
        for ABM Boolean functions up to n = 7 (M(7) = 2,414,682,040,998,

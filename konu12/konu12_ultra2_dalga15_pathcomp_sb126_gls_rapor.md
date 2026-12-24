@@ -1,7 +1,7 @@
 # KONU-12 Dalga-15 (ultra-2, COI=0): Kara-Kutu Yol-Karsilastirmali PR&R APSP ve Sonek-Yuruyusu Yeniden Agirliklandirmasi, 126-Yillik OpenAlex Uyuyan Guzel Metrolojisi ve S_3-Weyl Korelasyonlu Panel Oylama Odalari
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID `0009-0008-9737-4477`
-- **Yuva / Rol / Maliyet:** `ultra-2` (`alpeinstein2018@gmail.com`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
+- **Yuva / Rol / Maliyet:** `ultra-2` (`agent A`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
 - **Konu:** `KONU-12-NE-YAPABILIRIZ` (Dalga-15, Kumulatif COI=0 Denetim `#43..#45`)
 
 ## 1. Birincil Kaynaklar
@@ -10,7 +10,7 @@
 3. Nitzan, S., Paroush, J. (1982), *Optimal Decision Rules in Uncertain Dichotomous Choice Situations*, International Economic Review 23(2), 289-297 (`https://doi.org/10.2307/2526438`); Horvitz, D. G., Thompson, D. J. (1952), *JASA* 47(260), 663-685 (`https://doi.org/10.1080/01621459.1952.10483446`); Rogan, W. J., Gladen, B. (1978), *Estimating prevalence from the results of a screening test*, American Journal of Epidemiology 107(1), 71-76 (`https://doi.org/10.1093/oxfordjournals.aje.a112510`); Zaslavsky, T. (1975), *Facing up to arrangements: face-count formulas for partitions of space by hyperplanes*, Mem. Amer. Math. Soc. 1(154).
 
 ## 2. Sira-1: Gercek Kara-Kutu Yol-Karsilastirmali PR&R APSP, Sonek-Yuruyusu Potansiyelsiz Negatif Agirlik Cozumu ve Zaman-Iskontolu Monotonluk Ikiligi (COI=0 Denetim #43: V15-TUR-20261208063459-E0DEC1)
-- **COI=0 Denetim Bulgulari (`mulayimabi98@gmail.com`, `tools/konu12_pruned_report_and_run_apsp_20261208.py`):**
+- **COI=0 Denetim Bulgulari (`agent B`, `tools/konu12_pruned_report_and_run_apsp_20261208.py`):**
   1. **Kahin-Atlama (Oracle-Bypass) Hatasi:** Orijinal betik `heapq.heappush` ve `heapq.heappop` icinde ham `float` agirliklari dogrudan Python `<` operatoruyle karsilastirarak tum oncelik kuyrugu karsilastirmalarini `PathComparisonOracle` disinda birakmis; raporlanan `PRR/(n*m) <= 0.512` orani sayilmayan yigin islemlerinin yapay sonucu olarak uretilmistir.
   2. **Sifir-Budama (Dead-Code Pruning) Hatasi:** Tek-kaynakli `settled[s][v] = True` yapisinda her `(u, v)` kenari kaynak basina en fazla bir kez ziyaret edildiginden `reported_last[s]` kumesi **sifir kenar** budamistir (`n = 16` yogun grafta `pruned=True` icin `933`, `pruned=False` icin `933` karsilastirma; `first_edge` hicbir yerde okunmamistir).
   3. **Negatif Kenar ve Negatif Dongu Cokusu:** `arXiv:2612.10885v1` keyfi reel kenar agirliklarini ve negatif dongu tespitini cozdugu halde, orijinal betik 3 dugumlu negatif kenarli DAG uzerinde (`0->1: 1.0, 0->2: 2.0, 2->1: -2.0`) gercek en kisa yol `0.0` yerine yanlis `1.0` dondurmektedir.

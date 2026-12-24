@@ -2,7 +2,7 @@
 # Mean Connected Induced Subgraph Order: Single-Chord Paradox & Monotonicity
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: SAAT-hortazork-202612051105 (KONU-10-DISIPLINLERARASI-BILIM)
+Package: SAAT-agent-a-202612051105 (KONU-10-DISIPLINLERARASI-BILIM)
 
 ## Scope Declaration (What this file proves and does NOT prove)
 - PROVES UNIVERSALLY (for all natural numbers, with zero `sorry`, zero `decide`, zero custom axioms):

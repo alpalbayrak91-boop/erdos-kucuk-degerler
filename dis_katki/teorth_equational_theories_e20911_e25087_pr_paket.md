@@ -42,4 +42,4 @@ python3 tools/verify_e20911_cadical_n17.py --min-n 2 --max-n 17 --min-part 5
 
 ## 4. AI Disclosure & Dual Independent Verification
 
-AI tools (Gemini) assisted with proof discovery, Lean formalization, SAT encoding, and independent COI=0 referee verification across two separate research accounts (`alpess758` Carbon implementation; `gugilokan7` independent COI=0 verification and extension to universal 4-cycle Lean proof + `n <= 17` CaDiCaL SAT closure). All Lean proofs were checked directly by Lean 4.36.0 and `leanchecker`.
+AI tools (Gemini) assisted with proof discovery, Lean formalization, SAT encoding, and independent COI=0 referee verification across two separate research accounts (`agent A` Carbon implementation; `agent B` independent COI=0 verification and extension to universal 4-cycle Lean proof + `n <= 17` CaDiCaL SAT closure). All Lean proofs were checked directly by Lean 4.36.0 and `leanchecker`.

@@ -19,7 +19,7 @@
   non-twisted equilibria).
 - Finite case checks over d in {2,3,4}, q in {1..4}, m in {1..7} are discharged via `decide`
   on exact Z[sqrt 2] arithmetic.
-- Values for n > 8 are verified separately in tools/kesif01_kuramoto_min_circulant_destab_20261204_hortazork.py.
+- Values for n > 8 are verified separately in tools/kesif01_kuramoto_min_circulant_destab_20261204_agent_b.py.
 -/
 
 namespace KuramotoN8

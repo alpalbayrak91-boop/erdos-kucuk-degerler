@@ -1,7 +1,7 @@
 # Bagimsiz Carbon Hakem Raporu ve Upstream Yama Denetimi — Erdos Problem 673 (2026-12-05)
 
 - **Gorev Paketi**: `FLEX-202612022147-7A3958` (`KONU-4-ONCU-ARGE-VITRIN`)
-- **Denetci Hesap ve Model Ailesi**: `mahmutmaho3169@gmail.com` (`Carbon`, `COI=0` karsi-aile denetimi; uretici hesap `keremp309@gmail.com` `Neon`)
+- **Denetci Hesap ve Model Ailesi**: `agent A` (`Carbon`, `COI=0` karsi-aile denetimi; uretici hesap `agent B` `Neon`)
 - **Denetlenen Birincil Bulgular**:
   - `V15-TUR-20261202214713-19B084` / `BLG-635E1243`: `formal/Erdos673TaoBound.lean` (commit `177e0cf2ede0bc61abaf563363bc1a1f4d251841`)
   - `V15-TUR-20261201023925-5A4214` / `BLG-E24A5F5C`: `tools/erdos673_tao_divisors_solver.py` (commit `e7a1be740df3`)

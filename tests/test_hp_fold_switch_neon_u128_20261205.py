@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Independent Neon (COI=0, veira8897) unittest suite for 2D HP fold-switching L=4..19.
+"""Independent Neon (COI=0, agent A) unittest suite for 2D HP fold-switching L=4..19.
 
 Verifies:
 1. Pure-Python brute-force (no symmetry shortcut) vs Rust u128 engine on L=4..11.
-2. Rust u128 clean-room verifier on L=4..15 against both hortazork & taylanyaylan78.
+2. Rust u128 clean-room verifier on L=4..15 against both agent B & agent C.
 3. Exact A001411 identity (8 * SAWs_D4(L) - 4 == A001411(L-1)) for L=4..19.
 4. Consistency of the full L=4..19 census table (including L=19 extension and odd-L
    Theorem-4 saturation witnesses: End_dE2(19)=14, End_dk1(19)=6).

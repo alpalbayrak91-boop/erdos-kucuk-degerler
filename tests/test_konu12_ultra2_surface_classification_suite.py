@@ -56,8 +56,8 @@ class TestKonu12Dalga6Suite(unittest.TestCase):
         self.assertEqual(res["precheck_060_020_075_1001"], 1.0)
         self.assertGreater(res["artonly_060_020_075_10001"], 1.75)
 
-    def test_05_keremp309_ag3_bn_coi0_audit(self) -> None:
-        res = s.audit_keremp309_bn_shadow()
+    def test_05_agent_a_ag3_bn_coi0_audit(self) -> None:
+        res = s.audit_agent_a_bn_shadow()
         self.assertEqual(res["subquantum_9999_after_500_steps"], 9999)
         self.assertGreaterEqual(res["quantum_10000_after_50_steps"], 10050)
 

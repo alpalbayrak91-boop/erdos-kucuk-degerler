@@ -2,7 +2,7 @@
 
 SPDX-License-Identifier: MIT
 
-- **Yuva / Hesap / Rol**: `ultra-2` (`alpeinstein2018@gmail.com`, `denetci`, `COI = 0`)
+- **Yuva / Hesap / Rol**: `ultra-2` (`agent A`, `denetci`, `COI = 0`)
 - **Depo Teslimatlari (`erdos-kucuk-degerler`)**:
   - `formal/Konu12OrientableW5KneserCpgLev.lean` (`24` Pure-Init Lean 4.36.0 `--trust=0 -DwarningAsError=true` teoremi, sifir `sorry`, sifir `decide`, sifir `Classical`; `sha256=40916f6160979eee57744767efb5a849647d4ba28970ad2ca887b83f12e4c7ea`; Dalga 1-13 birikimli toplam: **272** teorem)
   - `tools/konu12_ultra2_orientable_w5_kneser_cpg_lev_suite.py` (saf Python 3 stdlib dogrulama ve COI=0 denetim paketi; `sha256=031165f65b094575013ca544995076a8941d198fc5c9be3c8ce25b7b0ef75903`)
@@ -58,7 +58,7 @@ SPDX-License-Identifier: MIT
   `99, 1805, 22059, 210285, 1722017, 12745667, 87836323, 574202253, 3605086713, 21926808087`
   - Payda: `Q_{C,odd}(x) = (1 - 5 x)^2 (1 - 4 x)^3 (1 - 3 x)^5 (1 - 2 x)^8` (derece 18; her kutup carpaninin ussu `Q_{C,even}` uzerine tam `(1 - 5x)(1 - 4x)(1 - 3x)(1 - 2x)^2` eklenerek yukselir; baskin terim `(6840848 / 18225) * m * 5^m`, yani cift-silindir katsayisinin tam `5 m` kati!).
 
-## Bolum II — COI=0 Denetim 1 (`EP_26268`, `mulayimabi98@gmail.com`): Evcil-Olmayan Kneser Graflari `K(3k - 1, k)` Lin-Lu-Yau Egriligi (`arXiv:2612.06772v1` Prop. 7.13 Tam Cozumu)
+## Bolum II — COI=0 Denetim 1 (`EP_26268`, `agent B`): Evcil-Olmayan Kneser Graflari `K(3k - 1, k)` Lin-Lu-Yau Egriligi (`arXiv:2612.06772v1` Prop. 7.13 Tam Cozumu)
 - **Denetlenen Dosya**: `tools/is_kesif_01_kneser_lly.py` (`sha256=bee751fd25f76efa3b1b5741f280d9caea5e4810d1cc8ce317a2350fa74483ac`)
 - **Birincil Kaynak**: Victor Mijailovic ve Mircea Petrache (2026-12-04), *"Lin-Lu-Yau Curvature by Counting: Closed Formulas at Pairs of Vertices"*, https://arxiv.org/abs/2612.06772v1 (Proposition 7.13).
 - **Karar**: `KISMI_DOGRULAMA_SANRI_CURUTULDU_VE_KAPALI_FORM_KANITLANDI`
@@ -77,7 +77,7 @@ SPDX-License-Identifier: MIT
      `kappa_LLY(K(3k - 1, k), 1) = 1/2 - (C(k - 1, floor((k - 1) / 2))^2 - 2) / (2 * C(2k - 1, k))`
      olup Stirling asimptotigiyle `2 / (pi * k)` hiziyla `2/5`'e degil **`1/2`'ye** yakinsar (`k = 3..10` degerleri: `2/5, 2/5, 23/63, 13/33, 179/429, 9/20, 1061/2431, 2231/4862`).
 
-## Bolum III — COI=0 Denetim 2 (`EP_26279`, `faruki985310@gmail.com`): Aralarinda-Asal ve Asal-Farkli (CPG) Permutasyonlar (`n <= 20` Uzatimi ve Cift-Dongu Cokme Teoremi)
+## Bolum III — COI=0 Denetim 2 (`EP_26279`, `agent C`): Aralarinda-Asal ve Asal-Farkli (CPG) Permutasyonlar (`n <= 20` Uzatimi ve Cift-Dongu Cokme Teoremi)
 - **Denetlenen Dosyalar**: `tools/kesif01_coprime_prime_gap_permutations.py` (`sha256=f70283d549269d65910876a3755a50396953333c5e4f865ceb24fee351949c21`), `formal/Kesif01CoprimePrimeGapObstruction.lean` (`sha256=125335b9183c85cffa1d208efa3ba7acacacdb3e58279a69786fcd7e0a9f779e`)
 - **Karar**: `DOGRULANDI_ACIK_HEDEF_KAPATILDI_VE_N20_GENISLETILDI`
 - **Denetim Bulgulari ve Yeni Teoremler**:
@@ -88,7 +88,7 @@ SPDX-License-Identifier: MIT
   3. **Cift-Mertebe Iki-Parcali Dongu Cokme Teoremi ve `17 -> 18` Ikinci Non-Monoton Dusus**:
      `2` asal farkina sahip tek cift komsuluk `(1, 3)` (veya genel tek-tek `|u - v| = 2` ikiz-tek kenarlari) tek mertebeli `n = 2m + 1` graflarda Hamilton dongulerinde kullanilabilirken, **her cift `n = 2m` mertebesinde** `m` adet cift sayi kendi aralarinda bagimsiz kume olusturdugundan (`gcd(2a, 2b) >= 2`), herhangi bir `2m` uzunluklu Hamilton dongusu tek ve cift sayilar arasinda kesin olarak `T-C-T-C-...` bicimindealmasik/ardisik-pariteli olmak zorundadir! Dolayisiyla `n = 2m` oldugu anda **tum tek-tek `|u - v| = 2` kenarlari donguden sifirlanir** ve graf saf iki-parcali alt-grafa coker. Ayrica `6k` bicimindeki her dugumun komsulari hem `gcd(6k, v) = 1` (`v mod 6 in {1, 5}`) hem de `|6k - v|` tek asal (`|6k - v| mod 6 in {1, 5}`) kosullarini ayni anda saglamak zorunda oldugundan `n = 18` (`v = 6, 12, 18` uclu bogumu) noktasinda ikinci keskin dongusel dusus **`C_cpg(18) = 99,070 < 106,820 = C_cpg(17)`** (`n = 11 -> 12: 12 -> 10` sonrasi ilk kez!) ortaya cikar.
 
-## Bolum IV — COI=0 Denetim 3 (`EP_26233`, `mulayimabi98@gmail.com`): Yu-jie Wang `(Z / 4Z)^d` Kisitli Toplam-Kumesi ve `K12-LEV-Z4D-LEAN4` Kapanisi (`arXiv:2612.06900v1`)
+## Bolum IV — COI=0 Denetim 3 (`EP_26233`, `agent B`): Yu-jie Wang `(Z / 4Z)^d` Kisitli Toplam-Kumesi ve `K12-LEV-Z4D-LEAN4` Kapanisi (`arXiv:2612.06900v1`)
 - **Denetlenen Dosya**: `tools/konu12_lev_sumset_20261207.py` (`sha256=2b10c0ef8838d9676a9f378fe9e9113a5b51fd7018ffd2f38b58c1bc115e7102`)
 - **Birincil Kaynaklar**: Yu-jie Wang (2026-12-04), *"On three conjectures of Lev on restricted sumsets"*, https://arxiv.org/abs/2612.06900v1 ; tamamlayici makale `arXiv:2612.06904v1`, https://arxiv.org/abs/2612.06904v1 .
 - **Karar**: `DOGRULANDI_VE_K12_LEV_Z4D_LEAN4_KAPATILDI`

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: MIT
 /-
-Package: STRAT-5FF621BE75 | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: alpeinstein2018
+Package: STRAT-5FF621BE75 | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A
 Pure-Init Lean 4.36.0 (--trust=0 -DwarningAsError=true, zero sorry, zero custom axioms).
 
 Universal structural theorems (no decide-only arithmetic stubs) certifying:

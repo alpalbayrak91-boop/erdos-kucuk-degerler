@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Eylem #69025 / STRAT-5717D1F6E3 (gugilokan7):
+Eylem #69025 / STRAT-5717D1F6E3 (agent A):
 Independent Python 3 stdlib verifier for 2-neighbor bootstrap percolation M(T, 2)
 on unlabeled trees:
   - Full 2^{|V_int|} brute-force verification for n = 13..20 (1,345,037 trees,

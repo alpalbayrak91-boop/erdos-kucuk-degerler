@@ -3,7 +3,7 @@
 KONU-10-DISIPLINLERARASI-BILIM | CARBON-OEIS-HUCKEL-N18-20261206
 COI=0 Carbon Independent Verification (n=3..18) for Huckel pi-Electron Tree Energy Drops.
 
-Methodological independence from both hortazork (partition rooted-tree merging) and
+Methodological independence from both agent A (partition rooted-tree merging) and
 Neon (tools/konu10_huckel_energy_drop_neon_n18_referee_20261205.py: Beyer-Hedetniemi/WROM
 centroid level-sequence CAT generator + eigvalsh):
   1. Tree generator: Jordan center / bicenter inductive generator using AHU canonical

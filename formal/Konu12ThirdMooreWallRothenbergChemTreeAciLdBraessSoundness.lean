@@ -6,13 +6,13 @@
   Sections:
   1. Complete W_min(3..26) Closure (n=17, 21, 23..26 witnesses), Monotone 2-Ball
      Collision Defect Lemma, Robertson (4,5)-Cage Defect Bound & Third Moore Wall (n >= 41).
-  2. COI=0 Audit #77 (hortazork): Rothenberg (1978) Strictly Proper Musical Scales,
+  2. COI=0 Audit #77 (agent A): Rothenberg (1978) Strictly Proper Musical Scales,
      Complete Non-Vacuous n = 10 Three-Step Extinction Proof (all k >= 3) & Period-6 Drops.
-  3. COI=0 Audit #78 (selmanbey72): Subcubic (Delta = 3) & Chemical (Delta = 4)
+  3. COI=0 Audit #78 (agent B): Subcubic (Delta = 3) & Chemical (Delta = 4)
      Independence Polynomial Log-Concavity Refutation (n = 36, n = 40 & Infinite Family).
-  4. COI=0 Audit #79 (alpalbayrak91): Gibbs-Candes (2021) Adaptive Conformal Inference
+  4. COI=0 Audit #79 (agent C): Gibbs-Candes (2021) Adaptive Conformal Inference
      Invariant Alpha Box [ -g*(1-a), 1 + g*a ] & Finite-Window Telescoping Bound.
-  5. COI=0 Audit #80 (mulayimabi98): Locating-Dominating Single-Chord Braess Paradox,
+  5. COI=0 Audit #80 (agent D): Locating-Dominating Single-Chord Braess Paradox,
      Constructive Universal |gamma_L(G+e) - gamma_L(G)| <= 1 Theorem & n = 3..14 Census.
 -/
 
@@ -188,7 +188,7 @@ theorem third_moore_wall_dominates_second_wall_from_n53 (n : Nat) (hn : n ≥ 53
 
 
 /- ==========================================================================
-   SECTION 2: COI=0 Audit #77 (hortazork) — Rothenberg Strictly Proper Scales:
+   SECTION 2: COI=0 Audit #77 (agent A) — Rothenberg Strictly Proper Scales:
    Complete Non-Vacuous n = 10 Three-Step Extinction & Period-6 Drop Cascade
    ========================================================================== -/
 
@@ -305,7 +305,7 @@ theorem rothenberg_period6_monotonicity_drop_cascade :
 
 
 /- ==========================================================================
-   SECTION 3: COI=0 Audit #78 (selmanbey72) — Subcubic (Delta = 3) & Chemical
+   SECTION 3: COI=0 Audit #78 (agent B) — Subcubic (Delta = 3) & Chemical
    (Delta = 4) Non-Log-Concave Trees (n = 36, n = 40 & Infinite Family)
    ========================================================================== -/
 
@@ -487,7 +487,7 @@ theorem subcubic_infinite_family_order_values :
 
 
 /- ==========================================================================
-   SECTION 4: COI=0 Audit #79 (alpalbayrak91) — Gibbs & Candes (2021) ACI
+   SECTION 4: COI=0 Audit #79 (agent C) — Gibbs & Candes (2021) ACI
    Invariant Box Width (1 + gamma) & Finite-Window Telescoping Coverage Bound
    ========================================================================== -/
 
@@ -566,7 +566,7 @@ theorem usgs_comcat_doublet_worst_window_gains :
 
 
 /- ==========================================================================
-   SECTION 5: COI=0 Audit #80 (mulayimabi98) — Locating-Dominating Single-Chord
+   SECTION 5: COI=0 Audit #80 (agent D) — Locating-Dominating Single-Chord
    Braess Paradox: Constructive |gamma_L(G+e) - gamma_L(G)| <= 1 & n = 3..14 Census
    ========================================================================== -/
 

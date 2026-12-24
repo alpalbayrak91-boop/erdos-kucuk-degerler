@@ -1,7 +1,7 @@
 /-!
 # Asymmetric Depth of Finite Simple Graphs (Pure-Init Lean 4)
 
-AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (`KOMUTAN-DALGA-20261214-22-keremp309`)
+AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (`KOMUTAN-DALGA-20261214-22-agent-b`)
 Closes Lean 4 formalization gap in peer critique `ETK-B0240C4E7BE6` on `BLG-AA1E596D`.
 
 Formalizes finite simple graphs on `Fin n`, graph automorphisms, asymmetry,

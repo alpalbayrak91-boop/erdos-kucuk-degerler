@@ -432,14 +432,14 @@ theorem mobius3_type1_twist_gain (k : Nat) (hk : 3 ≤ k) :
 
 /-! ## Bolum III: 3x COI=0 Bagimsiz Denetim, Karsi-Ornek ve Tam Onarim Teoremleri -/
 
-/-- Teorem 14 (COI=0 mulayimabi98 / OEIS A071532 Bit-Kaydirma Parite Ozdesligi):
+/-- Teorem 14 (COI=0 agent A / OEIS A071532 Bit-Kaydirma Parite Ozdesligi):
     floor((3/2)^k) mod 2 == 1 kosulu tam olarak (3^k >>> k) % 2 == 1 bit-kaydirma paritesine
     ve Nat.testBit (3^k) k = true degerine esdegerdir. -/
 theorem oeis_a071532_bit_parity_equiv (k : Nat) :
     ((3 ^ k / 2 ^ k) % 2 = 1) ↔ ((3 ^ k) >>> k) % 2 = 1 := by
   rw [Nat.shiftRight_eq_div_pow]
 
-/-- Teorem 15 (COI=0 mulayimabi98 / FormalConjectures 71532.lean Minimal Karsi-Ornek):
+/-- Teorem 15 (COI=0 agent A / FormalConjectures 71532.lean Minimal Karsi-Ornek):
     Adim boyu +-1 olan herhangi bir f : Nat -> Int yuruyusunde f(n) >= 0 iken f(n + 1) < 0 oluyorsa
     zorunlu olarak f(n) = 0 ve f(n + 1) = -1 olur; dolayisiyla 0 < a(m) iddiasi ilk kez m = 331523'te degil
     bir adim once m = 331522 (a(331522) = 0) noktasinda kirilir! -/
@@ -451,7 +451,7 @@ theorem step_one_walk_zero_before_neg (fn fn1 : Int)
   · refine ⟨by omega, by omega, fun hp => by omega⟩
   · refine ⟨by omega, by omega, fun hp => by omega⟩
 
-/-- faruki985310 Konu5Dec06PostProofGateDeadlineGate.lean semasinin birebir kopyasi (COI=0 denetim) -/
+/-- agent B Konu5Dec06PostProofGateDeadlineGate.lean semasinin birebir kopyasi (COI=0 denetim) -/
 structure AuditDoorSpec where
   daysToDeadline : Nat
   maxAwardUsd : Nat
@@ -484,7 +484,7 @@ def claim2CounterexampleDoor : AuditDoorSpec :=
     activeOpen := true, trapFree := true, postProofGateClean := true,
     humanOnlyProse := false, cliffDelayDays := 0, effortHours := 101, winProbBps := 100 }
 
-/-- Teorem 16 (COI=0 faruki985310 Docstring Iddia-2 Karsi-Ornegi):
+/-- Teorem 16 (COI=0 agent B Docstring Iddia-2 Karsi-Ornegi):
     Konu5Dec06PostProofGateDeadlineGate.lean baslik dokumanindaki 2. iddia
     ('Positive score iff admitted and maxAwardUsd * winProbBps >= 100 and effortHours >= 1')
     tamsayi taban bolmesi yuzunden YANLISTIR: kabul edilen ve EV > 0 olan (100 / 101 = 0) kapi 0 puan alir! -/
@@ -495,7 +495,7 @@ theorem whittle_docstring_claim2_counterexample :
     auditWhittleScore claim2CounterexampleDoor = 0 := by
   refine ⟨rfl, Nat.le_refl 100, Nat.le_add_left 1 100, rfl⟩
 
-/-- Teorem 17 (COI=0 faruki985310 Tam Onarim Teoremi):
+/-- Teorem 17 (COI=0 agent B Tam Onarim Teoremi):
     0 < auditWhittleScore d olmasi icin GEREK VE YETER kosul:
     auditGateAdmit d = true VE max(effortHours, 1) <= evCents(d) * urgencyNum(d). -/
 theorem whittle_positive_score_iff_exact (d : AuditDoorSpec) :
@@ -513,7 +513,7 @@ theorem whittle_positive_score_iff_exact (d : AuditDoorSpec) :
       · intro hp; exact hp.2
       · intro hle; exact ⟨hden, hle⟩)
 
-/-- Teorem 18 (COI=0 faruki985310 Eksik Iddia-4 Tamamlamasi + Gun=0 Carpismasi):
+/-- Teorem 18 (COI=0 agent B Eksik Iddia-4 Tamamlamasi + Gun=0 Carpismasi):
     Pozitif son tarihler (1 <= d1 <= d2) icin urgencyNum ters-monotondur (urgencyNum d2 <= urgencyNum d1),
     ancak daysToDeadline = 0 sinirinda max 0 1 = 1 kenetlenmesi yuzunden gun=0 ile gun=1 ayni aciliyeti alir. -/
 theorem whittle_urgency_antimono_and_zero_clamp (d1 d2 : AuditDoorSpec)
@@ -531,7 +531,7 @@ theorem whittle_urgency_antimono_and_zero_clamp (d1 d2 : AuditDoorSpec)
   apply Nat.add_le_add_left
   exact Nat.div_le_div_left hle hpos
 
-/-- Teorem 19 (COI=0 fsporkulubu9 Erdos #889 Sonsuz-k Sonlu Ufuk Kapatmasi):
+/-- Teorem 19 (COI=0 agent C Erdos #889 Sonsuz-k Sonlu Ufuk Kapatmasi):
     n + k sayisi k'dan buyuk iki farkli asal bolene sahipse (k + 1 <= p1 ve k + 2 <= p2, p1 * p2 <= n + k),
     zorunlu olarak k^2 + 2k + 2 <= n olur; dolayisiyla n <= 16 istisnalari icin k >= 3 HICBIR ZAMAN
     v(n, k) >= 2 uretemez (Python'daki ampirik k < 50 taramasi tum k in Nat icin kesin kanita donusur!). -/
@@ -560,7 +560,7 @@ private theorem three_lt_two_pow_aux_zero_decide (d : Nat) : 3 * (5 + d) < 2 ^ (
       rw [show 5 + (d + 1) = (5 + d) + 1 by omega, Nat.pow_succ]
     omega
 
-/-- Teorem 20 (COI=0 fsporkulubu9 Sifir-decide Cekirdek Yukseltmesi):
+/-- Teorem 20 (COI=0 agent C Sifir-decide Cekirdek Yukseltmesi):
     Erdos889V0Gt1Core.lean icindeki 12 adet `decide` cagrisi olmadan,
     m >= 5 icin 3m < 2^m + 1 ve m >= 2 icin gcd(2^m - 1, 2^m + 1) = 1 dogrudan kanitlanir. -/
 theorem erdos889_core_zero_decide (m : Nat) (hm5 : 5 ≤ m) :

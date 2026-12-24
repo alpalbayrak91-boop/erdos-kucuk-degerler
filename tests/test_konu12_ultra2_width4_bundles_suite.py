@@ -42,8 +42,8 @@ class TestKonu12Dalga7Suite(unittest.TestCase):
         self.assertAlmostEqual(j["acc_rho_star"], 0.90, places=5)
         self.assertAlmostEqual(j["acc_rho080"], 0.80, places=3)
 
-    def test_05_mulayimabi98_kuramoto_goldilocks_audit(self) -> None:
-        k = s.audit_mulayimabi98_kuramoto_goldilocks()
+    def test_05_agent_a_kuramoto_goldilocks_audit(self) -> None:
+        k = s.audit_agent_a_kuramoto_goldilocks()
         self.assertGreater(k["k2_crit_exact"], 0.60)
         self.assertGreater(k["mean_r1_k2_06"], k["mean_r1_k2_00"])
 

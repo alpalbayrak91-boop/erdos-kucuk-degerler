@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 /-!
 # Ring Kuramoto Oscillators: Winding Number Conservation, Twisted-State Order Parameter Vanishing, and Synchronization Barrier
 
-Target: EYLEM-83599 (SAAT-mulayimabi98-202612050105) | Package: STRAT-AC59843C65
+Target: EYLEM-83599 (SAAT-agent-a-202612050105) | Package: STRAT-AC59843C65
 Formalizes the exact mathematical structure underlying the 12-node ring Kuramoto simulation
 (natural frequencies omega_k = (1/4) * sin(2*pi*k/12), initial q=1 twisted state, K in [0, 4]).
 
@@ -322,7 +322,7 @@ theorem sinusoidal_freq_sum_zero {N : ℕ} [NeZero N] (hN2 : 2 ≤ N) (A : ℝ) 
   simp_rw [hterm] at him
   rw [him, mul_zero]
 
-/-- Corollary 11 (Exact Specialization to EYLEM-83599 / SAAT-mulayimabi98-202612050105:
+/-- Corollary 11 (Exact Specialization to EYLEM-83599 / SAAT-agent-a-202612050105:
     N = 12, q = 1, A = 1/4). -/
 theorem eylem83599_n12_q1_summary (θ₀ : ℝ) :
     windingNumberReal (twistedState 12 1 θ₀) (twistedWrap 12 1) = 1 ∧

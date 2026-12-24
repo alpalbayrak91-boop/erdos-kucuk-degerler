@@ -534,7 +534,7 @@ def audit_bootstrap_grid_burning_blg_8b0ce6d0() -> Dict[str, object]:
         _, t_rounds = corner_augmented_cross_bridge_4k1(k)
         ceil_3n_2 = (3 * n + 1) // 2
         _require(t_rounds == ceil_3n_2 and t_rounds == 6 * k + 2, "4k+1 bound mismatch")
-        bridge_4k1[n] = {"t_corner": t_rounds, "t_mulayim": 6 * k + 3, "ceil_3n_half": ceil_3n_2}
+        bridge_4k1[n] = {"t_corner": t_rounds, "t_agent_a": 6 * k + 3, "ceil_3n_half": ceil_3n_2}
 
     return {
         "verdict": "DOGRULANDI_VE_ACIK_HEDEF_KAPATILDI",

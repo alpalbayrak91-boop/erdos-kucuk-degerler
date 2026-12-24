@@ -1,0 +1,802 @@
+{
+  "package_code": "STRAT-6EEC6BADF9",
+  "version": "v10_agent_a",
+  "status": "OK_MODAL_LIVE",
+  "account": "agent A",
+  "model": "Gemini",
+  "modal_app_name": "strat-6eec6badf9-agent-a-modal-v10",
+  "modal_run_id": "ap-N8XUUPBZyP2qq9aHATZwk2",
+  "timestamp_utc": "2026-12-18T11:04:52Z",
+  "net_billed_usd": 0.0,
+  "estimated_free_tier_compute_usd": 0.016591,
+  "cost_protection_audit": {
+    "pool_account": "agent B",
+    "monthly_free_pool_usd": 30.0,
+    "safe_cap_usd": 28.5,
+    "net_external_billed_usd": 0.0,
+    "budget_guard_report": {
+      "guard_class": "FreeTierBudgetGuard",
+      "currency": "USD",
+      "monthly_pool_usd": 30.0,
+      "safe_cap_usd": 28.5,
+      "daily_alarm_usd": 0.5,
+      "spent_nano_usd": 16590687,
+      "spent_usd": 0.016591,
+      "reserved_nano_usd": 0,
+      "daily_spent_nano_usd": 16590687,
+      "remaining_safe_cap_usd": 28.483409,
+      "remaining_pool_usd": 29.983409,
+      "net_billed_usd": 0.0,
+      "hard_limit_enforced": true,
+      "event_count": 2,
+      "events": [
+        {
+          "action": "reserve",
+          "job_label": "v10_agent_a_24containers",
+          "estimated_nano_usd": 61387200,
+          "admitted": true,
+          "reason": "ADMITTED_FREE_TIER"
+        },
+        {
+          "action": "commit",
+          "job_label": "v10_agent_a_24containers",
+          "reserved_nano_usd": 61387200,
+          "actual_nano_usd": 16590687
+        }
+      ]
+    },
+    "billing_before_excerpt": "",
+    "billing_after_excerpt": ""
+  },
+  "alp_bulut_client_metrics": {
+    "total_remote_containers": 24,
+    "vcpus_per_container": 4,
+    "client_wall_s": 45.0108,
+    "client_cpu_s": 0.2664,
+    "client_cpu_percent": 0.59,
+    "total_remote_vcpu_s": 1167.536
+  },
+  "workload_1a_shannon_quotient_clique_cpsat": {
+    "classes_tested": 6,
+    "proved_lt_368_count": 2,
+    "results": [
+      {
+        "name": "Z14_v12300_flip34",
+        "group_order": 14,
+        "total_orbits": 1225,
+        "valid_orbits": 1029,
+        "clique_cuts": 1602,
+        "status": "FEASIBLE",
+        "best_lifted": 280,
+        "upper_bound": 364,
+        "proved_lt_368": true,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 37.209
+      },
+      {
+        "name": "Z14_v13300_flip34",
+        "group_order": 14,
+        "total_orbits": 1225,
+        "valid_orbits": 1029,
+        "clique_cuts": 1034,
+        "status": "FEASIBLE",
+        "best_lifted": 294,
+        "upper_bound": 392,
+        "proved_lt_368": false,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 36.448
+      },
+      {
+        "name": "Z14_v12200_flip34",
+        "group_order": 14,
+        "total_orbits": 1225,
+        "valid_orbits": 1029,
+        "clique_cuts": 943,
+        "status": "FEASIBLE",
+        "best_lifted": 280,
+        "upper_bound": 364,
+        "proved_lt_368": true,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 36.161
+      },
+      {
+        "name": "D7_order14_shift12345_neg",
+        "group_order": 14,
+        "total_orbits": 1201,
+        "valid_orbits": 1080,
+        "clique_cuts": 1330,
+        "status": "FEASIBLE",
+        "best_lifted": 322,
+        "upper_bound": 497,
+        "proved_lt_368": false,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 29.636
+      },
+      {
+        "name": "D7_order14_shift11235_neg",
+        "group_order": 14,
+        "total_orbits": 1201,
+        "valid_orbits": 1080,
+        "clique_cuts": 1307,
+        "status": "FEASIBLE",
+        "best_lifted": 294,
+        "upper_bound": 497,
+        "proved_lt_368": false,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 30.968
+      },
+      {
+        "name": "D7_order14_shift12234_neg",
+        "group_order": 14,
+        "total_orbits": 1201,
+        "valid_orbits": 1080,
+        "clique_cuts": 1301,
+        "status": "FEASIBLE",
+        "best_lifted": 308,
+        "upper_bound": 497,
+        "proved_lt_368": false,
+        "verified_valid": true,
+        "verified_conflicts": 0,
+        "elapsed_s": 30.945
+      }
+    ]
+  },
+  "workload_1b_shannon_3res_oblique_lns": {
+    "weight_vectors_tested": 6,
+    "slices_tested": 12,
+    "infeasible_count": 12,
+    "results": [
+      {
+        "label": "oblique3_w11234",
+        "weights": [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w11234_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 210,
+            "need_in_slice": 158,
+            "candidates": 298,
+            "conflict_edges": 1098,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {
+              "cadical195": {
+                "status": "UNSAT",
+                "elapsed_s": 0.2756
+              },
+              "glucose42": {
+                "status": "UNSAT",
+                "elapsed_s": 0.1553
+              }
+            },
+            "elapsed_s": 0.691
+          },
+          {
+            "slice_label": "oblique3_w11234_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 209,
+            "need_in_slice": 159,
+            "candidates": 259,
+            "conflict_edges": 544,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.213
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 0.904
+      },
+      {
+        "label": "oblique3_w12346",
+        "weights": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w12346_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 208,
+            "need_in_slice": 160,
+            "candidates": 272,
+            "conflict_edges": 798,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {
+              "cadical195": {
+                "status": "UNSAT",
+                "elapsed_s": 0.7313
+              },
+              "glucose42": {
+                "status": "UNSAT",
+                "elapsed_s": 0.4844
+              }
+            },
+            "elapsed_s": 1.483
+          },
+          {
+            "slice_label": "oblique3_w12346_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 215,
+            "need_in_slice": 153,
+            "candidates": 247,
+            "conflict_edges": 612,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.24
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 1.724
+      },
+      {
+        "label": "oblique3_w13456",
+        "weights": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w13456_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 204,
+            "need_in_slice": 164,
+            "candidates": 240,
+            "conflict_edges": 464,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.22
+          },
+          {
+            "slice_label": "oblique3_w13456_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 219,
+            "need_in_slice": 149,
+            "candidates": 199,
+            "conflict_edges": 234,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.208
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 0.428
+      },
+      {
+        "label": "oblique3_w11245",
+        "weights": [
+          1,
+          1,
+          2,
+          4,
+          5
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w11245_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 207,
+            "need_in_slice": 161,
+            "candidates": 255,
+            "conflict_edges": 606,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.244
+          },
+          {
+            "slice_label": "oblique3_w11245_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 211,
+            "need_in_slice": 157,
+            "candidates": 274,
+            "conflict_edges": 888,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.236
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 0.48
+      },
+      {
+        "label": "oblique3_w12235",
+        "weights": [
+          1,
+          2,
+          2,
+          3,
+          5
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w12235_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 207,
+            "need_in_slice": 161,
+            "candidates": 466,
+            "conflict_edges": 4605,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.395
+          },
+          {
+            "slice_label": "oblique3_w12235_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 209,
+            "need_in_slice": 159,
+            "candidates": 415,
+            "conflict_edges": 2912,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.33
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 0.725
+      },
+      {
+        "label": "oblique3_w23456",
+        "weights": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "slices": [
+          {
+            "slice_label": "oblique3_w23456_R012",
+            "residues": [
+              0,
+              1,
+              2
+            ],
+            "fixed_count": 210,
+            "need_in_slice": 158,
+            "candidates": 282,
+            "conflict_edges": 1100,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.237
+          },
+          {
+            "slice_label": "oblique3_w23456_R345",
+            "residues": [
+              3,
+              4,
+              5
+            ],
+            "fixed_count": 211,
+            "need_in_slice": 157,
+            "candidates": 264,
+            "conflict_edges": 811,
+            "cpsat_status": "INFEASIBLE",
+            "pysat_crosscheck": {},
+            "elapsed_s": 0.219
+          }
+        ],
+        "infeasible_count": 2,
+        "elapsed_s": 0.456
+      }
+    ]
+  },
+  "workload_2a_ramsey_unres17_i3_cegar": {
+    "jobs_tested": 8,
+    "certified_infeasible_le16_count": 8,
+    "results": [
+      {
+        "label": "unres17_I3_00_6_15_20",
+        "free_verts": [
+          6,
+          15,
+          20
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 8495,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 17,
+        "improved_witness": null,
+        "elapsed_s": 7.298
+      },
+      {
+        "label": "unres17_I3_01_6_17_20",
+        "free_verts": [
+          6,
+          17,
+          20
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 10090,
+        "rounds": 7,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 17,
+        "improved_witness": null,
+        "elapsed_s": 13.067
+      },
+      {
+        "label": "unres17_I3_02_6_20_33",
+        "free_verts": [
+          6,
+          20,
+          33
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 8219,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 17,
+        "improved_witness": null,
+        "elapsed_s": 6.658
+      },
+      {
+        "label": "unres17_I3_03_6_20_37",
+        "free_verts": [
+          6,
+          20,
+          37
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 9226,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 17,
+        "improved_witness": null,
+        "elapsed_s": 10.599
+      },
+      {
+        "label": "unres17_I3_04_4_6_20",
+        "free_verts": [
+          4,
+          6,
+          20
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 9504,
+        "rounds": 4,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 404,
+        "improved_witness": null,
+        "elapsed_s": 7.686
+      },
+      {
+        "label": "unres17_I3_05_6_10_20",
+        "free_verts": [
+          6,
+          10,
+          20
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 9036,
+        "rounds": 3,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 1112,
+        "improved_witness": null,
+        "elapsed_s": 5.721
+      },
+      {
+        "label": "unres17_I3_06_6_20_23",
+        "free_verts": [
+          6,
+          20,
+          23
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 9162,
+        "rounds": 2,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 2529,
+        "improved_witness": null,
+        "elapsed_s": 4.447
+      },
+      {
+        "label": "unres17_I3_07_6_20_35",
+        "free_verts": [
+          6,
+          20,
+          35
+        ],
+        "target_max_i10": 16,
+        "i10_base_outside": 0,
+        "pool_cuts": 9316,
+        "rounds": 5,
+        "status": "CERTIFIED_INFEASIBLE_LE_16",
+        "best_i10_seen": 159,
+        "improved_witness": null,
+        "elapsed_s": 7.422
+      }
+    ]
+  },
+  "workload_2b_ramsey_deg9_2v_ranks_96_111": {
+    "pairs_tested": 16,
+    "certified_infeasible_le19_count": 16,
+    "results": [
+      {
+        "batch_id": "deg9_ranks_96_99",
+        "pairs_tested": 4,
+        "certified_infeasible_count": 4,
+        "results": [
+          {
+            "rank": 96,
+            "pair": [
+              29,
+              38
+            ],
+            "i10_base_outside": 3,
+            "pool_cuts": 6014,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.1407
+          },
+          {
+            "rank": 97,
+            "pair": [
+              29,
+              39
+            ],
+            "i10_base_outside": 3,
+            "pool_cuts": 6430,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.1936
+          },
+          {
+            "rank": 98,
+            "pair": [
+              0,
+              27
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6341,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.0827
+          },
+          {
+            "rank": 99,
+            "pair": [
+              9,
+              27
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6497,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.2988
+          }
+        ],
+        "elapsed_s": 4.716
+      },
+      {
+        "batch_id": "deg9_ranks_100_103",
+        "pairs_tested": 4,
+        "certified_infeasible_count": 4,
+        "results": [
+          {
+            "rank": 100,
+            "pair": [
+              15,
+              27
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6175,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.2696
+          },
+          {
+            "rank": 101,
+            "pair": [
+              27,
+              36
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 5955,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.175
+          },
+          {
+            "rank": 102,
+            "pair": [
+              0,
+              4
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6230,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.1147
+          },
+          {
+            "rank": 103,
+            "pair": [
+              0,
+              6
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6674,
+            "rounds": 2,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 2.0842
+          }
+        ],
+        "elapsed_s": 5.644
+      },
+      {
+        "batch_id": "deg9_ranks_104_107",
+        "pairs_tested": 4,
+        "certified_infeasible_count": 4,
+        "results": [
+          {
+            "rank": 104,
+            "pair": [
+              0,
+              8
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6952,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.8158
+          },
+          {
+            "rank": 105,
+            "pair": [
+              0,
+              10
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6202,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.3688
+          },
+          {
+            "rank": 106,
+            "pair": [
+              0,
+              23
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6316,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.4348
+          },
+          {
+            "rank": 107,
+            "pair": [
+              0,
+              26
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6778,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.8971
+          }
+        ],
+        "elapsed_s": 6.517
+      },
+      {
+        "batch_id": "deg9_ranks_108_111",
+        "pairs_tested": 4,
+        "certified_infeasible_count": 4,
+        "results": [
+          {
+            "rank": 108,
+            "pair": [
+              0,
+              35
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6380,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.3612
+          },
+          {
+            "rank": 109,
+            "pair": [
+              0,
+              37
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6270,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.4882
+          },
+          {
+            "rank": 110,
+            "pair": [
+              4,
+              9
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 7110,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.4878
+          },
+          {
+            "rank": 111,
+            "pair": [
+              4,
+              15
+            ],
+            "i10_base_outside": 4,
+            "pool_cuts": 6602,
+            "rounds": 1,
+            "status": "CERTIFIED_INFEASIBLE_LE_19",
+            "elapsed_s": 1.6872
+          }
+        ],
+        "elapsed_s": 6.025
+      }
+    ]
+  }
+}

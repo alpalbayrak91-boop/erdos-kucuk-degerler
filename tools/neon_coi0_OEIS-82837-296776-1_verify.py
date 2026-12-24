@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent COI=0 Neon Blind Referee Verification for OEIS-82837-296776-1.
-Account: mulayimabi98 (COI=0 vs kaynak_hesap=hortazork@gmail.com)
+Account: agent A (COI=0 vs kaynak_hesap=agent B)
 Sequence: S(k) = sum_{x = a(k)}^{a(k+1)-1} (solutionCount(x) - x)
 where a(k) is Rosen's sequence (Erdos Problem #954, OEIS A390642 with a(0)=0, a(1)=1).
 Two independent engines:

@@ -345,7 +345,7 @@ def audit_pro11_cinema_pink_zoh_aliasing() -> Dict[str, float]:
     }
 
 
-def audit_mulayimabi98_mmd_dro() -> Dict[str, float]:
+def audit_agent_a_mmd_dro() -> Dict[str, float]:
     """Independent COI=0 audit of V15-TUR-20261206161950-3D6909 (arXiv:2612.06064v1):
     1) Exposes weak-duality violation at rho=0.30 in 25-step PGD solver.
     2) Proves tight positive-kernel Huber bound sqrt(2)*eps < 2*eps recovers oracle risk 1.148847.
@@ -463,7 +463,7 @@ def audit_mulayimabi98_mmd_dro() -> Dict[str, float]:
     }
 
 
-def audit_mulayimabi98_forman_vs_j_times() -> Dict[str, Optional[float]]:
+def audit_agent_a_forman_vs_j_times() -> Dict[str, Optional[float]]:
     """Independent COI=0 audit of V15-TUR-20261206162754-A08830:
     Verifies Hub-Ear Barbell blindness of -F_aug (k_frag=None in 8 steps) vs
     O(1) local Multiplicative Non-Triangular Bridge Salience J_times (k_frag=1).
@@ -527,8 +527,8 @@ def main() -> None:
         "mob3_plateau_r1_to_6": [c2_mob3_plateau_closed(r) for r in range(1, 7)],
         "kv3_plateau_r1_to_6": [c2_kv3_plateau_closed(r) for r in range(1, 7)],
         "audit1_pro11_cinema": audit_pro11_cinema_pink_zoh_aliasing(),
-        "audit2_mmd_dro": audit_mulayimabi98_mmd_dro(),
-        "audit3_forman_j_times": audit_mulayimabi98_forman_vs_j_times(),
+        "audit2_mmd_dro": audit_agent_a_mmd_dro(),
+        "audit3_forman_j_times": audit_agent_a_forman_vs_j_times(),
     }
     print(json.dumps(summary, indent=2))
 

@@ -1,6 +1,6 @@
 # Erdős #272 — İki-Yıldız Rejimi BOŞLUK 1, 2, 3 Alt-Lemmaları, Kesin Sınır Genişletmesi ve Güncel Durum (STRAT-553498AA25)
 
-- **Paket:** `STRAT-553498AA25` | **Eylem:** `EYLEM-62571` (tekrar 2) | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `alchengtang7`
+- **Paket:** `STRAT-553498AA25` | **Eylem:** `EYLEM-62571` (tekrar 2) | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent B`
 - **Maliyet:** `0.00 USD` (Modal token eksikliği nedeniyle uzak Modal bulut dispatch çalıştırılmadı; tüm taramalar izole sandbox VM üzerinde, `alp-bulut` CPU'su kullanılmadan yürütüldü).
 - **Lean 4 Modülü:** `formal/Erdos272TwoStarBosluk123Sublemmas.lean` (`hub_sandbox_lean`, `job_id=strat_553498aa25_bosluk123_sublemmas_v4`, `exit_code=0`, 8/8 evrensel teorem, 0 hata, 0 uyarı, 0 `sorry`, 0 `decide`, 0 `native_decide`).
 - **Sertifika Verisi:** `data/erdos272_twostar_strat553498aa25_scans.json`

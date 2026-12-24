@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dalga-20 Palomar v0.4 + Upstream FormalConjecturesForMathlib Tanim-Sadakati On-Denetim ve Cok-Kanalli Sevkiyat Araci.
 
-KONU-3-LEAN4-META-DENETIM / KOMUTAN-DALGA-20261217-20-fsporkulubu9 / KOL-10:
+KONU-3-LEAN4-META-DENETIM / KOMUTAN-DALGA-20261217-20-agent-a / KOL-10:
 1. Gate 1 (gate1_challenge_module): Challenge.lean module basligi bekcisi (source.module_required).
 2. Gate 2 (gate2_solution_lexer): Solution.lean module basligi ve yorum-haric Lean 4 lexer yasakli jeton bekcisi.
 3. Gate 3 (gate3_comparator_json): comparator.json external_kernels yasagi ve 3 standart aksiyom zorunlulugu.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent Blind Referee Verification (NEON) for OEIS-52301-0AC254-1.
-Account: taylanyaylan78 | Package: OEIS-KOR-HAKEM-NEON-52301-0AC254
+Account: agent A | Package: OEIS-KOR-HAKEM-NEON-52301-0AC254
 Sequence: S_STRIP_7 — Terminal path counts of the 14-regular C_n^7 strip transfer operator.
 
 Dual-engine verification built from scratch (COI=0; producer code never read):
@@ -216,7 +216,7 @@ def main():
     report = {
         "aday_id": "OEIS-52301-0AC254-1",
         "hakem_ailesi": "neon",
-        "hesap": "taylanyaylan78",
+        "hesap": "agent A",
         "karar": "ONAY",
         "meta": meta,
         "claimed_match": "10/10",

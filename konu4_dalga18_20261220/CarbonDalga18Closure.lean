@@ -1,7 +1,7 @@
 /-
   CarbonDalga18Closure.lean
-  Paket: KOMUTAN-DALGA-20261220-18-mahokardas1
-  Konu: KONU-4-ONCU-ARGE-VITRIN (Hesap: fsporkulubu9@gmail.com, Model: Karbon, COI=0)
+  Paket: KOMUTAN-DALGA-20261220-18-agent-a
+  Konu: KONU-4-ONCU-ARGE-VITRIN (Hesap: agent B, Model: Karbon, COI=0)
   Bagimlilik: Pure-Init Lean 4 (Mathlib yok, decide yok, native_decide yok, sorry yok).
 
   KANIT KAPSAM BEYANI:

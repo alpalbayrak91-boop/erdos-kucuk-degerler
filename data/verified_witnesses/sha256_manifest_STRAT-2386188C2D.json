@@ -2,7 +2,7 @@
   "package_code": "STRAT-2386188C2D",
   "eylem_code": "EYLEM-148145",
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "fsporkulubu9",
+  "account": "agent A",
   "generated_utc": "2026-12-09T04:50:10Z",
   "currency": "USD",
   "modal_actual_spent_usd": 0.0,
@@ -30,14 +30,14 @@
     },
     {
       "path": "modal-paralel-dogrulayici/outputs/manifest_STRAT-2386188C2D.json",
-      "bytes": 996,
-      "sha256": "bfc412b72e79e920edf060d643a72d030eda57a030207d98c62f80195805d3cf",
+      "bytes": 991,
+      "sha256": "bbeedaa7671537cb5a138fb53d4ff11c9429ccd90f48723d18471f64af6abe15",
       "chr36_count": 0
     },
     {
       "path": "modal-paralel-dogrulayici/outputs/smoke_STRAT-2386188C2D.json",
-      "bytes": 1802,
-      "sha256": "d9ad285f11b19b0a0efa4003016fb08c76a45999778ff41e37061c6ce6b9ce1e",
+      "bytes": 1797,
+      "sha256": "cf7e6079da235bd9c2eb42820c245b609fcad75f692160337f67ec0dc9e5cbae",
       "chr36_count": 0
     },
     {
@@ -48,14 +48,14 @@
     },
     {
       "path": "modal-paralel-dogrulayici/outputs/full_witnesses_STRAT-2386188C2D.json",
-      "bytes": 7059,
-      "sha256": "6660c65fb7ead86644eb7449e874cd41bc046192f13d291f494e658b7f1fdae4",
+      "bytes": 7054,
+      "sha256": "8d17b80115255460e8dc87dcad0ae5c45582acd23b87a4e1fe2b23e8a277c5d7",
       "chr36_count": 0
     },
     {
       "path": "erdos-kucuk-degerler/formal/Strat2386188c2dModalParallelSoundness.lean",
-      "bytes": 9464,
-      "sha256": "a58027cbab8a2342a98acddbd24313cb6be92544ec25d24d0a878aeb0691bb98",
+      "bytes": 9459,
+      "sha256": "6b9387cb9bf062530ecbb472fbe0ee913da0746338a751014e8fc46bdf4e3f8d",
       "chr36_count": 0
     },
     {
@@ -72,8 +72,8 @@
     },
     {
       "path": "erdos-kucuk-degerler/data/verified_witnesses/strat_2386188c2d_modal_e714_e272_lean_ce_witnesses.json",
-      "bytes": 6804,
-      "sha256": "71b6e81aaef5d2009215a2fa9f1b28427168c2729e024f0080ccd74e4cbda624",
+      "bytes": 6799,
+      "sha256": "d0bd2a7f68fdb47888650d48d95c6fdd56ebc3102c5a3a32ea9ccabe75cdb014",
       "chr36_count": 0
     }
   ]

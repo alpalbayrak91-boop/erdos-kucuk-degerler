@@ -1,9 +1,9 @@
 # Upstream PR Preparation Kit: `google-deepmind/formal-conjectures` (`SparseRuler.lean`)
 
-- **Is ID:** `IS-AHORTAZ-55E6FD` | **Paket:** `SAAT-hortazork-202612011820` | **Hesap:** `hortazork@gmail.com` | **Maliyet:** `0.0000 USD`
+- **Is ID:** `IS-AGENT-A-55E6FD` | **Paket:** `SAAT-agent-a-202612011820` | **Hesap:** `agent A` | **Maliyet:** `0.0000 USD`
 - **Dayanak:** `V15-TUR-20261129081629-59EDC6` (`IS-K3-WICHMANN-COMPLETENESS-8F16BA`) ve `FLEX-202611290816-C2AC20`
 - **Hedef Upstream Dosya:** [`FormalConjectures/Wikipedia/SparseRuler.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/SparseRuler.lean) (blob SHA `e5f9d35a5b75ac2d3012569d9c6b6cc918a9fdc8`, `lean-toolchain`: `leanprover/lean4:v4.33.1`)
-- **Kalici Harici Kanit Permalinki:** [`formal/SparseRulerUpstreamPrProof.lean` @ `3cccd67215c841fe45cdfa4ce105291eb22a3789`](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/3cccd67215c841fe45cdfa4ce105291eb22a3789/formal/SparseRulerUpstreamPrProof.lean) (blob SHA `a6e9eea7c7e9617ca06d937c05a3bac75e57e23c`)
+- **Kalici Harici Kanit Permalinki:** [`formal/SparseRulerUpstreamPrProof.lean` @ `3cccd67215c841fe45cdfa4ce105291eb22a3789`](https://github.com/alpalbayrak91-boop/erdos-kucuk-degerler/blob/3cccd67215c841fe45cdfa4ce105291eb22a3789/formal/SparseRulerUpstreamPrProof.lean) (blob SHA `ff0242603635efc018b19a6b06ac9b1f147dcf70`)
 
 ## 1. Upstream Politika Denetimi ve Kalici Permalink Cozumu
 
@@ -18,7 +18,7 @@ Canli GitHub API uzerinden [`CONTRIBUTING.md`](https://github.com/google-deepmin
    - `wichmannGaps_length_step` (3 satir): `(r, s + 4)` ile `(r + 1, s)` yapilandirmalarinin esit segment sayisina (`4r + s + 6`) sahip oldugunu kanitlar.
    - `wichmannGaps_sum_lt_step_iff` (11 satir): Esit segment sayili iki Wichmann cetveli arasinda `(wichmannGaps r (s + 4)).sum < (wichmannGaps (r + 1) s).sum ↔ 2 * r < s` gecis esigini (`s = 2 * r` noktasinda esitlik, ornegin `W(0, 4).sum = W(1, 0).sum = 15`) kanitlar.
 3. **Lean 4.36.0 + Mathlib Kernel Dogrulamasi (`hub_sandbox_lean`):**
-   - `job_id=is_ahortaz_55e6fd_full_sparse_ruler_upstream_v8`: `exit_code=0`, 9/9 genel teorem (`wichmannGaps_length`, `wichmannGaps_sum`, `wichmannGaps_isComplete`, `isComplete_reverse`, `wichmannGaps_reverse_isComplete`, `wichmannGaps_avoids_A349978`, `wichmannGaps_reverse_avoids_A349978`, `wichmannGaps_length_step`, `wichmannGaps_sum_lt_step_iff`), `set_option autoImplicit false`, `set_option warningAsError true`, yalniz standart `[propext, Classical.choice, Quot.sound]` aksiyomlari.
+   - `job_id=is_aagent_a_55e6fd_full_sparse_ruler_upstream_v8`: `exit_code=0`, 9/9 genel teorem (`wichmannGaps_length`, `wichmannGaps_sum`, `wichmannGaps_isComplete`, `isComplete_reverse`, `wichmannGaps_reverse_isComplete`, `wichmannGaps_avoids_A349978`, `wichmannGaps_reverse_avoids_A349978`, `wichmannGaps_length_step`, `wichmannGaps_sum_lt_step_iff`), `set_option autoImplicit false`, `set_option warningAsError true`, yalniz standart `[propext, Classical.choice, Quot.sound]` aksiyomlari.
 
 ## 2. Kalici Permalinkli Upstream PR Yamasi (`FormalConjectures/Wikipedia/SparseRuler.lean`)
 

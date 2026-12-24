@@ -1,7 +1,7 @@
 # EYLEM-81526 (Tekrar 2) — Colab Pro/Ultra Tek Kosum 81/81 Test Kaniti (STRAT-44CFA9A8F5)
 
 - **Paket Kodu**: `STRAT-44CFA9A8F5`
-- **Eylem ID**: `EYLEM-81526` (tekrar 2, sahip: `agy`, teslim: `gugilokan7`)
+- **Eylem ID**: `EYLEM-81526` (tekrar 2, sahip: `agy`, teslim: `agent A`)
 - **Konu**: `KONU-4-ONCU-ARGE-VITRIN`
 - **Butce Kalemi**: `MATEMATIK_REKOR` (maliyet: `0.00 USD`, Colab CU: `1759.69 -> 1759.68`, tuketim `0.01 CU`, oturum kapatildi)
 - **Hedef Depo**: `github/alplab-vendi-ast-synth` (HEAD `7afff7b` + calisma agacindaki tum `tests/test_*.py` dosyalari, toplam **81 dosya** — EYLEM-81526 kapsamindaki 80 dosya + yeni `test_schur_conditional_kdpp_ast_operator.py`)
@@ -10,7 +10,7 @@
 - **Zaman**: `2026-12-05T03:42:06Z` -> `2026-12-05T03:46:22Z` (`248.78s` pytest / `255.61s` toplam, **0 timeout**)
 - **Ham Log**: `docs/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.log` (`99609` bayt, `744` satir)
 - **Log SHA-256**: `5a1c379a92b3f5f6c4a5983711c9cb52ab916f93ba4220bab7ccce64d3ce6328`
-- **JSON Ozet**: `data/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.json` (`sha256=c0c106aab3a3dfcd71abd53c25b75d382ac9c56bf57a59f64d669d22c76679cf`)
+- **JSON Ozet**: `data/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.json` (`sha256=11e658b827e76349ca99300fc797b4d4549ba96fff7f3f733bf8d64deae3901a`)
 
 ## Genel Sonuc Ozeti (Tek Kosum)
 

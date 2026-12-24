@@ -10,7 +10,7 @@ Three independent exact rational methods (zero external dependencies):
             where u_0=0, u_1=1, u_k=4*u_{k-1}-u_{k-2} (A001353) and
             v_0=1, v_1=2, v_k=4*v_{k-1}-v_{k-2} (A001075).
 
-Author: taylanyaylan78 (Neon COI=0 blind referee, package OEIS-KOR-HAKEM-NEON-93521-91A86E)
+Author: agent A (Neon COI=0 blind referee, package OEIS-KOR-HAKEM-NEON-93521-91A86E)
 """
 
 from fractions import Fraction

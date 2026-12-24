@@ -3,7 +3,7 @@
 Unit test suite for Erdos #272 c = 6 Analytical Orbit-Block Lower Bounds
 and Small-N Phase Transition / Universal N >= 33 Combinatorial Verifier.
 
-Packet: FLEX-OM-DERIN-00DECD55 (KONU-4-ONCU-ARGE-VITRIN, fsporkulubu9)
+Packet: FLEX-OM-DERIN-00DECD55 (KONU-4-ONCU-ARGE-VITRIN, agent A)
 """
 
 from __future__ import annotations

@@ -2,7 +2,7 @@
 """Clean-room COI=0 Carbon referee verifier and mathematical extension suite.
 
 Assignment: FLEX-202612132147-FA9794 (COI0-EXT-PRISM-E1203-E805)
-Referee Account: alpeinstein2018@gmail.com (Gemini 4 Carbon, COI=0 vs fsporkulubu9@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs agent B)
 
 Covers four audited sequence families:
 1. Even Prism Y_{2k} = C_{2k} box K_2 and Mobius Ladder M_{4k} minimum 2-percolation
@@ -101,7 +101,7 @@ ERDOS_805_L73_N1_15: Tuple[int, ...] = (
     0, 0, 0, 0, 0, 0, 1830150, 135537332, 2102523752,
     65681280, 127733760, 255467520, 0, 0, 0,
 )
-FALSIFIED_FSPORKULUBU9_L73_7_9: Dict[int, int] = {
+FALSIFIED_AGENT_B_L73_7_9: Dict[int, int] = {
     7: 3986640,
     8: 146165760,
     9: 1636753824,
@@ -896,9 +896,9 @@ def run_all_verifications() -> Dict[str, object]:
 
     e805_78 = compute_erdos805_n7_and_n8_exact()
     _require(e805_78["u73_7"] == 830 and e805_78["l73_7"] == 1830150, "Erdos 805 n=7 mismatch")
-    _require(FALSIFIED_FSPORKULUBU9_L73_7_9[7] > (1 << 21), "Claimed L_73(7) must exceed 2^21")
+    _require(FALSIFIED_AGENT_B_L73_7_9[7] > (1 << 21), "Claimed L_73(7) must exceed 2^21")
     _require(
-        e805_78["l73_8"] == 135537332 and e805_78["l73_8"] != FALSIFIED_FSPORKULUBU9_L73_7_9[8],
+        e805_78["l73_8"] == 135537332 and e805_78["l73_8"] != FALSIFIED_AGENT_B_L73_7_9[8],
         "Erdos 805 n=8 4-stratum mismatch",
     )
     e805_hi = verify_icosahedral_n11_n12_and_paley13_w14()

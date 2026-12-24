@@ -180,7 +180,7 @@ class TestErdos585ReadmeSync(unittest.TestCase):
             self.assertIn(key, rekorlar, f"Missing n={n} in rekorlar.json")
             self.assertEqual(rekorlar[key]["kenar"], m, f"Edge mismatch at n={n} in rekorlar.json")
 
-    def test_06_parska97_and_mulayimabi_43_non_isomorphic_pair(self) -> None:
+    def test_06_agent_c_and_agent_d_43_non_isomorphic_pair(self) -> None:
         rows_43 = [g6 for n, m, g6 in self.rows if n == 43 and m == 177]
         self.assertEqual(len(rows_43), 2, "Expected 2 witnesses at n=43, m=177")
         self.assertNotEqual(rows_43[0], rows_43[1])

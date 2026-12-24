@@ -26,7 +26,7 @@ class TestDimerBraessCarbonVerifyN16(unittest.TestCase):
             canon = {ahu_canonical_free_tree(adj) for adj in trees}
             self.assertEqual(len(canon), A000055[n])
 
-    def test_leaf_peel_vs_bruteforce_and_hortazork_dp_n3_to_8(self) -> None:
+    def test_leaf_peel_vs_bruteforce_and_agent_a_dp_n3_to_8(self) -> None:
         rooted = {s: wrom_rooted_level_sequences(s) for s in range(1, 6)}
         for n in range(3, 9):
             for adj in gen_free_trees_wrom(n, rooted):

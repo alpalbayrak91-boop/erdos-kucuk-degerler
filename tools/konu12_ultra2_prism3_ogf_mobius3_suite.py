@@ -178,7 +178,7 @@ def oeis_a071532_prefix(limit_n: int) -> List[int]:
 
 
 def audit_whittle_gate_claims() -> Dict[str, object]:
-    """Verify COI=0 findings on faruki985310 Konu5Dec06PostProofGateDeadlineGate."""
+    """Verify COI=0 findings on agent B Konu5Dec06PostProofGateDeadlineGate."""
     def score(admit: bool, award: int, bps: int, days: int, cliff: int, hours: int) -> int:
         if not admit:
             return 0

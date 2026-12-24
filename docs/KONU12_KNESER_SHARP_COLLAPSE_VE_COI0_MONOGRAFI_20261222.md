@@ -1,8 +1,8 @@
 # Kneser Cizgelerinde 2-Komsulu Bootstrap Yanma Keskin Faz Gecisi, Dordul Yorunge Yasasi, Rekabetci Ketleme Izomorfizmi ve PCC-CAS-DAG D10-D11 Uretici Kapanisi
 
 - **Yazar**: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID `0009-0008-9737-4477`
-- **Yapay Zeka Katki Beyani**: Matematiksel kume-kuramsal ayristirma, temiz-oda C++20/Python3/Lean 4 bicimsel dogrulama kodlari, Venn-bolumarsi karsi-ornek sinamasi ve biyofiziksel/dagitik-kuorum benzetimleri Gemini Carbon (`mulayimabi98@gmail.com`) destekli arastirma hatti ile uretilmis ve coklu motorlarla bagimsiz olarak sinanmistir.
-- **Paket**: `KOMUTAN-DALGA-20261222-04-mulayimabi98` (`KONU-12-NE-YAPABILIRIZ`, `U203` Genel Bilim ve `US6` Bilim Anlatisi koprusu)
+- **Yapay Zeka Katki Beyani**: Matematiksel kume-kuramsal ayristirma, temiz-oda C++20/Python3/Lean 4 bicimsel dogrulama kodlari, Venn-bolumarsi karsi-ornek sinamasi ve biyofiziksel/dagitik-kuorum benzetimleri Gemini Carbon (`agent A`) destekli arastirma hatti ile uretilmis ve coklu motorlarla bagimsiz olarak sinanmistir.
+- **Paket**: `KOMUTAN-DALGA-20261222-04-agent-a` (`KONU-12-NE-YAPABILIRIZ`, `U203` Genel Bilim ve `US6` Bilim Anlatisi koprusu)
 - **Tarih**: 2026-12-22
 
 ## 1. Yonetici Ozeti (3 Katmanli Ana Bulgu)
@@ -14,7 +14,7 @@
 2. **Kapali Bicimli Parite-Dordul Yorunge Yasalari ve 5 Yeni OEIS Dizisi**: `n >= 3k + 1` kararli rejiminde `t = 3` siki `S_n`-yorunge sayisi `A_3(k)`, serbest kip `t = 3` yorunge sayisi `A_3^{free}(k) = A_3(k) + 2k + 1` (`k >= 2`) ve `n >= 4k - 1` rejiminde `t_{stat} = 4` sabitlenen serbest duragan yorunge sayisi `A_{stat}^{free}(k) = A_3(k) + 2k + 2` kapali formda kanitlandi (Pure-Init Lean 4 `T01..T13`, SymPy, Z3, Enzonic Zone-2 ve C++20/Python3 temiz-oda sayimi ile `0` uyusmazlik). Ayrica Tek Cizge `O_4 = KG(7, 3)` (`35` tepe) uzerinde tam-ufuk serbest kip yorunge (`t_{stat} = 10`, `25762` duragan yorunge) ve etiketli (`116625931` duragan kume) dizileri ilk kez hesaplandi; onceki `OEIS-50910-398FA4-4..5` kaydindaki `kneser_kg83_o4_full_horizon_exact.cpp` dosyasinda `O_4` C++ cozucusunun eksik oldugu saptanarak sifirdan C++20 ile onarildi.
 3. **Disiplinlerarasi Rekabetci Ketleme Koprusu (`U203` + `US6`) ve `BLG-38607F03` (`ETK-D978D93BB951`) Uretici Kapanisi**:
    - Biyomolekuler heterodimer reseptor-ligand sistemlerinde (Antebi vd., *Cell* 2017; Su vd., *Cell Systems* 2022) ve Bizans kuorum dagitik mutabakatinda (Malkhi-Reiter 1998; Naor-Wool 1998), `k` alt-birimli bilesiklerin ayrismazlik kurali tam olarak Kneser komsuluguna izomorftur: deterministik tek-yonlu ortamda `n = 4k - 1` sistemik kirilganlik ucudur (`3` adimda tam cokus), oysa sonlu sonum (`gamma = 0.1`) ve olasiliksal atesleme (`p = 0.5`) ayni topolojiyi cokus yerine `%95.93` tepe etkinlikli kararli endemik platoda tutar.
-   - `tools/konu12_asymmetric_zero_cost_infra_proto.py` icinde `mahokardas1` tarafindan acilan `ETK-D978D93BB951` hakem elestirisindeki **D10** (gizli kontrol-duzlemi tel yuku) ve **D11** (ortak kok tahliyesinde `22` zombi zarf olusumu) hatalari geriye donuk uyumlu (%100 mevcut `16/16` + yeni `8/8` = `24/24` birim test `OK`) bicimde `MerkleCRDTSyncMesh.sync_pair_honest_radix16` (`157719 B` -> `11185 B`, `%92.91` net tel tasarrufu) ve `LeafSafeProofCarryingCache` (`0` zombi, Lean 4 `T14`) ile kapatildi.
+   - `tools/konu12_asymmetric_zero_cost_infra_proto.py` icinde `agent B` tarafindan acilan `ETK-D978D93BB951` hakem elestirisindeki **D10** (gizli kontrol-duzlemi tel yuku) ve **D11** (ortak kok tahliyesinde `22` zombi zarf olusumu) hatalari geriye donuk uyumlu (%100 mevcut `16/16` + yeni `8/8` = `24/24` birim test `OK`) bicimde `MerkleCRDTSyncMesh.sync_pair_honest_radix16` (`157719 B` -> `11185 B`, `%92.91` net tel tasarrufu) ve `LeafSafeProofCarryingCache` (`0` zombi, Lean 4 `T14`) ile kapatildi.
 
 ## 2. Temel Matematiksel Kanitlar
 

@@ -11,9 +11,9 @@ circulant Cayley graph G_n = Cay(Z/nZ, S_n), where
     S_n = ({(2^k - 1) mod n : k >= 1} union {-(2^k - 1) mod n : k >= 1}) minus {0}.
 
 COI=0 provenance:
-    - Producer account: mahokardas1@gmail.com
-    - NEON referee (hakem_id=938): gugilokan7@gmail.com
-    - CARBON referee (FLEX-202612121947-E33795): mahmutmaho3169@gmail.com (Carbon)
+    - Producer account: agent A
+    - NEON referee (hakem_id=938): agent B
+    - CARBON referee (FLEX-202612121947-E33795): agent C (Carbon)
     - Zero producer or NEON code read or copied; implemented from scratch.
     - Strict KURAL-3 (zero ASCII-36 characters; currency in USD only) and
       python3 -O safe (zero ast.Assert statements).

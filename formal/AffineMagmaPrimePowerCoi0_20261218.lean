@@ -1,7 +1,7 @@
 /-
   AffineMagmaPrimePowerCoi0_20261218.lean
   GRV-AFFMAGMA-OEIS-COI0-20261215 (Package: FLEX-202612131810-5EF035)
-  Referee Account: mulayimabi98@gmail.com (Gemini 4 Carbon, COI=0)
+  Referee Account: agent A (Gemini 4 Carbon, COI=0)
   Pure-Init Lean 4.36.0 Formalization (--trust=0, zero Mathlib, zero sorry,
   zero native_decide, zero Classical.choice, zero custom axioms, zero ASCII-36).
   Note on finite computation certificates: `non_affine_two_var_iso_mod9_cert`

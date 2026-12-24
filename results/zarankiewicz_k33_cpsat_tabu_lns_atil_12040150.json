@@ -1,7 +1,7 @@
 {
   "paket_kodu": "ATIL-MATEMATI-12040150",
   "konu": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "gugilokan7",
+  "hesap": "agent A",
   "cost_usd": 0.0,
   "bot_cdp_used": false,
   "source_baseline_log": "konu4_strat_cffb6ab18b/artifacts/zarankiewicz_cpsat_tabu_log.json",

@@ -1,6 +1,6 @@
 # STRAT-FA51B647C4 — Konak Swap Bosaltma ve Erdos #272 (`272.olean` + L1/L2/L3) Sirali Derleme Dogrulama Raporu
 
-- **Paket / Konu / Hesap:** `STRAT-FA51B647C4` | `KONU-4-ONCU-ARGE-VITRIN` | `gugilokan7`
+- **Paket / Konu / Hesap:** `STRAT-FA51B647C4` | `KONU-4-ONCU-ARGE-VITRIN` | `agent A`
 - **Tarih (UTC):** `2026-12-04T16:50:07Z` -> `2026-12-04T17:18:13Z`
 - **Maliyet:** `0.0000 USD` (yalniz konak VM kaynaklari)
 - **Toolchain:** `Lean 4.33.1`, `Lake 5.0.0-src+819816b`, `google-deepmind/formal-conjectures` Mathlib onbellegi
@@ -35,9 +35,9 @@ Her hedef izole Python alt surecinde (`resource.getrusage(RUSAGE_CHILDREN).ru_ma
 
 ### Kaynak Dosya SHA-256 Ozetleri
 
-- `L1` (`e272/teslim/L1_mahokardas1_20261203-2120.lean`, `8145 B`): `13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3`
-- `L2` (`e272/teslim/L2_mahokardas1_20261203-2120.lean`, `13221 B`): `3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db`
-- `L3` (`e272/teslim/L3_hortazork_20261203-2138.lean`, `117361 B`): `794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5`
+- `L1` (`e272/teslim/L1_agent_b_20261203-2120.lean`, `8145 B`): `13dc667e3c8734befb7c1b624f6f02407dd5d509dbebe45b8eeed8410a3f40d3`
+- `L2` (`e272/teslim/L2_agent_b_20261203-2120.lean`, `13221 B`): `3b3f601655f3d613c7f3682c6b4b0857b9242d684b5ea95fae856681362c92db`
+- `L3` (`e272/teslim/L3_agent_c_20261203-2138.lean`, `117361 B`): `794936051c75ba301364eb2d26c3ba7a3f3b867ce08ae71dfb5306aeb619c6e5`
 
 Not: `L1`/`L2`/`L3` `.olean` ozetleri, gecici gecis dizini adi (`_e272_strat_fa51/L*.lean`) modul yoluna gomuldugu icin ayni byte boyutunda (`347712`, `773064`, `10319760` B) olup kaynak dosyalari degismeden uretilmistir.
 

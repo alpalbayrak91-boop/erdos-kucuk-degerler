@@ -3,7 +3,7 @@
 /-!
 # Set Cover Decision Sparsifier X_{h,R} — R=8 Mod-16 & R=9 Mod-32 Pascal Slice Soundness
 
-Topic: KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9@gmail.com | Date: 2026-12-06 | Cost: 0.0000 USD
+Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A | Date: 2026-12-06 | Cost: 0.0000 USD
 
 Primary reference:
   Lin Chen, Yuchen Mao, Guochuan Zhang,

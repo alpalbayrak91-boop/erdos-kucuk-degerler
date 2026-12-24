@@ -1,7 +1,7 @@
 /-
   AlpLab Formalization: GenClosedHelmRBurningAndFinBridge20261215.lean
   Task ID   : DVR-5F16122ACA95 / IS-CH-FINRANGE-BRIDGE-LEAN-20261223
-  Package   : KOMUTAN-DALGA-20261215-10-fsporkulubu9 (KOL 5)
+  Package   : KOMUTAN-DALGA-20261215-10-agent-a (KOL 5)
   Topic     : KONU-4-ONCU-ARGE-VITRIN
   Author    : Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
   Date      : 2026-12-15

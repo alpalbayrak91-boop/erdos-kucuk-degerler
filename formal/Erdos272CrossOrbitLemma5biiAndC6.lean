@@ -2,7 +2,7 @@
 # Erdos Problem #272 — Pure Algebraic Lean 4.36.0 Formalization of
 # CROSS-ORBIT (Lemma 5b-ii) and Symmetric c = 6 (3+3) (Lemma 7)
 
-Packet: `STRAT-549A7564FE` (`KONU-4-ONCU-ARGE-VITRIN`, `veira8897`)
+Packet: `STRAT-549A7564FE` (`KONU-4-ONCU-ARGE-VITRIN`, `agent A`)
 Zero `sorry`, zero `decide`, zero `native_decide`, zero custom axioms.
 Pure Lean 4.36.0 Init kernel.
 -/

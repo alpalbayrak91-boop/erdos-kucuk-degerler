@@ -2,7 +2,7 @@
 OEIS-50318-8BED1A-1 (linear p_i*p_{i+1}-1 prime), A398356/A397619 extensions,
 and Zhi-Wei Sun (arXiv:1309.1679, Conjecture 3.9(ii)) 2*x*y +- 1 circular sequences.
 
-COI=0: written independently from scratch by fsporkulubu9@gmail.com without reading
+COI=0: written independently from scratch by agent A without reading
 any producer script. Provides two distinct exact algorithms (Parity-Bipartite / General
 Meet-in-the-Middle and Bitmask Held-Karp / Ryser Inclusion-Exclusion) plus brute-force
 cross-checks for small n.

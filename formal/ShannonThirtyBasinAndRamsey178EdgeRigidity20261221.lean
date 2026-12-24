@@ -1,6 +1,6 @@
 /-
 SPDX-License-Identifier: MIT
-STRAT-357D6C218C (v47_mulayimabi98, mulayimabi98@gmail.com, Carbon, KONU-4-ONCU-ARGE-VITRIN)
+STRAT-357D6C218C (v47_agent_a, agent A, Carbon, KONU-4-ONCU-ARGE-VITRIN)
 
 Pure-Init Lean 4 Formal Soundness Module (Lean 4.36.0).
 Constructive kernel proofs and standard Lean 4 omega linear arithmetic only (no external library imports).

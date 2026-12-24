@@ -16,7 +16,7 @@ import Mathlib.Tactic.NormNum
 # Erdos Problem 673 — Arbitrary-Height Interleaved Closed Forms, Universal Prime-Pair CRT,
 # Sqrt(n)-Smoothness, and OEIS A227993 Comment Erratum Refutation
 
-Package: `PAKET-K4-ERDOS673-NEON-S3-20261205` | Account: `keremp309` (Neon COI=0 Referee)
+Package: `PAKET-K4-ERDOS673-NEON-S3-20261205` | Account: `agent A` (Neon COI=0 Referee)
 Companion to `formal/Erdos673InlineAndClosedForms.lean` and
 `formal/Erdos673BlockSplittingAndInterleavedPrimes.lean`.
 

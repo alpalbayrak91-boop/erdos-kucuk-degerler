@@ -3,7 +3,7 @@
   Konu9CayleyCirculantCoi0CarbonAudit20261219.lean
   Carbon COI=0 Referee Formal Verification (Package: COI0-OEIS-CAYLEY-MP-LEAN-20261215)
   Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-  Account: mahmutmaho3169@gmail.com (Gemini 4 Carbon, COI=0 != veira8897@gmail.com)
+  Account: agent A (Gemini 4 Carbon, COI=0 != agent B)
   Cost: 0.0000 USD
 
   SCOPE:

@@ -3,7 +3,7 @@ r"""Hardened 4-State Lexer and Pre-Build Meta-Auditor v2 for Lean 4.36.0 / Forma
 
 Package: STRAT-2386188C2D
 Topic: KONU-4-ONCU-ARGE-VITRIN
-Account: fsporkulubu9
+Account: agent A
 
 Closes 4 live counterexamples discovered in proofgate/fc_patch_meta_auditor_v1.py:
 - CE-FC-01 (String-literal block-comment poisoning): `def s := "/-"` blinded v1 comment stripper,

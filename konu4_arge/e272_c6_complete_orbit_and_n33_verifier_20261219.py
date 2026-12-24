@@ -3,7 +3,7 @@
 Erdos Problem #272 — Complete Analytical Orbit-Block Lower Bounds for c = 6
 and Small-N Phase Transition / Universal N >= 33 Combinatorial Verifier.
 
-Packet: FLEX-OM-DERIN-00DECD55 (KONU-4-ONCU-ARGE-VITRIN, fsporkulubu9)
+Packet: FLEX-OM-DERIN-00DECD55 (KONU-4-ONCU-ARGE-VITRIN, agent A)
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
 
 Hygiene:

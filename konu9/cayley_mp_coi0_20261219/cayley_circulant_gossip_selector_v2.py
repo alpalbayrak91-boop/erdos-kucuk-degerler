@@ -5,7 +5,7 @@ KONU-9 Two-Stage Primitive-Coprime Adaptive Hexagonal Circulant Gossip/Quorum Se
 & Carbon COI=0 Independent Dual-Lattice Spectral Gap Referee Engine.
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Referee Account: mahmutmaho3169@gmail.com (Gemini 4 Carbon, COI=0 != veira8897@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 != agent B)
 Package: COI0-OEIS-CAYLEY-MP-LEAN-20261215 | Subject: KONU-9-MIKRO-URUN-KREDI
 Cost: 0.0000 USD | Python -O safe (zero assert statements, zero chr(36)).
 """

@@ -1,6 +1,6 @@
 # Erdos Problem #609 (n=4, K_17) Non-Circulant SAT/CNF Verification & DRAT Certificates (EYLEM-2163)
 
-- **Paket**: `EYLEM-2163-12011550` (Kaynak madde: eylem #2163, hesap: `mulayimabi98`)
+- **Paket**: `EYLEM-2163-12011550` (Kaynak madde: eylem #2163, hesap: `agent A`)
 - **Problem**: [Erdos Problem #609](https://www.erdosproblems.com/609) ([FormalConjectures/ErdosProblems/609.lean](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/609.lean))
 - **Literatur**: [Day & Johnson 2017 (arXiv:1602.07607)](https://arxiv.org/abs/1602.07607), [Girao & Hunter 2024 (arXiv:2412.07708)](https://arxiv.org/abs/2412.07708), [Janzer & Yip 2025 (arXiv:2506.14910)](https://arxiv.org/abs/2506.14910)
 - **Maliyet**: `0.00 USD`
@@ -16,13 +16,13 @@
 3. **Yeni Kosulsuz `2 x 41` `C_9`-Blowup UNSAT + DRAT Teoremi (6/6 Kanonik Cift, Sifir Ortusme Varsayimi)**:
    - `K_17` uzerinde iki renk sinifi `G_0, G_1` herhangi iki 41-kenarli `C_9`-sisirmesinin (`A=(1^7,5,5)`, `B=(1^6,2,5,4)`, `C=(1^6,3,5,3)`) alt cizgeleri oldugunda — **ortusme `ov(G_0, G_1) >= 0` uzerinde hicbir kisit olmadan** — kalan iki renk `G_2, G_3` keyfi `{C_3, C_5}`-serbest (dolayisiyla `{C_3, C_5, C_7}`-serbest) cizgeler olamaz.
    - Bu tek teorem asagidaki tum rejimleri ayni anda kosulsuz kapatir:
-     - **Rejim II (`2x41 C_9 + 2x32 C_11`)**: 18/18 kanonik 4-lu TAMAMEN UNSAT (`IS-AMAHOKA-EEF838` tesliminden kalan 6 acik 4-lu `(A,C,V,V)`, `(B,B,V,V)`, `(B,C,U,V)`, `(B,C,V,V)`, `(C,C,U,V)`, `(C,C,V,V)` dahil).
+     - **Rejim II (`2x41 C_9 + 2x32 C_11`)**: 18/18 kanonik 4-lu TAMAMEN UNSAT (`IS-AGENT-B-EEF838` tesliminden kalan 6 acik 4-lu `(A,C,V,V)`, `(B,B,V,V)`, `(B,C,U,V)`, `(B,C,V,V)`, `(C,C,U,V)`, `(C,C,V,V)` dahil).
      - **Rejim III (`3x41 C_9 + 1x32 C_11`)**: TAMAMEN UNSAT.
      - **`2x41 C_9 + 2x27 Odd-K_4`**: `ov=0` varsayimi olmadan genellestirilerek TAMAMEN UNSAT.
      - **`2x41 C_9 + 1x32 C_11 + 1x27 Odd-K_4`**, **`3x41 C_9 + 1x27 Odd-K_4`**, **`4x41 C_9`**: TAMAMEN UNSAT.
 4. **Durust Sinir Beyani (`f(4) = 7` Tam Kapanisi)**:
    - Genel (kisitsiz) `K_17` `{C_3, C_5, C_7}`-serbest 4-boyama SAT sorgusu tek duz CNF'de 600 s zaman asimina ugradi; tavlama benzetimi genel uzayda en iyi 42 ceza, `C_9^4` uzayinda en iyi 1 acik kenar cifti verdi (`0` tanik bulunamadi).
-   - Ayrica onceki `IS-AALPEIN-2C367A` notundaki `omega(C_9^2)=4 => omega(C_9^4)=16` cikarsamasi genel es-normal carpimlar icin tek basina gecerli olmadigindan (ornek: `omega(C_5)=2` iken `omega(C_5^2)=5`), en fazla bir rengin 41 kenarli oldugu `<=40` kenarli `C_9`-sisirme bilesimleri hala acik kalmaktadir. Dolayisiyla `f(4) = 7` tam olarak kapatilmamis, ancak `f(4) >= 7` kesinlestirilmis ve `>= 2` adet 41-kenarli `C_9`-sisirmesi iceren tum sinir rejimleri DRAT sertifikasiyla kapatilmistir.
+   - Ayrica onceki `IS-AGENT-C-2C367A` notundaki `omega(C_9^2)=4 => omega(C_9^4)=16` cikarsamasi genel es-normal carpimlar icin tek basina gecerli olmadigindan (ornek: `omega(C_5)=2` iken `omega(C_5^2)=5`), en fazla bir rengin 41 kenarli oldugu `<=40` kenarli `C_9`-sisirme bilesimleri hala acik kalmaktadir. Dolayisiyla `f(4) = 7` tam olarak kapatilmamis, ancak `f(4) >= 7` kesinlestirilmis ve `>= 2` adet 41-kenarli `C_9`-sisirmesi iceren tum sinir rejimleri DRAT sertifikasiyla kapatilmistir.
 
 ## 2. Kosulsuz `2 x 41` `C_9`-Blowup CaDiCaL 1.9.5 DRAT Sertifika Tablosu
 

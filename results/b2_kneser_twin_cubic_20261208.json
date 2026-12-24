@@ -134,7 +134,7 @@
     ]
   },
   "status": "ALL_CHECKS_PASSED",
-  "suite": "SAAT-fsporkulubu9-202612082120",
+  "suite": "SAAT-agent-a-202612082120",
   "twin_collapse_and_cubic_parity": {
     "antiprism_isomorphic_to_C2n_1_2": true,
     "cubic_min_achievers_n2_to_8_nauty_census": [

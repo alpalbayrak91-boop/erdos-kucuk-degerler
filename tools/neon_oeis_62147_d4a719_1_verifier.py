@@ -2,7 +2,7 @@
 """
 COI=0 Independent Neon Blind Referee Verifier for OEIS-62147-D4A719-1
 Package: PAKET-K4-NEON-HAKEM-CIRCUITS-20261206
-Account: mulayimabi98 (Neon referee family)
+Account: agent A (Neon referee family)
 
 Definition:
   C(n) (offset=1) is the total number of circuits (minimal dependent subsets)

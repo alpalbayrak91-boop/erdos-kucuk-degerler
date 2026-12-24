@@ -1,7 +1,7 @@
 """
 Harmonic Index H(G) vs Randic Connectivity Index R(G) Single-Chord Ring-Closure Census
 Author: Alp Albayrak (Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477)
-Package: SAAT-hortazork-202612051335 | Topic: KONU-10-DISIPLINLERARASI-BILIM
+Package: SAAT-agent-a-202612051335 | Topic: KONU-10-DISIPLINLERARASI-BILIM
 
 Exact rational (Fraction) enumeration for H(G) and 60-digit Decimal verification for R(G)
 across all 32,506 unlabeled trees of order n = 3..16 (A000055 exact), plus Pure-AST

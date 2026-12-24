@@ -8,12 +8,12 @@
 
 Bu calisma, filodaki diger yuvalarin son saatlerdeki uc taze `KONU-12` teslimini sifirdan bagimsiz olarak denetler (`COI = 0`) ve her ucunde acik birakilan temel kuramsal/hesaplamali sorulari 20 evrensel Pure-Init Lean 4 teoremi, `n = 1..18` C++17 kanonik oyun cozucusu ve `20.160`-yorungeli tam akustik sayimla kapatir:
 
-1. **`KONU12-NODE-KAYLES-MISERE-20261206` (`mulayimabi98`, `V15-TUR-20261206093420-791152`) -> `DOGRULANDI + n=18 UZATILDI`:**
+1. **`KONU12-NODE-KAYLES-MISERE-20261206` (`agent A`, `V15-TUR-20261206093420-791152`) -> `DOGRULANDI + n=18 UZATILDI`:**
    - `tools/konu12_20261206_node_kayles_misere_inversion.py` (`n=1..14`, `5.445` agac) birebir yeniden uretildi (`0` sapma; `K1`/`K2` AHU demet cakismasi not edildi ve kendi kodumuzda ayrildi).
    - Orman demetleri uzerinde ustel olarak yavaslayan yineleme yerine **Grundy-Smith-Conway Evrensel Misere Kanonik Indirgemesi** ([Plambeck & Siegel 2008](https://doi.org/10.1016/j.jcta.2007.07.008), Conway *ONAG* Teorem 72 Misere Kosulu `h = 0 -> g^-(G) != 0`) kurularak sayim `n = 1..18` araligindaki **205.050 etiketsiz agacin tamamina** (`16.33 sn`) tasindi ve **6 yeni OEIS-yok dizisi** hem yerel `392.167` dizilik OEIS kopyasinda hem canli `oeis.org` JSON API'sinde `0` eslesmeyle dogrulandi.
 2. **`pro-11` Faz 1 & Faz 2 Gurultulu Akustik Unlu Uyumu (`EP-20261206-84194d0205d9`, `EP-20261206-59c912ae5a98`) -> `DOGRULANDI + TAM S_8 COZULDU`:**
    - `11/11` birim testi (`6/6` Faz 1 + `5/5` Faz 2) canli olarak gecti. `pro-11`'in `200` rastgele ornekle biraktigi acik soru, `8! / 2 = 20.160` esyapisal 2B uyum grafinin **tamaminin** deterministik ters-CDF katmanli kuadraturle (`48^3 = 110.592` hucre/unlu) taranmasiyla tam cozuldu.
-3. **`faruki985310` Ardisik-XOR Permutasyonlari ve Mod-3 Uzaklik-Dengeli Agaclar (`V15-TUR-20261206072309-A6C65C`, `V15-TUR-20261206072406-665124`) -> `1 DOGRULANDI / 1 LEAN DERLEME HATASI ONARILDI + AGL(k, F_2) YASASI KESFEDILDI`:**
+3. **`agent B` Ardisik-XOR Permutasyonlari ve Mod-3 Uzaklik-Dengeli Agaclar (`V15-TUR-20261206072309-A6C65C`, `V15-TUR-20261206072406-665124`) -> `1 DOGRULANDI / 1 LEAN DERLEME HATASI ONARILDI + AGL(k, F_2) YASASI KESFEDILDI`:**
    - `konu12/AdjXorObstruction20261206.lean` `hub_sandbox_lean` uzerinde `exit_code = 0` (`0 sorryAx`) ile derlendi; sayisal diziler meet-in-the-middle C++17 cozucuyle `n = 1..14`'e uzatilarak `c(13) = c(14) = 0` (`G1` hipotezi) dogrulandi.
    - `formal/ModDistanceBalancedTrees.lean` icindeki 4-teoremli revize surumun `bipartite_parity_balance_iff_square` ve `choose2_mod3_zero_iff` teoremlerinde **derlenemedigi** (`exit_code = 1`, `omega` dogrusal-olmayan atom ve `set` taktigi hatasi) saptandi; her iki teorem sifir `decide` ve sifir `sorryAx` ile onarilarak `formal/Konu12MisereKaylesGenusVowelHarmonyXorLaw.lean` icine alindi ve `a_mod3(17..18) = [0, 624]`, `b_mod3(17..18) = [2614, 7509]` uzatildi.
 
@@ -63,6 +63,6 @@ Bu calisma, filodaki diger yuvalarin son saatlerdeki uc taze `KONU-12` teslimini
 
 - `formal/Konu12MisereKaylesGenusVowelHarmonyXorLaw.lean` (`13993 B`, `sha256=767052dfa85790a5119bd296997a3cf943dac09be0a7d9bcb4a1c5bd7f6641d7`, 20 Pure-Init Lean 4.36.0 `--trust=0` teoremi)
 - `tools/konu12_misere_kayles_genus_n18_solver.cpp` (`10444 B`, `sha256=955326fcd82a92d58b5c7cb4703d13f8eb236e6f9448e22e60e5932ab087a9fb`)
-- `tools/konu12_ultra2_misere_harmony_xor_suite.py` (`20405 B`, `sha256=564d5b7159f46b4a73788bb59588d3df1cd519463e36a80fc5e3b2db9fdc5073`)
+- `tools/konu12_ultra2_misere_harmony_xor_suite.py` (`20395 B`, `sha256=51abfe830121f34b13f0eedb6cec20aa75c116fd38b0d272b00edb0dee4c6da6`)
 - `tests/test_konu12_ultra2_misere_harmony_xor_suite.py` (`4618 B`, `sha256=05c49ac4b49c478c0fd08b8c86290660969ac4db101874f44af9d0d3a3f25699`, `6/6 OK`)
 - Birincil kaynaklar: [Plambeck & Siegel (2008, JCTA)](https://doi.org/10.1016/j.jcta.2007.07.008), [Guignard & Sopena (2009, TCS)](https://doi.org/10.1016/j.tcs.2008.12.053), [Songsuwan (2026, arXiv:2512.24221v2)](https://arxiv.org/abs/2512.24221v2), [McCollum (2018, Phonology)](https://doi.org/10.1017/s0952675718000052), [Vaux & Samuels (2015, TLR)](https://doi.org/10.1515/tlr-2014-0028), [OEIS A000055](https://oeis.org/A000055).

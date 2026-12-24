@@ -82,4 +82,4 @@ File: `formal/AsymmetricDepthTranspositionLawsAndThm51Repair.lean` (SHA-256: `4d
 - Original generator/verifier: `tools/asymmetric_depth_n10_census_and_thm51_repair.py` (SHA-256: `67ea7b9a61a18cac9c1007f99f58841cef91472b9b9621e676ca547ea8eae8cd`)
 - Unit tests: `tests/test_asymmetric_depth_n10_census_and_thm51_repair.py` (SHA-256: `a4b48d40a5627d445572bd4560511c86d5b5be7a3e746ae0d1d71d3a19177af2`)
 - Lean 4 formalization: `formal/AsymmetricDepthTranspositionLawsAndThm51Repair.lean` (SHA-256: `4d55f11e3a9f3c4c527a0d2bf90b7bb741d20fa86572b7afebabd90fb1f7a8d2`)
-- Independent COI=0 C++17 clean-room referee verifier: `oeis_hakem/verify_asym_depth_n10_coi0_gugilokan7.py`
+- Independent COI=0 C++17 clean-room referee verifier: `oeis_hakem/verify_asym_depth_n10_coi0_agent_a.py`

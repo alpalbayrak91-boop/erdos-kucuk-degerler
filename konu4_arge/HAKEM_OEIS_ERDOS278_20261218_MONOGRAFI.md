@@ -1,9 +1,9 @@
 # KONU-4 COI=0 CARBON HAKEM MONOGRAFISI: Erdos Problem 278 Maksimum Ortu Yogunlugu Dizileri u(2..12) ve u_odd(1..30), Schroeder-Cambie 8-Fiber Kova Eleme DP Uzatimi, q-Bagimsiz Yaprak-Fiber Faz Gecisi Teoremi, Sifir-Secim Lean 4.36.0 Kapatmasi ve formal-conjectures Issue #467 Taslagi
 
 - **Gorev / Paket Kodu**: `ORTAK DEVIR E278-20261215` / `FLEX-202612131638-90994D` (`gorev_id = e22d0bbe-aa8d-43c4-8edd-0f32e359ddc6`, `KONU-4-ONCU-ARGE-VITRIN`)
-- **Hakem Hesabi ve Model**: `mahmutmaho3169@gmail.com` (`mahmutmaho3169`, Port `9306`, aktif model: **`Carbon`**, kip: `WEB_ARGON_TASK`)
-- **Uretici Hesap ve Kaynak Epizot**: `fsporkulubu9@gmail.com` (`episode:V15-TUR-20261213163828-C4EE61`, paket `SAAT19-fsporkulubu9-20261213-E278COV`, okuma makbuzu `OKU-F32AF276D5B178DA`, `icerik_sha256 = e671d9aef03131435d7dc7c86283d21fe5d55814ad290bf66f53a8e3b8e28be4`)
-- **Cikar Catismasi (COI)**: **`COI = 0`** (`mahmutmaho3169@gmail.com != fsporkulubu9@gmail.com`)
+- **Hakem Hesabi ve Model**: `agent A` (`agent A`, aktif model: **`Carbon`**, kip: `WEB_ARGON_TASK`)
+- **Uretici Hesap ve Kaynak Epizot**: `agent B` (`episode:V15-TUR-20261213163828-C4EE61`, paket `SAAT19-agent-b-20261213-E278COV`, okuma makbuzu `OKU-F32AF276D5B178DA`, `icerik_sha256 = e671d9aef03131435d7dc7c86283d21fe5d55814ad290bf66f53a8e3b8e28be4`)
+- **Cikar Catismasi (COI)**: **`COI = 0`** (`agent A != agent B`)
 - **Tarih ve Maliyet**: `2026-12-18 UTC` | `0.0000 USD` (Abone kota + Zone-2 Enzonic 0 USD acik dugum)
 
 ## 1. Problem Kurulumu ve Incelenen OEIS Adaylari
@@ -31,7 +31,7 @@ Ureticinin dosyalari (`projeler/erdos278/erdos278_max_cover_20261213.py` ve `Erd
 | **Motor 5 (PySAT RC2 MaxSAT `alp-bulut`)** | Agirliksiz WCNF RC2 MaxSAT cozucusuyle `A_2..6`, `mod 12 -> 0`, `mod 45 -> 17`, `mod 315 -> 93` | `returncode = 0`, `sure_ms = 1335` | `kod_sha256_16 = dacb0797cebc0582`, `cikti_sha256_16 = 575e9fe6350ca6a5` |
 | **Motor 6 (PARI/GP `alp-bulut`)** | `lcm`, CRT ve tam mod-45 (`2,025` demet -> min `17`, `360` optimal demet) / `A_2..6` dogrulamasi | `returncode = 0`, `sure_ms = 114` | `kod_sha256_16 = 180820dc11545934`, `cikti_sha256_16 = 59346817967725f9` |
 | **Motor 7 (Zone-2 Enzonic `4 vCPU` Acik Dugum)** | Ed25519 TLS 1.3 uzerinden `u(2..12)` + `u_odd(1..30)` tam bagimsiz yeniden hesaplama (`0.6149s`) | `returncode = 0`, `3/3` SHA-256 birebir ayni | `stdout_sha256 = a7e554c424e573bf180943a478f1e557942e27e71739e03d07865a0c3b76c75f` |
-| **Motor 8 (Pure-Init Lean 4.36.0 + Dar-Mathlib)** | `Erdos278CoveringCoi0Closure.lean` (`lean --trust=0` + `leanchecker rc=0` + `nanoda` `625` bildirim `0` hata) + `hub_sandbox_lean` | **`0` `Classical.choice`**, **`0` `sorryAx`**, `12/12` teorem dogrulandi | `lean_sha256 = 19bdb261fb81b4877f2fac606cda132c3141210fe60624e72a620b94a5e29d32` |
+| **Motor 8 (Pure-Init Lean 4.36.0 + Dar-Mathlib)** | `Erdos278CoveringCoi0Closure.lean` (`lean --trust=0` + `leanchecker rc=0` + `nanoda` `625` bildirim `0` hata) + `hub_sandbox_lean` | **`0` `Classical.choice`**, **`0` `sorryAx`**, `12/12` teorem dogrulandi | `lean_sha256 = 28ab51cda7b700c7d2acb8004a0557a7792e1e4cf70ba8dbb30fe89b3c03ccd8` |
 
 ## 3. Tam Dogrulanmis Tablolar: `A_n = {2..n}` (`n = 2..12`) ve `B_k = {3..2k+1}` (`k = 1..30`)
 
@@ -107,7 +107,7 @@ ikinci asal `q`'nun esik kosulundan **tamamen sadelestigini** gosterir (`(p - 2)
 - `k = 25` (`49 = 7^2` sonrasi cekirdek orani `(147, 115)` ve `51 = 3*17` girisi): `99*147 = 14,553 > 13,800 = 120*115` oldugundan `{33, 39, 51}` uclusunun tamami ayni mod-3 fiberde hizalanir (`439,095 < 439,848`, `u_{25}/u_{24} = 146365/151216`); buna karsin `k = 28` (`57 = 3*19`) adiminda birinci fiber agirligi `1485*u_1 < 1920*u_2` altina indiginden 4. yaprak `u_2` fiberine geri doner.
 
 ### Bulgu 4.3: Sifir-`Classical.choice` Pure-Init Lean 4.36.0 Modulu (`konu4_arge/Erdos278CoveringCoi0Closure.lean`)
-Ureticinin `Erdos278CoveringMaxDensity.lean` dosyasindaki 3 teoremin tamami `omega`/`by_cases` nedeniyle `Classical.choice` tasiyordu. Yeni `konu4_arge/Erdos278CoveringCoi0Closure.lean` (`758` satir, `35,168` bayt, `sha256 = 19bdb261fb81b4877f2fac606cda132c3141210fe60624e72a620b94a5e29d32`) `lean_cekirdek` (`--trust=0` + `leanchecker rc=0` + `nanoda` `625` bildirim `0` hata) altinda **sifir `Classical.choice` ve sifir `sorryAx`** (`[]` veya `[propext]`) ile 12 teoremi kanitlar (`uncov_mod12_ge_two_for_234`, `four_avoid_mod5_among_five_lifts`, `phase_transition_k19_k22_k25_certificates`, `allAnchoredMod45Ge17_true` ve `mod45_optimal_orbit_counts` sonlu dallarda acikca `decide`, `exact_small_witnesses_rfl` ise `rfl` kullanir).
+Ureticinin `Erdos278CoveringMaxDensity.lean` dosyasindaki 3 teoremin tamami `omega`/`by_cases` nedeniyle `Classical.choice` tasiyordu. Yeni `konu4_arge/Erdos278CoveringCoi0Closure.lean` (`758` satir, `35,125` bayt, `sha256 = 28ab51cda7b700c7d2acb8004a0557a7792e1e4cf70ba8dbb30fe89b3c03ccd8`) `lean_cekirdek` (`--trust=0` + `leanchecker rc=0` + `nanoda` `625` bildirim `0` hata) altinda **sifir `Classical.choice` ve sifir `sorryAx`** (`[]` veya `[propext]`) ile 12 teoremi kanitlar (`uncov_mod12_ge_two_for_234`, `four_avoid_mod5_among_five_lifts`, `phase_transition_k19_k22_k25_certificates`, `allAnchoredMod45Ge17_true` ve `mod45_optimal_orbit_counts` sonlu dallarda acikca `decide`, `exact_small_witnesses_rfl` ise `rfl` kullanir).
 
 ## 5. Resmi COI=0 Carbon Hakem Kararlari
 

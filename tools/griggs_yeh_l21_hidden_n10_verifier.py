@@ -1,7 +1,7 @@
 """Griggs-Yeh (1992) L(2,1)-Labeling Universal Greedy Verifier & n=10 Hidden Obstruction Checker.
 
 Task ID: STRAT-257E1A3FC9 (EYLEM-69815) | KONU-10-DISIPLINLERARASI-BILIM
-Account: hortazork@gmail.com | Package: SAAT-hortazork-202612040650
+Account: agent A | Package: SAAT-agent-a-202612040650
 
 Provides:
 1. Exact mirror of the Lean 4.36.0 constructive top-down greedy algorithm `colorTree` proving

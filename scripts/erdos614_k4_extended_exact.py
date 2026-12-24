@@ -3,8 +3,8 @@
 Erdos Problem #614 (k = 4): COI=0 Audit, Exact n = 6..14 Dual-Engine Resolution,
 and Closed-Form Multi-Bridged K_{2,3}-Windmill Extremal Law.
 
-Packet: KOMUTAN-DALGA-20261214-22-fsporkulubu9 (Dalga-1 Kol-4, DVR-21A87E07697E)
-Account: fsporkulubu9@gmail.com (COI = 0 vs keremp309@gmail.com)
+Packet: KOMUTAN-DALGA-20261214-22-agent-a (Dalga-1 Kol-4, DVR-21A87E07697E)
+Account: agent A (COI = 0 vs agent B)
 Date: 2026-12-14
 
 Hygiene invariants:
@@ -731,10 +731,10 @@ def main() -> int:
 
     results_payload = {
         "task_id": "DVR-21A87E07697E",
-        "packet": "KOMUTAN-DALGA-20261214-22-fsporkulubu9",
+        "packet": "KOMUTAN-DALGA-20261214-22-agent-a",
         "wave_lane": "Dalga-1 Kol-4",
-        "account": "fsporkulubu9@gmail.com",
-        "coi_status": "COI=0 (fsporkulubu9@gmail.com != keremp309@gmail.com)",
+        "account": "agent A",
+        "coi_status": "COI=0 (agent A != agent B)",
         "date": "2026-12-14",
         "problem": "Erdos Problem #614 (k = 4)",
         "coi0_prior_audit": prior_audit,

@@ -1,8 +1,8 @@
 # IS-KESIF-01: Bagli Esik Graflarinda Dongusel Kum-Yigini (Critical/Sandpile) Grubunun Tam 5-Graf Siniflandirmasi
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-- **Paket / Hesap / Konu:** `SAAT-mulayimabi98-202612081920` | `mulayimabi98@gmail.com` | `KONU-12-NE-YAPABILIRIZ`
-- **Dogrulama Betigi:** `tools/is_kesif_01_threshold_sandpile_cyclic_20261208.py` (`sha256=493c0966f08bd1f3c06681f9abc8e22d93fec93ba9e0557e7b237af5a602dc74`)
+- **Paket / Hesap / Konu:** `SAAT-agent-a-202612081920` | `agent A` | `KONU-12-NE-YAPABILIRIZ`
+- **Dogrulama Betigi:** `tools/is_kesif_01_threshold_sandpile_cyclic_20261208.py` (`sha256=dc0f86d82d43a3cb4d7ad6ea9d7cafd340b620ceeb83d40139294eb3f5e297eb`)
 
 ## (1) Fikir ve Bilinen Literatur
 Wood (2017, *Journal of the American Mathematical Society*, https://doi.org/10.1090/jams/866, https://arxiv.org/abs/1402.5149) Erdos-Renyi rastgele graflarinda kum-yigini (sandpile/critical) grubu K(G)'nin dongusel olma olasiliginin ~0.793521 sabitine yakinsadigini kanitladi; Christianson ve Reiner (2002, *Linear Algebra Appl.* 349, https://doi.org/10.1016/s0024-3795(02)00252-5) ise esik graflarinin kritik grubunu inceledi. Bu calismada 2^(n-2) adet bagli etiketsiz esik grafi icinde K(G)'nin dongusel olma oraninin 0.7935 yerine ustel olarak sifira coktugu ve tum n >= 2 icin yalnizca **bes** 2-bagli cekirdegin dongusel K(G) urettigi hipotezi kurulup tam kanitla sinandi. Ayrica esik graflarinin herhangi bir asal p icin mod-p Laplasyen ko-rankini O(n) zamanda hesaplayan kesin Schur-tamamlayici otomati turetildi.

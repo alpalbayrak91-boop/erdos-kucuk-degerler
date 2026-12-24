@@ -1,7 +1,7 @@
 {
   "paket_kodu": "STRAT-1AA362A8D3",
   "konu_id": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "mahokardas1@gmail.com",
+  "hesap": "agent A",
   "tarih_utc": "2026-12-03T13:36:13Z",
   "problem": "Erdos #272 (iki-yildiz rejimi: BOSLUK 1, BOSLUK 2, BOSLUK 3)",
   "toolchain": "Lean 4.36.0 (commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9) + Lake 5.0.0-src+611c117",
@@ -50,7 +50,7 @@
     {
       "bosluk": "BOSLUK-3",
       "dosya": "formal/Erdos272TwoStarBosluk3MultiAvoider.lean",
-      "sha256": "5a07867b9570cf64ce85545534c7e900484eb60f4ecf6e51ceb8f1935352d7ad",
+      "sha256": "d985903f61e78e75d02909d5a82101dedc0f22a77e5f569ae48d8765dfbcbfb6",
       "durum": "ACIK_KISMI",
       "teorem_sayisi": 5,
       "teoremler": [

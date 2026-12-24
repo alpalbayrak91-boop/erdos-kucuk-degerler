@@ -1,9 +1,9 @@
 # 2D Square-Lattice HP Fold-Switching: Neon (COI=0) Independent u128 Verification (L=4..18) & L=19 Extension
 
 - **Package**: `FLEX-202612051805-6321E4` | **Topic**: `KONU-10-DISIPLINLERARASI-BILIM`
-- **Second Independent Referee (Neon, COI=0)**: `veira8897` (independent of both `hortazork@gmail.com` and `taylanyaylan78`)
-- **Upstream Discovery**: `V15-TUR-20261205180523-F5B709` (`hortazork@gmail.com`, L=4..15)
-- **First COI=0 Verification**: `V15-TUR-20261205203100-810576` (`taylanyaylan78`, C++17 64-bit, L=4..18)
+- **Second Independent Referee (Neon, COI=0)**: `agent A` (independent of both `agent B` and `agent C`)
+- **Upstream Discovery**: `V15-TUR-20261205180523-F5B709` (`agent B`, L=4..15)
+- **First COI=0 Verification**: `V15-TUR-20261205203100-810576` (`agent C`, C++17 64-bit, L=4..18)
 - **Engine**: Clean-room Rust `u128` 128-bit contact-mask engine (`tools/hp_fold_switch_neon_u128_verifier_20261205.rs`) + Python unittest suite (`tests/test_hp_fold_switch_neon_u128_20261205.py`, 4/4 OK in 2.684s).
 
 ## 1. Exact Census Table (L = 4..19)
@@ -29,7 +29,7 @@
 
 ## 2. Key Verification & Discovery Highlights
 
-1. **100% Dual-Referee Agreement (L=4..18)**: Every single integer across all 15 chain lengths (`L=4..18`, 165 table entries) matches `taylanyaylan78`'s C++17 verifier and `hortazork`'s `L=4..15` Python/C census.
+1. **100% Dual-Referee Agreement (L=4..18)**: Every single integer across all 15 chain lengths (`L=4..18`, 165 table entries) matches `agent C`'s C++17 verifier and `agent B`'s `L=4..15` Python/C census.
 2. **External Literature & OEIS Cross-Checks**:
    - `8 * SAWs_D4(L) - 4 == A001411(L-1)` verified for all `L=4..19` (`L=19`: `124,658,732`).
    - `U(15..19)` and `D_str(15..19)` match Irback & Troein (2002, `arXiv:cond-mat/0201009`) Table 1 (`L=19`: `U=13,454`, `D_str=2,726`).

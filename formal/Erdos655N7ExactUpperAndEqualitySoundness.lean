@@ -1,5 +1,5 @@
 /-!
-  AlpLab Bulut MCP — KONU-3-LEAN4-META-DENETIM (KOTA-K3-mahokardas-202612031835 / IS-ATAYLAN-CF6740)
+  AlpLab Bulut MCP — KONU-3-LEAN4-META-DENETIM (KOTA-K3-agent-a-202612031835 / IS-AGENT-B-CF6740)
   Erdos Problem #655: Exact n=7 Pinned Distance Upper Bound M_{G cap A2}(7) <= 4
   Universal Commutative-Ring (Characteristic 0) + Galois-Norm Soundness Proof.
 

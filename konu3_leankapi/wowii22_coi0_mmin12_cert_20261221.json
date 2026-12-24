@@ -4,7 +4,7 @@
   "topic": "KONU-3-LEAN4-META-DENETIM",
   "task_code": "KONU3-BATCH30-BUILD-WOWII22",
   "delegated_ref": "FLEX-202612202248-06A0B8",
-  "account": "hortazork",
+  "account": "agent A",
   "model": "Gemini",
   "palomar_wowii22_audit": {
     "directory": "formal_conjectures/wowii_22_palomar_module",

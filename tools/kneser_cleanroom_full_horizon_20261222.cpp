@@ -4,8 +4,8 @@
 // KG(5..10, 2), and KG(9..11, 3) (repairs missing O_4 solver in kneser_kg83_o4_full_horizon_exact.cpp).
 // Zero-heap-allocation WL color-block interval canonicalization P(b) + twin-element factoring.
 // Author: Alp Albayrak (Istanbul, Turkiye, ORCID: 0009-0008-9737-4477)
-// AI Contribution: Gemini Carbon (mulayimabi98@gmail.com)
-// Package: KOMUTAN-DALGA-20261222-04-mulayimabi98
+// AI Contribution: Gemini Carbon (agent A)
+// Package: KOMUTAN-DALGA-20261222-04-agent-a
 
 #include <algorithm>
 #include <array>

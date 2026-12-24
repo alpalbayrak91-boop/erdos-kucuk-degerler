@@ -1,0 +1,140 @@
+{
+  "paket_kodu": "STRAT-6EEC6BADF9",
+  "version": "v37_agent_a",
+  "hesap": "agent A",
+  "model": "Gemini",
+  "problem": "Shannon C_7^5 (>= 368 target)",
+  "status": "ACIK",
+  "environment": {
+    "python": "3.13.18",
+    "cpu_count": 8,
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "total_elapsed_s": 121.689
+  },
+  "seed_367_verification": {
+    "count": 367,
+    "conflicts": 0,
+    "valid": true,
+    "codewords_sha256": "eaf379f4e4eb9b7fb98f1cf2c656d156d10b6e75ca41e4a59e22f6097650c00f",
+    "theta_lower_bound": 3.25786597
+  },
+  "stage1_quotient_cpsat": [
+    {
+      "name": "Z4xZ7_order28_shift11112",
+      "group_order": 28,
+      "total_orbits": 616,
+      "valid_orbits": 448,
+      "quotient_edges": 37135,
+      "status": "FEASIBLE",
+      "best_lifted": 301,
+      "upper_bound": 441,
+      "proved_lt_368": false,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 25.476
+    },
+    {
+      "name": "Z14_twist_swap_shift11002",
+      "group_order": 98,
+      "total_orbits": 196,
+      "valid_orbits": 0,
+      "quotient_edges": 0,
+      "status": "OPTIMAL",
+      "best_lifted": 0,
+      "upper_bound": 0,
+      "proved_lt_368": true,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 0.217
+    },
+    {
+      "name": "C3xZ7_order21_shift11123",
+      "group_order": 21,
+      "total_orbits": 833,
+      "valid_orbits": 735,
+      "quotient_edges": 73892,
+      "status": "FEASIBLE",
+      "best_lifted": 301,
+      "upper_bound": 525,
+      "proved_lt_368": false,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 18.462
+    },
+    {
+      "name": "C3xZ7_order21_shift11124",
+      "group_order": 21,
+      "total_orbits": 833,
+      "valid_orbits": 735,
+      "quotient_edges": 73892,
+      "status": "FEASIBLE",
+      "best_lifted": 322,
+      "upper_bound": 518,
+      "proved_lt_368": false,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 18.468
+    },
+    {
+      "name": "C3xZ7_order21_shift11135",
+      "group_order": 21,
+      "total_orbits": 833,
+      "valid_orbits": 735,
+      "quotient_edges": 73892,
+      "status": "FEASIBLE",
+      "best_lifted": 301,
+      "upper_bound": 518,
+      "proved_lt_368": false,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 18.484
+    },
+    {
+      "name": "C3xZ7_order21_shift11102",
+      "group_order": 21,
+      "total_orbits": 833,
+      "valid_orbits": 637,
+      "quotient_edges": 46942,
+      "status": "FEASIBLE",
+      "best_lifted": 315,
+      "upper_bound": 385,
+      "proved_lt_368": false,
+      "verified_valid": true,
+      "verified_conflicts": 0,
+      "elapsed_sec": 18.37
+    }
+  ],
+  "stage2_cpp_openmp_cavity_tabu": {
+    "ok": true,
+    "threads": 8,
+    "budget_sec": 20.0,
+    "best_size": 367,
+    "total_iters": 1465664,
+    "swaps_12": 2545,
+    "swaps_23": 0,
+    "cpp_elapsed_sec": 20.006,
+    "verified": {
+      "count": 367,
+      "conflicts": 0,
+      "valid": true,
+      "codewords_sha256": "eaf379f4e4eb9b7fb98f1cf2c656d156d10b6e75ca41e4a59e22f6097650c00f",
+      "theta_lower_bound": 3.25786597
+    },
+    "elapsed_sec": 22.166
+  },
+  "best_verified_size": 367,
+  "target_ge_368_reached": false,
+  "colab_telemetry": {
+    "session_name": "shannon_v37_hz",
+    "runtime": "Colab Pro/Ultra High-RAM CPU (8 vCPU)",
+    "exit_code": 0,
+    "client_wall_s": 125.567,
+    "cu_balance_before": 1740.83,
+    "cu_balance_after": 1740.82,
+    "cu_used_run": 0.01,
+    "monthly_pool_cu": 1800.0,
+    "idle_capacity_pct_after": 96.71,
+    "active_sessions_after": 0,
+    "external_spend_usd": 0.0
+  }
+}

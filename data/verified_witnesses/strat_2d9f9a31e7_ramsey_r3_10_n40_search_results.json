@@ -2,7 +2,7 @@
   "schema_version": "11.0.0",
   "package_code": "STRAT-2D9F9A31E7",
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "gugilokan7",
+  "account": "agent A",
   "currency": "USD",
   "spent_usd": 0.0,
   "execution_host": "sandbox_local_vm_2cpu_c99_o3",

@@ -1,6 +1,6 @@
 /-
   Konu12GrundyParrondoPenney20261206.lean
-  Paket: SAAT-mulayimabi98-202612061020 | Konu: KONU-12-NE-YAPABILIRIZ
+  Paket: SAAT-agent-a-202612061020 | Konu: KONU-12-NE-YAPABILIRIZ
   Yazar: Alp Albayrak (Independent researcher, ORCID 0009-0008-9737-4477)
 
   NE KANITLAR (Universal Algebraic Proofs, 0 sorry, 0 decide, Pure Init):

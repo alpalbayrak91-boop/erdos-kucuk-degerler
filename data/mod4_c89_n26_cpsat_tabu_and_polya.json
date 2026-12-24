@@ -1,9 +1,9 @@
 {
-  "payload_sha256": "5b0a3d9320293c53433b4129342a3e90bbd1f6c2dcd2690af4a96b338d0a3deb",
+  "payload_sha256": "83fd72c31559b9f8d03a3426ab3c8853bb13a30ee4fd0aa8aca7d40b5abfb567",
   "payload": {
     "package_id": "STRAT-031983D9F1",
     "topic": "KONU-4-ONCU-ARGE-VITRIN",
-    "account": "hortazork",
+    "account": "agent A",
     "schema_version": "1.0.0",
     "prior_work_referenced": "STRAT-234E94B0E9 (feat/STRAT-234E94B0E9 @ d9c156dda3ef) and Albayrak (2026) v1.3 (mod4/density_mod4_v1_3_taslak.tex; v1.1 DOI 10.5281/zenodo.24748198)",
     "new_contributions": [

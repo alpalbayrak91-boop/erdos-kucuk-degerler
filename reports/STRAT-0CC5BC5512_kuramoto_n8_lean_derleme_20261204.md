@@ -1,6 +1,6 @@
 # STRAT-0CC5BC5512 — `formal/KuramotoCirculantN8Anomaly.lean` Lean Derleme ve SHA-256 Dogrulama Raporu
 
-- **Paket / Konu / Hesap:** `STRAT-0CC5BC5512` | `KONU-4-ONCU-ARGE-VITRIN` | `gugilokan7`
+- **Paket / Konu / Hesap:** `STRAT-0CC5BC5512` | `KONU-4-ONCU-ARGE-VITRIN` | `agent A`
 - **Tarih (UTC):** `2026-12-05T02:23Z`
 - **Maliyet:** `0.0000 USD` (Colab GPU birimi kullanilmadi; yalniz `hub_sandbox_lean`)
 - **Depo:** `erdos-kucuk-degerler`
@@ -10,8 +10,8 @@
 - **Kaynak yol:** `formal/KuramotoCirculantN8Anomaly.lean`
 - **Depo kopyasi:** `formal/KuramotoCirculantN8Anomaly.lean` (`erdos-kucuk-degerler` icinde)
 - **Boyut:** `5152 B` (`115` satir)
-- **Beklenen SHA-256:** `de7d2bc222bfa2441668273ffa8aaac64336699df3be7c17a6b190724ad2d25e`
-- **Hesaplanan SHA-256:** `de7d2bc222bfa2441668273ffa8aaac64336699df3be7c17a6b190724ad2d25e`
+- **Beklenen SHA-256:** `acb04f61e40adffc5c7c1f8338b49e926ecb96bc5d1d938351975be3b683df37`
+- **Hesaplanan SHA-256:** `acb04f61e40adffc5c7c1f8338b49e926ecb96bc5d1d938351975be3b683df37`
 - **Durum:** Birebir eslesti (`5152 B`, SHA-256 dogrulandi).
 
 ## 2. `hub_sandbox_lean` Derleme Ciktisi

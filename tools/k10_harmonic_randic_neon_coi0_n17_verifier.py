@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Clean-room COI=0 Neon Independent Referee Verifier & n=17 Extension
-for K10-HARMONIC-RANDIC-CIFT-HAKEM (SAAT-hortazork-202612051335).
+for K10-HARMONIC-RANDIC-CIFT-HAKEM (SAAT-agent-a-202612051335).
 
-Referee: alchengtang7@gmail.com (Neon, COI=0 != producer hortazork@gmail.com).
+Referee: agent B (Neon, COI=0 != producer agent A).
 """
 
 from __future__ import annotations

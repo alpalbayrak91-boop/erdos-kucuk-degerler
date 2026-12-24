@@ -22,7 +22,7 @@ Grup 05 aday listesi (`129, 415, 576, 627, 706, 787, 827, 963, 1082, 1188, 1209`
    - Halen `oeis: ['possible']` olanlar: `129, 415, 627, 706, 827, 1082, 1188, 1209`.
    - Acik GitHub PR (16 adet) ve acik Issue (31 adet) icinde `#827` ile ilgili bekleyen hicbir dis PR veya issue yoktur.
 2. **Onceki Calismalardan Kesin Ayrim:**
-   - AlpLab PG17 kaydi `V15-TUR-20261213130028-C58BB5` (`faruki985310@gmail.com`) yalniz `n x n` tamsayi izgarasini (`{0..n-1}^2`, `n = 1..7`) incelemistir; izgarada dogrusallik ve cemberdaslik yasaklarini elle ayiklamak gerekir ve `n = 7` otesi ustel patlar.
+   - AlpLab PG17 kaydi `V15-TUR-20261213130028-C58BB5` (`agent A`) yalniz `n x n` tamsayi izgarasini (`{0..n-1}^2`, `n = 1..7`) incelemistir; izgarada dogrusallik ve cemberdaslik yasaklarini elle ayiklamak gerekir ve `n = 7` otesi ustel patlar.
    - AlpLab PG17 kaydi `V15-TUR-20261219163845-64413C` soyut es-derece-2 hipergraf Ramsey sinirini (`24 <= R_codeg2(5) <= 61`) incelemistir.
    - `erdosproblemaday.com/problem/827` uzerindeki 10 gonderim (`rpcxqa`, `y4dv9r`, `yq6v7j` vb.) surekli gercek koordinat bukmesi (IFT) veya dikdortgen hiperbol (`xy = 1`) esiklerini tartismaktadir; **ayrik dogal sayi parabolunde `P_m = {(k, k^2) : 0 <= k < m}` tam altkume sayimi `C_par(m)`, maksimum altkume boyutu `M_par(m)`, acik sicrama esikleri `J_par(d)`, farkli yaricap sayisi `R_par(m)` ve kosegen-sifir sabitleme teoremi (`Origin-Pinning`) daha once hicbir yerde hesaplanmamis ve kanitlanmamistir.**
 

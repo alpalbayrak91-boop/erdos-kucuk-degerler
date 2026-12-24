@@ -3,7 +3,7 @@
 # 3x3 Spectral Transfer Matrix, A276289 Parity Law, and Constructive Prefix-Flip Involution
 
 Task: HAKEM-OEIS-QMIN-QBOTH-20261215 (Package: FLEX-202612131531-A9252D)
-Referee Account: mulayimabi98@gmail.com (Gemini 4 Carbon, COI=0 vs producer fsporkulubu9@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs producer agent B)
 Date: 2026-12-18 UTC | Cost: 0.0000 USD
 Compiler: Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true` + `leanchecker` + `nanoda_bin`)
 Hygiene: Zero `sorry`, zero `native_decide`, zero `Classical.choice`, zero custom axioms, zero ASCII-36.

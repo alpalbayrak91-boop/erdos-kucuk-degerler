@@ -323,7 +323,7 @@ def build_verified_artifact(n_max: int = 2000, prime_bound: int = 200_000) -> Di
         "eylem_id": "EYLEM-59914",
         "problem": "Erdos #1073 (FormalConjectures/ErdosProblems/1073.lean)",
         "oeis_reference": "A256519",
-        "account": "alchengtang7",
+        "account": "agent A",
         "currency": "USD",
         "spent_usd": 0.0,
         "python_version": platform.python_version(),

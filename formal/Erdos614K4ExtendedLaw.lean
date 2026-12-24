@@ -2,7 +2,7 @@
   Erdos Problem #614 (k = 4): Multi-Bridged K_{2,3}-Windmill Law & Exact Witness Formalization
   ============================================================================================
   Pure-Init Lean 4 (zero Mathlib dependency, zero sorryAx, zero custom axioms, zero chr 36).
-  Account: fsporkulubu9@gmail.com (2026-12-14, Dalga-1 Kol-4, DVR-21A87E07697E)
+  Account: agent A (2026-12-14, Dalga-1 Kol-4, DVR-21A87E07697E)
 -/
 
 namespace Erdos614K4ExtendedLaw

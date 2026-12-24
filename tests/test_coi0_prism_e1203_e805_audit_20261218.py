@@ -11,7 +11,7 @@ from konu4.coi0_prism_e1203_e805_audit_20261218 import (
     C2_EVEN_K2_20,
     ERDOS_805_L73_N1_15,
     ERDOS_805_U73_N1_15,
-    FALSIFIED_FSPORKULUBU9_L73_7_9,
+    FALSIFIED_AGENT_B_L73_7_9,
     OEIS_50309_1_KHI_M1_20,
     OEIS_50309_1_NMIN_M1_10,
     OEIS_50309_1_NMIN_M1_20,
@@ -102,7 +102,7 @@ class TestCoi0PrismE1203E805Audit(unittest.TestCase):
         self.assertEqual(r78["u73_7"], 830)
         self.assertEqual(r78["a006786_7"], 133501)
         self.assertEqual(r78["l73_7"], 1830150)
-        self.assertGreater(FALSIFIED_FSPORKULUBU9_L73_7_9[7], 1 << 21)
+        self.assertGreater(FALSIFIED_AGENT_B_L73_7_9[7], 1 << 21)
 
         self.assertEqual(r78["tot_n0"], 4682270)
         self.assertEqual(r78["tot_n1"], 4236771)
@@ -110,9 +110,9 @@ class TestCoi0PrismE1203E805Audit(unittest.TestCase):
         self.assertEqual(r78["tot_nother"], 4448097)
         self.assertEqual(r78["bad_k_8"], 66449062)
         self.assertEqual(r78["l73_8"], 135537332)
-        self.assertNotEqual(r78["l73_8"], FALSIFIED_FSPORKULUBU9_L73_7_9[8])
+        self.assertNotEqual(r78["l73_8"], FALSIFIED_AGENT_B_L73_7_9[8])
         self.assertEqual(ERDOS_805_L73_N1_15[8], 2102523752)
-        self.assertNotEqual(ERDOS_805_L73_N1_15[8], FALSIFIED_FSPORKULUBU9_L73_7_9[9])
+        self.assertNotEqual(ERDOS_805_L73_N1_15[8], FALSIFIED_AGENT_B_L73_7_9[9])
 
     def test_erdos805_icosahedral_n11_n12_and_paley13_w14(self) -> None:
         hi = verify_icosahedral_n11_n12_and_paley13_w14()

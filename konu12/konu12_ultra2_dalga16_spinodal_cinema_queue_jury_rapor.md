@@ -1,7 +1,7 @@
 # KONU-12 Dalga-16 (ultra-2, COI=0): Sinema Kurgusunda 4-Bolgeli Spinodal Faz Ayrisimi, Piramidal Nefes-Dalgasi ve Kordal Halka C_n(1,2) OEIS-Disi Dizileri; Asimetrik-Sabirli OSS AI-DDoS Kuyrugu ve AST-Bagli PR Kapisi; Capraz-Aile Guttman-Rasch Alt-Kume Yuvalanmasi ve Ters-Condorcet Tekil-Uzman Veto Teoremi
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID `0009-0008-9737-4477`
-- **Yuva / Rol / Maliyet:** `ultra-2` (`alpeinstein2018@gmail.com`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
+- **Yuva / Rol / Maliyet:** `ultra-2` (`agent A`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
 - **Konu:** `KONU-12-NE-YAPABILIRIZ` (Dalga-16, Kumulatif COI=0 Denetim `#46..#48`, Kumulatif Pure-Init Lean 4.36.0 `--trust=0` Teoremi: `394`)
 
 ## 1. Dogrulanmis Birincil Kaynaklar (HTTP-200)

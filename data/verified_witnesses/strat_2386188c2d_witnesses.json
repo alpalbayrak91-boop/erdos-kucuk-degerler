@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "package_code": "STRAT-2386188C2D",
   "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "fsporkulubu9",
+  "account": "agent A",
   "generated_utc": "2026-12-09T04:43:06Z",
   "currency": "USD",
   "net_billed_usd": 0.0,
@@ -3493,7 +3493,7 @@
   "cost_and_run_log": {
     "package_code": "STRAT-2386188C2D",
     "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
-    "account": "fsporkulubu9",
+    "account": "agent A",
     "stage": "full",
     "started_utc": "2026-12-09T04:42:55Z",
     "finished_utc": "2026-12-09T04:43:06Z",

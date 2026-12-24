@@ -1,6 +1,6 @@
 """Erdos Problem 278 Producer Remediation & 3-Prime {3,5,7} Frontier Verifier (v2, 2026-12-18).
 
-Package: FLEX-202612131638-90994D | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9@gmail.com
+Package: FLEX-202612131638-90994D | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A
 Role: Original producer (COI=1) of OEIS-63828-C4EE61-1 and OEIS-63828-C4EE61-2.
 
 Implements:

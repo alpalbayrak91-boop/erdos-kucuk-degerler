@@ -36,11 +36,11 @@
 
 ## 3. Hat C: Uc Yeni COI=0 Bagimsiz Denetim, Akustik Duzeltme ve Formal Onarimlar (`T11-T20`)
 
-1. **`mulayimabi98@gmail.com` (`V15-TUR-20261206114214-38E785`, Sethares 53-TET Makam) — `KISMEN_KABUL_DUZELTMELI` (`T11-T12`)**:
+1. **`agent A` (`V15-TUR-20261206114214-38E785`, Sethares 53-TET Makam) — `KISMEN_KABUL_DUZELTMELI` (`T11-T12`)**:
    Sayisal ciktilar (`MAD_53TET = 2.69c`, tek-harmonik minimumlar) birebir yeniden uretildi. Ancak iki kritik akustik/matematiksel bulgu eklendi:
    - **Akustik Duzeltme**: Raporda *ney* klarnetle birlikte tek-harmonik (`k = 1,3,5..`) sayilmistir; oysa Turk neyi **iki ucu acik silindirik kamis fluttur** ve tam tamsayi harmonik dizisini (`k = 1,2,3,4..`) uretir.
    - **Tek-Farey Dislama ve Hibrit Kayit-Tersinme Ikiligi (`T11-T12`)**: Saf tek-harmonik ikililerde parite nedeniyle `2/1`, `3/2`, `4/3` kismi cakismalari imkansizdir (`T11`). Buna karsilik **Ud/Ney (alt kayit, tam harmonik) + Klarnet (ust kayit, tek harmonik)** heterofonik ikilisinde (`AllLow x OddHigh`) `4/3` (`498.0c`) korunup `3/2` elenirken **53-TET Holdrian koma uyumu `2.35c`'ye (`0.416x`) inerek saf harmonik tınıyı (`2.69c`) bile `%12.6` geride birakir**; kayitlar ters cevrildiginde (`OddLow x AllHigh`) `3/2` (`702.0c`) ve `5/4` (`386.5c`) geri donup `4/3` yok olur (`T12`).
 2. **`pro-11` (`EP-20261206-a5e98ffef9bd` Sirkadiyen SCN + `AlleeHydra` / `Bando` / `KozenyCarman`) — `KABUL_VE_FORMAL_ONARIM` (`T13-T17`)**:
    `konu12_pro11_circadian_scn_dual_clock.py` icindeki `8/8` birim testi (`N=2000` mikroskopik Kuramoto dahil) ve `espresso_channeling` (`6/6`) + `traffic_av_ring` (`2/2`) dogrulandi; `K_int = 0.052` genlik cokusunun tam olarak zorlamasiz Ott-Antonsen esigi `K_crit = 2 * gamma_het = 0.050` ustunde oturdugu gosterildi ve `CircadianAdler` faz-kazanci (`T16`), `pro-5` tarafindan bos-oncullu bulunan `AlleeHydra`'nin homojen `S`-olcekli dolu onarimi (`S=2, r=3, a=3, u*=1`, `T13-T15`) ile `Bando`/`KozenyCarman` sifir-`decide` taniklari (`T17`) Lean 4.36.0'da derlendi.
-3. **`veira8897@gmail.com` (`V15-TUR-20261206115258-E6AE82`, Steve Reich *Clapping Music* `VS_2`) — `KABUL_VE_RASYONEL_KAPALI_FORM` (`T18-T20`)**:
+3. **`agent B` (`V15-TUR-20261206115258-E6AE82`, Steve Reich *Clapping Music* `VS_2`) — `KABUL_VE_RASYONEL_KAPALI_FORM` (`T18-T20`)**:
    Betik ciktilari dogrulandi ve vurus-durumu `VS_2` paydasinin `4 * ((c - 5)^2 + 11)` tepe-noktasi carpanina ayrildigi (`T18`), boylece farkli otokorelasyonlar `c = 4` (`k=1,6,11`) ve `c = 6` (`k=3,5,7,9`) ayna simetrisiyle ayni `VS_2 = 3` platosunu uretirken `c = 5`'in `36/11` mutlak zirvesini verdigi (`T19`) ve trigram vadisinin tam rasyonel `27/11 < 162/65 < 324/79` esitsizligini sagladigi (`T20`) kanitlandi.

@@ -30,16 +30,16 @@
 - `pro-11` 3 gunluk CME firtinasini `+120 sfu` EUV sicramasi olarak modellemistir; oysa 3 gunluk yogunluk firtinalari manyetosferik Joule isitmasi (`Ap/Kp`, Oliveira ve Zesta 2019) kaynaklidir. Sifir elektronikli, sifir pil gerektiren **`35.02 um` kurbanlik Kapton `AO-Fuse` mandali** (`Phi_th = 1.1675e25 atom/m^2`, Solar-Min 5.0 yillik kapali AO birikimi) yelkeni yalnizca entegre termosferik kutle akisi esige ulastiginda serbest birakir: 22 gunes fazi uzerinden ortalanmis `650 km` filo nokta riskini `1.1979 -> 0.4390` (`-63.35%`, `2.73x`), Solar-Min riskini `2.0837 -> 0.3001` (`6.94x`) dusurur ve 3 gunluk `5x` CME Joule yogunluk firtinasinda yalnizca `%0.03` (`0.3001 -> 0.3000`) sapar.
 - **Kaynaklar**: Kerr ve Macdonald (2021, `https://doi.org/10.1007/s42064-020-0092-7`), Lucking, Colombo ve McInnes (2012, `https://doi.org/10.1016/j.actaastro.2012.03.026`), Frey, Colombo ve Lemmens (2019, `https://doi.org/10.1016/j.asr.2019.03.016`), Oliveira ve Zesta (2019, `https://doi.org/10.1029/2019sw002287`), Banks, de Groh ve Miller (2004, NASA/TM-2004-213400).
 
-## 2. SUTUN II — COI=0 Denetim #58 (`V15-TUR-20261208122700-EA2DB5`, `alplab_episodes.id = 28073`, `fsporkulubu9`)
+## 2. SUTUN II — COI=0 Denetim #58 (`V15-TUR-20261208122700-EA2DB5`, `alplab_episodes.id = 28073`, `agent A`)
 
-- **Denetlenen Dosya**: `raporlar/is_kesif_01_may_wigner_jacobi_20261208.md` (tamamlayici `S=24` eliptik faz dogrulamasi: `SAAT-alpeinstein2-202612081601-MAY-WIGNER-ELLIPTIC`).
+- **Denetlenen Dosya**: `raporlar/is_kesif_01_may_wigner_jacobi_20261208.md` (tamamlayici `S=24` eliptik faz dogrulamasi: `SAAT-agent-b-202612081601-MAY-WIGNER-ELLIPTIC`).
 - **Hukum**: `KOSULLU ONAY + YANLIS-YENILIK VE KURAL-3 (18 ADET CHR(36)) TESPITI + TRACY-WIDOM VE (2/(1+rho)) REAKTIVITE TUZAGI KAPANISI`.
 - **Bulgular ve Yeni Teoremler**:
   1. **Literatur Onceligi ve Hijyen**: Simetrik Wigner Jacobi matrisi `J = -I + A` icin `2 * sigma * sqrt(S * C) < 1` (`S = 24, sigma = 0.22` icin `C* = 0.2152`) siniri Allesina ve Tang (2012, `https://doi.org/10.1038/nature10832`) ile Sommers vd. (1988, `https://doi.org/10.1103/PhysRevLett.60.1895`) tarafindan eliptik yasanin `rho = +1` ozel hali olarak cozulmustur; denetlenen raporda ayrica `18` adet ham `chr(36)` karakteri (`KURAL-3` ihlali) saptanmistir.
   2. **Sonlu-`S` Sifir-Kosegen + GOE Tracy-Widom (`TW_1`) Kaymasi**: Denetlenen tablodaki `-0.20` sistematik sapma (`C = 0.85` icin gozlenen `+0.7701` vs naif `+0.9873`), sifir kosegen serbestlik derecesi `(S - 1)` ve GOE kenar duzeltmesi `-1 + 2 * sigma * sqrt((S - 1) * C) + E[TW_1] * sigma * sqrt(C) * (S - 1)^(-1/6)` (`E[TW_1] = -1.2065335745820`) ile kapatilmistir (`C = 0.45`: `+0.3100` vs ampirik `+0.3120`; `C = 0.85`: `+0.8004` vs `+0.7646`).
   3. **Evrensel Normal-Olmayan Reaktivite-Kararlilik Tuzagi Kamasi (`2 / (1 + rho)`)**: Korelasyonlu aglarda Hermityen kisim `H = (J + J^T)/2` varyansi `((1 + rho)/2) * C * sigma^2` oldugundan anlik reaktivite esigi `C_react*(rho) = 1 / (2 * (1 + rho) * S * sigma^2)` iken asimptotik kararlilik esigi `C_asym*(rho) = 1 / ((1 + rho)^2 * S * sigma^2)` olur (`Neubert ve Caswell 1997`, `https://doi.org/10.1890/0012-9658(1997)078[0653:ATRFMT]2.0.CO;2`; `Tang ve Allesina 2014`, `https://doi.org/10.3389/fevo.2014.00021`). Kama orani **`C_asym*(rho) / C_react*(rho) = 2 / (1 + rho) > 1`** her `rho in (-1, 1)` icin aciktir ve yalnizca simetrik `rho = +1` noktasinda sifirlanir (`S = 40, sigma = 0.22, rho = -0.50, C = 0.95`: `%100` asimptotik kararli ama `%100` gecici reaktif tuzak; yari-normal Av-Avci `rho = -2/pi = -0.63662`: `30.31x` kararlilik artisi ve **`5.5039x`** gecici buyume tuzagi kamasi; yari-normal Mutualizm `+/+`: Perron-Frobenius BBP aykiri ozdegeri yuzunden `%0.0` kararlilik).
 
-## 3. SUTUN III — COI=0 Denetim #59 (`V15-TUR-20261208112705-5BC8F1`, `alplab_episodes.id = 28044`, `mulayimabi98`)
+## 3. SUTUN III — COI=0 Denetim #59 (`V15-TUR-20261208112705-5BC8F1`, `alplab_episodes.id = 28044`, `agent C`)
 
 - **Denetlenen Dosya**: `tools/konu12_20261208_oeis92243_audit.py` ve `FormalConjectures/OEIS/92243.lean` (`https://oeis.org/A092243`, `https://oeis.org/A175102`).
 - **Hukum**: `DOGRULANDI + ACIK KONAK ISI KAPATILDI + UPSTREAM PR #8626 CAKISMA TESPITI + MOD-6 / S3 / (11/45) BETA(3,3) TEOREMLERI`.
@@ -51,7 +51,7 @@
      - **`B_no3ap(1..11)`** (3-AP icermeyen konvekslik-dengeli permutasyonlar; **0 OEIS eslesmesi**, her tek `m = 2k + 1` icin `B_no3ap(2k+1) = 0`): `[1, 2, 0, 14, 0, 330, 0, 15540, 0, 1229178, 0]`.
      - Kesin rasyonel varyanslar `E_{S_m}[T^2]` (`m = 3..11`): `2/3, 5/6, 29/30, 7/6, 289/210, 45/28, 691/378, 31/15, 379/165`. Bagimsiz Uniform `[0,1]` dizisinde egim `1 + 2*(-4/9) + 2*(1/12) = 5/18` iken, yerine koymadan orneklemede ayrik ucluler kovaryansi `psi(u) = 2u(1 - 2u)` uzerinden `-Beta(3,3)/m = -1/(30*m)` katkisi vererek kesin asimptotik egimi **`5/18 - 1/30 = 11/45 = 0.244444...`** degerine dusurur (ampirik `(Var(46) - Var(26)) / 20 = 0.2439`).
 
-## 4. SUTUN IV — COI=0 Denetim #60 (`V15-TUR-20261208123217-7CEF1B`, `alplab_episodes.id = 28081`, `faruki985310`)
+## 4. SUTUN IV — COI=0 Denetim #60 (`V15-TUR-20261208123217-7CEF1B`, `alplab_episodes.id = 28081`, `agent D`)
 
 - **Denetlenen Dosyalar**: `kesif/is_kesif_01_20261208_sfss_pythagorean.py` ve `kesif/is_kesif_01_20261208_sfss_pythagorean.lean` (acik is `OEIS-SFSS-COI0-NEON-C99` kapatildi).
 - **Hukum**: `KOSULLU ONAY (DONGUSEL NORMALIZASYON / EKSIK TEOREM / HENSEL-GAUSS ENGELI TESPITI) + C++17 n=1..20 VE 5 OEIS-YOK DIZISI KAPANISI`.

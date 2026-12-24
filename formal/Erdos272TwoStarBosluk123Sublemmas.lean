@@ -1,7 +1,7 @@
 /-!
 # Erdős #272 — İki-Yıldız Rejimi BOŞLUK 1, 2, 3 Alt-Lemmaları (STRAT-553498AA25)
 
-- **Paket:** `STRAT-553498AA25` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `alchengtang7`
+- **Paket:** `STRAT-553498AA25` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent B`
 - **Eylem:** `EYLEM-62571` (tekrar 2)
 - **Uyumluluk:** Pure-Init Lean 4 (Mathlib4 çekirdeğiyle tam uyumlu; `sorry` yok, `native_decide` yok, `decide` yok, ek `axiom` yok).
 - **Derleme:** `hub_sandbox_lean` (`job_id=strat_553498aa25_bosluk123_sublemmas_v4`, `exit_code=0`, 0 hata, 0 uyarı, 8/8 teorem).

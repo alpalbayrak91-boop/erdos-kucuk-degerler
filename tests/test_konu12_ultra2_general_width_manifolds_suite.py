@@ -49,15 +49,15 @@ class TestKonu12Dalga8Suite(unittest.TestCase):
         self.assertGreater(r["naive_lti_beta_b15"], 3.4)
         self.assertLess(abs(r["exact_aliased_zoh_beta_b15"] - 2.0), 0.12)
 
-    def test_05_mulayimabi98_mmd_dro_audit(self) -> None:
-        m = s.audit_mulayimabi98_mmd_dro()
+    def test_05_agent_a_mmd_dro_audit(self) -> None:
+        m = s.audit_agent_a_mmd_dro()
         self.assertLess(m["weak_duality_violation_030"], -0.05)
         self.assertGreater(m["alpha_risk_ratio"], 8.25)
         self.assertLessEqual(m["mmd_contam"], m["tight_huber_bound"] + 1e-12)
         self.assertLess(m["risk_tight_sqrt2eps"], m["risk_loose_2eps"] - 0.40)
 
-    def test_06_mulayimabi98_forman_vs_j_times_audit(self) -> None:
-        f = s.audit_mulayimabi98_forman_vs_j_times()
+    def test_06_agent_a_forman_vs_j_times_audit(self) -> None:
+        f = s.audit_agent_a_forman_vs_j_times()
         self.assertGreater(f["neg_f_ear"], f["neg_f_bridge"])
         self.assertGreater(f["j_times_bridge"], f["j_times_ear"])
         self.assertIsNone(f["k_frag_forman_8steps"])

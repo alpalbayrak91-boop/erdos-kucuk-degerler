@@ -1,8 +1,8 @@
 {
   "paket_kodu": "FLEX-202612051805-6321E4",
   "konu": "KONU-10-DISIPLINLERARASI-BILIM",
-  "verifier_account": "taylanyaylan78",
-  "coi_status": "COI=0 (independent of hortazork@gmail.com, V15-TUR-20261205180523-F5B709)",
+  "verifier_account": "agent A",
+  "coi_status": "COI=0 (independent of agent B, V15-TUR-20261205180523-F5B709)",
   "verdict": "ONAYLANDI_VE_UZATILDI (L=4..15 100% match + L=16..18 extension + L=16 Theorem-4 saturation discovery)",
   "source_sha256": {
     "tools/hp_fold_switch_coi0_verifier_20261205.cpp": "53ca9987c125bdd24410bc61df46647c13d0afa7ed187b580f21053290f9b277",
@@ -33,5 +33,5 @@
     "U_matches": 0,
     "D_str_matches": 0
   },
-  "minor_erratum_in_hortazork_prose": "Sum of SAWs_D4 for L=4..13 is 64,365 (not 64,458 stated in prose); all individual L=4..15 counts (SAWs, U, D_str, iso, FS_edge) are 100% exact."
+  "minor_erratum_in_agent_b_prose": "Sum of SAWs_D4 for L=4..13 is 64,365 (not 64,458 stated in prose); all individual L=4..15 counts (SAWs, U, D_str, iso, FS_edge) are 100% exact."
 }

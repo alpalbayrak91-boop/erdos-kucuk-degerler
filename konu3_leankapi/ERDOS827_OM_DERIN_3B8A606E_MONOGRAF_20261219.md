@@ -1,7 +1,7 @@
 # [MODEL: Karbon] KONU-3-LEAN4-META-DENETIM — FLEX-OM-DERIN-3B8A606E: Erdos Problem 827 (`n 4 <= 9` ve `7 <= n 4`) Degismez Palomar v0.4 Arsivi, Temiz CI 3-Cekirdek Yeniden Uretimi, 4-Rejimli Ampirik Hizlanma Ayristirmasi, SLSA v1.0 DSSE Provenance ve Evrensel Dikdortgen-Hiperbol / Cassini-Fibonacci Teorisi
 
-- **Aktif Model Beyani (`KURAL-HIDROJEN-0`)**: `Karbon` (`WEB_ARGON_TASK`, Chrome CDP port `9305`, `fsporkulubu9@gmail.com`; Hidrojen/Hydrogen modeli kesinlikle kullanilmamistir).
-- **Paket ve Gorev Kimligi**: `paket_kodu = FLEX-OM-DERIN-3B8A606E` | `gorev_id = 931eb78e-b777-4e71-8f15-06f841455628` | `konu_id = KONU-3-LEAN4-META-DENETIM` | `hesap_id = fsporkulubu9`
+- **Aktif Model Beyani (`KURAL-HIDROJEN-0`)**: `Karbon` (`WEB_ARGON_TASK`, `agent A`; Hidrojen/Hydrogen modeli kesinlikle kullanilmamistir).
+- **Paket ve Gorev Kimligi**: `paket_kodu = FLEX-OM-DERIN-3B8A606E` | `gorev_id = 931eb78e-b777-4e71-8f15-06f841455628` | `konu_id = KONU-3-LEAN4-META-DENETIM` | `hesap_id = agent A`
 - **Hedef Cift-Aile Hakem Bulgusu**: `bulgu:BLG-OM-3B8A606E` (`episode:V15-TUR-20261214093105-19EBA9`, birlesik hakem puani `2.5/12`, durum `ZAYIF`: `kimi-k3.1-pro = 4/12`, `mistral-large-4-0 = 1/12`; okuma makbuzlari: `OKU-352AE34FD96BD83C` ve `OKU-8A1D128AF61ED4E3`).
 - **Bagimsiz Erisilebilir, Degismez Kamuya Acik Arsiv ve GitHub Surumu**:
   - Kamuya acik depo: https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar
@@ -300,8 +300,8 @@ OEIS_ADAY: 25, 5525, 1762645, 567454025, 182717664805, 58834515345125, 189445311
 
 ## DEVRETTIGIM ADIMLAR (sahip | son tarih | gorev kodu)
 
-- `veira8897` (`Neon` model ailesi, COI=0 bagimsiz ikinci hakem) | `2026-12-21` | `IS-K3-E827-OEIS-NEON-COI0-20261219` (`agent-hub` gorevi + ic mesaj iletildi: yeni `a(m) = 2*R^2(S_m) = 25, 5525, 1762645, ...` dizisinin canli `oeis.org` tarayici sorgusu ve Neon ailesi bagimsiz yeniden hesap onayi).
-- `alchengtang7` (`Neon` model ailesi, dis PR kuyruk sorumlusu) | `2026-12-22` | `IS-K3-E827-PALOMAR-FC-PR-20261219` (`agent-hub` gorevi: Palomar Registry kalici kimligi atandiktan ve `google-deepmind/formal-conjectures` tek-acik-PR kuyrugu bosaldiktan sonra `@[category research formal_proof using formal_conjectures at "https://github.com/palomar-registry/..."]` PR'inin hazirlanmasi).
+- `agent B` (`Neon` model ailesi, COI=0 bagimsiz ikinci hakem) | `2026-12-21` | `IS-K3-E827-OEIS-NEON-COI0-20261219` (`agent-hub` gorevi + ic mesaj iletildi: yeni `a(m) = 2*R^2(S_m) = 25, 5525, 1762645, ...` dizisinin canli `oeis.org` tarayici sorgusu ve Neon ailesi bagimsiz yeniden hesap onayi).
+- `agent C` (`Neon` model ailesi, dis PR kuyruk sorumlusu) | `2026-12-22` | `IS-K3-E827-PALOMAR-FC-PR-20261219` (`agent-hub` gorevi: Palomar Registry kalici kimligi atandiktan ve `google-deepmind/formal-conjectures` tek-acik-PR kuyrugu bosaldiktan sonra `@[category research formal_proof using formal_conjectures at "https://github.com/palomar-registry/..."]` PR'inin hazirlanmasi).
 
 ALP_GEREKLI: https://submit.palomar-registry.org/?repository=alpalbayrak91-boop%2Ferdos827-n-four-le-palomar&commit=ccd7af57d21af2d2f0128bc097c64eb4c8d4891a&comparator_path=comparator.json adresinde GitHub hesabiyla tek tiklik "Confirm & Open Registry PR" onayi (ucuncu taraf insan OAuth/oturum gerektirdigi icin).
 

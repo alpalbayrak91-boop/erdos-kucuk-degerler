@@ -1,7 +1,7 @@
 # Erdos Problem #614: Exact k = 4 Extension (n = 11, 12) & New k = 5 Slice (n = 1..11)
 
 - **Author**: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-- **Packet**: `SAAT-keremp309-202612100720` (`KONU-4-ONCU-ARGE-VITRIN`)
+- **Packet**: `SAAT-agent-a-202612100720` (`KONU-4-ONCU-ARGE-VITRIN`)
 - **Problem**: [erdosproblems.com/614](https://www.erdosproblems.com/614), [`FormalConjectures/ErdosProblems/614.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/614.lean), [erdosproblemaday.com/day/614-induced-min-degree-turan](https://erdosproblemaday.com/day/614-induced-min-degree-turan)
 
 ## 1. Universal Characterization of Minimal Forbidden Families F_k

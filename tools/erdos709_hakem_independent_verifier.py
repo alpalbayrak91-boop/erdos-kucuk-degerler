@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """IS-BLG-2F8D57D2: Erdos Problem 709 Independent Referee Verifier & CRT Density Resolver.
 
-Package: SAAT-hortazork-202612031105 | Topic: KONU-10-DISIPLINLERARASI-BILIM
+Package: SAAT-agent-a-202612031105 | Topic: KONU-10-DISIPLINLERARASI-BILIM
 Cost: 0.0000 USD | KURAL-3: 0 occurrences of byte-36 (chr(36)).
 
 Independently reproduces and extends BLG-2F8D57D2 (V15-TUR-20261129134500-0C876C):

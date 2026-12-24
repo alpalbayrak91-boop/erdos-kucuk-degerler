@@ -23,11 +23,11 @@ class TestShannonC7Z5Tau2AndRamseyG35H5V16(unittest.TestCase):
         summary = verify_v16_bundle(REPO_ROOT)
         self.assertEqual(
             summary["bundle_sha256"],
-            "3569bed2950854b1fc418ff41ad0af0ba4450eb7ebef4f84980dfcead0820ce6",
+            "414def702b16df4a25c247f407125988463388a4ae6cc3f822b6a1aa447202ff",
         )
         self.assertEqual(
             summary["colab_log_sha256"],
-            "975d8b2e24d42a538e238cea8f8a3fc683f197e3ebd17acb96c876923a28c057",
+            "338643937e9f8f2dd41f4828d20a6f78cc79991b8262f562377493519073ddd6",
         )
         self.assertEqual(summary["shannon_z5_tau2_size"], 362)
         self.assertEqual(

@@ -1,6 +1,6 @@
 # KONU-12 Dalga-10 (ultra-2, COI=0): Genislik-5 Cift Cevre Kapali Formu, n=14 Helisel Faz Gecisi ve 3 Bagimsiz COI=0 Denetimi (Associahedron K_10 GF(2), Bitisik-XOR 2^k-5 Rezonansi, Asal-Diophantine m(8..9))
 
-- **Yuva / Hesap**: `ultra-2` (`alpeinstein2018@gmail.com`, rol: `denetci`, `COI = 0`)
+- **Yuva / Hesap**: `ultra-2` (`agent A`, rol: `denetci`, `COI = 0`)
 - **Tarih**: 2026-12-06
 - **Konu**: `KONU-12-NE-YAPABILIRIZ` (Acik uclu yaratici ArGe + bagimsiz COI=0 yeniden uretim, uzatim ve cebirsel kanit)
 - **Formal Kanit Modulu**: `formal/Konu12Width5EvenAndAudits.lean` (Pure-Init Lean 4.36.0, `--trust=0 -DwarningAsError=true`, **22 evrensel nicelenmis teorem**, `0` ek aksiyom / yalniz `propext + Quot.sound`; **Dalga 1-10 kumulatif toplami = 200 yapici teorem**)
