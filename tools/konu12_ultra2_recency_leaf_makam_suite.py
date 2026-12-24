@@ -14,11 +14,11 @@ Unifies three primary-source-grounded R&D and COI=0 audit tracks:
        gamma_retic* approx 0.8058) vs Katifori single-vein herbivory damage where
        Reticulate 2-Loop Dicot Leaf (< 14.90) beats ALL Marginal 1-Loop allocations (> 22.05).
   3. Track C — Three COI=0 Independent Audits & Psychoacoustic / Algebraic Extensions:
-     - mulayimabi98 Sethares 53-TET: Open-pipe Ney harmonic physics correction, Odd-Farey
+     - agent A Sethares 53-TET: Open-pipe Ney harmonic physics correction, Odd-Farey
        exclusion, and Hybrid AllLow x OddHigh Register-Inversion Duality (2.35c < 2.69c);
      - pro-11 Circadian Ott-Antonsen critical coupling K_crit = 2*gamma_het & non-vacuous
        homogeneous Allee-Hydra / zero-decide Bando & Kozeny-Carman verification;
-     - veira8897 Steve Reich Clapping Music: Exact rational Vendi-2 vertex mirror formula
+     - agent B Steve Reich Clapping Music: Exact rational Vendi-2 vertex mirror formula
        36 / ((c - 5)^2 + 11) and exact rational trigram bounds (27/11 < 162/65 < 324/79).
 
 Zero external dependencies (Python 3 stdlib only). Zero chr(36).
@@ -442,7 +442,7 @@ def plomp_levelt_pair(f1: float, f2: float, v1: float, v2: float) -> float:
 
 
 def hybrid_makam_register_benchmark(f0: float = 261.63) -> Dict[str, object]:
-    """Audit mulayimabi98 Sethares 53-TET & demonstrate Hybrid All x Odd Register-Inversion Duality."""
+    """Audit agent A Sethares 53-TET & demonstrate Hybrid All x Odd Register-Inversion Duality."""
     all_f = [k * f0 for k in range(1, 9)]
     all_a = [0.88 ** (k - 1) for k in range(1, 9)]
     odd_k = [1, 3, 5, 7, 9, 11]

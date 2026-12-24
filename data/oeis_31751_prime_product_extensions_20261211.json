@@ -1,12 +1,12 @@
 {
   "package_code": "OEIS-KOR-HAKEM-CARBON-31751-4CBE81-1",
-  "account": "fsporkulubu9@gmail.com",
+  "account": "agent A",
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
   "timestamp_utc": "2026-12-12T01:45:00Z",
   "referee_decisions": [
     {
       "aday_id": "OEIS-31751-4CBE81-1",
-      "producer_account": "taylanyaylan78@gmail.com",
+      "producer_account": "agent B",
       "coi": 0,
       "decision": "RED",
       "local_oeis_2026_01_matches": 0,
@@ -17,7 +17,7 @@
     },
     {
       "aday_id": "OEIS-50318-8BED1A-1",
-      "producer_account": "veira8897@gmail.com",
+      "producer_account": "agent C",
       "coi": 0,
       "decision": "ONAY",
       "local_oeis_2026_01_matches": 0,

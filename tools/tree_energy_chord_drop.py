@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tree Adjacency-Energy Chord Drop & Unicyclic Edge-Deletion Energy-Increase Solvers.
 
-Clean-room KONU-4 & CARBON Blind-Referee implementation (fsporkulubu9, COI=0).
+Clean-room KONU-4 & CARBON Blind-Referee implementation (agent A, COI=0).
 Works on both bare Python 3.10+ stdlib (CI-safe pure-Python Cyclic Jacobi + Coulson
 integral quadrature) and accelerated NumPy + 80-digit mpmath environments.
 

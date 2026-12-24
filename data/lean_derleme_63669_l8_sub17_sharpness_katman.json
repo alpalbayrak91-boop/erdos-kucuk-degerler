@@ -1,7 +1,7 @@
 {
   "paket_kodu": "PAKET-E272-L8-SUB17-UPPER-LEAN-20261208",
   "konu_id": "KONU-3-LEAN4-META-DENETIM",
-  "hesap": "mahokardas1",
+  "hesap": "agent A",
   "cost_usd": "0.0000 USD",
   "toolchain": "leanprover/lean4:v4.33.1",
   "upstream_formal_conjectures_commit": "0cad5b952cd6db11cf9d9b0e014a4d692553e882",

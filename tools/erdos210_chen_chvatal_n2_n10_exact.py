@@ -10,7 +10,7 @@ and checks the infinite triangular-graph family L(K_m) (m = 5..8):
   ell(L(K_m)) = C(m, 2) + C(m, 4), has_universal = False, ord = 0.
 
 Cross-references:
-- BLG-1661D99B (Erdos #210), BLG-4D1AFFBA (n=2..9 baseline by hortazork@gmail.com)
+- BLG-1661D99B (Erdos #210), BLG-4D1AFFBA (n=2..9 baseline by agent A)
 - V15-TUR-20261205062013-EC8DF0, V15-TUR-20261205125326-15DDFC
 - Chen & Chvatal (2008), Discrete Applied Mathematics 156(11), 2101-2108
 """

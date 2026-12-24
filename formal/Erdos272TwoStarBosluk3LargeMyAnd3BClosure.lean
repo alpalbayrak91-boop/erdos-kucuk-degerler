@@ -5,7 +5,7 @@
 # BOŞLUK 3 (Büyük `m_y` Karesel `Q_{F_y}` Baskınlığı + Alt-Rejim 3B İki-Merkez Takas Kapanışı)
 
 - **Hedef Yol:** `formal/Erdos272TwoStarBosluk3LargeMyAnd3BClosure.lean`
-- **Paket:** `STRAT-A8CB688B9C` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `parska97`
+- **Paket:** `STRAT-A8CB688B9C` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A`
 - **Derleme:** Pure-Init Lean 4.36.0 (`--trust=0 -DwarningAsError=true`), Mathlib bağımlılığı yok.
 - **Şeffaflık Notu:**
   - `choose2_pascal`, `bosluk1_d12_n31_outer_extension_unlock_arithmetic`,

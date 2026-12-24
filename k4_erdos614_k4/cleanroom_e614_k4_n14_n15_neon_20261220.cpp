@@ -9,7 +9,7 @@
 //      (c) Delta(H) = 5 with no deg-5 vertex in a triangle (all 612 TF(12,17) Delta<=5 graphs,
 //          7,042,980 attachments, 0 SAT).
 // Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-// Seat: veira8897@gmail.com (Neon, COI=0), Packet: FLEX-202612141453-99AD1C
+// Seat: agent A (Neon, COI=0), Packet: FLEX-202612141453-99AD1C
 
 #include <algorithm>
 #include <array>

@@ -1,7 +1,7 @@
 {
   "eylem_id": 69025,
   "paket_kodu": "STRAT-5717D1F6E3",
-  "hesap": "gugilokan7",
+  "hesap": "agent A",
   "compute_env": "external_sandbox_vm_cpp20_openmp_0usd",
   "alp_bulut_cpu_sec": 0.0,
   "cost_usd": 0.0,

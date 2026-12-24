@@ -1,7 +1,7 @@
 """
 coi0_carbon_node_kayles_n19_verifier_20261221.py
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Package: FLEX-202612150616-C9B1C1 (KONU-3-LEAN4-META-DENETIM, fsporkulubu9@gmail.com, Gemini Carbon)
+Package: FLEX-202612150616-C9B1C1 (KONU-3-LEAN4-META-DENETIM, agent A, Gemini Carbon)
 
 Clean-room COI=0 Carbon multi-engine verifier for Node-Kayles on unlabeled trees:
 - Engine 1: Canonical Jordan-centroid 64-bit balanced-parenthesis AHU tree generator & bitmask XOR solver.

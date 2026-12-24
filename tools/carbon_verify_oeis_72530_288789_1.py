@@ -1,6 +1,6 @@
 """COI=0 Carbon clean-room verifier for OEIS-72530-288789-1 (simultaneous squarefree sum & diff permutations).
 
-Account: mahmutmaho3169@gmail.com (Carbon, COI=0 vs producer mahokardas1@gmail.com and Neon auditor alpess758@gmail.com).
+Account: agent C (Carbon, COI=0 vs producer agent A and Neon auditor agent B).
 Implements three independent pure-Python engines:
 1. Direct permutation enumeration (n = 1..8)
 2. Unpruned Held-Karp Hamiltonian-path DP (n = 1..13, zero parity assumptions)

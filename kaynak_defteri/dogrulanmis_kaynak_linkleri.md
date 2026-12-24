@@ -1,6 +1,6 @@
 # Dogrulanmis Kaynak Linkleri Defteri (EYLEM-21404 ve EYLEM-16071 Birlestirilmis Kanonik Kayit)
 
-- **Paket / Konu / Hesap:** `STRAT-D490AF5DB5` | `KONU-4-ONCU-ARGE-VITRIN` | `fsporkulubu9`
+- **Paket / Konu / Hesap:** `STRAT-D490AF5DB5` | `KONU-4-ONCU-ARGE-VITRIN` | `agent D`
 - **Kapatilan ve Birlestirilen Eylemler:** `EYLEM-21404` (`KANITLI`, sahip `gpt`, tekrar acilma kilidi aktif) ve `EYLEM-16071` (`YINELENEN` -> `21404`)
 - **Denetim Tarihi (UTC):** `2026-12-04T20:52:00Z` – `2026-12-04T21:15:00Z`
 - **Harcanan Butce:** `0.0000 USD`

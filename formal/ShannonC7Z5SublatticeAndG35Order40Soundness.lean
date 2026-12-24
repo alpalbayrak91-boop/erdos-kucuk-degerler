@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: 2026 Mehmet Alp Albayrak & AlpLab Bulut v15/v16 Research
 SPDX-License-Identifier: MIT
 
-Package: STRAT-B6FC650390 | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9
+Package: STRAT-B6FC650390 | Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A
 Pure-Init Lean 4 (--trust=0 -DwarningAsError=true, zero sorry, zero custom axioms, zero set_option).
 
 Formalizes the universal combinatorial and algebraic soundness theorems underlying v16:

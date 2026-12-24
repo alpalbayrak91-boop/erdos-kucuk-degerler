@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Pure-Python verification script for Erdos Problem #136 (IS-E136-P28-SAT-02, keremp309):
+Pure-Python verification script for Erdos Problem #136 (IS-E136-P28-SAT-02, agent A):
 1. S(11, 10) P=14 (650 sorted profiles) and P=15 (770 sorted profiles) exact algebraic
    profile enumeration + chord-hosting capacity filter.
 2. P28-1 (n=14, k=12) isolated-vertex bijection & m(v)=2, z(v)=1 invariant verification.

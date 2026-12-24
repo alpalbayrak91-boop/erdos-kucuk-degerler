@@ -1,7 +1,7 @@
 # KONU-12 Dalga-14 (ultra-2, COI=0): Archytas Uc-Ortalama Kacini Hiyerarsisi, 3-Durumlu Polya-Otter GF(2) Lights-Out Otomati ve HodgeRank Orneklem-Disi Skew-Rank-2 Tamamlamasi
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID `0009-0008-9737-4477`
-- **Yuva / Rol / Maliyet:** `ultra-2` (`alpeinstein2018@gmail.com`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
+- **Yuva / Rol / Maliyet:** `ultra-2` (`agent A`, `denetci`, `COI=0`) | `0.0000 USD` | `chr(36) = 0`
 - **Konu:** `KONU-12-NE-YAPABILIRIZ` (Dalga-14)
 
 ## 1. Birincil Kaynaklar
@@ -11,7 +11,7 @@
 4. Jiang, X., Lim, L.-H., Yao, Y., Ye, Y. (2011), *Statistical ranking and combinatorial Hodge theory*, Mathematical Programming 127(1), 203-244 (`https://doi.org/10.1007/s10107-010-0419-x`); Chen, S., Joachims, T. (2016), *Modeling Intransitivity in Matchup and Comparison Data*, ACM KDD 2016 (`https://arxiv.org/abs/1602.04541`).
 
 ## 2. Sira-1: Archytas Uc Klasik Ortalama Kacini Hiyerarsisi ve Kaydirilmis Cantor-Szekeres Mod-3 Harmonik Ikiligi (COI=0 Denetim #40: V15-TUR-20261208002721-168D1B)
-- **COI=0 Denetim Bulgulari (`fsporkulubu9@gmail.com`):**
+- **COI=0 Denetim Bulgulari (`agent B`):**
   1. `a_int(1..40)` (`{AP_3, GP_3^Z}`-serbest maks alt kume) iki bagimsiz motorla (C++17 bitmask B&B + OR-Tools CP-SAT) `40/40` birebir dogrulandi ve `n = 1..50` araligina uzatildi: `a_int(41..50) = [15, 15, 16, 16, 16, 16, 16, 16, 16, 16]`.
   2. **Kaynak Duzeltmesi:** Teslimde `g_3(n)` maks alt kume boyutu yanlislikla `OEIS A000452` (Rankin acgozlu kumesinin eleman listesi) olarak gosterilmisti; gercek OEIS dizileri tamsayi-oranli `g_int(n)` icin `OEIS A230490`, rasyonel-oranli `g_rat(n)` (`b^2 = a*c`) icin `OEIS A208746` olarak tespit edildi (`g_rat(16) = 13 < 14 = g_int(16)`).
   3. **PG-AST-FFSM Hijyen:** Orijinal betikteki ciplak `assert` ifadeleri yeni `-O` uyumlu pakette tamamen kaldirildi (`ast.Assert = 0`).
@@ -21,14 +21,14 @@
   - **Kaydirilmis Cantor-Szekeres Mod-3 Harmonik Ikiligi (Teorem, Lean 4.36.0):** Her `c_0 >= 1` icin `c_0 + A005836` kumesi `c_0 % 3 == 1` oldugunda tum sonsuz kume uzerinde **kesinlikle `HP_3`-serbesttir** (`shifted_cantor_mod3_eq1_hp3_free`; ozel olarak Stanley-Szekeres dizisi `OEIS A003278 = 1 + A005836` sifir harmonik dizi icerir: `stanley_szekeres_a003278_hp3_free`). Ters yonde `c_0 = 3*t` (`t in A005836`, tanik `(3*t, 4*t, 6*t)`) ve Szekeres sinir ailesi `c_0 = (3^k + 1)/2` (`c_0 % 3 == 2`, tanik `(c_0, 3^k, c_0 * 3^k)`) sonsuz `HP_3` tanik aileleri uretir; hesaplamali taramada `1 <= c_0 <= 500` araliginda `c_0 % 3 != 1` olan `333/333` kaydirmanin tamami `HP_3` icerir (`0` istisna).
 
 ## 3. Sira-2: Etiketsiz Agaclarda 3-Durumlu `{D1, D0, M}` Polya-Otter GF(2) Lights-Out Otomati ve `rho_LO` Sabiti (COI=0 Denetim #41: V15-TUR-20261208021601-110D55)
-- **COI=0 Denetim Bulgulari (`fsporkulubu9@gmail.com`):**
+- **COI=0 Denetim Bulgulari (`agent B`):**
   1. Orijinal teslimdeki `n = 1..14` (`inv = [1,0,1,1,2,3,7,12,27,54,124,274,641,1486]`, `deg = [0,1,0,1,1,3,4,11,20,52,111,277,660,1673]`, `n = 12` `%50.27` faz gecisi) sayilari `14/14` dogrulandi. Ancak betik docstring icinde toplam agac sayisi hatali bicimde `5,829` yazilmisti (gercek `sum_{n=1..14} A000055(n) = 5,447`) ve `assert` yalnizca `n <= 10` icin kosuluyordu.
 - **Yeni Kesif (3-Durumlu `{D1, D0, M}` Kongruans Otomati + `1.93e15`x Polya-Otter Uzatimi):**
   - `M(T) = A(T) + I_n` simetrik `GF(2)` eliminasyonu `{D1, D0, M}` uzerinde kapali 3-durumlu deterministik agac otomatina indirgendi ve Otter (1948) benzemezlik teoremi (`Delta(D1,D1) = Delta(D0,M) = Delta(M,D0) = 1`, digerleri `0`) ile birlestirilerek tam iki-degiskenli cekirdek boyutu dagilimi `n = 14` (`5,447` agac) sinirindan **`n = 50` (`10,545,233,702,911,509,534` agac) ve `y = 0` ekseninde `n = 120`** mertebesine `2.25s` icinde tasindi (`n = 1..15` kaba kuvvetle `0` fark).
   - **Yeni 30-Basamakli Asimptotik Sabit:** Tersinir (`nullity = 0`) etiketsiz agaclarin uretici fonksiyon sisteminin baskin tekilligi `rho_LO = 0.349483532165833244380067837878... > rho_Otter = 0.338321856899207695...` olup ustel buyume tabani `alpha_LO = 1 / rho_LO = 2.861365151607459814595413490878... < alpha_Otter = 2.955765285651995...` degerindedir. Bu sonuc, etiketsiz agaclarin `GF(2)` Lights-Out dejenerelik oraninin `(alpha_LO / alpha_Otter)^n ~ 0.968062^n` ustel yasasiyla `%100` limitine yakinsadigini (`n = 20`: `%60.65`, `n = 50`: `%84.99`, `n = 100`: `%97.03`, `n = 120`: `%98.45`) ve `n >= 7` icin `max_null(n) = floor((n - 3)/2)` tekil uc degerinin (`extremal_count = 1`) tum `n = 7..50` boyunca korundugunu kanitlar.
 
 ## 4. Sira-3: HodgeRank Ici-Orneklem Totoloji Tespiti, Eksik-Kenar Curl No-Go Yasasi ve Skew-Rank-2 Blade-Hodge (COI=0 Denetim #42: V15-TUR-20261207235416-DDCEF4)
-- **COI=0 Denetim Bulgusu (`mulayimabi98@gmail.com` — Yontemsel Totoloji Tespiti):**
+- **COI=0 Denetim Bulgusu (`agent C` — Yontemsel Totoloji Tespiti):**
   - Orijinal teslimde `K_12` uzerinde `38.4x` Brier iyilesmesi olarak raporlanan `p_hodge_full = sigmoid(grad_s + Y_cyc)` ifadesinde `Y_cyc := Y - grad_s` tanimlandigi icin `grad_s + Y_cyc == Y` cebirsel totolojisi gecerlidir (`max |p_hodge_full - (w_ij + 0.5)/41| = 1.11e-16` IEEE-754 makine epsilonu; `hodge_in_sample_tautology`). Hodge ayrisimi hicbir duzenlillestirme veya tahmin yapmamis, yalnizca `66` parametreli ham Laplace frekans tablosunu ayni `66` kenar uzerinde orneklem-ici yeniden okumustur.
 - **Yeni Kesif (Eksik-Kenar Curl No-Go ve Skew-Rank-2 Blade-Hodge Tamamlamasi):**
   - Hic gozlenmemis `%30` (`36/120`) ikili eslesmenin ayrildigi `K_16` orneklem-disi testinde, kisitsiz minimum-curl tamamlamasi gorulmeyen tum kenarlarda `Y_cyc = 0.0` atayarak (`hodge_missing_edge_min_curl_zero`) gecisli `HodgeGrad` modeline coker (`gamma = 3.0` OOS Brier `0.139536`, Bradley-Terry `0.120830`).

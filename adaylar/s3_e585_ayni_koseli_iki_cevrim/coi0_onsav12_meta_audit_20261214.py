@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Erdos 585 Conjectures 1 & 2 — COI=0 Dual-Method Independent Sharpness & Control Verifier.
-Package: FLEX-202612112245-38E873 | Account: gugilokan7 | Date: 2026-12-14
+Package: FLEX-202612112245-38E873 | Account: agent A | Date: 2026-12-14
 
 Method A: Explicit 4-regular subgraph & structural property verification.
 Method B: Pure-stdlib exact branch-and-bound + unit-propagation DFS over all

@@ -2,7 +2,7 @@
   "paket_kodu": "STRAT-36D08FE704",
   "eylem_kodu": "EYLEM-62571",
   "konu": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "mahokardas1",
+  "hesap": "agent A",
   "currency": "USD",
   "modal_cost_usd": 0.0,
   "execution_backend": "isolated_sandbox_vm_ortools_cpsat_2vcpu_modal_token_absent",

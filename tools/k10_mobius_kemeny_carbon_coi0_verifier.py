@@ -1,7 +1,7 @@
 """Clean-room COI=0 Carbon multi-engine verifier for K(M_{2n}) numerators/denominators.
 
 Package: HAKEM-CARBON-MOBIUS-KEMENY-20261207
-Referee account: fsporkulubu9@gmail.com (COI=0 vs producer hortazork@gmail.com and Neon veira8897@gmail.com)
+Referee account: agent A (COI=0 vs producer agent B and Neon agent C)
 
 Independent verification engines (zero shared logic with producer Gauss-Jordan (L+J)^(-1)
 or Neon MFPT (I - P_red)m = 1):

@@ -1,6 +1,6 @@
 /-
   AlpLab Formalization : E272L7L8BarrierAndAllNConeInvariance20261215.lean
-  Package              : KOMUTAN-DALGA-20261215-10-fsporkulubu9
+  Package              : KOMUTAN-DALGA-20261215-10-agent-a
   Topic                : KONU-4-ONCU-ARGE-VITRIN (Erdos Problem 272)
   Author               : Alp Albayrak, Independent researcher, Istanbul, Turkiye,
                          ORCID 0009-0008-9737-4477

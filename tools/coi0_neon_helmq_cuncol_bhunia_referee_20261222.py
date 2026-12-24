@@ -6,7 +6,7 @@ Targets:
   2. OEIS-11821-7C59AA-1: C_uncol(H_n) for n = 3..12
   3. OEIS-23626-B8DC81-1: Bhunia a(2..54) (53 terms)
 
-Referee: keremp309@gmail.com (Neon, COI=0 vs fsporkulubu9@gmail.com & hortazork@gmail.com)
+Referee: agent A (Neon, COI=0 vs agent B & agent C)
 Verification methods:
   - Helm H_n Method A: Zero-assumption full bitmask 2-threshold burning DP (n=3..7)
   - Helm H_n Method B: Exact rational power-series division for E'''(x) = P(x)/(1-x)^6 (n=3..25)

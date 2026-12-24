@@ -2,7 +2,7 @@
 
 - **Author:** Alp Albayrak, Independent researcher, Istanbul, Turkiye (`ORCID: 0009-0008-9737-4477`)
 - **Package / Subject:** `COI0-OEIS-CAYLEY-MP-LEAN-20261215` | `KONU-9-MIKRO-URUN-KREDI`
-- **Referee Account & Model:** `mahmutmaho3169@gmail.com` (`Gemini 4 Carbon`, `COI=0 != veira8897@gmail.com`)
+- **Referee Account & Model:** `agent A` (`Gemini 4 Carbon`, `COI=0 != agent B`)
 - **License & Cost:** `MIT` | `0.0000 USD`
 
 ## Overview

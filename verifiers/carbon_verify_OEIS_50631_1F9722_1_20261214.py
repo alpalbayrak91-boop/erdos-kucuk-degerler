@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Independent Carbon (COI=0) Verification for OEIS-50631-1F9722-1 (IS-BLG-92A807BE).
 
-Package: KOMUTAN-DALGA-20261214-14-faruki985310
-Verifier: faruki985310@gmail.com (COI=0 relative to veira8897 and mulayimabi98)
+Package: KOMUTAN-DALGA-20261214-14-agent-a
+Verifier: agent A (COI=0 relative to agent B and agent C)
 Date: 2026-12-14
 
 Sequence definition:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
-"""Erdos Problem #655 (IS-ATAYLAN-D10EBB): Exact Proof that M_{N4 cap A2}(7) >= 4.
+"""Erdos Problem #655 (IS-AGENT-B-D10EBB): Exact Proof that M_{N4 cap A2}(7) >= 4.
 
 Proves that no 7-point planar configuration X in R^2 satisfying N4 (no 4 cocircular)
 and A2 (no circle centered at x in X contains >= 3 other points of X) can achieve
@@ -32,7 +32,7 @@ from collections import defaultdict
 from fractions import Fraction
 from typing import Any, Dict, List, Sequence, Set, Tuple
 
-IS_ID = "IS-ATAYLAN-D10EBB"
+IS_ID = "IS-AGENT-B-D10EBB"
 COST_USD = "0.0000 USD"
 
 ALL_EDGES: List[Tuple[int, int]] = [(i, j) for i in range(7) for j in range(i + 1, 7)]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Independent Neon Blind Referee Verifier for OEIS-35810-F30E0E-1.
 
-Account: veira8897 (COI=0; producer kaynak_hesap=hortazork@gmail.com; no prior code read)
+Account: agent A (COI=0; producer kaynak_hesap=agent B; no prior code read)
 Definition:
   Number of unlabeled trees T on n >= 3 vertices for which there exists
   at least one non-edge e = {u, v} not in E(T) that strictly increases

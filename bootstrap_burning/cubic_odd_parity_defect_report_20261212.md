@@ -2,9 +2,9 @@
 
 - **Paket Kodu**: `FLEX-202612081625-042E2B`
 - **Konu**: `KONU-4-ONCU-ARGE-VITRIN`
-- **Hesap**: `gugilokan7`
+- **Hesap**: `agent A`
 - **Tarih**: 2026-12-12
-- **Önceki Epizot**: `V15-TUR-20261208162524-C3060F` (alpalbayrak91@gmail.com, 2026-12-08) — `n = 3..12` kesin CP-SAT tablosu, çift `n >= 4` tam formülü (`n/2 + 2`) ve tek `n >= 5` için `+1` parite kusuru gözlemi.
+- **Önceki Epizot**: `V15-TUR-20261208162524-C3060F` (agent B, 2026-12-08) — `n = 3..12` kesin CP-SAT tablosu, çift `n >= 4` tam formülü (`n/2 + 2`) ve tek `n >= 5` için `+1` parite kusuru gözlemi.
 - **Bağlantılı Devredilmiş Görev**: `B2-MOBIUS-PRISM-ODD-PARITY-PROOF-20261208`
 
 ---

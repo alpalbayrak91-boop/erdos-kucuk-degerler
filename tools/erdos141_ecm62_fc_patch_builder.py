@@ -594,7 +594,7 @@ def make_git_u1_patch(base_file: pathlib.Path, new_content: str, rel_path: str) 
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
         subprocess.run(["git", "init", "-q", str(tmp)], check=True)
-        subprocess.run(["git", "-C", str(tmp), "config", "user.email", "alp@alplab.local"], check=True)
+        subprocess.run(["git", "-C", str(tmp), "config", "user.email", "patch-builder@example.org"], check=True)
         subprocess.run(["git", "-C", str(tmp), "config", "user.name", "Alp Albayrak"], check=True)
         target = tmp / rel_path
         target.parent.mkdir(parents=True, exist_ok=True)

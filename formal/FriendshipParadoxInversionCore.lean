@@ -1,7 +1,7 @@
 /-
 SPDX-License-Identifier: MIT
 FriendshipParadoxInversion.lean
-KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261214-22-fsporkulubu9 (DVR-0C93D931C662)
+KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261214-22-agent-a (DVR-0C93D931C662)
 Pure-Init Lean 4 (zero Mathlib imports, zero sorryAx, zero native_decide, zero custom axioms, zero chr 36).
 
 WHAT THIS MODULE PROVES:

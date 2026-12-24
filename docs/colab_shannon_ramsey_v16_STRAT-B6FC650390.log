@@ -31,5 +31,5 @@
 [03:17:43] === STAGE 2C: Ramsey General n=40 C++17 OpenMP Tabu/Tunneling ===
 [03:17:58]   [Stage 2C OpenMP deg_le_9_from_i10_21] threads=8 evals=353657 best_i10=21 (14.0046s)
 [03:18:12]   [Stage 2C OpenMP general_tf_from_i10_19] threads=8 evals=422392 best_i10=19 (14.002s)
-[03:18:12] Saved bundle sha256=3569bed2950854b1fc418ff41ad0af0ba4450eb7ebef4f84980dfcead0820ce6 total_runtime_sec=360.3294
+[03:18:12] Saved bundle sha256=414def702b16df4a25c247f407125988463388a4ae6cc3f822b6a1aa447202ff total_runtime_sec=360.3294
 [03:18:12] ===V16_COLAB_COMPLETE===

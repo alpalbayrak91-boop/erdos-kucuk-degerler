@@ -1,11 +1,11 @@
 # Erdős #272 — Genel İki-Yıldız Rejiminde `|F| <= C(N,2) + 1` Boşluk Kapatma ve Doğrulama Raporu
 
 - **Görev / Paket:** `EYLEM-66709` | `STRAT-02DEDCC8FD` (kaynak: `KOMUTAN-KURTAR-f24a0ba250` / `EYLEM-62571` / `STRAT-1C6DE64AC4`)
-- **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `hortazork@gmail.com`
+- **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A`
 - **Tarih (UTC):** `2026-12-04` | **Maliyet:** `0.0000 USD` (`chr(36) = 0`)
 - **Depo Dosyaları:**
-  - `formal/Erdos272TwoStarBosluk1GeneralDAndSecondLossCE.lean` (19,241 B, SHA-256: `336c89d799942487ef501bf6f470ac309336a41695f54930174c19f797e3903c`)
-  - `data/erdos272_twostar_bosluk1_generalD_n18_and_c3_ce.json` (3,794 B, SHA-256: `43abd639856ac3c1101682cc1b0054cabc6e3e4ac30d2486239cb7c905318e9f`)
+  - `formal/Erdos272TwoStarBosluk1GeneralDAndSecondLossCE.lean` (19,236 B, SHA-256: `a8bbd8182f61ee5bb6fffe5187cde72aaf8e9ad575f9470ff81a60d4e718d024`)
+  - `data/erdos272_twostar_bosluk1_generalD_n18_and_c3_ce.json` (3,789 B, SHA-256: `6677f07386cdc3e286c6f0372cedf09c996dadd94571f730fd01e8b53c9e620c`)
   - `docs/erdos272_twostar_bosluk1_generalD_and_second_loss_ce_report.md` (bu rapor)
   - `tests/test_erdos272_twostar_bosluk1_generalD_and_c3_ce.py` (bağımsız birim test paketi)
 

@@ -18,7 +18,7 @@ All proofs are universal over Nat using linear arithmetic (omega); no `decide` i
 ## What this file does NOT prove
 This file does not enumerate 2D self-avoiding walks or prove that the minimum chain
 length for fold switching is L = 11 (that sharp onset and the exact census for L=4..15
-are verified computationally by kesif01_hp_fold_switching_selection_rule_20261205_hortazork.py).
+are verified computationally by kesif01_hp_fold_switching_selection_rule_20261205_agent_a.py).
 -/
 
 namespace HPFoldSwitching

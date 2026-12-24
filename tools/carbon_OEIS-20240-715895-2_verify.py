@@ -3,7 +3,7 @@
 Independent Carbon Blind Referee Verification Script
 Candidate: OEIS-20240-715895-2
 Package:   OEIS-KOR-HAKEM-CARBON-20240-715895
-Account:   hortazork (COI=0; producer code was never read)
+Account:   agent A (COI=0; producer code was never read)
 
 Definition (offset 0):
   a(n) = Number of bases (size-n subsets with a system of distinct

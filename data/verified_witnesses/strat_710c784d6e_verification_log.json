@@ -2,7 +2,7 @@
   "schema_version": "9.0.0",
   "package_code": "STRAT-710C784D6E",
   "topic": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "gugilokan7",
+  "account": "agent A",
   "currency": "USD",
   "total_cost_usd": 0.0,
   "execution_environment": "local_sandbox_2core_cpu (Colab notebooks prepared for idle Colab Pro/Ultra CU)",
@@ -101,6 +101,6 @@
     "tools/shannon_c7_5_ramsey_r3_10_colab_v9.py": "cb429dc520deca78831de8d964a2b413efa0d0347d173a5cefe2e1acc90b0e7c",
     "notebooks/colab_shannon_c7_5_368_cpsat_v9.ipynb": "b56fe93595e3715ea3fe91baca4c2a694dfaeaf872213220a73cf26fe495547d",
     "notebooks/colab_ramsey_r3_10_40_tabu_v9.ipynb": "28727420bf6b316a891aa091070e906866f0d76dc7b7411621d6a60e60775b49",
-    "data/verified_witnesses/strat_710c784d6e_shannon_ramsey_v9_witnesses.json": "ffecd2c1e9ebc0ab127366e33af9b338cfc9cf695026ad89ccd812687e4c9e44"
+    "data/verified_witnesses/strat_710c784d6e_shannon_ramsey_v9_witnesses.json": "014f7245c2589c50fa276b6e54dfa1160387349e849be13b056f61890c47997f"
   }
 }

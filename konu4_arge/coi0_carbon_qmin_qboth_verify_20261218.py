@@ -4,7 +4,7 @@
 Clean-Room COI=0 Carbon Referee Verifier, 15-State Moore Minimal DFA, 3x3 Spectral Transfer
 and Exact Parity-Bisection / A276289 Audit Suite
 Task: HAKEM-OEIS-QMIN-QBOTH-20261215 (Package: FLEX-202612131531-A9252D)
-Referee Account: mulayimabi98@gmail.com (Gemini 4 Carbon, COI=0 vs producer fsporkulubu9@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs producer agent B)
 Date: 2026-12-18 UTC | Cost: 0.0000 USD
 Compliance: python3 -O safe, 0 ast.Assert, 0 ASCII-36.
 
@@ -843,8 +843,8 @@ def run_all_checks(max_full_n: int = 9, max_minlayer_n: int = 12, max_n: int = 1
         "status": "COI0_CARBON_5_ENGINES_ALL_CHECKS_PASSED",
         "task_id": "HAKEM-OEIS-QMIN-QBOTH-20261215",
         "package_code": "FLEX-202612131531-A9252D",
-        "referee_account": "mulayimabi98@gmail.com",
-        "producer_account": "fsporkulubu9@gmail.com",
+        "referee_account": "agent A",
+        "producer_account": "agent B",
         "coi_zero": True,
         "model": "Gemini 4 Carbon",
         "cost_usd": "0.0000 USD",

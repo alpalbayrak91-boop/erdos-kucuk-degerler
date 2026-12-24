@@ -1,7 +1,7 @@
 # Zarankiewicz z(14, 20; 3, 3) (w = 134): P2 Tam Kapanisi (ORB3[3] + 3277) ve c_max = 7 On-Indirgeme Monografisi
 
 - **Kunye:** Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-- **Paket / Konu / Hesap:** `FLEX-202612120344-AAB9A6` | `KONU-3-LEAN4-META-DENETIM` | `gugilokan7`
+- **Paket / Konu / Hesap:** `FLEX-202612120344-AAB9A6` | `KONU-3-LEAN4-META-DENETIM` | `agent A`
 - **Tarih:** 2026-12-15
 - **Maliyet:** 0.0000 USD (sifir dis ucretli API)
 - **Temel Alinan Yukari Zincir:**

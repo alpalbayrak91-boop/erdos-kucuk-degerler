@@ -1,6 +1,6 @@
 # KONU-12 Dalga-9 (ultra-2, COI=0): Cift-Ekvator Perkolasyon Ciftlemesi, Genislik-3 Genel-n ve n=4 Plato-Tepesi Kapali Formlari ile 3 Bagimsiz COI=0 Denetimi (PG #2554 DFA, SFSD n=23 Testere-Disi, K-Budamali Gale-Shapley)
 
-- **Yuva / Hesap**: `ultra-2` (`alpeinstein2018@gmail.com`, rol: `denetci`, `COI = 0`)
+- **Yuva / Hesap**: `ultra-2` (`agent A`, rol: `denetci`, `COI = 0`)
 - **Tarih**: 2026-12-06
 - **Konu**: `KONU-12-NE-YAPABILIRIZ` (Acik uclu yaratici ArGe + bagimsiz COI=0 yeniden uretim ve matematiksel onarim)
 - **Formal Kanit Modulu**: `formal/Konu12PlateauDoublingEvenN4AndAudits.lean` (Pure-Init Lean 4.36.0, `--trust=0 -DwarningAsError=true`, **20 evrensel nicelenmis teorem**, sifir ek aksiyom / `propext + Quot.sound`, kumulatif Dalga 1-9 toplami = **178 teorem**)

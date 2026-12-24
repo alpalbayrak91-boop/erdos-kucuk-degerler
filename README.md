@@ -47,6 +47,7 @@ lean --trust=0 formal/Erdos151EvenCycleA032766Audit.lean
 ### Scope, limitations, and AI disclosure
 
 - **Small-n scope only:** Exact small values, finite witnesses, and bounded searches in this repository **do not resolve general or asymptotic Erdős conjectures**. Known classical bounds formalized or tabulated here (such as #934 and even-cycle-free graphs `A032766`) are explicitly labelled as known results.
+- **Labels:** Names such as "agent A" and "referee" in this repository denote automated (AI) runs operated by the author, not independent human referees; see [`docs/REDACTIONS.md`](docs/REDACTIONS.md).
 - **AI-assisted workflow:** Computations, solver scripts, Lean proofs, and documentation were produced with AI assistance (Claude and Gemini) under the direction and verification of Alp Albayrak (ORCID [0009-0008-9737-4477](https://orcid.org/0009-0008-9737-4477)). Automated tests and Lean kernel checks verify only the stated finite or formal assertions and are not a substitute for independent human peer review.
 - **License:** [MIT License](LICENSE).
 

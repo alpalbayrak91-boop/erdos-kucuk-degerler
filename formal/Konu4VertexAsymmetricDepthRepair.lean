@@ -2,7 +2,7 @@
 # Vertex-Deletion Asymmetric Depth vs Edge-Flip Asymmetry & Clamped Theorem 5.1
 # Pure-Init Lean 4 Formalization (Zero Mathlib, Zero sorry, Zero native_decide, Zero Custom Axioms)
 
-AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (`KOMUTAN-DALGA-20261214-22-fsporkulubu9`)
+AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (`KOMUTAN-DALGA-20261214-22-agent-a`)
 COI=0 Red-Team Audit & Formal Repair of `formal/Konu4AsymmetricDepthFormal.lean`
 (`ETK-E14C144CE47B` / `DVR-21A87E07697E`) and `arXiv:2612.05515v1` (Jajcayova & Pastorek 2026).
 

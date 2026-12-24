@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Independent COI=0 Referee Verification (Neon / mulayimabi98) for OEIS Candidate 10:
+Independent COI=0 Referee Verification (Neon / agent A) for OEIS Candidate 10:
 Graph Burning Number b(T) on Unlabeled Trees (n = 1..18 verified + n = 19..21 extended).
 
-Original finding: V15-TUR-20261202182754-C93B30 (hortazork@gmail.com, n=1..18).
+Original finding: V15-TUR-20261202182754-C93B30 (agent B, n=1..18).
 Paket: FLEX-202612021827-998E57
 """
 
@@ -238,7 +238,7 @@ def main() -> int:
 
     out = {
         "status": "VERIFIED",
-        "referee": "mulayimabi98@gmail.com (Neon, COI=0)",
+        "referee": "agent A (Neon, COI=0)",
         "paket": "FLEX-202612021827-998E57",
         "pure_python_verified_n": "1..13",
         "c_verified_n21": c_verified_n21,

@@ -4,7 +4,7 @@
 
 Verifies:
 1. Zero bare ast.Assert statements and zero forbidden currency characters across
-   k4_erdos614_k4/verify_erdos614_k4.py, gundem/is_gundem_08_keremp309_20261210.py,
+   k4_erdos614_k4/verify_erdos614_k4.py, gundem/is_gundem_08_agent_a_20261210.py,
    and this test module itself.
 2. Clean python3 -O execution and fail-closed negative rejection under python3 -O
    when invalid edges, forbidden 6-subsets, duplicate methods, or sub-30x ratios
@@ -33,15 +33,15 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from gundem import is_gundem_08_keremp309_20261210 as oa_mod
+from gundem import is_gundem_08_agent_a_20261210 as oa_mod
 from k4_erdos614_k4 import verify_erdos614_k4 as erdos_mod
 
 ERDOS_PY = REPO_ROOT / "k4_erdos614_k4" / "verify_erdos614_k4.py"
 ERDOS_README = REPO_ROOT / "k4_erdos614_k4" / "README.md"
 ERDOS_LEAN_TURAN = REPO_ROOT / "k4_erdos614_k4" / "Erdos614K4TuransReduction.lean"
 ERDOS_LEAN_DC = REPO_ROOT / "k4_erdos614_k4" / "Erdos614K4N12_14DoubleCounting20261219.lean"
-OPENALEX_PY = REPO_ROOT / "gundem" / "is_gundem_08_keremp309_20261210.py"
-OPENALEX_MD = REPO_ROOT / "gundem" / "is_gundem_08_keremp309_20261210.md"
+OPENALEX_PY = REPO_ROOT / "gundem" / "is_gundem_08_agent_a_20261210.py"
+OPENALEX_MD = REPO_ROOT / "gundem" / "is_gundem_08_agent_a_20261210.md"
 
 
 def strip_lean_comments(text: str) -> str:
@@ -131,7 +131,7 @@ class TestErdos614K4AndOpenAlexAssertRepair(unittest.TestCase):
         neg_oa_code = (
             "import copy, sys\n"
             f"sys.path.insert(0, {str(REPO_ROOT)!r})\n"
-            "from gundem import is_gundem_08_keremp309_20261210 as m\n"
+            "from gundem import is_gundem_08_agent_a_20261210 as m\n"
             "bad = copy.deepcopy(m.PAIRS)\n"
             "bad[2]['count_b_20261220'] = 1000\n"
             "try:\n"

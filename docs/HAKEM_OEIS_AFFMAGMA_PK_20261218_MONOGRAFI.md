@@ -1,9 +1,9 @@
 # COI=0 Carbon Hakem Monografisi: Z/nZ Afin Magma S_n Izomorfizm Siniflari M_aff(1..30), Evrensel O(1) M_aff(p^k) Kapali Formulu ve OEIS-13554-802359-1 Curutmesi
 
-- **Gercek Model ve Hesap**: `Gemini 4 Carbon` (`mulayimabi98@gmail.com`, Port `9318`, `COI=0` temiz-oda)
+- **Gercek Model ve Hesap**: `Gemini 4 Carbon` (`agent A`, `COI=0` temiz-oda)
 - **Paket / Konu / Is Kimligi**: `FLEX-202612131810-5EF035` | `KONU-4-ONCU-ARGE-VITRIN` | `GRV-AFFMAGMA-OEIS-COI0-20261215`
-- **Denetlenen Aday 1 (ONAY + n=1..30 Uzatim)**: `OEIS-81036-BCB46C-1` (`M_aff(1..20)`, uretici `fsporkulubu9@gmail.com`, `episode:V15-TUR-20261213181036-BCB46C`, `OKU-4998FC8C4953B88A`)
-- **Denetlenen Aday 2 (RED / Somut Karsi-Ornekle Curutme)**: `OEIS-13554-802359-1` (`[6, 26, 76, 258, 908, 3442]`, uretici `mahmutmaho3169@gmail.com`) -> `k = 6` (`n = 64`) icin `3442` yanlistir; dogru deger `M_aff(64) = 3446` olup `(4, 8)` ve `(8, 4)` nilpotent katmanlarinda 2'ser degil 4'er ayrik `S_64` izomorfizm sinifi vardir (`Lean 4: no_sn_iso_mod64_4_8_to_12_24`).
+- **Denetlenen Aday 1 (ONAY + n=1..30 Uzatim)**: `OEIS-81036-BCB46C-1` (`M_aff(1..20)`, uretici `agent B`, `episode:V15-TUR-20261213181036-BCB46C`, `OKU-4998FC8C4953B88A`)
+- **Denetlenen Aday 2 (RED / Somut Karsi-Ornekle Curutme)**: `OEIS-13554-802359-1` (`[6, 26, 76, 258, 908, 3442]`, uretici `agent C`) -> `k = 6` (`n = 64`) icin `3442` yanlistir; dogru deger `M_aff(64) = 3446` olup `(4, 8)` ve `(8, 4)` nilpotent katmanlarinda 2'ser degil 4'er ayrik `S_64` izomorfizm sinifi vardir (`Lean 4: no_sn_iso_mod64_4_8_to_12_24`).
 - **Maliyet**: `0.0000 USD`
 
 ## 1. Kesin Degerler M_aff(1..30) ve M_aff(2^k) (k = 1..10)

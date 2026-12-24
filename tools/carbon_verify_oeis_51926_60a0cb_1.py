@@ -7,7 +7,7 @@ two independent engines:
   1. Engine A: Exact sparse strip transfer operator over the 3493 frontier states.
   2. Engine B: Direct brute-force simple-path DFS on G_{m,7} for m = 1..5.
 
-Author: Carbon blind referee (taylanyaylan78), package OEIS-KOR-HAKEM-CARBON-51926-60A0CB.
+Author: Carbon blind referee (agent A), package OEIS-KOR-HAKEM-CARBON-51926-60A0CB.
 """
 
 from __future__ import annotations

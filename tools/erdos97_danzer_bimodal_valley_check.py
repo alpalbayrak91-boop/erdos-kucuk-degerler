@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact rational, Z[sqrt(3)], and LMFDB 219.b2 moduli verifier for Danzer's 9-gon (Erdos #97 / BLG-E9519942).
 
-Referee audit & KONU-10 interdisciplinary hardening (KOMUTAN-HAKEM-BLG-E9519942, faruki985310):
+Referee audit & KONU-10 interdisciplinary hardening (KOMUTAN-HAKEM-BLG-E9519942, agent A):
 1. Fixes SG-1 (winding w >= 2 star-polygon blindness): verify_strict_convexity_ccw now checks
    all 9 local turns, O(n) fan triangulation from vertex 0, and all C(n, 3) = 84 ordered triples,
    rejecting {9/2} star nonagrams that pass local consecutive-triple checks.

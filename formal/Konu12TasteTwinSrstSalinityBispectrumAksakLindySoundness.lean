@@ -13,17 +13,17 @@ covering five research and COI=0 audit pillars:
    Concave-Jensen Buffering Theorem (refuting universal Gibbs-exergy
    anti-blending), Lethal-Floor Convex Escape, Stage-Sensitivity
    Rearrangement Inequality, and Single-Source Two-Layer Seedbed Flushing.
-3. Pillar 3 (COI=0 #86, alpalbayrak91 id=28964 & K4-Z18-BISPECTRUM-LEAN):
+3. Pillar 3 (COI=0 #86, agent A id=28964 & K4-Z18-BISPECTRUM-LEAN):
    Wiener-Khinchin Bispectrum-Magnitude Identity from N=8, Exact Z_18 (k=9)
    Real-Bispectrum Collision & Directed Chirality Separation, Unique Odd-N
    Z_21 (k=10) Real-Bispectrum Collision, and First Full Directed Complex
    Bispectrum Breakdown at Quarter-Tone Z_24 (k=12) with 4-Run Trispectrum
    Separation.
-4. Pillar 4 (COI=0 #87, mulayimabi98 id=28567): Lucas Cube Lambda_n
+4. Pillar 4 (COI=0 #87, agent B id=28567): Lucas Cube Lambda_n
    Monotone Down-Up Isometry, Unique (1/1385) Max-Pulse w>=3 Sliding-Gap
    Geodesic in 9/8 Turkish Aksak, Eulerian Even-Degree Law of Maximal Aksak
    Flip Graph A_n, Perrin/Padovan Edge Identity, and Coprime (2,3) Phase Unit.
-5. Pillar 5 (COI=0 #88, hortazork id=29122): Simpson Genre-Imbalance
+5. Pillar 5 (COI=0 #88, agent C id=29122): Simpson Genre-Imbalance
    Inflation Inequality, Tie-Corrected Mann-Whitney Variance Reduction, and
    Partial-Correlation Lindy Suppressor Strengthening.
 -/

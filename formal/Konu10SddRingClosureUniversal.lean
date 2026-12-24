@@ -23,7 +23,7 @@
 
 **What this file does NOT prove:**
 - It does not formalize the full unlabeled tree enumeration (OEIS A000055 / A000602) in Lean;
-  the exact census for `n = 3..19` (522,957 trees) is certified by `kesif01_sdd_ring_closure_trees_20261205_hortazork.py`.
+  the exact census for `n = 3..19` (522,957 trees) is certified by `kesif01_sdd_ring_closure_trees_20261205_agent_a.py`.
 - Theorems 3, 6, and 7 use `decide` on finite integer expressions; Theorems 1, 2, 4, and 5 are universal over all valid integer parameters.
 -/
 

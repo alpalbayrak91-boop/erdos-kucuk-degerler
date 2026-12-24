@@ -1,4 +1,4 @@
-"""Unit tests for DALGA-E643-122023-gugilokan7 Erdos 643 (t = 3) g_3(11) = 48 deliverables."""
+"""Unit tests for DALGA-E643-122023-agent-a Erdos 643 (t = 3) g_3(11) = 48 deliverables."""
 from __future__ import annotations
 
 import ast

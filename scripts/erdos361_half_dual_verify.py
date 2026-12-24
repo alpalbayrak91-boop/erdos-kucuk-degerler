@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-keremp309)
+AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-agent-a)
 COI=0 independent dual-engine verification and extension (n = 1..50) of Erdos
 Problem #361 at canonical c = 1/2: max |A| for A subset {1..floor(n/2)} with
 no subset summing to n.

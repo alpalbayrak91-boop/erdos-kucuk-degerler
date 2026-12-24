@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """
 KONU-10-DISIPLINLERARASI-BILIM | FLEX-202612041148-CBE409
-COI=0 Neon (mulayimabi98) Independent Referee Verification & n=16..18 Extension
+COI=0 Neon (agent B) Independent Referee Verification & n=16..18 Extension
 for Huckel pi-Electron Tree Energy Drops (E(T+e) < E(T)).
 
-Methodological independence from tools/konu10_huckel_energy_drop_n14_l8_20261205.py (hortazork):
+Methodological independence from tools/konu10_huckel_energy_drop_n14_l8_20261205.py (agent A):
   1. Tree generator: Beyer-Hedetniemi (1980) / WROM canonical level-sequence CAT generator
      (single-centroid + bicentroid decomposition), independent of partition-based rooted-tree merging.
   2. Eigenvalue backend: batched LAPACK dsyevd (numpy.linalg.eigvalsh) when numpy is installed,
      with pure-Python Householder+QL fallback; optional 50-digit mpmath audit on tightest margins.
   3. Unpruned vs MATCH 93(3) (2025) Thm 1+2 pruned parity audit for n=3..11 (0 discrepancies).
   4. Exact extension to n=16 (19,320 trees), n=17 (48,629 trees), and n=18 (123,867 trees).
-  5. Sharper L=8 symmetric witness at n=48 (dE = -0.000277829391 vs hortazork's -0.000209876401),
+  5. Sharper L=8 symmetric witness at n=48 (dE = -0.000277829391 vs agent A's -0.000209876401),
      exactness of n=48 minimum within endpoint star-brooms (m in 0..4), and rigorous Coulson
      impossibility lower bound (+0.014299 > 0) for L=12 endpoint-branched alkanes (Delta <= 4).
 """
@@ -430,11 +430,11 @@ def main():
     assert n48 == 48 and de48 < -2.7e-4
     print(f"\nSHARPER_SYM_L8_N48: E(T)={et48:.12f}, E(T+e)={ete48:.12f}, dE={de48:+.12f}")
 
-    # Verify hortazork's asymmetric L=8 witness at n=48
+    # Verify agent A's asymmetric L=8 witness at n=48
     n48h, e48h = build_star_broom_edges(8, [(2, 8)], [(3, 4)])
     de48h = graph_energy_single(n48h, e48h, (0, 7)) - graph_energy_single(n48h, e48h)
     assert n48h == 48 and de48h < -2.0e-4
-    print(f"HORTAZORK_ASYM_L8_N48: dE={de48h:+.12f}")
+    print(f"AGENT_A_ASYM_L8_N48: dE={de48h:+.12f}")
 
     # Verify L=12 alkane (Delta<=4) universal endpoint-branched impossibility lower bound
     lb_l12_alk = coulson_L12_alkane_universal_lb(d_max=3)

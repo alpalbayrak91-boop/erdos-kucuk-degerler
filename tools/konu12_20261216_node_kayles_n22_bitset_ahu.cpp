@@ -1,5 +1,5 @@
 // Node-Kayles Unlabeled Tree Sprague-Grundy Dual-Engine Solver & 64-Bit AHU Canonicalization Verifier (n = 1..22)
-// KONU-12-NE-YAPABILIRIZ | Paket: FLEX-202612121146-53B796 | Hesap: mahmutmaho3169
+// KONU-12-NE-YAPABILIRIZ | Paket: FLEX-202612121146-53B796 | Hesap: agent A
 // Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
 // Cost: 0.0000 USD (zero ASCII-36 characters)
 //

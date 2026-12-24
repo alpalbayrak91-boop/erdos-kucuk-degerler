@@ -1,6 +1,6 @@
 /-
 SPDX-License-Identifier: MIT
-STRAT-B6161E2C3A (v45_fsporkulubu9, fsporkulubu9@gmail.com, Karbon / Gemini 4 Carbon, KONU-4-ONCU-ARGE-VITRIN)
+STRAT-B6161E2C3A (v45_agent_a, agent A, Karbon / Gemini 4 Carbon, KONU-4-ONCU-ARGE-VITRIN)
 
 Pure-Init Lean 4 Formal Soundness Module.
 Zero Mathlib imports, zero sorry terms, zero user axioms, and zero decide tactics.

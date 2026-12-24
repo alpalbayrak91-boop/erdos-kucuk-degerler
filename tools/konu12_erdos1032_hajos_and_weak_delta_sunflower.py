@@ -648,7 +648,7 @@ def build_summary_report():
             "f_weak_6_lower_witness_size": len(WEAK_DELTA_N6_WITNESS_K4),
         },
         "trt_e9d0106c_adjudication": {
-            "hortazork_T3_0_to_4_sha256": sha_strong3,
+            "agent_a_T3_0_to_4_sha256": sha_strong3,
             "trap19_neon_conflation_bps": trap19_score,
             "trap20_missing_external_gate_bps": trap20_score,
             "valid_quorum_bps": valid_score,

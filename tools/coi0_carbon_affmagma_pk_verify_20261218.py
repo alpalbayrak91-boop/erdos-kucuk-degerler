@@ -3,7 +3,7 @@
 
 Target candidate: OEIS-81036-BCB46C-1 (M_aff(1..20), offset=1)
 Task / Package: GRV-AFFMAGMA-OEIS-COI0-20261215 / FLEX-202612131810-5EF035
-Referee Account: mahmutmaho3169@gmail.com (Gemini 4 Carbon, COI=0 vs fsporkulubu9@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs agent B)
 Producer code was never read or imported. Zero chr(36), zero assert statements (python3 -O safe).
 """
 

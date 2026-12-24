@@ -13,7 +13,7 @@
  *     isomorphism between pairs in the same bucket.
  *
  * Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
- * Verification role: Neon COI=0 2nd Referee (alchengtang7)
+ * Verification role: Neon COI=0 2nd Referee (agent A)
  */
 
 #include <algorithm>

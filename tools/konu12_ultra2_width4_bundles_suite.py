@@ -2,7 +2,7 @@
 """
 KONU-12 Dalga-7 (ultra-2, COI=0): Width-4 Flat C_4-Bundles (T_0, T_pi, T_{pi/2}, K_V, K_E)
 Orientability-Invariance Shattering, Exact Closed Forms, Mobius P_4 Parity Inversion,
-and 3x COI=0 Audit Suite (pro-8 Canonical RNA, pro-11 Tur-4 AI Jury, mulayimabi98 Kuramoto).
+and 3x COI=0 Audit Suite (pro-8 Canonical RNA, pro-11 Tur-4 AI Jury, agent A Kuramoto).
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
 Date: 2026-12-06
@@ -151,7 +151,7 @@ def audit_pro11_jury_shared_bias() -> Dict[str, float]:
     return out
 
 
-def audit_mulayimabi98_kuramoto_goldilocks() -> Dict[str, float]:
+def audit_agent_a_kuramoto_goldilocks() -> Dict[str, float]:
     """Deterministic multi-seed check of Goldilocks window 0 < 2*K2 < K1*cos(alpha)."""
     n_osc = 24
     alpha = 0.35
@@ -197,7 +197,7 @@ def run_all_benchmarks() -> Dict[str, object]:
         "q_kv_2_to_7": [q_kv_closed(k) for k in range(2, 8)],
         "rna_audit": audit_pro8_rna_leak(),
         "jury_audit": audit_pro11_jury_shared_bias(),
-        "kuramoto_audit": audit_mulayimabi98_kuramoto_goldilocks(),
+        "kuramoto_audit": audit_agent_a_kuramoto_goldilocks(),
     }
 
 

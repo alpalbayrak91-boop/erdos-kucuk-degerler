@@ -7,7 +7,7 @@ Contents:
    `macmahon_disjoint_forbidden`, `macmahon_or_forbidden`:
    Equivalence with merged upstream `FormalConjectures/ErdosProblems/359.lean` (`IsGoodFor A 1`,
    PR #8905), constructive canonical existence (repairing OM #91 Part 3's unproved inhabitability,
-   OM #91 m2's Lean 4.36.0 breakage, and veira8897's unverified `findFree`), uniqueness, and
+   OM #91 m2's Lean 4.36.0 breakage, and agent A's unverified `findFree`), uniqueness, and
    exact complement partition `Z_{>= 1} = Im(A) \uplus F_\infty(A)`.
 2. `no_periodic_csf`:
    Constructive refutation of difference-periodic consecutive-sum-free sequences (`m6` Theorem 1)

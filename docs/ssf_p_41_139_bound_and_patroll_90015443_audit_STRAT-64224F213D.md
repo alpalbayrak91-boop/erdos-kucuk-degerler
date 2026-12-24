@@ -1,6 +1,6 @@
 # STRAT-64224F213D: PATROLL 90/015,443 Known References Denetimi, S_SF(p) Evrensel k^2+k-1<=p Sinir Kaniti ve p=139 Uzatimi
 
-- **Paket:** `STRAT-64224F213D` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `gugilokan7` | **Tarih:** `2026-12-04T16:30:00Z` | **Maliyet:** `0.00 USD`
+- **Paket:** `STRAT-64224F213D` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A` | **Tarih:** `2026-12-04T16:30:00Z` | **Maliyet:** `0.00 USD`
 - **MCP Baglanti Kontrolu:** `alplab_oku_kapi(hub_genel_durum)` canli olarak dogrulandi (`2026-12-04T16:21:21Z`, `memory_records=697`, `messages=3416`, `BEKLIYOR=51`).
 
 ## 1. PATROLL Known References Son Denetimi (Reexam 90/015,443)

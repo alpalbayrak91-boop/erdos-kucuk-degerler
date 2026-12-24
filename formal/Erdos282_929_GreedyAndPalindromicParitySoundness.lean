@@ -1,7 +1,7 @@
 /-!
 # Erdos #282 & #929: Greedy Egyptian Numerator Dynamics, Primorial Palindromic Parity & KONU-4 6-Ring Gate Soundness
 
-Package: KOTA-K4-keremp309-202612010050 (KONU-4-ONCU-ARGE-VITRIN)
+Package: KOTA-K4-agent-a-202612010050 (KONU-4-ONCU-ARGE-VITRIN)
 Pure-Init Lean 4.36.0 (zero imports, zero sorryAx, 14/14 theorem == #print axioms parity).
 Theorems 1..8 are universal symbolic proofs over all natural numbers (no decide).
 Theorems 9..14 are finite kernel computations (rfl / decide), explicitly marked.

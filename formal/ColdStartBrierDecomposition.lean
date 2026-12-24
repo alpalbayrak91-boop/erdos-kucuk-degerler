@@ -1,7 +1,7 @@
 /-
 SPDX-License-Identifier: MIT
 ColdStartBrierDecomposition.lean
-KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261214-22-fsporkulubu9 (IS-BLG-9B97D402)
+KONU-4-ONCU-ARGE-VITRIN / KOMUTAN-DALGA-20261214-22-agent-a (IS-BLG-9B97D402)
 Pure-Init Lean 4 (0 Mathlib, 0 sorry, 0 native_decide, 0 decide, 0 chr36).
 
 Universal integer/rational-scaled theorems proving:

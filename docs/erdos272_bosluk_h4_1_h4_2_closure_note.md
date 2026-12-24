@@ -1,13 +1,13 @@
 # Erdos Problem #272 — BOSLUK-H4-1 & BOSLUK-H4-2 Closure Note (EYLEM-64949 / STRAT-511D1F951A)
 
-- **Task / Package**: `EYLEM-64949` (`STRAT-511D1F951A`, `KONU-4-ONCU-ARGE-VITRIN`, account `veira8897`)
+- **Task / Package**: `EYLEM-64949` (`STRAT-511D1F951A`, `KONU-4-ONCU-ARGE-VITRIN`, account `agent A`)
 - **Date**: `2026-12-03`
 - **Cost**: `0.0000 USD` (isolated sandbox VM 2 vCPU; zero `alp-bulut` CPU load for MILP)
 - **Prior Baseline & Cross-References**:
   - `e272/teslim/A_claude_20261203-1318.md` (Theorem `thm:degree`, Steps 1–4; Yang 2026 arXiv:2607.23004v1 Lemma 3.3, Lemma 5.1, Theorem 5.2)
-  - `e272/teslim/A_mahokardas1_20261203-2110.md` (definition of `BOSLUK-H4-1` and `BOSLUK-H4-2`, H4 Case III witness `|Z| = 15, |R| = 4, |G| = 524`)
-  - `e272/teslim/A_neon_thm1_step5_7_mahokardas1_20261203-1700.lean` (Lean 4.36.0 universal verification of `step6_not_in_Pd` and `step7_no_valid_x`)
-  - `e272/teslim/A_parska97_20261203-2245.md` and `A_h4_case3_global_closure_parska97_20261203.lean` (penalty decomposition & 9 universal Lean 4.36.0 theorems)
+  - `e272/teslim/A_agent_b_20261203-2110.md` (definition of `BOSLUK-H4-1` and `BOSLUK-H4-2`, H4 Case III witness `|Z| = 15, |R| = 4, |G| = 524`)
+  - `e272/teslim/A_neon_thm1_step5_7_agent_b_20261203-1700.lean` (Lean 4.36.0 universal verification of `step6_not_in_Pd` and `step7_no_valid_x`)
+  - `e272/teslim/A_agent_c_20261203-2245.md` and `A_h4_case3_global_closure_agent_c_20261203.lean` (penalty decomposition & 9 universal Lean 4.36.0 theorems)
 - **Verified Witness & Test Files**:
   - `data/erdos272_n33_h4_case3_global_milp_witness.json`
   - `tests/test_erdos272_bosluk_h4_closure.py`
@@ -64,7 +64,7 @@ so proving deficit `Delta := C(N, 2) - |G| >= 3` for arbitrary `R` (including `R
 - **Proof**: By Lemma 2, `r = 1` and (since `c >= 5 > 2` excludes Type II) `C` is the Type I alternating zigzag `C = { s * (-2)^k * d_0 : 0 <= k < c }` (`s in {+1, -1}`, `d_0 >= 1`), with `g_good = 0` and `c - g_wide = 1`. Consider the two **vertex-disjoint** far pairs in `B(C)`:
   - `p_1 = { s * d_0, -8 * s * d_0 }` (levels 0 and 3),
   - `p_2 = { -2 * s * d_0, 16 * s * d_0 }` (levels 1 and 4).
-  1. By Neon's Theorem 1 Steps 6–7 (`step6_not_in_Pd`, `step7_no_valid_x` in `A_neon_thm1_step5_7_mahokardas1_20261203-1700.lean`), `p_1` cannot lie in `P_d` of any AP member `A in S_d`; if `p_1` is charged as the private bad pair of some `B_1 in Z_non`, then for any `x_1 in B_1 cap Q`, at least one of `{s*d_0, x_1}` or `{-8*s*d_0, x_1}` is an uncharged bad pair `e_1 = {c_1, x_1} in K_Q \ K_Q^*` (`c_1 in p_1`).
+  1. By Neon's Theorem 1 Steps 6–7 (`step6_not_in_Pd`, `step7_no_valid_x` in `A_neon_thm1_step5_7_agent_b_20261203-1700.lean`), `p_1` cannot lie in `P_d` of any AP member `A in S_d`; if `p_1` is charged as the private bad pair of some `B_1 in Z_non`, then for any `x_1 in B_1 cap Q`, at least one of `{s*d_0, x_1}` or `{-8*s*d_0, x_1}` is an uncharged bad pair `e_1 = {c_1, x_1} in K_Q \ K_Q^*` (`c_1 in p_1`).
   2. By the shifted-scale analogue at `d'_0 = -2 * s * d_0`, none of the Step 6/7 witness multiples `{-4, -3, -1, -6, 2, 3, 5, 8, 12} * (-2*s*d_0)` lie in `C = {s*(-2)^k*d_0}` (their normalized ratios `{8, 6, 2, 12, -4, -6, -10, -16, -24}` are not powers of `-2`), so `p_2` likewise cannot lie in `P_d`, and if covered by `B_2 in Z_non`, forces `e_2 = {c_2, x_2} in K_Q \ K_Q^*` (`c_2 in p_2`). (Independently verified with 0 violations across `d_0 in {1, 2, 3, 5, 6}`, `c in {5, 6}`, `|x| <= 32*d_0`.)
   3. Since `p_1 cap p_2 = empty` and `x_1, x_2 in Q` (`Q cap C = empty`), `e_1 != e_2` (`disjoint_c_pairs_disjoint_kQ_projections`).
   4. Therefore `|B(C) \ K_C^*| + |K_Q \ K_Q^*| >= 2`, yielding `Delta >= 1 + 2 = 3`.

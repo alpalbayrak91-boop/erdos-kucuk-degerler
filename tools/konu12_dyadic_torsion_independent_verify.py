@@ -3,7 +3,7 @@
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID: 0009-0008-9737-4477)
 Context: PAKET-OEIS-DYADIC-TORSION-VERIFY-20261206 / KONU-12-NE-YAPABILIRIZ
 Carbon Independent Referee Verification of OEIS-91341-B54939-1 (A_3) and OEIS-91341-B54939-2 (A_4)
-originally produced in SAAT-alpeinstein2-202612041805 (commit 00ff23b5b433).
+originally produced in SAAT-agent-a-202612041805 (commit 00ff23b5b433).
 
 Reproduces A_r(n) (r=2,3,4; n=1..20) and W_r(n) (r=2,3,4; n=1..20) by four independent exact methods:
   1. Exact Z/2^r Z additive Fourier character sum (Ramanujan unit sum) over shell compositions,

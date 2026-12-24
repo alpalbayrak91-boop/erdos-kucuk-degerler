@@ -1,6 +1,6 @@
 /-
 Erdős Problem #585 — Triple-System 4-Regular Subgraph Obstructions & Exact Deficit Theory
-Package: DALGA-E585-121917-mulayimabi (IS-E585-ARAMA-01, faruki985310 / Gemini Carbon)
+Package: DALGA-E585-121917-agent-a (IS-E585-ARAMA-01, agent B / Gemini Carbon)
 Pure-Init Lean 4 (zero external dependencies, zero axioms, zero decide tactics).
 
 Formalizes:

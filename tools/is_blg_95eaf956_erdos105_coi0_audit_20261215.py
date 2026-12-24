@@ -1,7 +1,7 @@
 """COI=0 Independent Referee Audit & Dual-Method Verifier for IS-BLG-95EAF956.
 
 Audits Erdos Problem 105 Hickerson n-2 counterexample proofs:
-- Target finding: bulgu:BLG-95EAF956 (gugilokan7@gmail.com, 6+4 minimal witness)
+- Target finding: bulgu:BLG-95EAF956 (agent B, 6+4 minimal witness)
 - Comparative target: pro-5 Turn 9 (formal_conjectures/erdos105_hickerson_palomar/Solution.lean, 10+8)
 - Upgraded formalization: formal/Erdos105HickersonMin6AndAudit20261215.lean
 
@@ -462,15 +462,15 @@ class TestErdos105HickersonCoi0Audit(unittest.TestCase):
                     self.assertEqual(len(code_lines), len(txt.splitlines()))
 
     def test_02_witnesses_exact_rational(self):
-        # 1. gugilokan7 6+4 minimal witness
-        r_gugi = verify_planar_witness(
-            "gugilokan7_6+4",
+        # 1. agent B 6+4 minimal witness
+        r_agent_b = verify_planar_witness(
+            "agent_b_6+4",
             [(0, 0), (-24, 0), (0, 40), (-60, -60), (0, 30), (-30, 0)],
             [(-120, -120), (-20, 0), (0, 60), (-15, 15)],
             expected_diff=2,
         )
-        self.assertEqual(r_gugi["distinct_lines"], 9)
-        self.assertEqual(r_gugi["multiplicities"], [3, 3, 3, 2, 2, 2, 2, 2, 2])
+        self.assertEqual(r_agent_b["distinct_lines"], 9)
+        self.assertEqual(r_agent_b["multiplicities"], [3, 3, 3, 2, 2, 2, 2, 2, 2])
 
         # 2. FcErdos105HickersonProof 6+4 L_inf=11 witness
         r_fc = verify_planar_witness(
@@ -589,8 +589,8 @@ def main():
     summary = {
         "audit_task": "IS-BLG-95EAF956",
         "target_finding": "bulgu:BLG-95EAF956",
-        "referee_account": "fsporkulubu9@gmail.com",
-        "author_account": "gugilokan7@gmail.com",
+        "referee_account": "agent A",
+        "author_account": "agent B",
         "coi": 0,
         "tests_run": result.testsRun,
         "workspace_files": collect_workspace_digests(),

@@ -2,7 +2,7 @@
   Erdos 585 — COI=0 Meta-Audit, Decidable-Branch Re-Certification,
   5-Witness Graph-Level Sharpness / Non-Vacuity, Universal deg_B <= 4
   Threshold (a >= 11), and Fin-SimpleGraph Representation Bridge.
-  Package: FLEX-202612112245-38E873 | Account: gugilokan7 | Date: 2026-12-14
+  Package: FLEX-202612112245-38E873 | Account: agent A | Date: 2026-12-14
   Pure-Init Lean 4: zero Mathlib, zero sorry, zero native_decide, zero custom axioms.
 -/
 

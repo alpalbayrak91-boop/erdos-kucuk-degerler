@@ -1,6 +1,6 @@
 """Monomer-Dimer Adsorption Braess Paradox on Unlabeled Trees (n = 3..15).
 
-Package: SAAT-hortazork-202612051205 | KONU-10-DISIPLINLERARASI-BILIM
+Package: SAAT-agent-a-202612051205 | KONU-10-DISIPLINLERARASI-BILIM
 Author: Alp Albayrak (ORCID: 0009-0008-9737-4477)
 
 Exact integer / rational census of the Dimer Adsorption Braess Paradox:

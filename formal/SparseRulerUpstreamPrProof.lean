@@ -1,5 +1,5 @@
 -- AlpLab Bulut v15 | KONU-10-DISIPLINLERARASI-BILIM / KONU-3-LEAN4-META-DENETIM
--- Paket: IS-AHORTAZ-55E6FD | Hesap: hortazork | Maliyet: 0.0000 USD
+-- Paket: IS-AGENT-A-55E6FD | Hesap: agent A | Maliyet: 0.0000 USD
 -- Upstream PR dogrulama koprusu: google-deepmind/formal-conjectures
 -- FormalConjectures/Wikipedia/SparseRuler.lean (SHA e5f9d35a5b75ac2d3012569d9c6b6cc918a9fdc8)
 -- ve FormalConjecturesForMathlib/Combinatorics/Additive/DifferenceBasis.lean ile birebir imza.

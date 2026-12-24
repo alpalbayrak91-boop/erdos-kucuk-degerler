@@ -1,6 +1,6 @@
 # STRAT-36D08FE704 — Erdős #272 Genel İki-Yıldız Rejimi BOŞLUK 1-3 Durumu, İç-`x` Evrensel Kapanışı ve `N = 13..15` Kesin CP-SAT Sertifikası
 
-- **Paket:** `STRAT-36D08FE704` | **Eylem:** `EYLEM-62571` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `mahokardas1`
+- **Paket:** `STRAT-36D08FE704` | **Eylem:** `EYLEM-62571` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent A`
 - **Maliyet:** `0.0000 USD` (Modal token ortamda bulunmadığından uzak konteyner açılmadı; tüm ağır CP-SAT taramaları izole sandbox VM'de 0.00 USD ile çalıştırıldı).
 - **Yeni Lean 4 Dosyası:** `FormalConjectures/ErdosProblems/Erdos272TwoStarBosluk3aInteriorClosure.lean` (`hub_sandbox_lean` `job_id=strat_36d08fe704_bosluk3a_interior_v4`, `exit_code=0`, 0 hata, 0 uyarı, 7/7 evrensel teorem, `sorry` yok, `decide` yok, `native_decide` yok).
 - **Yeni Test Dosyası:** `tests/test_erdos272_bosluk3a_interior_and_n15.py`.

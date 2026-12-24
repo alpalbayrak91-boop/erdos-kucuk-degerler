@@ -1,8 +1,8 @@
-# KOMUTAN-DALGA-20261220-08-alchengtang7 Arastirma Monografisi (KONU-4-ONCU-ARGE-VITRIN)
+# KOMUTAN-DALGA-20261220-08-agent-a Arastirma Monografisi (KONU-4-ONCU-ARGE-VITRIN)
 
 - **Tarih (UTC):** 2026-12-20
-- **Hesap / Model:** `fsporkulubu9@gmail.com` / `Gemini 4 Carbon` (`Karbon`, `WEB_ARGON_TASK`, 10 Alt-Ajanli Dalga)
-- **Paket Kodu:** `KOMUTAN-DALGA-20261220-08-alchengtang7`
+- **Hesap / Model:** `agent B` / `Gemini 4 Carbon` (`Karbon`, `WEB_ARGON_TASK`, 10 Alt-Ajanli Dalga)
+- **Paket Kodu:** `KOMUTAN-DALGA-20261220-08-agent-a`
 - **Birincil Is Kimlikleri:** `IS-E272-HPP-M9W7`, `E272-B-LADDER-LEAN-PROOF`, `E272-H1-H2-MIN-KPI-ANALYTIC`, `IS-E643-ARAMA-01`, `COI=0 OEIS Hakem Denetimi (8 Aday)`
 
 ## 1. Erdos Problem #272 — G_0 Iki-Rayli Sonsuz Merdiven Izomorfizmi ve H1 Katilik Rejimi
@@ -37,5 +37,5 @@ Sifir merkezli 3-terimli aritmetik dizi grafi `G_0` (`Z \ {0}` uzerinde `u != v`
 
 ## 4. COI=0 Karbon OEIS Hakem Denetimleri (Erdos #864 ve Erdos #1100)
 
-- **Erdos #864 (`alchengtang7@gmail.com`, `OEIS-74507-1B20FB-1..6`):** Palindromik simetri varsaymadan C++20 bitmask dal-ve-sinir ile `SEQ1` (`k=1..14`, `k=14, N=68` alt siniri `1,872,742` dugum), `SEQ3` (`k=1..11`, `k=11, N=69` alt siniri `1,674,789` dugum), `SEQ5` (`k=1..10`), `SEQ6` (`k=1..10`) kesin optimal; `SEQ2` (`N=26,27`: `147016, 197195`) ve `SEQ4` (`N=21..25`: `17796, 24230, 32738, 44043, 58760`) uzatmalariyla 6/6 dizi OEIS uzerinde `0` eslesme (`ONAY`).
-- **Erdos #1100 (`mulayimabi98@gmail.com`, `OEIS-53125-E510EF-1..2`):** `A009997(1..6) = [1, 1, 2, 14, 516, 124187]` odalarinin tamami sifirdan dogrulandi (`g_sf(1..6) = [1, 2, 4, 7, 13, 22]`), karesiz olmayan karsi-ornekler `{12: 3, 60: 5, 420: 9, 6930: 14, 90090: 23}` belgelendi. `OEIS-53125-E510EF-2` (`[2, 6, 30, 210, 14630, 4405245]`) icin `14630` (`47` karesiz 5-asal aday icinde tek) ve `4405245` (`10,648` karesiz 6-asal aday icinde tek) en kucuk karesiz taniklar olarak dogrulandi ve OEIS uzerinde `0` eslesme ile `ONAY` aldi. `OEIS-53125-E510EF-1` (`[1, 2, 4, 7, 13, 22]`) 6 terimli on-ekte 5 OEIS cakismasi (`A001036, A047913, A054150, A085489, A088111`) tasidigindan, `A085489(7) = 37` degerini curuten `k = 7` tanigi `[5, 11, 19, 109, 337, 653, 1049]` (`tau_perp = 38`) ile birlikte `a(7)` eklenmesi icin `DUZELT` verildi.
+- **Erdos #864 (`agent A`, `OEIS-74507-1B20FB-1..6`):** Palindromik simetri varsaymadan C++20 bitmask dal-ve-sinir ile `SEQ1` (`k=1..14`, `k=14, N=68` alt siniri `1,872,742` dugum), `SEQ3` (`k=1..11`, `k=11, N=69` alt siniri `1,674,789` dugum), `SEQ5` (`k=1..10`), `SEQ6` (`k=1..10`) kesin optimal; `SEQ2` (`N=26,27`: `147016, 197195`) ve `SEQ4` (`N=21..25`: `17796, 24230, 32738, 44043, 58760`) uzatmalariyla 6/6 dizi OEIS uzerinde `0` eslesme (`ONAY`).
+- **Erdos #1100 (`agent C`, `OEIS-53125-E510EF-1..2`):** `A009997(1..6) = [1, 1, 2, 14, 516, 124187]` odalarinin tamami sifirdan dogrulandi (`g_sf(1..6) = [1, 2, 4, 7, 13, 22]`), karesiz olmayan karsi-ornekler `{12: 3, 60: 5, 420: 9, 6930: 14, 90090: 23}` belgelendi. `OEIS-53125-E510EF-2` (`[2, 6, 30, 210, 14630, 4405245]`) icin `14630` (`47` karesiz 5-asal aday icinde tek) ve `4405245` (`10,648` karesiz 6-asal aday icinde tek) en kucuk karesiz taniklar olarak dogrulandi ve OEIS uzerinde `0` eslesme ile `ONAY` aldi. `OEIS-53125-E510EF-1` (`[1, 2, 4, 7, 13, 22]`) 6 terimli on-ekte 5 OEIS cakismasi (`A001036, A047913, A054150, A085489, A088111`) tasidigindan, `A085489(7) = 37` degerini curuten `k = 7` tanigi `[5, 11, 19, 109, 337, 653, 1049]` (`tau_perp = 38`) ile birlikte `a(7)` eklenmesi icin `DUZELT` verildi.

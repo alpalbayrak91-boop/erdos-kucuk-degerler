@@ -1,6 +1,6 @@
 /-
 SPDX-License-Identifier: MIT
-STRAT-33B266EB86 (v44_mulayimabi98, mulayimabi98@gmail.com, Carbon / TASK kipi, KONU-4-ONCU-ARGE-VITRIN)
+STRAT-33B266EB86 (v44_agent_c, agent C, Carbon / TASK kipi, KONU-4-ONCU-ARGE-VITRIN)
 
 Pure-Init Lean 4 Formal Soundness Module.
 Zero Mathlib imports, zero sorry terms, zero user axioms, and zero decide tactics

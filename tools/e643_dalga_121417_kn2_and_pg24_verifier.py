@@ -1,5 +1,5 @@
 """Standalone stdlib-only verifier and exact k = n - 2 (g = 3) & PG(2,4) analyzer
-for Erdos Problem 643 (t = 3), wave DALGA-E643-121417-fsporkulub.
+for Erdos Problem 643 (t = 3), wave DALGA-E643-121417-agent-a.
 
 Zero assert statements (ast.Assert == 0), zero ASCII-36 characters (chr(36) == 0),
 and warning-clean under python -O -W error::DeprecationWarning -W error::SyntaxWarning.

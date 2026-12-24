@@ -518,7 +518,7 @@ theorem T13_zoh_brillouin_aliasing_vs_naive_lti_divergence (Efold m : Int)
     exact h2
   exact ⟨Int.mul_lt_mul_of_pos_left hm2 hE, Int.mul_lt_mul_of_pos_left hm3 hE⟩
 
-/-- Teorem 14 (COI=0 mulayimabi98 MMD-DRO Homojenlik Yasasi ve alpha = rho^2/4 Hatasinin Curutulmesi):
+/-- Teorem 14 (COI=0 agent A MMD-DRO Homojenlik Yasasi ve alpha = rho^2/4 Hatasinin Curutulmesi):
     Konveks kirlenme q_alpha - p = alpha * (q - p) altinda MMD^2(q_alpha, p) = alpha^2 * MMD^2(q, p)
     tam kuadratik homojendir (dolayisiyla MMD dogrusal alpha ile olceklenir); rho = 7/20 = 0.35 topunda
     yazarin kuadratik alpha_proto = 49/1600 = 0.030625 secimi MMD yaricapinin %87.9'unu bosta birakir! -/
@@ -527,7 +527,7 @@ theorem T14_mmd_contamination_homogeneity_and_alpha_gap (alpha qform : Int) :
     (49 : Int) < 400 ∧ (400 : Int) * 2240 = 560 * 1600 := by
   refine ⟨Int.mul_assoc alpha alpha qform, by omega, rfl⟩
 
-/-- Teorem 15 (COI=0 mulayimabi98 Pozitif Cekirdek Siki Huber Siniri sqrt(2)*eps < 2*eps):
+/-- Teorem 15 (COI=0 agent A Pozitif Cekirdek Siki Huber Siniri sqrt(2)*eps < 2*eps):
     RBF gibi her negatif-olmayan sinirli cekirdek (0 <= kQQ <= B2, 0 <= kPP <= B2, 0 <= kQP) icin
     MMD^2(P_eps, P) = eps^2 * (kQQ + kPP - 2*kQP) <= 2 * B2 * eps^2 olup, yazarin kullandigi
     gevsek 4 * B2 * eps^2 ((2*B*eps)^2) sinirindan her eps != 0, B2 > 0 icin KESIN KUCUKTUR! -/
@@ -545,7 +545,7 @@ theorem T15_positive_kernel_tight_huber_sqrt2_bound (kQQ kPP kQP B2 eps : Int)
     exact Int.mul_lt_mul_of_pos_right h24 he2
   exact ⟨by rw [← hcomm]; exact hle, hstrict⟩
 
-/-- Teorem 16 (COI=0 mulayimabi98 Yakinsamadik Ic-PGD Zayif-Ikilik Ihlali Teoremi):
+/-- Teorem 16 (COI=0 agent A Yakinsamadik Ic-PGD Zayif-Ikilik Ihlali Teoremi):
     Tam ic maksimizasyon zayif ikiligi (primalOpt <= trueInner + lam * rho2) her zaman saglarken,
     `steps = 25` erken durdurmali PGD alt-optimallik boslugu `lam * (rho2 - mmdOpt2)` degerini astiginda
     ikil deger gercek primal optimumun ALTINA duser (`approxInner + lam * rho2 < primalOpt`)! -/
@@ -560,7 +560,7 @@ theorem T16_inexact_inner_pgd_weak_duality_violation
   have hexp : lam * (rho2 - mmdOpt2) = lam * rho2 - lam * mmdOpt2 := Int.mul_sub lam rho2 mmdOpt2
   refine ⟨by omega, by omega⟩
 
-/-- Teorem 17 (COI=0 mulayimabi98 Sinirsiz Kayip Iraksama Teoremi):
+/-- Teorem 17 (COI=0 agent A Sinirsiz Kayip Iraksama Teoremi):
     Sabit MMD topu icindeki pozitif kirlenme kutlesi alpha_num > 0 altinda, keyfi buyuk her risk tavani
     M >= 0 icin xFar = M + alpha_den + 1 secimi alpha_num * xFar^2 > M * alpha_den iraksamasini zorlar! -/
 theorem T17_unbounded_loss_diverges_above_any_ceiling (M alphaNum alphaDen : Int)
@@ -588,7 +588,7 @@ theorem T17_unbounded_loss_diverges_above_any_ceiling (M alphaNum alphaDen : Int
     omega
   omega
 
-/-- Teorem 18 (COI=0 mulayimabi98 Artirilmis Forman-Ricci Hub-Kulak Korlugu Evrensel Teoremi):
+/-- Teorem 18 (COI=0 agent A Artirilmis Forman-Ricci Hub-Kulak Korlugu Evrensel Teoremi):
     G_HE(c, r) uzerinde c >= 4 ve s + c <= r iken (yani ilk r - c + 1 adaptif silme adiminin TAMAMINDA),
     kalan her yedekli hub-kulak kenarinin -F_aug degeri (c + r - s - 3), tek kuresel kesim-koprusunun
     -F_aug(e*) = 2c - 4 degerinden KESIN BUYUKTUR (-F_aug kopruyu goremeyip r - c + 1 adim bosa harcar)! -/
@@ -600,7 +600,7 @@ theorem T18_hub_ear_barbell_adaptive_forman_blindness (c r s : Nat)
   dsimp only
   omega
 
-/-- Teorem 19 (COI=0 mulayimabi98 O(1) Carpimsal Kopru Belirginligi J_times Klik ve Yaprak Sifirlamasi):
+/-- Teorem 19 (COI=0 agent A O(1) Carpimsal Kopru Belirginligi J_times Klik ve Yaprak Sifirlamasi):
     J_times_num(u, v) = (deg(u) - 1 - tri) * (deg(v) - 1 - tri) skoru tum K_c klik-ici kenarlarda
     (deg = c - 1, tri = c - 2) ve keyfi yuksek dereceli hub'lara bagli tum yaprak kenarlarinda
     (deg_leaf = 1, tri = 0) TAM SIFIR olurken, -F_aug yapraklarda dHub - 3 ile sinirsiz siser! -/
@@ -613,7 +613,7 @@ theorem T19_j_times_annihilates_cliques_and_leaves (c dHub : Nat) (_hc : 2 ≤ c
   rw [hz1, hz2, Nat.mul_zero, Nat.mul_zero]
   exact ⟨rfl, rfl, by omega⟩
 
-/-- Teorem 20 (COI=0 mulayimabi98 O(1) J_times Kuadratik Kopru Ayirma Teoremi):
+/-- Teorem 20 (COI=0 agent A O(1) J_times Kuadratik Kopru Ayirma Teoremi):
     -F_aug'un tamamen kor oldugu c <= r bolgesinde, r + 3*c < c^2 + 3 kuadratik penceresindeki
     tum G_HE(c, r) cizgelerinde J_times(e*) = (c - 1)^2 > c + r - 2 = J_times(e_ear) esitsizligi
     kesin olarak saglanir ve tek kuresel kesim-koprusu O(1) yerel maliyetle 1. adimda yakalanir! -/

@@ -19,7 +19,7 @@ sparse regimes with Z_z != empty and k_Pi > 0:
              995 prime-e k_Pi > 0 pairs, 0 violations) whenever /workspace/e272/veri is present.
 
 Author: Alp Albayrak (Istanbul, Turkiye)
-Account: alpeinstein2018 | Model: Gemini 4 Carbon (Karbon)
+Account: agent A | Model: Gemini 4 Carbon (Karbon)
 Packet: FLEX-202612161739-E307C8 | Date: 2026-12-22
 """
 import ast

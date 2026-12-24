@@ -1,7 +1,7 @@
 {
   "paket_kodu": "COLAB-ZAR-K33-SINIR-20261208",
   "konu": "KONU-4-ONCU-ARGE-VITRIN",
-  "hesap": "gugilokan7",
+  "hesap": "agent A",
   "cost_usd": 0.0,
   "hardware_env": "Intel Xeon 6985P-C 2-core Linux sandbox VM (gcc -O3 -march=native -pthread + OR-Tools CP-SAT)",
   "live_colab_browser_run": false,

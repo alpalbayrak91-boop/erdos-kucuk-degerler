@@ -6,8 +6,8 @@ and K(Y_n) for the dihedral prism Y_n = C_n □ K_2 via three distinct methods:
   2. Closed-form Chebyshev formula at x = 2 (n = 3..30)
   3. Parity-factored Chebyshev reduction (explaining denominator drops such as n=9)
 
-Producer: hortazork@gmail.com (SAAT-hortazork-202612051715)
-Referee (Neon, COI=0): veira8897 (FLEX-202612051720-DBC767)
+Producer: agent A (SAAT-agent-a-202612051715)
+Referee (Neon, COI=0): agent B (FLEX-202612051720-DBC767)
 """
 from __future__ import annotations
 

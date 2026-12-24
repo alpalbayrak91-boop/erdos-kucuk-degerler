@@ -1,6 +1,6 @@
 """Zarankiewicz z(m, n; 3, 3) Multi-Threaded C99 Column-Bitmask GLS-Tabu + Targeted CP-SAT LNS.
 
-Package: COLAB-ZAR-K33-SINIR-20261208 (KONU-4-ONCU-ARGE-VITRIN, gugilokan7)
+Package: COLAB-ZAR-K33-SINIR-20261208 (KONU-4-ONCU-ARGE-VITRIN, agent A)
 Zero third-party hard dependencies for verification (pure Python 3 stdlib).
 Uses pthreads (-pthread -O3) with column bitmasks and Guided Local Search (GLS) conflict penalties.
 """

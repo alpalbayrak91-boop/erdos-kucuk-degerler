@@ -4,7 +4,7 @@ FormalConjectures/OptimizationConstants/49a (PR #9071) Audit, and Pure-AST
 Interdisciplinary Sparse-Coding / Group-Testing Operator.
 
 Author: Alp Albayrak (Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477)
-Package: KOMUTAN-DALGA-20261202-12-hortazork (KONU-10-DISIPLINLERARASI-BILIM)
+Package: KOMUTAN-DALGA-20261202-12-agent-a (KONU-10-DISIPLINLERARASI-BILIM)
 """
 
 import ast

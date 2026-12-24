@@ -3,7 +3,7 @@
 OEIS-50631-1F9722-1 (BLG-92A807BE) — Exact Rational Generating Function,
 Minimal Order-21 Recurrence, Mod-12 Quasi-Polynomial, and b-file Verifier.
 
-Author: Alp Albayrak (Istanbul, Turkiye) / AlpLab Bulut v15 (Carbon, veira8897)
+Author: Alp Albayrak (Istanbul, Turkiye) / AlpLab Bulut v15 (Carbon, agent A)
 Date: 2026-12-21
 """
 

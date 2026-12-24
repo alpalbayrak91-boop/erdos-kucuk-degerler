@@ -18,7 +18,7 @@ KONU-12-NE-YAPABILIRIZ | Dalga 2 (Yuva: ultra-2):
      s*(s+2)^2 = 1 (beta_crit = 0.451423996934010) ve mutlak sonumleme duvari beta_ext(gamma) = 2^(1+gamma)
      (gamma = 1/2 icin 2*sqrt(2); pro-11 x <= 10^3 izgarasindaki sinir kesilmesini onarir).
    - Genel gamma in (0, 1) icin tam parametrik kapali form u_crit(s, gamma) ve beta(s, gamma).
-3. COI=0 Denetim & Onarim (faruki985310 TasteTwin TT011 & Group WatchNight + mulayimabi98 Reed ODC):
+3. COI=0 Denetim & Onarim (agent A TasteTwin TT011 & Group WatchNight + agent B Reed ODC):
    - TT011 alt-kuantum kesme sifirlanmasi tanigi (1/1500000 > 0 iken olcekli tamsayi = 0) ve
      kesin rasyonel olcekleme onarimi.
    - Kalai-Smorodinsky olcek-normalize Rawlsian leximin geri-dusmesi ve Cift-Film Crescendo

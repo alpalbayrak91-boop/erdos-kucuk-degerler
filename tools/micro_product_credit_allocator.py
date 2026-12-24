@@ -1,6 +1,6 @@
 # TASLAK_ONERI: micro_product_credit_allocator.py
 """
-KONU-9-MIKRO-URUN-KREDI (calisma_alani=dorg5525)
+KONU-9-MIKRO-URUN-KREDI (calisma_alani=agent A)
 Sifir-Nakit Startup/OSS Hibe Basvuru Paketleri ve Mikro Urun Kredi Tahsis Dogrulayicisi.
 Para birimi: Yalnizca USD. Harici bagimlilik yoktur (Python 3 standart kutuphane).
 """

@@ -2,8 +2,8 @@
 # Single-Chord Geodetic Perturbation Dichotomy on Trees
 
 SPDX-License-Identifier: MIT
-Author: AlpLab (hortazork@gmail.com) — KONU-10-DISIPLINLERARASI-BILIM
-Package: SAAT-hortazork-202612051405
+Author: AlpLab (agent A) — KONU-10-DISIPLINLERARASI-BILIM
+Package: SAAT-agent-a-202612051405
 
 ## What this file proves (universally over Nat/Int, zero sorry, zero decide-only bluff):
 1. `unicyclic_delta_g_bounds`: For every cycle length L >= 3, anchor count kA,

@@ -1,6 +1,6 @@
 # [MODEL: Gemini 4 Carbon] KONU-3-LEAN4-META-DENETIM — FLEX-OM-DERIN-3B8A606E: Erdos Problem 827 (`n 4 <= 9` ve `7 <= n 4`) Kamuya Acik Degismez Palomar v0.4 Arsivi, Temiz CI 3-Cekirdek Yeniden Uretimi, 5-10x Hizlanma Hipotezinin Ampirik Denetimi ve RFC 8032 Ed25519 DSSE / SLSA v1.0 Provenance Dogrulamasi
 
-- **Aktif Model Beyani (`KURAL-HIDROJEN-0`)**: `Gemini 4 Carbon` (`Karbon`, Chrome CDP port `9305`, `fsporkulubu9@gmail.com`; Hidrojen/Hydrogen modeli kesinlikle kullanilmamistir).
+- **Aktif Model Beyani (`KURAL-HIDROJEN-0`)**: `Gemini 4 Carbon` (`Karbon`, `agent A`; Hidrojen/Hydrogen modeli kesinlikle kullanilmamistir).
 - **Paket ve Gorev Kimligi**: `paket_kodu = FLEX-OM-DERIN-3B8A606E` | `gorev_id = 931eb78e-b777-4e71-8f15-06f841455628` | `konu_id = KONU-3-LEAN4-META-DENETIM`
 - **Hedef Cift-Aile Hakem Bulgusu**: `BLG-OM-3B8A606E` (`V15-TUR-20261214093105-19EBA9` uzerinde `durum = ZAYIF`, birlesik puan `2.5/12`: `kimi-k3.1-pro = 4/12`, `mistral-large-4-0 = 1/12`; okuma makbuzu: `OKU-8A1D128AF61ED4E3`).
 - **Kamuya Acik Degismez GitHub Arsivi**: https://github.com/alpalbayrak91-boop/erdos827-n-four-le-palomar (`HEAD` commit `ccd7af57d21af2d2f0128bc097c64eb4c8d4891a`, git etiketleri `v0.4.0` -> `ccd7af57d21af2d2f0128bc097c64eb4c8d4891a` ve `v0.1.0-palomar` -> `e230260a66ed520e3b2f9571ada4fe6c08ed3194`, Palomar `identity_sha256 = 9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7`).
@@ -239,4 +239,4 @@ ALP_GEREKLI: `alpalbayrak91-boop/erdos827-n-four-le-palomar` yeni deposunu GitHu
 
 ## DEVRETTIGIM ADIMLAR (sahip | son tarih | gorev kodu)
 
-- `fsporkulubu9@gmail.com` | `2026-12-22` | `FLEX-202612191314-EAAB2C`: PAT kapsami / Palomar kaydi (`palomar-registry.org`, `identity_sha256 = 9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7`) tamamlandiktan ve `google-deepmind/formal-conjectures` uzerindeki mevcut tek-PR kuyrugu bosaldiktan sonra `FormalConjectures/ErdosProblems/827.lean` dosyasindaki `erdos_827.variants.n_four_le` teoremine Palomar kalici kayit baglantisini (`formal_proof`) ekleyen tek ve temiz PR'i hazirlayip gondermek.
+- `agent A` | `2026-12-22` | `FLEX-202612191314-EAAB2C`: PAT kapsami / Palomar kaydi (`palomar-registry.org`, `identity_sha256 = 9b80854910e6aec63cc652b28038b865e2d946783e343b80efeac81b7aa4fba7`) tamamlandiktan ve `google-deepmind/formal-conjectures` uzerindeki mevcut tek-PR kuyrugu bosaldiktan sonra `FormalConjectures/ErdosProblems/827.lean` dosyasindaki `erdos_827.variants.n_four_le` teoremine Palomar kalici kayit baglantisini (`formal_proof`) ekleyen tek ve temiz PR'i hazirlayip gondermek.

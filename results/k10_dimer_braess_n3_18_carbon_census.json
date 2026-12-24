@@ -1,9 +1,9 @@
 {
   "package": "FLEX-202612051224-549DE9",
   "task_id": "K10-DIMER-BRAESS-CIFT-HAKEM-N16",
-  "referee": "mahokardas1@gmail.com",
-  "role": "Carbon COI=0 Independent Referee (!= hortazork@gmail.com)",
-  "origin_finding": "BLG-66E4663F (V15-TUR-20261205122408-70AED5, SAAT-hortazork-202612051205, commit 39cbb4753c63 / main bdf5c19276)",
+  "referee": "agent A",
+  "role": "Carbon COI=0 Independent Referee (!= agent B)",
+  "origin_finding": "BLG-66E4663F (V15-TUR-20261205122408-70AED5, SAAT-agent-b-202612051205, commit 39cbb4753c63 / main bdf5c19276)",
   "engines": [
     "C++17 WROM level-sequence + division-free __int128 topological leaf-peeling (n=3..18, 205047 trees, 7.163s)",
     "Python 3 WROM level-sequence + division-free topological leaf-peeling + AHU uniqueness (n=3..16, 32551 trees, 19.133s)",
@@ -24,7 +24,7 @@
     "C_chords": [0, 0, 2, 5, 17, 51, 164, 463, 1357, 3934, 11465, 33188, 96231, 278887, 808745, 2346421],
     "ties": [0, 2, 0, 3, 2, 11, 5, 30, 15, 113, 49, 292, 138, 889, 387, 2332]
   },
-  "parity_n3_to_15_vs_hortazork": "EXACT_MATCH_100_PERCENT",
+  "parity_n3_to_15_vs_agent_b": "EXACT_MATCH_100_PERCENT",
   "non_canonical_immune_count_n3_to_18": 0,
   "immune_decomposition_n16_to_18": [
     {

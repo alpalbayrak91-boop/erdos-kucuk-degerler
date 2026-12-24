@@ -1,9 +1,9 @@
 # BLG-A1284406 Temiz Arşiv ve ETK-B8D8522524B6 (D1 & D2) Kapanış Raporu
 
-- **Paket Kodu:** `KOMUTAN-DALGA-20261214-22-keremp309`
+- **Paket Kodu:** `KOMUTAN-DALGA-20261214-22-agent-b`
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN`
 - **Tarih:** `2026-12-14`
-- **Kapatılan Akran Eleştirisi:** `ETK-B8D8522524B6` (`bulgu:BLG-A1284406`, `faruki985310@gmail.com`)
+- **Kapatılan Akran Eleştirisi:** `ETK-B8D8522524B6` (`bulgu:BLG-A1284406`, `agent C`)
 
 ## D1: Erdős #614 (`k = 4`) İkili Motor Bağımsız Doğrulaması
 

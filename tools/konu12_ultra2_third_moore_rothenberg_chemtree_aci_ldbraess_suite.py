@@ -6,19 +6,19 @@ Covers five independently verified pillars:
    via the Monotone 2-Ball Collision Defect & Robertson (4,5)-Cage barrier, and
    certifying zero-slack girth-5 global optima across n=19..26), plus the
    Third Moore Wall (n >= 41 forces diam >= 4; 2*W >= 4*n^2 - 76*n + 42).
-2. COI=0 Audit #77 (hortazork): Rothenberg (1978) strictly proper musical
+2. COI=0 Audit #77 (agent A): Rothenberg (1978) strictly proper musical
    scales in Z_n extended to n = 1..30, complete non-vacuous n = 10 three-step
    extinction proof, and Period-6 (6m+3 -> 6m+4) monotonicity-breaking cascade
    (15->16: 48->46, 21->22: 158->152, 27->28: 527->501).
-3. COI=0 Audit #78 (selmanbey72): Refutation of bounded-degree tree
+3. COI=0 Audit #78 (agent B): Refutation of bounded-degree tree
    independence-polynomial log-concavity via explicit n = 36 subcubic
    (Delta = 3) and n = 40 subcubic/chemical (Delta = 3, 4) counterexamples,
    plus the infinite 1-gated subcubic family T^(3)_m = (3, (2, 1)^m).
-4. COI=0 Audit #79 (alpalbayrak91): Gibbs & Candes (2021) Adaptive Conformal
+4. COI=0 Audit #79 (agent C): Gibbs & Candes (2021) Adaptive Conformal
    Inference invariant box [-gamma*(1-alpha), 1 + gamma*alpha] of width
    1 + gamma, finite-window error drift bound, and empirical USGS ComCat
    doublet benchmarks (2019 Ridgecrest N=5,354 & 2023 Kahramanmaras N=450).
-5. COI=0 Audit #80 (mulayimabi98): Locating-Dominating single-chord Braess
+5. COI=0 Audit #80 (agent D): Locating-Dominating single-chord Braess
    paradox on trees extended from n=12 to n=14 (5,445 trees, 379,013 chords),
    constructive |gamma_L(G+e) - gamma_L(G)| <= 1 verification, and Inv_LD
    n=13->14 sawtooth reversal.

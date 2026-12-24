@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 COI=0 Clean-Room NEON Blind Referee Verifier
-Package: FLEX-202612112201-5E7D96 | Account: veira8897@gmail.com
+Package: FLEX-202612112201-5E7D96 | Account: agent A
 Candidates:
   - OEIS-20700-1DB13F-1 (S_selfpow)
   - OEIS-20700-1DB13F-2 (D_admissible)

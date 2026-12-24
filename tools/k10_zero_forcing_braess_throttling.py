@@ -1,6 +1,6 @@
 """Exact Zero-Forcing Edge-Addition Paradox & Throttling Census on Unlabeled Trees.
 
-KONU-10-DISIPLINLERARASI-BILIM | IS-KESIF-01 | SAAT-hortazork-202612030135
+KONU-10-DISIPLINLERARASI-BILIM | IS-KESIF-01 | SAAT-agent-a-202612030135
 Two independent methods for Z(T) on trees:
   1. Exact bitmask zero-forcing search over subsets
   2. Independent tree DP for the path cover number P(T) (Z(T) = P(T) on trees)

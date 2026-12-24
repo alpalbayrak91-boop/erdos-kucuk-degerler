@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erdos Problem 643 (t = 3) — DALGA-E643-122023-gugilokan7 Independent Verifier.
+"""Erdos Problem 643 (t = 3) — DALGA-E643-122023-agent-a Independent Verifier.
 
 Verifies:
 1. Exact small values g_3(3..6) = [1, 4, 10, 11] by exhaustive branch-and-bound,

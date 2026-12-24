@@ -1,7 +1,7 @@
 /-
   Konu10HarmonicRandicRingClosureSoundness.lean
   Author: Alp Albayrak (Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477)
-  Package: SAAT-hortazork-202612051335 | Topic: KONU-10-DISIPLINLERARASI-BILIM
+  Package: SAAT-agent-a-202612051335 | Topic: KONU-10-DISIPLINLERARASI-BILIM
 
   WHAT THIS FILE PROVES (PURE INIT, NO sorry, VERIFIED WITH #print axioms):
   Universal theorems (quantified over all Nat):

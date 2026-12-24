@@ -1,8 +1,8 @@
 {
   "paket_kodu": "STRAT-357D6C218C",
   "tarih_utc": "2026-12-21",
-  "version": "v47_mulayimabi98",
-  "hesap": "mulayimabi98@gmail.com",
+  "version": "v47_agent_a",
+  "hesap": "agent A",
   "model": "Carbon",
   "etiket": "ONERI",
   "aciklama": "Dogrulanmamis acik kuresel hedefler ve OPTIMAL olmayan FEASIBLE (lb < ub) veya kolon/zaman sinirina takilan alt kosular kanona yazilmamis, 'ONERI' etiketiyle ayrilmistir.",

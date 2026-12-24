@@ -1,7 +1,7 @@
 # Erdos #781 — Brown-Erdos-Freedman Bounds (Lean 4.33.1)
 
-- **Paket:** `SAAT-mahokardas1-202612030035` | **Konu:** `KONU-3-LEAN4-META-DENETIM`
-- **Hesap:** `mahokardas1@gmail.com` | **Tarih:** `2026-12-03T02:05Z` | **Maliyet:** `0.0000 USD`
+- **Paket:** `SAAT-agent-a-202612030035` | **Konu:** `KONU-3-LEAN4-META-DENETIM`
+- **Hesap:** `agent A` | **Tarih:** `2026-12-03T02:05Z` | **Maliyet:** `0.0000 USD`
 - **Hedef Upstream Dosyasi:** `google-deepmind/formal-conjectures` — `FormalConjectures/ErdosProblems/781.lean` (`https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/781.lean`)
 - **Hedef Teorem:** `Erdos781.erdos_781.variants.brown_erdos_freedman`
 - **Canli Acik PR Cakismasi (2026-12-03):** `0` (GitHub API aramasi `repo:google-deepmind/formal-conjectures is:pr is:open 781` -> 0 eslesme)

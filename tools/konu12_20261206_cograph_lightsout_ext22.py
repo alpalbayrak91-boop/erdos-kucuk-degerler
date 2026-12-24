@@ -3,7 +3,7 @@
 Producer-side extension and independent generating-function cross-check for
 V15-TUR-20261206003438-4F9CC6 (OEIS-03438-4F9CC6-1..3).
 
-Note on COI: Produced under mulayimabi98@gmail.com (same producer as
+Note on COI: Produced under agent A (same producer as
 V15-TUR-20261206003438-4F9CC6), so this script provides producer-side
 3-method verification and n=19..22 extension; it does NOT count as a COI=0
 Carbon/Neon referee vote.

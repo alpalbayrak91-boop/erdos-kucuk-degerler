@@ -1,7 +1,7 @@
 """Parking-Function Displacement Endomorphism and Fiber-Collision Spectrum.
 
 Author: Alp Albayrak (Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477)
-Package: SAAT-mulayimabi98-202612102020 | Topic: KONU-12-NE-YAPABILIRIZ | Task: IS-KESIF-01
+Package: SAAT-agent-a-202612102020 | Topic: KONU-12-NE-YAPABILIRIZ | Task: IS-KESIF-01
 
 Implements:
 1. Classical and k-Naples parking processes and shifted displacement endomorphisms.
@@ -278,7 +278,7 @@ def build_report():
         m_table.append(spec)
 
     return {
-        "package": "SAAT-mulayimabi98-202612102020",
+        "package": "SAAT-agent-a-202612102020",
         "topic": "KONU-12-NE-YAPABILIRIZ",
         "task_id": "IS-KESIF-01",
         "C_sequence_n1_to_18": [int(r["C"]) for r in c_table],

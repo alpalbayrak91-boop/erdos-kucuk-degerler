@@ -10,7 +10,7 @@ against NetworkX VF2 (networkx.algorithms.isomorphism.GraphMatcher) on:
   5. Stratified sample of 200 graphs on n=9 (100% VF2 match vs C++17).
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye, ORCID 0009-0008-9737-4477
-Verification role: Neon COI=0 2nd Referee (alchengtang7)
+Verification role: Neon COI=0 2nd Referee (agent A)
 """
 
 import hashlib

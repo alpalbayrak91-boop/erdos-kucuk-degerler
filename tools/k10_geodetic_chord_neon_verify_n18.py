@@ -3,7 +3,7 @@
 COI=0 Independent Neon Verifier for Single-Chord Geodetic Perturbation on Trees.
 
 Independently verifies OEIS-42856-D4E447-1 (D_2) and OEIS-42856-D4E447-2 (D_1_only)
-for n = 3..17 (originally from feat/SAAT-hortazork-202612051405 @ ade08fb4dc9b)
+for n = 3..17 (originally from feat/SAAT-agent-a-202612051405 @ ade08fb4dc9b)
 and extends exhaustively to n = 18 (123,867 unlabeled trees).
 
 Independent algorithm:
@@ -15,7 +15,7 @@ Independent algorithm:
 
 SPDX-License-Identifier: MIT
 Author: Alp Albayrak (Independent researcher, Istanbul, Turkiye; ORCID 0009-0008-9737-4477)
-Package: FLEX-202612051428-8F0A7A (gugilokan7@gmail.com, Neon COI=0 referee)
+Package: FLEX-202612051428-8F0A7A (agent B, Neon COI=0 referee)
 """
 
 from __future__ import annotations

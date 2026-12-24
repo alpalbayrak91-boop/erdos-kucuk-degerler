@@ -1,8 +1,8 @@
 /-!
 # Universal `D >= 3` Hidden Bridge Obstruction Theorem for `L(2,1)`-Labeling and the Infinite Family `T_D` (`n = D^2 + 1`)
 
-Task / Package: SAAT-hortazork-202612050835 (IS-L21-D4-HIDDEN-OBSTRUCTION) | KONU-10-DISIPLINLERARASI-BILIM
-Account: hortazork@gmail.com
+Task / Package: SAAT-agent-a-202612050835 (IS-L21-D4-HIDDEN-OBSTRUCTION) | KONU-10-DISIPLINLERARASI-BILIM
+Account: agent A
 
 WHAT THIS FILE PROVES (pure Lean 4 Init, zero Mathlib, zero `sorry`, zero `decide` on universal theorems):
 1. **`major_vertex_extreme_color`** (universal over all `V : Type`, all `D >= 1`):

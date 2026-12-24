@@ -2,7 +2,7 @@
 
 - **Paket Kodu:** `STRAT-234E94B0E9`
 - **Konu:** `KONU-4-ONCU-ARGE-VITRIN`
-- **Hesap:** `alchengtang7`
+- **Hesap:** `agent A`
 - **Tarih (UTC):** `2026-12-04`
 - **Maliyet:** `0.0000 USD` (izole sandbox VM 2 vCPU + `hub_sandbox_lean`; `alp-bulut` CPU ve ucretli Colab CU kullanilmadi)
 - **Birincil Kaynak:** Alp Albayrak (2026), *Graphs without cycles of length divisible by four are far from cubic*, v1.3 (`mod4/density_mod4_v1_3_taslak.tex`; v1.1 DOI: `10.5281/zenodo.24748198`)

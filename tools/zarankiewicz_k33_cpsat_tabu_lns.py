@@ -1,6 +1,6 @@
 """Zarankiewicz z(m, n; 3, 3) C99 Bitboard Tabu + OR-Tools CP-SAT Row/Col-Window LNS & Exact Verifier.
 
-Package: ATIL-MATEMATI-12040150 (KONU-4-ONCU-ARGE-VITRIN, gugilokan7)
+Package: ATIL-MATEMATI-12040150 (KONU-4-ONCU-ARGE-VITRIN, agent A)
 Zero third-party hard dependencies for verification (pure Python 3 stdlib).
 OR-Tools CP-SAT is imported lazily only when LNS optimization is invoked.
 Official Colab/API compatible (no Bot/CDP, 0.00 USD).

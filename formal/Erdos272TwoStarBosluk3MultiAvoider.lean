@@ -19,7 +19,7 @@
 Aralık olmayan kaçınıcıların (`|M_B| ≥ 3`) bulunduğu ve `Z_x` üyelerinin eşzamanlı olarak
 `Q_{F_y}` çiftlerini `K_x` ile örttüğü (`K_x ∩ Q_{F_y} ≠ ∅`) genel durumda
 `|F_y| + |D_1| ≤ 1 + m_y + |Q_{F_y} \ K_x|` eşitsizliği tüm `N` için henüz kanıtlanmamıştır
-(N ≤ 8 tam taramasında 0 ihlal; bkz. `D_dorg5525` ve `TRIYAJ_20261203.md`).
+(N ≤ 8 tam taramasında 0 ihlal; bkz. `D_agent_d` ve `TRIYAJ_20261203.md`).
 -/
 
 set_option autoImplicit false

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Independent zero-dependency LRAT verifier, 2-bootstrap grid simulator, and CNF builder.
 
-Paket: STRAT-B8ED553457 | Konu: KONU-4-ONCU-ARGE-VITRIN | Hesap: taylanyaylan78
+Paket: STRAT-B8ED553457 | Konu: KONU-4-ONCU-ARGE-VITRIN | Hesap: agent A
 Author: Alp Albayrak (Independent researcher, ORCID 0009-0008-9737-4477)
 """
 from __future__ import annotations

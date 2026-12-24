@@ -12,7 +12,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 LEAN_FILE = REPO_ROOT / "formal" / "KuramotoRingWindingConservation.lean"
 BUILD_LOG = REPO_ROOT / "formal" / "KuramotoRingWindingConservation_build_log.md"
 EXPECTED_LEAN_SHA256 = (
-    "fc185c474758c0e97c444c6a8b772e38b4496c514123539c7162745b5536c0d0"
+    "d4ad816f9b1592cb948b45c35acbaf4db661cabd6e236a0db508757d9601c3b6"
 )
 FORBIDDEN_CURRENCY_BYTE = bytes([36])
 

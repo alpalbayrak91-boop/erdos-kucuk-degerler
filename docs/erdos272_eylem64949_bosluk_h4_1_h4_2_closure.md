@@ -1,8 +1,8 @@
 # Erdos Problem #272 (EYLEM-64949) — BOSLUK-H4-1 Analitik Inceleme/Curutme + Numarali Lemmalar ve BOSLUK-H4-2 N=33 Global MILP Kapanis Notu
 
-- **Gorev / Paket:** `EYLEM-64949` (tekrar 2) | `STRAT-511D1F951A` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` (`veira8897`)
+- **Gorev / Paket:** `EYLEM-64949` (tekrar 2) | `STRAT-511D1F951A` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` (`agent A`)
 - **Tarih (UTC):** `2026-12-03` | **Maliyet:** `0.0000 USD` (alp-bulut CPU yorulmadan izole sandbox VM uzerinde cozuldu)
-- **Dayanak Dosyalar:** `e272/teslim/A_mahokardas1_20261203-2110.md`, `e272/teslim/T3_neon9301_20261203-1526.kismi.md`, `e272/teslim/A_parska97_20261203-2245.md`
+- **Dayanak Dosyalar:** `e272/teslim/A_agent_b_20261203-2110.md`, `e272/teslim/T3_neon9301_20261203-1526.kismi.md`, `e272/teslim/A_agent_c_20261203-2245.md`
 - **Yeni Depo Dosyalari (`erdos-kucuk-degerler`):**
   - `docs/erdos272_eylem64949_bosluk_h4_1_h4_2_closure.md` (bu kapanis notu)
   - `data/erdos272_eylem64949_h4_verified_witnesses.json` (dogrulanmis tanik + global MILP sertifikasi)
@@ -15,7 +15,7 @@
    - Genel `c >= 5`, keyfi `C` ve `R != empty` icin one surulen `|G_{>=4}| - |R| <= c(c+1)/2 - 3` (esdeger olarak `|G| <= C(N, 2) - 3`) esitsizligi **iki tek-kisim bilesenli `C` kumeleri icin `c = 5` duzeyinde YANLISTIR**.
    - **Kesin Karsi-Ornek (`N = 25, z = 13, c = 5`):** Otelenmis koordinatlarda (`[-12, 12]`) `C = {-6, -4, 2, 6, 8}` (`[1..25]` icinde `{7, 9, 15, 19, 21}`), yani iki tek-kisim bileseni `C_1 = {2, -4, 8}` (`Delta_1 = 1`) ve `C_3 = {-6, +6}` (`Delta_3 = 1`, toplam `Delta = 2`). Yalniz saf AP kumelerinden olusan `|Z| = 29`, `|R| = |K_Q(Z)| = 16`, `|Z| - |R| = 13 > 12 = 5*6/2 - 3` ailesi **`|G| = 298 = C(25, 2) - 2`** (kayip = `2 < 3`) verir. Tum `298` `Q`-kesisimi ve tum `C(298, 2) = 44,253` ikili kesisim bos olmayan AP olarak dogrulanmistir. Yapi her `d >= 1`, `eps in {+1, -1}` icin `C = eps*d*{-6, -4, 2, 6, 8}` (`min(L, R_end) >= 12d`) seklinde olceklenir.
    - **Duzeltilmis Keskin Teorem (Lemmalar 1-6):** `Delta >= 3` (tumu), `Delta = 1` (`c >= 5`, tumu, keyfi `R`), tek tek-kisim bilesenli `Delta = 2` (`c >= 5`, tumu; Lemma 2 kapanisiyla `46/46` sablon bloklu) ve iki tek-kisim bilesenli `Delta = 2` icinde `max(c_{m_1}, c_{m_2}) >= 4` (`c >= 7` tamami + `c = 6` icin `4+2` ve `5+1`) alt-durumlari numarali lemmalarla kapatilmistir. Yalnizca `c = 6` icin simetrik `(3+3)` iki-bilesenli alt-durumun genel analitik kaniti acik birakilmistir (kucuk `(m_1, m_2)` taramasinda `0` adet tumu `P_d` icinde kalan sablon bulunmustur).
-   - **KARSI Notu (`A_parska97_20261203-2245.md` Teorem 8):** `parska97` teslimindeki `c_ge_5_universal_loss_ge_3` iddiasi yalniz tek tek-kisimli diyadik kule `{-2^k, +2^k : 0 <= k <= 5}` uzerinden kuruldugu icin genel `C` (iki tek-kisimli `C = {-6, -4, 2, 6, 8}`) karsi-ornegini kacirmistir; sinir yalniz tek tek-kisim bilesenli (veya `Delta != 2`) `C` kumeleri icin gecerlidir.
+   - **KARSI Notu (`A_agent_c_20261203-2245.md` Teorem 8):** `agent C` teslimindeki `c_ge_5_universal_loss_ge_3` iddiasi yalniz tek tek-kisimli diyadik kule `{-2^k, +2^k : 0 <= k <= 5}` uzerinden kuruldugu icin genel `C` (iki tek-kisimli `C = {-6, -4, 2, 6, 8}`) karsi-ornegini kacirmistir; sinir yalniz tek tek-kisim bilesenli (veya `Delta != 2`) `C` kumeleri icin gecerlidir.
 
 2. **BOSLUK-H4-2 (`N = 33, z = 17, c = 5, C = {1, -2, 4, -8, 16}` Global MILP Kapanisi):**
    - `Q = [-16, 16] \ ({0} U C)` (`|Q| = 27`) uzerindeki `672` bos olmayan `Q`-AP kesitinden uretilen **tum `20,991` buyuk aday kume** (`3,938` adet `confs <= 4` + **`17,053` adet `confs >= 5`**) tam global MILP cercevesinde cozulmustur.

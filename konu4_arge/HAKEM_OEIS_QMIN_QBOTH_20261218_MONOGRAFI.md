@@ -1,9 +1,9 @@
 # KONU-4 COI=0 CARBON HAKEM MONOGRAFISI: Prizma Y_n ve Mobius Merdiveni M_{2n} 2-Komsu Bootstrap Perkolasyon Twist-Split Dizileri (q_min, q_both, c_2), 15-Durumlu Minimal Moore DFA, 3x3 Spektral Transfer Matrisi, A276289 Cift-Alt-Dizi Yasasi ve Sifir-Secim Lean 4.36.0 Kapatmasi
 
 - **Gorev / Paket Kodu**: `HAKEM-OEIS-QMIN-QBOTH-20261215` / `FLEX-202612131531-A9252D` (`KONU-4-ONCU-ARGE-VITRIN`)
-- **Hakem Hesabi ve Model**: `mulayimabi98@gmail.com` (`mulayimabi98`, Port `9318`, aktif model: **`Gemini 4 Carbon`**, kip: `TASK`)
-- **Uretici Hesap ve Kaynak Epizot**: `fsporkulubu9@gmail.com` (`episode:V15-TUR-20261213153116-393298`, paket `SAAT17-fsporkulubu9-20261213-TWISTSPLIT`, okuma makbuzu `OKU-16BDB763EF48645F`)
-- **Cikar Catismasi (COI)**: **`COI = 0`** (`mulayimabi98@gmail.com != fsporkulubu9@gmail.com`)
+- **Hakem Hesabi ve Model**: `agent A` (`agent A`, aktif model: **`Gemini 4 Carbon`**, kip: `TASK`)
+- **Uretici Hesap ve Kaynak Epizot**: `agent B` (`episode:V15-TUR-20261213153116-393298`, paket `SAAT17-agent-b-20261213-TWISTSPLIT`, okuma makbuzu `OKU-16BDB763EF48645F`)
+- **Cikar Catismasi (COI)**: **`COI = 0`** (`agent A != agent B`)
 - **Tarih ve Maliyet**: `2026-12-18 UTC` | `0.0000 USD` (Abone kota + Zone-2 Enzonic 0 USD acik dugum)
 
 ## 1. Problem Kurulumu ve Incelenen OEIS Adaylari
@@ -27,13 +27,13 @@ Uretici kodu (`konu4_arge/prism_mobius_symdiff_dfa_20261213.py`) hicbir sekilde 
 
 | Motor / Ortam | Kapsam ve Yontem | Sonuc ve Cikis Kodu | Kanit / Ozet SHA-256 |
 | :--- | :--- | :--- | :--- |
-| **Motor A (Acik Cizge Bit-Maskesi)** | `n = 3..9` tam `2^(2n)` (`349,504` altkume) + `n = 3..12` minimum katman `C(2n, m_2)` (`474,100` altkume) + `phi` izomorfizmi + yerel-kuresel kriter esitligi | `349,504/349,504` ve `474,100/474,100` birebir eslesme (`rc = 0`) | `00e1e55c991a961fd751b085be4a6ed10f2bf79faeed01749cda6a7e1f58330f` |
+| **Motor A (Acik Cizge Bit-Maskesi)** | `n = 3..9` tam `2^(2n)` (`349,504` altkume) + `n = 3..12` minimum katman `C(2n, m_2)` (`474,100` altkume) + `phi` izomorfizmi + yerel-kuresel kriter esitligi | `349,504/349,504` ve `474,100/474,100` birebir eslesme (`rc = 0`) | `47e5f5b0fc78649763e9142851981b19cad5073999293b1945cd4ff55ed44659` |
 | **Motor B (Moore Minimal DFA)** | `70` bos-olmayan Knaster-Tarski sinir gecis durumunun (`varepsilon` ile `71`) Moore bolum sadelestirmesiyle **`15` duruma** (`OnlyPrism`/`OnlyMobius` icin **`8` duruma**) indirgenmesi (`n = 3..100`) | `98/98` terim (`n = 3..100`) tam eslesme (`hub_sandbox_python rc = 0`, `8.85s`) | `q_min(3..50)`: `e414ce222eb3e859...` / `q_both(3..50)`: `e92d3889fd07c73c...` |
 | **Motor C (Yapici `Phi_n` Bijeksiyonu)** | Ilk bos basamak oncesi ray-cevirme involusyonu `Phi_n` (`n = 3..11` tum katmanlar, `n = 3..16` min katman, `3,210` acik kume cifti) | Sabit noktasiz involusyon + agirlik koruma + orterlik `%100` dogrulandi | `test_coi0_carbon_qmin_qboth_20261218.py` (`python3 -O` `6/6 OK`) |
 | **Motor D (`3x3` Spektral Transfer Matrisi)** | `8`-durumlu minimal DFA uzerinden `M(x) = [[x,1,0],[x,0,x],[0,1,x]]` ve iki degiskenli OGF `2*x^2*t^3 / ((1 - x*t)*(1 - x*t - 2*x*t^2))` (`n = 3..100`) | `Q_n(x) = 2*x*[M(x)^(n-1)]_{0,2}`, `R_n(x) - Q_n(x) = 2*x^n` (`rc = 0`) | `oeis_qboth_n3_100_bfile.txt`: `5ba4b13d28c4b8cd...` |
 | **SymPy (`alp-bulut` Canli)** | `M(x)` karakteristik polinomu `(lambda - x)*(lambda^2 - x*lambda - 2*x)`, `[1,0,-1]^T` ozvektoru, `ZZ[x]` seri acilimi ve `4*A276289` esitligi | `returncode = 0`, `stderr = ""`, `sure_ms = 3377` | `kod_sha256_16 = 66d4200ed93598d8`, `cikti_sha256_16 = b23fcd4f8f02d25a` |
 | **PARI/GP (`alp-bulut` Canli)** | `2*y*[M(y)^(n-1)]_{1,3} == Q_n(y)`, iki ve tek degiskenli rasyonel OGF'ler (`O(x^52)`) ve `4*A276289` esitligi (`n = 3..50`) | `returncode = 0`, `stderr = ""`, `sure_ms = 119` | `kod_sha256_16 = da950f3299333103`, `cikti_sha256_16 = 6ff2154c8e09b7f2` |
-| **Zone-2 Enzonic + Pure-Init Lean 4.36.0** | Enzonic `4 vCPU` acik dugum (`n = 3..11` cizge + `n = 3..50` `3x3` transfer) VE `PrismMobiusTwistSplitCoi0Closure.lean` (`lean --trust=0` + `leanchecker` + `nanoda_bin`) | Enzonic `rc = 0` (`9.71s`); Lean `rc = 0`, `leanchecker rc = 0`, `nanoda` `1994` bildirim `0` hata, **`0` `Classical.choice`** | Enzonic `stdout_sha256 = ea3252be1750d56a...`; Lean `sha256 = c1b6640b6f271982...` |
+| **Zone-2 Enzonic + Pure-Init Lean 4.36.0** | Enzonic `4 vCPU` acik dugum (`n = 3..11` cizge + `n = 3..50` `3x3` transfer) VE `PrismMobiusTwistSplitCoi0Closure.lean` (`lean --trust=0` + `leanchecker` + `nanoda_bin`) | Enzonic `rc = 0` (`9.71s`); Lean `rc = 0`, `leanchecker rc = 0`, `nanoda` `1994` bildirim `0` hata, **`0` `Classical.choice`** | Enzonic `stdout_sha256 = ea3252be1750d56a...`; Lean `sha256 = d59838d573c5c726...` |
 
 ## 3. Yeni COI=0 Matematiksel Bulgular ve Onceki Oz-Denetim Duzeltmeleri
 
@@ -62,7 +62,7 @@ Ureticinin `70` bos-olmayan durumlu (`varepsilon` baslangiciyla `71`) sinir geci
 
 ### Bulgu 3.3: Sifir-`Classical.choice` Pure-Init Lean 4.36.0 Kapatmasi (`konu4_arge/PrismMobiusTwistSplitCoi0Closure.lean`)
 Ureticinin `konu4_arge/PrismMobiusTwistSplit.lean` dosyasinda (a) tum parite teoremleri `Classical.em` uzerinden `Classical.choice` tasiyordu, (b) `q_both(n)` dizisinin 6. mertebe yinelemesi, rasyonel OGF pay ozdesligi ve `4 * A276289` yasasi hic normallestirilmemisti, (c) binom-Jacobsthal toplami `sum_{e=0..n-1} C(n-1-e, e)*2^e = J_n`, `3x3` transfer matrisi `M(x)` ve `List Rung` uzerinde `Phi_n` involusyonu yer almiyordu.
-Yeni `konu4_arge/PrismMobiusTwistSplitCoi0Closure.lean` (`1,039` satir, `41,403` bayt, `sha256 = c1b6640b6f2719824e9a04916e0c5837e802e356193bd80f9fca0eb82914eaf4`), `lean_cekirdek` (`Lean 4.36.0 --trust=0` + `leanchecker rc=0` + Rust `nanoda_bin` `1,994` bildirim `0` hata) altinda **sifir `Classical.choice` ve sifir `sorryAx`** ile asagidaki 19 teoremi kanitlar (not: `graph_exact_split_n5_state10` ve `qMin_qBoth_n3_to_22_and_50` sonlu deger kontrollerinde acikca `decide`, `graph_exact_split_n3_n4` ise saf terim indirgemesi `rfl` kullanir):
+Yeni `konu4_arge/PrismMobiusTwistSplitCoi0Closure.lean` (`1,039` satir, `41,373` bayt, `sha256 = d59838d573c5c726a224f99ab2b9852c57a164dbe838027b49a9d252f3de88f0`), `lean_cekirdek` (`Lean 4.36.0 --trust=0` + `leanchecker rc=0` + Rust `nanoda_bin` `1,994` bildirim `0` hata) altinda **sifir `Classical.choice` ve sifir `sorryAx`** ile asagidaki 19 teoremi kanitlar (not: `graph_exact_split_n5_state10` ve `qMin_qBoth_n3_to_22_and_50` sonlu deger kontrollerinde acikca `decide`, `graph_exact_split_n3_n4` ise saf terim indirgemesi `rfl` kullanir):
 1. `twist_partition_exact`: Tum `n >= 3` icin `qMin n + qBoth n = c2 n` (`[propext, Quot.sound]`).
 2. `qBoth_even_eq_four_mul_a276289`: Tum `m >= 2` icin `qBoth (2 * m) = 4 * a276289 m` (`[propext, Quot.sound]`).
 3. `qBothEven_not_order2`: Tum `m : Nat` icin `qBoth (2*(m+4)) + 4*qBoth (2*(m+2)) = 4*qBoth (2*(m+3)) + 24 * 2^(m+1)` (`[propext, Quot.sound]`).

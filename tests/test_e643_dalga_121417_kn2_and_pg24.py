@@ -1,4 +1,4 @@
-"""CI verification suite for Erdos Problem 643 (t = 3) Wave DALGA-E643-121417-fsporkulub:
+"""CI verification suite for Erdos Problem 643 (t = 3) Wave DALGA-E643-121417-agent-a:
 Pure-Init Lean 4 (3,4)-line jamming & k = n - 2 obstruction module, 11-term OEIS candidates
 A_iso(n, n - 2) and T*_max(n, n - 2) (n = 6..16), AG(2,4) 0-addability, and PG(2,4)punctured witnesses.
 

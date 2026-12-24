@@ -1,8 +1,8 @@
 # STRAT-CD5CD79EA4 Dogrulama Raporu: Lean 4 (--trust=0) Saf Cekirdek, PG17 SQL ve k=4 Super-Klik Frustrasyon Sanisi (CP-SAT + CaDiCaL195)
 
 - **Paket Kodu:** `STRAT-CD5CD79EA4`
-- **Konu / Hesap:** `KONU-4-ONCU-ARGE-VITRIN` / `veira8897`
-- **Kaynak Taslak:** `HIBRIT-KESIF-202611281542-7EB818` (`gemini://mahmutmaho3169@gmail.com/21ad9df6be913812`)
+- **Konu / Hesap:** `KONU-4-ONCU-ARGE-VITRIN` / `agent A`
+- **Kaynak Taslak:** `HIBRIT-KESIF-202611281542-7EB818`
 - **Tarih:** 2026-12-16
 - **Hedef Depo:** `erdos-kucuk-degerler`
 

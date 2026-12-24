@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "packet_id": "STRAT-BF0B37011D",
   "topic_id": "KONU-4-ONCU-ARGE-VITRIN",
-  "account": "hortazork",
+  "account": "agent A",
   "verdict": "DOGRULANDI_SINIF_240_241_399_RANK_18_EXACT",
   "cost_usd": 0.0,
   "execution_environment": "isolated_sandbox_vm (2 vCPU, 7.8 GiB RAM; Colab Pro/Ultra credentials unavailable in sandbox)",

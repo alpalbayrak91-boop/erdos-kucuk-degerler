@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Erdos Problem 585 (IS-E585-ARAMA-01, DALGA-E585-113013-mahmutmaho):
+"""Erdos Problem 585 (IS-E585-ARAMA-01, DALGA-E585-113013-agent-a):
 Intermediate-n (n = 54..62 and n = 74..77) Record Witnesses, Structural Audit,
 and Exact 4-Regular Subgraph Verification Harness.
 

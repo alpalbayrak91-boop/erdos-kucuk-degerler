@@ -5,7 +5,7 @@ Clean-Room COI=0 Carbon Referee Verifier & Schroeder-Cambie Prime-Fiber Bucket-E
 for Erdos Problem 278 Maximum Covering Density Sequences u(2..12) and u_odd(1..30).
 
 Task: ORTAK DEVIR E278-20261215 (Package: FLEX-202612131638-90994D, KONU-4-ONCU-ARGE-VITRIN)
-Referee Account: mahmutmaho3169@gmail.com (Port 9306, Carbon, COI=0 vs producer fsporkulubu9@gmail.com)
+Referee Account: agent A (Carbon, COI=0 vs producer agent B)
 Date: 2026-12-18 UTC | Cost: 0.0000 USD
 Compliance: python3 -O safe, 0 ast.Assert, 0 ASCII-36, 0 producer imports.
 
@@ -843,8 +843,8 @@ def run_all_checks(max_affine_k: int = 11, max_dp_k: int = 30) -> dict[str, obje
         "status": "COI0_CARBON_ERDOS278_4_ENGINES_ALL_CHECKS_PASSED",
         "package_code": "FLEX-202612131638-90994D",
         "task_mandate": "ORTAK DEVIR E278-20261215",
-        "referee_account": "mahmutmaho3169@gmail.com",
-        "producer_account": "fsporkulubu9@gmail.com",
+        "referee_account": "agent A",
+        "producer_account": "agent B",
         "coi_zero": True,
         "model": "Carbon",
         "cost_usd": "0.0000 USD",

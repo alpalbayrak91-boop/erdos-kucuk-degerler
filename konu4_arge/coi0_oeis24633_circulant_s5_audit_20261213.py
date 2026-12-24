@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 COI=0 Independent Referee Verifier for OEIS-24633-F1F3FA-1
-Producer: gugilokan7@gmail.com | Referee: fsporkulubu9@gmail.com (COI=0)
+Producer: agent A | Referee: agent B (COI=0)
 Date: 2026-12-13 UTC | Topic: KONU-4-ONCU-ARGE-VITRIN
 
 Exact 2-neighbor bootstrap burning number b_2(C_n(1, 5)) for n = 11..35 (25/25 verified)
@@ -182,8 +182,8 @@ def run_audit() -> dict:
 
     report: dict = {
         "candidate_id": "OEIS-24633-F1F3FA-1",
-        "producer": "gugilokan7@gmail.com",
-        "referee": "fsporkulubu9@gmail.com",
+        "producer": "agent A",
+        "referee": "agent B",
         "coi": 0,
         "verdict": "DOGRULANDI",
         "verified_25_terms_n11_35": list(CLAIMED_N11_TO_35),

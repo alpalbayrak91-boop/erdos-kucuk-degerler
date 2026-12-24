@@ -4,7 +4,7 @@ namespace AffineMagmaPrimePowerCoi0
 # COI=0 Clean-Room Formal Closure for Z/nZ and Z/p^k Z Affine Magmas
 Zero-Classical.choice, Zero-sorryAx Pure-Init Lean 4.36.0 Verification.
 Task / Package: GRV-AFFMAGMA-OEIS-COI0-20261215 / FLEX-202612131810-5EF035
-Referee Account: mahmutmaho3169@gmail.com (Gemini 4 Carbon, COI=0 vs fsporkulubu9@gmail.com)
+Referee Account: agent A (Gemini 4 Carbon, COI=0 vs agent B)
 Note: finite concrete arithmetic & witness checks (`witness_mod9_cell01_collapse`,
 `witness_mod27_unit_nilpotent_collapse`, `mAff_prime_power_and_drop_certificates`)
 explicitly use `decide`; universal algebraic theorems 1-7 hold for all `Int`.

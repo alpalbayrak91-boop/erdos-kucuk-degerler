@@ -3,7 +3,7 @@
 # Lemma 5b-ii (CROSS-ORBIT): Step 6, Full Step 7 Classification, and
 # Two-Step Lemma-2 Closure No-Rescue Theorem
 
-Packet: `EYLEM-67115-12040350` (`KONU-4-ONCU-ARGE-VITRIN`, `alchengtang7`)
+Packet: `EYLEM-67115-12040350` (`KONU-4-ONCU-ARGE-VITRIN`, `agent B`)
 Builds on and strictly extends `erdos-kucuk-degerler/formal/Erdos272CrossOrbitLemma5biiAndC6.lean`
 (`STRAT-549A7564FE`, which proved Step 6 and the single pair `{-8*d1, -d1}`).
 New theorems proved here (pure Lean 4 Init kernel, no `sorry`, no `decide`, no `native_decide`):

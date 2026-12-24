@@ -3,7 +3,7 @@
 Independent Carbon Blind Referee Verification Script
 Candidate: OEIS-60816-745A6D-3
 Packet: OEIS-KOR-HAKEM-CARBON-60816-745A6D
-Account: veira8897 (COI=0; producer code was NOT read)
+Account: agent A (COI=0; producer code was NOT read)
 
 Definition (Erdos Problem #600):
   e(n, r) is the smallest integer e such that every simple graph G on n vertices

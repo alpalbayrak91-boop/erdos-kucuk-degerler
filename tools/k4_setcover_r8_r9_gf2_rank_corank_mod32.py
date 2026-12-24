@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 r"""Set Cover X_{h,R} (R = 6, 7, 8, 9; Even & Odd Gaps d = h - R <= 40) GF(2)-Rank/Corank & Mod-32 Pascal Verifier.
 
-Topic: KONU-4-ONCU-ARGE-VITRIN | Account: fsporkulubu9@gmail.com | Date: 2026-12-06 | Cost: 0.0000 USD
+Topic: KONU-4-ONCU-ARGE-VITRIN | Account: agent A | Date: 2026-12-06 | Cost: 0.0000 USD
 KURAL-3 STRICT: Zero ASCII-36 characters anywhere; strictly USD nomenclature (0.0000 USD).
 
 Primary Reference:
@@ -506,7 +506,7 @@ def run_verification() -> dict[str, Any]:
 
     return {
         "topic": "KONU-4-ONCU-ARGE-VITRIN",
-        "account": "fsporkulubu9@gmail.com",
+        "account": "agent A",
         "date": "2026-12-06",
         "cost_usd": "0.0000 USD",
         "chr36_count": chr36,

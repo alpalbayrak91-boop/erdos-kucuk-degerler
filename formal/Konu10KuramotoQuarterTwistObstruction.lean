@@ -1,6 +1,6 @@
 /-
   formal/Konu10KuramotoQuarterTwistObstruction.lean
-  Paket: KOMUTAN-DALGA-20261213-08-hortazork | Konu: KONU-10-DISIPLINLERARASI-BILIM
+  Paket: KOMUTAN-DALGA-20261213-08-agent-a | Konu: KONU-10-DISIPLINLERARASI-BILIM
   Is: IS-BLG-20E26BC1
   Tarih: 2026-12-13 UTC
 

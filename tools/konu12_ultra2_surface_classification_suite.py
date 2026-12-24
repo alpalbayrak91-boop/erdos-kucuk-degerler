@@ -2,7 +2,7 @@
 """
 KONU-12 Dalga-6 (ultra-2, COI=0): Odd 3-Layer Prism C_{2m+1} x P_3 7th-Order Rational OGF,
 Complete 4-Manifold Topological Percolation Classification (Cylinder, Mobius, Torus, Klein Bottle),
-and 3x COI=0 Fleet Audit & Repair Suite (pro-11 Tur-1/Tur-2, keremp309 AG3 Buchbinder-Naor).
+and 3x COI=0 Fleet Audit & Repair Suite (pro-11 Tur-1/Tur-2, agent A AG3 Buchbinder-Naor).
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID 0009-0008-9737-4477)
 Date: 2026-12-06
@@ -154,7 +154,7 @@ def audit_pro11_museum() -> Dict[str, object]:
     }
 
 
-def audit_keremp309_bn_shadow() -> Dict[str, object]:
+def audit_agent_a_bn_shadow() -> Dict[str, object]:
     """Verify sub-quantum stall and lStar >= 10000 strict reachability on AG3 bnShadowStep."""
     def step_k(l_star: int, ratio_bps: int, steps: int) -> int:
         cur = l_star
@@ -190,7 +190,7 @@ def run_all_benchmarks() -> Dict[str, object]:
 
     m_aud = audit_pro11_museum()
     assert m_aud["zero_abandon_best_N4"] == "1001"
-    k_aud = audit_keremp309_bn_shadow()
+    k_aud = audit_agent_a_bn_shadow()
     assert k_aud["subquantum_9999_after_500_steps"] == 9999
     assert k_aud["quantum_10000_after_50_steps"] >= 10050
 
@@ -199,7 +199,7 @@ def run_all_benchmarks() -> Dict[str, object]:
         "q_odd_prism3_1_to_10": [q_odd_prism3_closed_form(m) for m in range(1, 11)],
         "c2_torus_klein_3_to_12": [c2_torus_klein_closed_form(n) for n in range(3, 13)],
         "pro11_museum_audit": m_aud,
-        "keremp309_bn_audit": k_aud,
+        "agent_a_bn_audit": k_aud,
     }
 
 

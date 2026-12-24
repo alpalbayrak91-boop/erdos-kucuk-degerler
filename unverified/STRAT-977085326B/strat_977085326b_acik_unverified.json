@@ -1,8 +1,8 @@
 {
   "paket_kodu": "STRAT-977085326B",
   "tarih_utc": "2026-12-20",
-  "version": "v46_mahokardas1",
-  "hesap": "mahokardas1@gmail.com",
+  "version": "v46_agent_a",
+  "hesap": "agent A",
   "model": "Karbon",
   "etiket": "ACIK",
   "aciklama": "Dogrulanmamis acik kuresel hedefler ve OPTIMAL olmayan FEASIBLE (lb < ub) veya koruma sinirina takilan kayitlar 'ACIK' olarak isaretlenip ayrilmistir.",

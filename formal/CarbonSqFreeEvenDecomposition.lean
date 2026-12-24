@@ -3,8 +3,8 @@
 
 Audit target: `OEIS-72530-288789-1` / `FLEX-202612052019-DCCD4A` (COI=0 Carbon blind referee).
 Extends:
-- `formal/SquarefreeSumDiffPermParity.lean` (commit `cb0841798a26`, `mahokardas1`)
-- `oeis_referee/sqfree_sum_diff_20261205/NeonSqFreeStrictAlternation.lean` (`alpess758`)
+- `formal/SquarefreeSumDiffPermParity.lean` (commit `cb0841798a26`, `agent A`)
+- `oeis_referee/sqfree_sum_diff_20261205/NeonSqFreeStrictAlternation.lean` (`agent B`)
 
 ## What this file proves (and what it does NOT prove)
 PROVES (Pure-Init Lean 4.36.0, no `import Mathlib`, no `sorry`, ZERO `decide`, ZERO `native_decide`,

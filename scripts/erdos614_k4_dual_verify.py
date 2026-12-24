@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-keremp309)
+AlpLab Bulut MCP — KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-agent-b)
 Independent verification of Erdos Problem #614 (k = 4) closing defect D1 of
 peer critique ETK-B8D8522524B6 on BLG-A1284406.
 python3 -O clean: zero bare assert statements (raises RuntimeError on mismatch).

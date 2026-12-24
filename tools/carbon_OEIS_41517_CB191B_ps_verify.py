@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Independent Carbon Blind Referee Verifier (COI=0) for Interval Transversal Matroid Sequences.
 
-Targets (produced in OEIS-KOR-HAKEM-NEON-20240-715895 by alpeinstein2018; Carbon referee fsporkulubu9):
+Targets (produced in OEIS-KOR-HAKEM-NEON-20240-715895 by agent K; Carbon referee agent D):
   1) OEIS-41517-CB191B-1: P(1..14) = number of cut-connected (straddle-complete) bases in the
      transversal matroid of all nonempty subintervals [a, d] of {1..n} (offset 1).
   2) OEIS-41517-CB191B-2: S(1..12) = number of Dulmage-Mendelsohn irreducible (proper-tight-free)

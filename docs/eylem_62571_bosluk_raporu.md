@@ -1,6 +1,6 @@
 # EYLEM-62571 — Erdős #272 Genel İki-Yıldız Rejimi (`|F| ≤ C(N, 2) + 1`) BOŞLUK 1, 2 ve 3 Kapanış Raporu
 
-- **Paket:** `STRAT-350ABD237D` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `hortazork` | **Maliyet:** `0.0000 USD`
+- **Paket:** `STRAT-350ABD237D` | **Konu:** `KONU-4-ONCU-ARGE-VITRIN` | **Hesap:** `agent C` | **Maliyet:** `0.0000 USD`
 - **Yeni Lean 4 Dosyası:** `FormalConjectures/ErdosProblems/Erdos272TwoStarBosluk123Closure.lean`
 - **Birim Test Dosyası:** `tests/test_eylem_62571_bosluk3a_core_injection.py`
 - **Lean Derleme:** `hub_sandbox_lean` (`job_id=strat_350abd237d_bosluk123_v5`, `exit_code=0`, 0 hata, 0 uyarı, `sorry` yok, `native_decide` yok, ek `axiom` yok)

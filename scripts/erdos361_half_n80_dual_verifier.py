@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AlpLab Bulut MCP - KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-fsporkulubu9)
+AlpLab Bulut MCP - KONU-4-ONCU-ARGE-VITRIN (KOMUTAN-DALGA-20261214-22-agent-b)
 DVR-21A87E07697E Part 2 & 4: COI=0 Dual-Engine Verification and Extension (n = 1..80,
 plus n = 81..90 bonus verification) of Erdos Problem #361 at canonical c = 1/2:
   a(n) = max |A| over A subset {1, ..., floor(n/2)} such that no subset of A sums to n.
@@ -477,13 +477,13 @@ def run_dual_verification(full_mitm_80: bool = False, live_bonus_90: bool = Fals
 
     payload: Dict[str, object] = {
         "a_1_to_80": seq_td_80,
-        "account": "fsporkulubu9@gmail.com",
+        "account": "agent B",
         "bonus_81_to_90": {
             "a_81_to_90": seq_81_90,
             "n_range": [81, 90],
             "witnesses_81_to_90": wit_81_90,
         },
-        "coi_zero_vs_upstream_author": "keremp309@gmail.com",
+        "coi_zero_vs_upstream_author": "agent A",
         "construction_families_1_to_80": {
             "best_mod_d_plus_shift_1_to_80": best_mod_d_seq_80,
             "gap_a_minus_u_opt_1_to_80": [seq_td_80[i] - u_opt_seq_80[i] for i in range(80)],
@@ -549,15 +549,15 @@ def run_dual_verification(full_mitm_80: bool = False, live_bonus_90: bool = Fals
             "prefix_note": "a(1..32) matches A003056(0..31) then diverges at n=33 (8 vs 7)",
             "snapshot": "OEIS 2026-01 (392,167 sequences)",
         },
-        "package": "KOMUTAN-DALGA-20261214-22-fsporkulubu9",
+        "package": "KOMUTAN-DALGA-20261214-22-agent-b",
         "problem": "Erdos Problem #361 (c = 1/2): max |A| for A subset {1..floor(n/2)} with no subset summing to n",
         "results_rel_path": REL_JSON_PATH,
         "status": "VERIFIED_DUAL_ENGINE_EXACT",
         "task_ref": "DVR-21A87E07697E_Part2_Part4",
         "upstream_script_verified": {
-            "bytes": 2709,
+            "bytes": 2707,
             "path": "github/erdos-kucuk-degerler/scripts/erdos361_half_dual_verify.py",
-            "sha256": "bf2e7c1aef7e3196be8e63c712e1b648ea23ca37b164193f6ba914090cb5c021",
+            "sha256": "a935682ef2d5130218da7a0dd2cebb637bd053af94f7a9cef64e0f0a9a115755",
         },
         "verifier_hygiene": hygiene,
         "witnesses_1_to_80": witnesses_80,

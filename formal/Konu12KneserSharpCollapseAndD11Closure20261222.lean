@@ -4,8 +4,8 @@
   PCC-CAS-DAG Leaf-Only Eviction Zero-Zombie Closure (D11)
 
 Author: Alp Albayrak, Independent researcher, Istanbul, Turkiye (ORCID: 0009-0008-9737-4477)
-AI Contribution: Gemini Carbon (mulayimabi98@gmail.com)
-Package: KOMUTAN-DALGA-20261222-04-mulayimabi98 | Topic: KONU-12-NE-YAPABILIRIZ
+AI Contribution: Gemini Carbon (agent A)
+Package: KOMUTAN-DALGA-20261222-04-agent-a | Topic: KONU-12-NE-YAPABILIRIZ
 Toolchain: Pure-Init Lean 4 (zero Mathlib imports, zero sorry, zero axiom, zero native_decide, zero decide).
 
 ## Scope Disclosure (KANIT KURALLARI b — What Is Proved vs What Is Not Proved)

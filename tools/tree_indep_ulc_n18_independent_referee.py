@@ -4,7 +4,7 @@ Tree Independence Polynomials: Real-Rootedness R(n) vs Newton Ultra-Log-Concavit
 and Gap U(n) = N(n) - R(n) across n = 1..18 (205,004 unlabeled trees, OEIS A000055).
 
 Task: IS-KESIF-01-TREE-ULC-OEIS-CIFT-HAKEM | Track: KONU-10-DISIPLINLERARASI-BILIM
-Referee Account: fsporkulubu9@gmail.com (COI=0 independent from producer hortazork@gmail.com)
+Referee Account: agent D (COI=0 independent from producer agent A)
 Currency policy (KURAL-3): Only USD text is permitted; ASCII-36 is forbidden (chr(36) == 0).
 
 Methodological Independence from tools/tree_indep_newton_vs_real_rooted_verifier.py:

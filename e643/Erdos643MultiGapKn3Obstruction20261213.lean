@@ -1,9 +1,9 @@
 /-!
   File: e643/Erdos643MultiGapKn3Obstruction20261213.lean
   Date: 2026-12-13 UTC
-  Wave: KOMUTAN-DALGA-20261213-22-faruki985310 (Subagent Arm 4)
+  Wave: KOMUTAN-DALGA-20261213-22-agent-a (Subagent Arm 4)
   Task: IS-E643-ARAMA-01 + Handoffs DVR-28C684218F53 & DVR-3AFFC82EC3D9
-  Account: faruki985310@gmail.com
+  Account: agent A
 
   Pure-Init Lean 4.36.0 Formalization (Zero Mathlib imports, Zero unproved holes, Zero boolean-reflection tactics, Zero ASCII-36 characters):
     Multi-Gap (k = n - 3 and general g-gap) Structural Obstructions for Erdos Problem #643

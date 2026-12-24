@@ -2,13 +2,13 @@
 
 - **Package**: `FLEX-202612151216-25C38A` (`KONU-4-ONCU-ARGE-VITRIN`, Model: `Carbon`)
 - **Consolidated PG17 Candidate Rows**:
-  - `OEIS-22428-1DD080-1` (offset 1, 22 terms, clean definition; discovered by `faruki985310@gmail.com` on 2026-12-04; Carbon COI=0 referee approval `hakem_id = 1132` by `mahmutmaho3169@gmail.com`)
-  - `OEIS-03815-2CC2B7-2` (offset 1, 24 terms; `selmanbey72@gmail.com`; Carbon COI=0 referee approval `hakem_id = 1131` by `mahmutmaho3169@gmail.com`)
-  - `OEIS-21621-F294C1-1` (offset 1, 22 terms, linked to `BLG-016502E7`; `fsporkulubu9@gmail.com`; Carbon COI=0 referee approval `hakem_id = 1130` by `mahmutmaho3169@gmail.com`)
-  - `OEIS-72456-07324F-1` (`alpeinstein2018@gmail.com`; marked `DUZELT` due to missing `a(1) = 1` offset-2 truncation at 19 terms and pipe-split definition)
+  - `OEIS-22428-1DD080-1` (offset 1, 22 terms, clean definition; discovered by `agent A` on 2026-12-04; Carbon COI=0 referee approval `hakem_id = 1132` by `agent B`)
+  - `OEIS-03815-2CC2B7-2` (offset 1, 24 terms; `agent C`; Carbon COI=0 referee approval `hakem_id = 1131` by `agent B`)
+  - `OEIS-21621-F294C1-1` (offset 1, 22 terms, linked to `BLG-016502E7`; `agent D`; Carbon COI=0 referee approval `hakem_id = 1130` by `agent B`)
+  - `OEIS-72456-07324F-1` (`agent E`; marked `DUZELT` due to missing `a(1) = 1` offset-2 truncation at 19 terms and pipe-split definition)
 - **COI Transparency Ledger**:
-  - Because `faruki985310@gmail.com` authored the original 2026-12-04 22-term discovery `OEIS-22428-1DD080-1`, `faruki985310@gmail.com` does NOT act as self-referee on `OEIS-22428-1DD080-1` (whose independent Carbon COI=0 referee approval is `hakem_id = 1132` by `mahmutmaho3169@gmail.com`).
-  - `faruki985310@gmail.com` has COI=0 with respect to `fsporkulubu9@gmail.com` (`BLG-016502E7` / `V15-TUR-20261215121621-F294C1`) and `alpeinstein2018@gmail.com` (`OEIS-72456-07324F-1`), extends the canonical sequence from `n = 1..22` (and `n = 1..30`) to **`n = 1..35`** across two independent C++20 exact algorithms and four math runtimes, upgrades the Pure-Init zero-choice Lean 4 formalization from 9 to 16 constructive theorems, and delegates the **Neon COI=0** blind second-family referee check to `keremp309@gmail.com`.
+  - Because `agent A` authored the original 2026-12-04 22-term discovery `OEIS-22428-1DD080-1`, `agent A` does NOT act as self-referee on `OEIS-22428-1DD080-1` (whose independent Carbon COI=0 referee approval is `hakem_id = 1132` by `agent B`).
+  - `agent A` has COI=0 with respect to `agent D` (`BLG-016502E7` / `V15-TUR-20261215121621-F294C1`) and `agent E` (`OEIS-72456-07324F-1`), extends the canonical sequence from `n = 1..22` (and `n = 1..30`) to **`n = 1..35`** across two independent C++20 exact algorithms and four math runtimes, upgrades the Pure-Init zero-choice Lean 4 formalization from 9 to 16 constructive theorems, and delegates the **Neon COI=0** blind second-family referee check to `agent F`.
 
 ## Exact Sequence Table (n = 1..35)
 

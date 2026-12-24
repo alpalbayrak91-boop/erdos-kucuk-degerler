@@ -1,6 +1,6 @@
 /-!
 # COI=0 Independent Verification & Extended Face-Locus Witnesses for C_12 (k = 6) 6-DPP over Z[sqrt(3)]
-Package: FLEX-202612101451-96F060 | Account: gugilokan7 | Date: 2026-12-13
+Package: FLEX-202612101451-96F060 | Account: agent A | Date: 2026-12-13
 -/
 
 namespace C12K6COI0

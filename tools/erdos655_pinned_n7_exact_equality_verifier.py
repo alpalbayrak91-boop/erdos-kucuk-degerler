@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 AlpLab Research
 # SPDX-License-Identifier: MIT
-"""Erdos Problem #655 (IS-ATAYLAN-CF6740): Exact Equality M_{N4 cap A2}(7) = M_{G cap A2}(7) = 4.
+"""Erdos Problem #655 (IS-AGENT-B-CF6740): Exact Equality M_{N4 cap A2}(7) = M_{G cap A2}(7) = 4.
 
 Two-sided machine verifier:
   1. Upper Bound (NEW): Explicit 7-point algebraic witness X7 in Z[sqrt(3), sqrt(11)]^2
@@ -33,7 +33,7 @@ import sys
 from collections import Counter
 from typing import Any, Dict, List, Tuple
 
-IS_ID = "IS-ATAYLAN-CF6740"
+IS_ID = "IS-AGENT-B-CF6740"
 COST_USD = "0.0000 USD"
 
 

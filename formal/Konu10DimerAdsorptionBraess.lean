@@ -2,7 +2,7 @@
 # Monomer-Dimer Adsorption Braess Paradox on Trees: Universal Theorems
 
 Author: Alp Albayrak (ORCID: 0009-0008-9737-4477)
-Package: SAAT-hortazork-202612051205 | KONU-10-DISIPLINLERARASI-BILIM
+Package: SAAT-agent-a-202612051205 | KONU-10-DISIPLINLERARASI-BILIM
 
 ## What This File Proves (Universally over Nat, 0 sorry, 0 decide)
 1. `dimer_braess_iff_exact` & `dimer_tie_iff_exact`:

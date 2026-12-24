@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""COI=0 Blind Referee Verification Suite for KOTA-K3-alpess758-202612090450.
+"""COI=0 Blind Referee Verification Suite for KOTA-K3-agent-a-202612090450.
 
 Independently audits three ADAY findings from separate accounts:
-  1. BLG-8C003533 (hortazork@gmail.com): C_n 2-chord Geodetic Braess B_2(5..15) & G_11.
-  2. BLG-10A23D31 (parska97@gmail.com): Mathoverflow235893.mathoverflow_260589.
-  3. BLG-16811DDC (alpeinstein2018@gmail.com): Fibonacci-difference Hamiltonian P_F/C_F & Pure-Init Lean.
+  1. BLG-8C003533 (agent B): C_n 2-chord Geodetic Braess B_2(5..15) & G_11.
+  2. BLG-10A23D31 (agent C): Mathoverflow235893.mathoverflow_260589.
+  3. BLG-16811DDC (agent D): Fibonacci-difference Hamiltonian P_F/C_F & Pure-Init Lean.
 """
 
 from collections import deque

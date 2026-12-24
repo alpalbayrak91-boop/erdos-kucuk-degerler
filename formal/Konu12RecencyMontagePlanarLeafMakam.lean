@@ -9,10 +9,10 @@
     Track B (T6-T10): Planar 2-Loop Leaf Venation Kirchhoff Determinant, Virtual-Ground Mode Split,
                       Universal 1-Loop Marginal Herbivory Lower Bound (> 22) vs 2-Loop Dicot Witness (< 15)
     Track C (T11-T20): COI=0 Formal Audits & Repairs:
-      - mulayimabi98 Sethares 53-TET: Odd-Farey Dyadic Exclusion & Hybrid Register-Inversion Duality
+      - agent A Sethares 53-TET: Odd-Farey Dyadic Exclusion & Hybrid Register-Inversion Duality
       - pro-11 AlleeHydra (Non-Vacuous Homogeneous Scale Repair + Witness), Circadian Ott-Antonsen
         Phase-Gain Singularity, Zero-Decide Bando Traffic & Kozeny-Carman Witnesses
-      - veira8897 Steve Reich Clapping Music: Exact Vendi-2 Vertex Mirror Law & Half-Cycle Valley
+      - agent B Steve Reich Clapping Music: Exact Vendi-2 Vertex Mirror Law & Half-Cycle Valley
 -/
 
 namespace Konu12Dalga3
@@ -294,7 +294,7 @@ theorem T10_reticulate_2loop_strictly_beats_all_marginal_1loop (x y : Int)
 
 /-! ### Track C (T11-T20): COI=0 Formal Audits & Repairs -/
 
-/-- T11 (COI=0 Audit of mulayimabi98 Sethares 53-TET): Pure odd-harmonic spectra (2a+1, 2b+1)
+/-- T11 (COI=0 Audit of agent A Sethares 53-TET): Pure odd-harmonic spectra (2a+1, 2b+1)
     cannot form exact partial coincidences at octave (2/1), fifth (3/2), or fourth (4/3). -/
 theorem T11_odd_farey_dyadic_exclusion (a b : Nat) :
     2 * (2 * a + 1) ≠ (2 * b + 1) ∧
@@ -370,7 +370,7 @@ theorem T17_bando_and_kozeny_zero_decide_witnesses :
     (19 * 173 * 827 < 1000 * (3000 - 173) ∧ 1000 * (3000 - 300) < 13 * 300 * 700) := by
   refine ⟨⟨by omega, by omega⟩, ⟨by omega, by omega⟩⟩
 
-/-- T18 (COI=0 Audit of veira8897 Steve Reich Clapping Music): Exact Order-2 Vendi beat-state
+/-- T18 (COI=0 Audit of agent B Steve Reich Clapping Music): Exact Order-2 Vendi beat-state
     denominator vertex factorization for N=12, w=8:
     c^2 + 2*(8 - c)^2 + (c - 4)^2 = 4 * ((c - 5)^2 + 11). -/
 theorem T18_reich_beat_vendi_vertex_factorization (c : Int) :

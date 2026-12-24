@@ -11,7 +11,7 @@
  * Compile: gcc -O3 -Wall -Wextra graph_burning_trees_referee_n21.c -o graph_burning_trees_referee_n21
  * Run:     ./graph_burning_trees_referee_n21 21
  *
- * Referee: mulayimabi98@gmail.com (Neon, COI=0 vs original producer hortazork@gmail.com)
+ * Referee: agent A (Neon, COI=0 vs original producer agent B)
  * Paket: FLEX-202612021827-998E57
  */
 #include <stdio.h>

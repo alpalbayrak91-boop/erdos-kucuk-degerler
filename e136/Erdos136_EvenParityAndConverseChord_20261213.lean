@@ -1,6 +1,6 @@
 /-
 Erdos Problem #136 — Pure-Init Lean 4 Formal Verification (Zero Mathlib Imports, 0 sorry)
-Package: DALGA-E136-121315-faruki9853 (2026-12-13)
+Package: DALGA-E136-121315-agent-a (2026-12-13)
 Theorems:
   1. even_n_p3_equals_isolated_sum: For all m >= 1, n = 2m, k = 2m - 1, any {P_3, K_2}-forest
      edge-partition of K_{2m} satisfies sum a_j = sum iso_j (P = X_0 conservation law).
