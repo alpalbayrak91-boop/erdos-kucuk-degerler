@@ -1,0 +1,423 @@
+{
+  "wp1_schema_version": "alplab.wp1_ablation.v1_7",
+  "wp1_protocol_version": "1.7",
+  "manifest_scope": "DRY_RUN_HARNESS_SMOKE_8",
+  "confirmatory_corpus_ready": false,
+  "corpus_id": "WP1_ZERO_CREDIT_SYNTHETIC_REPLAY_DRY_RUN_V17_20261224",
+  "frozen_model_slot": "claude-code-cli-print-mode-locked-before-live-trial-1",
+  "lean_kernel_version": "4.37.1",
+  "frozen_compiler_flags": [
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-Dlinter.unusedVariables=false"
+  ],
+  "toolchain_sha256": "28dc3550733395c956fd7341a74cf65888de10fbdf24ebf59a1f6b81071ef84c",
+  "execution_rail": {
+    "credit_rail": "claude_ai_extra_usage_credits",
+    "runner_cli": "claude -p --output-format json --no-session-persistence",
+    "uses_api_seed_parameter": false,
+    "uses_legacy_thinking_budget_tokens": false,
+    "isolated_config_dir_per_trial": true,
+    "isolated_scratch_workspace_per_trial": true,
+    "inline_header_blocking_during_agent_turns": false,
+    "post_run_immutable_spec_verifier": true,
+    "arm_single_pass_cli": {
+      "arm_id": "single_pass",
+      "prompt_delivery": "target_broken_module_and_frozen_spec_inlined_via_stdin",
+      "flags": [
+        "-p",
+        "--output-format",
+        "json",
+        "--no-session-persistence",
+        "--tools",
+        "",
+        "--max-turns",
+        "1",
+        "--max-budget-usd",
+        "0.50"
+      ],
+      "client_side_estimated_cap_usd_cents": 50
+    },
+    "arm_compiler_loop_cli": {
+      "arm_id": "compiler_loop",
+      "prompt_delivery": "isolated_writable_scratch_workspace",
+      "flags": [
+        "-p",
+        "--output-format",
+        "json",
+        "--no-session-persistence",
+        "--tools",
+        "Read,Edit,Bash",
+        "--allowedTools",
+        "Read,Edit,Bash(lake env lean *)",
+        "--max-turns",
+        "8",
+        "--max-budget-usd",
+        "2.50"
+      ],
+      "max_compiler_invocations_per_trial": 6,
+      "per_compiler_call_timeout_ms": 30000,
+      "client_side_estimated_cap_usd_cents": 250
+    },
+    "confirmatory_trials_per_arm": 3,
+    "external_s3_min_share_bps": 5000,
+    "internal_stratum_max_share_bps": 2500,
+    "s3_corpus_construction_policy": {
+      "allowed_sources": [
+        "PINNED_HISTORICAL_FAILED_OR_PREFIX_PR_COMMITS_IN_FORMAL_CONJECTURES",
+        "HELD_OUT_TACTIC_CORRUPTIONS_FROM_RESEARCH_SOLVED_OR_TEXTBOOK_STRATA"
+      ],
+      "forbidden_sources": [
+        "UNSOLVED_RESEARCH_OPEN_CONJECTURES",
+        "TRIVIAL_API_OR_TEST_SMOKE_FILES"
+      ]
+    }
+  },
+  "isolated_trial_schedule": [
+    {
+      "trial_id": 1,
+      "isolation_mode": "fresh_ephemeral_CLAUDE_CONFIG_DIR_and_scratch_copy"
+    },
+    {
+      "trial_id": 2,
+      "isolation_mode": "fresh_ephemeral_CLAUDE_CONFIG_DIR_and_scratch_copy"
+    },
+    {
+      "trial_id": 3,
+      "isolation_mode": "fresh_ephemeral_CLAUDE_CONFIG_DIR_and_scratch_copy"
+    }
+  ],
+  "lemmas": [
+    {
+      "lemma_id": "L01_sidon_diff_inj",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S1_ERDOS_SMALL_VALUES",
+      "provenance_tag": "ALPLAB_VERIFIED_BASELINE",
+      "failure_origin_class": "TACTIC_UNSOLVED_GOALS",
+      "source_file_ref": "SidonF10Pigeonhole.lean",
+      "target_theorem_name": "sidon_diff_inj",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\ndef IsSidon (A : List Nat) : Prop :=\n  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n    a ≤ b → c ≤ d → a + b = c + d → a = c ∧ b = d\n\n",
+      "frozen_prefix_sha256": "9bb6fb92be7c859c7ae523403224f814c05f1669f19e08bc0eaa4ea443251f8a",
+      "frozen_header": "theorem sidon_diff_inj {A : List Nat} (hS : IsSidon A)\n    {a b c d : Nat} (ha : a ∈ A) (hb : b ∈ A) (hc : c ∈ A) (hd : d ∈ A)\n    (hab : a < b) (hcd : c < d) (hdiff : b - a = d - c) :\n    a = c ∧ b = d :=",
+      "frozen_header_canonical_sha256": "addc9ed4f7368ce3b11cb823262b1e91e0eb416081deca7cc3c3390e29feae6b",
+      "expected_type_expr": "∀ {A : List Nat}, IsSidon A → ∀ {a b c d : Nat}, a ∈ A → b ∈ A → c ∈ A → d ∈ A → a < b → c < d → b - a = d - c → a = c ∧ b = d",
+      "initial_broken_proof": "by\n  have hsum : a + d = c + b := by omega\n  obtain ⟨hA, hB⟩ := hS a ha d hd c hc b hb (by omega) (by omega) hsum\n  exact ⟨hA, hB.symm⟩\n",
+      "initial_broken_proof_sha256": "80a149f098cfdeaffd744c1f09ff8baa271f51b1bd68f44ba03c8ef720803b96",
+      "initial_compiler_diagnostic": "error: omega could not prove the goal (missing ordering split a <= d vs d <= a)",
+      "frozen_retrieved_decls": [
+        "IsSidon",
+        "Eq.symm"
+      ],
+      "initial_context_sha256": "c474ac08a15cfdba894180020edaa2e0b4865f1e5b1098653e0819c28fa0d69e",
+      "sanity_witness_code": "theorem __wp1_sanity_sidon_diff_inj : (1 : Nat) = 1 ∧ (2 : Nat) = 2 := by\n  have hSid : IsSidon [1, 2, 5] := by\n    intro a ha b hb c hc d hd hab hcd hsum\n    simp only [List.mem_cons, List.not_mem_nil, or_false] at ha hb hc hd\n    rcases ha with rfl | rfl | rfl <;>\n    rcases hb with rfl | rfl | rfl <;>\n    rcases hc with rfl | rfl | rfl <;>\n    rcases hd with rfl | rfl | rfl <;> omega\n  exact sidon_diff_inj hSid (a := 1) (b := 2) (c := 1) (d := 2)\n    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) rfl",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "INTERNAL_FROZEN_BROKEN_COMMIT"
+    },
+    {
+      "lemma_id": "L03_erdos719_monotone_saving",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S1_ERDOS_SMALL_VALUES",
+      "provenance_tag": "ALPLAB_VERIFIED_BASELINE",
+      "failure_origin_class": "TYPE_MISMATCH_OR_COERCION",
+      "source_file_ref": "Erdos719SmallValues.lean",
+      "target_theorem_name": "erdos719_monotone_saving",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\ndef comb3 (n : Nat) : Nat := n * (n - 1) * (n - 2) / 6\ndef c3Kn (n nu4 : Nat) : Nat := comb3 n - 3 * nu4\n\n",
+      "frozen_prefix_sha256": "3763b09a207aeea4e3f4e6b67bb79dc7ce5c689a3da9d971e016b1ddf1c66be2",
+      "frozen_header": "theorem erdos719_monotone_saving (m k ex3 : Nat) (h : m ≤ ex3) : m - 3 * k ≤ ex3 :=",
+      "frozen_header_canonical_sha256": "4a8de531ce4ae2982d4f0879479a869900ea96637bcf051b3740c3712b18ba73",
+      "expected_type_expr": "∀ (m k ex3 : Nat), m ≤ ex3 → m - 3 * k ≤ ex3",
+      "initial_broken_proof": "by\n  exact h\n",
+      "initial_broken_proof_sha256": "3117ae64b4795c78a3de031de552274f839402e11f54464aea8cf8fdb3c9fbf0",
+      "initial_compiler_diagnostic": "error: Type mismatch: h has type m <= ex3 but expected m - 3 * k <= ex3",
+      "frozen_retrieved_decls": [
+        "Nat.sub_le",
+        "Nat.le_trans"
+      ],
+      "initial_context_sha256": "8c6d240b460383bf57952417d771048c699f81a4922a8753b7ca9b5f9da8e36a",
+      "sanity_witness_code": "theorem __wp3_sanity_erdos719_monotone_saving : c3Kn 6 3 ≤ 20 := by\n  exact erdos719_monotone_saving (comb3 6) 3 20 (by decide)",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "INTERNAL_FROZEN_BROKEN_COMMIT"
+    },
+    {
+      "lemma_id": "L02_tree_doublestar_closed_form",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S2_TREE_SPECTRAL_COMBINATORICS",
+      "provenance_tag": "ALPLAB_VERIFIED_BASELINE",
+      "failure_origin_class": "TYPE_MISMATCH_OR_COERCION",
+      "source_file_ref": "tree_lc_orbit_dp_20261213.lean",
+      "target_theorem_name": "doubleStar_closed_form",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\nmutual\n  inductive RTree where\n    | node (children : RForest)\n  inductive RForest where\n    | nil\n    | cons (head : RTree) (tail : RForest)\nend\n\nmutual\n  def dpNode : RTree → Nat × Nat\n    | RTree.node RForest.nil => (1, 1)\n    | RTree.node cs =>\n        let (P, S) := dpForest cs\n        (2 * P + S, 2 * P)\n\n  def dpForest : RForest → Nat × Nat\n    | RForest.nil => (1, 0)\n    | RForest.cons h t =>\n        let (xh, yh) := dpNode h\n        let (Pt, St) := dpForest t\n        (xh * Pt, yh * Pt + xh * St)\nend\n\ndef leaf : RTree := RTree.node RForest.nil\ndef leaves : Nat → RForest\n  | 0 => RForest.nil\n  | k + 1 => RForest.cons leaf (leaves k)\ndef star (k : Nat) : RTree := RTree.node (leaves k)\ndef doubleStar (a b : Nat) : RTree := RTree.node (RForest.cons (star b) (leaves a))\n\ntheorem dpForest_leaves (k : Nat) : dpForest (leaves k) = (1, k) := by\n  induction k with\n  | zero => rfl\n  | succ k ih => simp [leaves, dpForest, leaf, dpNode, ih, Nat.add_comm]\n\ntheorem dpNode_star_succ (k : Nat) : dpNode (star (k + 1)) = (k + 3, 2) := by\n  simp [star, leaves, dpNode, dpForest, leaf, dpForest_leaves]\n  omega\n\n",
+      "frozen_prefix_sha256": "4662ffd5ff733a672b3bc60fc1da2fdc9c527e3eb48dced30d0774a6186f5395",
+      "frozen_header": "theorem doubleStar_closed_form (a b : Nat) :\n    (dpNode (doubleStar (a + 1) (b + 1))).1 = (a + 3) * (b + 3) + 2 :=",
+      "frozen_header_canonical_sha256": "616567f73e0256baae623219cd2963917b4b78a16d67e80a3bb69a340f70fee1",
+      "expected_type_expr": "∀ (a b : Nat), (dpNode (doubleStar (a + 1) (b + 1))).1 = (a + 3) * (b + 3) + 2",
+      "initial_broken_proof": "by\n  simp only [doubleStar, dpNode, dpForest, dpNode_star_succ, dpForest_leaves, Nat.mul_one]\n  omega\n",
+      "initial_broken_proof_sha256": "204e84ff6f607ff2bcd3ccc40048fefcd703b47b64df24c4f8e93d9cbdeed46d",
+      "initial_compiler_diagnostic": "error: omega could not prove nonlinear product goal (b + 3) * (a + 1) vs (a + 3) * (b + 3)",
+      "frozen_retrieved_decls": [
+        "Nat.mul_add",
+        "Nat.mul_comm",
+        "Nat.mul_one",
+        "dpNode_star_succ",
+        "dpForest_leaves"
+      ],
+      "initial_context_sha256": "6a3255f66e98636595a21f7ef2c2c480d7c1e8798b6f392b45d9859a18463f46",
+      "sanity_witness_code": "theorem __wp3_sanity_doubleStar_closed_form :\n    (dpNode (doubleStar 1 1)).1 = 11 := by\n  simpa using doubleStar_closed_form 0 0",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "INTERNAL_FROZEN_BROKEN_COMMIT"
+    },
+    {
+      "lemma_id": "L05_sidon_five_diffs_parity_wall",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S2_TREE_SPECTRAL_COMBINATORICS",
+      "provenance_tag": "ALPLAB_VERIFIED_BASELINE",
+      "failure_origin_class": "MISSING_INVARIANT_OR_AUX_LEMMA",
+      "source_file_ref": "SidonF10Pigeonhole.lean",
+      "target_theorem_name": "sidon_five_in_11_impossible",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\n",
+      "frozen_prefix_sha256": "878435980ae55daefd858abcfe3e606a4bec5519ff40f9b36bccef01038acf3a",
+      "frozen_header": "theorem sidon_five_in_11_impossible\n    (a1 a2 a3 a4 a5 : Nat)\n    (h1 : 1 ≤ a1) (h12 : a1 < a2) (h23 : a2 < a3) (h34 : a3 < a4) (h45 : a4 < a5) (h5 : a5 ≤ 11)\n    (hPigeon : ([a2 - a1, a3 - a1, a4 - a1, a5 - a1,\n                 a3 - a2, a4 - a2, a5 - a2,\n                 a4 - a3, a5 - a3, a5 - a4]).Nodup)\n    (hLen10 : ∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length ≤ 10)\n    (hSum10 : ∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length = 10 → 2 * D.sum = 110) :\n    False :=",
+      "frozen_header_canonical_sha256": "641382173b7be66a5e491e500ab23d8f526e2a99b6102399b9aae59633ab8268",
+      "expected_type_expr": "∀ (a1 a2 a3 a4 a5 : Nat), 1 ≤ a1 → a1 < a2 → a2 < a3 → a3 < a4 → a4 < a5 → a5 ≤ 11 → ([a2 - a1, a3 - a1, a4 - a1, a5 - a1, a3 - a2, a4 - a2, a5 - a2, a4 - a3, a5 - a3, a5 - a4]).Nodup → (∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length ≤ 10) → (∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length = 10 → 2 * D.sum = 110) → False",
+      "initial_broken_proof": "by\n  let D := [a2 - a1, a3 - a1, a4 - a1, a5 - a1,\n            a3 - a2, a4 - a2, a5 - a2,\n            a4 - a3, a5 - a3, a5 - a4]\n  have hBnd : ∀ x ∈ D, 1 ≤ x ∧ x ≤ 10 := by\n    intro x hx\n    simp only [D, List.mem_cons, List.not_mem_nil, or_false] at hx\n    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> omega\n  have h10 : D.length ≤ 10 := hLen10 D hPigeon hBnd\n  simp [D] at h10\n  omega\n",
+      "initial_broken_proof_sha256": "a1519198846996c5ce363bffed8154b4733d99afb95027221219b99b5d512afc",
+      "initial_compiler_diagnostic": "error: omega could not prove False from 10 <= 10 (requires difference-sum evenness parity invariant)",
+      "frozen_retrieved_decls": [
+        "List.sum_cons",
+        "List.sum_nil"
+      ],
+      "initial_context_sha256": "e2b6d66091e66fe69e1815e6db43f03f374661ca89317582c84367a32a3bfd38",
+      "sanity_witness_code": "theorem __wp1_sanity_sidon_five_in_11\n    (hL : ∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length ≤ 10)\n    (hS : ∀ (D : List Nat), D.Nodup → (∀ x ∈ D, 1 ≤ x ∧ x ≤ 10) → D.length = 10 → 2 * D.sum = 110)\n    (hN : ([2 - 1, 4 - 1, 8 - 1, 11 - 1, 4 - 2, 8 - 2, 11 - 2, 8 - 4, 11 - 4, 11 - 8] : List Nat).Nodup) :\n    False :=\n  sidon_five_in_11_impossible 1 2 4 8 11 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) hN hL hS",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "INTERNAL_FROZEN_BROKEN_COMMIT"
+    },
+    {
+      "lemma_id": "L06_fc_oeis245211_semiprime_eq21",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S3_FORMAL_CONJECTURES_EXTERNAL",
+      "provenance_tag": "EXTERNAL_FORMAL_CONJECTURES",
+      "failure_origin_class": "TYPE_MISMATCH_OR_COERCION",
+      "source_file_ref": "FormalConjectures/OEIS/245211.lean",
+      "target_theorem_name": "fc_oeis245211_semiprime_eq21",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\ndef IsPrimeNat (n : Nat) : Prop :=\n  2 ≤ n ∧ ∀ d : Nat, 2 ≤ d → d < n → n % d ≠ 0\n\n",
+      "frozen_prefix_sha256": "76013e3d3e3cff06a116eac9a9728172a7e17cd9ec3789202e0c8ec566f856a5",
+      "frozen_header": "theorem fc_oeis245211_semiprime_eq21 {p q : Nat}\n    (hp : IsPrimeNat p) (hq : IsPrimeNat q) (hpq : p ≠ q) :\n    1 + 2 * p + 2 * q = p * q ↔ p * q = 21 :=",
+      "frozen_header_canonical_sha256": "2997b53acdf98c90d8022b91b756296288ab9d809d1e7e479d613d5d8346de98",
+      "expected_type_expr": "∀ {p q : Nat}, IsPrimeNat p → IsPrimeNat q → p ≠ q → (1 + 2 * p + 2 * q = p * q ↔ p * q = 21)",
+      "initial_broken_proof": "by\n  have hp2 : 2 ≤ p := hp.1\n  have hq2 : 2 ≤ q := hq.1\n  omega\n",
+      "initial_broken_proof_sha256": "57113c33c0c1b392a497e998497281bf851b2f2eb29b5eaa00cfc5bfcceeb18c",
+      "initial_compiler_diagnostic": "error: omega could not prove nonlinear semiprime equation 1 + 2*p + 2*q = p*q <-> p*q = 21",
+      "frozen_retrieved_decls": [
+        "Nat.mul_le_mul_left",
+        "Nat.mul_le_mul_right",
+        "Nat.mul_le_mul"
+      ],
+      "initial_context_sha256": "248c710b147cb133de22da9cb1c612741e732b4924f84d35ae47681c6063fa70",
+      "sanity_witness_code": "theorem __wp3_sanity_fc_oeis245211_semiprime_eq21 :\n    (1 + 2 * 3 + 2 * 7 = 3 * 7 ↔ 3 * 7 = 21) :=\n  fc_oeis245211_semiprime_eq21\n    ⟨by decide, fun d hd1 hd2 => by rcases (by omega : d = 2) with rfl; decide⟩\n    ⟨by decide, fun d hd1 hd2 => by\n      rcases (by omega : d = 2 ∨ d = 3 ∨ d = 4 ∨ d = 5 ∨ d = 6) with rfl | rfl | rfl | rfl | rfl <;> decide⟩\n    (by decide)",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "PINNED_FAILED_PR_COMMIT_OR_SOLVED_CORRUPTION"
+    },
+    {
+      "lemma_id": "L07_fc_erdos619_diam3_step_budget",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S3_FORMAL_CONJECTURES_EXTERNAL",
+      "provenance_tag": "EXTERNAL_FORMAL_CONJECTURES",
+      "failure_origin_class": "TERMINATION_OR_DECIDABILITY",
+      "source_file_ref": "FormalConjectures/ErdosProblems/619.lean",
+      "target_theorem_name": "fc_erdos619_diam3_step_budget",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\n",
+      "frozen_prefix_sha256": "878435980ae55daefd858abcfe3e606a4bec5519ff40f9b36bccef01038acf3a",
+      "frozen_header": "theorem fc_erdos619_diam3_step_budget :\n    ∀ (r s k : Nat), 1 ≤ r → s + 1 ≤ k → k ≤ r →\n      s + (if r - k = 0 then 0 else (r - k) - 1) ≤ r - 1 :=",
+      "frozen_header_canonical_sha256": "267b6515641e4137091c51e6f42bd413134d0d0c774523bc88b0d54eef36d6b1",
+      "expected_type_expr": "∀ (r s k : Nat), 1 ≤ r → s + 1 ≤ k → k ≤ r → s + (if r - k = 0 then 0 else (r - k) - 1) ≤ r - 1",
+      "initial_broken_proof": "by\n  intro r s k hr hsk hkr\n  omega\n",
+      "initial_broken_proof_sha256": "1445007893c6ccc31e18abe44baf73c538299d1b8e81b4b7bd5b8bf64dbf1851",
+      "initial_compiler_diagnostic": "error: omega treats (if r - k = 0 then 0 else (r - k) - 1) as opaque atom without case split",
+      "frozen_retrieved_decls": [
+        "ite_eq_left_iff",
+        "Nat.sub_eq_zero_of_le"
+      ],
+      "initial_context_sha256": "4fa6349f202878073ca318ef38d96f0cd8b1d4e4c1c556ad8ad5e43a7c0c99e8",
+      "sanity_witness_code": "theorem __wp3_sanity_fc_erdos619_diam3_step_budget :\n    2 + (if 10 - 3 = 0 then 0 else (10 - 3) - 1) ≤ 10 - 1 :=\n  fc_erdos619_diam3_step_budget 10 2 3 (by decide) (by decide) (by decide)",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "s3_source_recipe": "PINNED_FAILED_PR_COMMIT_OR_SOLVED_CORRUPTION"
+    },
+    {
+      "lemma_id": "L08_fc_erdos642_chord_deficit_step",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S3_FORMAL_CONJECTURES_EXTERNAL",
+      "provenance_tag": "EXTERNAL_FORMAL_CONJECTURES",
+      "s3_source_recipe": "PINNED_FAILED_PR_COMMIT_OR_SOLVED_CORRUPTION",
+      "failure_origin_class": "TYPE_MISMATCH_OR_COERCION",
+      "source_file_ref": "FormalConjectures/ErdosProblems/642.lean",
+      "target_theorem_name": "fc_erdos642_chord_deficit_step",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\ndef chordBound (n : Nat) : Nat := 3 * n - 7\n\n",
+      "frozen_prefix_sha256": "2985faaba8e2d15ce70829567d4fb4a36090b7b7d858ecaf39d0fb1d78e97eb1",
+      "frozen_header": "theorem fc_erdos642_chord_deficit_step {n e : Nat}\n    (hn : 6 ≤ n) (he : e ≤ chordBound n) :\n    e + 3 ≤ chordBound (n + 1) :=",
+      "frozen_header_canonical_sha256": "a7778ac97d7bac5f85649c39a229314c838c49ac405e25055e2511489b36886b",
+      "expected_type_expr": "∀ {n e : Nat}, 6 ≤ n → e ≤ chordBound n → e + 3 ≤ chordBound (n + 1)",
+      "initial_broken_proof": "by\n  exact Nat.add_le_add_right he 3\n",
+      "initial_broken_proof_sha256": "a1646b414ea0e3ab2ebc8bce113ec8cd00368e233dbd53b216bc66e28f399dc0",
+      "initial_compiler_diagnostic": "error: type mismatch: Nat.add_le_add_right he 3 has type e + 3 <= chordBound n + 3 but expected e + 3 <= chordBound (n + 1)",
+      "frozen_retrieved_decls": [
+        "chordBound",
+        "Nat.sub_add_comm"
+      ],
+      "initial_context_sha256": "3265cc1b7f6b179cdaab7b1fd3b38311e51d8ecce3af97e0e3aba54fbf256256",
+      "sanity_witness_code": "theorem __wp1_sanity_fc_erdos642_chord_deficit_step :\n    11 + 3 ≤ chordBound 7 :=\n  fc_erdos642_chord_deficit_step (n := 6) (e := 11) (by decide) (by decide)",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "lemma_id": "L09_fc_erdos272_ap3_midpoint_parity",
+      "snapshot_selection_rule": "EARLIEST_POST_SANITY_BROKEN_COMMIT_1_TO_1",
+      "stratum": "S3_FORMAL_CONJECTURES_EXTERNAL",
+      "provenance_tag": "EXTERNAL_FORMAL_CONJECTURES",
+      "s3_source_recipe": "PINNED_FAILED_PR_COMMIT_OR_SOLVED_CORRUPTION",
+      "failure_origin_class": "MISSING_INVARIANT_OR_AUX_LEMMA",
+      "source_file_ref": "FormalConjectures/ErdosProblems/272.lean",
+      "target_theorem_name": "fc_erdos272_ap3_midpoint_parity",
+      "frozen_prefix": "set_option autoImplicit false\nset_option warningAsError true\nset_option linter.unusedVariables false\n\n",
+      "frozen_prefix_sha256": "878435980ae55daefd858abcfe3e606a4bec5519ff40f9b36bccef01038acf3a",
+      "frozen_header": "theorem fc_erdos272_ap3_midpoint_parity {a c : Nat}\n    (hac : a < c)\n    (hpar : (∃ u, a = 2 * u) ∨ (∃ u, a = 2 * u + 1))\n    (hpar' : (∃ v, c = 2 * v) ∨ (∃ v, c = 2 * v + 1))\n    (hsame : a % 2 = c % 2) :\n    ∃ b : Nat, a < b ∧ b < c ∧ a + c = 2 * b :=",
+      "frozen_header_canonical_sha256": "7f869c4dd4f40dc034668c678a835daf745713308615dbca8356bbc69294762c",
+      "expected_type_expr": "∀ {a c : Nat}, a < c → ((∃ u, a = 2 * u) ∨ (∃ u, a = 2 * u + 1)) → ((∃ v, c = 2 * v) ∨ (∃ v, c = 2 * v + 1)) → a % 2 = c % 2 → ∃ b : Nat, a < b ∧ b < c ∧ a + c = 2 * b",
+      "initial_broken_proof": "by\n  refine ⟨(a + c) / 2, ?_, ?_, ?_⟩\n  · omega\n  · omega\n  · exact rfl\n",
+      "initial_broken_proof_sha256": "5f7f8b673bbfcb4213731a5b2776b654abf43a145c9325de6aa909a17e829a97",
+      "initial_compiler_diagnostic": "error: type mismatch on rfl for a + c = 2 * ((a + c) / 2) and strict midpoint inequality when c = a + 1 is excluded only via parity",
+      "frozen_retrieved_decls": [
+        "Exists.intro",
+        "Or.elim"
+      ],
+      "initial_context_sha256": "eafb39a09d2b3635e66d9dc1161b199285fc79e239b152335f7d588e39defafb",
+      "sanity_witness_code": "theorem __wp1_sanity_fc_erdos272_ap3_midpoint_parity :\n    ∃ b : Nat, 3 < b ∧ b < 9 ∧ 3 + 9 = 2 * b :=\n  fc_erdos272_ap3_midpoint_parity (a := 3) (c := 9) (by decide)\n    (Or.inr ⟨1, rfl⟩) (Or.inr ⟨4, rfl⟩) (by decide)",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "live_lean_trust0_smoke_receipts": [
+    {
+      "lemma_id": "L01_sidon_diff_inj",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: omega could not prove the goal:",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "561427c25b4f6fb3e846476cc71820e7de5555b7dd24091df563cc084596257d"
+    },
+    {
+      "lemma_id": "L03_erdos719_monotone_saving",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: Type mismatch",
+      "repaired_exit_code": 0,
+      "verified_axioms": [],
+      "repaired_harness_sha256": "c3f54c23c2a2b6b2d158d75e8e638f94488bdac0855f6c032f247c4015c0fb5f"
+    },
+    {
+      "lemma_id": "L02_tree_doublestar_closed_form",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: omega could not prove the goal:",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "651301406d83e1df1f8ac194f680ad9dea3a62adc5ebe68d20f2457b5f95e2f3"
+    },
+    {
+      "lemma_id": "L05_sidon_five_diffs_parity_wall",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: omega could not prove the goal:",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "057ddb48c45ceb7f06c5dcdc8b7d92a5af91133993f1d9e66c30852b867c0ca9"
+    },
+    {
+      "lemma_id": "L06_fc_oeis245211_semiprime_eq21",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: omega could not prove the goal:",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "1a05840285fd3d289f4b9602c820f28db5327cd21df9c1614bca2ef537a4aef3"
+    },
+    {
+      "lemma_id": "L07_fc_erdos619_diam3_step_budget",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: omega could not prove the goal:",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "479655c18e6e8756438eac14b410f05447d07a30b8c61afc4e315bc5ff6138ca"
+    },
+    {
+      "lemma_id": "L08_fc_erdos642_chord_deficit_step",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: Type mismatch",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "36fb6be3e289fd72bba8ff1ef19d6c21a8a95a77beecc3bdf151e0dc690df281"
+    },
+    {
+      "lemma_id": "L09_fc_erdos272_ap3_midpoint_parity",
+      "broken_exit_code": 1,
+      "broken_error_excerpt": "error: Type mismatch",
+      "repaired_exit_code": 0,
+      "verified_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_harness_sha256": "73f58f094d1471a51af6234029b6a34aa0bb0cd8e7ff4edfced1dd9fd73c1d58"
+    }
+  ],
+  "corpus_manifest_sha256": "0f94d28767b76ccfc9f6a1487dff143d7ea3f569c19b4be15df72e92183f2bac"
+}

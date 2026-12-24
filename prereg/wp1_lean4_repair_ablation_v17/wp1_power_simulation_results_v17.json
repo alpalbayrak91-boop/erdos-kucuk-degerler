@@ -1,0 +1,228 @@
+{
+  "simulation_version": "wp1.power_calibration.v1_7",
+  "rng_seed": 20261224,
+  "monte_carlo_replicates_per_cell": 2000,
+  "sign_flip_permutations_per_replicate": 1000,
+  "baseline_arm_a_rate_bps": 3000,
+  "cross_arm_shared_difficulty_corr_bps": 5000,
+  "nominal_two_sided_alpha_bps": 500,
+  "unit_note": "All probabilities and rates are stored as integer basis points (10000 bps == 100 percent) for zero-float JSON determinism.",
+  "cells": [
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 395,
+      "naive_unclustered_mcnemar_reject_rate_bps": 770
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 5305,
+      "naive_unclustered_mcnemar_reject_rate_bps": 6425
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 6705,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7705
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 8670,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9180
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 375,
+      "naive_unclustered_mcnemar_reject_rate_bps": 1080
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 4600,
+      "naive_unclustered_mcnemar_reject_rate_bps": 6515
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 6240,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7810
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 8225,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9215
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 460,
+      "naive_unclustered_mcnemar_reject_rate_bps": 1560
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 4305,
+      "naive_unclustered_mcnemar_reject_rate_bps": 6890
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 5635,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7875
+    },
+    {
+      "n_lemmas": 80,
+      "trials_per_arm": 3,
+      "total_matched_runs": 480,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 7405,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9030
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 380,
+      "naive_unclustered_mcnemar_reject_rate_bps": 760
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 6220,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7255
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 7740,
+      "naive_unclustered_mcnemar_reject_rate_bps": 8570
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 3000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 9285,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9630
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 425,
+      "naive_unclustered_mcnemar_reject_rate_bps": 1140
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 5545,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7385
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 7265,
+      "naive_unclustered_mcnemar_reject_rate_bps": 8705
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 5000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 8950,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9580
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 0,
+      "clustered_signflip_reject_rate_bps": 440,
+      "naive_unclustered_mcnemar_reject_rate_bps": 1605
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1000,
+      "clustered_signflip_reject_rate_bps": 4990,
+      "naive_unclustered_mcnemar_reject_rate_bps": 7475
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1200,
+      "clustered_signflip_reject_rate_bps": 6530,
+      "naive_unclustered_mcnemar_reject_rate_bps": 8560
+    },
+    {
+      "n_lemmas": 100,
+      "trials_per_arm": 3,
+      "total_matched_runs": 600,
+      "icc_rho_bps": 7000,
+      "true_effect_delta_bps": 1500,
+      "clustered_signflip_reject_rate_bps": 8615,
+      "naive_unclustered_mcnemar_reject_rate_bps": 9500
+    }
+  ]
+}
