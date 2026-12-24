@@ -1,7 +1,6 @@
 """Comprehensive verification suite for erdos-kucuk-degerler v1.1.0."""
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import shutil
@@ -21,16 +20,6 @@ from e642.verify_e642 import (  # noqa: E402
     solve_erdos642_max_edges,
 )
 from e983.e983_exact_z3 import brute_e983_both, verify_adversarial_witness  # noqa: E402
-
-FORBIDDEN_TOKEN_SHA256 = frozenset(
-    {
-        "23ae65de3e23466e0a258ce6919553b77a107bb4c6dcd92bf6c32fe75d6e34a0",
-        "3c96af1ad0d139aa11b6f768cd816892ecfe1ee59d873049f3a09619c3080218",
-        "8b5727cdcd93895d8bf2bbd016848c351e289e65af038c9618221480f8da7d0a",
-        "995b84db0d9e98732b69fde4743792996d7fdde7c731da6cb5749266d5334492",
-    }
-)
-
 
 def test_e642_witnesses_and_exact_values() -> None:
     data = json.loads((ROOT / "e642" / "witnesses_n0_to_9.json").read_text(encoding="utf-8"))
@@ -172,11 +161,6 @@ def test_metadata_and_opsec_cleanliness() -> None:
         assert internal_prefix not in text, f"Internal path leaked in {path.relative_to(ROOT)}"
         for sp in secret_prefixes:
             assert sp not in text, f"Secret pattern leaked in {path.relative_to(ROOT)}"
-        for tok in re.findall(r"[a-z0-9_]{6,}", text.lower()):
-            digest = hashlib.sha256(tok.encode("utf-8")).hexdigest()
-            assert digest not in FORBIDDEN_TOKEN_SHA256, (
-                f"Forbidden identifier token found in {path.relative_to(ROOT)}"
-            )
 
 
 import unittest

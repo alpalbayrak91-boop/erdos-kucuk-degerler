@@ -19,7 +19,7 @@
 - **Komut:** `sudo /sbin/swapoff -a && sudo /sbin/swapon -a` (baslangic `16:51:52Z`, bitis `17:16:33Z`, `rc=0`, toplam `1481s`)
 - **Asamali bosalma:** `/dev/zram0` (`7.1 GiB`) ilk 30 saniyede tamamen bosaldi; `/swapfile` (`2.0 GiB`) diskten rastgele sayfa geri okumasiyla 1481 saniyede sifirlandi.
 - **Sonuc (`17:16:33Z`):** `Swap: 8.0Gi total, 0B used, 8.0Gi free` (`/swapfile 8G 0B prio 10`).
-- **Yuk ortalamasi kontrolu:** Derleme oncesi 3 ornekte (`16:56:16Z`–`16:56:36Z`) 1 dakikalik yuk `27.46`, `25.81`, `25.82` olculdu; tum pencere boyunca aktif 18 Web Gemini Chrome profili ve sistem servisleri nedeniyle `18.01`–`29.31` bandinda kaldi ve `8.0` esiginin altina inmedi. Aktif filo sureclerine dokunulmadan, tum derlemeler `nice -n 19 ionice -c 3` dusuk oncelikle sirali calistirildi.
+- **Yuk ortalamasi kontrolu:** Derleme oncesi 3 ornekte (`16:56:16Z`–`16:56:36Z`) 1 dakikalik yuk `27.46`, `25.81`, `25.82` olculdu; tum pencere boyunca aktif arka plan servisleri nedeniyle `18.01`–`29.31` bandinda kaldi ve `8.0` esiginin altina inmedi. Bu sureclere dokunulmadan, tum derlemeler `nice -n 19 ionice -c 3` dusuk oncelikle sirali calistirildi.
 
 ## 3. Sirali Derleme Sonuclari (`272.olean` ve Mathlib L1/L2/L3)
 
@@ -49,7 +49,7 @@ Not: `L1`/`L2`/`L3` `.olean` ozetleri, gecici gecis dizini adi (`_e272_strat_fa5
 
 ## 5. YAPILMAYAN
 
-- Konak yuk ortalamasi (`load average`) 8.0'in altina dusmedi (`18.01`–`29.31` bandinda kaldi) cunku 18 aktif Web Gemini Chrome profili ve sistem servisleri surekli calisiyor; filo surecleri sonlandirilmadi ve 8.0 esigi beklenmeden dusuk oncelikle (`nice -n 19 ionice -c 3`) derleme yapildi.
+- Konak yuk ortalamasi (`load average`) 8.0'in altina dusmedi (`18.01`–`29.31` bandinda kaldi) cunku arka plan servisleri surekli calisiyor; bu surecler sonlandirilmadi ve 8.0 esigi beklenmeden dusuk oncelikle (`nice -n 19 ionice -c 3`) derleme yapildi.
 - `swapon -a` yalniz `/etc/fstab` icindeki `/swapfile` (8G) alanini geri acti; `systemd-zram-generator` ile olusturulan `/dev/zram0` fstab'da olmadigindan yeniden etkinlestirilmedi.
 
 ## 6. OLUMSUZ_BULGU

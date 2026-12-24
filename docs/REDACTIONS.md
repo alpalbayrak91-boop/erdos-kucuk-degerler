@@ -8,9 +8,10 @@ proofs were not changed. The author keeps every original file under the digest i
   independent human referee. The same letter means the same run only within files that refer to each other.
 - Digests quoted elsewhere in this repository were updated to the "after" values. Archived releases
   with a DOI were not touched and still carry the "before" values.
-- Reason for every row: internal contact details removed.
+- Reason: internal contact details or account labels were removed, or only a digest, a size or a link
+  that points to such a file changed.
 
-## Changed files (569)
+## Changed files (571)
 
 | File | SHA-256 before | SHA-256 after |
 | --- | --- | --- |
@@ -57,7 +58,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `data/bootstrap_burning_o4_circ_trees_20261221.json` | `6f6dafc4d91f76c02619e839ef939cc5065be7fabb4b962660434767ad1f65a9` | `0bf2d1c350775aaafc89ac9aea8254de497d87021e24d50a29b28fb0fd44a2e0` |
 | `data/bootstrap_percolation_trees_strat_5717d1f6e3_n13_21.json` | `aec940252b3be9cc8daf0343384bd525d6f687d81e38088a9814de373656957e` | `09e174c0ab72e7b1c8ee437aa7801508130774c60ae89fcd08c52e78853a032f` |
 | `data/colab_vendi_ast_synth_81tests_STRAT-44CFA9A8F5.json` | `c0c106aab3a3dfcd71abd53c25b75d382ac9c56bf57a59f64d669d22c76679cf` | `11e658b827e76349ca99300fc797b4d4549ba96fff7f3f733bf8d64deae3901a` |
-| `data/e272_derleme_kaniti_manifest.json` | `76f354748da451de54cca53162ce5b2f0375f7ed49f8c0179857204d64a2832b` | `7062828a2356ed71ed3df2776a001db87aaed88982b71a0b5ed6c0bb8ba315db` |
+| `data/e272_derleme_kaniti_manifest.json` | `76f354748da451de54cca53162ce5b2f0375f7ed49f8c0179857204d64a2832b` | `7d4baf0fb2ec7a1fa3aceff66b3305665a84dfa77e2b3bd8a0605cc6c70a446c` |
 | `data/erdos272_bosluk123_modal_sat_results.json` | `e5d05e12e4f72852680504c8e565e5bb1c2888d373ecc54d06b5643ae9919e54` | `8686fae4538a39b068476e1cee34a6c2bcc65eb3e240650fca85fb14f394d33f` |
 | `data/erdos272_bosluk3a_interior_and_n13_15_cert.json` | `8bca60abc50a21819269046077e3db52d0da1f71dc1cccb84a93e15cb9adc6e7` | `6a9d449a0ce59ced8c4d04d2d861f3b3fa4fffcb846d6b68fb43290e27601c7a` |
 | `data/erdos272_n33_h4_case3_global_milp_witness.json` | `298f3325ec9c8fe21f6972f2cbcb84ce6d4ab00d5cb2d4b22e7019d8b4d924ca` | `04f2f968f1fa267f13edf72879f97ecfb718b9c3785e8a638f00f915588b1140` |
@@ -384,9 +385,9 @@ proofs were not changed. The author keeps every original file under the digest i
 | `reports/KOMUTAN_DALGA_20261220_08_MONOGRAFI.md` | `2ea2c89ca2645215966191ddb156351b512e2c2897cfc815c9a2a316a28af247` | `8d65adde4fe4d59652c0843dca5d101380996e8eafeed685c32b8e77dfcd4a98` |
 | `reports/KOMUTAN_DALGA_20261222_10_ERDOS_865_1189_980.md` | `cb7dee09c09b8d5154086a4083370c0bebf00853fe2363458be4693e15dad729` | `6ac6e26389268aee07c0fdc809ab7f18a4ca87af6345c53fc54285942f1bb770` |
 | `reports/RAPOR_IS_ERDOS_OEIS_05_P827.md` | `1fd1122047e51f4cec05aac8ee71ff5034dc0320f75d19c5045d0469d31b9b19` | `d6320f72f2b4088e1d7b5b1d29deae5c5108c15b51f254bd76fc6f74e3aaa55e` |
-| `reports/STRAT-0CC5BC5512_kuramoto_n8_lean_derleme_20261204.md` | `a99130768863ca8b8742eb8ab360b4d691ff4d251c22953e27ab9627759629fa` | `04ca2beefbae0e5919581662776e5b6c1e3e1c1b1dd2b7e031c51c42e872709d` |
+| `reports/STRAT-0CC5BC5512_kuramoto_n8_lean_derleme_20261204.md` | `a99130768863ca8b8742eb8ab360b4d691ff4d251c22953e27ab9627759629fa` | `0282b3073c9fc3559a1f59d9f679a107ed7f304f88f0e4f0b3adcea72c3408b3` |
 | `reports/STRAT-CD5CD79EA4_dogrulama_raporu.md` | `33fa0bf96df3b994a095ffe7e56913ac6d32c83d9b134209cc752624a6cf0d3d` | `07d07f9b1e55712ea840aad19e14f51fe24a3c37b768f4820da89493cc2cc9a2` |
-| `reports/STRAT-FA51B647C4_konak_swap_272_L1L2L3_dogrulama_20261204.md` | `1fa716cc7341f028978fba380705d4bbcf01324dd35bf5bf14718a272ee6f629` | `2e82d848ced689c3dda84f874594d3348a59d1248b03215f56d8a99c56a1ec23` |
+| `reports/STRAT-FA51B647C4_konak_swap_272_L1L2L3_dogrulama_20261204.md` | `1fa716cc7341f028978fba380705d4bbcf01324dd35bf5bf14718a272ee6f629` | `37536ff2898fc3e41611aaacfe336f10c76af74109531d2d520080cae346490f` |
 | `reports/ZAR14X20_W134_CMAX7_N7EQ18_4COL_LRAT_MONOGRAFI_20261221.md` | `892c0ad144481229cefb56df27133dd3398ce5bc55b078b039128ad641d50efe` | `0045823ee3b5be8423c3152e04616ddb081daff63fa359b6b3d04d4f749dd381` |
 | `reports/hp_fold_switch_neon_coi0_l4_l19_20261205.md` | `05166d1a7e0a9b7468e0580e09e3e2aaa6c5e501b32b8acbd906dbd996d63e0f` | `ca585748d560a8acc90c7f82acb7add2ea63d425fb48f0bcea0c831dfa442db4` |
 | `reports/strat_eb38622969_shannon_ramsey_v22_colab_report.md` | `bf3c23a75c73fd4b3c96394da7d837f4102a5f4b4837aced6bf8e19d29ca42cc` | `e35a6b3e5f0caa134b3c109a3165dec07c8d8e19b3d2b5a1f933f6802be0aa20` |
@@ -402,7 +403,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `results/zarankiewicz_k33_frontier_colab_20261208.json` | `b8154c46ea1e9ca982b4ac213714ac8b8b31f10fafdfbd1f4a1942f8cf602bd7` | `414dc4ffc7396f5f3fecbcbd9e371fd3ce97a1685ffed54202703ee820c2c9e3` |
 | `results/zarankiewicz_k33_hakem_agent_b_12040150.json` | `8685aeceb3fe9485d6ced65d46c3e3254a2f776468b3634f4051c1af5d036c85` | `e1f354878b4e1311850e3e8331f508a2445d11b8e87be537c3e4a25c83310d89` |
 | `scripts/erdos361_half_dual_verify.py` | `bf2e7c1aef7e3196be8e63c712e1b648ea23ca37b164193f6ba914090cb5c021` | `a935682ef2d5130218da7a0dd2cebb637bd053af94f7a9cef64e0f0a9a115755` |
-| `scripts/erdos361_half_n80_dual_verifier.py` | `9961879423d3f7b6ece1ed79c3aae1ce117a012bbd79d5b57b3d02111ecec2ee` | `6b180b195afe4537c61ba076c4280547acbad66153306daa8e34f920c46954a3` |
+| `scripts/erdos361_half_n80_dual_verifier.py` | `9961879423d3f7b6ece1ed79c3aae1ce117a012bbd79d5b57b3d02111ecec2ee` | `cb58b5ecf24b9780fc2e079c9fb89c67d0ee6e5ad048e2f633642abe2ba67ee4` |
 | `scripts/erdos614_k4_dual_verify.py` | `d14f5f373c9c36111edbcd5bcd86e075545c9546b7579e274ca22c4bef5d1a3b` | `e01f01223030c4cee369509f00a19380b9843fbc78f9d37d05157ee2b997303b` |
 | `scripts/erdos614_k4_extended_exact.py` | `ad1fb6b52269b956afd88881a63e96f9f7ef07e2eb37a03fdba5681d004379f1` | `b7739b6eeb52e7770f1948d3e2bc601a87c066126161ffc266c035281af71464` |
 | `scripts/kesif01_sdd_ring_closure_trees_20261205_agent_a.py` | `c82a28f498d2781c9ad316e9bddeb659598fbd2ac10954a2eb2f47a2e27350e7` | `7432e7cab4dd31f1f486098d2be099d2003b5d189fbccdb1f3d0d48c0cec59d4` |
@@ -433,6 +434,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `tests/test_konu12_ultra2_surface_classification_suite.py` | `193c2f7e951e8852a952973eef15268d13f3dd6e5df10e298aeb90f1d5abc68e` | `8366129abd8ffa6843c395f1b0245d55ead7ecdaf12ef39c200a6ccf14793836` |
 | `tests/test_konu12_ultra2_width4_bundles_suite.py` | `3cea941364e97f01223d30d0b30c10d3ef3cab823357a44466ffb9c505bd62dc` | `a6c18c8dde84e1460862ac5294d1c1c6a34474a1529bb62328177e75b798c3e5` |
 | `tests/test_kuramoto_ring_winding_eylem83599.py` | `c4e16b3be2657a85bf197cf4921f2f25c512d9dd8a3d1349792ae1959f11e7ab` | `7d1fce195122662b09e12687fb20a5415875cb994707460c4094a0b1aa6d9732` |
+| `tests/test_lean_sadakat_pnv079_092_073.py` | `7af4ae07a6243a1bc21f97871295c835bca7d862db9c1b14f91c50719693cb02` | `e7bf6b332cb22dd1bc1891e08706d521b6dba153bb1d33e45a954cdc6566fbcf` |
 | `tests/test_neon_verify_oeis_23357_449e5c_agent_a.py` | `c5d68cb431500ca795f952e6a871d1f935d851629382a9ad1be9104fd64f9b8d` | `5356f090c90fa9eb57f58378215ebc736114932e60011d40a35a8af29ac48877` |
 | `tests/test_oeis_70931_3a544a_1_neon_agent_a.py` | `e7f534e053188c595318ba7f3f93fd32969051f45455e4b56631899c999440b8` | `a4f5bb2cc9f0468813fab0d49a8d7e8aa7a759479494f932dbac443e402ee214` |
 | `tests/test_py311_raw_docstrings_compliance.py` | `0a6fae5eeb05e702b27224f05569ce63f2238a29f9cd5f034c8d2ef9751ef985` | `516fe5ac70a58955abc5d7a9c13eaff2e578c964e36546c7b5cf2119398aa046` |
@@ -443,6 +445,7 @@ proofs were not changed. The author keeps every original file under the digest i
 | `tests/test_shannon_ramsey_v45_agent_a_strat_b6161e2c3a.py` | `fc97ae1e6fe739d575ec1a23ba7d40f6207da1c0fda1d050b7f302ddda4e9653` | `09898b6ee5fa5a5dc09aa1dbe29e374d67fce194bae1b03971963d98024f6298` |
 | `tests/test_shannon_ramsey_v46_agent_a_strat_977085326b.py` | `1f001b2cebbb412413c66d3264e33a681fd908cce70c1281c71c951500badc93` | `27a08683fa778e3a4573e35948357e1167b882fe30b01eb18aa90f867985a2ca` |
 | `tests/test_shannon_ramsey_v47_agent_a_strat_357d6c218c.py` | `27d92c3491c17a821e5e7b0bf5d481f427880bf1a16660cc88d71ab051907df1` | `aa735eb3ed9318653c1a3e57e934cebb12eacf82fbe9d6e1e07fc9085cd1bd59` |
+| `tests/test_v110_verification.py` | `380617acfd2de5f7b5c3217c848f385b5f424d81f03d0a78c3f5599cb39e6fcb` | `f590146153f0be3ff0ec72fc9f7b6819e555da7b0977fe70470b3c1e5107f7d6` |
 | `tests/test_zarankiewicz_k33_hakem_agent_b.py` | `e6d797e90e04eda001c6932ef2a88e7fe0b4a7db713947c1cfde14d3b61d6eeb` | `466fc371de66ce627b11294085af52496f11e0c9aafeccac739246628f414ddb` |
 | `tools/b2_closed_helm_allk_20261215.py` | `e35521d26334ddaa4b9e15cae101da7e329b79a999ffc08717427a7f17a13f0d` | `6d25f2ca1fc0f0372281d1278919d19cfae2d078b91d6fa63fd1d5df3f460a2b` |
 | `tools/b2_drat_to_lrat_certifier.c` | `ae4a515f69fed6bb3cbea4ca9d246c13772cd20ce44cddb4f078c6bf8db15259` | `9def7a8788015d353e54357bb904add3a2c9754f80899b5edcdc4dd32e712e8f` |

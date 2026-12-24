@@ -9,10 +9,10 @@
 
 - **Kaynak yol:** `formal/KuramotoCirculantN8Anomaly.lean`
 - **Depo kopyasi:** `formal/KuramotoCirculantN8Anomaly.lean` (`erdos-kucuk-degerler` icinde)
-- **Boyut:** `5152 B` (`115` satir)
+- **Boyut:** `5150 B` (`115` satir)
 - **Beklenen SHA-256:** `acb04f61e40adffc5c7c1f8338b49e926ecb96bc5d1d938351975be3b683df37`
 - **Hesaplanan SHA-256:** `acb04f61e40adffc5c7c1f8338b49e926ecb96bc5d1d938351975be3b683df37`
-- **Durum:** Birebir eslesti (`5152 B`, SHA-256 dogrulandi).
+- **Durum:** Birebir eslesti (`5150 B`, SHA-256 dogrulandi).
 
 ## 2. `hub_sandbox_lean` Derleme Ciktisi
 

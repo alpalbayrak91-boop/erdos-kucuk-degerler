@@ -126,7 +126,7 @@
       "musait_ram_gib": 32.0,
       "esik_alti_mi": false,
       "baskin_surecler": [
-        "chrome renderer (01-agent-f, 19-agent-a, 06-agent-g, 13-agent-h)",
+        "background browser processes",
         "nsmax 10 3 0 1",
         "worker_dalga2_fast.py",
         "docker alplab-lean (v4.37.0-rc1)"

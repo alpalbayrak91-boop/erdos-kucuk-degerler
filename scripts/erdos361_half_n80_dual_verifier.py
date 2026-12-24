@@ -555,7 +555,7 @@ def run_dual_verification(full_mitm_80: bool = False, live_bonus_90: bool = Fals
         "status": "VERIFIED_DUAL_ENGINE_EXACT",
         "task_ref": "DVR-21A87E07697E_Part2_Part4",
         "upstream_script_verified": {
-            "bytes": 2709,
+            "bytes": 2707,
             "path": "github/erdos-kucuk-degerler/scripts/erdos361_half_dual_verify.py",
             "sha256": "a935682ef2d5130218da7a0dd2cebb637bd053af94f7a9cef64e0f0a9a115755",
         },

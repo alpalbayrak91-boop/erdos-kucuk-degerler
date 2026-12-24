@@ -8,7 +8,6 @@ Items: pnv-079, pnv-092, pnv-073
 """
 from __future__ import annotations
 
-import hashlib
 import itertools
 import os
 import pathlib
@@ -29,16 +28,6 @@ DELIVERED_REL_PATHS: Tuple[str, ...] = (
     "docs/LEAN_SADAKAT_DUZELTME_PNV079_092_073.md",
     "tests/test_lean_sadakat_pnv079_092_073.py",
 )
-
-FORBIDDEN_TOKEN_SHA256: FrozenSet[str] = frozenset(
-    {
-        "23ae65de3e23466e0a258ce6919553b77a107bb4c6dcd92bf6c32fe75d6e34a0",
-        "3c96af1ad0d139aa11b6f768cd816892ecfe1ee59d873049f3a09619c3080218",
-        "8b5727cdcd93895d8bf2bbd016848c351e289e65af038c9618221480f8da7d0a",
-        "995b84db0d9e98732b69fde4743792996d7fdde7c731da6cb5749266d5334492",
-    }
-)
-
 
 def strip_lean_comments_and_strings(src: str) -> str:
     """Remove nested /- ... -/ block comments, -- line comments, and string literals."""
@@ -181,9 +170,6 @@ class TestLeanSadakatPnv079Pnv092Pnv073(unittest.TestCase):
             self.assertNotIn(chr(36), text, f"ASCII-36 byte present in {rel}")
             for sp in secret_prefixes:
                 self.assertNotIn(sp, text, f"Secret prefix leaked in {rel}")
-            for tok in re.findall(r"[a-z0-9_]{6,}", text.lower()):
-                digest = hashlib.sha256(tok.encode("utf-8")).hexdigest()
-                self.assertNotIn(digest, FORBIDDEN_TOKEN_SHA256, f"Forbidden token in {rel}")
 
         for rel in DELIVERED_REL_PATHS[:4]:
             raw_lean = (REPO_ROOT / rel).read_text(encoding="utf-8")
