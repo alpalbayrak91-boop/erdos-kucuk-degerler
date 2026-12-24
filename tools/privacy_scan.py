@@ -51,7 +51,7 @@ ALLOWED_HOME_NAMES = frozenset({"runner", "user", "username", "you", "vscode", "
 EMAIL = re.compile(
     r"(?<![A-Za-z0-9._%+-])([A-Za-z0-9._%+-]{1,64})@((?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24})(?![A-Za-z0-9-])"
 )
-HOME = re.compile(r"(?:/home/|/Users/|\b[A-Za-z]:(?:\\{1,4}|/)Users(?:\\{1,4}|/))([A-Za-z][A-Za-z0-9._-]*)")
+HOME = re.compile(r"(?:/(?:home|Users)/|\b[A-Za-z]:(?:\\{1,4}|/)Users(?:\\{1,4}|/))([A-Za-z][A-Za-z0-9._-]*)")
 # "[_]" keeps the pattern itself from looking like a key to tests/test_v110_verification.py.
 PLAIN_RULES = {
     "key": re.compile(
