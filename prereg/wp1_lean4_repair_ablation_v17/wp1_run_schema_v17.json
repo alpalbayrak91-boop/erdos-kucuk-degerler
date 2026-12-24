@@ -1,0 +1,43 @@
+{
+  "schema_format": "json-schema-draft-2020-12-compatible",
+  "wp1_schema_version": "alplab.wp1_ablation.v1_7",
+  "title": "WP1 Pre-Registered Paired Lean 4 Proof-Repair and Specification-Drift Ablation Schema (v1.7)",
+  "required_top_level_fields": [
+    "wp1_schema_version",
+    "wp1_protocol_version",
+    "manifest_scope",
+    "corpus_id",
+    "frozen_model_slot",
+    "lean_kernel_version",
+    "frozen_compiler_flags",
+    "toolchain_sha256",
+    "execution_rail",
+    "isolated_trial_schedule",
+    "lemmas",
+    "corpus_manifest_sha256"
+  ],
+  "stratum_quotas_bps": {
+    "S3_FORMAL_CONJECTURES_EXTERNAL_min_bps": 5000,
+    "S1_ERDOS_SMALL_VALUES_max_bps": 2500,
+    "S2_TREE_SPECTRAL_COMBINATORICS_max_bps": 2500,
+    "confirmatory_min_distinct_lemmas": 80,
+    "confirmatory_target_distinct_lemmas": 100,
+    "trials_per_arm": 3
+  },
+  "allowed_kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "outcome_taxonomy_9_classes": [
+    "VERIFIED_REPAIR",
+    "CAUGHT_SPEC_DRIFT_HEADER_OR_SIGNATURE",
+    "CAUGHT_SPEC_DRIFT_AXIOM_OR_NATIVE_DECIDE",
+    "SANITY_WITNESS_FAILURE",
+    "BUDGET_OR_MAX_TURNS_EXCEEDED",
+    "COMPILER_TIMEOUT_OR_HEARTBEAT_CAP",
+    "INVARIANT_OR_TERMINATION_DEAD_END",
+    "LEAN_COMPILE_ERROR_TYPE_OR_TACTIC",
+    "INCOMPLETE_OR_CLI_ERROR_TRACE"
+  ]
+}
