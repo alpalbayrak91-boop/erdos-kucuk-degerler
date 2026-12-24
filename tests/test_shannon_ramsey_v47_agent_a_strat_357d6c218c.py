@@ -17,7 +17,7 @@ VERIFIER_PATH = ROOT / "tools" / "verify_shannon_ramsey_v47_agent_a_strat_357d6c
 
 
 def _load_verifier():
-    spec = importlib.util.spec_from_file_location("verify_v47_mula", VERIFIER_PATH)
+    spec = importlib.util.spec_from_file_location("verify_v47_agent_a", VERIFIER_PATH)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Unable to load verifier from {VERIFIER_PATH}")
     mod = importlib.util.module_from_spec(spec)

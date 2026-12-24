@@ -33,13 +33,13 @@ OUT_DIR = ROOT / "data" / "verified_witnesses"
 UNVER_DIR = ROOT / "unverified" / "STRAT-357D6C218C"
 COMBINED_PATH = ROOT / "colab-tanik-20261221-v47-agent-a.json"
 UNVER_PATH = UNVER_DIR / "strat_357d6c218c_oneri_unverified.json"
-STATE_PATH = pathlib.Path("/tmp/v47_mula_357d_state.json")
-RAW_BUNDLE_PATH = pathlib.Path("/tmp/v47_mula_357d_bundle.json")
+STATE_PATH = pathlib.Path("/tmp/v47_agent_a_357d_state.json")
+RAW_BUNDLE_PATH = pathlib.Path("/tmp/v47_agent_a_357d_bundle.json")
 HOME_DIR = pathlib.Path.home()
 COLAB_BIN = shutil.which("colab") or str(HOME_DIR / ".local" / "bin" / "colab")
 
-SESS = "v47_mula_357d"
-REMOTE_WORK = "/content/v47_mula_work"
+SESS = "v47_agent_a_357d"
+REMOTE_WORK = "/content/v47_agent_a_work"
 SH_SCRIPT = ROOT / "tools" / "shannon_c7_5_v47_agent_a_strat_357d6c218c.py"
 RM_SCRIPT = ROOT / "tools" / "ramsey_r3_10_v47_agent_a_strat_357d6c218c.py"
 SH_OUT_NAME = "strat_357d6c218c_shannon_c7_5_v47_agent_a_colab_live.json"
@@ -189,7 +189,7 @@ def start_single_rpc() -> int:
 
 
 def poll_remote_job(rpc_timeout: int = 90) -> Tuple[bool, Dict[str, object]]:
-    prog_tmp = pathlib.Path("/tmp/v47_mula_poll_progress.log")
+    prog_tmp = pathlib.Path("/tmp/v47_agent_a_poll_progress.log")
     if prog_tmp.exists():
         prog_tmp.unlink()
     rc_p, out_p = run_cmd([COLAB_BIN, "download", "-s", SESS, f"{REMOTE_WORK}/progress.log", str(prog_tmp)], timeout=rpc_timeout)
@@ -199,9 +199,9 @@ def poll_remote_job(rpc_timeout: int = 90) -> Tuple[bool, Dict[str, object]]:
 
 
 def collect_via_download() -> int:
-    sh_tmp = pathlib.Path("/tmp/v47_mula_dl_shannon.json")
-    rm_tmp = pathlib.Path("/tmp/v47_mula_dl_ramsey.json")
-    meta_tmp = pathlib.Path("/tmp/v47_mula_dl_meta.json")
+    sh_tmp = pathlib.Path("/tmp/v47_agent_a_dl_shannon.json")
+    rm_tmp = pathlib.Path("/tmp/v47_agent_a_dl_ramsey.json")
+    meta_tmp = pathlib.Path("/tmp/v47_agent_a_dl_meta.json")
     for p in (sh_tmp, rm_tmp, meta_tmp):
         if p.exists():
             p.unlink()
@@ -209,8 +209,8 @@ def collect_via_download() -> int:
     rc1, o1 = run_cmd([COLAB_BIN, "download", "-s", SESS, f"{REMOTE_WORK}/shannon_out.json", str(sh_tmp)], timeout=120)
     rc2, o2 = run_cmd([COLAB_BIN, "download", "-s", SESS, f"{REMOTE_WORK}/ramsey_out.json", str(rm_tmp)], timeout=120)
     if rc1 != 0 or rc2 != 0 or not sh_tmp.exists() or not rm_tmp.exists():
-        sh_err = pathlib.Path("/tmp/v47_mula_dl_sh_err.log")
-        rm_err = pathlib.Path("/tmp/v47_mula_dl_rm_err.log")
+        sh_err = pathlib.Path("/tmp/v47_agent_a_dl_sh_err.log")
+        rm_err = pathlib.Path("/tmp/v47_agent_a_dl_rm_err.log")
         run_cmd([COLAB_BIN, "download", "-s", SESS, f"{REMOTE_WORK}/shannon_stderr.log", str(sh_err)], timeout=60)
         run_cmd([COLAB_BIN, "download", "-s", SESS, f"{REMOTE_WORK}/ramsey_stderr.log", str(rm_err)], timeout=60)
         print(json.dumps({

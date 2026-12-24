@@ -33,12 +33,12 @@ OUT_DIR = ROOT / "data" / "verified_witnesses"
 UNVER_DIR = ROOT / "unverified" / "STRAT-B6161E2C3A"
 COMBINED_PATH = ROOT / "colab-tanik-20261220-v45-agent-a.json"
 UNVER_PATH = UNVER_DIR / "strat_b6161e2c3a_acik_unverified.json"
-STATE_PATH = pathlib.Path("/tmp/v45_fspor_b616_state.json")
-RAW_BUNDLE_PATH = pathlib.Path("/tmp/v45_fspor_b616_bundle.json")
+STATE_PATH = pathlib.Path("/tmp/v45_agent_a_b616_state.json")
+RAW_BUNDLE_PATH = pathlib.Path("/tmp/v45_agent_a_b616_bundle.json")
 HOME_DIR = pathlib.Path.home()
 COLAB_BIN = shutil.which("colab") or str(HOME_DIR / ".local" / "bin" / "colab")
 
-SESS = "v45_fspor_b616"
+SESS = "v45_agent_a_b616"
 SH_SCRIPT = ROOT / "tools" / "shannon_c7_5_v45_agent_a_strat_b6161e2c3a.py"
 RM_SCRIPT = ROOT / "tools" / "ramsey_r3_10_v45_agent_a_strat_b6161e2c3a.py"
 SH_OUT_NAME = "strat_b6161e2c3a_shannon_c7_5_v45_agent_a_colab_live.json"

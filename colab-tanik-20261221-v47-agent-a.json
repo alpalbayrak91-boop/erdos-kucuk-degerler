@@ -6426,7 +6426,7 @@
       }
     ],
     "colab_telemetry": {
-      "session_name": "v47_mula_357d",
+      "session_name": "v47_agent_a_357d",
       "execution_interface": "Official Colab CLI/API (zero Bot/CDP)",
       "runtime": "Colab Standard Free-Tier CPU (2 vCPU)",
       "parallel_same_notebook_execution": true,
@@ -9548,7 +9548,7 @@
       44095799330
     ],
     "colab_telemetry": {
-      "session_name": "v47_mula_357d",
+      "session_name": "v47_agent_a_357d",
       "execution_interface": "Official Colab CLI/API (zero Bot/CDP)",
       "runtime": "Colab Standard Free-Tier CPU (2 vCPU)",
       "parallel_same_notebook_execution": true,
@@ -9574,8 +9574,8 @@
     "oneri_record_count": 16
   },
   "artifact_sha256": {
-    "shannon_live_json": "1be7acbd4871986ec02aecad18dcca034e6d984a16d0cbcd771a956fc5d86b60",
-    "ramsey_live_json": "1ac6039fac0078225e3a8f84fd830246e4bc71a10ea6b5a8b75346f89ea9106c",
+    "shannon_live_json": "5199c09583d1951cfdcb85f829f5fc0455e0df09ba38ca300fa0e435a860a980",
+    "ramsey_live_json": "818c7fb3da0f0c1e910ca204019f410186f65cf9c0509f777efcfb99ade75b55",
     "oneri_unverified_json": "6ea209c42e4c506c85700998933de28ed737f96b1dd759550075dcd1605a0c8b"
   }
 }

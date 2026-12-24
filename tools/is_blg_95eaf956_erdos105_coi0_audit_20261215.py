@@ -463,14 +463,14 @@ class TestErdos105HickersonCoi0Audit(unittest.TestCase):
 
     def test_02_witnesses_exact_rational(self):
         # 1. agent B 6+4 minimal witness
-        r_gugi = verify_planar_witness(
+        r_agent_b = verify_planar_witness(
             "agent_b_6+4",
             [(0, 0), (-24, 0), (0, 40), (-60, -60), (0, 30), (-30, 0)],
             [(-120, -120), (-20, 0), (0, 60), (-15, 15)],
             expected_diff=2,
         )
-        self.assertEqual(r_gugi["distinct_lines"], 9)
-        self.assertEqual(r_gugi["multiplicities"], [3, 3, 3, 2, 2, 2, 2, 2, 2])
+        self.assertEqual(r_agent_b["distinct_lines"], 9)
+        self.assertEqual(r_agent_b["multiplicities"], [3, 3, 3, 2, 2, 2, 2, 2, 2])
 
         # 2. FcErdos105HickersonProof 6+4 L_inf=11 witness
         r_fc = verify_planar_witness(

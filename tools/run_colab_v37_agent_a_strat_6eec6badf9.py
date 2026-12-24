@@ -2,7 +2,7 @@
 """
 Live Colab Pro/Ultra Orchestrator for STRAT-6EEC6BADF9 (v37_agent_a, Gemini).
 Captures exact CU telemetry before/after, stops ONLY our own two sessions
-(shannon_v37_hz, ramsey_v37_hz), and saves:
+(shannon_v37_agent_a, ramsey_v37_agent_a), and saves:
   - erdos-kucuk-degerler/data/verified_witnesses/strat_6eec6badf9_shannon_c7_5_v37_agent_a_colab_live.json
   - erdos-kucuk-degerler/data/verified_witnesses/strat_6eec6badf9_ramsey_r3_10_v37_agent_a_colab_live.json
   - erdos-kucuk-degerler/colab-tanik-20261218-v37-agent-a.json
@@ -27,8 +27,8 @@ COMBINED_PATH = ROOT / "colab-tanik-20261218-v37-agent-a.json"
 HOME_DIR = pathlib.Path(os.environ.get("HOME", "."))
 COLAB_BIN = shutil.which("colab") or str(HOME_DIR / ".local" / "bin" / "colab")
 
-SESS_SH = "shannon_v37_hz"
-SESS_RM = "ramsey_v37_hz"
+SESS_SH = "shannon_v37_agent_a"
+SESS_RM = "ramsey_v37_agent_a"
 SH_SCRIPT = ROOT / "tools" / "shannon_c7_5_v37_agent_a_strat_6eec6badf9.py"
 RM_SCRIPT = ROOT / "tools" / "ramsey_r3_10_v37_agent_a_strat_6eec6badf9.py"
 SH_OUT_NAME = "strat_6eec6badf9_shannon_c7_5_v37_agent_a_colab_live.json"

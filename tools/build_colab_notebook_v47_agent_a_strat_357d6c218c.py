@@ -152,9 +152,9 @@ def build_unified_parallel_notebook() -> Tuple[str, str]:
     nb = {
         "cells": [
             make_markdown_cell(overview_lines),
-            make_code_cell(telemetry_code, "telemetry_v47_mula"),
-            make_code_cell(source_cell, "sources_v47_mula"),
-            make_code_cell(parallel_run_code, "parallel_run_v47_mula"),
+            make_code_cell(telemetry_code, "telemetry_v47_agent_a"),
+            make_code_cell(source_cell, "sources_v47_agent_a"),
+            make_code_cell(parallel_run_code, "parallel_run_v47_agent_a"),
         ],
         "metadata": {
             "kernelspec": {
