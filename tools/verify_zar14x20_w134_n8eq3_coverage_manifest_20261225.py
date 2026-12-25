@@ -63,6 +63,41 @@ def _canonical_t5461_cliques_kge4() -> frozenset[tuple[int, tuple[int, ...]]]:
     return frozenset((k, tuple(c)) for k, clqs in orbs_t54.items() if k >= 4 for c in clqs)
 
 
+
+PROFILE_PAIR_RE = re.compile(r"^(\d+):(\d+)$")
+SCOPE_PROF_RE = re.compile(r"\((8:\d+(?:,\d+:\d+)+)\)")
+
+
+def _parse_and_validate_profile(prof_str: Any, eid: str) -> dict[int, int]:
+    require(isinstance(prof_str, str) and len(prof_str) > 0, f"{eid}: missing profile string")
+    parts = prof_str.split(",")
+    counts: dict[int, int] = {}
+    for part in parts:
+        m = PROFILE_PAIR_RE.match(part.strip())
+        require(m is not None, f"{eid}: malformed profile token {part!r} in {prof_str!r}")
+        w, c = int(m.group(1)), int(m.group(2))
+        require(0 <= w <= 14 and c > 0, f"{eid}: out-of-range weight/count ({w}:{c}) in {prof_str!r}")
+        require(w not in counts, f"{eid}: duplicate weight {w} in profile {prof_str!r}")
+        counts[w] = c
+    total_cols = sum(counts.values())
+    total_weight = sum(w * c for w, c in counts.items())
+    require(total_cols == 20, f"{eid}: profile {prof_str!r} has {total_cols} cols, expected 20")
+    require(total_weight == 134, f"{eid}: profile {prof_str!r} has weight {total_weight}, expected 134")
+    require(counts.get(8, 0) == 3, f"{eid}: profile {prof_str!r} has n_8={counts.get(8, 0)}, expected 3")
+    return counts
+
+
+def _read_cert_bundle_profile(cpath: Path) -> str | None:
+    if cpath.name.endswith(".json.xz.b64"):
+        obj = json.loads(lzma.decompress(base64.b64decode(cpath.read_text(encoding="ascii"))).decode("utf-8"))
+    elif cpath.name.endswith(".json"):
+        obj = json.loads(cpath.read_text(encoding="utf-8"))
+    else:
+        return None
+    if isinstance(obj, dict) and isinstance(obj.get("profile"), str):
+        return obj["profile"]
+    return None
+
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -138,7 +173,20 @@ def verify_manifest(manifest_path: Path, require_complete: bool = False) -> dict
     f_closed = 0
     f_carbon = 0
     for ent in frontiers:
+        eid = str(ent.get("id", "<unknown>"))
+        prof_str = ent.get("profile")
+        _parse_and_validate_profile(prof_str, eid)
+        scope_str = str(ent.get("scope", ""))
+        sm = SCOPE_PROF_RE.search(scope_str)
+        if sm is not None:
+            require(sm.group(1) == prof_str, f"{eid}: scope profile {sm.group(1)!r} != profile {prof_str!r}")
         c, p = _validate_entry(ent, repo_root, require_complete)
+        cert = ent.get("certificate")
+        if isinstance(cert, dict) and isinstance(cert.get("file"), str):
+            bprof = _read_cert_bundle_profile(repo_root / cert["file"])
+            if bprof is not None:
+                _parse_and_validate_profile(bprof, f"{eid}:bundle")
+                require(bprof == prof_str, f"{eid}: manifest profile {prof_str!r} != bundle profile {bprof!r}")
         f_closed += int(c)
         f_carbon += int(p)
 

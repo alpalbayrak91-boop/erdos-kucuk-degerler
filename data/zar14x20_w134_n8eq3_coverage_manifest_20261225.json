@@ -72,10 +72,14 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
@@ -84,25 +88,30 @@
         9626,
         9830
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k6_orb00",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 6,
-      "open_detail": "k6_clq0: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
-      "open_idx_in_k": 0,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
@@ -111,25 +120,30 @@
         9830,
         10601
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k6_orb01",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 6,
-      "open_detail": "k6_clq1: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
-      "open_idx_in_k": 1,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
@@ -138,15 +152,16 @@
         9830,
         10901
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k6_orb02",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 6,
-      "open_detail": "k6_clq2: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
-      "open_idx_in_k": 2,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -236,10 +251,14 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
@@ -247,15 +266,16 @@
         9626,
         10901
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k5_orb03",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 5,
-      "open_detail": "k5_clq2: drat-trim -L RC=0 s VERIFIED (347.779s, 0 RAT, 188M LRAT); independent python3 -O replay running",
-      "open_idx_in_k": 2,
-      "open_reason": "drat_trim_verified_replay_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -324,50 +344,60 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
         6566,
         6746
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k4_orb00",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq0: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
-      "open_idx_in_k": 0,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
         6566,
         9626
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k4_orb01",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq1: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
-      "open_idx_in_k": 1,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -464,50 +494,60 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
         6566,
         10901
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k4_orb05",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq2: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
-      "open_idx_in_k": 2,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "20c51203accf664ab95d07504505273c3e0862907b4eedd4fb01fdacf8fa988c"
+      },
       "clq": [
         5461,
         5801,
         9626,
         9830
       ],
-      "commit": null,
+      "commit": "a951de4e6d1877c55ebe2a2f28e76f0d51729073",
       "id": "T5461_k4_orb06",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.py",
+        "sha256": "c9d90fd4b1683e3c91300fb0576e47661bda2ed779c7d7b40f0e1398e7ee9e4e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq3: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
-      "open_idx_in_k": 3,
-      "open_reason": "verify_and_ci_pending",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 97,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -2377,8 +2417,8 @@
       "commit": null,
       "id": "ORB3_3277_r5_4439",
       "independent_verify": null,
-      "open_detail": "5-core 106v/3053e; pair-edge and 6-clique Farkas running",
-      "open_reason": "search_in_progress",
+      "open_detail": "pair-edge killed 2601/3053, post-pair 5-core 56v/384e, 6-cliques 1798 (Farkas closed 774, open 1024)",
+      "open_reason": "pair_edge_open_6cliques",
       "orbit_size": 96,
       "pr": null,
       "r5": 4439,
@@ -2572,6 +2612,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 90,
+      "profile": "8:3,7:9,6:7,5:1",
       "scope": "P3 = (8:3,7:9,6:7,5:1) across all 4 ORB3 orbits",
       "status": "REPO_CLOSED"
     },
@@ -2596,6 +2637,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 91,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 = (8:3,7:8,6:9) ov(7,7)=5 elimination only (63/63) + Pure-Init Lean 4",
       "status": "REPO_CLOSED"
     },
@@ -2620,6 +2662,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 92,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 ORB3[16] + 4445 complete closure (84/84)",
       "status": "REPO_CLOSED"
     },
@@ -2644,6 +2687,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 93,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 ORB3[16] + 477 complete closure (15/15)",
       "status": "REPO_CLOSED"
     }
@@ -2654,8 +2698,8 @@
     "orb3_3277_open": 8,
     "orb3_3277_repo_closed": 5,
     "orb3_3277_total": 13,
-    "t5461_open": 12,
-    "t5461_repo_closed": 65,
+    "t5461_open": 4,
+    "t5461_repo_closed": 73,
     "t5461_total": 77
   }
 }

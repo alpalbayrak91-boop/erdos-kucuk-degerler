@@ -39,8 +39,8 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         res = mod.verify_manifest(self.mpath, require_complete=False)
         self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
         self.assertFalse(res["n8eq3_complete"])
-        self.assertEqual(res["t5461"]["repo_closed"], 65)
-        self.assertEqual(res["t5461"]["open"], 12)
+        self.assertEqual(res["t5461"]["repo_closed"], 73)
+        self.assertEqual(res["t5461"]["open"], 4)
         self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
         self.assertEqual(res["orb3_3277"]["open"], 8)
 
@@ -78,6 +78,31 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
             if ent["status"] == "OPEN":
                 ent["open_reason"] = ""
                 break
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+
+
+    def test_invalid_profile_weight_or_column_count_fails_ci(self) -> None:
+        # Regression: 8:3,7:7,6:10 has 20 cols but weight 133 != 134
+        bad_w = copy.deepcopy(self.base_doc)
+        bad_w["profiles_and_frontiers"][0]["profile"] = "8:3,7:7,6:10"
+        bad_w["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:7,6:10) invalid weight 133"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_w), require_complete=False)
+
+        # Regression: 19 columns must fail
+        bad_cols = copy.deepcopy(self.base_doc)
+        bad_cols["profiles_and_frontiers"][1]["profile"] = "8:3,7:8,6:8"
+        bad_cols["profiles_and_frontiers"][1]["scope"] = "P4 = (8:3,7:8,6:8) invalid cols 19"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_cols), require_complete=False)
+
+    def test_profile_mismatch_with_certificate_bundle_fails_ci(self) -> None:
+        # Valid 20-col w=134 profile (P4) assigned to P3 entry must fail against P3 cert bundle
+        bad = copy.deepcopy(self.base_doc)
+        bad["profiles_and_frontiers"][0]["profile"] = "8:3,7:8,6:9"
+        bad["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:8,6:9) mismatched bundle profile"
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
