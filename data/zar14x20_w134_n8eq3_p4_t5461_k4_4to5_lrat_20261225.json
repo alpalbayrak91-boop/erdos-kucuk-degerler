@@ -1,0 +1,111 @@
+{
+  "cols3": [
+    16320,
+    15420,
+    13107
+  ],
+  "orb3_idx": 16,
+  "p4_ap_tight77": {
+    "6_6": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "6_7": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "6_8": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "7_7": [
+      2,
+      3,
+      4
+    ],
+    "7_8": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "8_8": [
+      3,
+      4
+    ]
+  },
+  "profile": "8:3,7:8,6:9",
+  "proofs": [
+    {
+      "clq": [
+        5461,
+        5801,
+        9626,
+        10601
+      ],
+      "clq_idx": 4,
+      "cnf_clauses": 60601,
+      "cnf_vars": 14002,
+      "k": 4,
+      "lrat_add_steps": 57740,
+      "lrat_raw_bytes": 83599695,
+      "lrat_raw_sha256": "cb62f44c87def821541de384c7aa554620f1c7a108ae6d4cf5f0667c34ca49ad",
+      "rat_steps": 0,
+      "xz_b64_bytes": 20285592,
+      "xz_b64_file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_clq4.lrat.xz.b64",
+      "xz_b64_sha256": "f7586f4ab5c584fc9ce8eac5235513ab7bf7f51f9a600a6c0f3970d99c23074a",
+      "xz_bytes": 15214192,
+      "xz_sha256": "e24da89a6a5e4f371924eb445fdfb81373338cf882797db4996f333687e7b682"
+    },
+    {
+      "clq": [
+        5461,
+        5801,
+        10601,
+        10901
+      ],
+      "clq_idx": 5,
+      "cnf_clauses": 52672,
+      "cnf_vars": 12944,
+      "k": 4,
+      "lrat_add_steps": 50181,
+      "lrat_raw_bytes": 52569288,
+      "lrat_raw_sha256": "af5d7457da70d5322821083c4370511ec3e63ac96b24397771d0c860cc291024",
+      "rat_steps": 0,
+      "xz_b64_bytes": 13267312,
+      "xz_b64_file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_clq5.lrat.xz.b64",
+      "xz_b64_sha256": "3efd838d352423e4f60dcb26c49cff23e09569bf13752057eeaeb8962b6b4d9c",
+      "xz_bytes": 9648952,
+      "xz_sha256": "93b3a02f6ef2670696a5229868a5c6ada0ff34c2b2d26919cd5f22524077df3a"
+    }
+  ],
+  "remaining_open_clqs_by_k": {
+    "5": [
+      [
+        5461,
+        5801,
+        6566,
+        6746,
+        9626
+      ],
+      [
+        5461,
+        5801,
+        6566,
+        9626,
+        9830
+      ]
+    ]
+  },
+  "schema_version": "zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_v1",
+  "upstream_pr94_xz_sha256": "8fa60f631edcec9012f0b3c44a463471c58715fa788520a71d8c8a399ac9eea2"
+}
