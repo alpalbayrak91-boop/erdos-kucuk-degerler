@@ -1,0 +1,2661 @@
+{
+  "p4_orb16_t5461_cliques": [
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k8_k7_lrat_20261225.json.xz.b64",
+        "method": "pure_rup_lrat",
+        "sha256": "7fdbc4b05a5d841aedef9d717a3c99adb5894cc087f0e16a1db031d9fdbcc3a2"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        6746,
+        9626,
+        9830,
+        10601,
+        10901
+      ],
+      "commit": "c3ed0310fec66fee678c42e04b91e82c50f659e2",
+      "id": "T5461_k8_orb00",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k8_k7_lrat_20261225.py",
+        "sha256": "e0d56353f725f88b59b7d4b0ce1c37faa16a05be8e06539f3c80568076ff3833",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 8,
+      "pr": 94,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k8_k7_lrat_20261225.json.xz.b64",
+        "method": "pure_rup_lrat",
+        "sha256": "7fdbc4b05a5d841aedef9d717a3c99adb5894cc087f0e16a1db031d9fdbcc3a2"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        6746,
+        9626,
+        9830,
+        10601
+      ],
+      "commit": "c3ed0310fec66fee678c42e04b91e82c50f659e2",
+      "id": "T5461_k7_orb00",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k8_k7_lrat_20261225.py",
+        "sha256": "e0d56353f725f88b59b7d4b0ce1c37faa16a05be8e06539f3c80568076ff3833",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 7,
+      "pr": 94,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        6746,
+        9626,
+        9830
+      ],
+      "commit": null,
+      "id": "T5461_k6_orb00",
+      "independent_verify": null,
+      "k": 6,
+      "open_detail": "k6_clq0: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
+      "open_idx_in_k": 0,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626,
+        9830,
+        10601
+      ],
+      "commit": null,
+      "id": "T5461_k6_orb01",
+      "independent_verify": null,
+      "k": 6,
+      "open_detail": "k6_clq1: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
+      "open_idx_in_k": 1,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626,
+        9830,
+        10901
+      ],
+      "commit": null,
+      "id": "T5461_k6_orb02",
+      "independent_verify": null,
+      "k": 6,
+      "open_detail": "k6_clq2: Pure-RUP LRAT (0 RAT) verified locally via python3 -O; unittest and PR #96 CI pending",
+      "open_idx_in_k": 2,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        6746,
+        9626
+      ],
+      "commit": null,
+      "id": "T5461_k5_orb00",
+      "independent_verify": null,
+      "k": 5,
+      "open_detail": "k5_clq0: CaDiCaL 300s timeout (rc=124); open",
+      "open_idx_in_k": 0,
+      "open_reason": "timeout",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626,
+        9830
+      ],
+      "commit": null,
+      "id": "T5461_k5_orb01",
+      "independent_verify": null,
+      "k": 5,
+      "open_detail": "k5_clq1: CaDiCaL 300s timeout (rc=124); open",
+      "open_idx_in_k": 1,
+      "open_reason": "timeout",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626,
+        10837
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k5_orb02",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 5,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626,
+        10901
+      ],
+      "commit": null,
+      "id": "T5461_k5_orb03",
+      "independent_verify": null,
+      "k": 5,
+      "open_detail": "k5_clq2: drat-trim -L RC=0 s VERIFIED (347.779s, 0 RAT, 188M LRAT); independent python3 -O replay running",
+      "open_idx_in_k": 2,
+      "open_reason": "drat_trim_verified_replay_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9637,
+        10837
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k5_orb04",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 5,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9637,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k5_orb05",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 5,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        6746
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb00",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq0: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
+      "open_idx_in_k": 0,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9626
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb01",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq1: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
+      "open_idx_in_k": 1,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        9637
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb02",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        10837
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb03",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        6566,
+        10842
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb04",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        6566,
+        10901
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb05",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq2: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
+      "open_idx_in_k": 2,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        9626,
+        9830
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb06",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq3: drat-trim -L verified (0 RAT); packaging and python3 -O replay in PR #97 pipeline",
+      "open_idx_in_k": 3,
+      "open_reason": "verify_and_ci_pending",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9626,
+        10597
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb07",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        9626,
+        10601
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb08",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq4: drat-trim -L verified locally; unpackaged",
+      "open_idx_in_k": 4,
+      "open_reason": "local_drat_trim_verified_unpackaged",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9626,
+        10854
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb09",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        9817
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb10",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        9818
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb11",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        10837
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb12",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        10841
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb13",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb14",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9637,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb15",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9638,
+        9818
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb16",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9638,
+        10837
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb17",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9638,
+        10842
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb18",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9638,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb19",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        9638,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb20",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10597,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb21",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "clq": [
+        5461,
+        5801,
+        10601,
+        10901
+      ],
+      "commit": null,
+      "id": "T5461_k4_orb22",
+      "independent_verify": null,
+      "k": 4,
+      "open_detail": "k4_clq5: drat-trim -L verified locally; unpackaged",
+      "open_idx_in_k": 5,
+      "open_reason": "local_drat_trim_verified_unpackaged",
+      "pr": null,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10601,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb23",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10602,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb24",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10650,
+        10854
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb25",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10661,
+        10841
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb26",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10661,
+        10842
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb27",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5801,
+        10662,
+        10842
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb28",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9626,
+        9829
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb29",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9626,
+        10857
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb30",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        9818
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb31",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10586
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb32",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10838
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb33",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10841
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb34",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb35",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb36",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        9637,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb37",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        10586,
+        10917
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb38",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        10598,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb39",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        10601,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb40",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        10650,
+        10853
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb41",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        5802,
+        10661,
+        10842
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb42",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6757,
+        9637,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb43",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6757,
+        9637,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb44",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6757,
+        9638,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb45",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6757,
+        9638,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb46",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9637,
+        10902
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb47",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9637,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb48",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9638,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb49",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9638,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb50",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9642,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb51",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9829,
+        10582
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb52",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9829,
+        10586
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb53",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9833,
+        10586
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb54",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9833,
+        10650
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb55",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6758,
+        9897,
+        10650
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb56",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9626,
+        10917
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb57",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9638,
+        10905
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb58",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9642,
+        10901
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb59",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9817,
+        10598
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb60",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9817,
+        10661
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb61",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9818,
+        10597
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb62",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9818,
+        10662
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb63",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9881,
+        10662
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb64",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "exact_farkas_lp",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "clq": [
+        5461,
+        6762,
+        9882,
+        10661
+      ],
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "T5461_k4_orb65",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "k": 4,
+      "pr": 93,
+      "status": "REPO_CLOSED"
+    }
+  ],
+  "p4_orb3_3277_orbits": [
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
+        "method": "iterative_6col_farkas_peel",
+        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+      },
+      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "id": "ORB3_3277_r5_4887",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
+        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "orbit_size": 48,
+      "pr": 92,
+      "r5": 4887,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
+        "method": "iterative_6col_farkas_peel",
+        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+      },
+      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "id": "ORB3_3277_r5_12375",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
+        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "orbit_size": 48,
+      "pr": 92,
+      "r5": 12375,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
+        "method": "iterative_6col_farkas_peel",
+        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+      },
+      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "id": "ORB3_3277_r5_12630",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
+        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "orbit_size": 48,
+      "pr": 92,
+      "r5": 12630,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_1367",
+      "independent_verify": null,
+      "open_detail": "pair-edge killed 2242/2676, post-pair 5-core 58v/406e, 6-cliques 2012 (Farkas closed 988, open 1024)",
+      "open_reason": "pair_edge_open_6cliques",
+      "orbit_size": 96,
+      "pr": null,
+      "r5": 1367,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_4439",
+      "independent_verify": null,
+      "open_detail": "5-core 106v/3053e; pair-edge and 6-clique Farkas running",
+      "open_reason": "search_in_progress",
+      "orbit_size": 96,
+      "pr": null,
+      "r5": 4439,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_4879",
+      "independent_verify": null,
+      "open_detail": "5-core 163v/5522e; pair-edge and 6-clique Farkas running",
+      "open_reason": "search_in_progress",
+      "orbit_size": 12,
+      "pr": null,
+      "r5": 4879,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_5461",
+      "independent_verify": null,
+      "open_detail": "pair-edge killed 1005/1416, post-pair 5-core 52v/411e, 6-cliques 4942 (Farkas closed 3929, open 1013)",
+      "open_reason": "pair_edge_open_6cliques",
+      "orbit_size": 64,
+      "pr": null,
+      "r5": 5461,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_5462",
+      "independent_verify": null,
+      "open_detail": "5-core 167v/8148e; pair-edge and 6-clique Farkas running",
+      "open_reason": "search_in_progress",
+      "orbit_size": 64,
+      "pr": null,
+      "r5": 5462,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "6col_farkas_peel_pool344",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "ORB3_3277_r5_12629",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "orbit_size": 48,
+      "pr": 93,
+      "r5": 12629,
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_13063",
+      "independent_verify": null,
+      "open_detail": "5-core 162v/5089e, 6-cliques 880 (Farkas closed 432, open 448)",
+      "open_reason": "pair_edge_open_6cliques",
+      "orbit_size": 6,
+      "pr": null,
+      "r5": 13063,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_13069",
+      "independent_verify": null,
+      "open_detail": "rep 3889/13069 (size 3): 5-core 336v/28288e; pair-edge running",
+      "open_reason": "search_in_progress",
+      "orbit_size": 3,
+      "pr": null,
+      "r5": 13069,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "NOT_SUBMITTED",
+        "verified_commit": null
+      },
+      "certificate": null,
+      "commit": null,
+      "id": "ORB3_3277_r5_13070",
+      "independent_verify": null,
+      "open_detail": "5-core 292v/20324e; queued after 4879",
+      "open_reason": "not_yet_searched",
+      "orbit_size": 3,
+      "pr": null,
+      "r5": 13070,
+      "status": "OPEN"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_13077_closure_20261225.json.xz.b64",
+        "method": "pure_rup_lrat_8_of_8_cliques",
+        "sha256": "57c1f71b70270d51808f27c6bf0b455b21246023aaafaebbe615bfb371037d76"
+      },
+      "commit": "eff35dee611511a8ef43256dce372699c3ba5948",
+      "id": "ORB3_3277_r5_13077",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_13077_closure_20261225.py",
+        "sha256": "41f23f5451e56ca991472b12a3908b7d1f2ba7442f3add7b4fec1fb6a819b347",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "orbit_size": 12,
+      "pr": 95,
+      "r5": 13077,
+      "status": "REPO_CLOSED"
+    }
+  ],
+  "problem": "Zarankiewicz z(14,20;3,3) w=134 n_8=3",
+  "profiles_and_frontiers": [
+    {
+      "carbon_receipt": {
+        "audit_model": "independent-coi0-peer",
+        "coi": 0,
+        "receipt_ref": "PR-90-CI-and-COI0-PASS",
+        "status": "PASS",
+        "verified_commit": "7e66d18cf001ce25eab853e429fb4336b293dc3e"
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p3_closure_certs_20261221.json.xz.b64",
+        "method": "farkas_and_pure_rup_lrat",
+        "sha256": "012ef79b3b21dbe070da3e9ee0ff2eafaf95ae9185bd417322ac3d1501105b8a"
+      },
+      "commit": "7e66d18cf001ce25eab853e429fb4336b293dc3e",
+      "id": "N8EQ3_P3_COMPLETE_4_ORBS",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p3_closure_20261221.py",
+        "sha256": "f5f0ef088b66a1bb67d7edcbbc87856f6d7cab3a2fd600ef3d67d971b2179776",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "pr": 90,
+      "scope": "P3 = (8:3,7:9,6:7,5:1) across all 4 ORB3 orbits",
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_tight77_certs_20261222.json.xz.b64",
+        "method": "exact_farkas_lp_and_lean4_trust0",
+        "sha256": "43d53d51efa85f701bbb9e614d57f6177c232e0260168a22189898e8c4d81ec1"
+      },
+      "commit": "775bd4812c5b4aaec008448b936134c7a4383b37",
+      "id": "N8EQ3_P4_TIGHT77_OV77_EQ5",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_tight77_20261222.py",
+        "sha256": "14a5698fa2e69afc61a1e8fb7761e404c859dcb7b830c83e6d28e878a6d44fa7",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "pr": 91,
+      "scope": "P4 = (8:3,7:8,6:9) ov(7,7)=5 elimination only (63/63) + Pure-Init Lean 4",
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
+        "method": "farkas_and_7clique_11col",
+        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+      },
+      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "id": "N8EQ3_P4_ORB16_4445",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
+        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "pr": 92,
+      "scope": "P4 ORB3[16] + 4445 complete closure (84/84)",
+      "status": "REPO_CLOSED"
+    },
+    {
+      "carbon_receipt": {
+        "audit_model": null,
+        "coi": null,
+        "receipt_ref": null,
+        "status": "PENDING",
+        "verified_commit": null
+      },
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
+        "method": "6col_farkas_peel",
+        "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
+      },
+      "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
+      "id": "N8EQ3_P4_ORB16_477",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_477_t5461_12629_20261225.py",
+        "sha256": "acd0d289cba9db5e4b8958817ef78e9353500e81fec7c3dbcd19de22d4f0dbc9",
+        "status": "VERIFIED_PYTHON_O"
+      },
+      "pr": 93,
+      "scope": "P4 ORB3[16] + 477 complete closure (15/15)",
+      "status": "REPO_CLOSED"
+    }
+  ],
+  "schema_version": "zar14x20_w134_n8eq3_coverage_manifest_v1",
+  "summary": {
+    "n8eq3_complete": false,
+    "orb3_3277_open": 8,
+    "orb3_3277_repo_closed": 5,
+    "orb3_3277_total": 13,
+    "t5461_open": 12,
+    "t5461_repo_closed": 65,
+    "t5461_total": 77
+  }
+}

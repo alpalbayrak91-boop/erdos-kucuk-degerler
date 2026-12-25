@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Unittests for n_8=3 machine-readable coverage manifest and --require-complete gate."""
+from __future__ import annotations
+
+import ast
+import copy
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from tools import verify_zar14x20_w134_n8eq3_coverage_manifest_20261225 as mod
+
+
+class TestN8Eq3CoverageManifest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.mpath = Path(mod.__file__).resolve().parent.parent / "data" / "zar14x20_w134_n8eq3_coverage_manifest_20261225.json"
+        self.base_doc = json.loads(self.mpath.read_text(encoding="utf-8"))
+
+    def _write_temp(self, doc: dict) -> Path:
+        # Place temp manifest inside repo/data so relative paths resolve cleanly
+        fd = tempfile.NamedTemporaryFile("w", suffix=".json", dir=self.mpath.parent, delete=False, encoding="utf-8")
+        try:
+            json.dump(doc, fd)
+            fd.flush()
+        finally:
+            fd.close()
+        p = Path(fd.name)
+        self.addCleanup(lambda: p.unlink(missing_ok=True))
+        return p
+
+    def test_no_assert_statements_in_verifier(self) -> None:
+        tree = ast.parse(Path(mod.__file__).read_text(encoding="utf-8"))
+        asserts = [n for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+        self.assertEqual(asserts, [])
+
+    def test_manifest_passes_standard_ci_and_matches_counts(self) -> None:
+        res = mod.verify_manifest(self.mpath, require_complete=False)
+        self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
+        self.assertFalse(res["n8eq3_complete"])
+        self.assertEqual(res["t5461"]["repo_closed"], 65)
+        self.assertEqual(res["t5461"]["open"], 12)
+        self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
+        self.assertEqual(res["orb3_3277"]["open"], 8)
+
+    def test_require_complete_fails_while_open_or_pending_audit(self) -> None:
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self.mpath, require_complete=True)
+
+    def test_closed_entry_missing_proof_fields_fails_ci(self) -> None:
+        bad = copy.deepcopy(self.base_doc)
+        # Simulate probe-based jump: mark an OPEN 3277 orbit REPO_CLOSED without certificate
+        for ent in bad["p4_orb3_3277_orbits"]:
+            if ent["status"] == "OPEN":
+                ent["status"] = "REPO_CLOSED"
+                break
+        bad["summary"]["orb3_3277_repo_closed"] += 1
+        bad["summary"]["orb3_3277_open"] -= 1
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+    def test_closed_entry_bad_sha256_fails_ci(self) -> None:
+        bad = copy.deepcopy(self.base_doc)
+        bad["p4_orb3_3277_orbits"][0]["certificate"]["sha256"] = "0" * 64
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+    def test_carbon_pass_without_coi0_or_model_fails_ci(self) -> None:
+        bad = copy.deepcopy(self.base_doc)
+        bad["profiles_and_frontiers"][1]["carbon_receipt"]["status"] = "PASS"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+    def test_open_entry_without_reason_fails_ci(self) -> None:
+        bad = copy.deepcopy(self.base_doc)
+        for ent in bad["p4_orb16_t5461_cliques"]:
+            if ent["status"] == "OPEN":
+                ent["open_reason"] = ""
+                break
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+
+if __name__ == "__main__":
+    unittest.main()
