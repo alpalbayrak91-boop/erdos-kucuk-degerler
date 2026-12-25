@@ -44,7 +44,7 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         self.assertEqual(res["t5461"]["carbon_pass"], 67)
         self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
         self.assertEqual(res["orb3_3277"]["open"], 8)
-        self.assertEqual(res["frontiers"]["carbon_pass"], 3)
+        self.assertEqual(res["frontiers"]["carbon_pass"], 4)
         self.assertEqual(res["orb3_3277"]["carbon_pass"], 5)
         self.assertTrue(res["proof_dag"]["acyclic"])
         self.assertEqual(res["proof_dag"]["nodes"], 94)
@@ -74,6 +74,8 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
     def test_carbon_pass_without_coi0_or_model_fails_ci(self) -> None:
         bad = copy.deepcopy(self.base_doc)
         bad["profiles_and_frontiers"][1]["carbon_receipt"]["status"] = "PASS"
+        bad["profiles_and_frontiers"][1]["carbon_receipt"]["coi"] = None
+        bad["profiles_and_frontiers"][1]["carbon_receipt"]["audit_model"] = None
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
