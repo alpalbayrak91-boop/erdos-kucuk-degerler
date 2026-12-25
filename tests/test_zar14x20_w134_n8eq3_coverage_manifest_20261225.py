@@ -43,6 +43,10 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         self.assertEqual(res["t5461"]["open"], 2)
         self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
         self.assertEqual(res["orb3_3277"]["open"], 8)
+        self.assertEqual(res["frontiers"]["carbon_pass"], 2)
+        self.assertEqual(res["orb3_3277"]["carbon_pass"], 4)
+        self.assertTrue(res["proof_dag"]["acyclic"])
+        self.assertEqual(res["proof_dag"]["nodes"], 94)
 
     def test_require_complete_fails_while_open_or_pending_audit(self) -> None:
         with self.assertRaises(mod.VerificationError):
@@ -106,6 +110,36 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
+
+    def test_proof_dag_cycle_fails_ci(self) -> None:
+        # Regression for US3 PR #92 B1: 2-cycle PR #91 <-> PR #92 must fail Kahn topological sort
+        bad = copy.deepcopy(self.base_doc)
+        for ent in bad["profiles_and_frontiers"]:
+            if ent["id"] == "N8EQ3_P4_TIGHT77_OV77_EQ5":
+                ent["depends_on"] = ["N8EQ3_P4_ORB16_4445"]
+        with self.assertRaises(mod.VerificationError) as ctx:
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+        self.assertIn("cycle", str(ctx.exception).lower())
+
+    def test_proof_dag_self_loop_and_unknown_dep_fails_ci(self) -> None:
+        bad_self = copy.deepcopy(self.base_doc)
+        bad_self["profiles_and_frontiers"][0]["depends_on"] = [bad_self["profiles_and_frontiers"][0]["id"]]
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_self), require_complete=False)
+
+        bad_unk = copy.deepcopy(self.base_doc)
+        bad_unk["profiles_and_frontiers"][0]["depends_on"] = ["NONEXISTENT_UPSTREAM_NODE"]
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_unk), require_complete=False)
+
+    def test_closed_entry_depending_on_open_entry_fails_ci(self) -> None:
+        bad = copy.deepcopy(self.base_doc)
+        for ent in bad["p4_orb3_3277_orbits"]:
+            if ent["id"] == "ORB3_3277_r5_13077":
+                ent["depends_on"] = ent["depends_on"] + ["ORB3_3277_r5_5461"]
+                break
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
 if __name__ == "__main__":
     unittest.main()
