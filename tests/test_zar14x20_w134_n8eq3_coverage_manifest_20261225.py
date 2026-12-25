@@ -39,8 +39,8 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         res = mod.verify_manifest(self.mpath, require_complete=False)
         self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
         self.assertFalse(res["n8eq3_complete"])
-        self.assertEqual(res["t5461"]["repo_closed"], 65)
-        self.assertEqual(res["t5461"]["open"], 12)
+        self.assertEqual(res["t5461"]["repo_closed"], 73)
+        self.assertEqual(res["t5461"]["open"], 4)
         self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
         self.assertEqual(res["orb3_3277"]["open"], 8)
 
