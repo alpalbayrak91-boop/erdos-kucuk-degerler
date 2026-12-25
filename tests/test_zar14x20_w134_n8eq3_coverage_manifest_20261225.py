@@ -39,12 +39,13 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         res = mod.verify_manifest(self.mpath, require_complete=False)
         self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
         self.assertFalse(res["n8eq3_complete"])
-        self.assertEqual(res["t5461"]["repo_closed"], 75)
-        self.assertEqual(res["t5461"]["open"], 2)
+        self.assertEqual(res["t5461"]["repo_closed"], 77)
+        self.assertEqual(res["t5461"]["open"], 0)
+        self.assertEqual(res["t5461"]["carbon_pass"], 67)
         self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
         self.assertEqual(res["orb3_3277"]["open"], 8)
-        self.assertEqual(res["frontiers"]["carbon_pass"], 2)
-        self.assertEqual(res["orb3_3277"]["carbon_pass"], 4)
+        self.assertEqual(res["frontiers"]["carbon_pass"], 3)
+        self.assertEqual(res["orb3_3277"]["carbon_pass"], 5)
         self.assertTrue(res["proof_dag"]["acyclic"])
         self.assertEqual(res["proof_dag"]["nodes"], 94)
 
@@ -78,10 +79,13 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
 
     def test_open_entry_without_reason_fails_ci(self) -> None:
         bad = copy.deepcopy(self.base_doc)
-        for ent in bad["p4_orb16_t5461_cliques"]:
+        mutated = False
+        for ent in bad["p4_orb3_3277_orbits"]:
             if ent["status"] == "OPEN":
                 ent["open_reason"] = ""
+                mutated = True
                 break
+        self.assertTrue(mutated)
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
