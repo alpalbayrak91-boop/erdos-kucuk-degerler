@@ -2331,14 +2331,14 @@
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "method": "unconditional_p4_ap_typeb1231_and_6col_farkas_peel",
+        "sha256": "d637a82ae3232b3588813582eaa5e2b1812eda2561cf99f5972bb38e0905e985"
       },
       "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
       "id": "ORB3_3277_r5_4887",
       "independent_verify": {
         "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "sha256": "e7d577d92bbe13b61bec25d9a1ab7a5ffcd6b2ca95f5e0ce87f26de1c1f39ac1",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
@@ -2356,14 +2356,14 @@
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "method": "unconditional_p4_ap_typeb1231_and_6col_farkas_peel",
+        "sha256": "d637a82ae3232b3588813582eaa5e2b1812eda2561cf99f5972bb38e0905e985"
       },
       "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
       "id": "ORB3_3277_r5_12375",
       "independent_verify": {
         "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "sha256": "e7d577d92bbe13b61bec25d9a1ab7a5ffcd6b2ca95f5e0ce87f26de1c1f39ac1",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
@@ -2381,14 +2381,14 @@
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "method": "unconditional_p4_ap_typeb1231_and_6col_farkas_peel",
+        "sha256": "d637a82ae3232b3588813582eaa5e2b1812eda2561cf99f5972bb38e0905e985"
       },
       "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
       "id": "ORB3_3277_r5_12630",
       "independent_verify": {
         "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "sha256": "e7d577d92bbe13b61bec25d9a1ab7a5ffcd6b2ca95f5e0ce87f26de1c1f39ac1",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
@@ -2662,13 +2662,13 @@
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
         "method": "farkas_and_7clique_11col",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "sha256": "d637a82ae3232b3588813582eaa5e2b1812eda2561cf99f5972bb38e0905e985"
       },
       "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
       "id": "N8EQ3_P4_ORB16_4445",
       "independent_verify": {
         "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "sha256": "e7d577d92bbe13b61bec25d9a1ab7a5ffcd6b2ca95f5e0ce87f26de1c1f39ac1",
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 92,

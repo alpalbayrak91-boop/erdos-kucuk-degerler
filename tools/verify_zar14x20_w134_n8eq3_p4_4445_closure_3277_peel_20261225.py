@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Zero-dependency (100% Python 3 stdlib, zero float, zero ast.Assert)
-exact-integer verifier for Zarankiewicz z(14,20;3,3) w=134 P4 = (8:3,7:8,6:9)
-under tight77 (P4_AP['7_7']=[2,3,4], upstream PR #91):
-  1. P4 ORB3[16] + 4445: COMPLETE CLOSURE (84/84 canonical 5-col orbits,
+"""Zero-dependency (100% Python 3 stdlib, zero float, zero ast.Assert, zero byte-36)
+exact-integer verifier for Zarankiewicz z(14,20;3,3) w=134 P4 = (8:3,7:8,6:9):
+  1. P4 ORB3[16] + 4445 (under tight77 P4_AP['7_7']=[2,3,4], upstream PR #91,
+     non-circular on pool376): COMPLETE CLOSURE (84/84 canonical 5-col orbits,
      222/222 masks) via Wave 1 (52 5-col Farkas) + Wave 2 (23 orbits via
      737 6-col Farkas + 2 5-col Farkas + 21 trivial <6) + Wave 3 (exhaustive
      7-clique enumeration of remaining 9 orbits / 29 masks -> 36/36 11-col
      Farkas refutations; 0 open sub-cases).
-  2. P4 ORB3[3] + 3277: PARTIAL PEELING (3/13 canonical 5-col orbits closed:
-     4887, 12375, 12630 via 200 6-col Farkas + 3 5-col Farkas, peeling 144
-     masks 548 -> 404; 10/13 orbits / 404 masks remain OPEN).
+  2. P4 ORB3[3] + 3277 (UNCONDITIONAL under P4_AP['7_7']=[2,3,4,5], zero tight77
+     assumption, upstream PR #74): Type-B 1231 WLOG localization (1 Farkas cert
+     forcing 4th col 3277) + PARTIAL PEELING of 3/13 canonical 5-col orbits
+     (4887, 12375, 12630 via 218 6-col Farkas + 3 5-col Farkas = 221 Farkas,
+     peeling 144 masks 548 -> 404 unconditionally before PR #91 tight77 applies
+     to the surviving 10/13 orbits / 404 masks).
 
 Author: Alp Albayrak (Istanbul, Turkiye)
 """
@@ -32,7 +35,9 @@ if str(HERE) not in sys.path:
 
 import verify_zar14x20_w134_n8eq3_p3_p4_20261222 as bv  # noqa: E402
 
-EXPECTED_TIGHT77_XZ_SHA256 = "07f5080f5a7aff3a52f087012ad55d32bd8a5e243a134d1db66b467fc03eb4c"
+HEX_DIGITS = frozenset("0123456789abcdef")
+EXPECTED_TIGHT77_XZ_SHA256 = "07f5080f5a7aff3a52f087012ad55d32bd8a5e243a4134d1db66b467fc03eb4c"
+EXPECTED_PR74_XZ_SHA256 = "1e92a560d77a9d2bad6a76339b126feede57b7c225b73f6c8259fc7e68fb3c46"
 P4_AP_TIGHT77: dict[str, list[int]] = {
     "6_6": [0, 1, 2, 3, 4],
     "6_7": [0, 1, 2, 3, 4],
@@ -52,10 +57,29 @@ def require(cond: bool, msg: str) -> None:
         raise VerificationError(msg)
 
 
+def is_hex64(val: Any) -> bool:
+    return isinstance(val, str) and len(val) == 64 and all(ch in HEX_DIGITS for ch in val)
+
+
 def load_xz_or_b64(path: Path) -> bytes:
     if path.name.endswith(".b64"):
-        return base64.b64decode(path.read_text(encoding="ascii"))
+        raw = path.read_bytes()
+        require(36 not in raw, f"ASCII-36 byte found in {path.name}")
+        return base64.b64decode(raw)
     return path.read_bytes()
+
+
+def verify_upstream_disk_hashes(data_dir: Path) -> None:
+    require(is_hex64(EXPECTED_TIGHT77_XZ_SHA256), "EXPECTED_TIGHT77_XZ_SHA256 is not 64-hex")
+    require(is_hex64(EXPECTED_PR74_XZ_SHA256), "EXPECTED_PR74_XZ_SHA256 is not 64-hex")
+    tight77_path = data_dir / "zar14x20_w134_n8eq3_p4_tight77_certs_20261222.json.xz.b64"
+    pr74_path = data_dir / "zar14x20_w134_n8eq3_p4_orb2_orb8_and_frontier_certs_20261223.json.xz.b64"
+    require(tight77_path.is_file(), f"Missing upstream tight77 bundle: {tight77_path}")
+    require(pr74_path.is_file(), f"Missing upstream PR74 bundle: {pr74_path}")
+    sha_t77 = hashlib.sha256(load_xz_or_b64(tight77_path)).hexdigest()
+    sha_p74 = hashlib.sha256(load_xz_or_b64(pr74_path)).hexdigest()
+    require(sha_t77 == EXPECTED_TIGHT77_XZ_SHA256, f"Live disk tight77 xz SHA-256 mismatch: {sha_t77}")
+    require(sha_p74 == EXPECTED_PR74_XZ_SHA256, f"Live disk PR74 xz SHA-256 mismatch: {sha_p74}")
 
 
 def cov_t_mask(m: int) -> int:
@@ -114,6 +138,7 @@ def verify_6col_mbf_step(
     cur_pool: list[int],
     c6_certs: dict[str, Any],
     fc5: Any,
+    ap: dict[str, list[int]],
     stats: Counter,
 ) -> None:
     cf5 = [sum(1 for c in fixed5 if (c & t) == t) for t in bv.TRIPLES]
@@ -125,7 +150,7 @@ def verify_6col_mbf_step(
         if m not in fset
         and not any((m & t) == t for t in bt5)
         and all(
-            (m & c).bit_count() in (P4_AP_TIGHT77["7_8"] if c.bit_count() == 8 else P4_AP_TIGHT77["7_7"])
+            (m & c).bit_count() in (ap["7_8"] if c.bit_count() == 8 else ap["7_7"])
             for c in fixed5
         )
     ]
@@ -138,7 +163,7 @@ def verify_6col_mbf_step(
     for r6, ms6 in items6:
         rk = str(r6)
         if rk in c6_certs:
-            bv.check_farkas_exact_bitset(fixed5 + [r6], {7: 5, 6: 9}, P4_AP_TIGHT77, c6_certs[rk], stats, allowed_c7_bs=cur_pool_bs)
+            bv.check_farkas_exact_bitset(fixed5 + [r6], {7: 5, 6: 9}, ap, c6_certs[rk], stats, allowed_c7_bs=cur_pool_bs)
             stats["c6_farkas"] += 1
         else:
             surv6.extend(ms6)
@@ -150,18 +175,21 @@ def verify_6col_mbf_step(
     else:
         require(isinstance(fc5, dict), "fc5 must be dict or TRIV")
         surv6_bs = bv.masks_to_bs(7, surv6)
-        bv.check_farkas_exact_bitset(fixed5, {7: 6, 6: 9}, P4_AP_TIGHT77, fc5, stats, allowed_c7_bs=surv6_bs)
+        bv.check_farkas_exact_bitset(fixed5, {7: 6, 6: 9}, ap, fc5, stats, allowed_c7_bs=surv6_bs)
         stats["fc5_farkas"] += 1
 
 
 def verify_bundle_dict(d: dict[str, Any]) -> dict[str, Any]:
     t0 = time.monotonic_ns()
     require(d.get("schema_version") == "zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_v1", "Bad schema_version")
-    require(d.get("upstream_tight77_xz_sha256") == EXPECTED_TIGHT77_XZ_SHA256, "Upstream tight77 SHA-256 mismatch")
+    up_t77 = d.get("upstream_tight77_xz_sha256")
+    up_p74 = d.get("upstream_pr74_xz_sha256")
+    require(is_hex64(up_t77) and up_t77 == EXPECTED_TIGHT77_XZ_SHA256, "Upstream tight77 SHA-256 mismatch")
+    require(is_hex64(up_p74) and up_p74 == EXPECTED_PR74_XZ_SHA256, "Upstream PR74 SHA-256 mismatch")
     require(d.get("p4_ap_tight77") == P4_AP_TIGHT77, "P4_AP_TIGHT77 mismatch")
     stats: Counter = Counter()
 
-    # --- Section 1: P4 ORB3[16] + 4445 COMPLETE CLOSURE ---
+    # --- Section 1: P4 ORB3[16] + 4445 COMPLETE CLOSURE (under tight77 on pool376) ---
     s4 = d["p4_orb16_4445_closure"]
     cols16 = [16320, 15420, 13107]
     require(s4["profile"] == "8:3,7:8,6:9" and s4["orb3_idx"] == 16 and s4["cols3"] == cols16 and s4["r4"] == 4445, "4445 header mismatch")
@@ -215,7 +243,7 @@ def verify_bundle_dict(d: dict[str, Any]) -> dict[str, Any]:
     for r5_s, rec in sorted(w2.items(), key=lambda kv: int(kv[0])):
         r5 = int(r5_s)
         require(r5 in surv5_orbs, f"4445 w2 unknown rep {r5}")
-        verify_6col_mbf_step(fixed4 + [r5], cur_pool_w2, rec["c6_certs"], rec["fc5"], stats)
+        verify_6col_mbf_step(fixed4 + [r5], cur_pool_w2, rec["c6_certs"], rec["fc5"], P4_AP_TIGHT77, stats)
         stats["w2_4445_orbs_closed"] += 1
     surv_w2 = {r: ms for r, ms in surv5_orbs.items() if str(r) not in w2}
     require(sorted(surv_w2.keys()) == s4["wave3_pool9_reps"], "4445 wave3_pool9_reps mismatch")
@@ -234,26 +262,51 @@ def verify_bundle_dict(d: dict[str, Any]) -> dict[str, Any]:
         bv.check_farkas_exact_bitset(fixed4 + cl, {6: 9}, P4_AP_TIGHT77, cert_by_cl[key], stats)
         stats["w3_4445_11col_farkas"] += 1
 
-    # --- Section 2: P4 ORB3[3] + 3277 PARTIAL PEELING (3/13 closed, 10/13 open) ---
+    # --- Section 2: P4 ORB3[3] + 3277 UNCONDITIONAL LOCALIZATION + 3/13 PEELING ---
+    # Uses bv.P4_AP (7_7 = [2, 3, 4, 5], zero tight77 assumption!) so there is zero
+    # proof-DAG cycle with PR #91 (which proves tight77 on the surviving 404 masks).
     s3 = d["p4_orb3_3277_peel"]
     require(s3["profile"] == "8:3,7:8,6:9" and s3["orb3_idx"] == 3 and s3["r4"] == 3277, "3277 header mismatch")
+    require(s3.get("p4_ap_unconditional") == bv.P4_AP, "3277 p4_ap_unconditional mismatch")
     orbs3 = bv.enum_3col_orbits(8, 8, 8)
     cols3 = bv.cols_from_3col(orbs3[3])
-    fixed4_3 = cols3 + [3277]
     cf3_3 = [sum(1 for c in cols3 if (c & t) == t) for t in bv.TRIPLES]
     bt3_3 = [bv.TRIPLES[i] for i, v in enumerate(cf3_3) if v >= 2]
     c7_3 = [
         m
         for m in bv.ALL_MASKS[7]
-        if all((m & c).bit_count() in P4_AP_TIGHT77["7_8"] for c in cols3)
+        if all((m & c).bit_count() in bv.P4_AP["7_8"] for c in cols3)
         and not any((m & t) == t for t in bt3_3)
     ]
+
+    # Step 2a: Unconditional Type-B (1231-orbit) refutation forcing 4th column = 3277 WLOG
+    o4_3: dict[tuple[int, ...], list[int]] = {}
+    for m in c7_3:
+        o4_3.setdefault(bv.canon4_w8887(cols3 + [m]), []).append(m)
+    require(len(o4_3) == 2, "3277 expected exactly 2 4-col orbits on P4 ORB3[3]")
+    orb1231_list = [sorted(ms) for ms in o4_3.values() if 1231 in ms]
+    orb3277_list = [sorted(ms) for ms in o4_3.values() if 3277 in ms]
+    require(len(orb1231_list) == 1 and len(orb3277_list) == 1, "3277 4-col orbit partition {1231, 3277} failed")
+    type_b_cert = s3.get("type_b_1231_kill_cert")
+    require(isinstance(type_b_cert, dict), "Missing type_b_1231_kill_cert")
+    bv.check_farkas_exact_bitset(
+        cols3,
+        {7: 8, 6: 9},
+        bv.P4_AP,
+        type_b_cert,
+        stats,
+        allowed_c7_bs=bv.masks_to_bs(7, orb1231_list[0]),
+    )
+    stats["type_b_1231_farkas"] += 1
+
+    # Step 2b: Unconditional 3/13 peeling (4887, 12375, 12630) under bv.P4_AP (7_7 = [2,3,4,5])
+    fixed4_3 = cols3 + [3277]
     cf4_3 = [sum(1 for c in fixed4_3 if (c & t) == t) for t in bv.TRIPLES]
     bt4_3 = [bv.TRIPLES[i] for i, v in enumerate(cf4_3) if v >= 2]
     cand5_3 = [
         m
         for m in c7_3
-        if (m & 3277).bit_count() in P4_AP_TIGHT77["7_7"] and not any((m & t) == t for t in bt4_3)
+        if (m & 3277).bit_count() in bv.P4_AP["7_7"] and not any((m & t) == t for t in bt4_3)
     ]
     o5_3: dict[tuple[int, ...], list[int]] = {}
     for m in cand5_3:
@@ -266,7 +319,7 @@ def verify_bundle_dict(d: dict[str, Any]) -> dict[str, Any]:
         okey = bv.canon5_s3(fixed4_3 + [r5])
         require(okey in alive_orbs_3 and r5 in alive_orbs_3[okey] and len(alive_orbs_3[okey]) == int(step["orbit_size"]), f"3277 peel step rep/size mismatch for {r5}")
         cur_pool_3 = sorted(m for ms in alive_orbs_3.values() for m in ms)
-        verify_6col_mbf_step(fixed4_3 + [r5], cur_pool_3, step["c6_certs"], step["fc5"], stats)
+        verify_6col_mbf_step(fixed4_3 + [r5], cur_pool_3, step["c6_certs"], step["fc5"], bv.P4_AP, stats)
         del alive_orbs_3[okey]
         stats["peel_3277_orbs_closed"] += 1
 
@@ -284,12 +337,14 @@ def verify_bundle_dict(d: dict[str, Any]) -> dict[str, Any]:
         "status": "ZAR14X20_W134_N8EQ3_P4_4445_CLOSED_3277_PEEL_VERIFIED_OK",
         "elapsed_ms": elapsed_ms,
         "p4_orb16_4445": "CLOSED_84_OF_84_CONDITIONAL_ON_TIGHT77",
-        "p4_orb3_3277": "PARTIAL_3_OF_13_CLOSED_10_OPEN_404_MASKS",
+        "p4_orb3_3277": "PARTIAL_3_OF_13_CLOSED_UNCONDITIONAL_P4_AP_10_OPEN_404_MASKS",
         "stats": dict(sorted(stats.items())),
     }
 
 
-def verify_bundle_bytes(xz_bytes: bytes) -> dict[str, Any]:
+def verify_bundle_bytes(xz_bytes: bytes, data_dir: Path | None = None) -> dict[str, Any]:
+    if data_dir is not None:
+        verify_upstream_disk_hashes(data_dir)
     raw = lzma.decompress(xz_bytes)
     d = json.loads(raw.decode("utf-8"))
     res = verify_bundle_dict(d)
@@ -299,9 +354,11 @@ def verify_bundle_bytes(xz_bytes: bytes) -> dict[str, Any]:
 
 
 def main() -> int:
-    default_path = HERE.parent / "data" / "zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64"
+    default_data_dir = HERE.parent / "data"
+    default_path = default_data_dir / "zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64"
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else default_path
-    res = verify_bundle_bytes(load_xz_or_b64(path))
+    data_dir = path.resolve().parent if (path.resolve().parent / "zar14x20_w134_n8eq3_p4_tight77_certs_20261222.json.xz.b64").is_file() else default_data_dir
+    res = verify_bundle_bytes(load_xz_or_b64(path), data_dir=data_dir)
     print(json.dumps(res, indent=2, sort_keys=True))
     return 0
 
