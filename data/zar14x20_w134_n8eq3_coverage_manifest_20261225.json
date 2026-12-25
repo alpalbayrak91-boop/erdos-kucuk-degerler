@@ -584,25 +584,30 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "532f6946c7dc4ede2ad56401d82e0ed43e3f89d43da9e38f1450bb1c91ebf896"
+      },
       "clq": [
         5461,
         5801,
         9626,
         10601
       ],
-      "commit": null,
+      "commit": "c1af1b01054f50cd095a17715c9efb0a9da5b09c",
       "id": "T5461_k4_orb08",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.py",
+        "sha256": "7f4b25c505ce425076018754d3ea40e063be1bbc22866fb5be2042df168316bb",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq4: drat-trim -L verified locally; unpackaged",
-      "open_idx_in_k": 4,
-      "open_reason": "local_drat_trim_verified_unpackaged",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 98,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -999,25 +1004,30 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.json",
+        "method": "pure_rup_lrat",
+        "sha256": "532f6946c7dc4ede2ad56401d82e0ed43e3f89d43da9e38f1450bb1c91ebf896"
+      },
       "clq": [
         5461,
         5801,
         10601,
         10901
       ],
-      "commit": null,
+      "commit": "c1af1b01054f50cd095a17715c9efb0a9da5b09c",
       "id": "T5461_k4_orb22",
-      "independent_verify": null,
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.py",
+        "sha256": "7f4b25c505ce425076018754d3ea40e063be1bbc22866fb5be2042df168316bb",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "k": 4,
-      "open_detail": "k4_clq5: drat-trim -L verified locally; unpackaged",
-      "open_idx_in_k": 5,
-      "open_reason": "local_drat_trim_verified_unpackaged",
-      "pr": null,
-      "status": "OPEN"
+      "pr": 98,
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -2518,7 +2528,7 @@
       "commit": null,
       "id": "ORB3_3277_r5_13063",
       "independent_verify": null,
-      "open_detail": "5-core 162v/5089e, 6-cliques 880 (Farkas closed 432, open 448)",
+      "open_detail": "5-core 162v/5089e, 6-cliques 880 (Farkas closed 432, open 448; 448/448 SAT+LRAT generated with sat=0/timeout=0/err=0, independent python3 -O Pure-RUP replay in progress, unpackaged)",
       "open_reason": "pair_edge_open_6cliques",
       "orbit_size": 6,
       "pr": null,
@@ -2565,11 +2575,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612251616-250f / TKI-US6-ISTEK-9F38F030B8-2612251416 (killa_bees/takvim/teslim/US6/istek-9f38f030b8-2612251416.md)",
+        "status": "PASS",
+        "verified_commit": "eff35dee611511a8ef43256dce372699c3ba5948"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_13077_closure_20261225.json.xz.b64",
@@ -2698,8 +2708,8 @@
     "orb3_3277_open": 8,
     "orb3_3277_repo_closed": 5,
     "orb3_3277_total": 13,
-    "t5461_open": 4,
-    "t5461_repo_closed": 73,
+    "t5461_open": 2,
+    "t5461_repo_closed": 75,
     "t5461_total": 77
   }
 }
