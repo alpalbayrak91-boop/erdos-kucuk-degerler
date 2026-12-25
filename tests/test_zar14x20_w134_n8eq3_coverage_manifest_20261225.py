@@ -82,5 +82,30 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
 
+
+    def test_invalid_profile_weight_or_column_count_fails_ci(self) -> None:
+        # Regression: 8:3,7:7,6:10 has 20 cols but weight 133 != 134
+        bad_w = copy.deepcopy(self.base_doc)
+        bad_w["profiles_and_frontiers"][0]["profile"] = "8:3,7:7,6:10"
+        bad_w["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:7,6:10) invalid weight 133"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_w), require_complete=False)
+
+        # Regression: 19 columns must fail
+        bad_cols = copy.deepcopy(self.base_doc)
+        bad_cols["profiles_and_frontiers"][1]["profile"] = "8:3,7:8,6:8"
+        bad_cols["profiles_and_frontiers"][1]["scope"] = "P4 = (8:3,7:8,6:8) invalid cols 19"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad_cols), require_complete=False)
+
+    def test_profile_mismatch_with_certificate_bundle_fails_ci(self) -> None:
+        # Valid 20-col w=134 profile (P4) assigned to P3 entry must fail against P3 cert bundle
+        bad = copy.deepcopy(self.base_doc)
+        bad["profiles_and_frontiers"][0]["profile"] = "8:3,7:8,6:9"
+        bad["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:8,6:9) mismatched bundle profile"
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(bad), require_complete=False)
+
+
 if __name__ == "__main__":
     unittest.main()

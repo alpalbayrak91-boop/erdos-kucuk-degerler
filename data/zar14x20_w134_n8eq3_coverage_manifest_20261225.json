@@ -2612,6 +2612,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 90,
+      "profile": "8:3,7:9,6:7,5:1",
       "scope": "P3 = (8:3,7:9,6:7,5:1) across all 4 ORB3 orbits",
       "status": "REPO_CLOSED"
     },
@@ -2636,6 +2637,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 91,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 = (8:3,7:8,6:9) ov(7,7)=5 elimination only (63/63) + Pure-Init Lean 4",
       "status": "REPO_CLOSED"
     },
@@ -2660,6 +2662,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 92,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 ORB3[16] + 4445 complete closure (84/84)",
       "status": "REPO_CLOSED"
     },
@@ -2684,6 +2687,7 @@
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 93,
+      "profile": "8:3,7:8,6:9",
       "scope": "P4 ORB3[16] + 477 complete closure (15/15)",
       "status": "REPO_CLOSED"
     }
