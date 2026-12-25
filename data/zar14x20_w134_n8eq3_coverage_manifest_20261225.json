@@ -2929,7 +2929,7 @@
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_477_t5461_12629_certs_20261225.json.xz.b64",
-        "method": "6col_farkas_peel_pool344",
+        "method": "6col_farkas_peel_pool356",
         "sha256": "40583e6d17ffcc1ec26907ca8a2535c8a716728f9e0102775430d0e8ef57d7f6"
       },
       "commit": "8c5935c74b509ee5a93c90b2edbd961a895b230f",
