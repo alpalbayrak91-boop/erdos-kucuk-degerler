@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import argparse
 import base64
+from collections import deque
+from functools import lru_cache
 import functools
 import hashlib
 import json
@@ -58,6 +60,7 @@ def require(cond: bool, msg: str) -> None:
 
 
 @functools.lru_cache(maxsize=1)
+@lru_cache(maxsize=1)
 def _canonical_t5461_cliques_kge4() -> frozenset[tuple[int, tuple[int, ...]]]:
     orbs_t54, _ = v3.enum_t5461_clqs([16320, 15420, 13107], "orb16")
     return frozenset((k, tuple(c)) for k, clqs in orbs_t54.items() if k >= 4 for c in clqs)
@@ -162,6 +165,55 @@ def _validate_entry(entry: dict[str, Any], repo_root: Path, require_complete: bo
     return False, False
 
 
+
+def _validate_proof_dag(all_entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Verify explicit depends_on provenance graph is a valid closed-monotonic DAG via Kahn's algorithm."""
+    nodes: dict[str, dict[str, Any]] = {}
+    for ent in all_entries:
+        eid = ent.get("id")
+        require(isinstance(eid, str) and len(eid) > 0, "Proof DAG entry missing non-empty id")
+        require(eid not in nodes, f"Duplicate entry id across manifest sections: {eid}")
+        nodes[eid] = ent
+
+    in_degree: dict[str, int] = {eid: 0 for eid in nodes}
+    dependents: dict[str, list[str]] = {eid: [] for eid in nodes}
+    edge_count = 0
+
+    for eid, ent in nodes.items():
+        deps = ent.get("depends_on")
+        require(isinstance(deps, list), f"{eid}: missing or non-list depends_on")
+        seen_deps: set[str] = set()
+        for dep in deps:
+            require(isinstance(dep, str) and len(dep) > 0, f"{eid}: invalid dependency token {dep!r}")
+            require(dep != eid, f"{eid}: self-dependency cycle in depends_on")
+            require(dep in nodes, f"{eid}: unknown upstream dependency {dep!r}")
+            require(dep not in seen_deps, f"{eid}: duplicate dependency {dep!r}")
+            seen_deps.add(dep)
+            if ent.get("status") == "REPO_CLOSED":
+                require(
+                    nodes[dep].get("status") == "REPO_CLOSED",
+                    f"{eid}: REPO_CLOSED entry cannot depend on OPEN entry {dep!r}",
+                )
+            dependents[dep].append(eid)
+            in_degree[eid] += 1
+            edge_count += 1
+
+    q = deque(sorted(eid for eid, deg in in_degree.items() if deg == 0))
+    visited = 0
+    while q:
+        cur = q.popleft()
+        visited += 1
+        for nxt in dependents[cur]:
+            in_degree[nxt] -= 1
+            if in_degree[nxt] == 0:
+                q.append(nxt)
+
+    if visited != len(nodes):
+        cyc = sorted(eid for eid, deg in in_degree.items() if deg > 0)
+        raise VerificationError(f"Proof DAG contains a cycle involving entries: {cyc}")
+
+    return {"nodes": len(nodes), "edges": edge_count, "acyclic": True}
+
 def verify_manifest(manifest_path: Path, require_complete: bool = False) -> dict[str, Any]:
     repo_root = manifest_path.resolve().parent.parent
     d = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -236,6 +288,9 @@ def verify_manifest(manifest_path: Path, require_complete: bool = False) -> dict
         o3277_carbon += int(p)
     require(seen_3277 == set(expected_3277.keys()), "3277 orbit bijection mismatch")
 
+    # 3b. Validate proof-DAG acyclicity (Kahn topological sort) and closed-monotonicity
+    dag_info = _validate_proof_dag(frontiers + t54_entries + o3277_entries)
+
     # 4. Validate summary consistency
     summ = d.get("summary")
     require(isinstance(summ, dict), "Missing summary")
@@ -264,6 +319,7 @@ def verify_manifest(manifest_path: Path, require_complete: bool = False) -> dict
         "t5461": {"repo_closed": t54_closed, "carbon_pass": t54_carbon, "open": 77 - t54_closed, "total": 77},
         "orb3_3277": {"repo_closed": o3277_closed, "carbon_pass": o3277_carbon, "open": 13 - o3277_closed, "total": 13},
         "frontiers": {"repo_closed": f_closed, "carbon_pass": f_carbon, "total": len(frontiers)},
+        "proof_dag": dag_info,
     }
 
 
