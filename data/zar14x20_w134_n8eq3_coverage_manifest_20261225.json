@@ -2330,19 +2330,19 @@
         "verified_commit": null
       },
       "certificate": {
-        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "file": "data/zar14x20_w134_n8eq3_p4_orb2_orb8_and_frontier_certs_20261223.json.xz.b64",
+        "method": "unconditional_p4_ap_type_b_1231_and_6col_farkas_peel",
+        "sha256": "92b9f226492dfd5b29ecb807e30890020d0a645f17da9e962d2ec02c99309306"
       },
-      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "commit": "9355e922ddf78d4cd79b0a0805d45e5c9bd0d59b",
       "id": "ORB3_3277_r5_4887",
       "independent_verify": {
-        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_orb2_orb8_20261223.py",
+        "sha256": "55585762049720e74c0888ae93a595d903589a21a6c2e25d8a39bb81dc77430d",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
-      "pr": 92,
+      "pr": 74,
       "r5": 4887,
       "status": "REPO_CLOSED"
     },
@@ -2355,19 +2355,19 @@
         "verified_commit": null
       },
       "certificate": {
-        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "file": "data/zar14x20_w134_n8eq3_p4_orb2_orb8_and_frontier_certs_20261223.json.xz.b64",
+        "method": "unconditional_p4_ap_type_b_1231_and_6col_farkas_peel",
+        "sha256": "92b9f226492dfd5b29ecb807e30890020d0a645f17da9e962d2ec02c99309306"
       },
-      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "commit": "9355e922ddf78d4cd79b0a0805d45e5c9bd0d59b",
       "id": "ORB3_3277_r5_12375",
       "independent_verify": {
-        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_orb2_orb8_20261223.py",
+        "sha256": "55585762049720e74c0888ae93a595d903589a21a6c2e25d8a39bb81dc77430d",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
-      "pr": 92,
+      "pr": 74,
       "r5": 12375,
       "status": "REPO_CLOSED"
     },
@@ -2380,19 +2380,19 @@
         "verified_commit": null
       },
       "certificate": {
-        "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
-        "method": "iterative_6col_farkas_peel",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "file": "data/zar14x20_w134_n8eq3_p4_orb2_orb8_and_frontier_certs_20261223.json.xz.b64",
+        "method": "unconditional_p4_ap_type_b_1231_and_6col_farkas_peel",
+        "sha256": "92b9f226492dfd5b29ecb807e30890020d0a645f17da9e962d2ec02c99309306"
       },
-      "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
+      "commit": "9355e922ddf78d4cd79b0a0805d45e5c9bd0d59b",
       "id": "ORB3_3277_r5_12630",
       "independent_verify": {
-        "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_orb2_orb8_20261223.py",
+        "sha256": "55585762049720e74c0888ae93a595d903589a21a6c2e25d8a39bb81dc77430d",
         "status": "VERIFIED_PYTHON_O"
       },
       "orbit_size": 48,
-      "pr": 92,
+      "pr": 74,
       "r5": 12630,
       "status": "REPO_CLOSED"
     },
@@ -2662,13 +2662,13 @@
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.json.xz.b64",
         "method": "farkas_and_7clique_11col",
-        "sha256": "62003567b0a22435279da42b470d369644f6bf1f894c912909ace3e3ca48ff66"
+        "sha256": "77275fcd8b666964c6dd573386d805b3b6a9ea87d6b8283e7c5dfbbb52325af6"
       },
       "commit": "d77cc0322b696e5dc091bdc827228c5888955986",
       "id": "N8EQ3_P4_ORB16_4445",
       "independent_verify": {
         "script": "tools/verify_zar14x20_w134_n8eq3_p4_4445_closure_3277_peel_20261225.py",
-        "sha256": "84e0ca1ecb737a85cbd1d6cb218c8274e8be121fb5b27c3572a397c36446e952",
+        "sha256": "973c1d9cace874e766bbed2752477c5b7367e841a5bca987f743cbebbd03a249",
         "status": "VERIFIED_PYTHON_O"
       },
       "pr": 92,
