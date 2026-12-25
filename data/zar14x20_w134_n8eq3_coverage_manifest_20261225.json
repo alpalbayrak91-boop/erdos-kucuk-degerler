@@ -3086,11 +3086,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612252111-270e / TKI-US3-ISTEK-EA2A7CFEE9-2612252023 (killa_bees/takvim/teslim/US3/istek-ea2a7cfee9-2612252023.md)",
+        "status": "PASS",
+        "verified_commit": "3a13776285642935a4346398ec0cfee4a708d2f8"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_tight77_certs_20261222.json.xz.b64",
