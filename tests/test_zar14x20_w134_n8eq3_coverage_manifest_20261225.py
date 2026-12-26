@@ -19,7 +19,6 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         self.base_doc = json.loads(self.mpath.read_text(encoding="utf-8"))
 
     def _write_temp(self, doc: dict) -> Path:
-        # Place temp manifest inside repo/data so relative paths resolve cleanly
         fd = tempfile.NamedTemporaryFile("w", suffix=".json", dir=self.mpath.parent, delete=False, encoding="utf-8")
         try:
             json.dump(doc, fd)
@@ -29,6 +28,32 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         p = Path(fd.name)
         self.addCleanup(lambda: p.unlink(missing_ok=True))
         return p
+
+    @staticmethod
+    def _make_leaf_open(doc: dict) -> dict:
+        out = copy.deepcopy(doc)
+        for ent in out["p4_orb3_3277_orbits"]:
+            if ent["id"] == "ORB3_3277_r5_13069":
+                ent["status"] = "OPEN"
+                ent["depends_on"] = ["N8EQ3_P4_TIGHT77_OV77_EQ5"]
+                ent["open_reason"] = "search_in_progress"
+                ent["open_detail"] = "synthetic open leaf for unit test"
+                ent["certificate"] = None
+                ent["independent_verify"] = None
+                ent["commit"] = None
+                ent["pr"] = None
+                ent["carbon_receipt"] = {
+                    "audit_model": None,
+                    "coi": None,
+                    "receipt_ref": None,
+                    "status": "NOT_SUBMITTED",
+                    "verified_commit": None,
+                }
+                break
+        out["summary"]["orb3_3277_repo_closed"] = 12
+        out["summary"]["orb3_3277_open"] = 1
+        out["summary"]["n8eq3_complete"] = False
+        return out
 
     def test_no_assert_statements_in_verifier(self) -> None:
         tree = ast.parse(Path(mod.__file__).read_text(encoding="utf-8"))
@@ -41,9 +66,10 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         self.assertFalse(res["n8eq3_complete"])
         self.assertEqual(res["t5461"]["repo_closed"], 77)
         self.assertEqual(res["t5461"]["open"], 0)
-        self.assertEqual(res["t5461"]["carbon_pass"], 67)
-        self.assertEqual(res["orb3_3277"]["repo_closed"], 5)
-        self.assertEqual(res["orb3_3277"]["open"], 8)
+        self.assertEqual(res["t5461"]["carbon_pass"], 77)
+        self.assertEqual(res["orb3_3277"]["repo_closed"], 13)
+        self.assertEqual(res["orb3_3277"]["open"], 0)
+        self.assertEqual(res["frontiers"]["repo_closed"], 4)
         self.assertEqual(res["frontiers"]["carbon_pass"], 4)
         self.assertEqual(res["orb3_3277"]["carbon_pass"], 5)
         self.assertTrue(res["proof_dag"]["acyclic"])
@@ -53,15 +79,27 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self.mpath, require_complete=True)
 
+    def test_require_complete_succeeds_once_final8_carbon_pass_recorded(self) -> None:
+        ready = copy.deepcopy(self.base_doc)
+        for ent in ready["p4_orb3_3277_orbits"]:
+            if ent["carbon_receipt"]["status"] == "PENDING":
+                ent["carbon_receipt"] = {
+                    "audit_model": "gemini-4-carbon",
+                    "coi": 0,
+                    "receipt_ref": "synthetic-coi0-carbon-pass-test",
+                    "status": "PASS",
+                    "verified_commit": ent["commit"],
+                }
+        ready["summary"]["n8eq3_complete"] = True
+        res = mod.verify_manifest(self._write_temp(ready), require_complete=True)
+        self.assertTrue(res["n8eq3_complete"])
+        self.assertEqual(res["orb3_3277"]["carbon_pass"], 13)
+        self.assertEqual(res["t5461"]["carbon_pass"], 77)
+        self.assertEqual(res["frontiers"]["carbon_pass"], 4)
+
     def test_closed_entry_missing_proof_fields_fails_ci(self) -> None:
         bad = copy.deepcopy(self.base_doc)
-        # Simulate probe-based jump: mark an OPEN 3277 orbit REPO_CLOSED without certificate
-        for ent in bad["p4_orb3_3277_orbits"]:
-            if ent["status"] == "OPEN":
-                ent["status"] = "REPO_CLOSED"
-                break
-        bad["summary"]["orb3_3277_repo_closed"] += 1
-        bad["summary"]["orb3_3277_open"] -= 1
+        bad["p4_orb3_3277_orbits"][-1]["certificate"] = None
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
@@ -80,28 +118,24 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
     def test_open_entry_without_reason_fails_ci(self) -> None:
-        bad = copy.deepcopy(self.base_doc)
-        mutated = False
+        valid_open = self._make_leaf_open(self.base_doc)
+        res = mod.verify_manifest(self._write_temp(valid_open), require_complete=False)
+        self.assertEqual(res["orb3_3277"]["open"], 1)
+        bad = copy.deepcopy(valid_open)
         for ent in bad["p4_orb3_3277_orbits"]:
             if ent["status"] == "OPEN":
                 ent["open_reason"] = ""
-                mutated = True
                 break
-        self.assertTrue(mutated)
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
-
-
     def test_invalid_profile_weight_or_column_count_fails_ci(self) -> None:
-        # Regression: 8:3,7:7,6:10 has 20 cols but weight 133 != 134
         bad_w = copy.deepcopy(self.base_doc)
         bad_w["profiles_and_frontiers"][0]["profile"] = "8:3,7:7,6:10"
         bad_w["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:7,6:10) invalid weight 133"
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad_w), require_complete=False)
 
-        # Regression: 19 columns must fail
         bad_cols = copy.deepcopy(self.base_doc)
         bad_cols["profiles_and_frontiers"][1]["profile"] = "8:3,7:8,6:8"
         bad_cols["profiles_and_frontiers"][1]["scope"] = "P4 = (8:3,7:8,6:8) invalid cols 19"
@@ -109,16 +143,13 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
             mod.verify_manifest(self._write_temp(bad_cols), require_complete=False)
 
     def test_profile_mismatch_with_certificate_bundle_fails_ci(self) -> None:
-        # Valid 20-col w=134 profile (P4) assigned to P3 entry must fail against P3 cert bundle
         bad = copy.deepcopy(self.base_doc)
         bad["profiles_and_frontiers"][0]["profile"] = "8:3,7:8,6:9"
         bad["profiles_and_frontiers"][0]["scope"] = "P3 = (8:3,7:8,6:9) mismatched bundle profile"
         with self.assertRaises(mod.VerificationError):
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
 
-
     def test_proof_dag_cycle_fails_ci(self) -> None:
-        # Regression for US3 PR #92 B1: 2-cycle PR #91 <-> PR #92 must fail Kahn topological sort
         bad = copy.deepcopy(self.base_doc)
         for ent in bad["profiles_and_frontiers"]:
             if ent["id"] == "N8EQ3_P4_TIGHT77_OV77_EQ5":
@@ -139,13 +170,15 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
             mod.verify_manifest(self._write_temp(bad_unk), require_complete=False)
 
     def test_closed_entry_depending_on_open_entry_fails_ci(self) -> None:
-        bad = copy.deepcopy(self.base_doc)
+        bad = self._make_leaf_open(self.base_doc)
         for ent in bad["p4_orb3_3277_orbits"]:
             if ent["id"] == "ORB3_3277_r5_13077":
-                ent["depends_on"] = ent["depends_on"] + ["ORB3_3277_r5_5461"]
+                ent["depends_on"] = ent["depends_on"] + ["ORB3_3277_r5_13069"]
                 break
-        with self.assertRaises(mod.VerificationError):
+        with self.assertRaises(mod.VerificationError) as ctx:
             mod.verify_manifest(self._write_temp(bad), require_complete=False)
+        self.assertIn("open", str(ctx.exception).lower())
+
 
 if __name__ == "__main__":
     unittest.main()
