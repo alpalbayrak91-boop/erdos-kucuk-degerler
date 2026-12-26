@@ -79,11 +79,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -116,11 +116,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -153,11 +153,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -298,11 +298,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -406,11 +406,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -441,11 +441,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -581,11 +581,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -616,11 +616,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "08f012db3ec59d726d8c22478dc40feedd7c6e2d"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k6_k5c2_k4_0to3_lrat_20261225.json",
@@ -686,11 +686,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "b2e17d7b3ad4aea637d0fb2bcc87fa8aeca1aaee"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.json",
@@ -1176,11 +1176,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US6-2612252237-8936 / TKI-US6-ISTEK-924B45E530-2612252046 (killa_bees/takvim/teslim/US6/istek-924b45e530-2612252046.md)",
+        "status": "PASS",
+        "verified_commit": "b2e17d7b3ad4aea637d0fb2bcc87fa8aeca1aaee"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_t5461_k4_4to5_lrat_20261225.json",
@@ -2799,125 +2799,184 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879",
+        "ORB3_3277_r5_13070",
+        "ORB3_3277_r5_5461"
       ],
       "id": "ORB3_3277_r5_1367",
-      "independent_verify": null,
-      "open_detail": "pair-edge killed 2242/2676, post-pair 5-core 58v/406e, 6-cliques 2012 (Farkas closed 988, open 1024)",
-      "open_reason": "pair_edge_open_6cliques",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 96,
-      "pr": null,
+      "pr": 107,
       "r5": 1367,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879",
+        "ORB3_3277_r5_13070",
+        "ORB3_3277_r5_5461",
+        "ORB3_3277_r5_1367"
       ],
       "id": "ORB3_3277_r5_4439",
-      "independent_verify": null,
-      "open_detail": "pair-edge killed 2601/3053, post-pair 5-core 56v/384e, 6-cliques 1798 (Farkas closed 774, open 1024)",
-      "open_reason": "pair_edge_open_6cliques",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 96,
-      "pr": null,
+      "pr": 107,
       "r5": 4439,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063"
       ],
       "id": "ORB3_3277_r5_4879",
-      "independent_verify": null,
-      "open_detail": "5-core 163v/5522e; pair-edge and 6-clique Farkas running",
-      "open_reason": "search_in_progress",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 12,
-      "pr": null,
+      "pr": 107,
       "r5": 4879,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879",
+        "ORB3_3277_r5_13070"
       ],
       "id": "ORB3_3277_r5_5461",
-      "independent_verify": null,
-      "open_detail": "pair-edge killed 1005/1416, post-pair 5-core 52v/411e, 6-cliques 4942 (Farkas closed 3929, open 1013)",
-      "open_reason": "pair_edge_open_6cliques",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 64,
-      "pr": null,
+      "pr": 107,
       "r5": 5461,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879",
+        "ORB3_3277_r5_13070",
+        "ORB3_3277_r5_5461",
+        "ORB3_3277_r5_1367",
+        "ORB3_3277_r5_4439"
       ],
       "id": "ORB3_3277_r5_5462",
-      "independent_verify": null,
-      "open_detail": "5-core 167v/8148e; pair-edge and 6-clique Farkas running",
-      "open_reason": "search_in_progress",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 64,
-      "pr": null,
+      "pr": 107,
       "r5": 5462,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -2954,75 +3013,108 @@
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077"
       ],
       "id": "ORB3_3277_r5_13063",
-      "independent_verify": null,
-      "open_detail": "5-core 162v/5089e, 6-cliques 880 (Farkas closed 432, open 448; 448/448 SAT+LRAT generated with sat=0/timeout=0/err=0, independent python3 -O Pure-RUP replay in progress, unpackaged)",
-      "open_reason": "pair_edge_open_6cliques",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 6,
-      "pr": null,
+      "pr": 107,
       "r5": 13063,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879",
+        "ORB3_3277_r5_13070",
+        "ORB3_3277_r5_5461",
+        "ORB3_3277_r5_1367",
+        "ORB3_3277_r5_4439",
+        "ORB3_3277_r5_5462"
       ],
       "id": "ORB3_3277_r5_13069",
-      "independent_verify": null,
-      "open_detail": "rep 3889/13069 (size 3): 5-core 336v/28288e; pair-edge running",
-      "open_reason": "search_in_progress",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 3,
-      "pr": null,
+      "pr": 107,
       "r5": 13069,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
         "audit_model": null,
         "coi": null,
         "receipt_ref": null,
-        "status": "NOT_SUBMITTED",
+        "status": "PENDING",
         "verified_commit": null
       },
-      "certificate": null,
-      "commit": null,
+      "certificate": {
+        "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
+        "method": "stab384_quotient_farkas_peel_and_mcq_9clique_refutation",
+        "sha256": "c1d5b351b2da46eedc1ee12091a823ec4fdb5f86d3d70ec62d963a7afa232d01"
+      },
+      "commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6",
       "depends_on": [
+        "N8EQ3_P4_TIGHT77_OV77_EQ5",
         "ORB3_3277_r5_4887",
         "ORB3_3277_r5_12375",
         "ORB3_3277_r5_12630",
-        "ORB3_3277_r5_12629"
+        "ORB3_3277_r5_12629",
+        "ORB3_3277_r5_13077",
+        "ORB3_3277_r5_13063",
+        "ORB3_3277_r5_4879"
       ],
       "id": "ORB3_3277_r5_13070",
-      "independent_verify": null,
-      "open_detail": "5-core 292v/20324e; queued after 4879",
-      "open_reason": "not_yet_searched",
+      "independent_verify": {
+        "script": "tools/verify_zar14x20_w134_n8eq3_p4_3277_final8_20261226.py",
+        "sha256": "7d5abc1f67df743910a001d5cf76f152028d424a442e4b109dc9e7494033649e",
+        "status": "VERIFIED_PYTHON_O"
+      },
       "orbit_size": 3,
-      "pr": null,
+      "pr": 107,
       "r5": 13070,
-      "status": "OPEN"
+      "status": "REPO_CLOSED"
     },
     {
       "carbon_receipt": {
@@ -3170,8 +3262,8 @@
   "schema_version": "zar14x20_w134_n8eq3_coverage_manifest_v1",
   "summary": {
     "n8eq3_complete": false,
-    "orb3_3277_open": 8,
-    "orb3_3277_repo_closed": 5,
+    "orb3_3277_open": 0,
+    "orb3_3277_repo_closed": 13,
     "orb3_3277_total": 13,
     "t5461_open": 0,
     "t5461_repo_closed": 77,
