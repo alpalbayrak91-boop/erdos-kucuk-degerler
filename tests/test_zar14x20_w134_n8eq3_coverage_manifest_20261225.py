@@ -55,6 +55,22 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         out["summary"]["n8eq3_complete"] = False
         return out
 
+    @staticmethod
+    def _make_leaf_pending_audit(doc: dict) -> dict:
+        out = copy.deepcopy(doc)
+        for ent in out["p4_orb3_3277_orbits"]:
+            if ent["id"] == "ORB3_3277_r5_13069":
+                ent["carbon_receipt"] = {
+                    "audit_model": None,
+                    "coi": None,
+                    "receipt_ref": None,
+                    "status": "PENDING",
+                    "verified_commit": None,
+                }
+                break
+        out["summary"]["n8eq3_complete"] = False
+        return out
+
     def test_no_assert_statements_in_verifier(self) -> None:
         tree = ast.parse(Path(mod.__file__).read_text(encoding="utf-8"))
         asserts = [n for n in ast.walk(tree) if isinstance(n, ast.Assert)]
@@ -63,7 +79,7 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
     def test_manifest_passes_standard_ci_and_matches_counts(self) -> None:
         res = mod.verify_manifest(self.mpath, require_complete=False)
         self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
-        self.assertFalse(res["n8eq3_complete"])
+        self.assertTrue(res["n8eq3_complete"])
         self.assertEqual(res["t5461"]["repo_closed"], 77)
         self.assertEqual(res["t5461"]["open"], 0)
         self.assertEqual(res["t5461"]["carbon_pass"], 77)
@@ -71,31 +87,35 @@ class TestN8Eq3CoverageManifest(unittest.TestCase):
         self.assertEqual(res["orb3_3277"]["open"], 0)
         self.assertEqual(res["frontiers"]["repo_closed"], 4)
         self.assertEqual(res["frontiers"]["carbon_pass"], 4)
-        self.assertEqual(res["orb3_3277"]["carbon_pass"], 5)
+        self.assertEqual(res["orb3_3277"]["carbon_pass"], 13)
         self.assertTrue(res["proof_dag"]["acyclic"])
         self.assertEqual(res["proof_dag"]["nodes"], 94)
 
-    def test_require_complete_fails_while_open_or_pending_audit(self) -> None:
-        with self.assertRaises(mod.VerificationError):
-            mod.verify_manifest(self.mpath, require_complete=True)
-
-    def test_require_complete_succeeds_once_final8_carbon_pass_recorded(self) -> None:
-        ready = copy.deepcopy(self.base_doc)
-        for ent in ready["p4_orb3_3277_orbits"]:
-            if ent["carbon_receipt"]["status"] == "PENDING":
-                ent["carbon_receipt"] = {
-                    "audit_model": "gemini-4-carbon",
-                    "coi": 0,
-                    "receipt_ref": "synthetic-coi0-carbon-pass-test",
-                    "status": "PASS",
-                    "verified_commit": ent["commit"],
-                }
-        ready["summary"]["n8eq3_complete"] = True
-        res = mod.verify_manifest(self._write_temp(ready), require_complete=True)
+    def test_require_complete_passes_live_manifest_94_of_94(self) -> None:
+        res = mod.verify_manifest(self.mpath, require_complete=True)
+        self.assertEqual(res["status"], "ZAR14X20_W134_N8EQ3_COVERAGE_MANIFEST_OK")
+        self.assertTrue(res["require_complete"])
         self.assertTrue(res["n8eq3_complete"])
-        self.assertEqual(res["orb3_3277"]["carbon_pass"], 13)
-        self.assertEqual(res["t5461"]["carbon_pass"], 77)
+        self.assertEqual(res["frontiers"]["repo_closed"], 4)
         self.assertEqual(res["frontiers"]["carbon_pass"], 4)
+        self.assertEqual(res["t5461"]["repo_closed"], 77)
+        self.assertEqual(res["t5461"]["carbon_pass"], 77)
+        self.assertEqual(res["orb3_3277"]["repo_closed"], 13)
+        self.assertEqual(res["orb3_3277"]["carbon_pass"], 13)
+        self.assertEqual(res["proof_dag"]["nodes"], 94)
+        self.assertTrue(res["proof_dag"]["acyclic"])
+
+    def test_require_complete_fails_while_open_or_pending_audit(self) -> None:
+        pending_doc = self._make_leaf_pending_audit(self.base_doc)
+        res_std = mod.verify_manifest(self._write_temp(pending_doc), require_complete=False)
+        self.assertFalse(res_std["n8eq3_complete"])
+        self.assertEqual(res_std["orb3_3277"]["carbon_pass"], 12)
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(pending_doc), require_complete=True)
+
+        open_doc = self._make_leaf_open(self.base_doc)
+        with self.assertRaises(mod.VerificationError):
+            mod.verify_manifest(self._write_temp(open_doc), require_complete=True)
 
     def test_closed_entry_missing_proof_fields_fails_ci(self) -> None:
         bad = copy.deepcopy(self.base_doc)
