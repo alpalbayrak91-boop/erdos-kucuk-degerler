@@ -2796,11 +2796,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -2833,11 +2833,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -2871,11 +2871,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -2905,11 +2905,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -2941,11 +2941,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -3010,11 +3010,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -3043,11 +3043,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -3083,11 +3083,11 @@
     },
     {
       "carbon_receipt": {
-        "audit_model": null,
-        "coi": null,
-        "receipt_ref": null,
-        "status": "PENDING",
-        "verified_commit": null
+        "audit_model": "gemini-4-carbon",
+        "coi": 0,
+        "receipt_ref": "OT-US3-2612260711-b590 / TKI-US3-ISTEK-6A65B699A3-2612260546 (killa_bees/takvim/teslim/US3/istek-6a65b699a3-2612260546.md)",
+        "status": "PASS",
+        "verified_commit": "fe50e88254673ae49c0a81a56d2e485e6d83e5f6"
       },
       "certificate": {
         "file": "data/zar14x20_w134_n8eq3_p4_3277_final8_closure_20261226.json.xz.b64",
@@ -3261,7 +3261,7 @@
   ],
   "schema_version": "zar14x20_w134_n8eq3_coverage_manifest_v1",
   "summary": {
-    "n8eq3_complete": false,
+    "n8eq3_complete": true,
     "orb3_3277_open": 0,
     "orb3_3277_repo_closed": 13,
     "orb3_3277_total": 13,
