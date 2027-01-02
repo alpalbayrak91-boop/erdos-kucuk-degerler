@@ -1,0 +1,623 @@
+{
+  "project": "https://gitlab.com/alplab-research/erdos-kucuk-degerler",
+  "parent_pipeline_ids": [
+    3250895522,
+    3251181557,
+    3251807080
+  ],
+  "child_pipeline_ids": [
+    3250897118,
+    3251182910,
+    3251808119
+  ],
+  "commit_sha": "8ed1e31408b2633fd1e9d760bc6c2d814a3ef8ce",
+  "runner": "saas-linux-xlarge-amd64",
+  "solver": "e600_ll_shard.c",
+  "epistemic_note": "Primary solver 48/48 (98,316/98,316 subtrees) 100% UNSAT proved -> seals a(29)=47 (e(29,2)=142) at tier SINGLE_SOLVER_SHARDED_UNSAT. Promotion to DUAL_INDEPENDENT_C11_UNSAT gated on closing remaining 262/416,107 cleanroom subtrees.",
+  "targets": {
+    "n=29,T=48": {
+      "n": 29,
+      "target_t": 48,
+      "global_status": "UNSAT",
+      "shard_mod": 48,
+      "split_depth": 3,
+      "feasible_partitions": 1797,
+      "total_frontier": 98316,
+      "sum_done_items": 98316,
+      "total_completed_nodes": 1106336583884,
+      "total_solver_sec": 127339.5583,
+      "shards": [
+        {
+          "shard_rem": 0,
+          "source_pipelines": [
+            3251182910,
+            3251808119
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 182975339774,
+          "run_sec": 11146.605966,
+          "status": "UNSAT",
+          "subshard_mod": 8,
+          "subfrontier_total": 23936,
+          "subfrontier_done": 23936,
+          "subfrontier_fnv1a64": "7cb9980457eccb7d",
+          "base_completed_nodes": 18835913265,
+          "sub_expansion_nodes": 973,
+          "sum_sub_leaf_nodes": 164139425536
+        },
+        {
+          "shard_rem": 1,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 20070204937,
+          "run_sec": 7007.913628,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 2,
+          "source_pipelines": [
+            3251182910,
+            3251808119
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 41323248891,
+          "run_sec": 2623.471983,
+          "status": "UNSAT",
+          "subshard_mod": 2,
+          "subfrontier_total": 2096,
+          "subfrontier_done": 2096,
+          "subfrontier_fnv1a64": "591b540cf8f3f7d5",
+          "base_completed_nodes": 7318640879,
+          "sub_expansion_nodes": 92,
+          "sum_sub_leaf_nodes": 34004607920
+        },
+        {
+          "shard_rem": 3,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 21413671906,
+          "run_sec": 5675.840259,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 4,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 8815045435,
+          "run_sec": 1511.28966,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 5,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 9921865385,
+          "run_sec": 1429.768494,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 6,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 37347283923,
+          "run_sec": 1366.337011,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 7,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 26684368362,
+          "run_sec": 6222.96211,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 8,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 8908150771,
+          "run_sec": 1497.575071,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 9,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 6100044349,
+          "run_sec": 428.207171,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 10,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 8218187865,
+          "run_sec": 1307.252076,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 11,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2049,
+          "done_items": 2049,
+          "completed_nodes": 18630929979,
+          "run_sec": 2481.147674,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 12,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 10425472302,
+          "run_sec": 971.746524,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 13,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 15737264059,
+          "run_sec": 947.717845,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 14,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 9054051822,
+          "run_sec": 917.988686,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 15,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 8060355239,
+          "run_sec": 1578.712477,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 16,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 11949972272,
+          "run_sec": 1331.809989,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 17,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 9436723574,
+          "run_sec": 641.971795,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 18,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 6994963474,
+          "run_sec": 986.144598,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 19,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 6053630116,
+          "run_sec": 688.314922,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 20,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 12339935260,
+          "run_sec": 2493.679573,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 21,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 25236781772,
+          "run_sec": 3378.511549,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 22,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 19770306927,
+          "run_sec": 1831.266927,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 23,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 13720363719,
+          "run_sec": 1602.415723,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 24,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 19451434363,
+          "run_sec": 2337.932144,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 25,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 13133658070,
+          "run_sec": 1717.95356,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 26,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 14003497927,
+          "run_sec": 2203.07822,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 27,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 7195400671,
+          "run_sec": 720.773564,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 28,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 5603792492,
+          "run_sec": 617.854596,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 29,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 32893578274,
+          "run_sec": 1143.22332,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 30,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 22835123138,
+          "run_sec": 6720.007846,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 31,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 16885735253,
+          "run_sec": 3731.019464,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 32,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 54447472582,
+          "run_sec": 1248.468774,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 33,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 42630077226,
+          "run_sec": 7035.164705,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 34,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 15025209180,
+          "run_sec": 1202.02156,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 35,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 9690954003,
+          "run_sec": 1189.541348,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 36,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 10389812766,
+          "run_sec": 1712.445186,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 37,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 62779972454,
+          "run_sec": 2282.858773,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 38,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 31014434196,
+          "run_sec": 7212.424811,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 39,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 36844116077,
+          "run_sec": 6186.017142,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 40,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 12333134540,
+          "run_sec": 1977.179271,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 41,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 18825886475,
+          "run_sec": 2128.257471,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 42,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 39554331814,
+          "run_sec": 1971.369722,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 43,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 36496898156,
+          "run_sec": 5679.379737,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 44,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 27066925256,
+          "run_sec": 2936.3944,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 45,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 15675091640,
+          "run_sec": 2035.570575,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 46,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 6428268807,
+          "run_sec": 873.925225,
+          "status": "UNSAT"
+        },
+        {
+          "shard_rem": 47,
+          "source_pipelines": [
+            3250897118,
+            3251182910
+          ],
+          "assigned_items": 2048,
+          "done_items": 2048,
+          "completed_nodes": 15943616411,
+          "run_sec": 2408.045167,
+          "status": "UNSAT"
+        }
+      ]
+    }
+  }
+}

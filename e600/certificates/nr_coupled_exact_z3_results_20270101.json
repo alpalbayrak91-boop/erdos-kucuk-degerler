@@ -1,0 +1,271 @@
+{
+  "schema": "alplab.e600.nr_coupled_exact_z3_integer_bounds.v1",
+  "solver": "z3-5.5.0",
+  "workers": 8,
+  "real_witnesses_verified_zero_false_pruning": 36,
+  "targets": {
+    "n=30,T=51": {
+      "n": 30,
+      "target_t": 51,
+      "prop1_sq_partitions": 686,
+      "exact_z3_integer_survivors_count": 0,
+      "survivors": [],
+      "elapsed_sec": 3.163
+    },
+    "n=30,T=50": {
+      "n": 30,
+      "target_t": 50,
+      "prop1_sq_partitions": 3397,
+      "exact_z3_integer_survivors_count": 6,
+      "survivors": [
+        {
+          "n_pos": 30,
+          "counts": {
+            "6": 8,
+            "5": 14,
+            "4": 8
+          }
+        },
+        {
+          "n_pos": 30,
+          "counts": {
+            "6": 7,
+            "5": 16,
+            "4": 7
+          }
+        },
+        {
+          "n_pos": 30,
+          "counts": {
+            "6": 6,
+            "5": 18,
+            "4": 6
+          }
+        },
+        {
+          "n_pos": 30,
+          "counts": {
+            "6": 5,
+            "5": 20,
+            "4": 5
+          }
+        },
+        {
+          "n_pos": 30,
+          "counts": {
+            "6": 4,
+            "5": 22,
+            "4": 4
+          }
+        },
+        {
+          "n_pos": 30,
+          "counts": {
+            "5": 30
+          }
+        }
+      ],
+      "elapsed_sec": 44.159
+    },
+    "n=31,T=56": {
+      "n": 31,
+      "target_t": 56,
+      "prop1_sq_partitions": 1402,
+      "exact_z3_integer_survivors_count": 0,
+      "survivors": [],
+      "elapsed_sec": 12.394
+    },
+    "n=31,T=55": {
+      "n": 31,
+      "target_t": 55,
+      "prop1_sq_partitions": 6043,
+      "exact_z3_integer_survivors_count": 1,
+      "survivors": [
+        {
+          "n_pos": 31,
+          "counts": {
+            "6": 10,
+            "5": 21
+          }
+        }
+      ],
+      "elapsed_sec": 54.698
+    },
+    "n=32,T=60": {
+      "n": 32,
+      "target_t": 60,
+      "prop1_sq_partitions": 1,
+      "exact_z3_integer_survivors_count": 1,
+      "survivors": [
+        {
+          "n_pos": 32,
+          "counts": {
+            "6": 20,
+            "5": 12
+          }
+        }
+      ],
+      "elapsed_sec": 0.056
+    },
+    "n=32,T=59": {
+      "n": 32,
+      "target_t": 59,
+      "prop1_sq_partitions": 116,
+      "exact_z3_integer_survivors_count": 2,
+      "survivors": [
+        {
+          "n_pos": 32,
+          "counts": {
+            "6": 19,
+            "5": 11,
+            "4": 2
+          }
+        },
+        {
+          "n_pos": 32,
+          "counts": {
+            "6": 18,
+            "5": 13,
+            "4": 1
+          }
+        }
+      ],
+      "elapsed_sec": 0.422
+    },
+    "n=33,T=65": {
+      "n": 33,
+      "target_t": 65,
+      "prop1_sq_partitions": 52,
+      "exact_z3_integer_survivors_count": 1,
+      "survivors": [
+        {
+          "n_pos": 33,
+          "counts": {
+            "6": 30,
+            "5": 3
+          }
+        }
+      ],
+      "elapsed_sec": 0.21
+    },
+    "n=33,T=64": {
+      "n": 33,
+      "target_t": 64,
+      "prop1_sq_partitions": 682,
+      "exact_z3_integer_survivors_count": 2,
+      "survivors": [
+        {
+          "n_pos": 33,
+          "counts": {
+            "6": 28,
+            "5": 4,
+            "4": 1
+          }
+        },
+        {
+          "n_pos": 33,
+          "counts": {
+            "6": 27,
+            "5": 6
+          }
+        }
+      ],
+      "elapsed_sec": 3.163
+    },
+    "n=34,T=68": {
+      "n": 34,
+      "target_t": 68,
+      "prop1_sq_partitions": 1,
+      "exact_z3_integer_survivors_count": 1,
+      "survivors": [
+        {
+          "n_pos": 34,
+          "counts": {
+            "6": 34
+          }
+        }
+      ],
+      "elapsed_sec": 0.01
+    },
+    "n=34,T=67": {
+      "n": 34,
+      "target_t": 67,
+      "prop1_sq_partitions": 52,
+      "exact_z3_integer_survivors_count": 3,
+      "survivors": [
+        {
+          "n_pos": 34,
+          "counts": {
+            "6": 33,
+            "3": 1
+          }
+        },
+        {
+          "n_pos": 34,
+          "counts": {
+            "6": 32,
+            "5": 1,
+            "4": 1
+          }
+        },
+        {
+          "n_pos": 34,
+          "counts": {
+            "6": 31,
+            "5": 3
+          }
+        }
+      ],
+      "elapsed_sec": 0.154
+    },
+    "n=35,T=73": {
+      "n": 35,
+      "target_t": 73,
+      "prop1_sq_partitions": 32,
+      "exact_z3_integer_survivors_count": 0,
+      "survivors": [],
+      "elapsed_sec": 0.188
+    },
+    "n=35,T=72": {
+      "n": 35,
+      "target_t": 72,
+      "prop1_sq_partitions": 684,
+      "exact_z3_integer_survivors_count": 0,
+      "survivors": [],
+      "elapsed_sec": 2.472
+    },
+    "n=35,T=71": {
+      "n": 35,
+      "target_t": 71,
+      "prop1_sq_partitions": 4549,
+      "exact_z3_integer_survivors_count": 0,
+      "survivors": [],
+      "elapsed_sec": 19.441
+    }
+  },
+  "second_order_z3_refinements": {
+    "n=32,T=59": {
+      "first_order_survivors_count": 2,
+      "second_order_survivors_count": 1,
+      "eliminated_partitions": [
+        {
+          "n_pos": 32,
+          "counts": {
+            "6": 19,
+            "5": 11,
+            "4": 2
+          }
+        }
+      ],
+      "unique_surviving_partition": {
+        "n_pos": 32,
+        "counts": {
+          "6": 18,
+          "5": 13,
+          "4": 1
+        }
+      },
+      "prover": "e600/verify_nr_second_order_z3_bounds.py"
+    }
+  }
+}

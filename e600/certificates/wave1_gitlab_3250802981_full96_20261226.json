@@ -1,0 +1,933 @@
+{
+  "project": "https://gitlab.com/alplab-research/erdos-kucuk-degerler",
+  "parent_pipeline_id": 3250801324,
+  "child_pipeline_id": 3250802981,
+  "commit_sha": "36d488658ad44dad744645b067f7ea7a23c809bf",
+  "runner": "saas-linux-xlarge-amd64 (16 vCPU Intel Xeon Platinum 8581C @ 2.10GHz)",
+  "targets": {
+    "n=28,T=46": {
+      "n": 28,
+      "target_t": 46,
+      "global_status": "UNSAT",
+      "shard_mod": 32,
+      "split_depth": 15,
+      "feasible_partitions": 3,
+      "total_frontier": 277729,
+      "sum_done_items": 277729,
+      "total_completed_nodes": 16997838640,
+      "total_solver_sec": 1042.5029,
+      "total_ci_job_sec": 1950.114,
+      "shards": [
+        {
+          "job_id": 19330757829,
+          "shard_rem": 0,
+          "assigned_items": 8680,
+          "done_items": 8680,
+          "completed_nodes": 687425671,
+          "run_sec": 42.9687,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757830,
+          "shard_rem": 1,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 681720343,
+          "run_sec": 42.8268,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757831,
+          "shard_rem": 2,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 679352314,
+          "run_sec": 42.6349,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757832,
+          "shard_rem": 3,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 664381181,
+          "run_sec": 41.0664,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757833,
+          "shard_rem": 4,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 642132023,
+          "run_sec": 34.4428,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757834,
+          "shard_rem": 5,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 556462534,
+          "run_sec": 30.3029,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757835,
+          "shard_rem": 6,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 367178025,
+          "run_sec": 21.0518,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757836,
+          "shard_rem": 7,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 622030800,
+          "run_sec": 38.7769,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757837,
+          "shard_rem": 8,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 618596414,
+          "run_sec": 37.9806,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757838,
+          "shard_rem": 9,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 619527389,
+          "run_sec": 38.8988,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757839,
+          "shard_rem": 10,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 606748389,
+          "run_sec": 37.6752,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757840,
+          "shard_rem": 11,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 596781346,
+          "run_sec": 37.1474,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757841,
+          "shard_rem": 12,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 513056889,
+          "run_sec": 31.7644,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757842,
+          "shard_rem": 13,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 345681515,
+          "run_sec": 19.2074,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757843,
+          "shard_rem": 14,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 161991025,
+          "run_sec": 9.3921,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757844,
+          "shard_rem": 15,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 161688320,
+          "run_sec": 9.4009,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757845,
+          "shard_rem": 16,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 685857268,
+          "run_sec": 43.0701,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757846,
+          "shard_rem": 17,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 679546966,
+          "run_sec": 44.251,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757847,
+          "shard_rem": 18,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 675173027,
+          "run_sec": 43.9268,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757848,
+          "shard_rem": 19,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 660572369,
+          "run_sec": 40.2208,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757849,
+          "shard_rem": 20,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 636036240,
+          "run_sec": 39.2931,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757850,
+          "shard_rem": 21,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 552879002,
+          "run_sec": 33.9977,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757851,
+          "shard_rem": 22,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 366555724,
+          "run_sec": 20.917,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757852,
+          "shard_rem": 23,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 619014663,
+          "run_sec": 38.8401,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757853,
+          "shard_rem": 24,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 614767842,
+          "run_sec": 38.9561,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757854,
+          "shard_rem": 25,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 614683695,
+          "run_sec": 37.8324,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757855,
+          "shard_rem": 26,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 602128693,
+          "run_sec": 39.0415,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757856,
+          "shard_rem": 27,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 592713361,
+          "run_sec": 36.9442,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757857,
+          "shard_rem": 28,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 508975201,
+          "run_sec": 32.0481,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757858,
+          "shard_rem": 29,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 344624436,
+          "run_sec": 19.0758,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757859,
+          "shard_rem": 30,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 160287903,
+          "run_sec": 9.3331,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757860,
+          "shard_rem": 31,
+          "assigned_items": 8679,
+          "done_items": 8679,
+          "completed_nodes": 159268072,
+          "run_sec": 9.2172,
+          "status": "UNSAT"
+        }
+      ]
+    },
+    "n=29,T=50": {
+      "n": 29,
+      "target_t": 50,
+      "global_status": "UNSAT",
+      "shard_mod": 16,
+      "split_depth": 6,
+      "feasible_partitions": 44,
+      "total_frontier": 3717,
+      "sum_done_items": 3717,
+      "total_completed_nodes": 74022438,
+      "total_solver_sec": 10.1485,
+      "total_ci_job_sec": 467.579,
+      "shards": [
+        {
+          "job_id": 19330757861,
+          "shard_rem": 0,
+          "assigned_items": 233,
+          "done_items": 233,
+          "completed_nodes": 7374362,
+          "run_sec": 1.0114,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757862,
+          "shard_rem": 1,
+          "assigned_items": 233,
+          "done_items": 233,
+          "completed_nodes": 10743857,
+          "run_sec": 2.2576,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757863,
+          "shard_rem": 2,
+          "assigned_items": 233,
+          "done_items": 233,
+          "completed_nodes": 3459370,
+          "run_sec": 0.2908,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757864,
+          "shard_rem": 3,
+          "assigned_items": 233,
+          "done_items": 233,
+          "completed_nodes": 2905383,
+          "run_sec": 0.3259,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757865,
+          "shard_rem": 4,
+          "assigned_items": 233,
+          "done_items": 233,
+          "completed_nodes": 5070878,
+          "run_sec": 0.4132,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757866,
+          "shard_rem": 5,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 5455911,
+          "run_sec": 1.3461,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757867,
+          "shard_rem": 6,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 9026618,
+          "run_sec": 1.7385,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757868,
+          "shard_rem": 7,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 2640281,
+          "run_sec": 0.1294,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757869,
+          "shard_rem": 8,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 4445649,
+          "run_sec": 0.7024,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757870,
+          "shard_rem": 9,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3267978,
+          "run_sec": 0.1896,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757871,
+          "shard_rem": 10,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3273564,
+          "run_sec": 0.4493,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757872,
+          "shard_rem": 11,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 2939015,
+          "run_sec": 0.2793,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757873,
+          "shard_rem": 12,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3150862,
+          "run_sec": 0.2093,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757874,
+          "shard_rem": 13,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3466852,
+          "run_sec": 0.4446,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757875,
+          "shard_rem": 14,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3454162,
+          "run_sec": 0.1735,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757876,
+          "shard_rem": 15,
+          "assigned_items": 232,
+          "done_items": 232,
+          "completed_nodes": 3347696,
+          "run_sec": 0.1876,
+          "status": "UNSAT"
+        }
+      ]
+    },
+    "n=29,T=49": {
+      "n": 29,
+      "target_t": 49,
+      "global_status": "UNSAT",
+      "shard_mod": 24,
+      "split_depth": 5,
+      "feasible_partitions": 427,
+      "total_frontier": 48239,
+      "sum_done_items": 48239,
+      "total_completed_nodes": 15859711480,
+      "total_solver_sec": 1947.1357,
+      "total_ci_job_sec": 2642.623,
+      "shards": [
+        {
+          "job_id": 19330757877,
+          "shard_rem": 0,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 479363719,
+          "run_sec": 31.9144,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757878,
+          "shard_rem": 1,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 291229173,
+          "run_sec": 21.8033,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757879,
+          "shard_rem": 2,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 953624400,
+          "run_sec": 73.5639,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757880,
+          "shard_rem": 3,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 591486100,
+          "run_sec": 45.3893,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757881,
+          "shard_rem": 4,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 1186530886,
+          "run_sec": 287.493,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757882,
+          "shard_rem": 5,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 512718372,
+          "run_sec": 104.4476,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757883,
+          "shard_rem": 6,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 544075232,
+          "run_sec": 58.2944,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757884,
+          "shard_rem": 7,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 1041216725,
+          "run_sec": 106.2134,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757885,
+          "shard_rem": 8,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 681280923,
+          "run_sec": 74.5791,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757886,
+          "shard_rem": 9,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 1230721483,
+          "run_sec": 219.0375,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757887,
+          "shard_rem": 10,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 1143738220,
+          "run_sec": 118.835,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757888,
+          "shard_rem": 11,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 364463939,
+          "run_sec": 17.9669,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757889,
+          "shard_rem": 12,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 620929807,
+          "run_sec": 83.7472,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757890,
+          "shard_rem": 13,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 721914505,
+          "run_sec": 47.8961,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757891,
+          "shard_rem": 14,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 561399568,
+          "run_sec": 44.357,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757892,
+          "shard_rem": 15,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 730848533,
+          "run_sec": 111.5667,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757893,
+          "shard_rem": 16,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 832325651,
+          "run_sec": 149.3386,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757894,
+          "shard_rem": 17,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 617324431,
+          "run_sec": 96.0538,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757895,
+          "shard_rem": 18,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 629879945,
+          "run_sec": 48.9847,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757896,
+          "shard_rem": 19,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 336692952,
+          "run_sec": 20.5371,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757897,
+          "shard_rem": 20,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 634220142,
+          "run_sec": 66.3159,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757898,
+          "shard_rem": 21,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 363906217,
+          "run_sec": 42.4981,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757899,
+          "shard_rem": 22,
+          "assigned_items": 2010,
+          "done_items": 2010,
+          "completed_nodes": 273855797,
+          "run_sec": 27.8584,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757900,
+          "shard_rem": 23,
+          "assigned_items": 2009,
+          "done_items": 2009,
+          "completed_nodes": 515964760,
+          "run_sec": 48.4444,
+          "status": "UNSAT"
+        }
+      ]
+    },
+    "n=30,T=52": {
+      "n": 30,
+      "target_t": 52,
+      "global_status": "UNSAT",
+      "shard_mod": 24,
+      "split_depth": 6,
+      "feasible_partitions": 22,
+      "total_frontier": 1484,
+      "sum_done_items": 1484,
+      "total_completed_nodes": 20021444043,
+      "total_solver_sec": 6752.4115,
+      "total_ci_job_sec": 7436.084,
+      "shards": [
+        {
+          "job_id": 19330757901,
+          "shard_rem": 0,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 112794906,
+          "run_sec": 14.6819,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757902,
+          "shard_rem": 1,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 36861536,
+          "run_sec": 5.1175,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757903,
+          "shard_rem": 2,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 53585744,
+          "run_sec": 9.6474,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757904,
+          "shard_rem": 3,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 28960115,
+          "run_sec": 3.7515,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757905,
+          "shard_rem": 4,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 42800340,
+          "run_sec": 4.2196,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757906,
+          "shard_rem": 5,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 447004698,
+          "run_sec": 124.5454,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757907,
+          "shard_rem": 6,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 597326408,
+          "run_sec": 265.8951,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757908,
+          "shard_rem": 7,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 334407597,
+          "run_sec": 143.229,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757909,
+          "shard_rem": 8,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 1817233892,
+          "run_sec": 481.6617,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757910,
+          "shard_rem": 9,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 3478320830,
+          "run_sec": 1062.9356,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757911,
+          "shard_rem": 10,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 1938641428,
+          "run_sec": 473.9718,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757912,
+          "shard_rem": 11,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 1676551818,
+          "run_sec": 653.6848,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757913,
+          "shard_rem": 12,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 1693676487,
+          "run_sec": 628.5348,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757914,
+          "shard_rem": 13,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 1907734945,
+          "run_sec": 599.2191,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757915,
+          "shard_rem": 14,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 3826548304,
+          "run_sec": 1435.8062,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757916,
+          "shard_rem": 15,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 351623356,
+          "run_sec": 162.5929,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757917,
+          "shard_rem": 16,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 366807498,
+          "run_sec": 163.5765,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757918,
+          "shard_rem": 17,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 378525526,
+          "run_sec": 171.1245,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757919,
+          "shard_rem": 18,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 172535076,
+          "run_sec": 75.2931,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757920,
+          "shard_rem": 19,
+          "assigned_items": 62,
+          "done_items": 62,
+          "completed_nodes": 177876521,
+          "run_sec": 75.1821,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757921,
+          "shard_rem": 20,
+          "assigned_items": 61,
+          "done_items": 61,
+          "completed_nodes": 186185152,
+          "run_sec": 75.2909,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757922,
+          "shard_rem": 21,
+          "assigned_items": 61,
+          "done_items": 61,
+          "completed_nodes": 176842342,
+          "run_sec": 74.3675,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757923,
+          "shard_rem": 22,
+          "assigned_items": 61,
+          "done_items": 61,
+          "completed_nodes": 187528146,
+          "run_sec": 44.2785,
+          "status": "UNSAT"
+        },
+        {
+          "job_id": 19330757924,
+          "shard_rem": 23,
+          "assigned_items": 61,
+          "done_items": 61,
+          "completed_nodes": 31071378,
+          "run_sec": 3.804,
+          "status": "UNSAT"
+        }
+      ]
+    }
+  }
+}
